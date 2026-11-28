@@ -5285,7 +5285,7 @@ asm void fn_8021BB04(void) {
     opword 0xC0C10024 /* 8021BC9C  lfs f6, 0x24(r1) */
     opword 0xFC60F890 /* 8021BCA0  fmr f3, f31 */
     opword 0xFC80F090 /* 8021BCA4  fmr f4, f30 */
-    opword 0x480EC3E9 /* 8021BCA8  bl fn_80308090 */
+    opword 0x480EC3E9 /* 8021BCA8  bl GXSetViewport */
     opword 0x807E003C /* 8021BCAC  lwz r3, 0x3c(r30) */
     opword 0xC2DE002C /* 8021BCB0  lfs f22, 0x2c(r30) */
     opword 0x2C030000 /* 8021BCB4  cmpwi r3, 0x0 */
@@ -5468,7 +5468,7 @@ asm void fn_8021BB04(void) {
     opword 0xC081001C /* 8021BF44  lfs f4, 0x1c(r1) */
     opword 0xC0A10020 /* 8021BF48  lfs f5, 0x20(r1) */
     opword 0xC0C10024 /* 8021BF4C  lfs f6, 0x24(r1) */
-    opword 0x480EC141 /* 8021BF50  bl fn_80308090 */
+    opword 0x480EC141 /* 8021BF50  bl GXSetViewport */
     /* .L_8021BF54: */
     opword 0xE3E10158 /* 8021BF54  psq_l f31, 0x158(r1), 0, qr0 */
     opword 0xCBE10150 /* 8021BF58  lfd f31, 0x150(r1) */

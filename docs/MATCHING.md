@@ -1156,3 +1156,22 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
   - Float registers follow statement order, never declaration order (fn_80158354). Reading a float field into a local before a multiply fixes the int-to-float constant's load order. Reordering a sum's terms fixes volatile load registers (fn_8026E9DC).
   - Unsolved pattern in many big rows (fn_801586C8, fn_80136E74, fn_8004564C, fn_802818FC, fn_80275FD4, mirror in fn_80085FC4/fn_80087F78): the original ranks one value lowest, ours puts it in r31 and everything shifts by one. No known lever moves it; it probably needs a source shape that creates the value later.
 - Note: fn_80131DE4's equiv header claims 65 words but it really scores 265 against the current headers.
+
+## Round m29 (two Opus agents; build pipeline re-run)
+
+- Build pipeline re-run for the first time since 2026-11-14 (survey, tu_analyze, try_units, gen_units, gen_config, ninja; see docs/BUILD.md "Round m29 integration"). It links the exact functions of rounds m8-m28 that were only in src/game: report 58.60% -> 59.96% code, 79.51% -> 80.53% functions (10,168 -> 10,298). Before that, about 1,400 exact functions (~710 KB) were still linked as asm or dtk asm; most of the remaining gap is build integration (literal pools, units that don't place), not matching.
+- 2 new exact functions (agent ma), 0 from agent mb:
+  - fn_80144BAC (rL, 0x124): the raw z-velocity load as a volatile store, `*(volatile f32*)&d.z = LD5(&p->vel[2]);`, keeps the original's dead `stfs f6,0x10(r1)`.
+  - fn_80120378 (rH, 0x170): the dead `b` after the second switch's compare chain is `case 4: if (u) break; break;` (u already dereferenced); extra case labels change the compare tree instead.
+- Stale candidates: fn_80121080 (exact in fn_80120F50.cpp), fn_8027AF54 (exact in fn_8027ACDC.cpp).
+- Near misses (drafts in build/tmp/m29/ma/ and mb/, local only): fn_80134814 sched 2 (only saved-register choice left), fn_8024A410 masked 2 (a 1 kept in r30 across five calls, `mr r31,r30`; no source form found), fn_8011F9C4 masked 8, fn_80143908 17, fn_80139A7C 14, fn_80128FFC ~4 separate issues. The big rows (fn_80166720, fn_8017450C, fn_8016FEE8, fn_8017C40C, fn_80182D24, fn_80163C8C) were only measured: 190-580 raw words.
+- Lessons:
+  - A dead stack store the original keeps can be a volatile store of that local field. Try it when ours is short by exactly one `stw`/`stfs` to a local.
+  - A dead `b` after a switch compare chain is a case body holding a branch CW folds.
+  - Constants loaded into saved registers in the prologue of a big unrolled block mean the stores were loop-invariant inside the loop; moving plain stores into the loop body reproduces the hoisting (fn_80134814).
+  - A clamp written as `int x = k; if (k > m) x = m;` stops CW hoisting later work above the branch; a ternary or a `u8` destination doesn't.
+  - `bne next; b found` in a search loop comes from `if (...) return e;` inside an inline.
+  - Splitting a sum into its own statement (`int s = a->x + b->y; return t - s;`) changes the load order of the two base pointers without changing the add order.
+  - A constant the original keeps in a saved register across calls (`li r30,1 ... mr r31,r30`) didn't come back with any type, alias or pragma form; treat it as a wall.
+  - check_regs "sched N" can fall while raw words rise; compare masked diff lines instead.
+  - Check src/game for drafts under other file names (first function of the file, wip/) before writing a function fresh.

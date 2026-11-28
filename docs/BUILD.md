@@ -798,3 +798,18 @@ objpool.py, whocalls.py, why.py (asm reasons).
 3. Static-inline copies for cross-file inlining (codegen class).
 4. Library sources one by one from docs/tu_libs.tsv.
 5. TU map refinement and real source files; data into C (unchanged from the earlier plan).
+
+## Round m29 integration (2026-11-28)
+
+First pipeline run since s9 (build/tmp/m29/round.sh, -j 6). try_units placed more than the real link accepts; these lines were removed from config/RFEE01/link_select.txt by hand (each one alone broke `dtk dol split`, the link or the SHA1). A later run of try_units will select them again, so remove them again (or fix the cause) before keeping its selection:
+
+- `lib ogws/src/revolution/OS/OS.c`: `dtk dol split` fails with "relocation already exists at address 0x803177C0" (the exception-vector labels `__OSEVSetNumber` etc. become data labels inside .text).
+- `lib petari/.../MetroTRK/.../serpoll.c`: multiply-defined `gTRKInputPendingPtr` (also in the auto .sbss object).
+- `lib ogws/src/revolution/OS/OSExec.c`: its .bss comes out 0x4A60 bytes larger than the split.
+- `lib ogws/src/revolution/OS/OSPlayRecord.c`: its .bss is 0x180 larger than the split (the gap before OSStateFlags).
+- `game 8024CF54-8025F3B8` (sound manager): still moves .bss by -0x190 (the s9 problem).
+- `game 80186FA4-8018708C`: a second `StringPool` definition (multiply-defined with tu_8018708C).
+- Units that emit out-of-line weak template destructors `Gd<RList,LNode>` / `Gd<HList,HNode>` / `Gd<RL2,LN2>` (0x60 each, the original inlines them; place.py's model drops weak copies, so try_units doesn't see it): 8018708C-801912E0 (StringPool, 0x200), 801E351C-801E6A88, 801E6D40-801E769C, 801EBA94-801F15A4, 801F17C4-802007A8, 80223708-802237FC were set back to their previous selection lines (build/tmp/m29/revert.py).
+- 80093328-8009C454: set back to the previous line (fn_8009999C in C needs `tu_f4::MB::__vt`, undefined at link).
+
+Result: `main.dol: OK`; 2,045 game units (141 with asm), 354 library objects; report 59.96% code, 80.53% functions. Useful checks after a failed link: build/tmp/m29/shift.py (first .text symbol whose address differs from symbols.txt, plus symbols the link has that symbols.txt lacks), bshift.py (same for data/bss), doldiff.py (DOL header and byte runs).

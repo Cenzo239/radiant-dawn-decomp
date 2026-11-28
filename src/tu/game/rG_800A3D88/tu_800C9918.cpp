@@ -406,22 +406,100 @@ extern "C" {
 void fn_80077C08(int);
 }
 extern "C" {
-void fn_800C835C(int a, int b);
+#undef fn_800C835C
+#define fn_800C835C fn_800C835C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C835C(int a, int b) {
+    if (lbl_804CB700 & 0x8001) {
+        switch (a) {
+        case 2:
+            a = 0;
+            break;
+        case 3:
+            a = 1;
+            break;
+        case 5:
+            a = 0;
+            break;
+        case 6:
+            a = 4;
+            break;
+        case 7:
+        case 8:
+        case 9:
+            a = 0;
+            break;
+        }
+        b = 0;
+    }
+    (fn_800C8000)(lbl_804CB6D4, a, b);
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C8778();
+#undef fn_800C8778
+#define fn_800C8778 fn_800C8778__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C8778() {
+    FadeG* f = lbl_804CB6D8;
+    if (f->m32 == 1 || f->m32 == 2) {
+        return 1;
+    }
+    return 0;
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C8C3C(int t);
+#undef fn_800C8C3C
+#define fn_800C8C3C fn_800C8C3C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C8C3C(int t) {
+    FadeS* s = lbl_804CB6DC;
+    s->m32 = 1;
+    s->m34 = 0;
+    s->m36 = t / lbl_804CD5C8;
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C8C90(int t);
+#undef fn_800C8C90
+#define fn_800C8C90 fn_800C8C90__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C8C90(int t) {
+    FadeS* s = lbl_804CB6DC;
+    s->m32 = 3;
+    s->m34 = 0;
+    s->m36 = t / lbl_804CD5C8;
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C8CE4();
+#undef fn_800C8CE4
+#define fn_800C8CE4 fn_800C8CE4__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C8CE4() {
+    lbl_804CB6DC->m32 = 0;
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C8CF4();
+#undef fn_800C8CF4
+#define fn_800C8CF4 fn_800C8CF4__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C8CF4() {
+    FadeS* f = lbl_804CB6DC;
+    if (f->m32 == 1 || f->m32 == 3) {
+        return 1;
+    }
+    return 0;
+}
+#pragma pop
 }
 extern "C" {
 struct Holder54 {
@@ -430,31 +508,117 @@ struct Holder54 {
 };
 }
 extern "C" {
-void fn_800C8D1C(Holder54* h);
+#undef fn_800C8D1C
+#define fn_800C8D1C fn_800C8D1C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C8D1C(Holder54* h) {
+    FadeG* g = h->m54;
+    (fn_803047B0)(0, 0, 0x260, 0x1C0);
+    (fn_80304814)(0x260, 0x1C0, 4, 0);
+    (fn_80305020)(g->m48, 0);
+    (fn_80303D74)();
+    (fn_803061BC)();
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C900C(int a, int b);
+#undef fn_800C900C
+#define fn_800C900C fn_800C900C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C900C(int a, int b) {
+    (fn_800C8000)(lbl_804CB6D0, a, b);
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_800C9020();
+#undef fn_800C9020
+#define fn_800C9020 fn_800C9020__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_800C9020() {
+    return lbl_804CB6D0->m32 & 1;
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C9030();
+#undef fn_800C9030
+#define fn_800C9030 fn_800C9030__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C9030() {
+    BOOL r = 0;
+    u16 v = lbl_804CB6D0->m32;
+    if ((v & 2) && (v & 4)) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C9054();
+#undef fn_800C9054
+#define fn_800C9054 fn_800C9054__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C9054() {
+    BOOL r = 0;
+    u16 v = lbl_804CB6D0->m32;
+    if ((v & 2) && (v & 8)) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
-u16 fn_800C9078();
+#undef fn_800C9078
+#define fn_800C9078 fn_800C9078__tu_inl
+#pragma push
+#pragma force_active off
+static u16 fn_800C9078() {
+    return lbl_804CB6D0->m32;
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C9108();
+#undef fn_800C9108
+#define fn_800C9108 fn_800C9108__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C9108() {
+    (fn_8007E154)();
+    (fn_8007E4E4)(lbl_804CD5A0, lbl_804CD5A0, lbl_804CD5A0, lbl_804CD59C);
+    (fn_8007E174)(0, 0x800);
+    (fn_8007E164)();
+    (fn_800800D4)(1);
+    (fn_80080388)(lbl_804CD5A0, lbl_804CD5A0, lbl_804CD5A8, lbl_804CD5A4);
+    (fn_80080308)();
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C916C();
+#undef fn_800C916C
+#define fn_800C916C fn_800C916C__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C916C() {
+    (fn_80081050)(lbl_803829C8, 4);
+    return 1;
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_800C919C();
+#undef fn_800C919C
+#define fn_800C919C fn_800C919C__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_800C919C() {
+    (fn_800846BC)(lbl_803829C8);
+    return 1;
+}
+#pragma pop
 }
 extern "C" {
 struct BlurP {
@@ -474,19 +638,70 @@ extern "C" {
 void fn_800C9244(void* p);
 }
 extern "C" {
-void fn_800C9280(BlurP* p);
+#undef fn_800C9280
+#define fn_800C9280 fn_800C9280__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C9280(BlurP* p) {
+    (fn_80083E20)(fn_800C9244);
+    if (p->m48 != NULL) {
+        (fn_80079978)(p->m48);
+        p->m48 = NULL;
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C96A8(BlurP* p);
+#undef fn_800C96A8
+#define fn_800C96A8 fn_800C96A8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C96A8(BlurP* p) {
+    p->m34 = (fn_8017F68C)(0, p->m38, p->m3c, 6 - p->m28, lbl_804CD600);
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C9718();
+#undef fn_800C9718
+#define fn_800C9718 fn_800C9718__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C9718() {
+    if ((fn_80083B84)(lbl_803829D8) != NULL) {
+        BlurP* p = (BlurP*)(fn_80083B84)(lbl_803829D8);
+        p->m30 = 0x7B;
+    } else {
+        (fn_80081050)(lbl_803829D8, 5);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C9770();
+#undef fn_800C9770
+#define fn_800C9770 fn_800C9770__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C9770() {
+    (fn_80021F7C)(0, 1, 4, 0x21);
+    (fn_80021EF8)(0, 0);
+    (fn_80021CB4)(0, 0, 1, 4);
+}
+#pragma pop
 }
 extern "C" {
-void fn_800C97C0();
+#undef fn_800C97C0
+#define fn_800C97C0 fn_800C97C0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C97C0() {
+    (fn_80021F7C)(0, 1, 4, 0x1E);
+    (fn_80021E20)(0, 0xF, 0xF, 0xF, 0xA);
+    (fn_80021D18)(0, 0, 0, 0, 1, 0);
+    (fn_80021E8C)(0, 7, 4, 5, 7);
+    (fn_80021D9C)(0, 0, 0, 0, 1, 0);
+    (fn_80021CB4)(0, 0, 0, 4);
+}
+#pragma pop
 }
 extern "C" {
 int fn_800C9D58() {
@@ -511,6 +726,26 @@ int fn_800C9D60() {
 /* ---- fn_800C9D68 from src/game/auto/800C0000/fn_800C9D68.cpp */
 namespace tu_f3 {
 #pragma push
+#undef fn_800C835C
+#undef fn_800C8778
+#undef fn_800C8C3C
+#undef fn_800C8C90
+#undef fn_800C8CE4
+#undef fn_800C8CF4
+#undef fn_800C8D1C
+#undef fn_800C900C
+#undef fn_800C9020
+#undef fn_800C9030
+#undef fn_800C9054
+#undef fn_800C9078
+#undef fn_800C9108
+#undef fn_800C916C
+#undef fn_800C919C
+#undef fn_800C9280
+#undef fn_800C96A8
+#undef fn_800C9718
+#undef fn_800C9770
+#undef fn_800C97C0
 #pragma use_lmw_stmw on
 struct O {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -595,6 +830,46 @@ s32 fn_800C9E5C(V *arg0) {
 /* ---- fn_800C9EB8 from src/game/rG_800A3D88/fn_800C8778.cpp */
 namespace tu_f2 {
 #pragma push
+#undef fn_800C835C
+#define fn_800C835C fn_800C835C__tu_inl
+#undef fn_800C8778
+#define fn_800C8778 fn_800C8778__tu_inl
+#undef fn_800C8C3C
+#define fn_800C8C3C fn_800C8C3C__tu_inl
+#undef fn_800C8C90
+#define fn_800C8C90 fn_800C8C90__tu_inl
+#undef fn_800C8CE4
+#define fn_800C8CE4 fn_800C8CE4__tu_inl
+#undef fn_800C8CF4
+#define fn_800C8CF4 fn_800C8CF4__tu_inl
+#undef fn_800C8D1C
+#define fn_800C8D1C fn_800C8D1C__tu_inl
+#undef fn_800C900C
+#define fn_800C900C fn_800C900C__tu_inl
+#undef fn_800C9020
+#define fn_800C9020 fn_800C9020__tu_inl
+#undef fn_800C9030
+#define fn_800C9030 fn_800C9030__tu_inl
+#undef fn_800C9054
+#define fn_800C9054 fn_800C9054__tu_inl
+#undef fn_800C9078
+#define fn_800C9078 fn_800C9078__tu_inl
+#undef fn_800C9108
+#define fn_800C9108 fn_800C9108__tu_inl
+#undef fn_800C916C
+#define fn_800C916C fn_800C916C__tu_inl
+#undef fn_800C919C
+#define fn_800C919C fn_800C919C__tu_inl
+#undef fn_800C9280
+#define fn_800C9280 fn_800C9280__tu_inl
+#undef fn_800C96A8
+#define fn_800C96A8 fn_800C96A8__tu_inl
+#undef fn_800C9718
+#define fn_800C9718 fn_800C9718__tu_inl
+#undef fn_800C9770
+#define fn_800C9770 fn_800C9770__tu_inl
+#undef fn_800C97C0
+#define fn_800C97C0 fn_800C97C0__tu_inl
 #pragma auto_inline off
 extern "C" {
 void fn_800C9EB8() {
@@ -607,6 +882,26 @@ void fn_800C9EB8() {
 /* ---- fn_800C9EC0 from src/game/rG_800A3D88/fn_800C9230.cpp */
 namespace tu_f7 {
 #pragma push
+#undef fn_800C835C
+#undef fn_800C8778
+#undef fn_800C8C3C
+#undef fn_800C8C90
+#undef fn_800C8CE4
+#undef fn_800C8CF4
+#undef fn_800C8D1C
+#undef fn_800C900C
+#undef fn_800C9020
+#undef fn_800C9030
+#undef fn_800C9054
+#undef fn_800C9078
+#undef fn_800C9108
+#undef fn_800C916C
+#undef fn_800C919C
+#undef fn_800C9280
+#undef fn_800C96A8
+#undef fn_800C9718
+#undef fn_800C9770
+#undef fn_800C97C0
 extern "C" {
 extern u8 lbl_80382930[];
 }
@@ -629,7 +924,12 @@ extern "C" {
 void fn_800C91C8(P*);
 }
 extern "C" {
-void fn_800C9230(Q* p);
+#undef fn_800C9230
+#define fn_800C9230 fn_800C9230__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800C9230(Q* p) { p->m36 = 0; (fn_80083E20)(fn_800C91C8); }
+#pragma pop
 }
 extern "C" {
 extern int lbl_804CB6F4;
@@ -743,6 +1043,7 @@ void fn_800C9F0C() {
 /* ---- fn_800C9FA4 from src/game/rG_800A3D88/fn_800C9FA4.cpp */
 namespace tu_f8 {
 #pragma push
+#undef fn_800C9230
 extern "C" {
 extern void* lbl_803E7260[6];
 }
@@ -1463,6 +1764,8 @@ asm void fn_800CA7A4(void) {
 /* ---- fn_800CAB40 from src/game/rG_800A3D88/fn_800C9230.cpp */
 namespace tu_f7 {
 #pragma push
+#undef fn_800C9230
+#define fn_800C9230 fn_800C9230__tu_inl
 #undef RA
 #define RA ((Res*)lbl_804CB6E0)
 #undef RB
@@ -1487,6 +1790,7 @@ int fn_800CAB40(char* s) {
 /* ---- fn_800CABA0 from src/game/rG_800A3D88/fn_800CABA0.cpp */
 namespace tu_f11 {
 #pragma push
+#undef fn_800C9230
 #undef RA
 #undef RB
 extern "C" {

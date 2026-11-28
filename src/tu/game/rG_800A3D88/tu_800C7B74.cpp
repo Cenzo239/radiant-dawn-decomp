@@ -1213,7 +1213,7 @@ asm void fn_800C83DC(void) {
     opword 0xC0828B44 /* 800C858C  lfs f4, lbl_804CD5A4@sda21(r0) */
     opword 0xFCA00890 /* 800C8590  fmr f5, f1 */
     opword 0xC0C28B54 /* 800C8594  lfs f6, lbl_804CD5B4@sda21(r0) */
-    opword 0x4823FAF9 /* 800C8598  bl fn_80308090 */
+    opword 0x4823FAF9 /* 800C8598  bl GXSetViewport */
     opword 0x4BF59D71 /* 800C859C  bl fn_8002230C */
     opword 0x4823AC2D /* 800C85A0  bl GXClearVtxDesc */
     opword 0x38600009 /* 800C85A4  li r3, 0x9 */
@@ -1504,7 +1504,7 @@ asm void fn_800C87A0(void) {
     opword 0xC0828B44 /* 800C8988  lfs f4, lbl_804CD5A4@sda21(r0) */
     opword 0xFCA00890 /* 800C898C  fmr f5, f1 */
     opword 0xC0C28B54 /* 800C8990  lfs f6, lbl_804CD5B4@sda21(r0) */
-    opword 0x4823F6FD /* 800C8994  bl fn_80308090 */
+    opword 0x4823F6FD /* 800C8994  bl GXSetViewport */
     opword 0x4BF59975 /* 800C8998  bl fn_8002230C */
     opword 0x4823A831 /* 800C899C  bl GXClearVtxDesc */
     opword 0x38600009 /* 800C89A0  li r3, 0x9 */

@@ -1,4 +1,6 @@
-/* NOT MATCHING, not compiled. fn_80120378: 1 word: a dead b after the switch compare chain. */
+/* fn_80120378 (round m29): exact. The dead `b` after the second switch's compare chain comes from a case-4 body
+ * with a test CW folds away (`if (u) break; break;`; u was already dereferenced). `case 4: break; break;`, `if (1)`,
+ * goto and default variants keep the right tree but drop the dead branch; adding `case 0` changes the tree. */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
 extern "C" {
@@ -23,7 +25,7 @@ int fn_80120378(Unit* u) {
     if (u->hp == 0) {
         return 0;
     }
-    switch (u->team[8]) { case 4: break; break; case 1: return 0; case 2: case 3: return 0x64; }
+    switch (u->team[8]) { case 4: if (u) break; break; case 1: return 0; case 2: case 3: return 0x64; }
     if (fn_80126B0C(u) == 0xff) {
         return 0;
     }

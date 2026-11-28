@@ -385,60 +385,267 @@ extern "C" {
 extern void fn_80253EE4(f32 vol, const char* name);
 }
 extern "C" {
- 
+#undef fn_8019F0F4
+#define fn_8019F0F4 fn_8019F0F4__tu_inl
+#pragma push
+#pragma force_active off
+static /* play SFX */
 
-s16 fn_8019F0F4(void);
+s16 fn_8019F0F4(void)
+{
+    return lbl_804CB93A;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F0FC(FMWin* w);
+#undef fn_8019F0FC
+#define fn_8019F0FC fn_8019F0FC__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F0FC(FMWin* w)
+{
+    w->flags = 0;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F1E8(FMWin* w, s16 x, s16 y, s16 t, s16 mode);
+#undef fn_8019F1E8
+#define fn_8019F1E8 fn_8019F1E8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F1E8(FMWin* w, s16 x, s16 y, s16 t, s16 mode)
+{
+    w->fromX = w->x;
+    w->fromY = w->y;
+    w->toX = x;
+    w->toY = y;
+    w->dur = t;
+    w->t = t;
+    if (mode != -1) {
+        w->mode = mode;
+    }
+    if (t == 0) {
+        w->x = x;
+        w->y = y;
+    }
+    w->flags |= 1;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F234(FMWin* w, int t);
+#undef fn_8019F234
+#define fn_8019F234 fn_8019F234__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F234(FMWin* w, int t)
+{
+    w->a0 = 0;
+    w->a1 = 0;
+    w->a2 = 0xFF;
+    w->adur = t;
+    w->at = t;
+    if (w->at == 0) {
+        w->a0 = 0xFF;
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F260(FMWin* w, BOOL on);
+#undef fn_8019F260
+#define fn_8019F260 fn_8019F260__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F260(FMWin* w, BOOL on)
+{
+    if (on) {
+        w->flags |= 2;
+    } else {
+        w->flags &= ~2;
+    }
+}
+#pragma pop
 }
 extern "C" {
-/* Mover_MoveTo: pool-order helper, not needed in the TU */
+static inline void Mover_MoveTo(Mover* m, s16 x, s16 y, s16 t)
+{
+    m->fromX = m->x;
+    m->fromY = m->y;
+    m->toX = x;
+    m->toY = y;
+    m->dur = t;
+    m->t = t;
+    if (t == 0) {
+        m->x = x;
+        m->y = y;
+    }
+    m->flags |= 1;
+}
 }
 extern "C" {
-void fn_8019F288(Mover* m, FMWin* ref, s16 t);
+#undef fn_8019F288
+#define fn_8019F288 fn_8019F288__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F288(Mover* m, FMWin* ref, s16 t)
+{
+    Mover_MoveTo(m, ref->x - 0x10, ref->y + 0x1A, t);
+}
+#pragma pop
 }
 extern "C" {
-s16 fn_8019F2E0(FMWin* w);
+#undef fn_8019F2E0
+#define fn_8019F2E0 fn_8019F2E0__tu_inl
+#pragma push
+#pragma force_active off
+static s16 fn_8019F2E0(FMWin* w)
+{
+    return w->x;
+}
+#pragma pop
 }
 extern "C" {
-s16 fn_8019F2E8(FMWin* w);
+#undef fn_8019F2E8
+#define fn_8019F2E8 fn_8019F2E8__tu_inl
+#pragma push
+#pragma force_active off
+static s16 fn_8019F2E8(FMWin* w)
+{
+    return w->y;
+}
+#pragma pop
 }
 extern "C" {
-s16 fn_8019F2F0(FMWin* w);
+#undef fn_8019F2F0
+#define fn_8019F2F0 fn_8019F2F0__tu_inl
+#pragma push
+#pragma force_active off
+static s16 fn_8019F2F0(FMWin* w)
+{
+    return w->id;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F2F8(Fade2* f, s16 t);
+#undef fn_8019F2F8
+#define fn_8019F2F8 fn_8019F2F8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F2F8(Fade2* f, s16 t)
+{
+    f->fromA = f->a;
+    f->fromB = f->b;
+    f->toA = -500;
+    f->toB = 1;
+    f->dur = t;
+    f->t = t;
+    if (t == 0) {
+        f->a = -500;
+        f->b = 1;
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F334(FMWin* w, int t);
+#undef fn_8019F334
+#define fn_8019F334 fn_8019F334__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F334(FMWin* w, int t)
+{
+    w->adur = t;
+    w->a1 = w->a0;
+    w->a2 = 0;
+    w->at = t;
+    if (w->at == 0) {
+        w->a0 = 0;
+    }
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_8019F35C(FMWin* w);
+#undef fn_8019F35C
+#define fn_8019F35C fn_8019F35C__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_8019F35C(FMWin* w)
+{
+    return (w->flags & 4) != 0;
+}
+#pragma pop
 }
 extern "C" {
-s16 fn_8019F368(void);
+#undef fn_8019F368
+#define fn_8019F368 fn_8019F368__tu_inl
+#pragma push
+#pragma force_active off
+static s16 fn_8019F368(void)
+{
+    return lbl_804CB93E;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F370(FMWin* w, const char* sfx);
+#undef fn_8019F370
+#define fn_8019F370 fn_8019F370__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F370(FMWin* w, const char* sfx)
+{
+    w->flags |= 0x20;
+    w->x = 0x46;
+    if (sfx != NULL) {
+        (fn_80253EE4)(0.0f, sfx);
+    }
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_8019F39C(FMWin* w);
+#undef fn_8019F39C
+#define fn_8019F39C fn_8019F39C__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_8019F39C(FMWin* w)
+{
+    return (w->flags & 8) != 0;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F50C(FMEntry* e, int t);
+#undef fn_8019F50C
+#define fn_8019F50C fn_8019F50C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F50C(FMEntry* e, int t)
+{
+    e->adur = t;
+    e->a1 = e->a0;
+    e->a2 = 0;
+    e->at = t;
+    if (e->at == 0) {
+        e->a0 = 0;
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F534(void);
+#undef fn_8019F534
+#define fn_8019F534 fn_8019F534__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F534(void)
+{
+    char path[0x80];
+    lbl_804CB934->draw = NULL;
+    lbl_804CB934->res = NULL;
+    (fn_801C6EAC)(lbl_8036C5E8 + 0x3B1 /* "window/filemenu/filemenu" */, lbl_8036C5E8 + 0x3CA /* ".cms" */, path);
+    (fn_800068EC)(&lbl_804CB934->res, path, 0x2080);
+    lbl_804CB92C = lbl_804CB934->res;
+    (fn_80250D64)(0.5f, 500.0f, 6);
+    lbl_804CB934->draw = (fn_80177284)(fn_80197BF0, lbl_804CB930);
+    (fn_80197928)();
+    lbl_804CB934->buf = (fn_80078CCC)(0x1000, lbl_8036C5E8 + 0x3CF /* "" */, 0);
+}
+#pragma pop
 }
 extern "C" {
 #undef FM_FREE
@@ -449,97 +656,391 @@ extern "C" {
     }
 }
 extern "C" {
-void fn_8019F6D8(void);
+#undef fn_8019F6D8
+#define fn_8019F6D8 fn_8019F6D8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F6D8(void)
+{
+    int i;
+    if (lbl_804CB934->draw != NULL) {
+        (fn_80081A90)(lbl_804CB934->draw);
+    }
+    if (lbl_804CB934->res != NULL) {
+        (fn_80006A2C)(&lbl_804CB934->res);
+    }
+    for (i = 0; i < 2; i++) {
+        FMMarker* m = &lbl_804CB934->mark[i];
+        m->flags = 0;
+        if (m->model != NULL) {
+            (fn_80081A90)(m->model);
+        }
+    }
+    if (lbl_804CB934->x84 != NULL) {
+        (fn_80081A90)(lbl_804CB934->x84);
+    }
+    if (lbl_804CB934->buf != NULL) {
+        FM_FREE(lbl_804CB934->buf);
+        lbl_804CB934->buf = NULL;
+    }
+    FM_FREE(lbl_804CB930->g);
+    lbl_804CB930->g = NULL;
+    lbl_804CB934 = NULL;
+}
+#pragma pop
 }
 extern "C" {
-/* FM_Alloc: pool-order helper, not needed in the TU */
+static inline void FM_Alloc(void* parent)
+{
+    lbl_804CB930 = (FMProc*)(fn_80081194)(lbl_803887F8, parent);
+    lbl_804CB930->g = (FMGlobal*)(fn_80078CCC)(0x4F0, lbl_8036C5E8 + 0x3CF /* "" */, 0);
+    lbl_804CB934 = lbl_804CB930->g;
+    memset(lbl_804CB934, 0, 0x4F0);
+}
 }
 extern "C" {
-/* FM_Create: pool-order helper, not needed in the TU */
+static inline void FM_Create(void* parent, u8 mode)
+{
+    FM_Alloc(parent);
+    lbl_804CB934->x14 = mode;
+    lbl_804CB928 = 0;
+}
 }
 extern "C" {
-void fn_8019F7CC(void* parent);
+#undef fn_8019F7CC
+#define fn_8019F7CC fn_8019F7CC__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F7CC(void* parent)
+{
+    (fn_80105EA0)(lbl_803EC180);
+    FM_Create(parent, 0);
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F85C(void* parent);
+#undef fn_8019F85C
+#define fn_8019F85C fn_8019F85C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F85C(void* parent)
+{
+    if (lbl_804CB700 & 0x10) {
+        FM_Create(parent, 3);
+    } else if ((fn_802450BC)((fn_8024BC94)())) {
+        FM_Create(parent, 1);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F964(void* parent);
+#undef fn_8019F964
+#define fn_8019F964 fn_8019F964__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F964(void* parent)
+{
+    if ((fn_802450BC)((fn_8024BC94)())) {
+        FM_Create(parent, 2);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019F9FC(void* parent);
+#undef fn_8019F9FC
+#define fn_8019F9FC fn_8019F9FC__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019F9FC(void* parent)
+{
+    SoundChan* c;
+    FM_Alloc(parent);
+    lbl_804CB934->x14 = 5;
+    c = (fn_8024F3FC)(3);
+    if (c != NULL && c->isPlaying()) {
+        c->fadeOut(500);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019FABC(void);
+#undef fn_8019FABC
+#define fn_8019FABC fn_8019FABC__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FABC(void)
+{
+    lbl_804CB928 = 0;
+}
+#pragma pop
 }
 extern "C" {
-void* fn_8019FAC8(void* p, int del);
+#undef fn_8019FAC8
+#define fn_8019FAC8 fn_8019FAC8__tu_inl
+#pragma push
+#pragma force_active off
+static void* fn_8019FAC8(void* p, int del)
+{
+    if (p != NULL && del > 0) {
+        (fn_80079210)(p);
+    }
+    return p;
+}
+#pragma pop
 }
 extern "C" {
-int fn_8019FB08(void);
+#undef fn_8019FB08
+#define fn_8019FB08 fn_8019FB08__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_8019FB08(void)
+{
+    return lbl_804CBFCC;
+}
+#pragma pop
 }
 extern "C" {
-/* Bits_Test: pool-order helper, not needed in the TU */
+static inline BOOL Bits_Test(u32* p, u32 n)
+{
+    while (n >= 32) {
+        n -= 32;
+        p++;
+    }
+    return (*p & (1 << n)) != 0;
+}
 }
 extern "C" {
-BOOL fn_8019FB10(u8* obj, u32 n);
+#undef fn_8019FB10
+#define fn_8019FB10 fn_8019FB10__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_8019FB10(u8* obj, u32 n)
+{
+    return Bits_Test((u32*)(obj + 0x20), n);
+}
+#pragma pop
 }
 extern "C" {
-u8 fn_8019FBA4(u8* obj);
+#undef fn_8019FBA4
+#define fn_8019FBA4 fn_8019FBA4__tu_inl
+#pragma push
+#pragma force_active off
+static u8 fn_8019FBA4(u8* obj)
+{
+    return obj[0x36];
+}
+#pragma pop
 }
 extern "C" {
-BOOL fn_8019FBAC(u8* obj, u32 n);
+#undef fn_8019FBAC
+#define fn_8019FBAC fn_8019FBAC__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_8019FBAC(u8* obj, u32 n)
+{
+    return Bits_Test((u32*)(obj + 0x40), n);
+}
+#pragma pop
 }
 extern "C" {
-u8 fn_8019FC40(u8* obj);
+#undef fn_8019FC40
+#define fn_8019FC40 fn_8019FC40__tu_inl
+#pragma push
+#pragma force_active off
+static u8 fn_8019FC40(u8* obj)
+{
+    return obj[0x34];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_8019FC48(u8* obj);
+#undef fn_8019FC48
+#define fn_8019FC48 fn_8019FC48__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_8019FC48(u8* obj)
+{
+    u32 f = *(u32*)(obj + 0x20);
+    u32 r = f & 1;
+    if (!r) {
+        r = (f >> 1) & 1;
+    }
+    if (!r) {
+        r = (f >> 2) & 1;
+    }
+    if (!r) {
+        r = (f >> 3) & 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
-s8 fn_8019FC74(u8* sys);
+#undef fn_8019FC74
+#define fn_8019FC74 fn_8019FC74__tu_inl
+#pragma push
+#pragma force_active off
+static s8 fn_8019FC74(u8* sys)
+{
+    return sys[0x1BC9];
+}
+#pragma pop
 }
 extern "C" {
-void* fn_8019FC80(u8* obj);
+#undef fn_8019FC80
+#define fn_8019FC80 fn_8019FC80__tu_inl
+#pragma push
+#pragma force_active off
+static void* fn_8019FC80(u8* obj)
+{
+    return obj + 0x44;
+}
+#pragma pop
 }
 extern "C" {
-/* Bits_Set: pool-order helper, not needed in the TU */
+static inline void Bits_Set(u32* p, u32 n)
+{
+    while (n >= 32) {
+        n -= 32;
+        p++;
+    }
+    *p |= 1 << n;
+}
 }
 extern "C" {
-void fn_8019FC88(u8* obj, u32 n);
+#undef fn_8019FC88
+#define fn_8019FC88 fn_8019FC88__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FC88(u8* obj, u32 n)
+{
+    Bits_Set((u32*)(obj + 0x40), n);
+}
+#pragma pop
 }
 extern "C" {
-s16 fn_8019FD14(void);
+#undef fn_8019FD14
+#define fn_8019FD14 fn_8019FD14__tu_inl
+#pragma push
+#pragma force_active off
+static s16 fn_8019FD14(void)
+{
+    return lbl_804CC0CC;
+}
+#pragma pop
 }
 extern "C" {
-int fn_8019FDA0(void);
+#undef fn_8019FDA0
+#define fn_8019FDA0 fn_8019FDA0__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_8019FDA0(void)
+{
+    return 0;
+}
+#pragma pop
 }
 extern "C" {
-u8 fn_8019FDA8(u8* obj);
+#undef fn_8019FDA8
+#define fn_8019FDA8 fn_8019FDA8__tu_inl
+#pragma push
+#pragma force_active off
+static u8 fn_8019FDA8(u8* obj)
+{
+    return obj[0x11];
+}
+#pragma pop
 }
 extern "C" {
-u8 fn_8019FDB0(u8* obj);
+#undef fn_8019FDB0
+#define fn_8019FDB0 fn_8019FDB0__tu_inl
+#pragma push
+#pragma force_active off
+static u8 fn_8019FDB0(u8* obj)
+{
+    return obj[0x9F];
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019FDB8(u8* obj, u8 v);
+#undef fn_8019FDB8
+#define fn_8019FDB8 fn_8019FDB8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FDB8(u8* obj, u8 v)
+{
+    obj[0x9F] = v;
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019FDC0(void);
+#undef fn_8019FDC0
+#define fn_8019FDC0 fn_8019FDC0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FDC0(void)
+{
+    (fn_800D433C)((fn_801D09F0)() ? lbl_8036C9C4 : lbl_8036C9C4 + 0x1A);
+    (fn_802512C4)(2000.0f);
+}
+#pragma pop
 }
 extern "C" {
-/* GameOverRID: pool-order helper, not needed in the TU */
+static inline const char* GameOverRID(void)
+{
+    return (fn_801D09F0)() ? lbl_8036C9C4 : lbl_8036C9C4 + 0x1A;
+}
 }
 extern "C" {
-void fn_8019FE04(void);
+#undef fn_8019FE04
+#define fn_8019FE04 fn_8019FE04__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FE04(void)
+{
+    (fn_802512C4)(0.0f);
+    (fn_80251838)(0.0f, 0, lbl_8036C9C4 + 0x2D /* "BGM_GAMEOVER1" */);
+    (fn_800D4188)(GameOverRID(), 0);
+    (fn_8018569C)();
+    (fn_80192FC8)();
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019FE6C(void* p);
+#undef fn_8019FE6C
+#define fn_8019FE6C fn_8019FE6C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FE6C(void* p)
+{
+    if (lbl_804CB5B8->getHeld() & 0xC00) {
+        (fn_80083B78)(p);
+        (fn_80252984)(2000.0f);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_8019FEC0(void);
+#undef fn_8019FEC0
+#define fn_8019FEC0 fn_8019FEC0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_8019FEC0(void)
+{
+    (fn_800D42A0)(GameOverRID());
+}
+#pragma pop
 }
 extern "C" {
-void* fn_8019FEFC(void* parent);
+#undef fn_8019FEFC
+#define fn_8019FEFC fn_8019FEFC__tu_inl
+#pragma push
+#pragma force_active off
+static void* fn_8019FEFC(void* parent)
+{
+    return (fn_80081194)(lbl_80388A10, parent);
+}
+#pragma pop
 }
 extern "C" {
 void fn_8019FFD4(void* arg)
@@ -2339,7 +2840,50 @@ asm void fn_8019FFE4(void) {
 /* ---- fn_801A1A80 from src/game/rF_8017F400/fn_801A1A80.cpp */
 namespace tu_f1 {
 #pragma push
+#undef fn_8019F0F4
+#undef fn_8019F0FC
+#undef fn_8019F1E8
+#undef fn_8019F234
+#undef fn_8019F260
+#undef fn_8019F288
+#undef fn_8019F2E0
+#undef fn_8019F2E8
+#undef fn_8019F2F0
+#undef fn_8019F2F8
+#undef fn_8019F334
+#undef fn_8019F35C
+#undef fn_8019F368
+#undef fn_8019F370
+#undef fn_8019F39C
+#undef fn_8019F50C
+#undef fn_8019F534
 #undef FM_FREE
+#undef fn_8019F6D8
+#undef fn_8019F7CC
+#undef fn_8019F85C
+#undef fn_8019F964
+#undef fn_8019F9FC
+#undef fn_8019FABC
+#undef fn_8019FAC8
+#undef fn_8019FB08
+#undef fn_8019FB10
+#undef fn_8019FBA4
+#undef fn_8019FBAC
+#undef fn_8019FC40
+#undef fn_8019FC48
+#undef fn_8019FC74
+#undef fn_8019FC80
+#undef fn_8019FC88
+#undef fn_8019FD14
+#undef fn_8019FDA0
+#undef fn_8019FDA8
+#undef fn_8019FDB0
+#undef fn_8019FDB8
+#undef fn_8019FDC0
+#undef fn_8019FE04
+#undef fn_8019FE6C
+#undef fn_8019FEC0
+#undef fn_8019FEFC
 #pragma auto_inline off
 extern "C" {
 /* help window (lbl_8041EB20, 0x124 bytes used) */

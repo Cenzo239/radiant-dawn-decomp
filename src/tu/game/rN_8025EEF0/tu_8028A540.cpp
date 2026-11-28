@@ -1378,7 +1378,7 @@ asm void fn_8028B2E0(void) {
     opword 0xC082C110 /* 8028B458  lfs f4, lbl_804D0B70@sda21(r0) */
     opword 0xC0A2C114 /* 8028B45C  lfs f5, lbl_804D0B74@sda21(r0) */
     opword 0xC0C2C118 /* 8028B460  lfs f6, lbl_804D0B78@sda21(r0) */
-    opword 0x4807CC2D /* 8028B464  bl fn_80308090 */
+    opword 0x4807CC2D /* 8028B464  bl GXSetViewport */
     opword 0xC022C108 /* 8028B468  lfs f1, lbl_804D0B68@sda21(r0) */
     opword 0x38610060 /* 8028B46C  addi r3, r1, 0x60 */
     opword 0xC042C110 /* 8028B470  lfs f2, lbl_804D0B70@sda21(r0) */

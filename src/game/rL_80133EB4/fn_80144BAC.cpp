@@ -1,4 +1,5 @@
-/* fn_80144BAC (round 18): other by one instruction (72 of 73). The psq_l/GQR5 code is ordinary C with asm inlines; the original keeps a third stack store (stfs f6,0x10(r1)) of the z velocity that is removed as dead here. */
+/* fn_80144BAC (round m29): exact. The original keeps the dead stack store of the raw z velocity (stfs f6,0x10(r1));
+ * the x/y raw stores survive because the next asm block is a barrier, the z store only survives as a volatile store. */
 /* Weather particle step: add the quantized velocity (s16 with 8 fraction bits, read through GQR5)
  * plus wind to the position and fade the alpha in over the first fifth of the life and out over
  * the rest. Names guessed. */
@@ -23,7 +24,7 @@ extern "C" int fn_80144BAC(Part* p, Vec* wind, int a) {
     SetGQR5(0x08070807);
     d.x = LD5(&p->vel[0]);
     d.y = LD5(&p->vel[1]);
-    d.z = LD5(&p->vel[2]);
+    *(volatile f32*)&d.z = LD5(&p->vel[2]);
     d.x += wind->x;
     d.y += wind->y;
     d.z += wind->z;

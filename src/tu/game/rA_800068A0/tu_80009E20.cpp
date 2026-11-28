@@ -75,10 +75,57 @@ static inline GKeySet* GKeyTable_Get(GKeyTable* t, s32 i) {
     }
     return (GKeySet*)((u8*)t + t->offsets[i]);
 }
- 
-GKeySet* fn_80009CD0(GAnim* an, s32 frame);
- 
-s32 fn_80009D60(GAnim* an, u16 id, GKeySet** out);
+#undef fn_80009CD0
+#define fn_80009CD0 fn_80009CD0__tu_inl
+#pragma push
+#pragma force_active off
+static /* GAnim_FindKeySetByFrame */
+GKeySet* fn_80009CD0(GAnim* an, s32 frame) {
+    GKeyTable* t = (GKeyTable*)GAnim_FindChunk(an, 5);
+    s32 i;
+    if (t == NULL) {
+        return NULL;
+    }
+    for (i = 0; i < t->count; i++) {
+        GKeySet* ks = GKeyTable_Get(t, i);
+        if (ks->frame == frame) {
+            return ks;
+        }
+    }
+    return NULL;
+}
+#pragma pop
+#undef fn_80009D60
+#define fn_80009D60 fn_80009D60__tu_inl
+#pragma push
+#pragma force_active off
+static /* GAnim_GetKeySetsWithKey */
+s32 fn_80009D60(GAnim* an, u16 id, GKeySet** out) {
+    GKeyTable* t = (GKeyTable*)GAnim_FindChunk(an, 5);
+    s32 n;
+    s32 i;
+    s32 j;
+    if (t == NULL) {
+        return 0;
+    }
+    n = 0;
+    for (i = 0; i < t->count; i++) {
+        GKeySet* ks = GKeyTable_Get(t, i);
+        GKey* k = ks->keys;
+        for (j = 0; j < ks->count; j++, k++) {
+            if (k->id == id) {
+                *out++ = ks;
+                n++;
+                break;
+            }
+        }
+    }
+    return n;
+}
+#pragma pop
+/* lbl_80360B08: named by the C code, defined at its first user */
+__declspec(section ".rodata") char lbl_80360B08[152] = {71, 65, 110, 105, 109, 46, 99, 0, 71, 65, 110, 105, 109, 71, 101, 116, 70, 108, 97, 103, 76, 105, 115, 116, 66, 121, 65, 108, 108, 40, 41, 58, -109, 111, -104, 94, -125, 116, -125, -119, -125, 79, -126, -86, -125, 73, -127, 91, -125, 111, -127, 91, 0, 71, 65, 110, 105, 109, 67, 111, 109, 98, 70, 108, 97, 103, 68, 97, 116, 97, 40, 41, 58, -109, 111, -104, 94, -125, 116, -125, -119, -125, 79, -126, -86, -125, 73, -127, 91, -125, 111, -127, 91, 0, 71, 65, 78, 73, 77, 95, 70, 76, 65, 71, 95, 68, 73, 82, 69, 67, 84, -125, 65, -125, 106, -125, -127, -126, -55, -126, -51, -106, -94, -111, -50, -119, -98, 0, -125, 117, -125, -116, -125, -109, -125, 104, -112, -108, -125, 73, -127, 91, -125, 111, -127, 91, 0, 0, 0, 0, 0, 0};
+
 /* GAnimGetFlagListByAll */
 s32 fn_80009E20(GAnim* an, GKeySet** out) {
     GKeyTable* t = (GKeyTable*)GAnim_FindChunk(an, 5);
@@ -237,6 +284,8 @@ s32 fn_8000A168(GAnim* an, u16 id, u16* out) {
 /* ---- fn_8000A22C from src/game/rA_800068A0/fn_8000A22C.cpp */
 namespace tu_f1 {
 #pragma push
+#undef fn_80009CD0
+#undef fn_80009D60
 /* Collects the key events between two frames from the type 5 chunk, padding the list with 0xFFFF. Returns the event count. */
 typedef struct AChunk { u32 type; void* data; struct AChunk* next; } AChunk;
 typedef struct AList { AChunk* head; } AList;
@@ -2238,6 +2287,10 @@ static inline ASet* findSet(AList* an) {
     return 0;
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8000BF68(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 9.999999747378752e-05f; tu_f = 1.0f; tu_f = -1.0f; } }
+#pragma pop
 extern "C" {
 int fn_8000BF68(GAct* a, GCam* cam) {
 /*P*/
@@ -2486,6 +2539,10 @@ static inline f32 clamp255(f32 x) {
     return x;
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8000C3C4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 5.0f; tu_f = 51.0f; tu_f = 255.0f; } }
+#pragma pop
 extern "C" {
 int fn_8000C3C4(GAct* a, GLSet* set2) {
 /*P*/
