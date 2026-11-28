@@ -154,6 +154,11 @@ static inline void Mk(ChrE* c, int i, int s, const char* col, Eff*& x) {
         if (fn_800A7460(c->data, STR(0x1A1))) ((Eff5*)x)->m46 |= 0x20;
     }
 }
+/* The original keeps these names as const arrays in .sdata2 (lbl_804CD424..34); string
+   literals would go to .sdata. */
+static const char sRHand[] = "r_hand";
+static const char sLHand[] = "l_hand";
+static const char sArrow[] = "arrow";
 void fn_800B4744(ChrE* c, int s, int a) {
 /*P*/
 int z9;
@@ -186,7 +191,7 @@ ChrE* q1;
 int s2;
 int o5;
 /*E*/
-    const char* t[3] = { "r_hand", "l_hand", "arrow" };
+    const char* t[3] = { sRHand, sLHand, sArrow };
     CUR(c);
     if (x != NULL) {
         switch (fn_800C09E0(x, -1)) {

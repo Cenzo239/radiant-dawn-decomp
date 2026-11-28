@@ -531,6 +531,15 @@ void fn_800D7E74(void* p) {
 
 void fn_800D7EB8(int a) { fn_801484B4(a); }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* lbl_80384030: class of the option process (name lbl_803665B0, fn_800D7E74,
+ * fn_800D7EB8), at its place in the TU's .data (before fn_800D987C's jump
+ * table). As bytes (the build links at the original addresses), since every file
+ * declares it as u8[]: {0x2003, lbl_803665B0, 0x2005, fn_800D7E74, 0x100A,
+ * 0x200F, fn_800D7EB8, 0x100A, 0}. */
+u8 lbl_80384030[0x24] = {0x00, 0x00, 0x20, 0x03, 0x80, 0x36, 0x65, 0xB0, 0x00, 0x00, 0x20, 0x05, 0x80, 0x0D, 0x7E, 0x74, 0x00, 0x00, 0x10, 0x0A, 0x00, 0x00, 0x20, 0x0F, 0x80, 0x0D, 0x7E, 0xB8, 0x00, 0x00, 0x10, 0x0A, 0x00, 0x00, 0x00, 0x00};
+#endif
+
 static inline void* Parent30() {
     void* q = fn_800A237C();
     if (q == 0) {

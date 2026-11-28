@@ -1,7 +1,5 @@
 #include "game/rB_8002E1C4/types.h"
 
-extern const f32 lbl_804CCD24; /* -1.0f */
-extern const f32 lbl_804CCD28; /* 1.0f */
 extern void* lbl_804CB58C;     /* UI texture archive */
 
 typedef struct TexObj { u8 data[0x20]; } TexObj;
@@ -30,7 +28,7 @@ void fn_80032A34(int kind, int x, int y)
     case 4: id = 0x33; break;
     }
     if (id < 0) return;
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     fn_80006A64(lbl_804CB58C, &t.tex, id);
     t.w = fn_80305DF8(&t.tex);
     t.h = fn_80305E0C(&t.tex);
@@ -40,5 +38,5 @@ void fn_80032A34(int kind, int x, int y)
     fn_800800D4(1);
     fn_80080388(x + 0xd8, y + ((0x1c - t.h) >> 1), t.w, t.h);
     fn_80080308();
-    fn_8006E030(lbl_804CCD28);
+    fn_8006E030((1.0f));
 }

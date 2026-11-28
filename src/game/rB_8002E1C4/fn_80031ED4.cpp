@@ -2,9 +2,6 @@
 
 /* Frame and stat-line drawing used by the help windows. */
 extern const char lbl_80361390[0x200];
-extern const f32 lbl_804CCCF4; /* 0.0f */
-extern const f32 lbl_804CCD24; /* -1.0f */
-extern const f32 lbl_804CCD28; /* 1.0f */
 extern void* lbl_804CB58C;
 typedef struct TexObj { u8 data[0x20]; } TexObj;
 typedef struct Tex { TexObj tex; u16 w; u16 h; } Tex;
@@ -28,7 +25,26 @@ int fn_800CB0FC(f32 a, int b);
 int fn_800CA3DC(const char* s, int n, f32 a);
 void fn_800CB3A8(f32 a, f32 b, s16 x, s16 y, int c, int d, int e, const char* fmt, ...);
 
-static inline void setc(int a) {
+/* Five copies of one inline helper: the original has a separate 3-byte
+ * initializer template for each use (lbl_804CCD10..lbl_804CCD20); one
+ * shared inline function makes a single template. */
+static inline void setc1(int a) {
+    GXColor c = {0xff, 0xff, 0xff, a};
+    fn_80080508(c);
+}
+static inline void setc2(int a) {
+    GXColor c = {0xff, 0xff, 0xff, a};
+    fn_80080508(c);
+}
+static inline void setc3(int a) {
+    GXColor c = {0xff, 0xff, 0xff, a};
+    fn_80080508(c);
+}
+static inline void setc4(int a) {
+    GXColor c = {0xff, 0xff, 0xff, a};
+    fn_80080508(c);
+}
+static inline void setc5(int a) {
     GXColor c = {0xff, 0xff, 0xff, a};
     fn_80080508(c);
 }
@@ -39,24 +55,24 @@ void fn_80031ED4(int x, int y, int w, int h) {
     fn_8007E174(0, 0x12);
     fn_8007E164();
     fn_800800D4(4);
-    fn_80080388(x, y, w, lbl_804CCCF4);
-    setc(a);
+    fn_80080388(x, y, w, (0.0f));
+    setc1(a);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x + w, y, lbl_804CCCF4, h);
-    setc(a);
+    fn_80080388(x + w, y, (0.0f), h);
+    setc2(a);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x, y + h, w, lbl_804CCCF4);
-    setc(a);
+    fn_80080388(x, y + h, w, (0.0f));
+    setc3(a);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x, y, lbl_804CCCF4, h);
-    setc(a);
+    fn_80080388(x, y, (0.0f), h);
+    setc4(a);
     fn_80080308();
     fn_800800D4(1);
     fn_80080388(x, y, w - 1, h - 1);
-    { int a2 = 0x19; setc(a2); }
+    { int a2 = 0x19; setc5(a2); }
     fn_80080308();
 }
 
@@ -66,9 +82,9 @@ void fn_800327D8(int kind, int x, int y, int frame) {
     const char* s;
     Tex t;
     if (frame) fn_80031ED4(x + 0x16, y - 4, 0xde, 0x20);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     fn_80074EB4(x + 0x1e, y + 0x12, 0xcc, 0xa0);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     switch (kind) {
     case 0: id = 0x30; col = 0xa; s = fn_800D0864(lbl_80361390 + 0x146); break;
     case 1: id = 0x31; col = 0xa; s = fn_800D0864(lbl_80361390 + 0x152); break;
@@ -89,8 +105,8 @@ void fn_800327D8(int kind, int x, int y, int frame) {
     }
     fn_8006E068();
     {
-    y = (s16)(y + ((0x1c - fn_800CB0FC(lbl_804CCD28, -1)) >> 1));
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + ((0x108 - fn_800CA3DC(s, -1, lbl_804CCD28)) >> 1), y, col, 1, 0, s);
+    y = (s16)(y + ((0x1c - fn_800CB0FC((1.0f), -1)) >> 1));
+    fn_800CB3A8((1.0f), (0.0f), x + ((0x108 - fn_800CA3DC(s, -1, (1.0f))) >> 1), y, col, 1, 0, s);
     }
 }
 }

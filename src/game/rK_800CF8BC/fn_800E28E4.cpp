@@ -4,10 +4,11 @@
 #include "game/rK_800CF8BC/types.h"
 
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 
 /* Sets the string pool at lbl_80366F40 in its original order. */
-const char* sPool[16];
-void poolOrder() {
+/* (the table is a parameter: a global one would be an unreferenced .bss object in the build) */
+void poolOrder(const char** sPool) {
     sPool[0] = "%s%s.cmp";
     sPool[1] = "yme/";
     sPool[2] = "%s%s.gs";
@@ -149,7 +150,7 @@ struct KeyList {
 
 extern char lbl_803842E8[];
 extern char lbl_803842F4[];
-extern u8 lbl_80384218[];
+extern void* lbl_80384218[]; /* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
 extern u8 lbl_80384278[];
 extern u8 lbl_803842C8[];
@@ -452,7 +453,6 @@ static inline int kInl(ModelProc* p, int key) {
 int fn_800E46C4(ModelProc* p, int key);
 
 
-extern Colr lbl_804CD8F8;
 static inline void setCol(ModelData* d, Colr c) {
     d->col.r = c.r;
     d->col.g = c.g;
@@ -495,7 +495,8 @@ void fn_800E4B20(ModelProc* p, int n);
 
 #pragma use_lmw_stmw off
 
-extern f32 lbl_804CD91C;
+typedef f32 f32_var; /* see fn_800E1E00.cpp: not a literal (fneg at run time) */
+extern f32_var lbl_804CD91C;
 void fn_800E4C14(ModelProc* p);
 
 void fn_800E515C(ModelProc* p);

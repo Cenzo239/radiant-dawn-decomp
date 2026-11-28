@@ -41,7 +41,6 @@ extern u32 lbl_804CB700;
 extern u8 lbl_804CA4AC;
 extern u8 lbl_804CB838;
 extern u8 lbl_804CB73C, lbl_804CB73D, lbl_804CB73E, lbl_804CB73F, lbl_804CB740;
-extern C4 lbl_804CD880;
 int fn_8013B9CC();
 MM* fn_8013B9A8();
 void fn_80137988(MM*, int);
@@ -97,7 +96,7 @@ static inline void body(O* o) {
         for (i2 = 1; i2 <= 0xFE; i2++) {
             u2 = unitAt(i2);
             if (u2->ec && m2[u2->f4->kind]) {
-                fn_800F3EB0(u2, lbl_804CD880);
+                { C4 c0 = {0x80, 0x80, 0x80, 0xFF}; fn_800F3EB0(u2, c0); } /* template lbl_804CD880 */
             }
         }
     }

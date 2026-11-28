@@ -111,14 +111,18 @@ extern void fn_80312444(void*, void*);
 extern u32 fn_80089ED0(void);
 extern void fn_80083B78(void*);
 extern f32 fn_8001EF30(f32, f32, f32, f32);
+/* Named literals: the build copies fn_8013BEE4 into the TU of the functions
+ * below (inline copy); fresh literals there would shift that unit's pool. */
+extern const f32 lbl_804CDEF8; /* 6.2831855f */
+extern const f32 lbl_804CDEFC; /* 0.017453292f */
 void fn_8013BEE4(Quake* q) {
     u8 m0[0x30];
     u8 m1[0x30];
     Vec v = lbl_803696C0;
     q->x3c++;
-    f32 s = fn_80295940(fn_8001EF30(0.0f, 6.2831855f, q->x38, q->x3c));
+    f32 s = fn_80295940(fn_8001EF30(0.0f, lbl_804CDEF8, q->x38, q->x3c));
     fn_803134A8(s * q->x40, &v, &v);
-    fn_80312654(m0, 0x7A, 0.017453292f * q->x34);
+    fn_80312654(m0, 0x7A, lbl_804CDEFC * q->x34);
     fn_80312DB4(m0, &v, &v);
     fn_80312444(fn_8000FB88(), m1);
     fn_80312DB4(m1, &v, &v);

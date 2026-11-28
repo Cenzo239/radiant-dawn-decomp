@@ -1,9 +1,7 @@
 #include "game/rB_8002E1C4/types.h"
 
 /* translucent panel with a light border */
-extern const f32 lbl_804CCCF4; /* 0.0f */
 struct GXColor { u8 r, g, b, a; };
-extern GXColor lbl_804CCD38; /* {0, 0, 0, 0x66} */
 extern "C" {
 void fn_8007E154(void);
 void fn_8007E174(void* tex, int a);
@@ -19,7 +17,7 @@ static inline void set_c(GXColor c) { fn_80080508(c); }
 static inline void assignC(GXColor& d, GXColor c) { d = c; }
 void fn_80032560(int x, int y) {
     Col2 t;
-    assignC(t.a, lbl_804CCD38);
+    { GXColor c0 = {0, 0, 0, 0x66}; assignC(t.a, c0); } /* template lbl_804CCD38 */
 
     int w;
     int h;
@@ -33,19 +31,19 @@ void fn_80032560(int x, int y) {
     fn_80080508(t.a);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x, y, w, lbl_804CCCF4);
+    fn_80080388(x, y, w, (0.0f));
     fn_800804D4(0xff, 0xff, 0xff, 0x33);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x, y + 0x40, w, lbl_804CCCF4);
+    fn_80080388(x, y + 0x40, w, (0.0f));
     fn_800804D4(0xff, 0xff, 0xff, 0x33);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x, y, lbl_804CCCF4, h);
+    fn_80080388(x, y, (0.0f), h);
     fn_800804D4(0xff, 0xff, 0xff, 0x33);
     fn_80080308();
     fn_800800D4(4);
-    fn_80080388(x + 0xdf, y, lbl_804CCCF4, h);
+    fn_80080388(x + 0xdf, y, (0.0f), h);
     fn_800804D4(0xff, 0xff, 0xff, 0x33);
     fn_80080308();
 }

@@ -178,10 +178,6 @@ static inline int Score(Unit* u, AiBest* c, int& ha) {
     return s;
 }
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_80155D2C(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 10.0f; tu_f = 0.03125f; tu_d = tu_i; } }
-#pragma pop
 extern "C" {
 int fn_80155D2C(Unit* u, AiBest* c, TF* f) {
     

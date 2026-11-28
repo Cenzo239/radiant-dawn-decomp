@@ -187,6 +187,15 @@ def c_bytes(r):
 
 def run(u, ok_files):
     r = run_main(u, ok_files)
+    if ASM["on"] and ASM["v2"] and not r["ok"]:
+        # variant v2 (named literals rewritten, literal order, named data defined) was only tried
+        # in shrink(), i.e. on units that already place: a unit whose repair loop never places
+        # (its pool is out of order without v2) runs the loop again with it
+        v2 = variant_v2(u, ok_files)
+        if v2["lit_rw"] or v2["def_data"]:
+            r2 = run_main(u, ok_files, v2=v2)
+            if r2["ok"]:
+                r = r2
     if ASM["on"] and ASM["shrink"] and r["ok"] and r.get("asm"):
         r = shrink(u, ok_files, r)
     if ASM["on"] and r.get("fallback") != "previous selection":
@@ -316,6 +325,26 @@ def shrink(u, ok_files, r):
                     break
                 base.clear()
                 base.update(old)
+    if ASM["v2"] and force:
+        # everything back at once, under each v2 combination on a clean base: the parts kept
+        # above (order/def for the placed asm list) can block the give-back of every file one
+        # by one, while the unit places all in C with fewer of them (unit 0x80030F28: rw alone)
+        v2 = variant_v2(u, ok_files)
+        keep = dict(base)
+        for parts in ((), ("rw",), ("rw", "def"), ("rw", "order"), ("rw", "order", "def"), ("order",), ("def",)):
+            if "rw" in parts and not v2["lit_rw"] or "def" in parts and not v2["def_data"]:
+                continue
+            base.clear()
+            base.update(keep)
+            base["lit_rw"] = v2["lit_rw"] if "rw" in parts else r.get("lit_rw", ())
+            base["lit_order"] = "order" in parts
+            base["def_data"] = list(v2["def_data"]) if "def" in parts else []   # attempt() adds what the C names
+            if attempt(set(force)):
+                force = set()
+                break
+        else:
+            base.clear()
+            base.update(keep)
     files = {}
     for f in sorted(force, key=lambda f: S[f].addr):
         files.setdefault(ok_files[f][0], set()).add(f)

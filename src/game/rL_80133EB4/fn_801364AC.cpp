@@ -15,7 +15,6 @@ extern Lit2* fn_80010E38(Li*, int);
 extern void fn_800110F4(Li*, Mtx*);
 extern void fn_80010C38(Li*, Li*);
 
-extern Color lbl_804CDE88;
 static inline void SetL(Li* l, Color c) { l->c = c; }
 static inline void SetD(Lit2* r, Color c) { r->c = c; }
 static inline Vec Dir() { Vec v; v.x = lbl_804CB840; v.y = lbl_804CB842; v.z = lbl_804CB844; return v; }
@@ -43,6 +42,6 @@ void fn_801364AC(MM* mm) {
         if (fn_80010BB0(2)) fn_80010C38(fn_80010BB0(1), fn_80010BB0(2));
     }
     l = fn_80010BB0(3);
-    if (l) { Color w = lbl_804CDE88; l->c = w; }
+    if (l) { Color w = {0xFF, 0xFF, 0xFF, 0xFF}; /* template lbl_804CDE88 */ l->c = w; }
 }
 }

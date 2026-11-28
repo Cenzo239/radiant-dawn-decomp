@@ -2,7 +2,7 @@
 #if TARGET_PC
 FE10_PROTO unsigned char * fn_80044FD0(char *);
 #else
-M2C_UNK fn_80044FD0();
+u8* fn_80044FD0(void*); /* prototyped: read as C++ in the build's merged TU, `T f()` would become variadic (cr6 set) */
 #endif
 extern u8 lbl_803CA870[0x130];
 

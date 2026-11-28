@@ -3,9 +3,6 @@
 /* battle preview window drawing (no lmw/stmw in this part: uses _savegpr) */
 
 extern const char lbl_80361390[0x200];
-extern const f32 lbl_804CCCF4; /* 0.0f */
-extern const f32 lbl_804CCD24; /* -1.0f */
-extern const f32 lbl_804CCD28; /* 1.0f */
 
 struct VBase { u8 pad[0x44]; };
 struct VObj : VBase {
@@ -41,21 +38,21 @@ void fn_80032198(BUnit* p, int x, int y, int dhp, int showItems)
     if (hp > fn_801237EC(p)) hp = fn_801237EC(p);
     if (hp < 0) hp = 0;
     fn_80031ED4(x + 0x16, y - 4, 0xde, 0x20);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     fn_80074EB4(x + 0x1e, y + 0x12, 0xcc, 0xa0);
     fn_8006E068();
-    fn_8006E030(lbl_804CCD24);
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + 0x28, y, 9, 1, 0, lbl_80361390 + 0x11c, fn_800D0864(lbl_80361390 + 0x11f));
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + 0x78, y, 1, 1, 0, lbl_80361390 + 0x125, hp, fn_801237EC(p));
-    fn_8006E030(lbl_804CCD28);
+    fn_8006E030((-1.0f));
+    fn_800CB3A8((1.0f), (0.0f), x + 0x28, y, 9, 1, 0, lbl_80361390 + 0x11c, fn_800D0864(lbl_80361390 + 0x11f));
+    fn_800CB3A8((1.0f), (0.0f), x + 0x78, y, 1, 1, 0, lbl_80361390 + 0x125, hp, fn_801237EC(p));
+    fn_8006E030((1.0f));
     if (showItems) {
-        fn_8006E030(lbl_804CCD24);
+        fn_8006E030((-1.0f));
         for (i = 0; i < fn_80109174(&p->x110); i++) {
             ((VObj*)&lbl_803E7290)->draw(x + 0xd8, y, fn_801091E0(&p->x110, i));
         }
-        fn_8006E030(lbl_804CCD28);
+        fn_8006E030((1.0f));
     }
-    fn_8006E030(lbl_804CCD28);
+    fn_8006E030((1.0f));
 }
 
 }

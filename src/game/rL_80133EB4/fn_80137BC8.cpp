@@ -24,8 +24,16 @@ extern void fn_8031356C(Vec*, Vec*, Vec*);
 extern void fn_803134C4(Vec*, Vec*);
 extern f32 fn_8031354C(Vec*, Vec*);
 /* The six Vecs used by fn_80134F90 come first in this file's .rodata (real values). */
+/* lbl_80369450 / lbl_8036945C are named: fn_80133EB4 and fn_8013826C read them. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 static const Vec sF0 = {10000.0f, 10000.0f, 10000.0f};
 static const Vec sF1 = {-10000.0f, -10000.0f, -10000.0f};
+#else
+extern Vec lbl_80369450;
+extern Vec lbl_8036945C;
+__declspec(section ".rodata") Vec lbl_80369450 = {10000.0f, 10000.0f, 10000.0f};
+__declspec(section ".rodata") Vec lbl_8036945C = {-10000.0f, -10000.0f, -10000.0f};
+#endif
 static const Vec sF2 = {-0.25f, -0.25f, 0.0f};
 static const Vec sF3 = {0.25f, 0.25f, 0.0f};
 static const Vec sF4 = {-1.0f, -1.0f, 0.0f};
@@ -127,6 +135,10 @@ void fn_80137BC8(MM* mm) {
             }
         }
     }
+/* the body's macros end here (the build's merged TU keeps no text after the function) */
+#undef g
+#undef H
+#undef L
 }
 }
 

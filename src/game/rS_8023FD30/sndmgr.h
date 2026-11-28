@@ -1,6 +1,7 @@
 #ifndef RS_8023FD30_SNDMGR_H
 #define RS_8023FD30_SNDMGR_H
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/sndlit.h"
 
 /* The sound manager's state, written as the file statics the original seems to have used.
    CodeWarrior pools statics of one file behind a shared base register, which is what the
@@ -70,49 +71,99 @@ public:
 /* The block at lbl_8042E798 ("...bss.0" of every file including this header), in the
    original's order. The sChain... arrays are the compiler's destructor-chain records that
    fn_8025EBF0 (__sinit) registers; the byte arrays stand for library objects whose classes are
-   not declared here. */
-static SndLockRaw sMutexRaw;        /* +0x000 lbl_8042E798 */
+   not declared here.
+   The objects that start at a symbols.txt label are global and carry that label as their name,
+   so that a generated TU that also holds the files declaring them `extern` (audio.h, the
+   pools/faders of fn_8024F3FC.cpp, fn_8025095C.cpp, ...) defines each label once, and so that
+   fn_8024CCF8 (outside the link unit) finds lbl_8042E798. MWCC pools globals and statics of one
+   section alike (same code as all statics). lbl_8042E798 sits in a namespace because audio.h
+   declares it with its class type at global scope (MWCC accepts the other declaration there).
+   force_active: the whole block must stay in the object (MWLD keeps every symbol of an
+   object's .bss once code references "...bss.0", and drops unreferenced statics otherwise; the
+   statics only asm functions use would be dropped and shift the rest). */
+#pragma push
+#pragma force_active on
+namespace sndmgr_bss {
+extern "C" {
+SndLockRaw lbl_8042E798;            /* +0x000 sMutexRaw */
+}
+}
+#define sMutexRaw sndmgr_bss::lbl_8042E798
 static u32 sChain01C[3];            /* +0x01C */
 static u8 sHeap[0x54 - 0x28];       /* +0x028 */
 static u32 sChain054[3];            /* +0x054 */
 static u8 sMember60[0x88 - 0x60];   /* +0x060 passed to fn_802AB9E4 */
 static u32 sChain088[4];            /* +0x088 */
-static u8 sPad098[0xF0 - 0x98];     /* +0x098 */
+extern "C" {
+u8 lbl_8042E830[0xF0 - 0x98];       /* +0x098 sPad098 */
+}
+#define sPad098 lbl_8042E830
 static u32 sChain0F0[3];            /* +0x0F0 */
-static u8 sGroups[0x288 - 0xFC];    /* +0x0FC lbl_8042E894; size not 8-divisible or it aligns to 8 */
+extern "C" {
+u8 lbl_8042E894[0x288 - 0xFC];      /* +0x0FC sGroups; size not 8-divisible or it aligns to 8 */
+}
+#define sGroups lbl_8042E894
 static u32 sChain288[3];            /* +0x288 */
 static u8 sEffect[0x380 - 0x294];   /* +0x294 effect object (fields at +0x8, +0xC, +0xE0..) */
 static u32 sChain380[3];            /* +0x380 */
-static u8 sEffA[0x518 - 0x38C];     /* +0x38C */
+extern "C" {
+u8 lbl_8042EB24[0x518 - 0x38C];     /* +0x38C sEffA */
+}
+#define sEffA lbl_8042EB24
 static u32 sChain518[3];            /* +0x518 */
-static u8 sEffB[0x5F0 - 0x524];     /* +0x524 */
-static SndPlayer* sPoolA[4];        /* +0x5F0 lbl_8042ED88 */
-static SndPlayer* sPoolB[16];       /* +0x600 lbl_8042ED98 */
-static SndPlayer* sPoolC[16];       /* +0x640 lbl_8042EDD8 */
-static SndPlayer* sPoolD[4];        /* +0x680 lbl_8042EE18 */
+extern "C" {
+u8 lbl_8042ECBC[0x5F0 - 0x524];     /* +0x524 sEffB */
+SndPlayer* lbl_8042ED88[4];         /* +0x5F0 sPoolA */
+SndPlayer* lbl_8042ED98[16];        /* +0x600 sPoolB */
+SndPlayer* lbl_8042EDD8[16];        /* +0x640 sPoolC */
+SndPlayer* lbl_8042EE18[4];         /* +0x680 sPoolD */
+}
+#define sEffB lbl_8042ECBC
+#define sPoolA lbl_8042ED88
+#define sPoolB lbl_8042ED98
+#define sPoolC lbl_8042EDD8
+#define sPoolD lbl_8042EE18
 static SndFader sFaderDefault;      /* +0x690 */
 static SndFader sFader6A4;          /* +0x6A4 */
 static SndFader sFader6B8;          /* +0x6B8 */
 static SndFader sFader6CC;          /* +0x6CC */
-static SndFader sFader6E0;          /* +0x6E0 */
-static SndFader sFader6F4;          /* +0x6F4 */
-static SndFader sFader708;          /* +0x708 */
-static SndFader sFader71C;          /* +0x71C */
-static SndFader sFader730;          /* +0x730 */
-static SndFader sFader744;          /* +0x744 */
-static SndFader sChanA[8];          /* +0x758 lbl_8042EEF0 */
-static SndFader sChanB[8];          /* +0x7F8 lbl_8042EF90 */
-static SndFader sChanC[8];          /* +0x898 lbl_8042F030 */
-static SndFader sChanD[8];          /* +0x938 lbl_8042F0D0 */
-static SndFader sFader9D8;          /* +0x9D8 */
-static SndFader sFader9EC;          /* +0x9EC */
-static SndFader sFaderA00;          /* +0xA00 */
-static u8 sPadA14[0x1D30 - 0xA14];  /* +0xA14 thread and its stack */
+extern "C" {
+SndFader lbl_8042EE78;              /* +0x6E0 */
+SndFader lbl_8042EE8C;              /* +0x6F4 */
+SndFader lbl_8042EEA0;              /* +0x708 */
+SndFader lbl_8042EEB4;              /* +0x71C */
+SndFader lbl_8042EEC8;              /* +0x730 */
+SndFader lbl_8042EEDC;              /* +0x744 */
+SndFader lbl_8042EEF0[8];           /* +0x758 sChanA */
+SndFader lbl_8042EF90[8];           /* +0x7F8 sChanB */
+SndFader lbl_8042F030[8];           /* +0x898 sChanC */
+SndFader lbl_8042F0D0[8];           /* +0x938 sChanD */
+SndFader lbl_8042F170;              /* +0x9D8 */
+SndFader lbl_8042F184;              /* +0x9EC */
+SndFader lbl_8042F198;              /* +0xA00 */
+u8 lbl_8042F1B0[0x1D30 - 0xA18];    /* +0xA18 thread and its stack (8-aligned: +0xA14 is padding) */
+}
+#define sFader6E0 lbl_8042EE78
+#define sFader6F4 lbl_8042EE8C
+#define sFader708 lbl_8042EEA0
+#define sFader71C lbl_8042EEB4
+#define sFader730 lbl_8042EEC8
+#define sFader744 lbl_8042EEDC
+#define sChanA lbl_8042EEF0
+#define sChanB lbl_8042EF90
+#define sChanC lbl_8042F030
+#define sChanD lbl_8042F0D0
+#define sFader9D8 lbl_8042F170
+#define sFader9EC lbl_8042F184
+#define sFaderA00 lbl_8042F198
 static u8 sCmdQueue[0x1DB0 - 0x1D30]; /* +0x1D30 OSMessageQueue and its buffer */
-static SndLockRaw sCmdMutexRaw;     /* +0x1DB0 lbl_80430548 */
-static u32 sPad1DCC;                /* +0x1DCC */
-static SndCmd sCmds[24];            /* +0x1DD0 lbl_80430568 */
-static u8 sPad1F50[0x1000];
+extern "C" {
+SndLockRaw lbl_80430548;            /* +0x1DB0 sCmdMutexRaw */
+SndCmd lbl_80430568[24];            /* +0x1DD0 sCmds (8-aligned) */
+}
+#define sCmdMutexRaw lbl_80430548
+#define sCmds lbl_80430568
+#pragma pop
 #define sMutex (*(SndLockable*)&sMutexRaw)
 #define sCmdMutex (*(SndCmdLock*)&sCmdMutexRaw)
 

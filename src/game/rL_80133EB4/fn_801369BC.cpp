@@ -16,7 +16,6 @@ struct MM {
 };
 extern "C" {
 extern const char lbl_803694D4[];
-extern const u8 lbl_804CDE8F;
 extern int fn_80290DDC(char*, const char*, ...);
 #if TARGET_PC
 extern FE10_PROTO void * fn_80076F54(const char*);
@@ -38,7 +37,6 @@ static inline void SetM2(Obj* o, Color* c) { SetM1(o, c); }
 void fn_801369BC(MM* mm) {
     char path[0x40];
     u8* r;
-    Color k;
     fn_80290DDC(path, lbl_803694D4 + 0xD0, mm->name);
     if (fn_80076F54(path)) {
         r = fn_80077064(path);
@@ -71,10 +69,7 @@ void fn_801369BC(MM* mm) {
             u8 a = fn_80109A18(&r);
             u8 b = fn_80109A18(&r);
             u8 c = fn_80109A18(&r);
-            k.r = a;
-            k.a = lbl_804CDE8F;
-            k.g = b;
-            k.b = c;
+            Color k = {a, b, c, 0xFF}; /* template at 0x804CDE8C (lbl_804CDE8F = its 0xFF) */
             if (id) {
                 Obj* o = fn_8017C218((u8)(id - 1), mm->x10);
                 o->x30->x25 = v;

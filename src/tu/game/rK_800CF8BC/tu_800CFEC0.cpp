@@ -693,13 +693,6 @@ static inline BOOL Moved(MapSelProc* p) {
     return p->x != p->px || p->y != p->py;
 }
 }
-/* lbl_80366400: named by the C code, defined at its first user */
-extern "C" { __declspec(section ".rodata") char lbl_80366400[56] = {83, 70, 88, 95, 83, 89, 83, 95, 67, 85, 82, 83, 79, 82, 95, 77, 65, 80, 95, 77, 79, 86, 69, 49, 0, 83, 70, 88, 95, 83, 89, 83, 95, 67, 65, 78, 67, 69, 76, 49, 0, 83, 70, 88, 95, 83, 89, 83, 95, 77, 73, 83, 83, 49, 0, 0}; }
-
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_800CFEC0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.5f; tu_f = 0.0f; tu_d = tu_i; } }
-#pragma pop
 extern "C" {
 void fn_800CFEC0(Menu* m, MapSelProc* p) {
     if ((lbl_804CB5B8->v34() & 0xF) == 0) {
@@ -1503,10 +1496,6 @@ static inline TileEntry* First() {
 extern "C" {
 SelProc* fn_800D042C(Menu* m, void* parent);
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_800D0788(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = -64.0f; tu_f = 8.0f; tu_d = 1.3961158844848538e+17; } }
-#pragma pop
 extern "C" {
 void fn_800D0788(int* a, int* b, int* c, int* d) {
     int t;

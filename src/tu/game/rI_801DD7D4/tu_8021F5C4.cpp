@@ -1436,7 +1436,8 @@ namespace tu_f2 {
 #pragma auto_inline off
 #pragma push
 #pragma force_active off
-extern "C" { void tu_ord_fn_80220198(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; tu_d = 3.0517578125e-05; } }
+extern "C" { void tu_ord_fn_80220198(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; } }
+extern "C" { void tu_ord_fn_80220198_1(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = 3.0517578125e-05; } }
 #pragma pop
 extern "C" {
 void fn_80220198(SS* s) {

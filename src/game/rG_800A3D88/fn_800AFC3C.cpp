@@ -2,6 +2,15 @@
 
 // Particle-model pool for a weapon trail process.
 extern "C" {
+/* Bone names of fn_800B1120's table lbl_80382538 (.data). The original keeps them as const
+   arrays in this TU's .sdata2, after fn_800AF12C's literals (lbl_804CD3CC..lbl_804CD3F4);
+   defined here so the unit's pool has them in place. */
+extern const char lbl_804CD3CC[] = "lfoot";
+extern const char lbl_804CD3D4[] = "rfoot";
+extern const char lbl_804CD3DC[] = "lfoot2";
+extern const char lbl_804CD3E4[] = "rfoot2";
+extern const char lbl_804CD3EC[] = "tail";
+extern const char lbl_804CD3F4[] = "root";
 struct PNode { PNode* next; PNode* prev; u8 mdl[0xA4 - 8]; };
 struct Pool { PNode* items; PNode** free0; PNode** free; PNode* head; PNode* tail; int used; int n; };
 struct EvI;

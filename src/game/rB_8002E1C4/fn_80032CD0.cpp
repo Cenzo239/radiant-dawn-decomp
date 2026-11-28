@@ -1,7 +1,4 @@
 #include "game/rB_8002E1C4/helpwin.h"
-extern const f32 lbl_804CCD3C; /* 106.0f */
-extern const f32 lbl_804CCD40; /* 30.0f */
-extern const f32 lbl_804CCD34; /* 2.0f */
 extern void* lbl_804CB58C;
 typedef struct TexObj { u8 data[0x20]; } TexObj;
 typedef struct Tex { TexObj tex; u16 w; u16 h; } Tex;
@@ -21,9 +18,9 @@ void fn_80032CD0(BUnit* p, int x, int y, int v) {
     Tex t;
     if (v < 0) v = fn_801284C4(p);
     if (id) fn_80031ED4(x + 0x16, y - 4, 0xde, 0x20);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     fn_80074EB4(x + 0x1e, y + 0x12, 0xcc, 0xa0);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     {
     u16 f = (fn_8011B77C(p->x12c, lbl_804CA4EC) ? (WPers*)p->xf0 : ((WPers*)p->xf0)->x18)->xee;
     if (f & 0x40) id = 0x34;
@@ -40,7 +37,7 @@ void fn_80032CD0(BUnit* p, int x, int y, int v) {
     fn_80080388(x + 0x30, y + ((0x1c - t.h) >> 1), t.w, t.h);
     fn_80080308();
     fn_8006E068();
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + 0x58, y + ((0x1c - fn_800CB0FC(lbl_804CCD28, -1)) >> 1), 1, 1, 0, lbl_80361390 + 0x184, v);
+    fn_800CB3A8((1.0f), (0.0f), x + 0x58, y + ((0x1c - fn_800CB0FC((1.0f), -1)) >> 1), 1, 1, 0, lbl_80361390 + 0x184, v);
     { int r = fn_8011B77C(p->x12c, lbl_804CA4EC); int k = 0x38; if (r == 0) k = 0x37; fn_80006A64(lbl_804CB58C, &t.tex, k); }
     t.w = fn_80305DF8(&t.tex);
     t.h = fn_80305E0C(&t.tex);
@@ -48,13 +45,13 @@ void fn_80032CD0(BUnit* p, int x, int y, int v) {
     fn_8007E174(&t.tex, 0x10);
     fn_8007E164();
     {
-    int w = lbl_804CCD3C * (f32)v / lbl_804CCD40;
+    int w = (106.0f) * (f32)v / (30.0f);
     int h = 8;
     fn_800800D4(1);
     fn_80080388(x + 0x7c, y + 0xc, w, h);
     }
     fn_80080308();
-    fn_8006E030(lbl_804CCD34);
+    fn_8006E030((2.0f));
 }
 
 static inline void head(BUnit* p, int h) {
@@ -84,10 +81,10 @@ void fn_800346D0(BUnit* p, int v) {
     fn_8006E068();
     STAT(p, 0x1e, 0x50, 0);
     fn_80074EB4(0x1e, 0x7e, 0xcc, 0xa0);
-    fn_8006E030(lbl_804CCD24);
+    fn_8006E030((-1.0f));
     fn_8006E068();
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, 0x26, 0x6c, 9, 1, 0, fn_800D0864(lbl_80361390 + 0x1b0));
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, 0xa5, 0x6c, 1, 1, 0, lbl_80361390 + 0x1b7, v);
-    fn_8006E030(lbl_804CCD28);
+    fn_800CB3A8((1.0f), (0.0f), 0x26, 0x6c, 9, 1, 0, fn_800D0864(lbl_80361390 + 0x1b0));
+    fn_800CB3A8((1.0f), (0.0f), 0xa5, 0x6c, 1, 1, 0, lbl_80361390 + 0x1b7, v);
+    fn_8006E030((1.0f));
 }
 }

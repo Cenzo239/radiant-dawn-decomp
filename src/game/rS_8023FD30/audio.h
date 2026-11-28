@@ -1,6 +1,7 @@
 #ifndef RS_8023FD30_AUDIO_H
 #define RS_8023FD30_AUDIO_H
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/sndlit.h"
 
 /* Mutex-like object with virtual lock/unlock; the first member of the sound manager. */
 class SndMutex {

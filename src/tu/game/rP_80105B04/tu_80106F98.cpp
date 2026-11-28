@@ -182,7 +182,8 @@ namespace tu_f0 {
 #pragma push
 #pragma push
 #pragma force_active off
-extern "C" { void tu_ord_fn_801070A4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 6.2831854820251465f; tu_f = 100.0f; tu_d = tu_u; tu_d = tu_i; } }
+extern "C" { void tu_ord_fn_801070A4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 6.2831854820251465f; tu_f = 100.0f; tu_d = tu_u; } }
+extern "C" { void tu_ord_fn_801070A4_1(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; } }
 #pragma pop
 extern "C" {
 f32 fn_801070A4(BioUnit* u) {

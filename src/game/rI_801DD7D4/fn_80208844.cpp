@@ -442,19 +442,23 @@ SDTOR(fn_80210808)
 typedef struct Un { u8 pad[0xec]; int xec; u8 p0[4]; struct { u8 pad[8]; u8 x8; }* xf4; u8 pad2[0x3f0 - 0xf8]; } Un;
 extern Un* lbl_804CB810;
 extern int lbl_804CAA08[1];
-extern u8 lbl_804CAA14[3];
+extern u8 lbl_804CAA10[3]; /* {0, 5, 0xff} for the second screen */
+extern u8 lbl_804CAA14[3]; /* {0, 5, 0xff} for the first */
+struct K3 { u8 v[3]; };
 void* memset(void*, int, unsigned int);
 int fn_80129A8C(Un*);
 int fn_80105194(void*);
 static inline Un* unitAt(int id) { return (u8)id != 0 ? &lbl_804CB810[(u8)id - 1] : NULL; }
 typedef struct Un3F0 { u8 x[0x3f0]; } Un3F0;
-static inline int canAny(void) {
+/* The kind list is a copy of a .sdata object (one per screen in the original),
+ * not an initializer template (that would sit in .sdata2). */
+static inline int canAny(u8* init) {
     int found = 0;
-    u8 kinds[3] = {0, 5, 0xff};
+    K3 kinds = *(K3*)init;
     u8 mask[0xb];
     memset(mask, (u8)lbl_804CAA08[0], 0xb);
     {
-        u8* k = kinds;
+        u8* k = kinds.v;
         while (*k != 0xff) {
             mask[*k] = 1;
             k++;
@@ -475,9 +479,9 @@ static inline int canAny(void) {
     }
     return found;
 }
-#define CHK(fn) \
+#define CHK(fn, init) \
 void fn(Sc* o) { \
-    if (canAny() != 0) { \
+    if (canAny(init) != 0) { \
         fn_8014C2AC(o->x64->x4); \
         setHf(o, o->x64->x70); \
     } else { \
@@ -486,8 +490,8 @@ void fn(Sc* o) { \
         fn_80083DC4(o, 0x17); \
     } \
 }
-CHK(fn_8020616C)
-CHK(fn_8020B724)
+CHK(fn_8020616C, lbl_804CAA14)
+CHK(fn_8020B724, lbl_804CAA10)
 
 #define MV(w, xv, yv) { \
     s16 y = yv; \
@@ -496,7 +500,7 @@ CHK(fn_8020B724)
     p.y = y; \
     fn_801E495C(o, w, &p, 0); \
 }
-#define CANCEL(fn, back) \
+#define CANCEL(fn, back, init) \
 void fn(Sc* o) { \
     W* a; W* b; W* c; W* d; \
     a = fn_801E5640(o, 3, 0); \
@@ -518,7 +522,7 @@ void fn(Sc* o) { \
     MV(d, 0x17e, d->xc); \
     RELEASE(o); \
     back(o); \
-    if (canAny() != 0) { \
+    if (canAny(init) != 0) { \
         fn_8014C2AC(o->x64->x8); \
         setHf(o, o->x64->x64s); \
         fn_80083DC4(o, 5); \
@@ -529,8 +533,8 @@ void fn(Sc* o) { \
     } \
 }
 #pragma use_lmw_stmw on
-CANCEL(fn_8020A93C, fn_80206C1C)
-CANCEL(fn_8020FEF4, fn_8020C1D4)
+CANCEL(fn_8020A93C, fn_80206C1C, lbl_804CAA14)
+CANCEL(fn_8020FEF4, fn_8020C1D4, lbl_804CAA10)
 #pragma use_lmw_stmw off
 #define NOMONEY(fn) \
 void fn(Sc* o) { \

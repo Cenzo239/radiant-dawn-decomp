@@ -16,7 +16,9 @@ extern u16 fn_80109A2C(u8**);
 
 struct ML { u8 pad[0x508E]; u16 link[0x1000]; };
 #define L(i) ((ML*)lbl_803EC898)->link[i]
-#define HDR(off) fn_80290DDC(path, lbl_803694D4 + off, mm->name); if (fn_80076F54(path)) { r = fn_80077064(path); fn_80109A18(&r); fn_80109A18(&r);
+/* No unbalanced brace inside a macro: the build's TU generator counts braces. */
+#define HDR(off) fn_80290DDC(path, lbl_803694D4 + off, mm->name); if (fn_80076F54(path))
+#define HDR_READ r = fn_80077064(path); fn_80109A18(&r); fn_80109A18(&r);
 
 /* Declaration order found by a hill climb; s8 x/y put the hoisted map base above them. */
 void fn_80136C34(MapModel* mm) {
@@ -38,7 +40,7 @@ void fn_80136C34(MapModel* mm) {
     int i3;
     int i2;
     int o;
-    HDR(0xDD)
+    HDR(0xDD) { HDR_READ
         n1 = fn_80109A2C(&r);
         for (i1 = 0; i1 < n1; i1++) {
             x1 = fn_80109A18(&r);
@@ -47,7 +49,7 @@ void fn_80136C34(MapModel* mm) {
             L(x1 + y1 * 0x40) = v1;
         }
     }
-    HDR(0xE8)
+    HDR(0xE8) { HDR_READ
         n2 = fn_80109A2C(&r);
         for (i2 = 0; i2 < n2; i2++) {
             x2 = fn_80109A18(&r);
@@ -56,7 +58,7 @@ void fn_80136C34(MapModel* mm) {
             o = L(x2 + y2 * 0x40); o &= ~0xF00; o |= v2 << 8; L(x2 + y2 * 0x40) = o;
         }
     }
-    HDR(0xF5)
+    HDR(0xF5) { HDR_READ
         n3 = fn_80109A2C(&r);
         for (i3 = 0; i3 < n3; i3++) {
             x3 = fn_80109A18(&r);
@@ -68,6 +70,7 @@ void fn_80136C34(MapModel* mm) {
 }
 
 #undef HDR
+#undef HDR_READ
 #undef L
 
 } /* extern "C" */

@@ -21,7 +21,7 @@ FE10_PROTO void fn_8007E7DC(unsigned char);
 FE10_PROTO void fn_800800D4(unsigned int);
 #else
 M2C_UNK fn_8007E174();
-M2C_UNK fn_8007E4E4();
+void fn_8007E4E4(s32, f32, f32, f32, f32); /* prototyped: with float literals for the labels (the build's rw=), an unprototyped call would pass them as double constants */
 M2C_UNK fn_8007E7DC();
 M2C_UNK fn_800800D4();
 #endif

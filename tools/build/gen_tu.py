@@ -731,11 +731,26 @@ def order_helper(f, unit, named, done, lang):
         stmts.append(st)
     if len(stmts) < 2:
         return ""      # a single literal cannot be out of order
-    fn = (f"void tu_ord_{f}(void) {{ volatile float tu_f; volatile double tu_d; "
-          f"volatile int tu_i = 0; volatile unsigned int tu_u = 0; {' '.join(stmts)} }}")
-    if lang == ".cpp":
-        fn = 'extern "C" { ' + fn + " }"
-    return "#pragma push\n#pragma force_active off\n" + fn + "\n#pragma pop"
+    # MWCC makes a function's float/double literals while it parses the body, the int/unsigned
+    # to floating conversion constant only when it generates the code: in one helper the
+    # conversion constant always lands after the literals. A conversion constant followed by a
+    # literal therefore ends the helper and the rest goes into the next one (tu_ord_f_1, ...).
+    groups, cur = [], []
+    for st in stmts:
+        cur.append(st)
+        if st in ("tu_d = tu_i;", "tu_d = tu_u;"):
+            groups.append(cur)
+            cur = []
+    if cur:
+        groups.append(cur)
+    fns = []
+    for k, g in enumerate(groups):
+        fn = (f"void tu_ord_{f}{'_%d' % k if k else ''}(void) {{ volatile float tu_f; volatile double tu_d; "
+              f"volatile int tu_i = 0; volatile unsigned int tu_u = 0; {' '.join(g)} }}")
+        if lang == ".cpp":
+            fn = 'extern "C" { ' + fn + " }"
+        fns.append(fn)
+    return "#pragma push\n#pragma force_active off\n" + "\n".join(fns) + "\n#pragma pop"
 
 
 def _lit_stmt(b):

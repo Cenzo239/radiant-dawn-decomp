@@ -3,10 +3,11 @@
 #include "game/rK_800CF8BC/types.h"
 
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 
 /* Sets the string pool at lbl_80366F40 in its original order. */
-const char* sPool[16];
-void poolOrder() {
+/* (the table is a parameter: a global one would be an unreferenced .bss object in the build) */
+void poolOrder(const char** sPool) {
     sPool[0] = "%s%s.cmp";
     sPool[1] = "yme/";
     sPool[2] = "%s%s.gs";
@@ -148,7 +149,7 @@ struct KeyList {
 
 extern char lbl_803842E8[];
 extern char lbl_803842F4[];
-extern u8 lbl_80384218[];
+extern void* lbl_80384218[]; /* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
 extern u8 lbl_80384278[];
 extern u8 lbl_803842C8[];
@@ -308,6 +309,17 @@ void fn_800E1EC0(WaitProc* p) {
         }
     }
 }
+
+/* lbl_80384218: class of the wait process above (fn_800E1E00 run, fn_800E1EC0
+ * update); the TU defines it here, ahead of fn_800E21D0's jump table. */
+extern "C" void fn_800E1DEC(void);
+extern char lbl_80366F18[];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void* lbl_80384218[9] = {
+    (void*)0x2003, lbl_80366F18, (void*)0x200F, (void*)fn_800E1DEC,
+    (void*)0x2004, (void*)fn_800E1E00, (void*)0x201A, (void*)fn_800E1EC0, 0,
+};
+#endif
 
 void* fn_800E1FE0(ModelDef* m, void* h) {
     char path[0x40];
@@ -851,7 +863,6 @@ static inline int kInl(ModelProc* p, int key) {
 }
 int fn_800E46C4(ModelProc* p, int key) { return kInl(p, key); }
 
-extern Colr lbl_804CD8F8;
 static inline void setCol(ModelData* d, Colr c) {
     d->col.r = c.r;
     d->col.g = c.g;
@@ -890,7 +901,7 @@ void fn_800E4768(ModelData* d, const char* name) {
     d->h = 0;
     d->x10 = 0xFF;
     d->xF = 0x64;
-    setCol(d, lbl_804CD8F8);
+    { Colr c0 = {0x80, 0x80, 0x80, 0xFF}; setCol(d, c0); } /* template lbl_804CD8F8 */
     d->def = fn_80076F54(name);
     d->flags = 0;
     d->x8 = 0x320;
@@ -986,7 +997,11 @@ void fn_800E4B20(ModelProc* p, int n) {
 }
 #pragma use_lmw_stmw off
 
-extern f32 lbl_804CD91C;
+/* 94.0f, negated at run time (lfs + fneg): a variable, not a literal (as a
+ * literal the compiler folds -94.0f). The typedef keeps the build's literal
+ * rewrite (rw=) away from it. */
+typedef f32 f32_var;
+extern f32_var lbl_804CD91C;
 
 void fn_800E4C14(ModelProc* p) {
     Mtx34 ms;
@@ -1080,7 +1095,7 @@ void fn_800E4C14(ModelProc* p) {
             fn_803128AC(&mq, -304.0f, 0.0f, 0.0f);
             fn_80312378(&mq, &mo, &mo);
             if (fn_800D44EC()) {
-                fn_803128AC(&mq, 94.0f, 0.0f, 0.0f);
+                fn_803128AC(&mq, lbl_804CD91C, 0.0f, 0.0f);
                 fn_80312378(&mq, &mo, &mo);
             }
             break;
@@ -1102,6 +1117,11 @@ void fn_800E4C14(ModelProc* p) {
     fn_80312378(&mo, &mq, &mq);
     fn_80312378(&mt, &mq, &h->o10);
 }
+
+/* defined here: after fn_800E4C14's literals, before fn_800E515C's */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+__declspec(section ".sdata2") f32_var lbl_804CD91C = 94.0f;
+#endif
 
 void fn_800E515C(ModelProc* p) {
     /*P*/

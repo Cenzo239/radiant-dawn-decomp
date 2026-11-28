@@ -251,6 +251,13 @@ void fn_800E0024(TileFx* p) {
     fn_800106AC(3, fn_800DFD3C, p);
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* lbl_80366600: class name of lbl_80384188; the TU's .rodata has it ahead of
+ * fn_800E0394's constants. */
+extern const char lbl_80366600[10];
+const char lbl_80366600[10] = "PointProc";
+#endif
+
 int fn_800E02FC(HideProc* p, HideArg* a) {
     if (a->x < 0.0f || ((f32)p->x == a->x && (f32)p->y == a->y)) {
         if (a->z < 0.0f) {

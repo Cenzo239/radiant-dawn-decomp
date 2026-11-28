@@ -7,9 +7,6 @@
  * background frame, HP line, then the item icons of the unit's skills. */
 
 extern const char lbl_80361390[0x200];
-extern const f32 lbl_804CCCF4; /* 0.0f */
-extern const f32 lbl_804CCD24; /* -1.0f */
-extern const f32 lbl_804CCD28; /* 1.0f */
 
 struct VBase { u8 pad[0x44]; };
 struct VObj : VBase {
@@ -73,21 +70,21 @@ void fn_8007E164(void);
 #define WIN_FRAME(p, h) \
     fn_800718F0(p, 0, 0, 1); \
     fn_800718D0(0, 0x24, 0x108, h, ((WSub*)p->xf4)->b8, 0x9a); \
-    fn_8006E030(lbl_804CCD24); \
+    fn_8006E030((-1.0f)); \
     fn_8006E068();
 #define WIN_HP(p, x, y) \
     fn_80074EB4(x + 0x1e, y + 0x12, 0xcc, 0xa0); \
     fn_8006E068(); \
-    fn_8006E030(lbl_804CCD24); \
-    fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + 0x28, y, 9, 1, 0, lbl_80361390 + 0x11c, fn_800D0864(lbl_80361390 + 0x11f)); \
-    { int v = p->x114; fn_800CB3A8(lbl_804CCD28, lbl_804CCCF4, x + 0x78, y, 1, 1, 0, lbl_80361390 + 0x125, v, fn_801237EC(p)); } \
-    fn_8006E030(lbl_804CCD28);
+    fn_8006E030((-1.0f)); \
+    fn_800CB3A8((1.0f), (0.0f), x + 0x28, y, 9, 1, 0, lbl_80361390 + 0x11c, fn_800D0864(lbl_80361390 + 0x11f)); \
+    { int v = p->x114; fn_800CB3A8((1.0f), (0.0f), x + 0x78, y, 1, 1, 0, lbl_80361390 + 0x125, v, fn_801237EC(p)); } \
+    fn_8006E030((1.0f));
 #define WIN_ITEMS(p, y) \
-    fn_8006E030(lbl_804CCD24); \
+    fn_8006E030((-1.0f)); \
     for (i = 0; i < fn_80109174(&p->x110); i++) { \
         ((VObj*)&lbl_803E7290)->draw(0xd8, y, fn_801091E0(&p->x110, i)); \
     } \
-    fn_8006E030(lbl_804CCD28);
+    fn_8006E030((1.0f));
 #define WIN_HEAD(p, h) \
     WIN_FRAME(p, h) \
     WIN_HP(p, 0, 0x34) \

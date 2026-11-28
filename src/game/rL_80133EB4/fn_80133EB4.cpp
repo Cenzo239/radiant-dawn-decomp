@@ -77,14 +77,18 @@ void fn_80133EB4(QTNode* n) {
 
 #pragma auto_inline off
 
+/* Named literals: the build links fn_80134024 alone (its own unit) and copies it
+ * into the next unit's TU, where fresh 10000.0f literals would shift that pool. */
+extern const f32 lbl_804CDE40; /* 10000.0f */
+extern const f32 lbl_804CDE44; /* -10000.0f */
 int fn_80134024(QTNode* n) {
     Mesh* m;
     int i;
     if (n->count == 0) return 0;
     m = n->head;
     if (m == 0) {
-        n->min.z = 10000.0f;
-        n->max.z = -10000.0f;
+        n->min.z = lbl_804CDE40;
+        n->max.z = lbl_804CDE44;
     } else {
         n->min.z = m->minz;
         n->max.z = m->maxz;

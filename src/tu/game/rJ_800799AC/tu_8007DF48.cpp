@@ -124,10 +124,6 @@ void* fn_8007DF48(int size) {
 /* ---- fn_8007DF58 from src/game/rJ_800799AC/fn_8007DEE4.cpp */
 namespace tu_f0 {
 #pragma push
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8007DF58(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.0f; tu_f = 0.5f; tu_f = 0.0f; } }
-#pragma pop
 extern "C" {
 GState* fn_8007DF58(u32 size) {
     if (size == 0) {
@@ -858,10 +854,6 @@ void fn_8007E7F4(void) {
 /* ---- fn_8007E84C from src/game/rJ_800799AC/fn_8007DEE4.cpp */
 namespace tu_f0 {
 #pragma push
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8007E84C(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = -304.0f; tu_f = 0.7638190984725952f; tu_f = 304.0f; tu_f = -608.0f; tu_f = 608.0f; } }
-#pragma pop
 extern "C" {
 /* Adjust the 2D projection for widescreen */
 void fn_8007E84C(int mode) {
@@ -920,10 +912,6 @@ int fn_8007E9BC(int x) {
 /* ---- fn_8007EA48 from src/game/rJ_800799AC/fn_8007DEE4.cpp */
 namespace tu_f0 {
 #pragma push
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8007EA48(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 448.0f; tu_f = -1000.0f; } }
-#pragma pop
 extern "C" {
 void fn_8007EA48(void) {
     u8 m[0x48];
@@ -1580,10 +1568,6 @@ namespace tu_f0 {
 #define F(c, o) (*(f32*)((c) + (o)))
 #undef fn_80080C24
 #define fn_80080C24 fn_80080C24__tu_inl
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8007FFDC(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 2000.0f; tu_f = 2001.0f; tu_f = 1000.0f; } }
-#pragma pop
 extern "C" {
 /* Sort the commands of the current state by depth, back to front */
 u8** fn_8007FFDC(void) {
