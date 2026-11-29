@@ -1,11 +1,14 @@
-/* NOT MATCHING, not compiled. fn_8011D580: 3 words: wants addi r3,r3,0x32; lhax where every read form folds to add; lha 0x32 (the rest of the score is label names). Unit constructor. */
+/* fn_8011D580: unit constructor (builds a Unit from its map/chapter definition).
+   The `addi r3,r3,0x32; lhax` read of the person's weapon-rank row is a row pointer that is used twice:
+   `s16* row = person->w; if (row[i]) s2D4[i] = *(s16*)((u8*)row + i * 2);` (both reads CSE into one lhax,
+   and the second use keeps `row` from folding +0x32 into the lha displacement). */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
 extern "C" {
 struct Sl { u8* item; u8 uses; u8 flags; void clear(); };
 typedef void (Sl::*SlMF)();
 struct SlFn { SlMF f; SlFn() {} SlFn(SlMF x) : f(x) {} };
-extern SlMF lbl_80385CE0;
+extern u32 lbl_80385CE0[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
 static inline SlFn SlEach(Sl* a, Sl* e, SlFn f) {
     while (a != e) {
         (a->*f.f)();
@@ -104,36 +107,11 @@ static inline BOOL CanPromote(Unit* u) {
     return u->job->p14 != 0;
 }
 
-#define RKF(n) *(volatile s16*)&u->s2D4[n] = *(s16*)((u8*)*(Job* volatile*)&u->job + 0xb8 + (n) * 2);
-#define KIND(r, off) { s16* w = (s16*)(u->s2D4); u32 q = kq; int ix = (u8)q * 2; *(s16*)((u8*)w + ix) = fn_8012C0A8(u, (u8)q, (s16)(*(s16*)((u8*)w + ix) + off)); }
-static inline void RkS(Unit* u, int n) { u->s2D4[n] = ((s16*)((u8*)u->job + 0xb8))[n]; }
-static inline void RkT(Unit* u, Job* j, int n) { u->s2D4[n] = ((s16*)((u8*)j + 0xb8))[n]; }
-static inline s16 Rk2(Unit* u, int i) { return ((s16*)((u8*)u->person + 0x32))[i]; }
-static inline s16 Rk3(s16* q, int i) { return q[i]; }
-static inline s16 Rk4(s16* const& q, int i) { return q[i]; }
-struct PR { u8 pad[0x32]; s16 w32[12]; };
-static inline s16 PRG(PR* p, u8 i) { return p->w32[i]; }
-static inline s16 PRH(s16* q, u8 i) { return q[i]; }
-static inline s16 PRI(s16* const& q, u8 i) { return q[i]; }
-static inline s16 PRI2(Person* p, u8 i) { s16* q = (s16*)((u8*)p + 0x32); return *(q + i); }
-static inline s16* A0(Person* p) { return (s16*)((u8*)p + 0x32); }
-static inline s16 A1(Person* p, int i) { s16* q = A0(p); return q[i]; }
-static inline s16 A2(s16* q, int o) { return *(s16*)((u8*)q + o); }
-static inline s16 A3(u8* const& q, int o) { return *(s16*)(q + o); }
-struct RK { s16 a[12]; s16 get(u8 i) const { return a[i]; } s16 get2(int i) const { return a[(u8)i]; } s16 get3(int o) const { return *(s16*)((u8*)a + o); } };
-struct PR2 { u8 pad[0x32]; RK rk; };
-static inline s16 Gk(const RK& r, u8 i) { return r.a[i]; }
-static inline s16 Gl(const s16* a, u8 i) { return a[i]; }
-struct KS { s16 v; };
-struct PR3 { u8 pad[0x32]; KS k[12]; };
-static inline s16 AA2(const KS* k, int i) { return k[i].v; }
-static inline s16 AA3(const KS (&k)[12], u8 i) { return k[i].v; }
-static inline s16 AA4(const KS (*k)[12], u8 i) { return (*k)[i].v; }
 struct GP { void* p; GP() : p(0) {} ~GP() { fn_80079210(p); }
   void reset(void* q) { if (p != q) { fn_80079210(p); p = q; } }
 };
+struct PF { u8 pad[0x32]; s16 w[12]; };
 void fn_8011D580(Unit* u, UDef* d) {
-    /*P*/
     int i1;
     int* tp;
     u32 b2;
@@ -148,7 +126,6 @@ void fn_8011D580(Unit* u, UDef* d) {
     void* it3;
     Sl* se;
     Sl* sp;
-/*E*/
     Inv inv;
     u8* o = (u8*)fn_8024BCA0();
     GP gg;
@@ -167,7 +144,7 @@ void fn_8011D580(Unit* u, UDef* d) {
     fn_80109078(u->skills110);
     u->actor = 0;
     {
-        SlFn sg(lbl_80385CE0);
+        SlFn sg(*(SlMF*)lbl_80385CE0);
         sp = (Sl*)u->skills;
         se = sp + 18;
         SlEach(sp, se, sg);
@@ -261,13 +238,12 @@ void fn_8011D580(Unit* u, UDef* d) {
         }
         fn_801282F0(u, &s);
     }
-    RKF(0) RKF(1) RKF(2) RKF(3) RKF(4) RKF(5) RKF(6) RKF(7) RKF(8) RKF(9) RKF(10) RKF(11)
+    for (int k = 0; k < 12; k++) u->s2D4[k] = ((s16*)((u8*)u->job + 0xb8))[k];
     fn_8012C448(u);
     for (i2 = 0; (u32)i2 < 12; i2++) {
         if (fn_8012C250(u, i2)) {
-            const s16* q = (s16*)((u8*)u->person + 0x32);
-            s16 v = q[(u8)i2];
-            if (v) u->s2D4[(u8)i2] = v;
+            s16* row = ((PF*)u->person)->w;
+            if (row[(u8)i2]) u->s2D4[(u8)i2] = *(s16*)((u8*)row + (u8)i2 * 2);
         }
     }
     if ((d->fl & 0x401) && HASK(u, lbl_804CA4E8)) {

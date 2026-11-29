@@ -1192,3 +1192,8 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
   - `noexact`-style lists miss wip drafts: grep src/game/**/wip before writing fresh.
   - A narrowing CW drops for a value with only small constant definitions is removed before peephole; `peephole off` doesn't bring it back.
   - Splitting a struct-copy local's declaration from its assignment scalarises the copy into byte registers.
+- Follow-up (same round, two more agents on the remaining unit blockers):
+  - fn_801B78F0 (rF): the rect template's fields must be `s16` (as the siblings declare x58..x5E), not `u16`: CW copies an aggregate template with signed 16-bit members in another load/store order (w, h, x loaded; w, x, h, y stored). Found with a small test harness that reproduces the schedule.
+  - fn_8011D580 (rH, 0xAC8): a row pointer read twice, the second time in byte-offset form (`if (row[i]) dst[i] = *(s16*)((u8*)row + i * 2);`) keeps the separate `addi` before the merged `lhax`; the pointer-to-member constant read as `extern u32 lbl_80385CE0[3]`.
+  - fn_801241F4, fn_801252F8, fn_801258D8 (rH): `#pragma opt_lifetimes off` plus function-level counters/walkers passed into the inlines by reference, and the short-lived value stored into that same variable (`i = (int)E5(u, base, i)->item;`); declaration order matters with the pragma.
+  - fn_80289214 (rN): 139 -> 52 words, only register colouring left. Levers: the string block as real pooled literals (StringPool dummy), the loop as an inline with a call result passed straight in as a parameter, `&a[n + 1]` for `add r3, n, a`, the callee declared with `s16` parameters for the `lwz rA; extsh rA,rA` float conversion, per-site inline depth for the stack slot order. Draft in build/tmp/m31/md/ (local).

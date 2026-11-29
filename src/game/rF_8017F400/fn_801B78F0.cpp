@@ -1,3 +1,6 @@
+/* m31 md: exact. The rect fields are s16 (like the siblings' `s16 x58, x5A, x5C, x5E`): CW copies the
+   s16 halves of the {0x28, y, 0x1B8, 0x16} template in a different order than u16 ones (loads w, h, x). */
+/* r19: copied from wip/fn_801B78F0_r17.cpp; `sched` level (same instructions per basic block, order differs). */
 /* round 17: 5 words. The rect is a local aggregate initialiser {0x28, y, 0x1B8, 0x16} (the sdata2 pieces at lbl_804CF360/4/6 are its template), no kRect stand-in needed. Left: the original loads w, h, then x. */
 /* near miss: fn_801B78F0, 6 words. Only the rect copy: the original loads kRect.w, .h, then .x (after the lha of x6A) and stores w, x, h, y; ours loads x, w, h. Everything else matches. Self-contained. */
 #include "game/rF_8017F400/types.h"
@@ -5,7 +8,7 @@
 extern "C" {
 
 /* unit list window init. Entry: unit, model handle, weapon, cached stats for sorting */
-struct R4 { u16 x, y, w, h; };
+struct R4 { s16 x, y, w, h; };
 struct P2 { u16 a, b; };
 struct RR { P2 pos; P2 size; };
 struct W2 { u32 a, b; };
@@ -47,7 +50,6 @@ extern u8 lbl_803CAB38[];
 extern u8 lbl_803CA870[];
 extern u8 lbl_80389848[], lbl_80389B0C[], lbl_80389AE8[], lbl_80389A44[], lbl_80389A20[], lbl_803899A8[], lbl_80389984[], lbl_80389960[], lbl_8038986C[];
 extern char lbl_804CA440[8], lbl_804CA798[8], lbl_804CA380[8];
-static const R4 kRect = {0x28, 0, 0x1B8, 0x16};
 extern char lbl_8041EC48[];
 extern const char* lbl_80389528[];
 extern char lbl_804CA8F0[8];
@@ -145,10 +147,7 @@ static inline void* NewWin(int t) {
     return m;
 }
 
-static inline void SetR(LView* p, R4 r) {
-    R4 q = { 0x28, (u16)(p->x62 * 32 + 0x68 - p->x6A), 0x1B8, 0x16 };
-    p->x58 = q;
-}
+
 static inline void LSort(LView* p) {
         int i;
         for (i = 0; i < p->n; i++) {
@@ -431,8 +430,10 @@ void fn_801B78F0(LView* p) {
     }
     }
     {
-    SetR(p, kRect);
+    R4 q = { 0x28, p->x62 * 32 + 0x68 - p->x6A, 0x1B8, 0x16 };
+    p->x58 = q;
     }
+
     p->x40 = NewWin(0);
     fn_801791D8(p->x40, 1);
     fn_8017918C(p->x40, 0x20, 0x4C);
