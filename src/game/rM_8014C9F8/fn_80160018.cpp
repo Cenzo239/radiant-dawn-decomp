@@ -1,3 +1,4 @@
+/* EXACT (round m35): fn_80160018, from equiv/fn_80160018.cpp. Levers (colouring model): the AiRun body is written at function level, so `st` is an own local coloured after AiThink's inline counter (r30) and the config address is a compiler temp coloured first (r31); `s8 st = b1` instead of `int st = (s8)b1` (the cast form was coloured before everything). */
 /* fn_80160018: runs the AI for one unit. Level: sched. Rewritten after reading
    the asm again (the r20 draft had the right logic in another block shape and
    returned `char`; the function returns u8, no extsb).
@@ -302,7 +303,20 @@ static inline void AiRun(AiCfg* cfg, Unit* u) {
     }
 }
 u8 fn_80160018(Unit* u) {
-    AiRun(&lbl_804183F0, u);
+    s8 st = lbl_804183F0.b1;
+    fn_80163014(&lbl_804183F0, u);
+    for (;;) {
+        if (AiThink(&lbl_804183F0, u)) {
+            AiFinish(u);
+            break;
+        }
+        if (st != lbl_804183F0.b1) {
+            lbl_804183F0.b1 = st;
+            continue;
+        }
+        fn_80163080(&lbl_804183F0, u);
+        break;
+    }
     return lbl_804183F0.done;
 }
 }

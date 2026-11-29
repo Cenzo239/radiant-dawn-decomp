@@ -1219,3 +1219,18 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
   - Where a local is first defined matters: defined after a call it can behave like a hoisted temp.
   - Still open: moving a hoisted `lis` or a shared constant 0 relative to one specific local (fn_8027ECA4, fn_80264034, fn_8012FA44, fn_8010A958); volatile-register choices (r4/r5) are outside the model.
 - Many EQUIVALENT.tsv counts are stale; real counts: build/tmp/m34/a/recheck.tsv, build/tmp/m34/b/recheck.txt (local).
+
+## Round m35 (two Fable agents, register walls continued)
+
+- 14 new exact functions: fn_8008A868, fn_80134F90, fn_8010A2FC, fn_8010A958, fn_8001CD78, fn_8003DD6C, fn_8006D19C (low half); fn_801729C0, fn_8026A9D4, fn_8015F408, fn_80169558, fn_80174014, fn_80217DF8, fn_80160018 (high half). Levers in the file headers.
+- New rules:
+  - `#pragma opt_lifetimes off` plus reuse of one variable for unrelated values the original keeps in one register (count / zero / later counter; a dead pointer / a later int) was the strongest lever (4 matches). Without the pragma a second disjoint use becomes a fresh web, coloured first (r31) regardless of declaration order. Neither part works alone.
+  - Cast self-copy in a loop keeps a constant a real variable: `z = 0; loop { ...z...; z = (int)(unsigned)z; }` emits no code, blocks constant propagation and puts z in declaration order with its `li` at the source position. Needs a loop-carried use (fails in straight-line code). Likely the lever for the "one value in r31, everything shifted by one" pattern (fn_80136E74, fn_80085FC4, fn_80087F78, ...), not tried there yet.
+  - Order is Chaitin simplify in sweeps over a fixed rank with a threshold of about 18 neighbours (toy build/tmp/m35/a/gen1.py): rank low to high parameters, own locals (last declared lowest), fresh webs, inline locals, IR temps, code temps; every temp live inside a value's range counts as a neighbour, so code inside the range decides whether a local is "high".
+  - By-reference own locals come first in declaration order, then the inline's by-value parameters in reverse order, then a hoisted lis, then the inline's locals in reverse declaration order. Inline parameters come before that inline's locals.
+  - A value returned through a wrapper inline is one level deeper (contradicts the m33 note for pass-through parameters).
+  - Narrow-typed locals: `int v = (s8)x` is coloured very early; `s8 v = x` in normal order.
+  - `id = *(u16*)(q + 0x5C) = g;` (read back through the store) moves a value behind a hoisted lis.
+  - A named `LN* l = &o->l44` inside an inline makes an address temp an inline local.
+  - Volatile argument registers follow the inline's parameter order.
+- Near misses: fn_8019555C 2 (volatile), fn_801F19A0 6 (volatile), fn_8021CF08 8, fn_8015DC64 11, fn_8005586C ~6, fn_80054378 ~12; drafts in build/tmp/m35/{a,b}/ (local).

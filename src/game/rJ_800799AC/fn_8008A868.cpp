@@ -1,4 +1,4 @@
-/* fn_8008A868 near miss (round 16): 5 words. Only two hoisted loop invariants are swapped in the glyph loop: the tree header address &tree.root must be r25 and the zero for the terminator bytes r26. A for(;;) { if (n == end) break; } loop gets the registers right but keeps the test at the top. Tried: iterator classes, named end/zero locals, begin()/end() members, the loop as a Tree member, helper inlines for the string. Builds the glyph cache for every character used by the game text tables. */
+/* fn_8008A868: exact (round m35). Lever: the loop end as a by-value iterator object (`It e = tree.endi();`, compared as `n != e.n`) while the walking node stays a plain pointer. The struct-valued inline result is coloured before the hoisted zero for the terminator bytes, so &tree.root gets r25 and the zero r26 (colouring model: call-result/struct-return copies come before machine-level constants; a plain `(Node*)&tree.root` is an address temp coloured after the constant). Builds the glyph cache for every character used by the game text tables. */
 #include "game/rJ_800799AC/types.h"
 
 struct Node {
@@ -61,21 +61,7 @@ static inline void del3(Tree* t, Node* n) {
     fn_80079210(n);
 }
 
-struct Tree {
-    int size;
-    Node* root;
-    Node* first;
-    Tree() { size = 0; root = 0; first = (Node*)&root; }
-    ~Tree() { if (root) del3(this, root); }
-    void insert(const u16* key) {
-        Node* out;
-        u8 a, b;
-        Node* at = fn_8008BD3C(this, key, &out, &a, &b);
-        if (out == 0 || out->key < *key) fn_8008B60C(this, at, a, b, key);
-    }
-};
-
-struct It { Node* n; void incr() {
+struct It { Node* n; It(Node* p) : n(p) {} It() {} bool operator!=(const It& o) const { return n != o.n; } Node* operator->() const { return n; } It& operator++() { incr(); return *this; } void incr() {
     if (n->right) {
         Node* m = n->right;
         while (m->left) m = m->left;
@@ -86,6 +72,22 @@ struct It { Node* n; void incr() {
         n = p;
     }
 } };
+struct Tree {
+    int size;
+    Node* root;
+    Node* first;
+    It endi() { return It((Node*)&root); }
+    Tree() { size = 0; root = 0; first = (Node*)&root; }
+    ~Tree() { if (root) del3(this, root); }
+    void insert(const u16* key) {
+        Node* out;
+        u8 a, b;
+        Node* at = fn_8008BD3C(this, key, &out, &a, &b);
+        if (out == 0 || out->key < *key) fn_8008B60C(this, at, a, b, key);
+    }
+};
+
+
 
 static inline BOOL isSjis(const u8* s) {
     if (((s[0] >= 0x81 && s[0] <= 0x9F) || (s[0] >= 0xE0 && s[0] <= 0xFC))
@@ -150,7 +152,8 @@ void fn_8008A868(void) {
     {
         Node* n = tree.first;
         Glyph* g = lbl_804CB5E8.buf;
-        for (; n != (Node*)&tree.root; ((It*)&n)->incr(), g++) {
+        It e = tree.endi();
+        for (; n != e.n; ((It*)&n)->incr(), g++) {
             char buf[3];
             int w;
             if ((n->key & 0xFF00) == 0) {

@@ -1,5 +1,4 @@
-/* 8 of 407 words differ: only registers. The hoisted 0 for +0x101 should be r26 and nB r31, ours swap them, and the record count should be r26, ours r25.
-   fn_80109DF8 and fn_8010A958 are the same kind of loader and should follow once this is solved. */
+/* fn_8010A2FC: exact (round m35). Levers: `#pragma opt_lifetimes off` (one register per variable for the whole function) with variable reuse the way the original shares registers: `z` holds the record count, then the zero stored at +0x101, then the counter of the last loop (r26); `nA` is also the counter of the second inner loop (r25). The zero stays a real variable through a cast self-copy in the loop (`z = (int)(unsigned)z;`, no code); without it CW propagates the constant and re-hoists it as a temp coloured first (r31). Declaration order nB, q, j, i, k, z, nA = r31..r25. */
 #include "game/rP_80105B04/rp.h"
 /* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
 struct JobRec {
@@ -55,24 +54,26 @@ static inline u32 Rd(u8*& s) {
 #define W(p, o) (*(u32*)((u8*)(p) + (o)))
 #define H(p, o) (*(u16*)((u8*)(p) + (o)))
 #pragma use_lmw_stmw on
+#pragma opt_lifetimes off
 void fn_8010A2FC() {
+    int nB;
     u8* q;
     u8* j;
     int i;
-    int n;
     int k;
-    int nB;
+    int z;
     int nA;
+
     {
         u8* p = fn_80077064(lbl_80367F68 + 0x9E);
-        n = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
+        z = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
         q = p + 4;
-        lbl_804CB798 = n;
-        lbl_804CB79C = fn_8028BE18(fn_800791B0(n * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, n);
+        lbl_804CB798 = z;
+        lbl_804CB79C = fn_8028BE18(fn_800791B0(z * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, z);
         fn_8017F44C(lbl_804CB79C, 0, lbl_804CB798 * 0x11C);
     }
     j = lbl_804CB79C;
-    for (i = 0; i < lbl_804CB798; i++) {
+    for (i = 0, z = 0; i < lbl_804CB798; i++) {
         H(j, 0xEC) = i + 1;
         W(j, 0x00) = Rd(q);
         W(j, 0x04) = Rd(q);
@@ -102,7 +103,7 @@ void fn_8010A2FC() {
             fn_8011AEA0(j + 0x24, Rd(q), 1, 0);
         }
         W(j, 0xB4) = Rd(q);
-        for (k = 0; k < nB; k++) {
+        for (nA = 0; nA < nB; nA++) {
             fn_8011097C(j + 0xEE, Rd(q));
         }
         B(j, 0xFB) = fn_8011B77C(j + 0x24, lbl_804CA4E8) ? 0x28 : 0x14;
@@ -119,7 +120,8 @@ void fn_8010A2FC() {
         B(j, 0xfe) = q[0xa];
         B(j, 0xff) = q[0xb];
         B(j, 0x100) = q[0xc];
-        B(j, 0x101) = 0;
+        B(j, 0x101) = z;
+        z = (int)(unsigned)z;
         B(j, 0x102) = q[0xe];
         B(j, 0x103) = q[0xf];
         B(j, 0x10c) = q[0x10];
@@ -149,8 +151,8 @@ void fn_8010A2FC() {
 #endif
         }
     }
-    for (i = 0; i < lbl_804CB798; i++) {
-        fn_801192F0(lbl_804CB79C + i * 0x11C);
+    for (z = 0; z < lbl_804CB798; z++) {
+        fn_801192F0(lbl_804CB79C + z * 0x11C);
     }
 }
 }

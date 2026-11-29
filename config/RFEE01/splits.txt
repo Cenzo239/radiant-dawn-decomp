@@ -171,6 +171,9 @@ tu/game/rA_800068A0/tu_8001C904.cpp:
 tu/game/rA_800068A0/tu_8001CD54.c:
 	.text       start:0x8001CD54 end:0x8001CD78
 
+tu/game/rA_800068A0/tu_8001CD78.cpp:
+	.text       start:0x8001CD78 end:0x8001D014
+
 tu/game/rA_800068A0/tu_8001D014.c:
 	.text       start:0x8001D014 end:0x8001D01C
 
@@ -1812,6 +1815,9 @@ tu/game/rO_80065D64/tu_8006CCAC.cpp:
 
 tu/game/rO_80065D64/tu_8006CE30.cpp:
 	.text       start:0x8006CE30 end:0x8006D19C
+
+tu/game/rO_80065D64/tu_8006D19C.cpp:
+	.text       start:0x8006D19C end:0x8006D2C8
 
 tu/game/rO_80065D64/tu_8006D2C8.cpp:
 	.text       start:0x8006D2C8 end:0x8006D380
@@ -4204,6 +4210,9 @@ tu/game/rM_8014C9F8/tu_8015EF74.cpp:
 tu/game/rM_8014C9F8/tu_8015F2DC.cpp:
 	.text       start:0x8015F2DC end:0x8015F408
 
+tu/game/rM_8014C9F8/tu_8015F408.cpp:
+	.text       start:0x8015F408 end:0x8015F524
+
 tu/game/rM_8014C9F8/tu_8015F524.cpp:
 	.text       start:0x8015F524 end:0x8015F5E8
 
@@ -4224,6 +4233,9 @@ tu/game/rM_8014C9F8/tu_8015F65C.cpp:
 
 tu/game/rM_8014C9F8/tu_8015FDA4.cpp:
 	.text       start:0x8015FDA4 end:0x80160018
+
+tu/game/rM_8014C9F8/tu_80160018.cpp:
+	.text       start:0x80160018 end:0x8016012C
 
 tu/game/rM_8014C9F8/tu_8016012C.cpp:
 	.text       start:0x8016012C end:0x801602E8
@@ -4485,6 +4497,9 @@ tu/game/rQ_80163178/tu_80169500.c:
 tu/game/rQ_80163178/tu_80169510.cpp:
 	.text       start:0x80169510 end:0x80169558
 
+tu/game/rQ_80163178/tu_80169558.cpp:
+	.text       start:0x80169558 end:0x80169718
+
 tu/game/rQ_80163178/tu_80169718.cpp:
 	.text       start:0x80169718 end:0x80169870
 
@@ -4736,6 +4751,9 @@ tu/game/rQ_80163178/tu_801728C8.c:
 tu/game/rQ_80163178/tu_8017293C.cpp:
 	.text       start:0x8017293C end:0x801729C0
 
+tu/game/rQ_80163178/tu_801729C0.cpp:
+	.text       start:0x801729C0 end:0x80172B18
+
 tu/game/rQ_80163178/tu_80172B18.c:
 	.text       start:0x80172B18 end:0x80172C10
 
@@ -4763,6 +4781,9 @@ tu/game/rQ_80163178/tu_8017335C.cpp:
 
 tu/game/rQ_80163178/tu_80173F08.cpp:
 	.text       start:0x80173F08 end:0x80174014
+
+tu/game/rQ_80163178/tu_80174014.cpp:
+	.text       start:0x80174014 end:0x8017450C
 
 tu/game/rQ_80163178/tu_80174C2C.cpp:
 	.text       start:0x80174C2C end:0x80174CAC

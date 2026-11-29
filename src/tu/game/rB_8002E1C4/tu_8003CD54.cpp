@@ -44,8 +44,14 @@
 #pragma force_active off
 #include "game/rB_8002E1C4/types.h"
 #include "game/rB_8002E1C4/statefn_bss.h"
+#undef NULL
 #include "game/auto/m2c_prelude.h"
 #pragma force_active on
+#undef NULL
+#define NULL 0
+#ifndef NULL
+#define NULL 0
+#endif
 
 /* ---- fn_8003CD54 from src/game/rB_8002E1C4/fn_8003CA20.c */
 namespace tu_f0 {

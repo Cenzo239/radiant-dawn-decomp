@@ -14978,6 +14978,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rA_800068A0/tu_8001CD78.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rA_800068A0/fn_8001CD78.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8001CD78",
+     "0x8001D014"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rA_800068A0/tu_8001D014.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -24370,6 +24386,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rO_80065D64/tu_8006D19C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rO_80065D64/fn_8006D19C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8006D19C",
+     "0x8006D2C8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rO_80065D64/tu_8006D2C8.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -33458,6 +33490,8 @@
     "src/game/rP_80105B04/fn_8010940C.cpp",
     "src/game/rP_80105B04/fn_80109A2C.cpp",
     "src/game/rP_80105B04/fn_80109B18.cpp",
+    "src/game/rP_80105B04/fn_8010A2FC.cpp",
+    "src/game/rP_80105B04/fn_8010A958.cpp",
     "src/game/rP_80105B04/fn_8010B094.cpp",
     "src/game/rP_80105B04/fn_8010B964.cpp",
     "src/game/rP_80105B04/fn_8010C8EC.cpp",
@@ -33480,8 +33514,6 @@
     "fn_801095FC",
     "fn_801097FC",
     "fn_80109DF8",
-    "fn_8010A2FC",
-    "fn_8010A958",
     "fn_8010B260",
     "fn_8010D3BC",
     "fn_80110D38",
@@ -33494,7 +33526,7 @@
     "fn_80112364",
     "fn_801125B4"
    ],
-   "asm_bytes": 10200,
+   "asm_bytes": 7176,
    "asm_data": [],
    "dead_stripped": [
     "tu_ord_fn_801070A4",
@@ -38734,6 +38766,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rM_8014C9F8/tu_8015F408.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rM_8014C9F8/fn_8015F408.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8015F408",
+     "0x8015F524"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rM_8014C9F8/tu_8015F524.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -38844,6 +38892,22 @@
     ".text": [
      "0x8015FDA4",
      "0x80160018"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rM_8014C9F8/tu_80160018.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rM_8014C9F8/fn_80160018.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80160018",
+     "0x8016012C"
     ]
    },
    "status": "Matching"
@@ -40273,6 +40337,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rQ_80163178/tu_80169558.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rQ_80163178/fn_80169558.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80169558",
+     "0x80169718"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rQ_80163178/tu_80169718.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -41609,6 +41689,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rQ_80163178/tu_801729C0.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rQ_80163178/fn_801729C0.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801729C0",
+     "0x80172B18"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rQ_80163178/tu_80172B18.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -41753,6 +41849,22 @@
     ".text": [
      "0x80173F08",
      "0x80174014"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rQ_80163178/tu_80174014.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rQ_80163178/fn_80174014.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80174014",
+     "0x8017450C"
     ]
    },
    "status": "Matching"
@@ -53605,16 +53717,10 @@
     "src/game/rN_8025EEF0/fn_8026A390.cpp",
     "src/game/rN_8025EEF0/fn_8026A724.cpp",
     "src/game/rN_8025EEF0/fn_8026A864.cpp",
+    "src/game/rN_8025EEF0/fn_8026A9D4.cpp",
     "src/game/rN_8025EEF0/fn_8026AB7C.cpp",
     "src/game/rN_8025EEF0/fn_8026B200.cpp",
     "src/game/rN_8025EEF0/fn_8026BE70.cpp"
-   ],
-   "asm_functions": [
-    "fn_8026A9D4"
-   ],
-   "asm_bytes": 304,
-   "asm_data": [
-    "lbl_804D0238"
    ],
    "ranges": {
     ".text": [

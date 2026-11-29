@@ -1,5 +1,4 @@
-/* fn_80134F90: functionally equal (regs level per tools/check_regs.py; registers differ from the original). From wip/near4.cpp. */
-/* ===== fn_80134F90 (0x38C): 6 words, register swap only: the zero for the Vec stores must take r24 and the walker r23 (ours are reversed). Uses non-const statics and nested Hit inlines for slot order. Base must be checked as .rodata. ===== */
+/* fn_80134F90: exact (round m35). Lever: the zero for the Vec stores is a real variable, kept alive by a cast self-copy inside the loop (`zero = (u32)(int)zero;`, no code). Without it CW propagates the constant and re-hoists it as a temp that is coloured before every inline local; as a variable it follows the inline's reverse declaration order (k, n, zero, ww -> ww r23, zero r24) and its `li` is emitted in source order. Uses non-const statics and nested Hit inlines for slot order. */
 /* Map fade: applies distance fade to meshes flagged 0x4000000 from where they sit on screen. */
 #include "game/rL_80133EB4/map3d.h"
 #pragma use_lmw_stmw off
@@ -58,12 +57,10 @@ static inline int Hit6(const Vec& mn, const Vec& mx, Vec lo, Vec hi) {
     return !(mx.y < lo.y);
 }
 static inline void Scan(MapModel*& w, Vec* box, Vec& v) {
-    /*P*/
     int k;
     int n;
     u32 zero;
     MapModel* ww;
-/*E*/
     ww = w;
     zero = 0;
     n = 0;
@@ -73,6 +70,7 @@ static inline void Scan(MapModel*& w, Vec* box, Vec& v) {
         *(u32*)&v.x = zero;
         *(u32*)&v.y = zero;
         *(u32*)&v.z = zero;
+        zero = (u32)(int)zero;
         fn_80312DB4(&s->group, &v, &v);
         fn_803133E8(fn_8000FB94(), &v, &v);
         if (!(v.z > 0.0f) && !(v.z < -1.0f)) {
@@ -82,12 +80,10 @@ static inline void Scan(MapModel*& w, Vec* box, Vec& v) {
     }
 }
 void fn_80134F90(MapModel* mm) {
-    /*P*/
     void* cam;
     Mesh* m;
     int i;
     MapModel* w;
-/*E*/
     Vec box[4];
     Vec v;
     Vec mx;

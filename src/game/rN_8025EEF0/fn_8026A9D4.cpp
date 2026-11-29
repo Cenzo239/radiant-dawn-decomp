@@ -1,3 +1,4 @@
+/* EXACT (round m35): fn_8026A9D4, from equiv/fn_8026A9D4.cpp. Levers: the search inline takes n, i, ofs by reference from the caller (own locals declared id, n, i, ofs, like fn_8026AB7C), and the id is read back through the store (`id = *(u16*)(q + 0x5C) = lbl_804CC038;`), which colours it after the hoisted string-base lis. */
 /* fn_8026A9D4 (round 22, agent r22b): class `regs`, 8 words differ.
  * Intro-movie proc start (FE10Intro.bin): loads the intro resources, starts the fade,
  * stores the requested intro id (lbl_804CC038) at +0x5C and the index of its first table
@@ -179,13 +180,42 @@ static inline int introFind0(int id) {
     return -1;
 }
 
+static inline int introFindR0(int id, s16& n, int& ofs) {
+    int i;
+    void* h;
+    u8* t;
+    h = fn_80077064(INTRO_NAME);
+    n = (s16)fn_80109A2C(&h);
+    for (i = 0, ofs = 0; i < n; ofs += 0x40, i++) {
+        t = fn_80077064(INTRO_NAME) + 4;
+        if (id == t[ofs]) {
+            return i;
+        }
+    }
+    return -1;
+}
+static inline int introFindR1(int id, s16& n, int& i, int& ofs) {
+    void* h;
+    u8* t;
+    h = fn_80077064(INTRO_NAME);
+    n = (s16)fn_80109A2C(&h);
+    for (i = 0, ofs = 0; i < n; ofs += 0x40, i++) {
+        t = fn_80077064(INTRO_NAME) + 4;
+        if (id == t[ofs]) {
+            return i;
+        }
+    }
+    return -1;
+}
 #pragma push
 #pragma use_lmw_stmw off
 void fn_8026A9D4(u8* q) {
     IntroProc* p = (IntroProc*)q;
     int m;
     int id;
+    s16 n;
     int i;
+    int ofs;
     fn_800A8660();
     fn_80075D78(lbl_8037307C + 0x19);
     p->m6C = fn_8001D3B4(lbl_8037307C + 0x27);
@@ -195,9 +225,8 @@ void fn_8026A9D4(u8* q) {
     fn_800CD4A4(4);
     fn_80250E38(0, 0.0f, 0.0f);
     fn_80250F0C(0, 0.7f, 0.0f);
-    id = lbl_804CC038;
-    *(u16*)(q + 0x5C) = id;
-    *(s16*)(q + 0x5E) = introFind0(id);
+id = *(u16*)(q + 0x5C) = lbl_804CC038;
+    *(s16*)(q + 0x5E) = introFindR1(id, n, i, ofs);
     fn_80109744(fn_80060728(lbl_803CAB38));
     m = 2;
     ((GameCfg*)fn_80060728(lbl_803CAB38))->mode = m;

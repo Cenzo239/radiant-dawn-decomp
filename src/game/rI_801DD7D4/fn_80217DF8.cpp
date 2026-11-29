@@ -1,3 +1,4 @@
+/* EXACT (round m35): fn_80217DF8, from equiv/fn_80217DF8.cpp. Lever (colouring model): the selected row comes from a two-level inline (getSel2 -> getSel, with a named local) and the row colour from a one-level inline pick(k++, sel); that puts sel in r29 and the colour in r28 (as own locals they came out swapped whatever the declaration order). */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
@@ -61,6 +62,9 @@ static inline FnT forEach(LNode* n, LNode* e, FnT f) {
     if (p) { v1 = p->fld; q = p->parent; if (q) { v2 = q->fld; r = q->parent; if (r) { v3 = r->fld; t = r->parent; if (t) { v3 *= fn(t); } v2 *= v3; } v1 *= v2; } v0 *= v1; } \
 }
 static inline void setR(MV* o, s16 a, s16 b, s16 c, s16 d) { o->a58 = a; o->a5a = b; o->a5c = c; o->a5e = d; }
+static inline int pick(int k, int sel) { int c = 0; if ((s16)k == (s16)sel) c = 0x1d; return c; }
+static inline int getSel(MV* o) { int s = o->v34(); return s; }
+static inline int getSel2(MV* o) { return getSel(o); }
 void fn_80217DF8(MV* o, void* c) {
     f32 e, d, b, a;
     int col;
@@ -89,14 +93,13 @@ void fn_80217DF8(MV* o, void* c) {
     fn_8007E174(0, (u16)(o->flags | 3));
     fn_8007E164();
     s = (Slot*)(o->a6c + o->a98 * 0x78);
-    sel = o->v34();
+    sel = getSel2(o);
     y = yo + 0xc;
     k = 0;
     base = lbl_80371974;
     for (i = 0; i < 10; i++, s++) {
         if (s->a8 != 0) {
-            col = 0;
-            if ((s16)k++ == (s16)sel) col = 0x1d;
+            col = pick(k++, sel);
             str = fn_800D0864((const char*)s->a4);
             fn_800CB278((0x5f - (s16)fn_800CA3DC(1.0f, str, -1)) >> 1, (s16)y, col, base + 0x93, str);
             y += 0x1c;

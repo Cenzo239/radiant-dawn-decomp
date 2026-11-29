@@ -1,4 +1,4 @@
-/* NEAR MISS: fn_8003DD6C, 13 positions of 1620 (not counting the pool label): after the arrow draws, xb wants r29 and yc r27; this gives r27 and r25 (yc takes y's register). See NOTES.md round 14. */
+/* fn_8003DD6C: exact (round m35). Levers: `#pragma opt_lifetimes off` with variable reuse the way the original shares registers: after the arrow draws the second column x is stored in `du` (r29) and the row y in `show` (r27), both dead by then; the y is copied to a block local right before each Act call (`int yv = show;`) so the int->float conversions keep their order. */
 #include "game/rE_800E5DE4/types.h"
 typedef unsigned long long u64;
 #pragma pool_strings on
@@ -133,6 +133,15 @@ static inline void Act(Cmd* c, f32 x, f32 y, u8 a) {
     c->ctl->alpha = a;
     c->ctl->flags &= ~0x10;
 }
+/* The x of the second column lives in `du` (dead by then) and the row y in `show`, so they get the registers the original uses. */
+#if TARGET_PC
+#define XB xb
+#define XB_SET(v) (xb = (v))
+#else
+#define XB ((int)du)
+#define XB_SET(v) (du = (BU*)(v))
+#endif
+#pragma opt_lifetimes off
 static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char* buf, Pt4& cp, int* xs, C4& c, void*& tex) {
     /*P*/
     f32 x8;
@@ -277,24 +286,24 @@ static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char
         Icon(du, 1, 0xee);
         if (!un) {
             xa = x + 0xe3;
-            xb = x + 0x66;
-            yc = y + 0xcf;
+            XB_SET(x + 0x66);
+            show = y + 0xcf;
             if (fn_801D09F0()) {
                 xa -= 0xc;
-                xb -= 0xc;
+                XB_SET(XB - 0xc);
             }
             xs[0] = xa;
-            xs[1] = xb;
+            xs[1] = XB;
             xs[2] = xa;
-            xs[3] = xb;
+            xs[3] = XB;
             i = -1;
             j = -1;
             if (fn_8002C84C(lbl_803C8E80, 0) == 2) i = 0;
             if (fn_8002C84C(lbl_803C8E80, 1) == 2) j = 1;
             if (fn_8002C84C(lbl_803C8E80, 0) == 4) i = 2;
             if (fn_8002C84C(lbl_803C8E80, 1) == 4) j = 3;
-            if (i != -1) { int xv = xs[i]; Act(cp.c[i], xv, yc, alpha); }
-            if (j != -1) { int xv = xs[j]; Act(cp.c[j], xv, yc, alpha); }
+            if (i != -1) { int xv = xs[i]; int yv = show; Act(cp.c[i], xv, yv, alpha); }
+            if (j != -1) { int xv = xs[j]; int yv = show; Act(cp.c[j], xv, yv, alpha); }
         }
     } else {
         u32 kw = 0xc0;

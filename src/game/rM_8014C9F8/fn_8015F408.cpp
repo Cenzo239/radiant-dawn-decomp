@@ -1,3 +1,4 @@
+/* EXACT (round m35): fn_8015F408, from equiv/fn_8015F408.cpp. Levers: the body is an inline taking (unit, cmd) so cmd (r31) and the unit (r30) are inline parameters coloured before v; `v = f(); v -= g();` in two statements; the +0x116 store written before the clamped +0x3BA value, both without named temporaries. */
 /* Round 20, functionally equal (check_regs.py: sched): fn_8015F408. Self-contained. Parent file with its exported fn_ bodies removed plus the fragment from wip/near.cpp, use_lmw_stmw set from the original. Moved (harmless): prologue only, stw r30 and mr r31,r3 swapped. */
 /* AI: move bonus commands and the per-unit driver procs, 8015F2DC..80160508. */
 #include "game/rM_8014C9F8/ai.h"
@@ -251,37 +252,36 @@ void fn_8015FB20(void);
 /* ---- from build/tmp/r20small/rM/frag_fn_8015F408.cpp ---- */
 extern "C" {
 /* from fn_8015F2DC.cpp */
-void fn_8015F408(Unit* u) {
+static inline int clampS8(int t) { if (t > 0x7F) t = 0x7F; if (t < -0x80) t = -0x80; return t; }
+static inline s8 clampS8b(int t) { if (t > 0x7F) t = 0x7F; if (t < -0x80) t = -0x80; return t; }
+static inline void addHp(Unit* w, int d) { int t = (s8)*((u8*)w + 0x3BA) + d; if (t > 0x7F) t = 0x7F; if (t < -0x80) t = -0x80; ((s8*)w)[0x3BA] = t; }
+static inline void body(Unit* w, AiCmd* c) {
     /*P*/
-    AiCmd* c = lbl_804CB8B8;
     int v;
     Unit* o;
     u32 b;
 /*E*/
     lbl_804183F0.res[c->a] = 0;
-    o = *(Unit**)((u8*)u + 0x3C0);
+    o = *(Unit**)((u8*)w + 0x3C0);
     b = (c->fl >> 7) & 1;
-    if (o != NULL && (b != 0 || o == u)) {
+    if (o != NULL && (b != 0 || o == w)) {
         int t;
-        v = fn_8012408C(u) - fn_801725A0(u);
-        if (v + fn_8012408C(u) < 0) {
-            v = fn_8012408C(u);
+        v = fn_8012408C(w); v -= fn_801725A0(w);
+        if (v + fn_8012408C(w) < 0) {
+            v = fn_8012408C(w);
         }
-        {
-            int p = (s8)*((u8*)u + 0x3BA);
-            int mm = ((u8*)u)[0x116];
-            t = p - v;
-            ((s8*)u)[0x116] = mm - v;
-        }
+        ((s8*)w)[0x116] = ((u8*)w)[0x116] - v;
+        t = (s8)*((u8*)w + 0x3BA) - v;
         if (t > 0x7F) {
             t = 0x7F;
         }
         if (t < -0x80) {
             t = -0x80;
         }
-        ((s8*)u)[0x3BA] = t;
+        ((s8*)w)[0x3BA] = t;
     }
-    lbl_804183F0.res[c->a] = fn_8012408C(u);
-    fn_80129550(u, lbl_804CB8B4);
+    lbl_804183F0.res[c->a] = fn_8012408C(w);
+    fn_80129550(w, lbl_804CB8B4);
 }
+void fn_8015F408(Unit* u) { body(u, lbl_804CB8B8); }
 }
