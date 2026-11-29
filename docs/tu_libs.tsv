@@ -368,7 +368,7 @@ wii-ipl/libs/NW4R/src/snd/snd_AxManager.cpp	codegen	21		function __ct__Q44nw4r3s
 wii-ipl/libs/NW4R/src/snd/snd_FxReverbStd.cpp	duplicate	1		overlaps another library source that places
 wii-ipl/libs/NW4R/src/snd/snd_SoundArchivePlayer.cpp	stripped	22		function __ct__Q34nw4r3snd18SoundArchivePlayerFv size 0x14C, DOL has 0x12C
 wii-ipl/libs/NW4R/src/snd/snd_WsdPlayer.cpp	stripped	16		function __ct__Q44nw4r3snd6detail9WsdPlayerFv size 0x74, DOL has 0x6C
-wii-ipl/libs/NW4R/src/ut/ut_CharWriter.cpp	codegen	4		function SetCursor__Q34nw4r2ut10CharWriterFff at 0x8035D53C breaks contiguity (expected 0x8035C2F8)
+wii-ipl/libs/NW4R/src/ut/ut_CharWriter.cpp	other	7		dead-stripped object would rename library symbol fn_8035D558 (MoveCursorX__Q36nw4hbm2ut10CharWriterFf)
 wii-ipl/libs/NW4R/src/ut/ut_LinkList.cpp	duplicate	5		overlaps another library source that places
 wii-ipl/libs/NW4R/src/ut/ut_TextWriterBase.cpp	extra-symbol	0		expected one .text section, found 0
 wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp	ok	4	.text:8035BF6C-8035C07C	
@@ -498,5 +498,5 @@ xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp	ok	52	.text:80345840-8034
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp	ok	6	.text:80351460-803517EC .data:803B4E30-803B4EB0	
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_drawInfo.cpp	stripped	1		function __dt__Q36nw4hbm3lyt8DrawInfoFv not in symbols.txt
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/math/math_triangular.cpp	duplicate	3		overlaps another library source that places
-xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/ut/ut_CharWriter.cpp	codegen	28		function SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color at 0x8035D064 breaks contiguity (expected 0x8035CF04)
+xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/ut/ut_CharWriter.cpp	codegen	29		function SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color at 0x8035D064 breaks contiguity (expected 0x8035CF04)
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/ut/ut_TagProcessorBase.cpp	duplicate	8		overlaps another library source that places

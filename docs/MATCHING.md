@@ -1175,3 +1175,20 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
   - A constant the original keeps in a saved register across calls (`li r30,1 ... mr r31,r30`) didn't come back with any type, alias or pragma form; treat it as a wall.
   - check_regs "sched N" can fall while raw words rise; compare masked diff lines instead.
   - Check src/game for drafts under other file names (first function of the file, wip/) before writing a function fresh.
+
+## Round m31 (three Opus agents: two matching, one build)
+
+- Focus: functions without exact C that keep whole units in asm (first users of shared literals, owners of pool data). 5 new exact functions plus a rewrite:
+  - fn_800A4D88 (rG): two separate walking pointers for the store and the PSVECAdd argument, declared, initialised and stepped in the same order (`for (p = r, q = r, i = 0; i < 2; i++, p++, q++)`), p taking the store; only 2 of 16 orders match.
+  - fn_800A47AC (rG): declare the callee as returning Vec by value (`Vec fn_800A4D88(Body*)`); `Vec a = f(b);` gives the temp and word copy, `b->m30 = f(b);` the float copy. First compile.
+  - fn_801D820C (rF): width and height as block locals before the draw call (`s16 w = 0.7638191f * RW(*r); s16 h = RH(*r);`), 25 -> 10 -> 0.
+  - fn_80184324 (rF): `int idx = g->idx;` and the last store by byte offset `*(GMap**)((u8*)lbl_804CB908 + idx * 4) = NULL;` so CW keeps idx, not idx*4, across the call.
+  - fn_801FB050 (rI): the u64 flag test as `!(*fn_801116B8(e) & 4)` (`li 0; srawi; rlwinm; or.`); `(x & 4) == 0` folds to one `rlwinm.`.
+  - fn_8024CF54 (rS, sound manager init): rewritten against sndmgr.h (thread stack at +0xD30 and message buffer at +0x1D50 split out as their own statics, layout unchanged).
+- Walls this round: fn_801B78F0 (5 words, rect template load/store order), fn_80289214 (139, saved registers rotated by one), fn_80107DC4 (a `clrlwi` CW drops before peephole), fn_800FBC90, fn_800D0BFC, fn_801BFB58, fn_80168BF0 (2 each, order or one register).
+- Lessons:
+  - Check callee prototypes for by-value struct returns; a draft that copies an out-parameter through a word-copy struct can match at once with `Vec f(...)`.
+  - Two strength-reduced pointers with swapped roles: make both explicit walking pointers, in one order in declaration, for-init and step.
+  - `noexact`-style lists miss wip drafts: grep src/game/**/wip before writing fresh.
+  - A narrowing CW drops for a value with only small constant definitions is removed before peephole; `peephole off` doesn't bring it back.
+  - Splitting a struct-copy local's declaration from its assignment scalarises the copy into byte registers.

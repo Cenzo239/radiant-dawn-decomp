@@ -4081,8 +4081,8 @@
 "SetupGXWithColorMapping__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color": 2151012364,
 "SetupGX__Q36nw4hbm2ut10CharWriterFv": 2151006968,
 "__ct__Q36nw4hbm2ut10CharWriterFv": 2151006332,
-"__dt__Q36nw4hbm2ut5ColorFv": 2150963440,
-"__dt__Q46nw4hbm2ut10CharWriter12ColorMappingFv": 2151006888
+"__dt__Q36nw4hbm2ut10CharWriterFv": 2151006888,
+"__dt__Q36nw4hbm2ut5ColorFv": 2150963440
 },
 "wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp": {
 "InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding": 2151013228

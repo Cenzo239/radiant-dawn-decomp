@@ -360,7 +360,7 @@ namespace nw4r {
                 f32 textPosX = hMag * (textWidth - lineWidth);
 
                 writer.SetCursorX(textRect.left + textPosX);
-                writer.PrintMutable(strPos, lineStrNum);
+                writer.Print(strPos, lineStrNum);  // FE10 nw4hbm: Print, not PrintMutable (bl 0x8035F114)
 
                 if (bOver) {
                     writer.Print(L"\n");  // FE10 nw4hbm

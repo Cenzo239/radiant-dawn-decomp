@@ -1,22 +1,9 @@
-/* fn_801D820C (round 22, agent r22b): class `sched`, 2 masked words differ.
- * Draw a selectable icon frame: background sprite 0xA at (x, y), then sprite idx of the
- * icon sheet (fn_80006B84) tinted white when `on` (grey 80 80 80 E4 when off). With `on`
- * and `pulse` the tint pulses once a second: v = 255 * (0.5 * (1 + sin(2*pi*ms/1000))
- * + 0.5), clamped to 255, colour (v, v, v, 255). Drawn squeezed (0.7638191 * width) at
+/* Exact (round m31): fn_801D820C. Draw a selectable icon frame: background sprite 0xA at (x, y),
+ * then sprite idx of the icon sheet (fn_80006B84) tinted white when `on` (grey 80 80 80 E4 when off).
+ * With `on` and `pulse` the tint pulses once a second. Drawn squeezed (0.7638191 * width) at
  * (x+6, y+6) when fn_801D09F0() returns non-zero, else at (x+4, y+4).
- * Built with tools/equiv/mkself.py from rR_80175E5C/fn_801D772C.cpp and the section in
- * rR_80175E5C/wip/fn_801D772C.cpp (161 of 212 words before), with these fixes:
- *  - the base colours are local POD aggregate initialisers returned from an inline
- *    (baseCol): the original reads them as .sdata2 templates (lbl_804CF7FF+1..+8) and
- *    copies the result word-wise; the fragment indexed lbl_804CF7FF as an array;
- *  - fn_8028C764 (s64 -> float, __cvt_sll_flt) returns f32: the fragment declared it f64
- *    and added an frsp; fn_8028C418/fn_8028C634 are the signed __div2i/__mod2i;
- *  - `r = &lbl_804CBAE8` after the second alpha call.
- * Remaining: the colour argument's byte copies and the squeezed-width conversion are
- * scheduled differently; our pulse colour reads its 0xFF from a 4-byte template instead of
- * the original's single byte (same value, verified). symcheck --anon --xargs: 48 blocks,
- * 0 differ.
- */
+ * Replaces equiv/fn_801D820C.cpp (round 22, 25 words): the squeezed branch takes the width and
+ * the height as block locals (`s16 w = 0.7638191f * RW(*r); s16 h = RH(*r);`) before the call. */
 /* Window parts built from the sheet sprite primitives. The primitives are declared here
    with s16 and u16 arguments, which is what the callers extend to; the definitions in
    fn_801D60D0.cpp take int. */
@@ -219,7 +206,9 @@ void fn_801D820C(s16 x, s16 y, int idx, int on, int pulse, u16 fl) {
     }
     fn_80006B84(lbl_804CBDF8, lbl_8041EF60, lbl_8041EF80, 0, idx);
     if (fn_801D09F0()) {
-        fn_801D6D68(x + 6, y + 6, (s16)(0.7638191f * RW(*r)), RH(*r), fl, r, Color(c.r, c.g, c.b, c.a), 0);
+        s16 w = 0.7638191f * RW(*r);
+        s16 h = RH(*r);
+        fn_801D6D68(x + 6, y + 6, w, h, fl, r, Color(c.r, c.g, c.b, c.a), 0);
     } else {
         fn_801D6A4C(x + 4, y + 4, RW(*r), RH(*r), fl, r, Color(c.r, c.g, c.b, c.a), 0);
     }

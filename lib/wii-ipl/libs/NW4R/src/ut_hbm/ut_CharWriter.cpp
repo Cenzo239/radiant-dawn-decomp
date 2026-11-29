@@ -36,6 +36,8 @@ namespace nw4r {
             EnableLinearFilter(true, true);
         }
 
+        CharWriter::~CharWriter() {}
+
         void CharWriter::SetFont(const Font& font) {
             mFont = &font;
         }

@@ -850,3 +850,10 @@ Two build agents and one library agent, then one pipeline run. Result: `main.dol
 - tu_analyze: a .sdata2 cut inside a dtk mis-split word (7+1-byte items) is rounded down to the word.
 - Source fixes in units 0x802889D8 (s64 instead of u64), 0x801ADED4 and 0x800CD5F4 (strings through the pool label instead of StringPool scaffolding), 0x80011E28 (gmtab.h: the GMaterial ID tables once, in DOL order), 0x800C1220 (two files' same-named `static const` collapsed into one in the TU: renamed).
 - Hand removals after try_units (link failures): wii-ipl ut_hbm/ut_ResFontBase.cpp (undefined `nw4hbm::ut::Font::__vt`), ut_hbm/ut_TextWriterBase.cpp (undefined `CharWriter::~CharWriter()`), lyt_hbm/lyt_textBox.cpp (needs TextWriterBase::PrintMutable), wiiplay MSL/printf.c (undefined `__pformatter`: the DOL's copy is the local `__pformatter_80290228`). The m29 hand reverts are no longer needed.
+
+## Round m31 (2026-11-29)
+
+- rH file closure redone with the real TU boundaries from the data sections (every MWCC .data/.sdata2 section starts 8-aligned): no cut at 0x80122770 or 0x80122460 (fn_801221E8's lbl_80385D70 and fn_80122E8C's jump table are contiguous); cuts at 0x8011D580, 0x8012C260, 0x8012D158, 0x8012F070 kept. fn_empty.cpp split into its four real functions.
+- HBM text: wii-ipl ut_CharWriter.cpp gets the out-of-line `~CharWriter()` the DOL has at 0x8035C2A8 (map.json had named it the identical ColorMapping dtor); map.json HBM vtable names nw4r -> nw4hbm (Font, ResFontBase); lyt_textBox DrawSelf calls `Print`, not `PrintMutable`. MSL printf.c links once `__pformatter` is `scope:global` in symbols.base.txt.
+- dtk mis-split at lbl_804CF7F8/lbl_804CF7FF (really 0.1f and three colours): fix written (build/tmp/m29b/b/symbols_2328.patch.txt) but not applied: no gain, and files still use the old labels.
+- Result: no hand removals after try_units; `main.dol: OK`, 69.92% code, 88.18% functions.

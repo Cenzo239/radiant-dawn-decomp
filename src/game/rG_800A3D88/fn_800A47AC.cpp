@@ -1,4 +1,7 @@
-// WIP, does not match: 7 lines: one float register in the x/y/z store after fn_8001EF30 (y in f3, then f3 reloaded with the 1.0f argument).
+// fn_800A47AC: battle camera, recompute the target position and view flags.
+// Exact (round m31): fn_800A4D88 returns Vec by value; `Vec a = fn_800A4D88(b);`
+// gives the original's temp + word copy in the blend branch, and
+// `b->m30 = fn_800A4D88(b);` the float copy in the other branch.
 #include "game/rG_800A3D88/chr.h"
 
 // Battle camera: recompute the target position and view flags.
@@ -20,9 +23,8 @@ struct Body {
     Tgt* mA0[2];
 };
 extern char lbl_80365064[];
-struct W3 { u32 a, b, c; };
 void* fn_800A7460(void*, const char*);
-void fn_800A4D88(W3*, Body*);
+Vec fn_800A4D88(Body*);
 f32 fn_800A5120(Body*);
 f32 fn_8001EF30(f32, f32, f32, f32);
 f32 fn_800A526C(Body*);
@@ -45,25 +47,14 @@ static inline Tgt* Target(Body* b) {
     }
     return NULL;
 }
-static inline void Set(Vec* d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
-static inline void Set2(Body* d, f32 x, f32 y, f32 z) { d->m30.x = x; d->m30.y = y; d->m30.z = z; }
-static inline void Set3(Body* d, f32 x, const Vec& v) { d->m30.x = x; d->m30.y = v.y; d->m30.z = v.z; }
-static inline void Slide(Body* b, const Vec& a, f32 v) { b->m30.x = fn_8001EF30(b->m30.x, a.x, 1.0f, 0.125f); b->m30.y = a.y; b->m30.z = a.z; b->m60 = fn_8001EF30(b->m60, v, 1.0f, 0.125f); }
-static inline void Ap(f32& x, f32 t) { x = fn_8001EF30(x, t, 1.0f, 0.125f); }
-static inline void Ap2(f32* x, f32 t) { *x = fn_8001EF30(*x, t, 1.0f, 0.125f); }
-static inline f32 Ap3(f32 x, f32 t) { return fn_8001EF30(x, t, 1.0f, 0.125f); }
-struct F47AC { Vec r0; Vec r1; Vec a1; };
 void fn_800A47AC(Body* b, int mode) {
-    F47AC f;
-/*P*/
-Tgt* t;
-Tgt* u;
-Body* q2;
-Body* q;
-bool side;
-int i;
-int i2;
-/*E*/
+    Tgt* t;
+    Tgt* u;
+    Body* q2;
+    Body* q;
+    bool side;
+    int i;
+    int i2;
     side = 0;
     t = Target(b);
     if (t != NULL) {
@@ -74,20 +65,14 @@ int i2;
     }
     b->m6f = side;
     if (mode != 0) {
-        fn_800A4D88((W3*)&f.r1, b);
-        *(W3*)&f.a1 = *(W3*)&f.r1;
+        Vec a = fn_800A4D88(b);
         f32 v = fn_800A5120(b);
-        f32 nx, z, y;
-        nx = fn_8001EF30(b->m30.x, f.a1.x, 1.0f, 0.125f);
-        y = f.a1.y;
-        z = f.a1.z;
-        b->m30.x = nx;
-        b->m30.y = y;
-        b->m30.z = z;
+        b->m30.x = fn_8001EF30(b->m30.x, a.x, 1.0f, 0.125f);
+        b->m30.y = a.y;
+        b->m30.z = a.z;
         b->m60 = fn_8001EF30(b->m60, v, 1.0f, 0.125f);
     } else {
-        fn_800A4D88((W3*)&f.r0, b);
-        b->m30 = f.r0;
+        b->m30 = fn_800A4D88(b);
         b->m60 = fn_800A5120(b);
     }
     b->m64 = 1.0f;

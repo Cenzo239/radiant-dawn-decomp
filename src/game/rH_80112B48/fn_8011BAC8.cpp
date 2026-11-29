@@ -15,7 +15,7 @@ struct SlFn {
     SlFn() {}
     SlFn(SlMF x) : f(x) {}
 };
-extern SlMF lbl_80385CD4;
+extern u32 lbl_80385CD4[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
 extern void fn_8008A5AC(void*, u8);
 extern void fn_8008A5C0(void*, u16);
 extern u8 fn_8008A1A0(void*);
@@ -67,7 +67,7 @@ void fn_8011BAC8(Sl* list, void* s) {
 
 void fn_8011BC50(Sl* list, void* s) {
     {
-        SlFn g(lbl_80385CD4);
+        SlFn g(*(SlMF*)lbl_80385CD4);
         SlEach(list, list + 18, g);
     }
     {

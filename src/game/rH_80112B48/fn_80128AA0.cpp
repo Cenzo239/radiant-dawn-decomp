@@ -12,6 +12,7 @@
  */
 #include "game/rH_80112B48/types.h"
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369170) */
 struct Empty {
     Empty() {}
     char c;

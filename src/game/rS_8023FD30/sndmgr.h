@@ -141,8 +141,9 @@ SndFader lbl_8042F0D0[8];           /* +0x938 sChanD */
 SndFader lbl_8042F170;              /* +0x9D8 */
 SndFader lbl_8042F184;              /* +0x9EC */
 SndFader lbl_8042F198;              /* +0xA00 */
-u8 lbl_8042F1B0[0x1D30 - 0xA18];    /* +0xA18 thread and its stack (8-aligned: +0xA14 is padding) */
+u8 lbl_8042F1B0[0xD30 - 0xA18];     /* +0xA18 thread (8-aligned: +0xA14 is padding) */
 }
+static u8 sStack[0x1000];           /* +0xD30 its stack (fn_8024CF54 addresses it off the pool base) */
 #define sFader6E0 lbl_8042EE78
 #define sFader6F4 lbl_8042EE8C
 #define sFader708 lbl_8042EEA0
@@ -156,7 +157,8 @@ u8 lbl_8042F1B0[0x1D30 - 0xA18];    /* +0xA18 thread and its stack (8-aligned: +
 #define sFader9D8 lbl_8042F170
 #define sFader9EC lbl_8042F184
 #define sFaderA00 lbl_8042F198
-static u8 sCmdQueue[0x1DB0 - 0x1D30]; /* +0x1D30 OSMessageQueue and its buffer */
+static u8 sCmdQueue[0x20];          /* +0x1D30 OSMessageQueue */
+static u8 sCmdMsgs[0x1DB0 - 0x1D50]; /* +0x1D50 its buffer (addressed off the pool base) */
 extern "C" {
 SndLockRaw lbl_80430548;            /* +0x1DB0 sCmdMutexRaw */
 SndCmd lbl_80430568[24];            /* +0x1DD0 sCmds (8-aligned) */

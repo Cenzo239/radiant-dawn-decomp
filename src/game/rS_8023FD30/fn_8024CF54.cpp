@@ -1,95 +1,10 @@
-/* Exact (round m13): fn_8024CF54 (sound manager init, 0x8BC). The channel-loop pointers a..d and k moved to the
-   function's local list, whole list in hill-climbed order. Like the equiv draft, this file also emits an
-   __sinit for sMutex (the original's lives with the manager statics).
-   r16b wip with the four channel pointers declared a, b, c, d (original addi order).
-   Own static layout split where the original addresses blocks off the pool base;
-   ...bss.0 = lbl_8042E798 (fn_8024CF54.symbols.json). */
-#include "game/rS_8023FD30/types.h"
-/* The manager statics as in sndmgr.h, split further where this function addresses a block
-   directly from the pool base: the heap at +0x28, the two effect blocks at +0x38C and +0x524,
-   the thread at +0xA18 and its stack at +0xD30, and the message buffer at +0x1D50. */
-class SndLockable {
-public:
-    SndLockable();
-    virtual void lock();   /* +0x08 */
-    virtual void v0C();
-    virtual void unlock(); /* +0x10 */
-    u8 pad04[0x28 - 4];
-};
-struct SndFader {
-    s32 t;
-    s32 frames;
-    f32 cur;
-    f32 from;
-    f32 to;
-};
-struct SndCmd {
-    u8 type;
-    s8 busy;
-    s8 cancel;
-    u8 pad03;
-    s32 result;
-    u32 id;
-    u32 arg;
-};
-class SndPlayer;
-static SndLockable sMutex;          /* +0x000 lbl_8042E798 */
-static u8 sHeap[0x60 - 0x28];        /* +0x028 */
-static u8 sMember60[0x98 - 0x60];    /* +0x060 */
-static u8 sPad098[0xFC - 0x98];      /* +0x098 */
-static u8 sGroups[0x288 - 0xFC];     /* +0x0FC */
-static u8 sPad288[0xC];
-static u8 sEffect[0xC];              /* +0x294 effect state */
-static u8 sEffect2[0x38C - 0x2A0];
-static u8 sEffA[0x14];               /* +0x38C lbl_8042EB24 */
-static u8 sEffA2[0x524 - 0x3A0];
-static u8 sEffB[0x5F0 - 0x524];      /* +0x524 lbl_8042ECBC */
-static SndPlayer* sPoolA[4];        /* +0x5F0 */
-static SndPlayer* sPoolB[16];       /* +0x600 */
-static SndPlayer* sPoolC[16];       /* +0x640 */
-static SndPlayer* sPoolD[4];        /* +0x680 */
-static SndFader sFaderDefault;      /* +0x690 */
-static SndFader sFader6A4;
-static SndFader sFader6B8;
-static SndFader sFader6CC;
-static SndFader sFader6E0;
-static SndFader sFader6F4;
-static SndFader sFader708;
-static SndFader sFader71C;
-static SndFader sFader730;
-static SndFader sFader744;
-static SndFader sChanA[8];          /* +0x758 */
-static SndFader sChanB[8];          /* +0x7F8 */
-static SndFader sChanC[8];          /* +0x898 */
-static SndFader sChanD[8];          /* +0x938 */
-static SndFader sFader9D8;
-static SndFader sFader9EC;
-static SndFader sFaderA00;
-static u8 sPadA14[4];
-static u8 sThread[0xD30 - 0xA18];    /* +0xA18 OSThread */
-static u8 sStack[0x1000];           /* +0xD30 */
-static u8 sCmdQueue[0x20];          /* +0x1D30 OSMessageQueue */
-static u8 sCmdMsgs[0x1DB0 - 0x1D50]; /* +0x1D50 its buffer */
-static u8 sCmdMutex[0x20];          /* +0x1DB0 */
-static SndCmd sCmds[24];            /* +0x1DD0 */
-extern "C" {
-extern char lbl_80391888[];
-}
-struct SndGuard {
-    void* vt;
-    SndLockable* m;
-    SndGuard(SndLockable& x) {
-        vt = lbl_80391888;
-        m = &x;
-        x.lock();
-    }
-    ~SndGuard() {
-        vt = lbl_80391888;
-        m->unlock();
-    }
-};
-/* Sound manager start-up: resets every fader and pool, sets up the heap, the sound groups,
-   the effect and reverb blocks, the command queue, and starts the sound thread. */
+/* Exact (round m13, rewritten in m31 against sndmgr.h): fn_8024CF54 (sound manager init, 0x8BC).
+   The channel-loop pointers a..d and k moved to the function's local list, whole list in
+   hill-climbed order; the four channel pointers declared a, b, c, d (original addi order).
+   Uses the shared static block of sndmgr.h (which splits the thread stack at +0xD30 and the
+   message buffer at +0x1D50 into their own statics, because this function addresses them off
+   the pool base). ...bss.0 = lbl_8042E798 (fn_8024CF54.symbols.json). */
+#include "game/rS_8023FD30/sndmgr.h"
 struct FlagSet {
     u32 pad;
     u32 w[1];
@@ -330,7 +245,7 @@ void fn_8024CF54(void* heap, void* arc) {
     lbl_804CBFF8 = 0;
     memset(sCmds, 0, 0x180);
     fn_8031D224(sCmdQueue, sCmdMsgs, 0x18);
-    fn_8031FC48(sThread, fn_8024CCF8, 0, sStack + 0x1000, 0x1000, 0x12, 1);
-    fn_803202B0(sThread);
+    fn_8031FC48(lbl_8042F1B0, fn_8024CCF8, 0, sStack + 0x1000, 0x1000, 0x12, 1);
+    fn_803202B0(lbl_8042F1B0);
 }
 }

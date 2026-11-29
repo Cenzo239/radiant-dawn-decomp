@@ -1,7 +1,5 @@
-/* WIP (round 19): class `other`, 40 of 43 instructions, complete and believed correct. Left: the second
-   test is `li r0,0; srawi r0,r0,31; rlwinm r3,r3,0,29,29; or. r0,r3,r0` in the original (the only place
-   in the DOL): a 64-bit compare of the masked low word with a sign-extended int 0. Ours folds it to one
-   `rlwinm.`; 12 spellings tried. */
+/* Exact (round m31). Replaces wip/r19i/fn_801FB050.cpp (14 words): the 64-bit flag test spelled
+   `!(flags & 4)` keeps the original's `li 0; srawi; rlwinm; or.` (`(flags & 4) == 0` folds to one rlwinm.). */
 /* fn_801FB050: TRUE for a held item that is neither locked/equipped-only (item flag 0x20000 or the
    inventory entry's 0x10 bit) nor flagged 4 in its item data: i.e. an item that may be handed over. */
 #include "game/rI_801DD7D4/types.h"
@@ -17,7 +15,7 @@ BOOL fn_801FB050(Inv* e) {
     t = TRUE;
     if ((*(u32*)fn_801116B8(e) & 0x20000) == 0 && e->bit10 == 0) t = FALSE;
     if (!t) {
-        if ((*fn_801116B8(e) & 4) == 0) r = TRUE;
+        if (!(*fn_801116B8(e) & 4)) r = TRUE;
     }
     return r;
 }

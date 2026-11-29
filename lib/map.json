@@ -26925,7 +26925,7 @@
 556,
 "ok"
 ],
-"__dt__Q46nw4hbm2ut10CharWriter12ColorMappingFv": [
+"__dt__Q36nw4hbm2ut10CharWriterFv": [
 2151006888,
 64,
 "ok"
@@ -31131,7 +31131,7 @@
 "GetCursorY__Q34nw4r2ut10CharWriterCFv": 2151011712,
 "GetCursorX__Q34nw4r2ut10CharWriterCFv": 2151011704,
 "SetCursor__Q34nw4r2ut10CharWriterFff": 2151011644,
-"__dt__Q34nw4r2ut10CharWriterFv": 2151006888,
+"__dt__Q36nw4hbm2ut10CharWriterFv": 2151006888,
 "btu_count": 2152508512,
 "execute_btu": 2152508516,
 "_btu_g_count": 2152514544,
@@ -31217,8 +31217,8 @@
 "GetFontHeight__Q36nw4hbm2ut10CharWriterCFv": 2151011112,
 "GetLineHeight__Q36nw4hbm2ut17TextWriterBase<w>CFv": 2151018584,
 "GetTabWidth__Q36nw4hbm2ut17TextWriterBase<w>CFv": 2151018748,
-"__vt__Q34nw4r2ut4Font": 2151376400,
-"__vt__Q44nw4r2ut6detail11ResFontBase": 2151376312,
+"__vt__Q36nw4hbm2ut4Font": 2151376400,
+"__vt__Q46nw4hbm2ut6detail11ResFontBase": 2151376312,
 "npio2_hw": 2151108424,
 "two_over_pi": 2151108160,
 "__kernel_rem_pio2": 2150185124,

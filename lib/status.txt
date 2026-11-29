@@ -390,7 +390,7 @@ DIFF     0/48  wii-ipl/libs/NW4R/src/ut/ut_CharWriter.cpp
 MATCH    5/6   wii-ipl/libs/NW4R/src/ut/ut_LinkList.cpp
 DIFF     0/91  wii-ipl/libs/NW4R/src/ut/ut_TextWriterBase.cpp
 MATCH    4/4   wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp
-MATCH   28/30  wii-ipl/libs/NW4R/src/ut_hbm/ut_CharWriter.cpp
+MATCH   28/31  wii-ipl/libs/NW4R/src/ut_hbm/ut_CharWriter.cpp
 MATCH    1/1   wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp
 MATCH    3/6   wii-ipl/libs/NW4R/src/ut_hbm/ut_LinkList.cpp
 MATCH    4/4   wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFont.cpp

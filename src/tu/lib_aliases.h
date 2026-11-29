@@ -3089,7 +3089,7 @@
 #define fn_8035C000 ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv
 #define fn_8035C01C ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv
 #define fn_8035C07C __ct__Q36nw4hbm2ut10CharWriterFv
-#define fn_8035C2A8 __dt__Q46nw4hbm2ut10CharWriter12ColorMappingFv
+#define fn_8035C2A8 __dt__Q36nw4hbm2ut10CharWriterFv
 #define fn_8035C2E8 SetFont__Q36nw4hbm2ut10CharWriterFRCQ36nw4hbm2ut4Font
 #define fn_8035C2F0 GetFont__Q36nw4hbm2ut10CharWriterCFv
 #define fn_8035C2F8 SetupGX__Q36nw4hbm2ut10CharWriterFv
@@ -3150,6 +3150,8 @@
 #define fn_8035E3CC GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs
 #define fn_8035E4B8 GetGlyph__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs
 #define fn_8035E55C GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv
+#define fn_8035E568 FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs
+#define fn_8035E63C GetGlyphFromIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs
 #define lbl_803741B8 __constants
 #define lbl_803741D0 fix_pool_sizes
 #define lbl_80374E00 Zero
@@ -3298,14 +3300,16 @@
 #define lbl_803B5130 __vt__Q36nw4hbm3lyt7Picture
 #define lbl_803B51C8 __RTTI__Q36nw4hbm3lyt7Picture
 #define lbl_803B51D0 __vt__Q34nw4r3lyt16ResourceAccessor
+#define lbl_803B51EC __vt__Q36nw4hbm3lyt7TextBox
+#define lbl_803B5290 __RTTI__Q36nw4hbm3lyt7TextBox
 #define lbl_803B52D4 __vt__Q36nw4hbm3lyt6Window
 #define lbl_803B5378 __RTTI__Q36nw4hbm3lyt6Window
 #define lbl_803B64C8 __vt__Q34nw4r2ut7ResFont
 #define lbl_803B6548 __RTTI__Q36nw4hbm2ut7ResFont
 #define lbl_803B6580 __RTTI__Q46nw4hbm2ut6detail11ResFontBase
 #define lbl_803B65A0 __RTTI__Q36nw4hbm2ut4Font
-#define lbl_803B65B8 __vt__Q44nw4r2ut6detail11ResFontBase
-#define lbl_803B6610 __vt__Q34nw4r2ut4Font
+#define lbl_803B65B8 __vt__Q46nw4hbm2ut6detail11ResFontBase
+#define lbl_803B6610 __vt__Q36nw4hbm2ut4Font
 #define lbl_803CA720 sState_8003CD54
 #define lbl_803CA730 sState_8003CE54
 #define lbl_803CA740 sState_8003CFD4

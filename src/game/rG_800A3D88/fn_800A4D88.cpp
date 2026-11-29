@@ -1,8 +1,7 @@
-/* fn_800A4D88: battle camera target position by camera mode. Level: regs (in
-   the two-target loop the counter and the two walking pointers sit in each
-   other's saved registers; 7 words). Rewritten from wip/fn_800A4D88.cpp: the
-   function and fn_800B3A1C return Vec by value (hidden pointer in r3), and
-   the two-point cases write `r[n++] = ...`. */
+// fn_800A4D88: battle camera target position by camera mode (returns Vec by
+// value, hidden pointer in r3). Exact (round m31): in the two-target loop the
+// store and the PSVECAdd argument walk with two separate pointers p and q,
+// declared, initialised and stepped in the order p, q (p for the store).
 #include "game/rG_800A3D88/chr.h"
 
 // Battle camera: target position by camera mode.
@@ -47,8 +46,9 @@ Vec fn_800A4D88(Body* b) {
     Vec sum = { 0.0f, 0.0f, 0.0f };
     int n = 0;
     Tgt* t;
-    int i;
     Vec* p;
+    Vec* q;
+    int i;
     t = Target(b);
     switch (b->m72 & 0xE000) {
     case 0:
@@ -59,10 +59,10 @@ Vec fn_800A4D88(Body* b) {
         break;
     case 0x4000:
     case 0x6000:
-        for (p = r, i = 0; i < 2; i++, p++) {
+        for (p = r, q = r, i = 0; i < 2; i++, p++, q++) {
             if (fn_800BD280(b->mA0[i])) {
-                r[i] = fn_800B3A1C(b->mA0[i], (b->m72 >> 10) & 1, -1);
-                fn_80313460(&sum, p, &sum);
+                *p = fn_800B3A1C(b->mA0[i], (b->m72 >> 10) & 1, -1);
+                fn_80313460(&sum, q, &sum);
                 n++;
             }
         }
