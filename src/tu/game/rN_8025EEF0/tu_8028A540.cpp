@@ -814,7 +814,7 @@ asm void fn_8028A88C(void) {
     opword 0x4807CCF1 /* 8028B0A8  bl GXSetProjection */
     opword 0x38600000 /* 8028B0AC  li r3, 0x0 */
     opword 0x4BD96AB9 /* 8028B0B0  bl fn_80021B68 */
-    opword 0x480BDB69 /* 8028B0B4  bl fn_80348C1C */
+    opword 0x480BDB69 /* 8028B0B4  bl HBMDraw */
     opword 0x4BD97255 /* 8028B0B8  bl fn_8002230C */
     opword 0x4BFAA519 /* 8028B0BC  bl fn_802355D4 */
     opword 0x480BDCF1 /* 8028B0C0  bl HBMUpdateSound__Fv */

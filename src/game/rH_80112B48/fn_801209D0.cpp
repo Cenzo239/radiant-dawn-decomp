@@ -1,4 +1,4 @@
-/* Combat stats with bonus struct returned in registers, 801209D0..80120BB0. */
+/* Combat stats with bonus struct returned in registers, 801209D0..801278B8. */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
 
@@ -45,5 +45,11 @@ u8 name(Unit* a, Unit* b) {                                             \
 HITF(fn_801209D0)
 HITF(fn_80120AC0)
 HITF(fn_80120BB0)
+
+Bon7 fn_801278B8(Unit* u, f32 bio) {
+    Bon7 t;
+    fn_80107864(&t, u->skills, bio);
+    return t;
+}
 
 }
