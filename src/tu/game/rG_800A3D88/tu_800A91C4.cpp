@@ -430,7 +430,19 @@ extern "C" {
 void fn_8000FA98(Cam*);
 }
 extern "C" {
-extern const f32 lbl_804CD298, lbl_804CD29C, lbl_804CD2BC, lbl_804CD2C0, lbl_804CD2C4;
+extern const f32 lbl_804CD298;
+}
+extern "C" {
+extern const f32 lbl_804CD29C;
+}
+extern "C" {
+extern const f32 lbl_804CD2BC;
+}
+extern "C" {
+extern const f32 lbl_804CD2C0;
+}
+extern "C" {
+extern const f32 lbl_804CD2C4;
 }
 extern "C" {
 extern char lbl_80365064[];

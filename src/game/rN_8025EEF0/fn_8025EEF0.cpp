@@ -17,7 +17,7 @@ void* fn_8031447C(void* p);
 void fn_8031F324(void* q);
 
 extern u8 lbl_80391888[];
-extern u8 lbl_80393CD8[];
+extern u8 __vt__Q34nw4r3snd10FxReverbHi[];
 extern char lbl_803918F4[];
 extern char lbl_803918C4[];
 extern const f64 lbl_804D0050;
@@ -139,9 +139,9 @@ public:
 };
 struct VtPtr { u8* vt; };
 
-void* fn_8025F2A0(VDtor* self, int del) {
+void* __dt__Q34nw4r3snd10FxReverbHiFv(VDtor* self, int del) {
     if (self != 0) {
-        ((VtPtr*)self)->vt = lbl_80393CD8;
+        ((VtPtr*)self)->vt = __vt__Q34nw4r3snd10FxReverbHi;
         self->v10();
         self->v20();
         if (del > 0) {
@@ -151,10 +151,10 @@ void* fn_8025F2A0(VDtor* self, int del) {
     return self;
 }
 
-extern u8 lbl_80393CB0[];
-void* fn_8025F31C(VDtor* self, int del) {
+extern u8 __vt__Q34nw4r3snd8FxChorus[];
+void* __dt__Q34nw4r3snd8FxChorusFv(VDtor* self, int del) {
     if (self != 0) {
-        ((VtPtr*)self)->vt = lbl_80393CB0;
+        ((VtPtr*)self)->vt = __vt__Q34nw4r3snd8FxChorus;
         self->v10();
         self->v20();
         if (del > 0) {

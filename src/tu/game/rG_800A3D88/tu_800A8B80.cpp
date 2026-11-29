@@ -179,7 +179,10 @@ extern "C" {
 void fn_800A59A4(BB*);
 }
 extern "C" {
-extern const f32 lbl_804CD298, lbl_804CD29C;
+extern const f32 lbl_804CD298;
+}
+extern "C" {
+extern const f32 lbl_804CD29C;
 }
 extern "C" {
 void fn_800A6340(BB* p);

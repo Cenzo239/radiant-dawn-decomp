@@ -2,16 +2,17 @@
 #if TARGET_PC
 FE10_PROTO void fn_80006A64(void *, void *, unsigned int);
 #else
-M2C_UNK fn_80006A64();
+/* prototypes (the original calls set no cr6: compiled as C++, `f()` would become `f(...)`) */
+void fn_80006A64(void *, void *, int);
 #endif
-M2C_UNK fn_8007E154();
-M2C_UNK fn_8007E164();
+void fn_8007E154(void);
+void fn_8007E164(void);
 #if TARGET_PC
 FE10_PROTO void fn_8007E720(float);
 FE10_PROTO void fn_801D60D0(int, int, int, int, int, void *, int);
 #else
-M2C_UNK fn_8007E720();
-M2C_UNK fn_801D60D0();
+void fn_8007E720(f32);
+void fn_801D60D0(int, int, int, int, int, void *, int);
 #endif
 extern u8 lbl_8041EF60[0x20];
 extern u8 lbl_804CBB50[0x8];
@@ -19,7 +20,7 @@ extern u8 lbl_804CBB98[0x8];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CBDF8;
 #else
-extern s32 lbl_804CBDF8;
+extern void *lbl_804CBDF8;
 #endif
 extern f32 lbl_804CF7F4;
 extern f32 lbl_804CF7F8;

@@ -2,14 +2,9 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_801A4068(const char** p) {
-    p[0] = "%7d"; p[1] = "%s%s %s%s"; p[2] = "MD_TOMAP"; p[3] = "MD_LEADER"; p[4] = "MD_CUR"; p[5] = "MD_RTN";
-}
-#pragma pop
+/* The unit's strings live in one readonly pool at lbl_8036D22C (fn_801A4068..fn_801A7CCC share it, and the
+   asm-only fn_801A6220 uses it too): reached through the label with the offset, the string in a comment. */
+extern char lbl_8036D22C[];
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
 typedef struct OData {
@@ -69,7 +64,8 @@ static inline int Mode(void) { return *(u8*)&lbl_804CB964->x8; }
 static inline void Win(f32 v, f32 k) { }
 void fn_801A4068(void) {
     char buf[0x80];
-    lbl_804CB964->x340 = (int)(126.0f * (f32)fn_80295940(3.141592f * (2.0f * (f32)fn_8017F990(0, 1000)) / 1000.0f) + 128.0f);
+    f32 sn = (f32)fn_80295940(3.141592f * (2.0f * (f32)fn_8017F990(0, 1000)) / 1000.0f);
+    lbl_804CB964->x340 = (int)(126.0f * sn + 128.0f);
     fn_8007E154();
     fn_8007E7DC(lbl_804CB964->x338);
     fn_8007E4E4(0.0f, 0.0f, 150.0f, 1.0f);
@@ -86,18 +82,18 @@ void fn_801A4068(void) {
     fn_801A50C4(0.0f, 0.0f);
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    fn_800CB3A8(0.8f, 0.0f, 0x148, 0x180, 1, 1, 0, "%7d", *(s16*)(lbl_803CAB38 + 0x12));
-    fn_800CB3A8(0.8f, 0.0f, 0x1E8, 0x180, 1, 1, 0, "%7d", fn_800626E0(lbl_803CAB38));
+    fn_800CB3A8(0.8f, 0.0f, 0x148, 0x180, 1, 1, 0, lbl_8036D22C /* "%7d" */, *(s16*)(lbl_803CAB38 + 0x12));
+    fn_800CB3A8(0.8f, 0.0f, 0x1E8, 0x180, 1, 1, 0, lbl_8036D22C /* "%7d" */, fn_800626E0(lbl_803CAB38));
     fn_801BCA5C(1.0f);
     fn_801A5C80(472.0f, 28.0f);
     fn_801A5ECC(377.0f, 54.0f);
     fn_801A53DC();
     switch (lbl_804CB964->x8) {
     case 0: case 1:
-        fn_80290DDC(buf, "%s%s %s%s", fn_800CEC24(), fn_800D0864("MD_TOMAP"), fn_800CEB4C(), fn_800D0864("MD_LEADER"));
+        fn_80290DDC(buf, lbl_8036D22C + 0x4 /* "%s%s %s%s" */, fn_800CEC24(), fn_800D0864(lbl_8036D22C + 0xE /* "MD_TOMAP" */), fn_800CEB4C(), fn_800D0864(lbl_8036D22C + 0x17 /* "MD_LEADER" */));
         break;
     case 2: case 3:
-        fn_80290DDC(buf, "%s%s %s%s", fn_800CF3A4(), fn_800D0864("MD_CUR"), fn_800CEC24(), fn_800D0864("MD_RTN"));
+        fn_80290DDC(buf, lbl_8036D22C + 0x4 /* "%s%s %s%s" */, fn_800CF3A4(), fn_800D0864(lbl_8036D22C + 0x21 /* "MD_CUR" */), fn_800CEC24(), fn_800D0864(lbl_8036D22C + 0x28 /* "MD_RTN" */));
         break;
     }
     fn_801BCA5C(-8.0f);

@@ -133,6 +133,18 @@ static inline void Swap(Color& a, Color& b) {
 extern "C" {
 
 
+#if !TARGET_PC
+/* .sdata2 order: the unit's 0.0f (lbl_804CF7D0) sits right after the conversion constant of
+   fn_801D60D0 and before fn_801D6F1C's 0.5f, although its first load is in fn_801D820C (an
+   earlier function made it without loading it). This dead helper (force_active off,
+   dead-stripped; declared, so the TU generator keeps it) makes it here. */
+void fe10_sdata2_order_801D6F1C(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_801D6F1C(void) { volatile float f; f = 0.0f; }
+#pragma pop
+#endif
+
 void fn_801D6F1C(int x, int y, int w, int h, int fl, const Color& c) {
     fn_8007E154();
     fn_8007E174(0, fl | 2);

@@ -7,6 +7,7 @@
  */
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/ganim.h"
 #pragma force_active on
 
 /* ---- fn_80009CD0 from src/game/rA_800068A0/fn_80009CD0.c */
@@ -29,14 +30,7 @@ typedef struct GKeyTable {
     u16 x2;
     u16* offsets;       /* 0x04: byte offsets from the table, 0xFFFF = none */
 } GKeyTable;
-typedef struct GChunk {
-    u32 type;
-    void* data;
-    struct GChunk* next;
-} GChunk;
-typedef struct GAnim {
-    GChunk* chunks;
-} GAnim;
+/* GChunk, GAnim (chunks at 0x00): shared with fn_8000BD3C.c in one link unit */
 extern char lbl_80360B08[];
 /* "GAnim.c" + messages */
 extern void fn_8001E008(const char* file, int line, const char* msg);

@@ -135,7 +135,8 @@ FE10_PROTO int fn_8000BF68(Mdl*, p32arg);
 int fn_8000BF68(Mdl*, int);
 #endif
 void fn_800A59A4(BB*);
-extern const f32 lbl_804CD298, lbl_804CD29C;
+extern const f32 lbl_804CD298;
+extern const f32 lbl_804CD29C;
 void fn_800A6340(BB* p) {
     if (p->m6c == 0) return;
     if (p->m78 == NULL) return;

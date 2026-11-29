@@ -139,11 +139,11 @@ public:
     virtual void v20();
 };
 struct VtPtr { u8* vt; };
-void* fn_8025F2A0(VDtor* self, int del);
+void* __dt__Q34nw4r3snd10FxReverbHiFv(VDtor* self, int del);
 
 
 extern u8 lbl_80393CB0[];
-void* fn_8025F31C(VDtor* self, int del);
+void* __dt__Q34nw4r3snd8FxChorusFv(VDtor* self, int del);
 
 
 struct Fx5 { int a; int b; f32 x; f32 y; f32 z; };

@@ -40,32 +40,35 @@ extern void fn_80008F20(void*, u8);
 extern void fn_80008F54(void*, int);
 extern void fn_80008F5C(void*, u8);
 
+/* the unit's strings: one readonly pool at lbl_80367BA4 (0x74 bytes, shared with fn_800F3360.c/fn_800F35AC.cpp),
+   reached through the label with the offset, the string in a comment */
+extern "C" char lbl_80367BA4[];
 #pragma pool_strings on
 void pool_7ba4() {
     const char* volatile s;
-    s = "zmap/common.tpl"; /* 0x0 */
-    s = ""; /* 0x10 */
-    s = "AID_DUMMY"; /* 0x11 */
-    s = "sw"; /* 0x1b */
-    s = "sp"; /* 0x1e */
-    s = "ja"; /* 0x21 */
-    s = "ax"; /* 0x24 */
-    s = "ha"; /* 0x27 */
-    s = "bw"; /* 0x2a */
-    s = "ar"; /* 0x2d */
-    s = "rd"; /* 0x30 */
-    s = "bg"; /* 0x33 */
-    s = "ex"; /* 0x36 */
-    s = "long"; /* 0x39 */
-    s = "short"; /* 0x3e */
-    s = "m_haze"; /* 0x44 */
-    s = "m_haze1"; /* 0x4b */
-    s = "m_haze2"; /* 0x53 */
-    s = "m_light1"; /* 0x5b */
-    s = "\x8d""\\\x82""\xa6"""; /* 0x64 */
-    s = "\x8e""\x80""\x96""S"; /* 0x69 */
-    s = "root"; /* 0x6e */
-    s = ""; /* 0x73 */
+    s = lbl_80367BA4 /* "zmap/common.tpl" */; /* 0x0 */
+    s = lbl_80367BA4 + 0x10 /* "" */; /* 0x10 */
+    s = lbl_80367BA4 + 0x11 /* "AID_DUMMY" */; /* 0x11 */
+    s = lbl_80367BA4 + 0x1B /* "sw" */; /* 0x1b */
+    s = lbl_80367BA4 + 0x1E /* "sp" */; /* 0x1e */
+    s = lbl_80367BA4 + 0x21 /* "ja" */; /* 0x21 */
+    s = lbl_80367BA4 + 0x24 /* "ax" */; /* 0x24 */
+    s = lbl_80367BA4 + 0x27 /* "ha" */; /* 0x27 */
+    s = lbl_80367BA4 + 0x2A /* "bw" */; /* 0x2a */
+    s = lbl_80367BA4 + 0x2D /* "ar" */; /* 0x2d */
+    s = lbl_80367BA4 + 0x30 /* "rd" */; /* 0x30 */
+    s = lbl_80367BA4 + 0x33 /* "bg" */; /* 0x33 */
+    s = lbl_80367BA4 + 0x36 /* "ex" */; /* 0x36 */
+    s = lbl_80367BA4 + 0x39 /* "long" */; /* 0x39 */
+    s = lbl_80367BA4 + 0x3E /* "short" */; /* 0x3e */
+    s = lbl_80367BA4 + 0x44 /* "m_haze" */; /* 0x44 */
+    s = lbl_80367BA4 + 0x4B /* "m_haze1" */; /* 0x4b */
+    s = lbl_80367BA4 + 0x53 /* "m_haze2" */; /* 0x53 */
+    s = lbl_80367BA4 + 0x5B /* "m_light1" */; /* 0x5b */
+    s = lbl_80367BA4 + 0x64 /* "\x8d""\\\x82""\xa6""" */; /* 0x64 */
+    s = lbl_80367BA4 + 0x69 /* "\x8e""\x80""\x96""S" */; /* 0x69 */
+    s = lbl_80367BA4 + 0x6E /* "root" */; /* 0x6e */
+    s = lbl_80367BA4 + 0x10 /* "" */; /* 0x73 */
 }
 
 static inline CData* Data(MapUnit* m, char*& s, CData*& r) {
@@ -74,11 +77,11 @@ static inline CData* Data(MapUnit* m, char*& s, CData*& r) {
     }
     s = fn_800F416C(m);
     if (s == 0 || *s == 0) {
-        return fn_800F0B04("AID_DUMMY");
+        return fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
     }
     r = fn_800F0B04(s);
     if (r == 0) {
-        r = fn_800F0B04("AID_DUMMY");
+        r = fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
     }
     return r;
 }

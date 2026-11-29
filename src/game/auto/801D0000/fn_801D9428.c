@@ -3,24 +3,25 @@
 FE10_PROTO void fn_80006A64(void *, void *, unsigned int);
 FE10_PROTO void fn_8006E610(int, int, int, int, int, int);
 #else
-M2C_UNK fn_80006A64();
-M2C_UNK fn_8006E610();
+/* prototypes (the original calls set no cr6: compiled as C++, `f()` would become `f(...)`) */
+void fn_80006A64(void *, void *, int);
+void fn_8006E610(int, int, int, int, int, int);
 #endif
-M2C_UNK fn_8007E154();
-M2C_UNK fn_8007E164();
+void fn_8007E154(void);
+void fn_8007E164(void);
 #if TARGET_PC
 FE10_PROTO void fn_8007E478(float, void *);
 #else
-M2C_UNK fn_8007E478();
+void fn_8007E478(void *, f32);
 #endif
 #if TARGET_PC
 FE10_PROTO float * fn_8007E4C4(float *);
 FE10_PROTO void fn_8007E720(float);
 FE10_PROTO void fn_801D60D0(int, int, int, int, int, void *, int);
 #else
-s32 fn_8007E4C4();
-M2C_UNK fn_8007E720();
-M2C_UNK fn_801D60D0();
+void *fn_8007E4C4(f32 *);
+void fn_8007E720(f32);
+void fn_801D60D0(int, int, int, int, int, void *, int);
 #endif
 extern u8 lbl_8041EF60[0x20];
 extern u8 lbl_804CBBE0[0x8];
@@ -28,7 +29,7 @@ extern u8 lbl_804CBBE8[0x8];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CBDF8;
 #else
-extern s32 lbl_804CBDF8;
+extern void *lbl_804CBDF8;
 #endif
 extern f32 lbl_804CF7E0;
 extern f32 lbl_804CF7E4;
@@ -47,8 +48,8 @@ s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, M2C_UNK arg_sp0
     f32 *temp_r27;
     f32 *temp_r31;
 #else
-    s32 temp_r27;
-    s32 temp_r31;
+    void *temp_r27;
+    void *temp_r31;
 #endif
 
     temp_r31 = fn_8007E4C4(&spC);

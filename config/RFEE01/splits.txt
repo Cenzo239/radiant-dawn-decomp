@@ -29,7 +29,6 @@ tu/game/rA_800068A0/tu_80009D60.c:
 
 tu/game/rA_800068A0/tu_80009E20.cpp:
 	.text       start:0x80009E20 end:0x8000E510
-	.rodata     start:0x80360B08 end:0x80360BA0
 	.data       start:0x80378720 end:0x80378768
 	.sdata2     start:0x804CCA78 end:0x804CCAC0
 
@@ -2632,7 +2631,7 @@ tu/game/rD_8008E3B4/tu_800A2200.cpp:
 
 tu/game/rG_800A3D88/tu_800A4420.cpp:
 	.text       start:0x800A4420 end:0x800A64AC
-	.sdata2     start:0x804CD2A0 end:0x804CD2A8
+	.sdata2     start:0x804CD298 end:0x804CD2C8
 
 tu/game/rG_800A3D88/tu_800A64AC.cpp:
 	.text       start:0x800A64AC end:0x800A8B80
@@ -3248,75 +3247,10 @@ tu/game/rE_800E5DE4/tu_800F1F88.cpp:
 	.text       start:0x800F1F88 end:0x800F201C
 
 tu/game/rE_800E5DE4/tu_800F22E8.cpp:
-	.text       start:0x800F22E8 end:0x800FC270
+	.text       start:0x800F22E8 end:0x801059EC
 	.rodata     start:0x80367AB0 end:0x80367AD0
-	.data       start:0x80385020 end:0x80385050
-	.sdata2     start:0x804CDA60 end:0x804CDAB0
-
-tu/game/rE_800E5DE4/tu_800FC270.cpp:
-	.text       start:0x800FC270 end:0x80104A70
-	.data       start:0x80385340 end:0x8038536C
-	.sdata2     start:0x804CDB48 end:0x804CDB74
-
-tu/game/rE_800E5DE4/tu_80104A70.c:
-	.text       start:0x80104A70 end:0x80104AA4
-
-tu/game/rE_800E5DE4/tu_80104AA4.c:
-	.text       start:0x80104AA4 end:0x80104ABC
-
-tu/game/rE_800E5DE4/tu_80105154.c:
-	.text       start:0x80105154 end:0x80105158
-
-tu/game/rE_800E5DE4/tu_80105158.c:
-	.text       start:0x80105158 end:0x80105194
-
-tu/game/rE_800E5DE4/tu_80105194.c:
-	.text       start:0x80105194 end:0x801051D8
-
-tu/game/rE_800E5DE4/tu_801051D8.c:
-	.text       start:0x801051D8 end:0x80105260
-
-tu/game/rE_800E5DE4/tu_80105260.c:
-	.text       start:0x80105260 end:0x80105328
-
-tu/game/rE_800E5DE4/tu_80105328.c:
-	.text       start:0x80105328 end:0x8010536C
-
-tu/game/rE_800E5DE4/tu_8010536C.c:
-	.text       start:0x8010536C end:0x801053DC
-
-tu/game/rE_800E5DE4/tu_801053DC.c:
-	.text       start:0x801053DC end:0x801053EC
-
-tu/game/rE_800E5DE4/tu_801053EC.cpp:
-	.text       start:0x801053EC end:0x80105558
-
-tu/game/rE_800E5DE4/tu_80105558.cpp:
-	.text       start:0x80105558 end:0x80105704
-
-tu/game/rE_800E5DE4/tu_80105704.c:
-	.text       start:0x80105704 end:0x80105768
-
-tu/game/rE_800E5DE4/tu_80105768.c:
-	.text       start:0x80105768 end:0x801057DC
-
-tu/game/rE_800E5DE4/tu_801057DC.c:
-	.text       start:0x801057DC end:0x80105850
-
-tu/game/rE_800E5DE4/tu_80105850.c:
-	.text       start:0x80105850 end:0x801058B4
-
-tu/game/rE_800E5DE4/tu_801058B4.c:
-	.text       start:0x801058B4 end:0x80105928
-
-tu/game/rE_800E5DE4/tu_80105928.c:
-	.text       start:0x80105928 end:0x8010599C
-
-tu/game/rE_800E5DE4/tu_8010599C.c:
-	.text       start:0x8010599C end:0x801059B0
-
-tu/game/rE_800E5DE4/tu_801059B0.c:
-	.text       start:0x801059B0 end:0x801059EC
+	.data       start:0x80385070 end:0x80385090
+	.sdata2     start:0x804CDA60 end:0x804CDA94
 
 tu/game/rP_80105B04/tu_80105B04.c:
 	.text       start:0x80105B04 end:0x80105B6C
@@ -5241,7 +5175,7 @@ tu/game/rF_8017F400/tu_801A3FF8.cpp:
 
 tu/game/rF_8017F400/tu_801A4068.cpp:
 	.text       start:0x801A4068 end:0x801A7D10
-	.sdata2     start:0x804CED58 end:0x804CED60
+	.sdata2     start:0x804CECE0 end:0x804CEE10
 
 tu/game/rF_8017F400/tu_801A7D10.cpp:
 	.text       start:0x801A7D10 end:0x801A7D34
@@ -6666,19 +6600,10 @@ tu/game/rS_8023FD30/tu_8024CF4C.c:
 	.text       start:0x8024CF4C end:0x8024CF54
 
 tu/game/rS_8023FD30/tu_8024CF54.cpp:
-	.text       start:0x8024CF54 end:0x8025F3B8
+	.text       start:0x8024CF54 end:0x8025F3D0
 	.ctors      start:0x80360A38 end:0x80360A3C
 	.bss        start:0x8042E798 end:0x804306E8
-	.sdata2     start:0x804D0050 end:0x804D0058
-
-tu/game/rN_8025EEF0/tu_8025F3B8.cpp:
-	.text       start:0x8025F3B8 end:0x8025F3C0
-
-tu/game/rN_8025EEF0/tu_8025F3C0.cpp:
-	.text       start:0x8025F3C0 end:0x8025F3C8
-
-tu/game/rN_8025EEF0/tu_8025F3C8.cpp:
-	.text       start:0x8025F3C8 end:0x8025F3D0
+	.sdata2     start:0x804D0028 end:0x804D0090
 
 tu/game/rN_8025EEF0/tu_8025F3D0.cpp:
 	.text       start:0x8025F3D0 end:0x8025F41C

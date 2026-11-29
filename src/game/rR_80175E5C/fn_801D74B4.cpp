@@ -66,7 +66,6 @@ void fn_801D7574(s16 x, s16 y, s16 w, s16 h, u16 fl) {
 }
 
 struct PC { u8 r, g, b, a; };
-static const PC k99x = {0, 0, 0, 0x99};
 static const PC k99 = {0, 0, 0, 0x99};
 static inline void Fill(s16 x, s16 y, s16 w, s16 h, u16 fl, PC c) {
     fn_801D6388(x, y, w, h, fl, Color(c.r, c.g, c.b, c.a), 0);

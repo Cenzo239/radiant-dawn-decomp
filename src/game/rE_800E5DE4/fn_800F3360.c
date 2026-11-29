@@ -725,6 +725,14 @@ void fn_800F68DC(MapUnit* m, int k) {
     m->flags |= 1;
 }
 
+#if !TARGET_PC
+/* The .sdata2 strings of fn_800F6AEC's name table (lbl_80367AE0), defined at their place in the original pool
+   order: after fn_800F3FE4's literals, before fn_800F6AEC's (fn_800F69E4 makes none). Only for the DOL link. */
+const char lbl_804CDAB0[] = "s1";
+const char lbl_804CDAB4[] = "s2";
+const char lbl_804CDAB8[] = "s3";
+const char lbl_804CDABC[] = "s4";
+#endif
 BOOL fn_800F69E4(MapUnit* m) {
     void* c = fn_800F43F0(m);
     u8 w;

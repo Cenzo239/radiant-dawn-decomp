@@ -2,40 +2,8 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_801A5C80(const char** p) {
-    p[0] = "%7d";
-    p[1] = "%s%s %s%s";
-    p[2] = "MD_TOMAP";
-    p[3] = "MD_LEADER";
-    p[4] = "MD_CUR";
-    p[5] = "MD_RTN";
-    p[6] = "E_TutEvent";
-    p[7] = "MCTTUT00_0";
-    p[8] = "MCTTUT00_1";
-    p[9] = "MCTTUT00_2";
-    p[10] = "%3d";
-    p[11] = "%02d";
-    p[12] = ":";
-    p[13] = "%s";
-    p[14] = "MP_LV";
-    p[15] = "%2d";
-    p[16] = "MP_HP";
-    p[17] = "/%3d";
-    p[18] = "EID_POINT_APP";
-    p[19] = "window/jyokyo/jyokyo";
-    p[20] = ".cms";
-    p[21] = "SFX_SYS_STATE_WINDOW_OPEN1";
-    p[22] = "SFX_SYS_STATE_WINDOW_MOVE1";
-    p[23] = "SFX_SYS_STATE_WINDOW_SELECT1";
-    p[24] = "SFX_SYS_CANCEL1";
-    p[25] = "";
-    p[26] = "E_JyokyoMap";
-}
-#pragma pop
+/* The unit's strings live in one readonly pool at lbl_8036D22C (fn_801A4068..fn_801A7CCC share it, and the
+   asm-only fn_801A6220 uses it too): reached through the label with the offset, the string in a comment. */
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
 extern int fn_800625F0(void*, int*, int*, int*);
@@ -66,11 +34,11 @@ void fn_801A5C80(f32 x, f32 y) {
         b = 0x3B;
         c = 0x3B;
     }
-    fn_800CB3A8(0.8f, 0.0f, 6.0f + x, y, 1, 1, 0, "%02d", a);
-    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 30.0f + x, y - 2.0f, 1, 1, 0, ":");
-    fn_800CB3A8(0.8f, 0.0f, 38.0f + x, y, 1, 1, 0, "%02d", b);
-    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 62.0f + x, y - 2.0f, 1, 1, 0, ":");
-    fn_800CB3A8(0.8f, 0.0f, 70.0f + x, y, 1, 1, 0, "%02d", c);
+    fn_800CB3A8(0.8f, 0.0f, 6.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, a);
+    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 30.0f + x, y - 2.0f, 1, 1, 0, lbl_8036D22C + 0x64 /* ":" */);
+    fn_800CB3A8(0.8f, 0.0f, 38.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, b);
+    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 62.0f + x, y - 2.0f, 1, 1, 0, lbl_8036D22C + 0x64 /* ":" */);
+    fn_800CB3A8(0.8f, 0.0f, 70.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, c);
     fn_801BCA5C(1.0f);
 }
 
@@ -168,7 +136,7 @@ static inline void MsgList(OvW* w, f32 x, f32 y) {
     MsgE* e = w->e;
     for (j = 0, m = 0; j < w->n; e++, m += 0x18, j++) {
         fn_800CB278(16.0f + x, 20.0f + y + m, 1, e->s);
-        fn_800CB278(178.0f + x, 20.0f + y + m, 1, "%3d", e->v);
+        fn_800CB278(178.0f + x, 20.0f + y + m, 1, lbl_8036D22C + 0x5B /* "%3d" */, e->v);
     }
 }
 void fn_801A53DC(void) {
@@ -233,14 +201,14 @@ void fn_801A50C4(f32 x, f32 y) {
     y2 = 46.0f + x;
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    if (fn_80085708("E_TutEvent") == 0) {
+    if (fn_80085708(lbl_8036D22C + 0x2F /* "E_TutEvent" */) == 0) {
         Ctr(fn_8009285C(m), x0, y0);
         { const char* s = fn_80092904(m); Ctr(s, x1, y1); }
         { const char* s = fn_80092958(m); Ctr(s, x2, y2); }
     } else {
-        Ctr(fn_800D0864("MCTTUT00_0"), x0, y0);
-        { const char* s = fn_800D0864("MCTTUT00_1"); Ctr(s, x1, y1); }
-        { const char* s = fn_800D0864("MCTTUT00_2"); Ctr(s, x2, y2); }
+        Ctr(fn_800D0864(lbl_8036D22C + 0x3A /* "MCTTUT00_0" */), x0, y0);
+        { const char* s = fn_800D0864(lbl_8036D22C + 0x45 /* "MCTTUT00_1" */); Ctr(s, x1, y1); }
+        { const char* s = fn_800D0864(lbl_8036D22C + 0x50 /* "MCTTUT00_2" */); Ctr(s, x2, y2); }
     }
     fn_801BCA5C(1.0f);
 }

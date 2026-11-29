@@ -52,7 +52,11 @@ FE10_PROTO void fn_8000F954(Cam*, p32arg, int);
 void fn_8000F954(Cam*, int, int);
 #endif
 void fn_8000FA98(Cam*);
-extern const f32 lbl_804CD298, lbl_804CD29C, lbl_804CD2BC, lbl_804CD2C0, lbl_804CD2C4;
+extern const f32 lbl_804CD298;
+extern const f32 lbl_804CD29C;
+extern const f32 lbl_804CD2BC;
+extern const f32 lbl_804CD2C0;
+extern const f32 lbl_804CD2C4;
 extern char lbl_80365064[];
 void fn_800A59A4(BO* b) {
     Cam* c = fn_8000F470();

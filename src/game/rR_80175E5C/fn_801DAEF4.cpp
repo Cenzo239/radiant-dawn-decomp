@@ -31,37 +31,41 @@ static inline void Inner(s16 x, s16 y, s16 w, s16 h, int fl) {
     SPR(0x7B);
     fn_801D620C(x + RW(*a), y + RH(*a), w - RW(*a) * 2, h - RH(*a) * 2, fl, &lbl_804CBD68, 0);
 }
-static inline void Body_fn_801DAEF4(s16 x, s16 y, s16 w, s16 h, int fl, int dy, int dh) {
-    /*P*/
-    Rect* a = &lbl_804CBD78;
-    Rect* b = &lbl_804CBD80;
-    int ny;
-    int nh;
-    int nx;
-    int nw;
-    s16 bh;
-    s16 bw;
-/*E*/
-    bh = RH(*a);
-    bw = RW(*b);
-    SPR(0x7F);
-    nw = w - bw * 2;
-    nx = x + bw;
-    fn_801D620C(nx, y, nw, RH(*a), fl, a, 0);
-    fn_801D620C(nx, y + h - RH(*a), nw, RH(*a), fl, a, 2);
-    SPR(0x80);
-    nh = h - bh * 2;
-    ny = y + bh;
-    fn_801D620C(x, ny, RW(*b), nh, fl, b, 0);
-    fn_801D620C(x + w - RW(*b), ny, RW(*b), nh, fl, b, 1);
-    Alpha(3.0f);
-    PC q = {0, 0, 0, 0x99};
-    Fill(nx, ny, nw, nh, fl, q);
-    Alpha(-3.0f);
-    Alpha(2.9f);
-    Inner(x + 0xC, y + dy, w - 0x18, h - dh, 0x10);
-    Alpha(-2.9f);
+/* The body is defined twice (one inline per function): each definition makes its own
+   00 00 00 99 fill template, the first before 2.9f/-2.9f and the second after them, as in
+   the original pool (lbl_804CF844, lbl_804CF850). */
+#define BODY_801DAEF4(NAME) \
+static inline void NAME(s16 x, s16 y, s16 w, s16 h, int fl, int dy, int dh) { \
+    Rect* a = &lbl_804CBD78; \
+    Rect* b = &lbl_804CBD80; \
+    int ny; \
+    int nh; \
+    int nx; \
+    int nw; \
+    s16 bh; \
+    s16 bw; \
+    bh = RH(*a); \
+    bw = RW(*b); \
+    SPR(0x7F); \
+    nw = w - bw * 2; \
+    nx = x + bw; \
+    fn_801D620C(nx, y, nw, RH(*a), fl, a, 0); \
+    fn_801D620C(nx, y + h - RH(*a), nw, RH(*a), fl, a, 2); \
+    SPR(0x80); \
+    nh = h - bh * 2; \
+    ny = y + bh; \
+    fn_801D620C(x, ny, RW(*b), nh, fl, b, 0); \
+    fn_801D620C(x + w - RW(*b), ny, RW(*b), nh, fl, b, 1); \
+    Alpha(3.0f); \
+    PC q = {0, 0, 0, 0x99}; \
+    Fill(nx, ny, nw, nh, fl, q); \
+    Alpha(-3.0f); \
+    Alpha(2.9f); \
+    Inner(x + 0xC, y + dy, w - 0x18, h - dh, 0x10); \
+    Alpha(-2.9f); \
 }
+BODY_801DAEF4(Body_fn_801DAEF4)
 void fn_801DAEF4(s16 x, s16 y, s16 w, s16 h, int fl) { Body_fn_801DAEF4(x, y, w, h, fl, 0xE0, 0xEC); }
-void fn_801DC2B0(s16 x, s16 y, s16 w, s16 h, int fl) { Body_fn_801DAEF4(x, y, w, h, fl, 0x2C, 0x38); }
+BODY_801DAEF4(Body_fn_801DC2B0)
+void fn_801DC2B0(s16 x, s16 y, s16 w, s16 h, int fl) { Body_fn_801DC2B0(x, y, w, h, fl, 0x2C, 0x38); }
 }

@@ -857,3 +857,9 @@ Two build agents and one library agent, then one pipeline run. Result: `main.dol
 - HBM text: wii-ipl ut_CharWriter.cpp gets the out-of-line `~CharWriter()` the DOL has at 0x8035C2A8 (map.json had named it the identical ColorMapping dtor); map.json HBM vtable names nw4r -> nw4hbm (Font, ResFontBase); lyt_textBox DrawSelf calls `Print`, not `PrintMutable`. MSL printf.c links once `__pformatter` is `scope:global` in symbols.base.txt.
 - dtk mis-split at lbl_804CF7F8/lbl_804CF7FF (really 0.1f and three colours): fix written (build/tmp/m29b/b/symbols_2328.patch.txt) but not applied: no gain, and files still use the old labels.
 - Result: no hand removals after try_units; `main.dol: OK`, 69.92% code, 88.18% functions.
+
+## Round m32 (2026-11-29)
+
+- Sound manager unit 0x8024CF54: 61 -> 2 asm. FxReverbHi/FxChorus dtors and vtables renamed to their DOL names, the pool order now matches with sndmgr.h/sndlit.h. fn_8025C2C4 stays asm by hand (link_select line): it calls fn_802AA2CC (SeqSound::SetChannelPriority, 8 bytes), which the snd_SeqSound.cpp object defines only under its mangled name while symbols.txt keeps fn_802AA2CC; a symbol map renaming it put a `#define SetChannelPriority... fn_802AA2CC` into lib_aliases.h that then broke lib objects' references. Needs the rename handled in gen_units (lib renames for functions a game C file references).
+- Units 0x800A4420 all C (dead pool-order helper; one `extern const f32` per label, the rw= regex only matches single declarations), 0x801A4068 13 -> 1 asm (sine term into a local gives the literal order; strings through the pool label), 0x800F22E8 28 -> 21, 0x80009E20 (ganim.h: GLayer/GChunk/GAnim once), 0x801D60D0 (prototypes in five auto C files, own template per inline body).
+- Result: `main.dol: OK`, 71.55% code, 88.46% functions.

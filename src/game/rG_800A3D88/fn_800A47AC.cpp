@@ -47,6 +47,18 @@ static inline Tgt* Target(Body* b) {
     }
     return NULL;
 }
+#if !TARGET_PC
+// .sdata2 order: the original pools the int-to-double conversion constant (lbl_804CD2A0,
+// first used by fn_800A4A98) between 1.0f and 0.125f (lbl_804CD29C, lbl_804CD2A8). MWCC makes
+// float literals while parsing, the conversion constant while generating code: this dead
+// helper (force_active off, dead-stripped) makes 1.0f and the conversion constant first
+// (declared, so the TU generator keeps it: it drops pool helpers nobody names).
+void fe10_sdata2_order_800A47AC(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_800A47AC(void) { volatile float f; volatile double d; volatile int i = 0; f = 1.0f; d = i; }
+#pragma pop
+#endif
 void fn_800A47AC(Body* b, int mode) {
     Tgt* t;
     Tgt* u;

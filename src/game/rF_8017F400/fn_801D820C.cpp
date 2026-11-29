@@ -181,6 +181,12 @@ extern "C" {
 extern "C" {
 /* fn_801D820C: 161 of 212 words differ */
 struct GC { u8 r, g, b, a; };
+/* the pulse colour's template (00 00 00 FF, lbl_804CF7FC) comes first in the pool, before the
+   two base colours: the original builds it in an inline defined before baseCol */
+static inline void pulseCol(GC& c, u16 v) {
+    GC t = {v, v, v, 0xFF};
+    c = t;
+}
 static inline GC baseCol(int on) {
     if (on) {
         GC t = {0xFF, 0xFF, 0xFF, 0xFF};
@@ -201,8 +207,7 @@ void fn_801D820C(s16 x, s16 y, int idx, int on, int pulse, u16 fl) {
         f32 s = fn_80295940(6.2831855f * (fn_8028C764(fn_8028C634(fn_8028C418(OSGetTime(), (*(u32*)0x800000F8 / 4) / 1000), 1000)) / 1000.0f));
         u16 v = 255.0f * (0.5f * (1.0f + s) + 0.5f);
         if (v > 0xFF) v = 0xFF;
-        GC t = {v, v, v, 0xFF};
-        c = t;
+        pulseCol(c, v);
     }
     fn_80006B84(lbl_804CBDF8, lbl_8041EF60, lbl_8041EF80, 0, idx);
     if (fn_801D09F0()) {
