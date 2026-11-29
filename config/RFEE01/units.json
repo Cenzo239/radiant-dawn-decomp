@@ -53128,9 +53128,12 @@
     "sndlit_order1__tu_fn_8024CF54__FPVfUi",
     "sndlit_order2__tu_fn_8024CF54__FPVfPVdi",
     "sndlit_order3__tu_fn_8024CF54__FPVf",
+    "tu_ord_fn_8024CF54",
     "__dt__8SndGuardFv",
     "__dt__7SndLockFv",
     "__dt__Q25tu_f28RawGuardFv",
+    "tu_ord_fn_80251838",
+    "tu_ord_fn_80251838_1",
     "__dt__11SndCmdGuardFv",
     "__dt__Q26tu_f148RawGuardFv"
    ],
@@ -54662,28 +54665,8 @@
     "src/game/rN_8025EEF0/fn_80280A00.cpp",
     "src/game/rN_8025EEF0/fn_8028893C.cpp",
     "src/game/rN_8025EEF0/fn_80288A98.cpp",
+    "src/game/rN_8025EEF0/fn_80289214.cpp",
     "src/game/rN_8025EEF0/fn_8028A070.cpp"
-   ],
-   "asm_functions": [
-    "fn_80289214"
-   ],
-   "asm_bytes": 3676,
-   "asm_data": [
-    "lbl_804D0B20",
-    "lbl_804D0B2C",
-    "lbl_804D0B30",
-    "lbl_804D0B34",
-    "lbl_804D0B3C",
-    "lbl_804D0B40",
-    "lbl_804D0B44",
-    "lbl_804D0B48",
-    "lbl_804D0B4C",
-    "lbl_804D0B50",
-    "lbl_804D0B54",
-    "lbl_804D0B58"
-   ],
-   "dead_stripped": [
-    "tu_lit_fn_80289214_4"
    ],
    "ranges": {
     ".text": [

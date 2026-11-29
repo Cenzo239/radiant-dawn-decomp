@@ -284,6 +284,10 @@ extern "C" {
 #undef MEM28
 #define MEM28 sHeap
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8024CF54(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.0f; tu_f = 0.0f; tu_f = 0.019999999552965164f; tu_f = 3.0f; tu_f = 0.6000000238418579f; tu_f = 0.4000000059604645f; tu_f = 0.10000000149011612f; tu_f = 10.0f; tu_f = 0.5f; } }
+#pragma pop
 extern "C" {
 void fn_8024CF54(void* heap, void* arc) {
     u32 n2;
@@ -2216,6 +2220,11 @@ break;
 return p;
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80251838(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 127.0f; tu_f = 12.0f; tu_f = 8191.0f; tu_d = 2.0; tu_f = 8192.0f; tu_d = tu_i; } }
+extern "C" { void tu_ord_fn_80251838_1(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 32767.0f; } }
+#pragma pop
 extern "C" {
 int fn_80251838(s32 r, const char* name, f32 ms) { SndCfg* cfg; SndPlay* p; SndPlay* old; SndLockable* m; m = (SndLockable*)&(*(SndLockable*)&sndmgr_bss::lbl_8042E798); SndGuard g(*m); old = poolGetA(*m, r); if (old) { old->stop(0); m = (SndLockable*)&(*(SndLockable*)&sndmgr_bss::lbl_8042E798); poolSetA(*m, r, 0); if (old) { if (old) { old->destroy(1); } } } cfg = (fn_80076F54)(name); p = create(cfg); if (p != 0 && p->isActive()) { p->start(ms); { SndLockable* mm = (SndLockable*)&(*(SndLockable*)&sndmgr_bss::lbl_8042E798); poolSetA(*mm, r, p); } } else { if (p) { if (p) { p->destroy(1); } } r = -1; } return r; }
 }
@@ -5164,7 +5173,7 @@ asm void fn_8025C2C4(void) {
     opword 0xD8010040 /* 8025CA64  stfd f0, 0x40(r1) */
     opword 0x80810044 /* 8025CA68  lwz r4, 0x44(r1) */
     opword 0x41820008 /* 8025CA6C  beq .L_8025CA74 */
-    opword 0x4804D85D /* 8025CA70  bl fn_802AA2CC */
+    opword 0x4804D85D /* 8025CA70  bl SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi */
     /* .L_8025CA74: */
     opword 0x38610010 /* 8025CA74  addi r3, r1, 0x10 */
     opword 0x4804DCBD /* 8025CA78  bl DetachSound__Q34nw4r3snd14SeqSoundHandleFv */
@@ -5183,7 +5192,7 @@ asm void fn_8025C2C4(void) {
     opword 0x2C030000 /* 8025CAA8  cmpwi r3, 0x0 */
     opword 0x7C840774 /* 8025CAAC  extsb r4, r4 */
     opword 0x41820008 /* 8025CAB0  beq .L_8025CAB8 */
-    opword 0x4804D819 /* 8025CAB4  bl fn_802AA2CC */
+    opword 0x4804D819 /* 8025CAB4  bl SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi */
     /* .L_8025CAB8: */
     opword 0x3861000C /* 8025CAB8  addi r3, r1, 0xc */
     opword 0x4804DC79 /* 8025CABC  bl DetachSound__Q34nw4r3snd14SeqSoundHandleFv */
