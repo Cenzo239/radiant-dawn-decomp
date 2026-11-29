@@ -126,8 +126,14 @@ def game_unit(a, b, ok_files, renames, asm=(), asm_data=False, c_native=False, h
     try:
         P, dropped = PL.place_game(obj, {**{new: old for old, new in renames.items()},
                                          **{n: o for o, n in smaps.items()}})
+        for lab, x, users in PL.alias_splits(obj, smaps or {}):
+            P.errors.insert(0, f"symbol map label {lab} is also referenced as {x}, which the link does not "
+                               f"define (from {','.join(users) or '?'})")
         if dropped:
             unit["dead_stripped"] = dropped
+            if PL.LAST_DROPS:
+                # force_active functions MWLD would keep: the build cuts them out (dropfn.py)
+                unit["drop_functions"] = list(PL.LAST_DROPS)
     finally:
         os.unlink(obj)
     unit["ranges"] = {k: ["0x%08X" % x, "0x%08X" % y] for k, (x, y) in P.ranges.items()}
@@ -161,6 +167,10 @@ def lib_unit(key, lib_map, manifest):
         if n:
             names[fn] = n
     secs, syms, _r = PL.parse_elf(obj)
+    # symbols the source marks force_active (#pragma force_active on): MWLD keeps them even when
+    # nothing references them, so asm-fallback callers (opwords, no relocation) are fine
+    _fa = PL.comment_flags(secs)
+    force_objs = {syms[i]["name"] for i, f in _fa.items() if f & 0x08 and i < len(syms) and syms[i]["name"]}
     # functions this object only references (defined by another library source): their base names
     # from lib/map.json (the DOL address of the function that source maps under that name)
     global _EXT_FUNCS
@@ -337,6 +347,7 @@ def lib_unit(key, lib_map, manifest):
     defs = sorted({inv.get(s["name"], s["name"]) for s in syms if s["shndx"] and s["shndx"] < 0xFF00 and s["type"] in (1, 2)
                    and inv.get(s["name"], s["name"]) in S_})
     unit = {"name": name, "kind": "lib", "lib_source": key, "group": key.split("/")[0], "_defs": defs,
+            "_force": sorted({inv.get(n, n) for n in force_objs}),
             "functions": len(P.functions), "renames": renames,
             **({"extra_cflags": extra} if extra else {}),
             **({"dead_stripped": dropped} if dropped else {}),
@@ -507,7 +518,15 @@ def main():
             # force_active (keep_alive) would also keep the stripped functions: a kept symbol
             # that only asm-fallback functions reference cannot be kept alive
             defs = set(unit.get("_defs", []))
-            hit = [d for d in defs if S_[d].refby & asm_listed and not (S_[d].refby - asm_listed - defs)]
+            # kept by the link: force_active symbols, symbols referenced from outside the object
+            # (not from asm fallbacks), and what kept symbols of the object reference
+            kept = {d for d in defs if d in set(unit.get("_force", ())) or S_[d].refby - asm_listed - defs}
+            while True:
+                more = {d for d in defs - kept if S_[d].refby & kept}
+                if not more:
+                    break
+                kept |= more
+            hit = sorted(d for d in defs - kept if S_[d].refby & asm_listed)
             if hit:
                 errors = [f"dead-stripped object, but {hit[0]} is referenced only from asm functions"]
         collect(line, unit, errors)
@@ -549,6 +568,7 @@ def main():
     keep_alive(units)
     for u in units:
         u.pop("_defs", None)
+        u.pop("_force", None)
     if not a.dry_run:
         json.dump({"generated_by": "tools/build/gen_units.py", "units": units},
                   open(os.path.join(CFG, "units.json"), "w"), indent=1)

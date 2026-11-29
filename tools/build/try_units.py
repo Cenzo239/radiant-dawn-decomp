@@ -94,6 +94,9 @@ def blamed_functions(errors, unit_fns, text_start):
             contig = True
             out.add(m.group(1))
             out.add(fn_at(int(m.group(2), 16) - 4))
+        m = re.match(r"symbol map label \S+ is also referenced as \S+, which the link does not define \(from (\S+)\)", e)
+        if m:
+            out |= {f for f in m.group(1).split(",") if f in unit_fns}
         m = re.match(r"(\S+) \(0x[0-9A-F]{8}\) is referenced from outside the unit", e)
         if m:   # data the C object keeps local although other code needs it by name: its users
             o = PL.dolmodel()[0].get(m.group(1))   # in the unit become asm
@@ -695,8 +698,14 @@ def run_once(u, ok_files, force, res, asm_data=False):
             res["renames"] = smaps
         P, dropped = PL.place_game(obj, {**{new: old for old, new in RENAMES.items()},
                                          **{n: o for o, n in smaps.items()}})
+        for lab, x, users in PL.alias_splits(obj, smaps):
+            # the namespaced name stays undefined at link: its users go asm (blamed_functions)
+            P.errors.insert(0, f"symbol map label {lab} is also referenced as {x}, which the link does not "
+                               f"define (from {','.join(users) or '?'})")
         if dropped:
             res["dead_stripped"] = dropped
+            if PL.LAST_DROPS:
+                res["drop_functions"] = list(PL.LAST_DROPS)
     finally:
         os.unlink(obj)
     if not P.ok:

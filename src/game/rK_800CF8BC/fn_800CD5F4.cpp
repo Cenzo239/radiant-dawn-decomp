@@ -7,21 +7,6 @@
 
 #pragma pool_strings on
 
-/* Sets the string pool at lbl_80366184 in its original order. */
-const char* sPool[11];
-void poolOrder() {
-    sPool[0] = "RID_MASK";
-    sPool[1] = "FE10Conversation.cms";
-    sPool[2] = "s/rect.bin";
-    sPool[3] = "FE10Data.cms";
-    sPool[4] = "FE10Anim.cms";
-    sPool[5] = "FE10Effect.cms";
-    sPool[6] = "dictionaryF.bin";
-    sPool[7] = "FE10Growth.cms";
-    sPool[8] = "mess/%s%s";
-    sPool[9] = "common.m";
-    sPool[10] = "SND_GROUP_FE";
-}
 
 struct Sub {
     void* vt;

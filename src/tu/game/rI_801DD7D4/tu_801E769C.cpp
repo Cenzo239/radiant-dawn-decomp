@@ -57,6 +57,23 @@ public:
 };
 }
 extern "C" {
+/* MWCC emits an out-of-line weak copy of the guard destructor even when every use is inlined, with the
+   force_active flag of the place it is instantiated; generated TUs run under force_active on, so MWLD
+   would keep that copy (0x60 bytes). Instantiated here under force_active off, the link strips it. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+template class Gd<HList, HNode>;
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 /* hAlloc: pool-order helper, not needed in the TU */
 }
 extern "C" {

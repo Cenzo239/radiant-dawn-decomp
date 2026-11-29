@@ -16,6 +16,7 @@
  */
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/gmtab.h"
 #pragma force_active on
 
 /* ---- fn_8001528C from src/game/rA_800068A0/fn_800149F4.cpp */
@@ -54,7 +55,67 @@ extern "C" {
 typedef struct Cnt { u8 a, b, c; } Cnt;
 }
 extern "C" {
-void fn_800149F4(GEnt* e, void* f);
+#undef fn_800149F4
+#define fn_800149F4 fn_800149F4__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800149F4(GEnt* e, void* f) {
+    int i;
+    int j;
+    GHook* h;
+    GHook* q;
+    h = e->hooks;
+    if (h != 0) {
+        if (f != 0) {
+            Cnt n = {0, 0, 0};
+            for (i = 0; i < 8; i++, h++) {
+                if (h->func == 0) {
+                    break;
+                }
+                if (h->func == f) {
+                    h->func = 0;
+                    h->type = 0;
+                    q = h;
+                    for (j = i; j < 7; j++, q++) {
+                        q[0] = q[1];
+                    }
+                    q->type = 0;
+                    q->func = 0;
+                    q->x1 = 0;
+                    q->x2 = 0;
+                    i--;
+                    h--;
+                } else {
+                    switch (h->type) {
+                    case 1:
+                        n.a++;
+                        break;
+                    case 2:
+                        n.b++;
+                        break;
+                    case 4:
+                        n.c++;
+                        break;
+                    }
+                }
+            }
+            if (n.a == 0) {
+                e->x7 &= ~1;
+            }
+            if (n.b == 0) {
+                e->x7 &= ~2;
+            }
+            if (n.c == 0) {
+                e->x7 &= ~4;
+            }
+        } else {
+            (fn_80078E24)(h);
+            e->hooks = 0;
+            e->x7 &= ~7;
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
 extern char lbl_80360DF8[];
@@ -241,36 +302,12 @@ void fn_8001528C(GA* a) {
 /* ---- fn_8001561C from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f1 {
 #pragma push
+#undef fn_800149F4
 extern "C" {
 extern char lbl_80360D24[];
 }
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
-}
-extern "C" {
-extern u32 lbl_80378780[16];
-}
-extern "C" {
-/* GXTevStageID */
-extern u32 lbl_803787C0[8];
-}
-extern "C" {
-/* GXTexMapID */
-extern u32 lbl_803787E0[8];
-}
-extern "C" {
-/* GXTexCoordID */
-extern u32 lbl_80378800[10];
-}
-extern "C" {
-/* texture matrix */
-extern u32 lbl_80378828[4];
-}
-extern "C" {
-extern u32 lbl_80378838[4];
-}
-extern "C" {
-extern u32 lbl_80378848[4];
 }
 extern "C" {
 extern u8 lbl_804CB098;
@@ -294,66 +331,259 @@ extern "C" {
 extern u8 lbl_804CB09E;
 }
 extern "C" {
- 
-u32 fn_80011E28(void);
+#undef fn_80011E28
+#define fn_80011E28 fn_80011E28__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_AllocTevStage */
+u32 fn_80011E28(void) {
+    if (lbl_804CB098 >= 0x10) {
+        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+    }
+    return sTev[lbl_804CB098++];
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011E80(void);
+#undef fn_80011E80
+#define fn_80011E80 fn_80011E80__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_LastTevStage */
+u32 fn_80011E80(void) {
+    if (lbl_804CB098 == 0) {
+        return 0x10;
+    }
+    return sTev[lbl_804CB098 - 1];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_80011EAC(void);
+#undef fn_80011EAC
+#define fn_80011EAC fn_80011EAC__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_80011EAC(void) {
+    return lbl_804CB098;
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011EB4(void);
+#undef fn_80011EB4
+#define fn_80011EB4 fn_80011EB4__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_AllocTexMap */
+u32 fn_80011EB4(void) {
+    if (lbl_804CB099 >= 8) {
+        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+    }
+    return sTexMap[lbl_804CB099++];
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011F0C(void);
+#undef fn_80011F0C
+#define fn_80011F0C fn_80011F0C__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_LastTexMap */
+u32 fn_80011F0C(void) {
+    if (lbl_804CB099 == 0) {
+        return 0xFF;
+    }
+    return sTexMap[lbl_804CB099 - 1];
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011F38(void);
+#undef fn_80011F38
+#define fn_80011F38 fn_80011F38__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_AllocTexCoord */
+u32 fn_80011F38(void) {
+    if (lbl_804CB09A >= 8) {
+        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+    }
+    return sTexCoord[lbl_804CB09A++];
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011F90(void);
+#undef fn_80011F90
+#define fn_80011F90 fn_80011F90__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_LastTexCoord */
+u32 fn_80011F90(void) {
+    if (lbl_804CB09A == 0) {
+        return 0xFF;
+    }
+    return sTexCoord[lbl_804CB09A - 1];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_80011FBC(void);
+#undef fn_80011FBC
+#define fn_80011FBC fn_80011FBC__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_80011FBC(void) {
+    return lbl_804CB09A;
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_80011FC4(void);
+#undef fn_80011FC4
+#define fn_80011FC4 fn_80011FC4__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_AllocTexMtx */
+u32 fn_80011FC4(void) {
+    if (lbl_804CB09B >= 0x3C) {
+        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+    }
+    return sTexMtx[lbl_804CB09B++];
+}
+#pragma pop
 }
 extern "C" {
- 
-u32 fn_8001201C(void);
+#undef fn_8001201C
+#define fn_8001201C fn_8001201C__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_LastTexMtx */
+u32 fn_8001201C(void) {
+    if (lbl_804CB09B == 0) {
+        return 0x3C;
+    }
+    return sTexMtx[lbl_804CB09B - 1];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_80012048(void);
+#undef fn_80012048
+#define fn_80012048 fn_80012048__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_80012048(void) {
+    if (lbl_804CB09C >= 4) {
+        (fn_8001E008)(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
+    }
+    return sInd[lbl_804CB09C++];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_800120A0(void);
+#undef fn_800120A0
+#define fn_800120A0 fn_800120A0__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_800120A0(void) {
+    if (lbl_804CB09C == 0) {
+        return 4;
+    }
+    return sInd[lbl_804CB09C - 1];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_800120CC(void);
+#undef fn_800120CC
+#define fn_800120CC fn_800120CC__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_800120CC(void) {
+    return lbl_804CB09C;
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_800120D4(void);
+#undef fn_800120D4
+#define fn_800120D4 fn_800120D4__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_800120D4(void) {
+    if (lbl_804CB09D >= 3) {
+        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
+    }
+    return sD[lbl_804CB09D++];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_8001212C(s32 i);
+#undef fn_8001212C
+#define fn_8001212C fn_8001212C__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_8001212C(s32 i) {
+    switch (i) {
+    case 1:
+        return 2;
+    case 2:
+        return 4;
+    case 3:
+        return 6;
+    default:
+        return 0;
+    }
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_80012170(void);
+#undef fn_80012170
+#define fn_80012170 fn_80012170__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_80012170(void) {
+    if (lbl_804CB09E >= 4) {
+        (fn_8001E008)(lbl_80360D24, 0x11B, lbl_80360D24 + 0xA0);
+    }
+    return sE[lbl_804CB09E++];
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_800121C8(s32 i);
+#undef fn_800121C8
+#define fn_800121C8 fn_800121C8__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_800121C8(s32 i) {
+    switch (i) {
+    case 0:
+        return 0xC;
+    case 1:
+        return 0xD;
+    case 2:
+        return 0xE;
+    case 3:
+        return 0xF;
+    default:
+        return 0xC;
+    }
+}
+#pragma pop
 }
 extern "C" {
-u32 fn_80012218(s32 i);
+#undef fn_80012218
+#define fn_80012218 fn_80012218__tu_inl
+#pragma push
+#pragma force_active off
+static u32 fn_80012218(s32 i) {
+    switch (i) {
+    case 0:
+        return 0x1C;
+    case 1:
+        return 0x1D;
+    case 2:
+        return 0x1E;
+    case 3:
+        return 0x1F;
+    default:
+        return 0x1C;
+    }
+}
+#pragma pop
 }
 extern "C" {
 extern void fn_80306B24(u32 stage);
@@ -362,8 +592,31 @@ extern "C" {
 extern void fn_80021C74(u32 n);
 }
 extern "C" {
- 
-void fn_80012268(void);
+#undef fn_80012268
+#define fn_80012268 fn_80012268__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_Reset */
+void fn_80012268(void) {
+    u32* p;
+    int i;
+    lbl_804CB098 = 0;
+    lbl_804CB099 = 0;
+    lbl_804CB09A = 0;
+    lbl_804CB09B = 0;
+    lbl_804CB09D = 0;
+    lbl_804CB09E = 0;
+    if (lbl_804CB09C != 0) {
+        p = sTev;
+        for (i = 0; i < 8; i++) {
+            (fn_80306B24)(*p);
+            p++;
+        }
+        (fn_80021C74)(0);
+        lbl_804CB09C = 0;
+    }
+}
+#pragma pop
 }
 extern "C" {
 typedef struct GXTexObj {
@@ -406,8 +659,16 @@ extern "C" {
 extern GTexCache lbl_803B7850;
 }
 extern "C" {
- 
-void fn_800122F0(void);
+#undef fn_800122F0
+#define fn_800122F0 fn_800122F0__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_ClearTexCache */
+void fn_800122F0(void) {
+    lbl_803B7850.res = NULL;
+    lbl_803B7850.desc = NULL;
+}
+#pragma pop
 }
 extern "C" {
 extern void fn_80006A64(GTexRes* res, GXTexObj* obj, u16 index);
@@ -449,8 +710,33 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
- 
-GXTexObj* fn_80012308(GTexRes* res, GTexDesc* desc);
+#undef fn_80012308
+#define fn_80012308 fn_80012308__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_GetTexObj: caches the last res/desc pair */
+GXTexObj* fn_80012308(GTexRes* res, GTexDesc* desc) {
+    GXTlutObj tlut;
+    GXTexObj* obj;
+    if (lbl_803B7850.res == res && lbl_803B7850.desc == desc) {
+        return &lbl_803B7850.obj;
+    }
+    lbl_803B7850.res = res;
+    obj = &lbl_803B7850.obj;
+    lbl_803B7850.desc = desc;
+    if (res != NULL) {
+        (fn_80006A64)(res, obj, desc->index);
+        if (desc->flags & 0x20) {
+            (fn_80305A40)(obj, (fn_80305DEC)(obj), (fn_80305DF8)(obj), (fn_80305E0C)(obj), (fn_80305E20)(obj), 1, 1, (fn_80305E40)(obj));
+        }
+        if (res->table[desc->index].tlut != NULL) {
+            (fn_80006B84)(res, obj, &tlut, 0, desc->index);
+            (fn_80306054)(&tlut, 0);
+        }
+    }
+    return obj;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
@@ -486,8 +772,55 @@ typedef struct GMaterial {
 } GMaterial;
 }
 extern "C" {
- 
-void fn_80012430(GMaterial* m);
+#undef fn_80012430
+#define fn_80012430 fn_80012430__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_Fixup */
+void fn_80012430(GMaterial* m) {
+    int r = 1.25f * m->r;
+    int g = 1.25f * m->g;
+    int b = 1.25f * m->b;
+    int i;
+    if (r > 0xFF) {
+        r = 0xFF;
+    }
+    if (g > 0xFF) {
+        g = 0xFF;
+    }
+    if (b > 0xFF) {
+        b = 0xFF;
+    }
+    m->r = r;
+    m->g = g;
+    m->b = b;
+    if (m->nLayers > 1) {
+        m->flags |= 0x20;
+    }
+    for (i = 0; i < m->nLayers; i++) {
+        GMatLayer* l = &m->layers[i];
+        if (l->type == 5) {
+            m->flags |= 0x40;
+        }
+        if (l->type == 6) {
+            m->flags |= 0x80;
+        }
+        if (l->type == 0) {
+            m->flags &= ~0x20;
+        }
+        if (!(l->flags & 0x80)) {
+            l->stage = i + 4;
+        }
+    }
+    if (m->x4 & 0x6000) {
+        m->x4 |= 8;
+    }
+    m->xC = 0;
+    m->xD = 0;
+    m->xE = 0;
+    m->x13 = 0;
+}
+#pragma pop
 }
 extern "C" {
 extern BOOL fn_80012F00(void* a, void* b, void* c, GMatLayer* l, void* e);
@@ -499,12 +832,45 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
- 
-void fn_800138B8(void* a, void* b, void* c, GMaterial* m, void* e);
+#undef fn_800138B8
+#define fn_800138B8 fn_800138B8__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_SetupLayers */
+void fn_800138B8(void* a, void* b, void* c, GMaterial* m, void* e) {
+    GMatLayer* l;
+    int i;
+    i = 0;
+    for (l = m->layers; i < m->nLayers; i++, l++) {
+        if (l->type != 6) {
+            if (!(fn_80012F00)(a, b, c, l, e)) {
+                return;
+            }
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
- 
-void fn_80013C54(void* a, void* b, void* c, GMaterial* m, void* e);
+#undef fn_80013C54
+#define fn_80013C54 fn_80013C54__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_SetupAll */
+void fn_80013C54(void* a, void* b, void* c, GMaterial* m, void* e) {
+    int i;
+    GMatLayer* l;
+    i = 0;
+    for (l = m->layers; i < m->nLayers; i++, l++) {
+        if (l->type != 6) {
+            if (!(fn_80012F00)(a, b, c, l, e)) {
+                break;
+            }
+        }
+    }
+    (fn_8001393C)(a, b, c, m, e);
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
@@ -513,23 +879,141 @@ extern "C" {
 extern void fn_80021B68(int mode);
 }
 extern "C" {
- 
-void fn_800140A0(u32* obj, GMaterial* m);
+#undef fn_800140A0
+#define fn_800140A0 fn_800140A0__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_SetCull: chooses the cull mode from the object and draw flags */
+void fn_800140A0(u32* obj, GMaterial* m) {
+    int t[3] = {1, 2, 0};
+    switch ((int)(*obj & 0x18000000)) {
+    case 0x08000000:
+        t[0] = 2;
+        t[1] = 1;
+        break;
+    case 0x10000000:
+        t[2] = 2;
+        t[1] = 2;
+        t[0] = 2;
+        break;
+    case 0x18000000:
+        t[2] = 1;
+        t[1] = 1;
+        t[0] = 1;
+        break;
+    }
+    switch (*(u16*)((u8*)m + 8) & 0x1800) {
+    case 0x800:
+        (fn_80021B68)(t[0]);
+        return;
+    case 0x1000:
+        (fn_80021B68)(t[1]);
+        return;
+    case 0x1800:
+        (fn_80021B68)(t[2]);
+        return;
+    default:
+        (fn_80021B68)(t[1]);
+        return;
+    }
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
- 
-BOOL fn_800146A8(u32* a, void* b, GMaterial* m, void* d);
+#undef fn_800146A8
+#define fn_800146A8 fn_800146A8__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_RunHooks1 */
+BOOL fn_800146A8(u32* a, void* b, GMaterial* m, void* d) {
+    int i;
+    GMatHook* h;
+    if (!(m->flags & 1)) {
+        return FALSE;
+    }
+    if (*a & 0x8000) {
+        return FALSE;
+    }
+    h = m->hooks;
+    if (h == NULL) {
+        return FALSE;
+    }
+    for (i = 0; i < 8; i++) {
+        if (h->func == NULL) {
+            break;
+        }
+        if (h->type == 1) {
+            h->func(a, b, m, d);
+        }
+        h++;
+    }
+    return TRUE;
+}
+#pragma pop
 }
 extern "C" {
- 
-BOOL fn_80014760(u32* a, void* b, GMaterial* m, void* d);
+#undef fn_80014760
+#define fn_80014760 fn_80014760__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_RunHooks2 */
+BOOL fn_80014760(u32* a, void* b, GMaterial* m, void* d) {
+    int i;
+    GMatHook* h;
+    if (!(m->flags & 2)) {
+        return FALSE;
+    }
+    if (*a & 0x8000) {
+        return FALSE;
+    }
+    h = m->hooks;
+    if (h == NULL) {
+        return FALSE;
+    }
+    for (i = 0; i < 8; i++) {
+        if (h->func == NULL) {
+            break;
+        }
+        if (h->type == 2) {
+            h->func(a, b, m, d);
+        }
+        h++;
+    }
+    return TRUE;
+}
+#pragma pop
 }
 extern "C" {
- 
-BOOL fn_80014818(u32* a, void* b, GMaterial* m, void* d);
+#undef fn_80014818
+#define fn_80014818 fn_80014818__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMaterial_RunHooks4 */
+BOOL fn_80014818(u32* a, void* b, GMaterial* m, void* d) {
+    int i;
+    GMatHook* h;
+    if (!(m->flags & 4)) {
+        return FALSE;
+    }
+    if (*a & 0x8000) {
+        return FALSE;
+    }
+    h = m->hooks;
+    for (i = 0; i < 8; i++) {
+        if (h->func == NULL) {
+            break;
+        }
+        if (h->type == 4) {
+            h->func(a, b, m, d);
+        }
+        h++;
+    }
+    return TRUE;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
@@ -550,15 +1034,63 @@ typedef struct GMatSet {
 } GMatSet;
 }
 extern "C" {
-/* NameStartsWith: pool-order helper, not needed in the TU */
+static inline BOOL NameStartsWith(const char* a, const char* b) {
+    while (*a != 0) {
+        if (*b == 0) {
+            break;
+        }
+        if (*a != *b) {
+            return FALSE;
+        }
+        a++;
+        b++;
+    }
+    return TRUE;
+}
 }
 extern "C" {
- 
-int fn_80014D40(GMatSet* s, const char* name, u32 mask);
+#undef fn_80014D40
+#define fn_80014D40 fn_80014D40__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMatSet_Find: index of the first entry with the name and any mask bit */
+int fn_80014D40(GMatSet* s, const char* name, u32 mask) {
+    if (s != NULL) {
+        GMatEntry* e = s->entries;
+        int i;
+        for (i = 0; i < s->count; i++, e++) {
+            if (mask == 0 || (e->flags & mask)) {
+                if (name == NULL || NameStartsWith(e->name, name)) {
+                    return i;
+                }
+            }
+        }
+    }
+    return -1;
+}
+#pragma pop
 }
 extern "C" {
- 
-int fn_80014DE4(GMatSet* s, u32 mask);
+#undef fn_80014DE4
+#define fn_80014DE4 fn_80014DE4__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMatSet_Count: entries with any mask bit */
+int fn_80014DE4(GMatSet* s, u32 mask) {
+    int n = 0;
+    if (s != NULL) {
+        GMatEntry* e = s->entries;
+        int i;
+        for (i = 0; i < s->count; i++) {
+            if (e->flags & mask) {
+                n++;
+            }
+            e++;
+        }
+    }
+    return n;
+}
+#pragma pop
 }
 extern "C" {
 extern void fn_800148C0(GMatEntry* e, void* a, void* b);
@@ -573,19 +1105,91 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
- 
-BOOL fn_80014E24(GMatSet* s, const char* name, void* a, void* b);
+#undef fn_80014E24
+#define fn_80014E24 fn_80014E24__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMatSet_ForEachName3: name NULL = all, set NULL = global lookup */
+BOOL fn_80014E24(GMatSet* s, const char* name, void* a, void* b) {
+    int i;
+    GMatEntry* found = NULL;
+    if (s != NULL && name == NULL) {
+        for (i = 0; i < s->count; i++) {
+            (fn_800148C0)(&s->entries[i], a, b);
+        }
+        return TRUE;
+    }
+    if (s == NULL) {
+        found = (fn_80076F54)(name);
+        if (found != NULL) {
+            (fn_800148C0)(found, a, b);
+        }
+    } else {
+        for (i = 0; i < s->count; i++) {
+            GMatEntry* e = &s->entries[i];
+            if (NameStartsWith(e->name, name)) {
+                found = e;
+                (fn_800148C0)(e, a, b);
+            }
+        }
+    }
+    return found != NULL;
+}
+#pragma pop
 }
 extern "C" {
- 
-void fn_80014F64(GMatSet* s, const char* name, void* a);
+#undef fn_80014F64
+#define fn_80014F64 fn_80014F64__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMatSet_ForEachName2 */
+void fn_80014F64(GMatSet* s, const char* name, void* a) {
+    int i;
+    if (s != NULL && name == NULL) {
+        for (i = 0; i < s->count; i++) {
+            (fn_800149F4)(&s->entries[i], a);
+        }
+        return;
+    }
+    if (s == NULL) {
+        (fn_800149F4)((fn_80076F54)(name), a);
+    } else {
+        for (i = 0; i < s->count; i++) {
+            GMatEntry* e = &s->entries[i];
+            if (NameStartsWith(e->name, name)) {
+                (fn_800149F4)(e, a);
+            }
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
- 
-int fn_80015070(GMatSet* s, u32 need, u32 reject);
+#undef fn_80015070
+#define fn_80015070 fn_80015070__tu_inl
+#pragma push
+#pragma force_active off
+static /* GMatSet_Filter: hides entries failing the masks, returns the visible count */
+int fn_80015070(GMatSet* s, u32 need, u32 reject) {
+    int n = 0;
+    GMatEntry* e = s->entries;
+    int i;
+    for (i = 0; i < s->count; i++, e++) {
+        ((u8*)e)[7] &= ~0x10;
+        if (need != 0 && !(e->flags & need)) {
+            ((u8*)e)[7] |= 0x10;
+        } else if (reject != 0 && (e->flags & reject)) {
+            ((u8*)e)[7] |= 0x10;
+        } else {
+            n++;
+        }
+    }
+    return n;
+}
+#pragma pop
 }
 extern "C" {
 extern void* fn_8001AAB4(void);
@@ -600,10 +1204,42 @@ extern "C" {
 extern void fn_80020EEC(void);
 }
 extern "C" {
-void fn_800150F4(GMatSet* s);
+#undef fn_800150F4
+#define fn_800150F4 fn_800150F4__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_800150F4(GMatSet* s) {
+    GMatEntry* e = s->entries;
+    int i = 0;
+    for (; i < s->count; i++, e++) {
+        if (e->flags & 0x400) {
+            (fn_80020E7C)((fn_8001AAB4)());
+        }
+        if (e->flags & 0x40) {
+            (fn_80020E7C)((fn_8001C8EC)());
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_80015174(GMatSet* s);
+#undef fn_80015174
+#define fn_80015174 fn_80015174__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80015174(GMatSet* s) {
+    GMatEntry* e = s->entries;
+    int i = 0;
+    for (; i < s->count; i++, e++) {
+        if (e->flags & 0x400) {
+            (fn_80020EEC)();
+        }
+        if (e->flags & 0x40) {
+            (fn_80020EEC)();
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
 typedef struct GRelocEntry {
@@ -622,8 +1258,38 @@ typedef struct GRelocHdr {
 } GRelocHdr;
 }
 extern "C" {
- 
-void fn_800151EC(u32 base, GRelocHdr* h);
+#undef fn_800151EC
+#define fn_800151EC fn_800151EC__tu_inl
+#pragma push
+#pragma force_active off
+static /* GReloc_Apply */
+void fn_800151EC(u32 base, GRelocHdr* h) {
+    GRelocEntry* e;
+    int i;
+    if (h->flags & 0x8000) {
+        return;
+    }
+    e = h->entries;
+    for (i = 0; i < h->count; i++, e++) {
+        if (e->x0 != 0) {
+            e->x0 = e->x0 + base;
+        }
+        if (e->x20 != 0) {
+            e->x20 = e->x20 + base;
+        }
+        if (e->x24 != 0) {
+            e->x24 = e->x24 + base;
+        }
+        if (e->x28 != 0) {
+            e->x28 = e->x28 + base;
+        }
+        if (e->x2C != 0) {
+            e->x2C = e->x2C + base;
+        }
+    }
+    h->flags |= 0x8000;
+}
+#pragma pop
 }
 extern "C" {
 extern void fn_80078E24(void* p);
@@ -693,6 +1359,42 @@ void fn_8001561C(GBufOwner* o) {
 
 /* ---- fn_800156C8 from src/game/rA_800068A0/fn_800156C8.c */
 #pragma push
+#undef fn_80011E28
+#undef fn_80011E80
+#undef fn_80011EAC
+#undef fn_80011EB4
+#undef fn_80011F0C
+#undef fn_80011F38
+#undef fn_80011F90
+#undef fn_80011FBC
+#undef fn_80011FC4
+#undef fn_8001201C
+#undef fn_80012048
+#undef fn_800120A0
+#undef fn_800120CC
+#undef fn_800120D4
+#undef fn_8001212C
+#undef fn_80012170
+#undef fn_800121C8
+#undef fn_80012218
+#undef fn_80012268
+#undef fn_800122F0
+#undef fn_80012308
+#undef fn_80012430
+#undef fn_800138B8
+#undef fn_80013C54
+#undef fn_800140A0
+#undef fn_800146A8
+#undef fn_80014760
+#undef fn_80014818
+#undef fn_80014D40
+#undef fn_80014DE4
+#undef fn_80014E24
+#undef fn_80014F64
+#undef fn_80015070
+#undef fn_800150F4
+#undef fn_80015174
+#undef fn_800151EC
 #pragma cplusplus off
 /* fn_800156C8: exact (round m4, m4-c). From equiv/fn_800156C8.c: declarations first, k read before p, len as the only named local. */
 /* symcheck: r21 review. Fixed: `k = s->keys` is now read after the two `b->lo/b->hi` resets, as in the original (the

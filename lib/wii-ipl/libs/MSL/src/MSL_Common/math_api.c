@@ -1,3 +1,9 @@
+/* FE10 port: the original MSL objects were compiled as C++ (they have exception tables, extab/
+   extabindex entries for every function); compile this file as C++ with C linkage. */
+#pragma cplusplus on
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <internal/math_api.h>
 #pragma exceptions on
 
@@ -50,3 +56,7 @@ int __fpclassifyd(double x) {
 
     return 4;
 }
+
+#ifdef __cplusplus
+}
+#endif

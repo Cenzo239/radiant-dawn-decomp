@@ -93,7 +93,8 @@ def main(argv):
         if id(s) in dropped_idx:
             ty = s["info"] & 0xF
             s["shndx"], s["value"], s["size"], s["info"] = 0, 0, 0, 0x10 | (undef_info & 0xF if ty == 2 else ty)
-        elif s["shndx"] in spans:
+        elif s["shndx"] in spans and s["info"] & 0xF != 3:
+            # (a section symbol stays at the section start, also when the first function is dropped)
             s["value"] = new_off(s["shndx"], s["value"], s["name"] or "symbol")
     sec_sym = {i: s["shndx"] for i, s in enumerate(syms) if s["shndx"] in spans and s["info"] & 0xF == 3}
     # relocations

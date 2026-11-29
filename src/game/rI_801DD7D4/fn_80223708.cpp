@@ -2,6 +2,15 @@
 #include "game/rI_801DD7D4/rlist.h"
 #pragma auto_inline off
 template <class L, class N> struct Gd { L* list; N* node; ~Gd() { if (node != NULL) fn_80079210(node); } };
+#if !TARGET_PC
+/* MWCC emits an out-of-line weak copy of the guard destructor even when every use is inlined, with the
+   force_active flag of the place it is instantiated; generated TUs run under force_active on, so MWLD
+   would keep that copy (0x60 bytes). Instantiated here under force_active off, the link strips it. */
+#pragma push
+#pragma force_active off
+template struct Gd<RList, LNode>;
+#pragma pop
+#endif
 static inline void rPush(RList* l, LNode* const& e, RObj* c) {
     LNode* n = nodeAlloc();
     Gd<RList, LNode> g;

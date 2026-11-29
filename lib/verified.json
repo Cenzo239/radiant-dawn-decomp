@@ -152,6 +152,7 @@
 "SimpleSyncCallback__10homebuttonFll": 2150941244,
 "SpeakerCallback__10homebuttonFP7OSAlarmP9OSContext": 2150940776,
 "__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo": 2150927876,
+"__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv": 2150928136,
 "calc__Q210homebutton10HomeButtonFPC17HBMControllerData": 2150933320,
 "calc_battery__Q210homebutton10HomeButtonFi": 2150940264,
 "create__Q210homebutton10HomeButtonFv": 2150928244,
@@ -871,7 +872,7 @@
 "SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi": 2150309776,
 "SetVolume__Q34nw4r3snd11SoundPlayerFf": 2150308456,
 "Update__Q34nw4r3snd11SoundPlayerFv": 2150308332,
-"__arraydtor$8961": 2150309140,
+"__arraydtor$8962": 2150309140,
 "__ct__Q34nw4r2ut44LinkList<Q44nw4r3snd6detail10BasicSound,236>Fv": 2150308212,
 "__ct__Q34nw4r3snd11SoundPlayerFv": 2150308076,
 "__dt__Q34nw4r2ut44LinkList<Q44nw4r3snd6detail10BasicSound,236>Fv": 2150308244,
@@ -4121,7 +4122,7 @@
 "SetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseFi": 2151015284,
 "SetResourceBuffer__Q46nw4hbm2ut6detail11ResFontBaseFPvPQ36nw4hbm2ut15FontInformation": 2151014900,
 "__ct__Q46nw4hbm2ut6detail11ResFontBaseFv": 2151014768,
-"__dt__Q36nw4hbm2ut4FontFv": 2151014836,
+"__dt__Q36nw4hbm2ut4FontFv": 2150994628,
 "__dt__Q46nw4hbm2ut6detail11ResFontBaseFv": 2151014836
 },
 "wii-ipl/libs/NW4R/src/ut_hbm/ut_TagProcessorBase.cpp": {

@@ -32,9 +32,6 @@ extern "C" {
 extern u8 lbl_80382790[];
 }
 extern "C" {
-extern const f32 lbl_804CD4B8;
-}
-extern "C" {
 extern void* lbl_804CB6B4;
 }
 extern "C" {

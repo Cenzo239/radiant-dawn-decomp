@@ -44,7 +44,7 @@ void fn_80176B54(int, int, int, const Col*, int, int, int, int, int, int);
 void fn_80176EA8(int, int, int, const char*);
 static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
 static inline void Cp(Col* d, Col s) { *d = s; }
-static const Col K0 = {0x7D, 0x85, 0x8A, 0xFF};
+static const Col kCol283C = {0x7D, 0x85, 0x8A, 0xFF};
 static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int m46, int m48, int m4a, int m4c) {
     Col x6, x5, x4; int d2; Col x3, x2, x1; int d1;
     fn_8007E154();
@@ -155,6 +155,6 @@ void fn_800C283C(Title2* t) {
     m48 = t->m48;
     m4a = t->m4a;
     m4c = t->m4c;
-    Pan(t, K0, m3e, m42, m40, m44, m46, m48, m4a, m4c);
+    Pan(t, kCol283C, m3e, m42, m40, m44, m46, m48, m4a, m4c);
 }
 }

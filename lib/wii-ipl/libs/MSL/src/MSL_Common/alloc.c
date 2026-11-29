@@ -1,3 +1,9 @@
+/* FE10 port: the original MSL objects were compiled as C++ (they have exception tables, extab/
+   extabindex entries for every function); compile this file as C++ with C linkage. */
+#pragma cplusplus on
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <string.h>
 
 #pragma exceptions on
@@ -323,3 +329,7 @@ void __pool_free(__mem_pool* pool, void* ptr) {
 void free(void* ptr) {
     __pool_free(get_malloc_pool(), ptr);
 }
+
+#ifdef __cplusplus
+}
+#endif

@@ -31,7 +31,7 @@ struct Roll {
     f32 m64;
     s16 m68;
     u8 pad6A[6];
-    u64 m70;
+    s64 m70;
     u8 pad78[0xC];
     void* m84;
     void* m88;
@@ -54,7 +54,7 @@ static inline BOOL hasNl(const char* s) {
 void fn_80288A98(Roll* r) {
 /*P*/
     int i;
-    u64 total;
+    s64 total;
     s8 lang;
 /*E*/
     lang = fn_8024BC94()[0x1BC8];
@@ -112,11 +112,11 @@ done:
         r->m9C = fn_80077064(lbl_80373ECC + 0x1AB);
     }
     {
-        total = (u64)((f32)(r->m98 * 0x20 + 0x1C0) / r->m64);
+        total = (s64)((f32)(r->m98 * 0x20 + 0x1C0) / r->m64);
         for (i = 0; i < r->m98; i++) {
             fn_80290DDC(lbl_80392EBC, lbl_80392EA4, i);
             if (hasNl(fn_800D0864(lbl_80392EBC))) {
-                total = (u64)((f32)total + 10.0f / r->m64);
+                total = (s64)((f32)total + 10.0f / r->m64);
             }
         }
         r->m70 = total;

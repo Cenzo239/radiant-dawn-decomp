@@ -23,6 +23,9 @@ inline TDerived DynamicCast(TBase* pPtr) {
 namespace nw4r {
 namespace snd {
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 WaveSoundHandle::WaveSoundHandle(SoundHandle* pHandle) : mSound(NULL) {
     if (pHandle == NULL) {
         return;
@@ -49,6 +52,7 @@ WaveSoundHandle::WaveSoundHandle(SoundHandle* pHandle) : mSound(NULL) {
         mSound->mTempSpecialHandle = this;
     }
 }
+#pragma pop
 
 void WaveSoundHandle::DetachSound() {
     if (IsAttachedSound()) {

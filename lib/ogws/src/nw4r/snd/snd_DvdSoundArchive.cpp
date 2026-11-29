@@ -29,11 +29,19 @@ private:
     s32 mSize;   // at 0x74
 };
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 DvdSoundArchive::DvdSoundArchive() : mOpen(false) {}
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 DvdSoundArchive::~DvdSoundArchive() {
     Close();
 }
+#pragma pop
 
 bool DvdSoundArchive::Open(s32 entrynum) {
     if (!DVDFastOpen(entrynum, &mFileInfo)) {
@@ -44,6 +52,9 @@ bool DvdSoundArchive::Open(s32 entrynum) {
     return LoadFileHeader();
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 bool DvdSoundArchive::Open(const char* pPath) {
     s32 entrynum = DVDConvertPathToEntrynum(pPath);
     if (entrynum < 0) {
@@ -68,6 +79,7 @@ bool DvdSoundArchive::Open(const char* pPath) {
 
     return true;
 }
+#pragma pop
 
 void DvdSoundArchive::Close() {
     DVDClose(&mFileInfo);
@@ -132,6 +144,9 @@ bool DvdSoundArchive::LoadFileHeader() {
     return true;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 bool DvdSoundArchive::LoadHeader(void* pBuffer, u32 size) {
     u32 infoSize = mFileReader.GetInfoChunkSize();
     s32 infoOffset = mFileReader.GetInfoChunkOffset();
@@ -150,7 +165,11 @@ bool DvdSoundArchive::LoadHeader(void* pBuffer, u32 size) {
     mFileReader.SetInfoChunk(pBuffer, infoSize);
     return true;
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 bool DvdSoundArchive::LoadLabelStringData(void* pBuffer, u32 size) {
     u32 labelSize = mFileReader.GetLabelStringChunkSize();
     s32 labelOffset = mFileReader.GetLabelStringChunkOffset();
@@ -169,6 +188,7 @@ bool DvdSoundArchive::LoadLabelStringData(void* pBuffer, u32 size) {
     mFileReader.SetStringChunk(pBuffer, labelSize);
     return true;
 }
+#pragma pop
 
 DvdSoundArchive::DvdFileStream::DvdFileStream(const DVDFileInfo* pFileInfo,
                                               u32 offset, u32 size)

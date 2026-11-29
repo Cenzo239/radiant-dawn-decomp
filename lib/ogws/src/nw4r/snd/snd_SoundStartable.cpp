@@ -37,11 +37,15 @@ SoundStartable::detail_HoldSound(SoundHandle* pHandle, u32 id,
     return START_SUCCESS;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 SoundStartable::StartResult
 SoundStartable::detail_PrepareSound(SoundHandle* pHandle, u32 id,
                                     const StartInfo* pStartInfo) {
     return detail_SetupSound(pHandle, id, false, pStartInfo);
 }
+#pragma pop
 
 } // namespace snd
 } // namespace nw4r

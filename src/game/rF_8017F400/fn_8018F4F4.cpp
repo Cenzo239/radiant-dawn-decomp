@@ -3,7 +3,11 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
+/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
+   other files' StringPool scaffolding in the link) */
+#pragma push
+#pragma force_active off
+void StringPool_8018F4F4(const char** p) {
     p[0] = "%s %s %s";
     p[1] = "MCFG_SELE_ITEMS";
     p[2] = "MCFG_SELE_CONTENTS";
@@ -48,6 +52,7 @@ void StringPool(const char** p) {
     p[41] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
     p[42] = "SFX_SYS_SELECT1";
 }
+#pragma pop
 
 typedef struct CfgEnt { u8 k; u8 a; u8 b; u8 pad[5]; const char* name; } CfgEnt;
 typedef struct Cfg { u8 pad[0x36]; s16 x36; u8 pad38[4]; f32 x3c; s16 x40, x42, x44, x46; u8 x48; u8 x49; s16 x4a, x4c, x4e, x50, x52, x54; u8 pad56[0x64-0x56];

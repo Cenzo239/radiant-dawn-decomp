@@ -17,6 +17,9 @@ namespace snd {
 
 detail::TaskThread SoundSystem::sTaskThread;
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void SoundSystem::InitSoundSystem(s32 soundThreadPriority,
                                   s32 dvdThreadPriority) {
     const int defaultWorkSize = DEFAULT_SOUND_THREAD_STACK_SIZE +
@@ -35,6 +38,7 @@ void SoundSystem::InitSoundSystem(s32 soundThreadPriority,
     InitSoundSystem(param, defaultSoundSystemWork,
                     sizeof(defaultSoundSystemWork));
 }
+#pragma pop
 
 u32 SoundSystem::GetRequiredMemSize(const SoundSystemParam& rParam) {
     return rParam.soundThreadStackSize + rParam.dvdThreadStackSize +

@@ -266,11 +266,15 @@ do_load:
     // clang-format on
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void LCEnable(void) {
     BOOL enabled = OSDisableInterrupts();
     __LCEnable();
     OSRestoreInterrupts(enabled);
 }
+#pragma pop
 
 asm void LCDisable(void) {
     // clang-format off

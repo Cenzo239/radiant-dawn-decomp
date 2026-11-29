@@ -1,3 +1,10 @@
+/* FE10 port: the original MSL objects were compiled as C++ (they have exception tables, extab/
+   extabindex entries for every function); compile this file as C++ with C linkage. */
+#pragma cplusplus on
+#pragma exceptions on
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <types.h>
 #include <MSL/ctype.h>
 
@@ -316,3 +323,7 @@ long strtol(const char* str, char** end, int base) {
 int atoi(const char* str) {
     return strtol(str, 0, 10);
 }
+
+#ifdef __cplusplus
+}
+#endif

@@ -10,7 +10,6 @@ extern u8 lbl_803826D8[];
 extern u8 lbl_80382728[];
 extern u8 lbl_80382778[];
 extern u8 lbl_80382790[];
-extern const f32 lbl_804CD4B8;
 extern void* lbl_804CB6B4;
 extern void* lbl_804CB6B8;
 
@@ -80,7 +79,7 @@ void fn_800C1220(Title* t) {
     t->m37 = 0;
     t->m3a = 0;
     t->m3c = 0;
-    t->m40 = lbl_804CD4B8;
+    t->m40 = 0.0f;
     t->m44 = 0;
     t->m38 = 0;
     t->m48 = NULL;

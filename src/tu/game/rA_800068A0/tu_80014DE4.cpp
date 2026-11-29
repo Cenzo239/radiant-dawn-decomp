@@ -7,6 +7,7 @@
  */
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/gmtab.h"
 #pragma force_active on
 
 /* ---- fn_80014DE4 from src/game/rA_800068A0/fn_80011E28.cpp */
@@ -17,31 +18,6 @@ extern char lbl_80360D24[];
 }
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
-}
-extern "C" {
-extern u32 lbl_80378780[16];
-}
-extern "C" {
-/* GXTevStageID */
-extern u32 lbl_803787C0[8];
-}
-extern "C" {
-/* GXTexMapID */
-extern u32 lbl_803787E0[8];
-}
-extern "C" {
-/* GXTexCoordID */
-extern u32 lbl_80378800[10];
-}
-extern "C" {
-/* texture matrix */
-extern u32 lbl_80378828[4];
-}
-extern "C" {
-extern u32 lbl_80378838[4];
-}
-extern "C" {
-extern u32 lbl_80378848[4];
 }
 extern "C" {
 extern u8 lbl_804CB098;

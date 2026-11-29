@@ -5,6 +5,9 @@
 namespace nw4r {
 namespace snd {
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 Sound3DActor::Sound3DActor(SoundArchivePlayer& rPlayer,
                            Sound3DManager& rManager)
     : SoundActor(rPlayer),
@@ -14,6 +17,7 @@ Sound3DActor::Sound3DActor(SoundArchivePlayer& rPlayer,
       mPosition(0.0f, 0.0f, 0.0f),
       mVelocity(0.0f, 0.0f, 0.0f),
       mSkipVelocityUpdate(true) {}
+#pragma pop
 
 Sound3DActor::~Sound3DActor() {
     ForEachSound(ClearUpdateCallback, false);

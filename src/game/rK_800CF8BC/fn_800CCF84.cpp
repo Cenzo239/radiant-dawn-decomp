@@ -4,21 +4,6 @@
 
 #pragma pool_strings on
 
-/* Sets the string pool at lbl_80366184 in its original order. */
-const char* sPool[11];
-void poolOrder() {
-    sPool[0] = "RID_MASK";
-    sPool[1] = "FE10Conversation.cms";
-    sPool[2] = "s/rect.bin";
-    sPool[3] = "FE10Data.cms";
-    sPool[4] = "FE10Anim.cms";
-    sPool[5] = "FE10Effect.cms";
-    sPool[6] = "dictionaryF.bin";
-    sPool[7] = "FE10Growth.cms";
-    sPool[8] = "mess/%s%s";
-    sPool[9] = "common.m";
-    sPool[10] = "SND_GROUP_FE";
-}
 
 struct Sub {
     void* vt;
@@ -79,6 +64,7 @@ extern u8 lbl_803E72D8[];
 extern const char* lbl_80383960[][2];
 extern const char* lbl_8037AB10[];
 extern char lbl_804CA0C0[8];
+extern char lbl_80366184[]; /* the TU's string pool (first-use order) */
 extern u8 lbl_804CB6C0[8];
 extern void* lbl_804CB704;
 extern void* lbl_804CB708;
@@ -226,7 +212,7 @@ int fn_800CD920() {
 void fn_800CDADC() {
     s8 lang = fn_8024BC94()->lang;
     lbl_804CB704 = fn_80075FB4(lbl_80383960[lang][fn_801D09F0()], 0xC20);
-    lbl_804CB708 = fn_80075FB4("s/rect.bin", 0xC20);
+    lbl_804CB708 = fn_80075FB4(lbl_80366184 + 0x1E, 0xC20);
 }
 
 static inline const char* langDir() {
@@ -237,9 +223,9 @@ static inline const char* langDir() {
 void fn_800CDB98() {
     char buf[0x40];
     fn_8009CF5C();
-    fn_8023F1A0("FE10Data.cms", 0xC20);
-    fn_8023F1A0("FE10Anim.cms", 0xC20);
-    fn_8023F1A0("FE10Effect.cms", 0xC20);
+    fn_8023F1A0(lbl_80366184 + 0x29, 0xC20);
+    fn_8023F1A0(lbl_80366184 + 0x36, 0xC20);
+    fn_8023F1A0(lbl_80366184 + 0x43, 0xC20);
     fn_80165718();
     fn_800C3CF0(lbl_804CB6C0);
     fn_800C9F0C();
@@ -250,11 +236,11 @@ void fn_800CDB98() {
         s8 lang = fn_8024BC94()->lang;
         fn_8023F1A0(lbl_80383960[lang][fn_801D09F0()], 0xC20);
     }
-    fn_8023F1A0("s/rect.bin", 0xC20);
-    fn_8023F1A0("dictionaryF.bin", 0xC00);
-    fn_8023F1A0("FE10Growth.cms", 0xCA0);
-    fn_8023F1A0("FE10Conversation.cms", 0xCA0);
-    fn_80290D04(buf, 0x40, "mess/%s%s", langDir(), "common.m");
+    fn_8023F1A0(lbl_80366184 + 0x1E, 0xC20);
+    fn_8023F1A0(lbl_80366184 + 0x52, 0xC00);
+    fn_8023F1A0(lbl_80366184 + 0x62, 0xCA0);
+    fn_8023F1A0(lbl_80366184 + 0x9, 0xCA0);
+    fn_80290D04(buf, 0x40, lbl_80366184 + 0x71, langDir(), lbl_80366184 + 0x7B);
     fn_8023F1A0(buf, 0xC00);
 }
 
@@ -266,7 +252,7 @@ void fn_800CDCEC() {
     fn_8000F748(0x400);
     fn_80011680();
     fn_80010AB8();
-    fn_80109B18("FE10Data.cms", "FE10Anim.cms", "FE10Effect.cms", "FE10Growth.cms");
+    fn_80109B18(lbl_80366184 + 0x29, lbl_80366184 + 0x36, lbl_80366184 + 0x43, lbl_80366184 + 0x62);
     fn_80165728();
     fn_801C864C();
     fn_801C9E98();
@@ -281,9 +267,9 @@ void fn_800CDCEC() {
         s8 lang = fn_8024BC94()->lang;
         lbl_804CB704 = fn_80075FB4(lbl_80383960[lang][fn_801D09F0()], 0xC20);
     }
-    lbl_804CB708 = fn_80075FB4("s/rect.bin", 0xC20);
+    lbl_804CB708 = fn_80075FB4(lbl_80366184 + 0x1E, 0xC20);
     fn_80263AB4();
-    fn_80290D04(buf, 0x40, "mess/%s%s", langDir(), "common.m");
+    fn_80290D04(buf, 0x40, lbl_80366184 + 0x71, langDir(), lbl_80366184 + 0x7B);
     fn_80075D78(buf);
     fn_80066070(lbl_803CB770);
     fn_80068A58();

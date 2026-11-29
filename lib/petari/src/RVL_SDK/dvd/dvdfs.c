@@ -367,6 +367,9 @@ BOOL DVDCloseDir(DVDDir* dir) {
 }
 
 // FE10 (Nov 2006 SDK) links this function (0x802F6DC0); states as in the binary
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 s32 DVDGetTransferredSize(DVDFileInfo* fileInfo) {
     s32 bytes;
 
@@ -393,3 +396,4 @@ s32 DVDGetTransferredSize(DVDFileInfo* fileInfo) {
 
     return bytes;
 }
+#pragma pop

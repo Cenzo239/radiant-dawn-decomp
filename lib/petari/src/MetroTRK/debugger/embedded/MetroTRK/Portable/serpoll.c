@@ -2,7 +2,10 @@
 #include "MetroTRK/Portable/nubevent.h"
 #include "trk.h"
 
-void* gTRKInputPendingPtr;
+/* FE10 port: the original object has this pointer in .sbss (0x804CC148, small-data build); with
+   -sdata 0 it would land in .bss after gTRKFramingState and be defined twice at link time (the
+   .sbss split defines it). Nothing in this file uses it. */
+extern void* gTRKInputPendingPtr;
 
 static TRKFramingState gTRKFramingState;
 

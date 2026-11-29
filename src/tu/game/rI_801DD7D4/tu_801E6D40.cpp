@@ -143,7 +143,34 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
-void fn_801E5558(Seq* o, RObj* c, int rec);
+#undef fn_801E5558
+#define fn_801E5558 fn_801E5558__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E5558(Seq* o, RObj* c, int rec) {
+    LNode* n;
+    LNode* e;
+    if (c == NULL) {
+        return;
+    }
+    n = o->list.next;
+    e = (LNode*)&o->list.prev;
+    for (; n != e; n = n->next) {
+        RObj* v = n->val;
+        if (v == c) {
+            n->prev->next = n->next;
+            n->next->prev = n->prev;
+            (fn_80079210)(n);
+            o->list.size--;
+            rRelease(c);
+            return;
+        }
+        if (rec != 0 && v->contains(c, rec)) {
+            return;
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
@@ -155,11 +182,23 @@ extern "C" {
 void fn_801E5870(void);
 }
 extern "C" {
-void fn_801E5880(Seq* o);
+#undef fn_801E5880
+#define fn_801E5880 fn_801E5880__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E5880(Seq* o) { o->x30++; }
+#pragma pop
 }
 extern "C" {
-void
-fn_801E5890(Seq* o);
+#undef fn_801E5890
+#define fn_801E5890 fn_801E5890__tu_inl
+#pragma push
+#pragma force_active off
+static void
+fn_801E5890(Seq* o) {
+o->x30--;
+}
+#pragma pop
 }
 extern "C" {
 class SeqItem : public RObj {
@@ -173,13 +212,43 @@ public:
 };
 }
 extern "C" {
-void fn_801E58A0(Seq* o);
+#undef fn_801E58A0
+#define fn_801E58A0 fn_801E58A0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E58A0(Seq* o) {
+    if (lbl_804CBE30 <= 0 && o->x30 <= 0) {
+        LNode* n = o->list.next;
+        LNode* e = (LNode*)&o->list.prev;
+        for (; n != e; n = n->next) {
+            ((SeqItem*)n->val)->v1C(o);
+            ((SeqItem*)n->val)->v20(o);
+        }
+    }
+    (fn_8007E154)();
+    (fn_8007E7B4)();
+    (fn_8007E7DC)(0xff);
+    (fn_8007E7E8)(0x80);
+    (fn_8007E164)();
+}
+#pragma pop
 }
 extern "C" {
-/* seqBack: pool-order helper, not needed in the TU */
+static inline RObj* seqBack(Seq* o) {
+    return o->list.size != 0 ? o->list.prev->val : NULL;
+}
 }
 extern "C" {
-void fn_801E5954(Seq* o);
+#undef fn_801E5954
+#define fn_801E5954 fn_801E5954__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E5954(Seq* o) {
+    if (seqBack(o) != NULL) {
+        ((SeqItem*)seqBack(o))->v28(o);
+    }
+}
+#pragma pop
 }
 extern "C" {
 typedef struct ProcH { u8 pad[0x30]; f32 x30, x34; u8 pad38[0x54 - 0x38]; void* x54; } ProcH;
@@ -191,37 +260,137 @@ extern "C" {
 /* helpOpen: pool-order helper, not needed in the TU */
 }
 extern "C" {
-void fn_801E6AE0(void* p);
+#undef fn_801E6AE0
+#define fn_801E6AE0 fn_801E6AE0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6AE0(void* p) {
+    if (!inputBlocked()) {
+        if (lbl_804CB5B8->v48() & 0xF0FFFF) {
+            (fn_801A1CFC)(&lbl_8041EB20);
+            (fn_80083B78)(p);
+        }
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6B64(void* a, void* parent, f32 x, f32 y);
+#undef fn_801E6B64
+#define fn_801E6B64 fn_801E6B64__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6B64(void* a, void* parent, f32 x, f32 y) {
+    ProcH* p = (ProcH*)(fn_80081194)(lbl_8038CBC8, parent);
+    p->x30 = x;
+    p->x34 = y;
+    p->x54 = a;
+}
+#pragma pop
 }
 extern "C" {
 typedef struct ProcA { u8 pad[0x30]; void* x30; void* x34; } ProcA;
 }
 extern "C" {
-void fn_801E6BBC(ProcA* p);
+#undef fn_801E6BBC
+#define fn_801E6BBC fn_801E6BBC__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6BBC(ProcA* p) {
+    (fn_801C6D2C)(p->x30, p, p->x34, fn_801E6BD8, 0);
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6BD8(void);
+#undef fn_801E6BD8
+#define fn_801E6BD8 fn_801E6BD8__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6BD8(void) {
+    void* p;
+    (fn_801E5860)();
+    p = (fn_80085708)(lbl_804CA958);
+    if (p != NULL) {
+        (fn_800893C4)(p);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6C0C(void);
+#undef fn_801E6C0C
+#define fn_801E6C0C fn_801E6C0C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6C0C(void) {}
+#pragma pop
 }
 extern "C" {
-void fn_801E6C10(void);
+#undef fn_801E6C10
+#define fn_801E6C10 fn_801E6C10__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6C10(void) {
+    void* p;
+    (fn_801E5870)();
+    p = (fn_80085708)(lbl_804CA960);
+    if (p != NULL) {
+        (fn_800893D4)(p);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6C44(void* a, void* parent, void* c);
+#undef fn_801E6C44
+#define fn_801E6C44 fn_801E6C44__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6C44(void* a, void* parent, void* c) {
+    ProcA* p = (ProcA*)(fn_80081194)(lbl_8038CBE8, parent);
+    p->x30 = a;
+    p->x34 = c;
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6C8C(void);
+#undef fn_801E6C8C
+#define fn_801E6C8C fn_801E6C8C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6C8C(void) {
+    void* p;
+    (fn_801E5870)();
+    p = (fn_80085708)(lbl_804CA950);
+    if (p != NULL) {
+        (fn_800893D4)(p);
+    }
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6CC0(ProcA* o);
+#undef fn_801E6CC0
+#define fn_801E6CC0 fn_801E6CC0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6CC0(ProcA* o) {
+    void* v = o->x30;
+    *(void**)((fn_80060728)(lbl_803CAB38) + 0x28) = v;
+    (fn_801BA39C)(o);
+}
+#pragma pop
 }
 extern "C" {
-void fn_801E6D0C(void);
+#undef fn_801E6D0C
+#define fn_801E6D0C fn_801E6D0C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E6D0C(void) {
+    void* p;
+    (fn_801E5860)();
+    p = (fn_80085708)(lbl_804CA948);
+    if (p != NULL) {
+        (fn_800893C4)(p);
+    }
+}
+#pragma pop
 }
 extern "C" {
 void fn_801E6D40(void);
@@ -342,6 +511,21 @@ void fn_801E6EE8(int mode, int x, int y, int col, const char* fmt, ...) {
 /* ---- fn_801E7024 from src/game/rI_801DD7D4/fn_801E7024.cpp */
 namespace tu_f1 {
 #pragma push
+#undef fn_801E5558
+#undef fn_801E5880
+#undef fn_801E5890
+#undef fn_801E58A0
+#undef fn_801E5954
+#undef fn_801E6AE0
+#undef fn_801E6B64
+#undef fn_801E6BBC
+#undef fn_801E6BD8
+#undef fn_801E6C0C
+#undef fn_801E6C10
+#undef fn_801E6C44
+#undef fn_801E6C8C
+#undef fn_801E6CC0
+#undef fn_801E6D0C
 #pragma auto_inline off
 extern "C" {
 extern char lbl_803CAB38[];
@@ -712,7 +896,7 @@ namespace tu_f4 {
 #pragma use_lmw_stmw on
 #pragma auto_inline off
 } /* namespace tu_f4 */
-/* new: pool-order helper, not needed in the TU */
+inline void* operator new(unsigned long, void* p) { return p; }
 namespace tu_f4 {
 extern "C" {
 void fn_80011CBC(void*, void*);
@@ -753,13 +937,61 @@ public:
 };
 }
 extern "C" {
-/* hAlloc: pool-order helper, not needed in the TU */
+/* MWCC emits an out-of-line weak copy of the guard destructor even when every use is inlined, with the
+   force_active flag of the place it is instantiated; generated TUs run under force_active on, so MWLD
+   would keep that copy (0x60 bytes). Instantiated here under force_active off, the link strips it. */
 }
 extern "C" {
-/* hPush: pool-order helper, not needed in the TU */
+#pragma push
 }
 extern "C" {
-void fn_801E75B0(Menu* o, void* v);
+#pragma force_active off
+}
+extern "C" {
+template class Gd<HList, HNode>;
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+static inline HNode* hAlloc() {
+    HNode* n = (HNode*)(fn_80079150)(0x10);
+    if (n == NULL) {
+        (fn_80290B48)(__files + 0xa0, lbl_8038CDCC);
+        (fn_80291BD0)();
+    }
+    return n;
+}
+}
+extern "C" {
+static inline void hPush(HList* l, HNode* const& e, const HV& v) {
+    HNode* n = hAlloc();
+    Gd<HList, HNode> g;
+    g.list = (HList*)&l->prev;
+    g.node = n;
+    {
+        HV* p = &g.node->val;
+        new (p) HV(v);
+    }
+    g.node = NULL;
+    e->prev->next = n;
+    n->prev = e->prev;
+    e->prev = n;
+    n->next = e;
+    l->size++;
+}
+}
+extern "C" {
+#undef fn_801E75B0
+#define fn_801E75B0 fn_801E75B0__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E75B0(Menu* o, void* v) {
+    HV x(v);
+    HNode* e = (HNode*)&o->list.prev;
+    hPush(&o->list, e, x);
+}
+#pragma pop
 }
 extern "C" {
 #pragma push
@@ -780,13 +1012,60 @@ extern "C" {
 /* hRem3: pool-order helper, not needed in the TU */
 }
 extern "C" {
-void fn_801E769C(Menu* o, void* v);
+#undef fn_801E769C
+#define fn_801E769C fn_801E769C__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E769C(Menu* o, void* v) {
+    {
+        HV x(v);
+        {Eq e(x); (fn_801E8D60)(&o->list, e);}
+    }
+    if ((u32)o->x52 >= o->list.size) {
+        o->x52 = o->list.size != 0 ? o->list.size - 1 : 0;
+    }
+}
+#pragma pop
 }
 extern "C" {
-/* hErase: pool-order helper, not needed in the TU */
+static inline HNode* hErase(HList* l, HNode* it, HNode* j) {
+    if (it == j) return j;
+    HNode* last = j->prev;
+    it->prev->next = last->next;
+    last->next->prev = it->prev;
+    while (it != j) {
+        HV* p = &it->val;
+        p->~HV();
+        HNode* t = it;
+        it = it->next;
+        (fn_80079210)(t);
+        l->size--;
+    }
+    return j;
+}
 }
 extern "C" {
-void fn_801E8D60(HList* l, Eq e);
+#undef fn_801E8D60
+#define fn_801E8D60 fn_801E8D60__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_801E8D60(HList* l, Eq e) {
+    HNode* end = (HNode*)&l->prev;
+    HNode* it = l->next;
+    while (it != end) {
+        if (it->val.val == e.v->val) {
+            HNode* j = it->next;
+            while (j != end) {
+                if (j->val.val != e.v->val) break;
+                j = j->next;
+            }
+            it = hErase(l, it, j);
+            if (it == end) break;
+        }
+        it = it->next;
+    }
+}
+#pragma pop
 }
 extern "C" {
 extern char lbl_8036EE94[];

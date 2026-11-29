@@ -211,6 +211,10 @@ static HBMAllocatorType getAllocatorType(const HBMDataInfo* pDataInfo) {
     return HBM_ALLOCATOR_NW4R;
 }
 
+// FE10 port: the game's C units call these from asm-fallback functions (raw opwords, no
+// relocation), so MWLD must keep them although the object is linked with dead-stripping.
+#pragma push
+#pragma force_active on
 void HBMCreate(const HBMDataInfo* pDataInfo) {
     MEMiHeapHead* hExpHeap;
 
@@ -278,6 +282,8 @@ void HBMUpdateSound() {
         pHBObj->getController(i)->updateSound();
     }
 }
+
+#pragma pop
 
 /******************************************************************************
  *

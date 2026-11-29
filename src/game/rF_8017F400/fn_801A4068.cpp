@@ -2,9 +2,14 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
+/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
+   other files' StringPool scaffolding in the link) */
+#pragma push
+#pragma force_active off
+void StringPool_801A4068(const char** p) {
     p[0] = "%7d"; p[1] = "%s%s %s%s"; p[2] = "MD_TOMAP"; p[3] = "MD_LEADER"; p[4] = "MD_CUR"; p[5] = "MD_RTN";
 }
+#pragma pop
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
 typedef struct OData {

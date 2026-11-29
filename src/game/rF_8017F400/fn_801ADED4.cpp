@@ -1,51 +1,7 @@
 #include "game/rF_8017F400/drawinl.h"
 #pragma auto_inline off
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "MTM_NAVI_SELECT";
-    p[1] = "MTM_NAVI_OK";
-    p[2] = "MTM_YES";
-    p[3] = "MTM_NO";
-    p[4] = "MTM_TRI_MAP1";
-    p[5] = "MTM_TRI_MAP1_EX";
-    p[6] = "MTM_TRI_MAP2";
-    p[7] = "MTM_TRI_MAP2_EX";
-    p[8] = "MTM_TRI_MAP3";
-    p[9] = "MTM_TRI_MAP3_EX";
-    p[10] = "MTM_TRI_MAP4";
-    p[11] = "MTM_TRI_MAP4_EX";
-    p[12] = "MTM_TRI_MAP5";
-    p[13] = "MTM_TRI_MAP5_EX";
-    p[14] = "MTM_TRI_MAP6";
-    p[15] = "MTM_TRI_MAP6_EX";
-    p[16] = "window/trialmenu.tpl";
-    p[17] = "%s%s %s%s %s%s";
-    p[18] = "MTM_SELECT";
-    p[19] = "MTM_DECIDE";
-    p[20] = "MTM_RETURN";
-    p[21] = "SFX_SYS_SELECT1";
-    p[22] = "SFX_SYS_CANCEL1";
-    p[23] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
-    p[24] = "SFX_SYS_ATT_WINDOW_OPEN1";
-    p[25] = "MTM_CANCEL";
-    p[26] = "SFX_SYS_SELECT3";
-    p[27] = "SFX_SYS_CURSOR_WINDOW_MOVE2";
-    p[28] = "window/achieve.cms";
-    p[29] = "MTM_TRI_RES_TITLE";
-    p[30] = "MTM_TRI_RES_COMP_TURN";
-    p[31] = "%d";
-    p[32] = "MTM_TRI_RES_TURN";
-    p[33] = "#C01%s  #C06%02d\x81""F%02d\x81""F%02d";
-    p[34] = "MTM_TRI_RES_PLAYTIME";
-    p[35] = "MTM_TRI_RES_TACT_RANK";
-    p[36] = "%c";
-    p[37] = "MTM_TRI_RES_ALIVE_RANK";
-    p[38] = "MTM_TRI_RES_BTL_RANK";
-    p[39] = "MTM_TRI_RES_TOTAL_RANK";
-    p[40] = "#C01%s   #C06%02d\x81""F%02d\x81""F%02d";
-    p[41] = "";
-}
+extern char lbl_8036D68C[];
 
 typedef struct PmE { u8 flag; u8 alpha; u8 pad[2]; s16 x, y; s16 t; s16 fx, fy, tx, ty; } PmE;
 typedef struct PmD {
@@ -195,12 +151,12 @@ void fn_801ADED4(void* proc) {
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
     if ((s8)d->mode == 0) {
-        fn_800CB3A8(1.0f, 0.0f, 0xF0, 0x3D, 2, 0, 0, fn_800D0864("MTM_NAVI_SELECT"));
+        fn_800CB3A8(1.0f, 0.0f, 0xF0, 0x3D, 2, 0, 0, fn_800D0864(lbl_8036D68C));
     }
     if ((int)d->mode == 1) {
-        fn_800CB3A8(1.0f, 0.0f, 0x8C, 0x3D, 2, 0, 0, fn_800D0864("MTM_NAVI_OK"));
-        fn_800CB3A8(1.0f, 0.0f, 0x1C2, 0x3D, 2, 0, 0, fn_800D0864("MTM_YES"));
-        fn_800CB3A8(1.0f, 0.0f, 0x1FE, 0x3D, 2, 0, 0, fn_800D0864("MTM_NO"));
+        fn_800CB3A8(1.0f, 0.0f, 0x8C, 0x3D, 2, 0, 0, fn_800D0864(lbl_8036D68C + 0x10));
+        fn_800CB3A8(1.0f, 0.0f, 0x1C2, 0x3D, 2, 0, 0, fn_800D0864(lbl_8036D68C + 0x1C));
+        fn_800CB3A8(1.0f, 0.0f, 0x1FE, 0x3D, 2, 0, 0, fn_800D0864(lbl_8036D68C + 0x24));
     }
     fn_801BCA5C(2.0f);
     fn_801BCA5C(-5.0f);
@@ -266,7 +222,7 @@ extern const char* fn_800D0864_x(const char*);
 typedef struct TrD { u8 pad[8]; u32 tlo, thi; void* arch; } TrD;
 #define T1(col, sc, X, Y, ...) fn_800CB3A8(sc, 0.0f, X, Y, col, 1, 0, __VA_ARGS__)
 static inline void Rate(const char* key, u32 v, f32 x, f32 y) {
-    fn_800CB3A8(1.2f, 0.0f, x + fn_800CA3DC(fn_800D0864(key), -1, 1.0f) + 32.0f, y, 6, 1, 0, "%c", v);
+    fn_800CB3A8(1.2f, 0.0f, x + fn_800CA3DC(fn_800D0864(key), -1, 1.0f) + 32.0f, y, 6, 1, 0, lbl_8036D68C + 0x241, v);
 }
 static inline void TI0(TrD* d, f32 x, f32 y) {
     GXColor2 c = mk(fn_800CD204(1), 0xFF);

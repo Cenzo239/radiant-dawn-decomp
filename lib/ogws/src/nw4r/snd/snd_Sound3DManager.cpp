@@ -6,12 +6,19 @@
 namespace nw4r {
 namespace snd {
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 Sound3DManager::Sound3DManager()
     : mpEngine(NULL),
       mMaxPriorityReduction(32),
       mPanRange(0.9f),
       mSonicVelocity(0.0f) {}
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 u32 Sound3DManager::GetRequiredMemSize(const SoundArchive* pArchive) {
     u32 numParam = 0;
 
@@ -24,7 +31,11 @@ u32 Sound3DManager::GetRequiredMemSize(const SoundArchive* pArchive) {
 
     return numParam * sizeof(Sound3DParam);
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 bool Sound3DManager::Setup(const SoundArchive* pArchive, void* pBuffer,
                            u32 size) {
 #pragma unused(pArchive)
@@ -35,6 +46,7 @@ bool Sound3DManager::Setup(const SoundArchive* pArchive, void* pBuffer,
     SetEngine(&sEngine);
     return true;
 }
+#pragma pop
 
 void Sound3DManager::detail_Update(const void* pArg, u32 id,
                                    int voiceOutCount,

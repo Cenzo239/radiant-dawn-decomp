@@ -70,11 +70,15 @@ void BasicSound::InitParam() {
     mAmbientParam.priority = 0;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::StartPrepared() {
     if (!mStartedFlag) {
         mStartFlag = true;
     }
 }
+#pragma pop
 
 void BasicSound::Stop(int frames) {
     BasicPlayer& rPlayer = GetBasicPlayer();
@@ -95,6 +99,9 @@ void BasicSound::Stop(int frames) {
     mFadeOutFlag = true;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::Pause(bool flag, int frames) {
     BasicPlayer& rPlayer = GetBasicPlayer();
 
@@ -124,8 +131,12 @@ void BasicSound::Pause(bool flag, int frames) {
 
     mPauseFlag = flag;
 }
+#pragma pop
 
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::FadeIn(int frames) {
     if (mFadeOutFlag) {
         return;
@@ -134,6 +145,7 @@ void BasicSound::FadeIn(int frames) {
     int t = frames * (1.0f - mFadeVolume.GetValue());
     mFadeVolume.SetTarget(1.0f, t);
 }
+#pragma pop
 
 bool BasicSound::IsPause() const {
     return mPauseFlag;
@@ -420,39 +432,67 @@ void BasicSound::SetInitialVolume(f32 vol) {
     mInitVolume = ut::Clamp(vol, 0.0f, 1.0f);
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetVolume(f32 vol, int frames) {
     f32 target = ut::Clamp(vol, 0.0f, 1.0f);
     mExtMoveVolume.SetTarget(target, frames);
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetPitch(f32 pitch) {
     mExtPitch = pitch;
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetPan(f32 pan) {
     mExtPan = pan;
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetSurroundPan(f32 pan) {
     mExtSurroundPan = pan;
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetLpfFreq(f32 freq) {
     mLpfFreq = freq;
 }
+#pragma pop
 
 
 
 
 
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetMainSend(f32 send) {
     GetBasicPlayer().SetMainSend(send);
 }
+#pragma pop
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void BasicSound::SetFxSend(AuxBus bus, f32 send) {
     mFxSend[bus] = send;
 }
+#pragma pop
 
 void BasicSound::SetRemoteFilter(int filter) {
     GetBasicPlayer().SetRemoteFilter(filter);

@@ -37,11 +37,9 @@ ogws/src/egg/core/eggDvdFile.cpp	extra-symbol	0		expected one .text section, fou
 ogws/src/homebuttonMiniLib/HBMAnmController.cpp	ok	3	.text:80345734-80345840 .data:803B3A58-803B3AA0	
 ogws/src/homebuttonMiniLib/HBMBase.cpp	ok	36	.text:80348A28-803508C4 .rodata:80378280-803785D4 .data:803B4080-803B4DB0 .bss:804C9F50-804C9F80	
 ogws/src/homebuttonMiniLib/HBMFrameController.cpp	ok	3	.text:8034558C-80345734 .rodata:80378228-80378230	
-ogws/src/homebuttonMiniLib/HBMGUIManager.cpp	ok	52	.text:80345840-80346CE8 .rodata:80378230-80378240 .data:803B3AA0-803B3D00 .bss:804C9DA0-804C9DA8	
 ogws/src/homebuttonMiniLib/HBMRemoteSpk.cpp	ok	15	.text:803477BC-80347FBC .data:803B3D00-803B3D30 .bss:804C9F40-804C9F48	
 ogws/src/homebuttonMiniLib/HBMSound.cpp	ok	8	.text:80347FBC-80348A28 .rodata:80378250-80378280 .data:803B3D30-803B4080 .bss:804C9F48-804C9F50	
 ogws/src/nw4r/ef/ef_handle.cpp	extra-symbol	0		expected one .text section, found 0
-ogws/src/nw4r/lyt/lyt_animation.cpp	ok	1	.text:8035142C-80351460	
 ogws/src/nw4r/lyt/lyt_arcResourceAccessor.cpp	stripped	4		function GetResourceSub__37@unnamed@lyt_arcResourceAccessor_cpp@FP9ARCHandlePCcUlPCcPUl at 0x8035153C breaks contiguity (expected 0x8035152C)
 ogws/src/nw4r/lyt/lyt_bounding.cpp	stripped	0		function __dt__Q34nw4r3lyt8BoundingFv not in symbols.txt
 ogws/src/nw4r/lyt/lyt_common.cpp	codegen	5		function IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc at 0x80351C7C breaks contiguity (expected 0x80351A18)
@@ -116,19 +114,15 @@ ogws/src/nw4r/snd/snd_WaveSoundHandle.cpp	ok	2	.text:802BAC48-802BAD8C
 ogws/src/nw4r/snd/snd_WsdFile.cpp	ok	4	.text:802BAD8C-802BB0DC .sdata2:804D1418-804D1420	
 ogws/src/nw4r/snd/snd_WsdPlayer.cpp	ok	25	.text:802BB0DC-802BC124 .data:803942D0-80394330 .sdata2:804D1420-804D1448	
 ogws/src/nw4r/snd/snd_adpcm.cpp	ok	1	.text:802BC124-802BC1B0	
-ogws/src/nw4r/ut/ut_CharStrmReader.cpp	ok	4	.text:8035BF6C-8035C07C	
 ogws/src/nw4r/ut/ut_DvdFileStream.cpp	ok	18	.text:802BC554-802BCB2C .ctors:80360A5C-80360A60 .data:80394330-80394398 .sbss:804CC240-804CC248	
 ogws/src/nw4r/ut/ut_DvdLockedFileStream.cpp	ok	6	.text:802BCB2C-802BCD60 .ctors:80360A60-80360A64 .data:80394398-80394400 .bss:804510E8-80451100 .sbss:804CC248-804CC250	
 ogws/src/nw4r/ut/ut_FileStream.cpp	ok	3	.text:802BC44C-802BC554 .ctors:80360A58-80360A5C .sbss:804CC238-804CC240	
-ogws/src/nw4r/ut/ut_Font.cpp	ok	1	.text:8035DB6C-8035DC14 .data:803B6498-803B64C8	
 ogws/src/nw4r/ut/ut_IOStream.cpp	ok	3	.text:802BC430-802BC44C .ctors:80360A54-80360A58 .sbss:804CC230-804CC238	
 ogws/src/nw4r/ut/ut_LinkList.cpp	ok	5	.text:802BC2C4-802BC430	
 ogws/src/nw4r/ut/ut_ResFont.cpp	codegen	4		.data: 1 words differ from the DOL (first at 0x803B64C8)
 ogws/src/nw4r/ut/ut_ResFontBase.cpp	codegen	25		.data+0x70: __dt__Q34nw4r2ut4FontFv+0x0 -> 0x8035E1B4, DOL has 0x803592C4
 ogws/src/nw4r/ut/ut_TagProcessorBase.cpp	stripped	0		function __dt__Q34nw4r2ut19TagProcessorBase<c>Fv not in symbols.txt
 ogws/src/nw4r/ut/ut_TextWriterBase.cpp	extra-symbol	0		expected one .text section, found 0
-ogws/src/nw4r/ut/ut_binaryFileFormat.cpp	ok	1	.text:8035BEF8-8035BF6C	
-ogws/src/nw4r/ut/ut_list.cpp	ok	5	.text:8035DD0C-8035DE6C	
 ogws/src/revolution/AI/ai.c	ok	11	.text:802BCD60-802BD2C8 .data:80394400-80394448 .sdata:804CABD8-804CABE0 .sbss:804CC250-804CC290	
 ogws/src/revolution/ARC/arc.c	ok	13	.text:802BD2C8-802BDC48 .data:80394448-803944B8 .sdata:804CABE0-804CABE8	
 ogws/src/revolution/AX/AX.c	ok	2	.text:802BDC48-802BDCA4 .data:803944B8-80394500 .sdata:804CABE8-804CABF0 .sbss:804CC290-804CC298	
@@ -340,9 +334,9 @@ petari/src/RVL_SDK/wpad/WPADEncrypt.c	ok	3	.text:8033FB88-80340C30 .data:803B162
 petari/src/nw4r/db/db_assert.cpp	ok	4	.text:8029BFC4-8029C2A0 .data:80393B48-80393BC8 .sdata:804CABB0-804CABB8 .sbss:804CC170-804CC178	
 petari/src/nw4r/db/db_console.cpp	ok	2	.text:8029BEF0-8029BFC4	
 wii-ipl/libs/EGG/src/core/eggHeap.cpp	stripped	8		function alloc__Q23EGG4HeapFUliPQ23EGG4Heap not in symbols.txt
-wii-ipl/libs/MSL/src/MSL_Common/alloc.c	extab	4		extabindex entry 0x80006690 for fn_8028CA60 is not emitted by the object (exception table)
+wii-ipl/libs/MSL/src/MSL_Common/alloc.c	ok	4	.text:8028CA60-8028CF74 extab:80006520-80006538 extabindex:80006690-800066B4 .rodata:803741D0-803741E8 .bss:80432F20-80432F58 .sbss:804CC118-804CC120	
 wii-ipl/libs/MSL/src/MSL_Common/buffer_io.c	ok	2	.text:8028DB64-8028DC44 extab:80006570-80006578 extabindex:80006708-80006714	
-wii-ipl/libs/MSL/src/MSL_Common/math_api.c	extab	2		extabindex entry 0x80006768 for fn_8028E9FC is not emitted by the object (exception table)
+wii-ipl/libs/MSL/src/MSL_Common/math_api.c	ok	2	.text:8028E9FC-8028EA94 extab:800065B0-800065C0 extabindex:80006768-80006780	
 wii-ipl/libs/MSL/src/MSL_Common/mem.c	ok	4	.text:8028E5BC-8028E72C extab:800065A8-800065B0 extabindex:8000675C-80006768	
 wii-ipl/libs/MSL/src/MSL_Common/mem_funcs.c	ok	4	.text:8028E72C-8028E9FC	
 wii-ipl/libs/MSL/src/MSL_Common/rand.c	ok	1	.text:80290EAC-80290ECC .sdata:804CAB90-804CAB98	
@@ -352,14 +346,12 @@ wii-ipl/libs/MSL/src/PPC_EABI/abort_exit_ppc_eabi.c	ok	1	.text:80291BD0-80291C04
 wii-ipl/libs/MSL/src/PPC_EABI/uart_console_io_gcn.c	ok	2	.text:80291AF8-80291BD0 extab:80006640-80006648 extabindex:80006840-8000684C .sbss:804CC128-804CC130	
 wii-ipl/libs/MetroTRK/src/Export/mslsupp.c	codegen	2		function __TRK_write_console at 0x8029A480 breaks contiguity (expected 0x8029A5F8)
 wii-ipl/libs/MetroTRK/src/Export/targsupp.c	codegen	4		function TRKOpenFile at 0x8029A0F8 breaks contiguity (expected 0x8029A110)
-wii-ipl/libs/NW4R/src/lyt/lyt_animation.cpp	duplicate	1		overlaps another library source that places
 wii-ipl/libs/NW4R/src/lyt/lyt_common.cpp	codegen	6		function IsModulateVertexColor__Q34nw4r3lyt6detailFPQ34nw4r2ut5ColorUc at 0x80351C7C breaks contiguity (expected 0x80351A18)
 wii-ipl/libs/NW4R/src/lyt/lyt_material.cpp	codegen	4		function AddAnimationLink__Q34nw4r3lyt8MaterialFPQ34nw4r3lyt13AnimationLink at 0x80356A94 breaks contiguity (expected 0x80353B0C)
 wii-ipl/libs/NW4R/src/lyt/lyt_pane.cpp	stripped	40		function __dt__Q34nw4r3lyt4PaneFv at 0x80356D54 breaks contiguity (expected 0x80356D50)
 wii-ipl/libs/NW4R/src/lyt/lyt_picture.cpp	extra-symbol	0		expected one .text section, found 0
 wii-ipl/libs/NW4R/src/lyt/lyt_window.cpp	extra-symbol	0		expected one .text section, found 0
-wii-ipl/libs/NW4R/src/lyt_hbm/lyt_animation.cpp	duplicate	11		overlaps another library source that places
-wii-ipl/libs/NW4R/src/lyt_hbm/lyt_arcResourceAccessor.cpp	ok	4	.text:80351460-8035175C .data:803B4E30-803B4E38	
+wii-ipl/libs/NW4R/src/lyt_hbm/lyt_animation.cpp	ok	11	.text:803508C4-80351460 .rodata:803785E8-80378608 .data:803B4DB0-803B4E30	
 wii-ipl/libs/NW4R/src/lyt_hbm/lyt_bounding.cpp	ok	6	.text:803517EC-80351950 .ctors:80360A64-80360A68 .data:803B4EB0-803B4F98 .bss:804C9F80-804C9F88	
 wii-ipl/libs/NW4R/src/lyt_hbm/lyt_common.cpp	ok	16	.text:80351950-80352764 .rodata:80378608-80378618 .bss:804C9F88-804C9FB0	
 wii-ipl/libs/NW4R/src/lyt_hbm/lyt_drawinfo.cpp	stripped	1		function __dt__Q36nw4hbm3lyt8DrawInfoFv not in symbols.txt
@@ -379,16 +371,16 @@ wii-ipl/libs/NW4R/src/snd/snd_WsdPlayer.cpp	stripped	16		function __ct__Q44nw4r3
 wii-ipl/libs/NW4R/src/ut/ut_CharWriter.cpp	codegen	4		function SetCursor__Q34nw4r2ut10CharWriterFff at 0x8035D53C breaks contiguity (expected 0x8035C2F8)
 wii-ipl/libs/NW4R/src/ut/ut_LinkList.cpp	duplicate	5		overlaps another library source that places
 wii-ipl/libs/NW4R/src/ut/ut_TextWriterBase.cpp	extra-symbol	0		expected one .text section, found 0
-wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp	duplicate	4		overlaps another library source that places
+wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp	ok	4	.text:8035BF6C-8035C07C	
 wii-ipl/libs/NW4R/src/ut_hbm/ut_CharWriter.cpp	ok	27	.text:8035C07C-8035DB6C .rodata:803786D8-803786F8 .bss:804C9FD8-804CA000	
-wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp	duplicate	1		overlaps another library source that places
+wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp	ok	1	.text:8035DB6C-8035DC14 .data:803B6498-803B64C8	
 wii-ipl/libs/NW4R/src/ut_hbm/ut_LinkList.cpp	ok	3	.text:8035DC14-8035DD0C	
 wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFont.cpp	ok	4	.text:8035DE6C-8035E170 .data:803B64C8-803B65A8	
 wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFontBase.cpp	ok	24	.text:8035E170-8035E740 .data:803B65A8-803B6610	
 wii-ipl/libs/NW4R/src/ut_hbm/ut_TagProcessorBase.cpp	ok	8	.text:8035E740-8035EF10 .rodata:803786F8-80378700 .data:803B6668-803B66F0	
-wii-ipl/libs/NW4R/src/ut_hbm/ut_TextWriterBase.cpp	data-base	20		.rodata: cannot derive a single base (0x80378700, 0x8037870c)
-wii-ipl/libs/NW4R/src/ut_hbm/ut_binaryFileFormat.cpp	duplicate	1		overlaps another library source that places
-wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp	duplicate	5		overlaps another library source that places
+wii-ipl/libs/NW4R/src/ut_hbm/ut_TextWriterBase.cpp	ok	18	.text:8035EF10-803609A0 .ctors:80360A78-80360A7C .rodata:80378700-80378714 .bss:804CA000-804CA024	
+wii-ipl/libs/NW4R/src/ut_hbm/ut_binaryFileFormat.cpp	ok	1	.text:8035BEF8-8035BF6C	
+wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp	ok	5	.text:8035DD0C-8035DE6C	
 wii-ipl/libs/RVL_SDK/src/ai/ai.c	codegen	10		function AIGetDSPSampleRate at 0x802BCE64 breaks contiguity (expected 0x802BCE5C)
 wii-ipl/libs/RVL_SDK/src/ax/AXAux.c	duplicate	22		overlaps another library source that places
 wii-ipl/libs/RVL_SDK/src/ax/AXOut.c	codegen	12		function __AXOutAiCallback size 0xB0, DOL has 0xA4
@@ -478,11 +470,11 @@ wiiplay/src/MSL/extras.c	codegen	3		function __msl_itoa at 0x8028E13C breaks con
 wiiplay/src/MSL/file_io.c	ok	2	.text:8028DF4C-8028E13C extab:80006580-80006590 extabindex:80006720-80006738	
 wiiplay/src/MSL/math_sun.c	ok	1	.text:80291C04-80291C44 extab:80006650-80006658 extabindex:80006858-80006864	
 wiiplay/src/MSL/mbstring.c	extab	3		extabindex entry 0x80006750 for wcstombs is not emitted by the object (exception table)
-wiiplay/src/MSL/printf.c	extab	5		extabindex entry 0x800067D4 for fn_80290B48 is not emitted by the object (exception table)
+wiiplay/src/MSL/printf.c	ok	5	.text:80290B48-80290EAC extab:800065F8-80006620 extabindex:800067D4-80006810	
 wiiplay/src/MSL/scanf.c	extab	2		function parse_format size 0x6B4, DOL has 0x5FC
 wiiplay/src/MSL/signal.c	ok	1	.text:80290F5C-8029100C extab:80006620-80006628 extabindex:80006810-8000681C .bss:80433258-80433278	
 wiiplay/src/MSL/string.c	extab	9		function strtok at 0x8029135C breaks contiguity (expected 0x80291314)
-wiiplay/src/MSL/strtoul.c	extab	2		extabindex entry 0x80006828 for fn_802914EC is not emitted by the object (exception table)
+wiiplay/src/MSL/strtoul.c	ok	2	.text:802914EC-802919E0 extab:80006630-80006640 extabindex:80006828-80006840 .data:803939C0-80393A08	
 wiiplay/src/MSL/w_sqrt.c	ok	1	.text:80295CF0-80295CF4	
 wiiplay/src/MSL_C/misc_io.c	ok	1	.text:8028EA94-8028EAA4	
 wiiplay/src/MSL_C/wchar_io.c	ok	1	.text:80291A74-80291AF8	
@@ -502,8 +494,8 @@ xd/libs/dolphin/src/syn/synsample.c	ok	4	.text:80329B7C-80329FEC
 xd/libs/dolphin/src/syn/synvoice.c	ok	3	.text:80329FEC-8032A1F0	
 xd/libs/dolphin/src/syn/synwt.c	ok	1	.text:8032A1F0-8032A274	
 xeno/libs/RVL_SDK/src/revolution/hbm/HBMController.cpp	ok	24	.text:80346CE8-803477BC .rodata:80378240-80378250 .bss:804C9DA8-804C9F40	
-xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp	duplicate	52		overlaps another library source that places
-xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp	duplicate	6		overlaps another library source that places
+xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp	ok	52	.text:80345840-80346CE8 .rodata:80378230-80378240 .data:803B3AA0-803B3D00 .bss:804C9DA0-804C9DA8	
+xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp	ok	6	.text:80351460-803517EC .data:803B4E30-803B4EB0	
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_drawInfo.cpp	stripped	1		function __dt__Q36nw4hbm3lyt8DrawInfoFv not in symbols.txt
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/math/math_triangular.cpp	duplicate	3		overlaps another library source that places
 xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/ut/ut_CharWriter.cpp	codegen	28		function SetTextColor__Q36nw4hbm2ut10CharWriterFQ36nw4hbm2ut5ColorQ36nw4hbm2ut5Color at 0x8035D064 breaks contiguity (expected 0x8035CF04)

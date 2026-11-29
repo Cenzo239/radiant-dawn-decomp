@@ -6,10 +6,14 @@ namespace snd {
 
 // FE10 version: AXFXReverbHiExp, mIsActive outside of AxfxImpl
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 FxReverbHi::FxReverbHi() : mIsActive(false) {
     ReverbHiParam param;
     SetParam(param);
 }
+#pragma pop
 
 u32 FxReverbHi::GetRequiredMemSize() {
     u32 memSize = AXFXReverbHiExpGetMemSize(&mAxfxParam);

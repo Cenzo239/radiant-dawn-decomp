@@ -35,10 +35,8 @@ lib ogws/src/MetroTRK/debugger/Portable/nubevent.c
 lib ogws/src/homebuttonMiniLib/HBMAnmController.cpp
 lib ogws/src/homebuttonMiniLib/HBMBase.cpp
 lib ogws/src/homebuttonMiniLib/HBMFrameController.cpp
-lib ogws/src/homebuttonMiniLib/HBMGUIManager.cpp
 lib ogws/src/homebuttonMiniLib/HBMRemoteSpk.cpp
 lib ogws/src/homebuttonMiniLib/HBMSound.cpp
-lib ogws/src/nw4r/lyt/lyt_animation.cpp
 lib ogws/src/nw4r/lyt/lyt_group.cpp
 lib ogws/src/nw4r/math/math_types.cpp
 lib ogws/src/nw4r/snd/snd_AxManager.cpp
@@ -102,15 +100,11 @@ lib ogws/src/nw4r/snd/snd_WaveSoundHandle.cpp
 lib ogws/src/nw4r/snd/snd_WsdFile.cpp
 lib ogws/src/nw4r/snd/snd_WsdPlayer.cpp
 lib ogws/src/nw4r/snd/snd_adpcm.cpp
-lib ogws/src/nw4r/ut/ut_CharStrmReader.cpp
 lib ogws/src/nw4r/ut/ut_DvdFileStream.cpp
 lib ogws/src/nw4r/ut/ut_DvdLockedFileStream.cpp
 lib ogws/src/nw4r/ut/ut_FileStream.cpp
-lib ogws/src/nw4r/ut/ut_Font.cpp
 lib ogws/src/nw4r/ut/ut_IOStream.cpp
 lib ogws/src/nw4r/ut/ut_LinkList.cpp
-lib ogws/src/nw4r/ut/ut_binaryFileFormat.cpp
-lib ogws/src/nw4r/ut/ut_list.cpp
 lib ogws/src/revolution/AI/ai.c
 lib ogws/src/revolution/ARC/arc.c
 lib ogws/src/revolution/AX/AX.c
@@ -157,12 +151,14 @@ lib ogws/src/revolution/NAND/nand.c
 lib ogws/src/revolution/NWC24/NWC24Ipc.c
 lib ogws/src/revolution/NdevExi2AD/DebuggerDriver.c
 lib ogws/src/revolution/NdevExi2AD/exi2.c
+lib ogws/src/revolution/OS/OS.c
 lib ogws/src/revolution/OS/OSAlarm.c
 lib ogws/src/revolution/OS/OSAlloc.c
 lib ogws/src/revolution/OS/OSArena.c
 lib ogws/src/revolution/OS/OSAudioSystem.c
 lib ogws/src/revolution/OS/OSCache.c
 lib ogws/src/revolution/OS/OSContext.c
+lib ogws/src/revolution/OS/OSExec.c
 lib ogws/src/revolution/OS/OSFatal.c
 lib ogws/src/revolution/OS/OSFont.c
 lib ogws/src/revolution/OS/OSInterrupt.c
@@ -171,6 +167,7 @@ lib ogws/src/revolution/OS/OSLink.c
 lib ogws/src/revolution/OS/OSMemory.c
 lib ogws/src/revolution/OS/OSMessage.c
 lib ogws/src/revolution/OS/OSMutex.c
+lib ogws/src/revolution/OS/OSPlayRecord.c
 lib ogws/src/revolution/OS/OSReset.c
 lib ogws/src/revolution/OS/OSRtc.c
 lib ogws/src/revolution/OS/OSStateFlags.c
@@ -205,6 +202,7 @@ lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/msghndlr.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/notify.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/nubinit.c
+lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/serpoll.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/string_TRK.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/support.c
 lib petari/src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/flush_cache.c
@@ -289,14 +287,16 @@ lib petari/src/RVL_SDK/vi/i2c.c
 lib petari/src/RVL_SDK/wpad/WPADEncrypt.c
 lib petari/src/nw4r/db/db_assert.cpp
 lib petari/src/nw4r/db/db_console.cpp
+lib wii-ipl/libs/MSL/src/MSL_Common/alloc.c
 lib wii-ipl/libs/MSL/src/MSL_Common/buffer_io.c
+lib wii-ipl/libs/MSL/src/MSL_Common/math_api.c
 lib wii-ipl/libs/MSL/src/MSL_Common/mem.c
 lib wii-ipl/libs/MSL/src/MSL_Common/mem_funcs.c
 lib wii-ipl/libs/MSL/src/MSL_Common/rand.c
 lib wii-ipl/libs/MSL/src/MSL_Common_Embedded/Math/e_log.c
 lib wii-ipl/libs/MSL/src/PPC_EABI/abort_exit_ppc_eabi.c
 lib wii-ipl/libs/MSL/src/PPC_EABI/uart_console_io_gcn.c
-lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_arcResourceAccessor.cpp
+lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_animation.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_bounding.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_common.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp
@@ -305,14 +305,16 @@ lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_material.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_pane.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_picture.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_resourceAccessor.cpp
-lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_textBox.cpp
 lib wii-ipl/libs/NW4R/src/lyt_hbm/lyt_window.cpp
 lib wii-ipl/libs/NW4R/src/math_hbm/math_triangular.cpp
+lib wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp
 lib wii-ipl/libs/NW4R/src/ut_hbm/ut_CharWriter.cpp
+lib wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp
 lib wii-ipl/libs/NW4R/src/ut_hbm/ut_LinkList.cpp
 lib wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFont.cpp
-lib wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFontBase.cpp
 lib wii-ipl/libs/NW4R/src/ut_hbm/ut_TagProcessorBase.cpp
+lib wii-ipl/libs/NW4R/src/ut_hbm/ut_binaryFileFormat.cpp
+lib wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp
 lib wii-ipl/libs/RVL_SDK/src/axfx/AXFXChorusExp.c
 lib wii-ipl/libs/RVL_SDK/src/bte/bd.c
 lib wii-ipl/libs/RVL_SDK/src/bte/btm_inq.c
@@ -360,6 +362,7 @@ lib wiiplay/src/MSL/direct_io.c
 lib wiiplay/src/MSL/file_io.c
 lib wiiplay/src/MSL/math_sun.c
 lib wiiplay/src/MSL/signal.c
+lib wiiplay/src/MSL/strtoul.c
 lib wiiplay/src/MSL/w_sqrt.c
 lib wiiplay/src/MSL_C/misc_io.c
 lib wiiplay/src/MSL_C/wchar_io.c
@@ -379,6 +382,8 @@ lib xd/libs/dolphin/src/syn/synsample.c
 lib xd/libs/dolphin/src/syn/synvoice.c
 lib xd/libs/dolphin/src/syn/synwt.c
 lib xeno/libs/RVL_SDK/src/revolution/hbm/HBMController.cpp
+lib xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp
+lib xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp
 game 800068A0-80006CF8
 game 80006CF8-80009CD0 asm=fn_80008B50,fn_80009454,fn_80009A2C cnative order hoist inl
 game 80009CD0-80009D60
@@ -407,7 +412,7 @@ game 8000F48C-80011D50 asm=fn_800110F4 hoist inl
 game 80011D50-80011E0C
 game 80011E0C-80011E20
 game 80011E20-80011E28
-game 80011E28-800149F4 asm=fn_800125A8,fn_80012F00,fn_8001393C,fn_80013CF0,fn_80014158,fn_8001444C cnative prune def=lbl_803787C0,lbl_803787E0,lbl_80378800 order hoist inl
+game 80011E28-800149F4 cnative
 game 800149F4-80014D40
 game 80014D40-80014DE4
 game 80014DE4-80014E24
@@ -417,7 +422,7 @@ game 80015070-800150F4
 game 800150F4-80015174
 game 80015174-800151EC
 game 800151EC-8001528C
-game 8001528C-80017F10 asm=fn_800161E0,fn_80017344 cnative
+game 8001528C-80017F10 asm=fn_800161E0,fn_80017344 cnative hoist inl
 game 80017F10-80017FD0
 game 80017FD0-80018094
 game 80018094-800180F0
@@ -1213,11 +1218,6 @@ game 80093084-8009317C
 game 8009317C-80093254
 game 80093254-80093328
 game 80093328-8009C454 asm=fn_80097694,fn_800987D0,fn_80098B2C,fn_80098D08,fn_80098E44,fn_80098F60,fn_800994E8,fn_8009999C,fn_8009A39C,fn_8009AB90 cnative hfix=game/auto/m2c_prelude.h|s32|u32 order hoist inl
-game 8018708C-801912E0 asm=fn_8018708C,fn_8018732C,fn_801875CC,fn_8018E6B0,fn_8018EB3C,fn_8018ED90,fn_8018F19C,fn_8018F394,fn_8018F3AC,fn_8018F4F4 def=lbl_803884A0 order hoist inl
-game 801E351C-801E6A88 asm=fn_801E41E4,fn_801E459C,fn_801E495C,fn_801E4D1C,fn_801E4F50,fn_801E518C,fn_801E5448,fn_801E5734,fn_801E59A8,fn_801E5D60,fn_801E6120 order hoist inl=fn_801E3300,fn_801E33B4,fn_801E3468
-game 801E6D40-801E75B0 asm=fn_801E6D40 order hoist
-game 801EBA94-801F15A4 asm=fn_801EBA94,fn_801EBBC4,fn_801EBCF4,fn_801EBF00,fn_801EC414,fn_801EC928,fn_801ECE40,fn_801ECF24,fn_801ED010,fn_801ED13C,fn_801ED290,fn_801ED8FC,fn_801EDC18,fn_801EE018,fn_801EE144,fn_801EE298,fn_801EE904,fn_801EEC20,fn_801EF020,fn_801EF14C,fn_801EF2A0,fn_801EF90C,fn_801EFC28 def=lbl_8036EFBC,lbl_8038D058,lbl_8038D064,lbl_8038D07C,lbl_8038D088,lbl_8038D0D8,lbl_8038D0E4,lbl_8038D100,lbl_8038D138,lbl_8038D170,lbl_8038D1A8,lbl_8038D1C4,lbl_8038D1E0 order hoist inl
-game 801F17C4-802007A8 asm=fn_801F19A0,fn_801F2228,fn_801F243C,fn_801F2954,fn_801F3D28,fn_801F43E0,fn_801F4850,fn_801F6C54,fn_801F8798,fn_801F9030,fn_801F977C,fn_801FA9BC,fn_801FB050,fn_801FB560,fn_801FC8BC,fn_801FCCEC,fn_801FCF7C,fn_801FD28C,fn_801FD718,fn_801FD894,fn_801FE108,fn_801FE938,fn_801FEA10,fn_801FEF10,fn_801FF064,fn_801FF9F0,fn_801FFCBC cnative hfix=game/rI_801DD7D4/fn_wf.h|fn_80079150 rw=lbl_804CFA08 order credir=lbl_804CB814 hoist
 game 8009C454-8009C45C
 game 8009C45C-8009C460
 game 8009C460-8009C464
@@ -1272,7 +1272,7 @@ game 800BEEF4-800C1184 asm=fn_800BF444,fn_800BF608,fn_800BFA4C,fn_800BFE24,fn_80
 game 800C1184-800C11B8
 game 800C11B8-800C1218
 game 800C1218-800C1220
-game 800C1220-800C3558 asm=fn_800C1220,fn_800C14F0,fn_800C18A4,fn_800C242C,fn_800C283C,fn_800C308C,fn_800C3460 cnative def=lbl_80365D94,lbl_804CD4B8 rw=lbl_804CD4B8,lbl_804CD4F0,lbl_804CD4FC,lbl_804CD520,lbl_804CD548 order hoist inl
+game 800C1220-800C3558 asm=fn_800C308C cnative rw=lbl_804CD4B8,lbl_804CD4F0,lbl_804CD4FC,lbl_804CD520,lbl_804CD548 hoist inl
 game 800C3558-800C3560
 game 800C3560-800C3568
 game 800C3568-800C357C
@@ -1301,18 +1301,35 @@ game 800CCA3C-800CCBCC
 game 800CCBCC-800CCD5C
 game 800CCD5C-800CCEEC
 game 800CCEEC-800CCF84
+game 800CCF84-800CCFF8
+game 800CCFF8-800CD06C
 game 800CD06C-800CD074
 game 800CD074-800CD0FC
 game 800CD0FC-800CD104
+game 800CD104-800CD13C
 game 800CD13C-800CD144
 game 800CD144-800CD1CC
+game 800CD1CC-800CD204
 game 800CD204-800CD4A4
+game 800CD4A4-800CD4DC
 game 800CD4DC-800CD508
 game 800CD508-800CD514
 game 800CD514-800CD548
+game 800CD548-800CD580
 game 800CD580-800CD5F0
 game 800CD5F0-800CD5F4
-game 800CD5F4-800CFA94 asm=fn_800CD5F4,fn_800CD8D4,fn_800CD920,fn_800CD9F0,fn_800CDADC,fn_800CDB98,fn_800CDCEC,fn_800CDE60,fn_800CE8D0,fn_800CEB4C,fn_800CEC24,fn_800CECFC,fn_800CEDD4,fn_800CEEAC,fn_800CEF84,fn_800CF05C,fn_800CF134,fn_800CF20C,fn_800CF2D8,fn_800CF3A4,fn_800CF470,fn_800CF53C,fn_800CF608,fn_800CF6E0,fn_800CF7B8,fn_800CF96C,fn_800CF9B4,fn_800CF9FC,fn_800CFA54 cnative def=lbl_80383960,lbl_803839D0,lbl_80383A24 order hoist inl
+game 800CD5F4-800CDF44 asm=fn_800CD5F4,fn_800CD9F0 cnative order hoist inl
+game 800CDF44-800CDF54
+game 800CDF54-800CDF7C
+game 800CDF7C-800CDFA4
+game 800CDFA4-800CE004
+game 800CE004-800CE018
+game 800CE018-800CE04C
+game 800CE04C-800CE168
+game 800CE168-800CE1B4
+game 800CE1B4-800CE208
+game 800CE208-800CE240
+game 800CE240-800CFA94 asm=fn_800CE8D0,fn_800CF96C,fn_800CF9B4,fn_800CF9FC,fn_800CFA54 order hoist
 game 800CFA94-800CFA9C
 game 800CFA9C-800CFAD4
 game 800CFAD4-800CFB0C
@@ -1890,6 +1907,8 @@ game 80186E9C-80186EEC
 game 80186EEC-80186F3C
 game 80186F3C-80186F8C
 game 80186F8C-80186FA4
+game 80186FA4-8018708C
+game 8018708C-801912E0 asm=fn_8018708C,fn_8018732C,fn_801875CC,fn_8018E6B0,fn_8018F19C,fn_8018F3AC,fn_8018F4F4 def=lbl_803884A0 order hoist inl
 game 80192F48-80192F74
 game 80192F74-80192F78
 game 80192F78-80192FC8
@@ -1949,7 +1968,7 @@ game 801AD4A4-801AD4DC
 game 801AD4DC-801AD514
 game 801AD514-801ADE00 asm=fn_801AD7D8,fn_801ADA54,fn_801ADB38,fn_801ADC34,fn_801ADD1C,fn_801ADD8C rw=lbl_804CF0D8 order hoist
 game 801ADE00-801ADED4
-game 801ADED4-801B00A8 asm=fn_801ADED4,fn_801AEB78,fn_801AEDC4,fn_801AF078,fn_801AF104,fn_801AF2A8,fn_801AFEB0 hfix=game/rF_8017F400/drawinl.h|-WRAPT lead=lbl_804CF100 order hoist inl=fn_801AD0D0,fn_801ADCE4
+game 801ADED4-801B00A8 hfix=game/rF_8017F400/drawinl.h|-WRAPT
 game 801B00A8-801B00C0
 game 801B00C0-801B4638 asm=fn_801B05F8,fn_801B09D0,fn_801B0B58,fn_801B2150,fn_801B3688,fn_801B378C def=lbl_8036DCE0 order hoist inl
 game 801B4638-801B46B4
@@ -2129,6 +2148,7 @@ game 801E32C8-801E3300
 game 801E3300-801E33B4
 game 801E33B4-801E3468
 game 801E3468-801E351C
+game 801E351C-801E6A88
 game 801E6A88-801E6AE0
 game 801E6AE0-801E6B64
 game 801E6B64-801E6BBC
@@ -2140,12 +2160,15 @@ game 801E6C44-801E6C8C
 game 801E6C8C-801E6CC0
 game 801E6CC0-801E6D0C
 game 801E6D0C-801E6D40
+game 801E6D40-801E75B0 asm=fn_801E6D40 order hoist inl=fn_801E5860,fn_801E5870
+game 801E75B0-801E769C
 game 801E769C-801E7730
 game 801E7730-801E77E8
 game 801E77E8-801E7938
 game 801E7938-801E7990
 game 801E7A28-801E7BC0
 game 801E7BC0-801E7C10
+game 801E7C10-801E97E4 asm=fn_801E7E1C,fn_801E82D4,fn_801E84FC,fn_801E8680,fn_801E8A84,fn_801E8E88,fn_801E941C def=lbl_8036EEE0 order hoist inl
 game 801E97E4-801E9850
 game 801E9850-801E9858
 game 801E9858-801E9860
@@ -2174,8 +2197,10 @@ game 801EB968-801EB9A8
 game 801EB9A8-801EB9FC
 game 801EB9FC-801EBA3C
 game 801EBA3C-801EBA94
+game 801EBA94-801F15A4 asm=fn_801EBA94,fn_801EBBC4,fn_801EBCF4,fn_801EBF00,fn_801EC414,fn_801EC928,fn_801ECE40,fn_801ED13C,fn_801ED290,fn_801ED8FC,fn_801EDC18,fn_801EE144,fn_801EE298,fn_801EE904,fn_801EEC20,fn_801EF14C,fn_801EF2A0,fn_801EF90C,fn_801EFC28 order hoist inl
 game 801F15A4-801F1688
 game 801F1688-801F17C4
+game 801F17C4-802007A8 asm=fn_801F19A0,fn_801F2228,fn_801F243C,fn_801F2954,fn_801F3D28,fn_801F43E0,fn_801F4850,fn_801F6C54,fn_801F8798,fn_801F9030,fn_801F977C,fn_801FA9BC,fn_801FB050,fn_801FB560,fn_801FC8BC,fn_801FCCEC,fn_801FCF7C,fn_801FD28C,fn_801FD718,fn_801FD894,fn_801FE108,fn_801FEA10,fn_801FEF10,fn_801FF064,fn_801FF9F0,fn_801FFCBC cnative hfix=game/rI_801DD7D4/fn_wf.h|fn_80079150 rw=lbl_804CFA08 order credir=lbl_804CB814 hoist
 game 802007A8-802007E4
 game 802007E4-80201C84 asm=fn_802007E4,fn_80200B18 asmlit
 game 80201C84-80201CE0
@@ -2253,6 +2278,7 @@ game 8021F5C4-80221FD8 asm=fn_8022130C order hoist
 game 80221FD8-802236C8 asm=fn_802225E8,fn_80222E34,fn_8022333C
 game 802236C8-802236D8
 game 802236D8-80223708
+game 80223708-802237FC
 game 802237FC-80223870
 game 80223870-80223900
 game 80223998-80223B30
@@ -2435,10 +2461,14 @@ game 8027E848-8027E85C
 game 8027E85C-8027E870
 game 8027E870-8027E884
 game 8027E884-8027F9B0 asm=fn_8027ECA4,fn_8027EFAC,fn_8027F368 order hoist inl
-game 8027F9B0-802828B4 asm=fn_80280060,fn_80280A00,fn_80280B24,fn_80280CB4,fn_80280F1C,fn_802811E8,fn_802818FC,fn_80282848 cnative order hoist inl
+game 8027F9B0-80280E5C asm=fn_80280060,fn_80280A00,fn_80280B24,fn_80280CB4 cnative order hoist inl
+game 80280E5C-80280E68
+game 80280E68-80280EA4
+game 80280EA4-80280EE0
+game 80280EE0-80280F1C
 game 802828B4-80283B08 asm=fn_802828B4,fn_80282D00,fn_80282FF4 def=lbl_80373AA0 order hoist
 game 80283B08-80287834 asm=fn_80283BC8,fn_802841E0,fn_802845C8,fn_8028530C,fn_80286FC0,fn_80287358 lead=lbl_804D0950 def=lbl_80373C40,lbl_80392D00,lbl_80392D1C,lbl_80392D28,lbl_80392D34,lbl_80392D40,lbl_80392D50,lbl_80392DC8,lbl_80392E00 order hoist
 game 80287834-8028784C
 game 8028784C-802889D8 asm=fn_80287B54 asmlit
-game 802889D8-8028A540 asm=fn_80288A98,fn_80289214,fn_8028A3F8,fn_8028A45C,fn_8028A4C0 def=lbl_80373ECC,lbl_80392E98,lbl_80392EA4,lbl_80392EBC,lbl_80392ED8,lbl_80392F10,lbl_80392F30 order hoist
+game 802889D8-8028A540 asm=fn_80289214 asmlit
 game 8028A540-8028BCD4 asm=fn_8028A7C8,fn_8028A88C,fn_8028B154,fn_8028B2E0,fn_8028B84C,fn_8028BC54 cnative rw=lbl_804D0B68,lbl_804D0B78,lbl_804D0B98,lbl_804D0BC4,lbl_804D0BC8,lbl_804D0BCC,lbl_804D0BD0,lbl_804D0BD4,lbl_804D0BD8 hoist

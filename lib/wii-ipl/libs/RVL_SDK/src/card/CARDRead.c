@@ -104,6 +104,9 @@ error:
     callback(chan, result);
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 s32 CARDReadAsync(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CARDCallback callback) {
     CARDControl* card;
     s32 result;
@@ -137,6 +140,7 @@ s32 CARDReadAsync(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset, CAR
     }
     return result;
 }
+#pragma pop
 
 s32 CARDRead(CARDFileInfo* fileInfo, void* buf, s32 length, s32 offset) {
     s32 result = CARDReadAsync(fileInfo, buf, length, offset, __CARDSyncCallback);

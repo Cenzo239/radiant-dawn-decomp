@@ -225,6 +225,9 @@ def analyze():
             if not right:
                 continue
             d = min(a for a, z in right)
+            # a byte item dtk split off a 4-byte constant (lbl_804CD6FB, the alpha of a colour
+            # at 0x804CD6F8) does not start an object: the object starts at its word
+            d -= d % 4
             if d % 8 and any(z == 8 for a, z in right):
                 bad.add(c)
         if not bad:
@@ -321,7 +324,11 @@ def analyze():
             return GAME_DATA_END[sec]
         c = units[k][0]
         right = [s.addr for s in wit[sec] if s.attrs["_own"][0] >= c]
-        return min(right) if right else GAME_DATA_END[sec]
+        if not right:
+            return GAME_DATA_END[sec]
+        d = min(right)
+        # (see the alignment check) a mis-split byte item: the object starts at its word
+        return d - d % 4 if sec == ".sdata2" else d
 
     tus = []
     for t, (ka, kb) in enumerate(zip(bounds, bounds[1:])):

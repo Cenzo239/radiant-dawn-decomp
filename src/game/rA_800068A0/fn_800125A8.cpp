@@ -1,15 +1,9 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/gmtab.h"
 /* GMaterial.c: whole-material setup. Reset and the tev allocator are inlined copies from fn_80011E28.cpp. */
 extern "C" {
 extern char lbl_80360D24[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
-static u32 sTev[16] = {0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
-static u32 sTexMap[8] = {0,1,2,3,4,5,6,7};
-static u32 sTexCoord[8] = {0,1,2,3,4,5,6,7};
-static u32 sTexMtx[10] = {0x1E,0x21,0x24,0x27,0x2A,0x2D,0x30,0x33,0x36,0x39};
-static u32 sInd[4] = {0,1,2,3};
-static u32 sD[4] = {1,2,3,0};
-static u32 sE[4] = {3,2,1,0};
 extern u8 lbl_804CB098;
 extern u8 lbl_804CB099;
 extern u8 lbl_804CB09A;
@@ -92,9 +86,6 @@ extern void fn_80021B2C(int);
 extern void fn_80021A08(int, int, int, int, int, int, int);
 extern void fn_800218A8(int ch, GXC c);
 extern void fn_80021958(int ch, GXC c);
-static const GXC k0 = {0,0,0,0xFF};
-static const GXC k1 = {0,0,0,0xFF};
-static const GXC k2 = {0xFF,0xFF,0xFF,0xFF};
 
 typedef struct GObj2 { u32 flags; u8 x4[4]; u8 r, g, b, a; u8 pad[0x58-0xC]; f32 frame; u8 x5c[0x80-0x5C]; u8 x80; } GObj2;
 typedef struct GNode2 { u8 x0[0xA]; s16 id; u8 xC[4]; u32 flags; } GNode2;
@@ -533,6 +524,10 @@ void fn_8001393C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     }
 }
 #pragma use_lmw_stmw on
+/* the colour constants sit after fn_8001393C's literals in .sdata2 (lbl_804CCB4C) */
+static const GXC k0 = {0,0,0,0xFF};
+static const GXC k1 = {0,0,0,0xFF};
+static const GXC k2 = {0xFF,0xFF,0xFF,0xFF};
 void fn_80013CF0(GObj* a, u8* b, GMaterial* m) {
     BOOL t0, t1, lit, y;
     u32 v;

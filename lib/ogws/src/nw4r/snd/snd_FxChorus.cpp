@@ -6,10 +6,14 @@ namespace snd {
 
 // FE10 version: AXFXChorusExp, mIsActive outside of AxfxImpl
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 FxChorus::FxChorus() : mIsActive(false) {
     ChorusParam param;
     SetParam(param);
 }
+#pragma pop
 
 u32 FxChorus::GetRequiredMemSize() {
     u32 memSize = AXFXChorusExpGetMemSize(&mAxfxParam);

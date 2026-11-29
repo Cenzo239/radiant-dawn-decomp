@@ -1,3 +1,10 @@
+/* FE10 port: the original MSL objects were compiled as C++ (they have exception tables, extab/
+   extabindex entries for every function); compile this file as C++ with C linkage. */
+#pragma cplusplus on
+#pragma exceptions on
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <internal/printf.h>
 #include <internal/wchar_io.h>
 #include <stdarg.h>
@@ -125,3 +132,7 @@ int sprintf(char* string, const char* format, ...) {
 
     return count;
 }
+
+#ifdef __cplusplus
+}
+#endif

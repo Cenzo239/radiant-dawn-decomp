@@ -35,7 +35,7 @@ DIFF     0/22  ogws/src/RVLFaceLib/RFL_Model.c
 DIFF     0/25  ogws/src/egg/audio/eggAudioArcPlayerMgr.cpp
 DIFF     0/14  ogws/src/egg/core/eggDvdFile.cpp
 MATCH    3/4   ogws/src/homebuttonMiniLib/HBMAnmController.cpp
-MATCH   39/49  ogws/src/homebuttonMiniLib/HBMBase.cpp
+MATCH   40/51  ogws/src/homebuttonMiniLib/HBMBase.cpp
 DIFF    10/32  ogws/src/homebuttonMiniLib/HBMController.cpp
 MATCH    3/4   ogws/src/homebuttonMiniLib/HBMFrameController.cpp
 MATCH   52/55  ogws/src/homebuttonMiniLib/HBMGUIManager.cpp
@@ -103,7 +103,7 @@ MATCH    6/7   ogws/src/nw4r/snd/snd_SoundSystem.cpp
 MATCH    9/22  ogws/src/nw4r/snd/snd_SoundThread.cpp
 MATCH    3/6   ogws/src/nw4r/snd/snd_StrmChannel.cpp
 MATCH    9/13  ogws/src/nw4r/snd/snd_StrmFile.cpp
-MATCH   46/63  ogws/src/nw4r/snd/snd_StrmPlayer.cpp
+MATCH   46/64  ogws/src/nw4r/snd/snd_StrmPlayer.cpp
 MATCH   17/21  ogws/src/nw4r/snd/snd_StrmSound.cpp
 MATCH    1/1   ogws/src/nw4r/snd/snd_StrmSoundHandle.cpp
 MATCH    1/1   ogws/src/nw4r/snd/snd_Task.cpp
@@ -223,7 +223,7 @@ DIFF     0/2   ogws/src/revolution/VI/vi.c
 MATCH    1/1   ogws/src/revolution/WENC/wenc.c
 MATCH   63/86  ogws/src/revolution/WPAD/WPAD.c
 MATCH    1/1   ogws/src/revolution/WPAD/debug_msg.c
-MATCH   64/88  ogws/src/revolution/WUD/WUD.c
+MATCH   64/89  ogws/src/revolution/WUD/WUD.c
 MATCH    5/5   ogws/src/revolution/WUD/WUDHidHost.c
 MATCH    1/1   ogws/src/revolution/WUD/debug_msg.c
 MATCH    1/1   ogws/src/runtime/__mem.c
@@ -347,7 +347,7 @@ DIFF     9/35  petari/src/RVL_SDK/vi/vi.c
 MATCH   12/23  petari/src/RVL_SDK/vi/vi3in1.c
 MATCH    3/3   petari/src/RVL_SDK/wpad/WPADEncrypt.c
 DIFF     9/96  petari/src/RVL_SDK/wud/WUD.c
-MATCH    4/4   petari/src/nw4r/db/db_assert.cpp
+MATCH    4/5   petari/src/nw4r/db/db_assert.cpp
 MATCH    3/3   petari/src/nw4r/db/db_console.cpp
 DIFF     0/20  wii-ipl/libs/EGG/src/core/eggHeap.cpp
 MATCH    4/6   wii-ipl/libs/MSL/src/MSL_Common/alloc.c
@@ -506,7 +506,7 @@ MATCH   22/22  wiiplay/src/revolution/WPAD/WPADHIDParser.c
 MATCH   11/16  xd/libs/dolphin/src/seq/seq.c
 MATCH    7/10  xd/libs/dolphin/src/syn/syn.c
 MATCH    7/10  xd/libs/dolphin/src/syn/synctrl.c
-MATCH    4/4   xd/libs/dolphin/src/syn/synenv.c
+MATCH    4/5   xd/libs/dolphin/src/syn/synenv.c
 MATCH    2/2   xd/libs/dolphin/src/syn/synlfo.c
 MATCH    5/5   xd/libs/dolphin/src/syn/synmix.c
 MATCH    4/4   xd/libs/dolphin/src/syn/synpitch.c

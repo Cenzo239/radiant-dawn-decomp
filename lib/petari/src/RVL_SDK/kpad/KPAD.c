@@ -1332,9 +1332,13 @@ void KPADDisableDPD(s32 chan) {
     inside_kpads[chan].dpdEnabled = FALSE;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void KPADEnableDPD(s32 chan) {
     inside_kpads[chan].dpdEnabled = TRUE;
 }
+#pragma pop
 
 static void KPADiSamplingCallback(s32 chan) {
     KPADInsideStatus* kp = &inside_kpads[chan];

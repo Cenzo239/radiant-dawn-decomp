@@ -1,4 +1,5 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/gmtab.h"
 
 /* GMaterial.c: allocators for the GX TEV stage / tex map / tex coord / tex mtx
  * / channel / indirect resources used by one material, and texture binding.
@@ -9,13 +10,6 @@ extern "C" {
 extern char lbl_80360D24[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
 
-extern u32 lbl_80378780[16]; /* GXTevStageID */
-extern u32 lbl_803787C0[8];  /* GXTexMapID */
-extern u32 lbl_803787E0[8];  /* GXTexCoordID */
-extern u32 lbl_80378800[10]; /* texture matrix */
-extern u32 lbl_80378828[4];
-extern u32 lbl_80378838[4];
-extern u32 lbl_80378848[4];
 extern u8 lbl_804CB098;
 extern u8 lbl_804CB099;
 extern u8 lbl_804CB09A;
@@ -29,7 +23,7 @@ u32 fn_80011E28(void) {
     if (lbl_804CB098 >= 0x10) {
         fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
     }
-    return lbl_80378780[lbl_804CB098++];
+    return sTev[lbl_804CB098++];
 }
 
 /* GMaterial_LastTevStage */
@@ -37,7 +31,7 @@ u32 fn_80011E80(void) {
     if (lbl_804CB098 == 0) {
         return 0x10;
     }
-    return lbl_80378780[lbl_804CB098 - 1];
+    return sTev[lbl_804CB098 - 1];
 }
 
 u32 fn_80011EAC(void) {
@@ -49,7 +43,7 @@ u32 fn_80011EB4(void) {
     if (lbl_804CB099 >= 8) {
         fn_8001E008(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
     }
-    return lbl_803787C0[lbl_804CB099++];
+    return sTexMap[lbl_804CB099++];
 }
 
 /* GMaterial_LastTexMap */
@@ -57,7 +51,7 @@ u32 fn_80011F0C(void) {
     if (lbl_804CB099 == 0) {
         return 0xFF;
     }
-    return lbl_803787C0[lbl_804CB099 - 1];
+    return sTexMap[lbl_804CB099 - 1];
 }
 
 /* GMaterial_AllocTexCoord */
@@ -65,7 +59,7 @@ u32 fn_80011F38(void) {
     if (lbl_804CB09A >= 8) {
         fn_8001E008(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
     }
-    return lbl_803787E0[lbl_804CB09A++];
+    return sTexCoord[lbl_804CB09A++];
 }
 
 /* GMaterial_LastTexCoord */
@@ -73,7 +67,7 @@ u32 fn_80011F90(void) {
     if (lbl_804CB09A == 0) {
         return 0xFF;
     }
-    return lbl_803787E0[lbl_804CB09A - 1];
+    return sTexCoord[lbl_804CB09A - 1];
 }
 
 u32 fn_80011FBC(void) {
@@ -85,7 +79,7 @@ u32 fn_80011FC4(void) {
     if (lbl_804CB09B >= 0x3C) {
         fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
     }
-    return lbl_80378800[lbl_804CB09B++];
+    return sTexMtx[lbl_804CB09B++];
 }
 
 /* GMaterial_LastTexMtx */
@@ -93,21 +87,21 @@ u32 fn_8001201C(void) {
     if (lbl_804CB09B == 0) {
         return 0x3C;
     }
-    return lbl_80378800[lbl_804CB09B - 1];
+    return sTexMtx[lbl_804CB09B - 1];
 }
 
 u32 fn_80012048(void) {
     if (lbl_804CB09C >= 4) {
         fn_8001E008(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
     }
-    return lbl_80378828[lbl_804CB09C++];
+    return sInd[lbl_804CB09C++];
 }
 
 u32 fn_800120A0(void) {
     if (lbl_804CB09C == 0) {
         return 4;
     }
-    return lbl_80378828[lbl_804CB09C - 1];
+    return sInd[lbl_804CB09C - 1];
 }
 
 u32 fn_800120CC(void) {
@@ -118,7 +112,7 @@ u32 fn_800120D4(void) {
     if (lbl_804CB09D >= 3) {
         fn_8001E008(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
     }
-    return lbl_80378838[lbl_804CB09D++];
+    return sD[lbl_804CB09D++];
 }
 
 u32 fn_8001212C(s32 i) {
@@ -138,7 +132,7 @@ u32 fn_80012170(void) {
     if (lbl_804CB09E >= 4) {
         fn_8001E008(lbl_80360D24, 0x11B, lbl_80360D24 + 0xA0);
     }
-    return lbl_80378848[lbl_804CB09E++];
+    return sE[lbl_804CB09E++];
 }
 
 u32 fn_800121C8(s32 i) {
@@ -185,7 +179,7 @@ void fn_80012268(void) {
     lbl_804CB09D = 0;
     lbl_804CB09E = 0;
     if (lbl_804CB09C != 0) {
-        p = lbl_80378780;
+        p = sTev;
         for (i = 0; i < 8; i++) {
             fn_80306B24(*p);
             p++;

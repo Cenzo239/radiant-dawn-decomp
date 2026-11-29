@@ -115,6 +115,8 @@ def pad_end(sec, end):
     S, dol, by_addr = dolmodel()
     i = bisect.bisect_left(by_addr, (end, ""))
     nxt = next((x for x, n in by_addr[i:i + 50] if S[n].sec == sec), None)
+    if nxt is None and sec in (".bss", ".sbss", ".sbss2") and M.SECTIONS[sec][0] < end <= M.SECTIONS[sec][1]:
+        nxt = M.SECTIONS[sec][1]   # the last object of a bss section: padding up to the section end
     # only alignment padding: the next symbol must sit at the next 4- or 8-byte boundary
     # (a wider relaxation to 16/32 bytes put padding into .text units that the object does not emit)
     if nxt is None or nxt == end or nxt not in ((end + 3) // 4 * 4, (end + 7) // 8 * 8):
@@ -359,6 +361,17 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
                     fits = True
                 if fits:
                     own_j.add(j)
+            # weak copies at the start of the object chain backwards: each must end where the next
+            # own function (a global one or a weak copy already taken) starts (ut_TextWriterBase.cpp:
+            # only templates and a trailing __sinit)
+            for j in reversed(range(len(mapped))):
+                if j in own_j or syms[mapped[j][0]].get("bind", 1) != 2:
+                    continue
+                if any(x < j for x in own_j):
+                    continue
+                after = sorted(x for x in own_j if x > j)
+                if after and (mapped[j][1] + syms[mapped[j][0]]["size"] + 3) // 4 * 4 == mapped[after[0]][1]:
+                    own_j.add(j)
         own = {mapped[j][0]: mapped[j][1] for j in own_j}
         # a weak copy of the run that lies farther from its global neighbours than the object's own
         # distance to them (a copy living elsewhere that merely has a lower/higher address)
@@ -409,7 +422,9 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
             _s, a0, b0 = spans[k]
             if b0 - a0 < 8:
                 continue
-            hits = [n for n in by_size().get(b0 - a0, ()) if same_code(si, a0, b0, S_[n].addr)]
+            # (not a function of this object's own run: TextWriterBase<char>'s unused ctor has the
+            # bytes of TextWriterBase<wchar_t>'s, which the object itself emits)
+            hits = [n for n in by_size().get(b0 - a0, ()) if n not in own_names and same_code(si, a0, b0, S_[n].addr)]
             if len(hits) == 1:
                 elsewhere.add(k)
                 matched_else[syms[k]["name"]] = hits[0]
@@ -501,6 +516,14 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
                     todo += [t for t in per[si_] if t not in keep and not weak_elsewhere(t)
                              and (syms[t].get("bind", 1) != 2 or secs[si_]["name"] == ".text")]
     closure(todo)
+    # exception tables: MWLD keeps the extabindex entry (and the extab entry it points to) of every
+    # function it keeps; nothing references extabindex itself
+    eti = [k for k in spans if secs[spans[k][0]]["name"] == "extabindex"]
+    while True:
+        new_ = [k for k in eti if k not in keep and any(t in keep and syms[t]["type"] == 2 for t in refs.get(k, ()))]
+        if not new_:
+            break
+        closure(new_)
     while True:
         w = [t for si_ in whole_secs for t in per[si_] if t not in keep and t not in passive_only]
         if not w:
@@ -655,6 +678,37 @@ def object_renames(obj, smaps):
     return out
 
 
+def alias_splits(obj, smaps):
+    """Symbol-map labels the object reaches under two names: the plain map name (through
+    lib_aliases.h, `extern lbl_...` in another file of the unit) and the namespaced name of a class
+    a file of the TU defines (`__vt__Q25tu_f42MB` for the map's `__vt__2MB`). object_renames keeps
+    the plain name, so symbols.txt names the label that way and the namespaced reference stays
+    undefined at link (unit 0x80093328, m29: fn_8009999C). [(label, unnamed name, [functions that
+    reference it])]"""
+    secs, syms, relocs = parse_elf(obj)
+    have = {sy["name"] for sy in syms if sy["name"]}
+    defined = {sy["name"] for sy in syms if sy["name"] and sy["shndx"]}
+    fns = {}
+    for i, s in enumerate(secs):
+        if s["name"] == ".text":
+            fns[i] = sorted((sy["value"], sy["value"] + sy["size"], sy["name"]) for sy in syms
+                            if sy["shndx"] == i and sy["type"] == 2)
+    out = []
+    for lab, l in smaps.items():
+        if l not in have:
+            continue
+        for x in sorted(have):
+            if x == l or x in defined or strip_tu_ns(x) != l:
+                continue
+            users = set()
+            for si, lst in relocs.items():
+                for off, _t, tn, _a, _ts in lst:
+                    if tn == x and si in fns:
+                        users |= {n for a, b, n in fns[si] if a <= off < b}
+            out.append((lab, x, sorted(users)))
+    return out
+
+
 def settle_renames(obj, smaps):
     """For the symbol-map labels of a game unit: (renames, defined) where renames are the
     labels whose local name the object defines or references (symbols.txt must carry that name)
@@ -668,10 +722,22 @@ def settle_renames(obj, smaps):
             {o for o, n in smaps.items() if n in defined})
 
 
+LAST_DROPS = []   # force_active functions the last place_game run cut out of the object (units.json drop_functions)
+
+
 def place_game(obj, names):
     """place() for a game TU; when the object has functions main.dol does not know (header
     scaffolding compiled without force_active), place it as MWLD will link it: dead-stripped.
-    Returns (Placement, dropped symbol names)."""
+    Returns (Placement, dropped symbol names).
+    MWLD never strips a force_active symbol. Game TUs are compiled under `#pragma force_active on`,
+    and MWCC emits an out-of-line weak copy of every inline destructor it used (the 0x60-byte guard
+    dtors Gd<RList,LNode> & co., also when every call is inlined) with the force_active flag of the
+    function that used it; scaffolding such as StringPool is force_active too. Such functions the
+    model drops are cut out of the object (dropfn.py; LAST_DROPS -> units.json "drop_functions",
+    the build runs the same cut), and the cut object is placed. One that a relocation of the object
+    still references cannot be cut (it would be undefined): an error."""
+    global LAST_DROPS
+    LAST_DROPS = []
     P = place(obj, names)
     if P.ok or not any(e.startswith("function ") and "not in symbols.txt" in e or "no references from code" in e
                        for e in P.errors):
@@ -684,8 +750,35 @@ def place_game(obj, names):
     parsed, dropped = strip_object(obj, in_dol)
     if not dropped:
         return P, []
+    secs, syms, relocs = parse_elf(obj)
+    fa = comment_flags(secs)
+    dset = set(dropped)
+    forced = sorted({s["name"] for k, s in enumerate(syms) if s["name"] in dset and s["type"] == 2 and s["shndx"]
+                     and fa.get(k, 0) & 0x08})
+    if forced:
+        refd = {r[2] for lst in relocs.values() for r in lst}
+        bad = [n for n in forced if n in refd]
+        err = None
+        if bad:
+            err = f"force_active function {bad[0]} is dead-stripped by the model but referenced in the object (MWLD keeps it)"
+        else:
+            tmp = obj + ".drop.o"
+            r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "dropfn.py"), obj, tmp, *forced],
+                               capture_output=True, text=True)
+            if r.returncode:
+                err = "dropfn: " + ((r.stderr.strip().splitlines() or ["failed"])[-1])
+            else:
+                try:
+                    parsed, _d2 = strip_object(tmp, in_dol)
+                finally:
+                    os.unlink(tmp)
+        if err:
+            P2 = place(parsed, names)
+            P2.errors.insert(0, err)
+            return P2, []
     P2 = place(parsed, names)
     if P2.ok:
+        LAST_DROPS = forced
         return P2, dropped
     # the errors of the object as MWLD links it: the dropped helpers' own "not in symbols.txt"
     # and the contiguity breaks they cause would only blame innocent neighbours; a helper of a

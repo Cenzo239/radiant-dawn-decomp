@@ -168,9 +168,13 @@ static void __OSSwitchThread(OSThread* nextThread) {
     OSLoadContext(&nextThread->context);
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 BOOL OSIsThreadSuspended(OSThread* thread) {
     return (0 < thread->suspend) ? TRUE : FALSE;
 }
+#pragma pop
 
 BOOL OSIsThreadTerminated(OSThread* thread) {
     return ((thread->state == 8) || (thread->state == 0)) ? TRUE : FALSE;

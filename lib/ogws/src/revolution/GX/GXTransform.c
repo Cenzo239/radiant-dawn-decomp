@@ -236,6 +236,9 @@ void __GXSetViewport(void) {
     WGPIPE.f = f;
 }
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 void GXSetViewportJitter(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far,
                          u32 nextField) {
     if (nextField == GX_FIELD_EVEN) {
@@ -250,6 +253,7 @@ void GXSetViewportJitter(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far,
     gxdt->vpFar = far;
     gxdt->gxDirtyFlags |= GX_DIRTY_VIEWPORT;
 }
+#pragma pop
 
 void GXSetViewport(f32 ox, f32 oy, f32 sx, f32 sy, f32 near, f32 far) {
     gxdt->vpOx = ox;

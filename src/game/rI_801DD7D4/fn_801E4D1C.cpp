@@ -34,6 +34,14 @@ public:
     N* node;
     ~Gd() { if (node != NULL) fn_80079210(node); }
 };
+/* MWCC emits an out-of-line weak copy of the guard destructor even when every use is inlined, with the
+   force_active flag of the place it is instantiated; generated TUs run under force_active on, so MWLD
+   would keep that copy (0x60 bytes). Instantiated here under force_active off, the link strips it. */
+#pragma push
+#pragma force_active off
+template class Gd<RL2, LN2>;
+template class Gd<RList, LNode>;
+#pragma pop
 #endif
 struct V2 { int a, b; };
 class LW {

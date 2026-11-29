@@ -3,12 +3,17 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
+/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
+   other files' StringPool scaffolding in the link) */
+#pragma push
+#pragma force_active off
+void StringPool_80186FA4(const char** p) {
     p[0] = "%s %s %s";
     p[1] = "MCFG_SELE_ITEMS";
     p[2] = "MCFG_SELE_CONTENTS";
     p[3] = "MCFG_RETURN";
 }
+#pragma pop
 typedef struct GXColor2 { u8 r,g,b,a; } GXColor2;
 typedef struct TexH { u16 x0, x2; } TexH;
 typedef struct Cfg { u8 pad[0x30]; void* arch; u8 x34; u8 pad35[7]; f32 x3c; u8 pad40[8]; u8 x48; u8 pad49[0x58-0x49]; int x58; int x5C; void* x60; u8 pad64[0x7D-0x64]; u8 x7D[1]; } Cfg;

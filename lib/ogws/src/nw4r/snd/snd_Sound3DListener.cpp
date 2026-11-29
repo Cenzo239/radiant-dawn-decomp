@@ -5,6 +5,9 @@
 namespace nw4r {
 namespace snd {
 
+/* FE10 port: called from asm-fallback game functions (opwords, no relocation); keep it in the dead-stripped link */
+#pragma push
+#pragma force_active on
 Sound3DListener::Sound3DListener()
     : mVelocity(0.0f, 0.0f, 0.0f),
       mInteriorSize(1.0f),
@@ -14,6 +17,7 @@ Sound3DListener::Sound3DListener()
       mSkipVelocityUpdate(true) {
     math::MTX34Zero(&mMtx);
 }
+#pragma pop
 
 void Sound3DListener::SetMatrix(const math::MTX34& rMtx) {
     static math::VEC3 zero(0.0f, 0.0f, 0.0f);

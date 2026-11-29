@@ -757,6 +757,108 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/homebuttonMiniLib/HBMBase.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/homebuttonMiniLib/HBMBase.cpp",
+   "group": "ogws",
+   "functions": 36,
+   "renames": {
+    "fn_80348F74": "create__Q210homebutton10HomeButtonFv",
+    "fn_8034987C": "set_config__Q210homebutton10HomeButtonFv",
+    "fn_803499E4": "set_text__Q210homebutton10HomeButtonFv",
+    "fn_80349A68": "init__Q210homebutton10HomeButtonFv",
+    "fn_80349DBC": "init_volume__Q210homebutton10HomeButtonFv",
+    "fn_80349FBC": "init_sound__Q210homebutton10HomeButtonFv",
+    "fn_8034A0E0": "init_battery__Q210homebutton10HomeButtonFPC17HBMControllerData",
+    "fn_8034A348": "calc__Q210homebutton10HomeButtonFPC17HBMControllerData",
+    "fn_8034BE68": "calc_battery__Q210homebutton10HomeButtonFi",
+    "fn_8034C274": "update__Q210homebutton10HomeButtonFPC17HBMControllerData",
+    "fn_8034CBA8": "update_controller__Q210homebutton10HomeButtonFi",
+    "fn_8034D454": "updateTrigPane__Q210homebutton10HomeButtonFv",
+    "fn_8034D71C": "startPointEvent__Q210homebutton10HomeButtonFPCcPv",
+    "fn_8034E54C": "startLeftEvent__Q210homebutton10HomeButtonFPCc",
+    "fn_8034F00C": "startTrigEvent__Q210homebutton10HomeButtonFPCc",
+    "fn_803501F8": "reset_btn__Q210homebutton10HomeButtonFv",
+    "fn_80350458": "getPaneNo__Q210homebutton10HomeButtonFPCc",
+    "fn_80350508": "setAdjustFlag__Q210homebutton10HomeButtonFi",
+    "fn_80350644": "onEvent__Q210homebutton22HomeButtonEventHandlerFUlUlPv",
+    "fn_80348A28": "HBMAllocMem__FUl",
+    "fn_80348A38": "HBMFreeMem__FPv",
+    "fn_80348A48": "HBMCreate",
+    "fn_80348E04": "__ct__Q210homebutton10HomeButtonFPC11HBMDataInfo",
+    "fn_80348B98": "HBMInit",
+    "fn_80348BCC": "HBMCalc",
+    "fn_80348D78": "HBMGetSelectBtnNum__Fv",
+    "fn_80348D9C": "HBMSetAdjustFlag",
+    "fn_80348DAC": "HBMCreateSound__FPvPvUl",
+    "fn_80348DB0": "HBMUpdateSound__Fv",
+    "fn_80348C1C": "HBMDraw",
+    "fn_80348F08": "__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv",
+    "fn_802BE938": "AXGetAuxACallback",
+    "fn_803580D8": "__dt__Q36nw4hbm3lyt16ResourceAccessorFv",
+    "fn_8035DD0C": "List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs",
+    "lbl_803B40C8": "__HBMVersion",
+    "lbl_803B4128": "scCursorPaneName__Q210homebutton10HomeButton",
+    "lbl_803B4168": "scBtnName__Q210homebutton10HomeButton",
+    "lbl_803B4A68": "scFuncTouchPaneName__Q210homebutton10HomeButton",
+    "lbl_803B4AB4": "scFuncTextPaneName__Q210homebutton10HomeButton",
+    "lbl_803B4BC0": "scBatteryPaneName__Q210homebutton10HomeButton",
+    "lbl_803B4CE8": "__vt__Q210homebutton22HomeButtonEventHandler",
+    "lbl_803B4D28": "__RTTI__Q210homebutton22HomeButtonEventHandler",
+    "lbl_803B4D60": "__RTTI__Q310homebutton3gui12EventHandler",
+    "lbl_804C9F60": "spHomeButtonObj__Q210homebutton10HomeButton",
+    "lbl_804C9F68": "sMutex__Q210homebutton10HomeButton",
+    "fn_803472D8": "disconnect__Q210homebutton10ControllerFv"
+   },
+   "dead_stripped": [
+    "FORCEACTIVEHBMBase_cpp192__Fv",
+    "__dt__Q210homebutton10HomeButtonFv",
+    "__dt__Q310homebutton3gui9InterfaceFv",
+    "setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager",
+    "setTriggerTarget__Q310homebutton3gui9ComponentFb",
+    "setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo",
+    "__dt__Q36nw4hbm2ut4RectFv",
+    "GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv",
+    "getPane__Q310homebutton3gui13PaneComponentFv",
+    "onEvent__Q310homebutton3gui12EventHandlerFUlUlPv",
+    "draw__Q310homebutton3gui9InterfaceFRA3_A4_f",
+    "draw__Q310homebutton3gui9InterfaceFv",
+    "calc__Q310homebutton3gui9InterfaceFv",
+    "init__Q310homebutton3gui9InterfaceFv",
+    "create__Q310homebutton3gui9InterfaceFv"
+   ],
+   "drop_functions": [
+    "calc__Q310homebutton3gui9InterfaceFv",
+    "create__Q310homebutton3gui9InterfaceFv",
+    "draw__Q310homebutton3gui9InterfaceFRA3_A4_f",
+    "draw__Q310homebutton3gui9InterfaceFv",
+    "getPane__Q310homebutton3gui13PaneComponentFv",
+    "onEvent__Q310homebutton3gui12EventHandlerFUlUlPv",
+    "setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo",
+    "setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager",
+    "setTriggerTarget__Q310homebutton3gui9ComponentFb"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80348A28",
+     "0x803508C4"
+    ],
+    ".rodata": [
+     "0x80378280",
+     "0x803785D4"
+    ],
+    ".data": [
+     "0x803B4080",
+     "0x803B4DB0"
+    ],
+    ".bss": [
+     "0x804C9F50",
+     "0x804C9F80"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/homebuttonMiniLib/HBMFrameController.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/homebuttonMiniLib/HBMFrameController.cpp",
@@ -779,110 +881,6 @@
     ".rodata": [
      "0x80378228",
      "0x80378230"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "lib/ogws/src/homebuttonMiniLib/HBMGUIManager.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/homebuttonMiniLib/HBMGUIManager.cpp",
-   "group": "ogws",
-   "functions": 52,
-   "renames": {
-    "fn_80345840": "drawLine___Q210homebutton3guiFfffffUcR8_GXColor",
-    "fn_80345A04": "update__Q310homebutton3gui9ComponentFiffUlUlUlPv",
-    "fn_80345C0C": "isVisible__Q310homebutton3gui9ComponentFv",
-    "fn_80345C14": "isPointed__Q310homebutton3gui9ComponentFi",
-    "fn_80345C20": "onMove__Q310homebutton3gui9ComponentFff",
-    "fn_80345C24": "onEvent__Q310homebutton3gui7ManagerFUlUlPv",
-    "fn_80345C44": "onEvent__Q310homebutton3gui12EventHandlerFUlUlPv",
-    "fn_80345C48": "getID__Q310homebutton3gui9ComponentFv",
-    "fn_80345C50": "setPointed__Q310homebutton3gui9ComponentFib",
-    "fn_80345C5C": "onPoint__Q310homebutton3gui9ComponentFv",
-    "fn_80345C60": "offPoint__Q310homebutton3gui9ComponentFv",
-    "fn_80345C64": "__dt__Q310homebutton3gui7ManagerFv",
-    "fn_80345D20": "init__Q310homebutton3gui7ManagerFv",
-    "fn_80345D88": "init__Q310homebutton3gui9ComponentFv",
-    "fn_80345DB4": "addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component",
-    "fn_80345E78": "setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager",
-    "fn_80345E80": "getComponent__Q310homebutton3gui7ManagerFUl",
-    "fn_80345EAC": "update__Q310homebutton3gui7ManagerFiffUlUlUlPv",
-    "fn_80346050": "isTriggerTarger__Q310homebutton3gui9ComponentFv",
-    "fn_80346058": "onTrig__Q310homebutton3gui9ComponentFUlR3Vec",
-    "fn_80346088": "calc__Q310homebutton3gui7ManagerFv",
-    "fn_803460F0": "calc__Q310homebutton3gui9InterfaceFv",
-    "fn_803460F4": "draw__Q310homebutton3gui7ManagerFv",
-    "fn_8034615C": "draw__Q310homebutton3gui9InterfaceFv",
-    "fn_80346160": "setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb",
-    "fn_803461D8": "setTriggerTarget__Q310homebutton3gui9ComponentFb",
-    "fn_803461E0": "__dt__Q310homebutton3gui11PaneManagerFv",
-    "fn_80346334": "__dt__Q310homebutton3gui13PaneComponentFv",
-    "fn_80346374": "__dt__Q310homebutton3gui9ComponentFv",
-    "fn_803463B4": "createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ34nw4r3lyt6Layout",
-    "fn_803463D8": "walkInChildren__Q310homebutton3gui11PaneManagerFRQ34nw4r2ut28LinkList<Q34nw4r3lyt4Pane,4>",
-    "fn_80346668": "setPane__Q310homebutton3gui13PaneComponentFPQ34nw4r3lyt4Pane",
-    "fn_80346670": "GetRuntimeTypeInfo__Q34nw4r3lyt4PaneCFv",
-    "fn_8034667C": "getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ34nw4r3lyt4Pane",
-    "fn_803466F4": "setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb",
-    "fn_803467C4": "contain__Q310homebutton3gui13PaneComponentFff",
-    "fn_803468F0": "getDrawInfo__Q310homebutton3gui11PaneManagerFv",
-    "fn_803468F8": "draw__Q310homebutton3gui13PaneComponentFv",
-    "fn_80346B98": "IsVisible__Q34nw4r3lyt4PaneCFv",
-    "fn_80346BA4": "GetParent__Q34nw4r3lyt4PaneCFv",
-    "fn_80346BAC": "isVisible__Q310homebutton3gui13PaneComponentFv",
-    "fn_80346C80": "draw__Q310homebutton3gui9InterfaceFRA3_A4_f",
-    "fn_80346C84": "create__Q310homebutton3gui9InterfaceFv",
-    "fn_80346C88": "update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv",
-    "fn_80346C90": "setDraggingButton__Q310homebutton3gui9ComponentFUl",
-    "fn_80346C98": "onDrag__Q310homebutton3gui9ComponentFff",
-    "fn_80346C9C": "getPane__Q310homebutton3gui13PaneComponentFv",
-    "fn_80346CA4": "setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler",
-    "fn_80346CD0": "setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager",
-    "fn_80346CD8": "update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv",
-    "fn_80346CE0": "setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ34nw4r3lyt8DrawInfo",
-    "lbl_804C9DA0": "suIDCounter__Q310homebutton3gui11PaneManager",
-    "lbl_803B3BD8": "__vt__Q310homebutton3gui7Manager",
-    "lbl_803B3B48": "__vt__Q310homebutton3gui11PaneManager",
-    "lbl_803B3C48": "__vt__Q310homebutton3gui9Component",
-    "lbl_803B3AA0": "__vt__Q310homebutton3gui13PaneComponent",
-    "fn_80356ED8": "GetPaneRect__Q34nw4r3lyt4PaneCFRCQ34nw4r3lyt8DrawInfo",
-    "fn_8035DD24": "List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv",
-    "fn_8035DD94": "List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv",
-    "fn_8035DE00": "List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv",
-    "fn_8035DE20": "List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs",
-    "lbl_804C9F80": "typeInfo__Q34nw4r3lyt8Bounding",
-    "lbl_804C9FB8": "typeInfo__Q34nw4r3lyt4Pane",
-    "lbl_804C9FC0": "typeInfo__Q34nw4r3lyt7Picture",
-    "lbl_804C9FD0": "typeInfo__Q34nw4r3lyt6Window",
-    "lbl_803B3B40": "__RTTI__Q310homebutton3gui13PaneComponent",
-    "lbl_803B3BD0": "__RTTI__Q310homebutton3gui11PaneManager",
-    "lbl_803B3C40": "__RTTI__Q310homebutton3gui7Manager",
-    "lbl_803B3CD0": "__RTTI__Q310homebutton3gui9Component",
-    "lbl_803B3CF8": "__RTTI__Q310homebutton3gui9Interface"
-   },
-   "dead_stripped": [
-    "__dt__Q310homebutton3gui9InterfaceFv",
-    "__dt__Q34nw4r2ut4RectFv",
-    "init__Q310homebutton3gui9InterfaceFv",
-    "__vt__Q310homebutton3gui9Interface"
-   ],
-   "ranges": {
-    ".text": [
-     "0x80345840",
-     "0x80346CE8"
-    ],
-    ".rodata": [
-     "0x80378230",
-     "0x80378240"
-    ],
-    ".data": [
-     "0x803B3AA0",
-     "0x803B3D00"
-    ],
-    ".bss": [
-     "0x804C9DA0",
-     "0x804C9DA8"
     ]
    },
    "status": "Matching"
@@ -963,53 +961,6 @@
     ".bss": [
      "0x804C9F48",
      "0x804C9F50"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "lib/ogws/src/nw4r/lyt/lyt_animation.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/lyt/lyt_animation.cpp",
-   "group": "ogws",
-   "functions": 1,
-   "renames": {
-    "fn_8035142C": "FindAnimationLink__Q34nw4r3lyt6detailFPQ34nw4r2ut38LinkList<Q34nw4r3lyt13AnimationLink,0>PQ34nw4r3lyt13AnimTransform"
-   },
-   "dead_stripped": [
-    "@6176",
-    "@6177",
-    "@6201",
-    "@6202",
-    "@6203",
-    "@6204",
-    "@6209",
-    "@6400",
-    "GetStepCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ44nw4r3lyt3res7StepKeyUl",
-    "GetHermiteCurveValue__27@unnamed@lyt_animation_cpp@FfPCQ44nw4r3lyt3res10HermiteKeyUl",
-    "__ct__Q34nw4r3lyt13AnimTransformFv",
-    "__dt__Q44nw4r2ut27@unnamed@lyt_animation_cpp@11NonCopyableFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
-    "__dt__Q34nw4r3lyt13AnimTransformFv",
-    "GetFrameSize__Q34nw4r3lyt13AnimTransformCFv",
-    "IsLoopData__Q34nw4r3lyt13AnimTransformCFv",
-    "__ct__Q34nw4r3lyt18AnimTransformBasicFv",
-    "__dt__Q34nw4r3lyt18AnimTransformBasicFv",
-    "SetResource__Q34nw4r3lyt18AnimTransformBasicFPCQ44nw4r3lyt3res14AnimationBlockPQ34nw4r3lyt16ResourceAccessor",
-    "Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt4Paneb",
-    "Bind__Q34nw4r3lyt18AnimTransformBasicFPQ34nw4r3lyt8Material",
-    "Animate__Q34nw4r3lyt18AnimTransformBasicFUlPQ34nw4r3lyt4Pane",
-    "Animate__Q34nw4r3lyt18AnimTransformBasicFUlPQ34nw4r3lyt8Material",
-    "__vt__Q34nw4r3lyt18AnimTransformBasic",
-    "__vt__Q34nw4r3lyt13AnimTransform"
-   ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
-   "ranges": {
-    ".text": [
-     "0x8035142C",
-     "0x80351460"
     ]
    },
    "status": "Matching"
@@ -1105,8 +1056,7 @@
     "fn_8029D598": "AuxCallbackFunc__Q44nw4r3snd6detail9AxManagerFPvPv",
     "fn_8029D870": "PrepareReset__Q44nw4r3snd6detail9AxManagerFv",
     "fn_8029D938": "AiDmaCallbackFunc__Q44nw4r3snd6detail9AxManagerFv",
-    "lbl_80435740": "sZeroBuffer__Q44nw4r3snd6detail9AxManager",
-    "fn_802BE938": "AXGetAuxACallback"
+    "lbl_80435740": "sZeroBuffer__Q44nw4r3snd6detail9AxManager"
    },
    "dead_stripped": [
     "__dt__Q44nw4r2ut27@unnamed@snd_AxManager_cpp@11NonCopyableFv",
@@ -1391,6 +1341,89 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/snd/snd_BasicSound.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_BasicSound.cpp",
+   "group": "ogws",
+   "functions": 43,
+   "renames": {
+    "fn_802A1C34": "__ct__Q44nw4r3snd6detail10BasicSoundFii",
+    "fn_802A1D08": "InitParam__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A1E30": "StartPrepared__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A1E48": "Stop__Q44nw4r3snd6detail10BasicSoundFi",
+    "fn_802A2030": "Pause__Q44nw4r3snd6detail10BasicSoundFbi",
+    "fn_802A22B4": "FadeIn__Q44nw4r3snd6detail10BasicSoundFi",
+    "fn_802A23B8": "IsPause__Q44nw4r3snd6detail10BasicSoundCFv",
+    "fn_802A23C0": "Update__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A2974": "UpdateMoveValue__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A29A8": "UpdateParam__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A2D10": "Shutdown__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A2E7C": "AttachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap",
+    "fn_802A2E84": "DetachPlayerHeap__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail10PlayerHeap",
+    "fn_802A2E90": "AttachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer",
+    "fn_802A2E98": "DetachSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd11SoundPlayer",
+    "fn_802A2EA4": "AttachSoundActor__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd10SoundActor",
+    "fn_802A2EAC": "DetachSoundActor__Q44nw4r3snd6detail10BasicSoundFPQ34nw4r3snd10SoundActor",
+    "fn_802A2EB8": "AttachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer",
+    "fn_802A2EC0": "DetachExternalSoundPlayer__Q44nw4r3snd6detail10BasicSoundFPQ44nw4r3snd6detail19ExternalSoundPlayer",
+    "fn_802A2ED4": "SetPlayerPriority__Q44nw4r3snd6detail10BasicSoundFi",
+    "fn_802A2F2C": "OnUpdatePlayerPriority__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A2F30": "SetInitialVolume__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A2F5C": "SetVolume__Q44nw4r3snd6detail10BasicSoundFfi",
+    "fn_802A3000": "SetPitch__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A3008": "SetPan__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A3010": "SetSurroundPan__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A3018": "SetLpfFreq__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A3020": "SetMainSend__Q44nw4r3snd6detail10BasicSoundFf",
+    "fn_802A305C": "SetFxSend__Q44nw4r3snd6detail10BasicSoundFQ34nw4r3snd6AuxBusf",
+    "fn_802A306C": "SetRemoteFilter__Q44nw4r3snd6detail10BasicSoundFi",
+    "fn_802A30A8": "SetPanMode__Q44nw4r3snd6detail10BasicSoundFQ44nw4r3snd6detail7PanMode",
+    "fn_802A30E4": "SetPanCurve__Q44nw4r3snd6detail10BasicSoundFQ44nw4r3snd6detail8PanCurve",
+    "fn_802A2ECC": "GetVoiceOutCount__Q44nw4r3snd6detail10BasicSoundCFv",
+    "fn_802A3224": "IsAttachedGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A3238": "IsAttachedTempGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A324C": "DetachGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A3254": "DetachTempGeneralHandle__Q44nw4r3snd6detail10BasicSoundFv",
+    "fn_802A325C": "SetId__Q44nw4r3snd6detail10BasicSoundFUl",
+    "fn_802A3120": "SetAmbientInfo__Q44nw4r3snd6detail10BasicSoundFRCQ54nw4r3snd6detail10BasicSound14AmbientArgInfo",
+    "fn_802A31EC": "GetAmbientPriority__Q44nw4r3snd6detail10BasicSoundFRCQ54nw4r3snd6detail10BasicSound14AmbientArgInfoUl",
+    "lbl_804CC190": "typeInfo__Q44nw4r3snd6detail10BasicSound",
+    "lbl_80393BF0": "__vt__Q44nw4r3snd6detail10BasicSound"
+   },
+   "dead_stripped": [
+    "__dt__Q44nw4r2ut28@unnamed@snd_BasicSound_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "detail_GetRequiredVoiceOutCount__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl",
+    "detail_GetAmbientPriority__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl"
+   ],
+   "drop_functions": [
+    "__dt__Q34nw4r2ut12LinkListNodeFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A1C34",
+     "0x802A32F0"
+    ],
+    ".ctors": [
+     "0x80360A40",
+     "0x80360A44"
+    ],
+    ".data": [
+     "0x80393BF0",
+     "0x80393C28"
+    ],
+    ".sbss": [
+     "0x804CC190",
+     "0x804CC198"
+    ],
+    ".sdata2": [
+     "0x804D1188",
+     "0x804D1198"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/nw4r/snd/snd_Channel.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/snd/snd_Channel.cpp",
@@ -1486,6 +1519,70 @@
     ".sbss": [
      "0x804CC1A0",
      "0x804CC1A8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_DvdSoundArchive.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_DvdSoundArchive.cpp",
+   "group": "ogws",
+   "functions": 27,
+   "renames": {
+    "fn_802A47F4": "__ct__Q34nw4r3snd15DvdSoundArchiveFv",
+    "fn_802A4840": "__dt__Q34nw4r3snd15DvdSoundArchiveFv",
+    "fn_802A48C0": "Open__Q34nw4r3snd15DvdSoundArchiveFPCc",
+    "fn_802A4A20": "OpenStream__Q34nw4r3snd15DvdSoundArchiveCFPviUlUl",
+    "fn_802A4AC8": "OpenExtStream__Q34nw4r3snd15DvdSoundArchiveCFPviPCcUlUl",
+    "fn_802A4B80": "detail_GetRequiredStreamBufferSize__Q34nw4r3snd15DvdSoundArchiveCFv",
+    "fn_802A4B88": "LoadHeader__Q34nw4r3snd15DvdSoundArchiveFPvUl",
+    "fn_802A4C10": "LoadLabelStringData__Q34nw4r3snd15DvdSoundArchiveFPvUl",
+    "fn_802A4C98": "Read__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFPvUl",
+    "fn_802A4CC4": "Seek__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFlUl",
+    "fn_802A4D4C": "GetBufferAlign__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D54": "GetSizeAlign__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D5C": "GetOffsetAlign__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D64": "CanCancel__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D6C": "CanWrite__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D74": "CanRead__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D7C": "CanSeek__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D84": "IsBusy__Q34nw4r2ut13DvdFileStreamCFv",
+    "fn_802A4D8C": "CanAsync__Q34nw4r2ut19DvdLockedFileStreamCFv",
+    "fn_802A4D94": "PeekAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv",
+    "fn_802A4D9C": "ReadAsync__Q34nw4r2ut19DvdLockedFileStreamFPvUlPFlPQ34nw4r2ut8IOStreamPv_vPv",
+    "fn_802A4DA4": "GetRuntimeTypeInfo__Q34nw4r2ut19DvdLockedFileStreamCFv",
+    "fn_802A4DAC": "GetSize__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv",
+    "fn_802A4DB4": "Tell__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamCFv",
+    "fn_802A4DC4": "detail_GetWaveDataFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl",
+    "fn_802A4DCC": "detail_GetFileAddress__Q34nw4r3snd15DvdSoundArchiveCFUl",
+    "fn_802A4DD4": "__dt__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFv",
+    "lbl_80393C90": "__vt__Q34nw4r3snd15DvdSoundArchive",
+    "lbl_80393C28": "__vt__Q44nw4r3snd15DvdSoundArchive13DvdFileStream"
+   },
+   "dead_stripped": [
+    "Open__Q34nw4r3snd15DvdSoundArchiveFl",
+    "Close__Q34nw4r3snd15DvdSoundArchiveFv",
+    "LoadFileHeader__Q34nw4r3snd15DvdSoundArchiveFv",
+    "__ct__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFPC11DVDFileInfoUlUl",
+    "__ct__Q44nw4r3snd15DvdSoundArchive13DvdFileStreamFlUlUl"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A47F4",
+     "0x802A4E2C"
+    ],
+    ".data": [
+     "0x80393C28",
+     "0x80393CB0"
+    ],
+    ".sbss": [
+     "0x804CC1A8",
+     "0x804CC1B0"
+    ],
+    ".sbss2": [
+     "0x804D1840",
+     "0x804D1848"
     ]
    },
    "status": "Matching"
@@ -1595,6 +1692,103 @@
     ".text": [
      "0x802A5654",
      "0x802A5F24"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_FxChorus.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_FxChorus.cpp",
+   "group": "ogws",
+   "functions": 9,
+   "renames": {
+    "fn_802A5F28": "__ct__Q34nw4r3snd8FxChorusFv",
+    "fn_802A5FB8": "GetRequiredMemSize__Q34nw4r3snd8FxChorusFv",
+    "fn_802A5FE4": "AssignWorkBuffer__Q34nw4r3snd8FxChorusFPvUl",
+    "fn_802A5FEC": "ReleaseWorkBuffer__Q34nw4r3snd8FxChorusFv",
+    "fn_802A5FF4": "StartUp__Q34nw4r3snd8FxChorusFv",
+    "fn_802A60A8": "Shutdown__Q34nw4r3snd8FxChorusFv",
+    "fn_802A610C": "SetParam__Q34nw4r3snd8FxChorusFRCQ44nw4r3snd8FxChorus11ChorusParam",
+    "fn_802A62B0": "GetParam__Q34nw4r3snd8FxChorusCFv",
+    "fn_802A62B8": "UpdateBuffer__Q34nw4r3snd8FxChorusFiPPvUlQ34nw4r3snd12SampleFormatfQ34nw4r3snd10OutputMode"
+   },
+   "dead_stripped": [
+    "__dt__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q44nw4r2ut26@unnamed@snd_FxChorus_cpp@11NonCopyableFv",
+    "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r3snd8FxChorusFv",
+    "UpdateBuffer__Q34nw4r3snd6FxBaseFiPPvUlQ34nw4r3snd12SampleFormatfQ34nw4r3snd10OutputMode",
+    "Shutdown__Q34nw4r3snd6FxBaseFv",
+    "StartUp__Q34nw4r3snd6FxBaseFv",
+    "__vt__Q34nw4r3snd6FxBase"
+   ],
+   "drop_functions": [
+    "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q34nw4r3snd8FxChorusFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A5F28",
+     "0x802A6310"
+    ],
+    ".data": [
+     "0x80393CB0",
+     "0x80393CD8"
+    ],
+    ".sdata2": [
+     "0x804D11F0",
+     "0x804D1210"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_FxReverbHi.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_FxReverbHi.cpp",
+   "group": "ogws",
+   "functions": 8,
+   "renames": {
+    "fn_802A6310": "__ct__Q34nw4r3snd10FxReverbHiFv",
+    "fn_802A63E0": "GetRequiredMemSize__Q34nw4r3snd10FxReverbHiFv",
+    "fn_802A640C": "AssignWorkBuffer__Q34nw4r3snd10FxReverbHiFPvUl",
+    "fn_802A6414": "ReleaseWorkBuffer__Q34nw4r3snd10FxReverbHiFv",
+    "fn_802A641C": "StartUp__Q34nw4r3snd10FxReverbHiFv",
+    "fn_802A64D0": "Shutdown__Q34nw4r3snd10FxReverbHiFv",
+    "fn_802A6534": "SetParam__Q34nw4r3snd10FxReverbHiFRCQ44nw4r3snd10FxReverbHi13ReverbHiParam",
+    "fn_802A6800": "UpdateBuffer__Q34nw4r3snd10FxReverbHiFiPPvUlQ34nw4r3snd12SampleFormatfQ34nw4r3snd10OutputMode"
+   },
+   "dead_stripped": [
+    "__dt__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q44nw4r2ut28@unnamed@snd_FxReverbHi_cpp@11NonCopyableFv",
+    "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r3snd10FxReverbHiFv",
+    "UpdateBuffer__Q34nw4r3snd6FxBaseFiPPvUlQ34nw4r3snd12SampleFormatfQ34nw4r3snd10OutputMode",
+    "Shutdown__Q34nw4r3snd6FxBaseFv",
+    "StartUp__Q34nw4r3snd6FxBaseFv",
+    "__vt__Q34nw4r3snd6FxBase"
+   ],
+   "drop_functions": [
+    "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q34nw4r3snd10FxReverbHiFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A6310",
+     "0x802A6858"
+    ],
+    ".data": [
+     "0x80393CD8",
+     "0x80393D00"
+    ],
+    ".sdata2": [
+     "0x804D1210",
+     "0x804D1230"
     ]
    },
    "status": "Matching"
@@ -2119,6 +2313,52 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/snd/snd_Sound3DActor.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_Sound3DActor.cpp",
+   "group": "ogws",
+   "functions": 7,
+   "renames": {
+    "fn_802AB9E4": "__ct__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd18SoundArchivePlayerRQ34nw4r3snd14Sound3DManager",
+    "fn_802ABA74": "__dt__Q34nw4r3snd12Sound3DActorFv",
+    "fn_802ABB4C": "SetupSound__Q34nw4r3snd12Sound3DActorFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfoPv",
+    "fn_802ABCC4": "SetPosition__Q34nw4r3snd12Sound3DActorFRCQ34nw4r4math4VEC3",
+    "fn_802ABD14": "detail_Update__Q34nw4r3snd12Sound3DActorFPvPCQ44nw4r3snd6detail10BasicSound",
+    "fn_802ABD50": "@84@detail_Update__Q34nw4r3snd12Sound3DActorFPvPCQ44nw4r3snd6detail10BasicSound",
+    "fn_802ABD58": "@84@__dt__Q34nw4r3snd12Sound3DActorFv",
+    "lbl_80394020": "__vt__Q34nw4r3snd12Sound3DActor"
+   },
+   "dead_stripped": [
+    "__dt__Q54nw4r3snd6detail10BasicSound24AmbientArgUpdateCallbackFv",
+    "__dt__Q44nw4r2ut30@unnamed@snd_Sound3DActor_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r3snd11SoundHandleFv",
+    "ClearUpdateCallback__Q34nw4r3snd12Sound3DActorFRQ34nw4r3snd11SoundHandle",
+    "__vt__Q54nw4r3snd6detail10BasicSound24AmbientArgUpdateCallback"
+   ],
+   "drop_functions": [
+    "__dt__Q34nw4r3snd11SoundHandleFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802AB9E4",
+     "0x802ABD60"
+    ],
+    ".rodata": [
+     "0x80375670",
+     "0x80375688"
+    ],
+    ".data": [
+     "0x80394020",
+     "0x80394050"
+    ],
+    ".sdata2": [
+     "0x804D12C8",
+     "0x804D12D0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/nw4r/snd/snd_Sound3DCalculator.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/snd/snd_Sound3DCalculator.cpp",
@@ -2175,6 +2415,110 @@
     ".sdata2": [
      "0x804D1318",
      "0x804D1330"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_Sound3DListener.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_Sound3DListener.cpp",
+   "group": "ogws",
+   "functions": 5,
+   "renames": {
+    "fn_802ACC2C": "__ct__Q34nw4r3snd15Sound3DListenerFv",
+    "fn_802ACC94": "SetMatrix__Q34nw4r3snd15Sound3DListenerFRCQ34nw4r4math5MTX34",
+    "fn_802ACE4C": "SetInteriorSize__Q34nw4r3snd15Sound3DListenerFf",
+    "fn_802ACE54": "SetMaxVolumeDistance__Q34nw4r3snd15Sound3DListenerFf",
+    "fn_802ACE5C": "SetUnitDistance__Q34nw4r3snd15Sound3DListenerFf"
+   },
+   "dead_stripped": [
+    "__dt__Q44nw4r2ut33@unnamed@snd_Sound3DListener_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv"
+   ],
+   "drop_functions": [
+    "__dt__Q34nw4r2ut12LinkListNodeFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802ACC2C",
+     "0x802ACE64"
+    ],
+    ".bss": [
+     "0x80435CB8",
+     "0x80435CC8"
+    ],
+    ".sbss": [
+     "0x804CC1D8",
+     "0x804CC1E0"
+    ],
+    ".sdata2": [
+     "0x804D1330",
+     "0x804D1338"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_Sound3DManager.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_Sound3DManager.cpp",
+   "group": "ogws",
+   "functions": 12,
+   "renames": {
+    "fn_802ACE64": "__ct__Q34nw4r3snd14Sound3DManagerFv",
+    "fn_802ACEB8": "GetRequiredMemSize__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchive",
+    "fn_802ACF0C": "Setup__Q34nw4r3snd14Sound3DManagerFPCQ34nw4r3snd12SoundArchivePvUl",
+    "fn_802ACF98": "detail_Update__Q34nw4r3snd14Sound3DManagerFPCvUliPQ34nw4r3snd17SoundAmbientParam",
+    "fn_802ACFE0": "detail_GetAmbientPriority__Q34nw4r3snd14Sound3DManagerFPCvUl",
+    "fn_802AD01C": "detail_GetRequiredVoiceOutCount__Q34nw4r3snd14Sound3DManagerFPCvUl",
+    "fn_802AD058": "detail_AllocAmbientArg__Q34nw4r3snd14Sound3DManagerFUl",
+    "fn_802AD0C4": "detail_FreeAmbientArg__Q34nw4r3snd14Sound3DManagerFPvPCQ44nw4r3snd6detail10BasicSound",
+    "fn_802AD0D8": "__ct__Q34nw4r3snd12Sound3DParamFv",
+    "fn_802AD100": "@4@detail_FreeAmbientArg__Q34nw4r3snd14Sound3DManagerFPvPCQ44nw4r3snd6detail10BasicSound",
+    "fn_802AD108": "@4@detail_AllocAmbientArg__Q34nw4r3snd14Sound3DManagerFUl",
+    "fn_802AD110": "@4@__dt__Q34nw4r3snd14Sound3DManagerFv",
+    "lbl_80394070": "__vt__Q34nw4r3snd14Sound3DManager"
+   },
+   "dead_stripped": [
+    "__dt__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFv",
+    "__dt__Q54nw4r3snd6detail10BasicSound27AmbientArgAllocaterCallbackFv",
+    "__dt__Q44nw4r2ut32@unnamed@snd_Sound3DManager_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q34nw4r2ut41LinkList<Q34nw4r3snd15Sound3DListener,80>Fv",
+    "__dt__Q34nw4r3snd13Sound3DEngineFv",
+    "detail_GetRequiredVoiceOutCount__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl",
+    "detail_GetAmbientPriority__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl",
+    "__dt__Q34nw4r3snd14Sound3DManagerFv",
+    "__vt__Q54nw4r3snd6detail10BasicSound27AmbientArgAllocaterCallback",
+    "__vt__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallback"
+   ],
+   "drop_functions": [
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q34nw4r2ut41LinkList<Q34nw4r3snd15Sound3DListener,80>Fv",
+    "__dt__Q34nw4r3snd13Sound3DEngineFv",
+    "__dt__Q34nw4r3snd14Sound3DManagerFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802ACE64",
+     "0x802AD118"
+    ],
+    ".data": [
+     "0x80394070",
+     "0x803940A8"
+    ],
+    ".bss": [
+     "0x80435CC8",
+     "0x80435CE8"
+    ],
+    ".sbss": [
+     "0x804CC1E0",
+     "0x804CC1E8"
+    ],
+    ".sdata2": [
+     "0x804D1338",
+     "0x804D1340"
     ]
    },
    "status": "Matching"
@@ -2467,6 +2811,77 @@
     ".sdata2": [
      "0x804D1358",
      "0x804D1360"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_SoundStartable.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_SoundStartable.cpp",
+   "group": "ogws",
+   "functions": 1,
+   "renames": {
+    "fn_802B22B4": "detail_PrepareSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo"
+   },
+   "dead_stripped": [
+    "detail_StartSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo",
+    "detail_HoldSound__Q34nw4r3snd14SoundStartableFPQ34nw4r3snd11SoundHandleUlPCQ44nw4r3snd14SoundStartable9StartInfo"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802B22B4",
+     "0x802B22CC"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_SoundSystem.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_SoundSystem.cpp",
+   "group": "ogws",
+   "functions": 6,
+   "renames": {
+    "fn_802B22CC": "InitSoundSystem__Q34nw4r3snd11SoundSystemFll",
+    "fn_802B2314": "InitSoundSystem__Q34nw4r3snd11SoundSystemFRCQ44nw4r3snd11SoundSystem16SoundSystemParamPvUl",
+    "fn_802B24A8": "ShutdownSoundSystem__Q34nw4r3snd11SoundSystemFv",
+    "fn_802B251C": "IsInitializedSoundSystem__Q34nw4r3snd11SoundSystemFv",
+    "fn_802B2524": "WaitForResetReady__Q34nw4r3snd11SoundSystemFv",
+    "lbl_80436310": "sTaskThread__Q34nw4r3snd11SoundSystem"
+   },
+   "dead_stripped": [
+    "GetRequiredMemSize__Q34nw4r3snd11SoundSystemFRCQ44nw4r3snd11SoundSystem16SoundSystemParam",
+    "defaultWorkSize$8619"
+   ],
+   "keep_data": [
+    ".bss",
+    ".sbss"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802B22CC",
+     "0x802B25E0"
+    ],
+    ".ctors": [
+     "0x80360A48",
+     "0x80360A4C"
+    ],
+    ".data": [
+     "0x80394158",
+     "0x803941A0"
+    ],
+    ".bss": [
+     "0x80436300",
+     "0x8044CCB8"
+    ],
+    ".sdata": [
+     "0x804CABC8",
+     "0x804CABD0"
+    ],
+    ".sbss": [
+     "0x804CC1F8",
+     "0x804CC200"
     ]
    },
    "status": "Matching"
@@ -3107,6 +3522,31 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/snd/snd_WaveSoundHandle.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_WaveSoundHandle.cpp",
+   "group": "ogws",
+   "functions": 2,
+   "renames": {
+    "fn_802BAC48": "__ct__Q34nw4r3snd15WaveSoundHandleFPQ34nw4r3snd11SoundHandle",
+    "fn_802BAD54": "DetachSound__Q34nw4r3snd15WaveSoundHandleFv"
+   },
+   "dead_stripped": [
+    "__dt__Q44nw4r2ut33@unnamed@snd_WaveSoundHandle_cpp@11NonCopyableFv",
+    "GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv"
+   ],
+   "drop_functions": [
+    "GetRuntimeTypeInfo__Q44nw4r3snd6detail10BasicSoundCFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802BAC48",
+     "0x802BAD8C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/nw4r/snd/snd_WsdFile.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/snd/snd_WsdFile.cpp",
@@ -3218,26 +3658,6 @@
     ".text": [
      "0x802BC124",
      "0x802BC1B0"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "lib/ogws/src/nw4r/ut/ut_CharStrmReader.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/ut/ut_CharStrmReader.cpp",
-   "group": "ogws",
-   "functions": 4,
-   "renames": {
-    "fn_8035BF6C": "ReadNextCharUTF8__Q34nw4r2ut14CharStrmReaderFv",
-    "fn_8035BFE4": "ReadNextCharUTF16__Q34nw4r2ut14CharStrmReaderFv",
-    "fn_8035C000": "ReadNextCharCP1252__Q34nw4r2ut14CharStrmReaderFv",
-    "fn_8035C01C": "ReadNextCharSJIS__Q34nw4r2ut14CharStrmReaderFv"
-   },
-   "ranges": {
-    ".text": [
-     "0x8035BF6C",
-     "0x8035C07C"
     ]
    },
    "status": "Matching"
@@ -3423,27 +3843,6 @@
    "status": "Matching"
   },
   {
-   "name": "lib/ogws/src/nw4r/ut/ut_Font.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/ut/ut_Font.cpp",
-   "group": "ogws",
-   "functions": 1,
-   "renames": {
-    "fn_8035DB6C": "InitReaderFunc__Q34nw4r2ut4FontFQ34nw4r2ut12FontEncoding"
-   },
-   "ranges": {
-    ".text": [
-     "0x8035DB6C",
-     "0x8035DC14"
-    ],
-    ".data": [
-     "0x803B6498",
-     "0x803B64C8"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
    "name": "lib/ogws/src/nw4r/ut/ut_IOStream.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/ut/ut_IOStream.cpp",
@@ -3502,49 +3901,6 @@
     ".text": [
      "0x802BC2C4",
      "0x802BC430"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "lib/ogws/src/nw4r/ut/ut_binaryFileFormat.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/ut/ut_binaryFileFormat.cpp",
-   "group": "ogws",
-   "functions": 1,
-   "renames": {
-    "fn_8035BEF8": "IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs"
-   },
-   "ranges": {
-    ".text": [
-     "0x8035BEF8",
-     "0x8035BF6C"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "lib/ogws/src/nw4r/ut/ut_list.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/ut/ut_list.cpp",
-   "group": "ogws",
-   "functions": 5,
-   "renames": {
-    "fn_8035DD0C": "List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs",
-    "fn_8035DD24": "List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv",
-    "fn_8035DD94": "List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv",
-    "fn_8035DE00": "List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv",
-    "fn_8035DE20": "List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs"
-   },
-   "dead_stripped": [
-    "List_Prepend__Q24nw4r2utFPQ34nw4r2ut4ListPv",
-    "List_Insert__Q24nw4r2utFPQ34nw4r2ut4ListPvPv",
-    "List_GetPrev__Q24nw4r2utFPCQ34nw4r2ut4ListPCv"
-   ],
-   "ranges": {
-    ".text": [
-     "0x8035DD0C",
-     "0x8035DE6C"
     ]
    },
    "status": "Matching"
@@ -4573,6 +4929,50 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/GX/GXTransform.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/GX/GXTransform.c",
+   "group": "ogws",
+   "functions": 17,
+   "renames": {
+    "fn_80307BCC": "GXProject",
+    "fn_80307D54": "__GXSetProjection",
+    "fn_80307D98": "GXSetProjection",
+    "fn_80307DFC": "GXSetProjectionv",
+    "fn_80307E48": "GXLoadPosMtxImm",
+    "fn_80307E98": "GXLoadNrmMtxImm",
+    "fn_80307EF0": "GXSetCurrentMtx",
+    "fn_80307F10": "GXLoadTexMtxImm",
+    "fn_80307FC4": "__GXSetViewport",
+    "fn_80308054": "GXSetViewportJitter",
+    "fn_80308090": "GXSetViewport",
+    "fn_803080BC": "GXGetViewportv",
+    "fn_803080DC": "GXSetScissor",
+    "fn_80308144": "GXGetScissor",
+    "fn_8030818C": "GXSetScissorBoxOffset",
+    "fn_803081C8": "GXSetClipMode",
+    "fn_803081F0": "__GXSetMatrixIndex"
+   },
+   "dead_stripped": [
+    "@1345",
+    "GXGetProjectionv",
+    "GXLoadPosMtxIndx",
+    "GXLoadNrmMtxIndx3x3",
+    "GXSetZScaleOffset"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80307BCC",
+     "0x80308278"
+    ],
+    ".sdata2": [
+     "0x804D1638",
+     "0x804D1648"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/IPC/ipcMain.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/IPC/ipcMain.c",
@@ -4989,6 +5389,42 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/OS/OS.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/OS/OS.c",
+   "group": "ogws",
+   "functions": 20,
+   "renames": {
+    "fn_80317890": "__OSGetDIConfig",
+    "fn_803178B0": "OSGetAppGamename",
+    "fn_803178FC": "OSGetAppType",
+    "fn_80317720": "__OSDBINTEND"
+   },
+   "ranges": {
+    ".text": [
+     "0x803165E8",
+     "0x8031791C"
+    ],
+    ".data": [
+     "0x803A16B0",
+     "0x803A1AA0"
+    ],
+    ".bss": [
+     "0x804A7060",
+     "0x804A70D0"
+    ],
+    ".sdata": [
+     "0x804CAE48",
+     "0x804CAE70"
+    ],
+    ".sbss": [
+     "0x804CC630",
+     "0x804CC678"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/OS/OSAlarm.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/OS/OSAlarm.c",
@@ -5103,6 +5539,40 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/OS/OSCache.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/OS/OSCache.c",
+   "group": "ogws",
+   "functions": 18,
+   "renames": {
+    "fn_803188D4": "DCStoreRange",
+    "fn_80318A80": "LCEnable",
+    "fn_80318AB8": "LCDisable",
+    "fn_80318AE0": "LCLoadBlocks",
+    "fn_80318B04": "LCStoreBlocks",
+    "fn_80318B28": "LCStoreData",
+    "fn_80318BC8": "LCQueueWait"
+   },
+   "dead_stripped": [
+    "DCStoreRangeNoSync",
+    "LCQueueLength",
+    "L2Enable",
+    "L2Disable",
+    "L2GlobalInvalidate"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80318864",
+     "0x80318E5C"
+    ],
+    ".data": [
+     "0x803A1B30",
+     "0x803A1D68"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/OS/OSContext.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/OS/OSContext.c",
@@ -5123,6 +5593,50 @@
     ".data": [
      "0x803A1D68",
      "0x803A1F48"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/revolution/OS/OSExec.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/OS/OSExec.c",
+   "group": "ogws",
+   "functions": 12,
+   "renames": {
+    "fn_8031A00C": "__OSLaunchNextFirmware",
+    "fn_8031A504": "__OSLaunchMenu",
+    "fn_8031A600": "__OSRelaunchTitle",
+    "fn_8031A74C": "__OSBootDolSimple",
+    "fn_8031ADB8": "__OSBootDol"
+   },
+   "dead_stripped": [
+    "@704"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80319E18",
+     "0x8031B148"
+    ],
+    ".data": [
+     "0x803A2268",
+     "0x803A2298"
+    ],
+    ".bss": [
+     "0x804A7140",
+     "0x804B78A0"
+    ],
+    ".sdata": [
+     "0x804CAE88",
+     "0x804CAE98"
+    ],
+    ".sbss": [
+     "0x804CC690",
+     "0x804CC6B0"
+    ],
+    ".sdata2": [
+     "0x804D1700",
+     "0x804D1708"
     ]
    },
    "status": "Matching"
@@ -5327,6 +5841,45 @@
     ".text": [
      "0x8031DD0C",
      "0x8031E010"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/revolution/OS/OSPlayRecord.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/OS/OSPlayRecord.c",
+   "group": "ogws",
+   "functions": 4,
+   "renames": {
+    "fn_803218C8": "__OSStopPlayRecord"
+   },
+   "dead_stripped": [
+    "FORCEACTIVEOSPlayRecord_c59"
+   ],
+   "symbol_sizes": {
+    "lbl_804B86A0": "0x1F8"
+   },
+   "ranges": {
+    ".text": [
+     "0x803213B8",
+     "0x80321AB0"
+    ],
+    ".data": [
+     "0x803AEDA0",
+     "0x803AEDE8"
+    ],
+    ".bss": [
+     "0x804B86A0",
+     "0x804B8898"
+    ],
+    ".sdata": [
+     "0x804CAEB8",
+     "0x804CAEC0"
+    ],
+    ".sbss": [
+     "0x804CC730",
+     "0x804CC750"
     ]
    },
    "status": "Matching"
@@ -6469,6 +7022,29 @@
     ".bss": [
      "0x804332A0",
      "0x804332A8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/serpoll.c",
+   "kind": "lib",
+   "lib_source": "petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/serpoll.c",
+   "group": "petari",
+   "functions": 5,
+   "renames": {
+    "fn_80296A00": "TRKTerminateSerialHandler",
+    "fn_80296A2C": "TRKProcessInput",
+    "fn_80296ADC": "TRKTestForPacket"
+   },
+   "ranges": {
+    ".text": [
+     "0x80296A00",
+     "0x80296BAC"
+    ],
+    ".bss": [
+     "0x80434C58",
+     "0x80434C70"
     ]
    },
    "status": "Matching"
@@ -8676,6 +9252,48 @@
    "status": "Matching"
   },
   {
+   "name": "lib/petari/src/RVL_SDK/dvd/dvdfs.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/dvd/dvdfs.c",
+   "group": "petari",
+   "functions": 11,
+   "renames": {
+    "fn_802F63A8": "DVDConvertPathToEntrynum",
+    "fn_802F66B0": "DVDFastOpen",
+    "fn_802F6718": "DVDOpen",
+    "fn_802F69C4": "DVDClose",
+    "fn_802F69E8": "entryToPath",
+    "fn_802F6BA8": "DVDReadAsyncPrio",
+    "fn_802F6C90": "DVDReadPrio",
+    "fn_802F6DC0": "DVDGetTransferredSize"
+   },
+   "dead_stripped": [
+    "@1439",
+    "DVDOpenDir",
+    "DVDReadDir",
+    "DVDCloseDir"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802F6378",
+     "0x802F6E18"
+    ],
+    ".data": [
+     "0x8039EA38",
+     "0x8039EBA0"
+    ],
+    ".sdata": [
+     "0x804CACD0",
+     "0x804CACE0"
+    ],
+    ".sbss": [
+     "0x804CC430",
+     "0x804CC450"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/petari/src/RVL_SDK/gx/GXBump.c",
    "kind": "lib",
    "lib_source": "petari/src/RVL_SDK/gx/GXBump.c",
@@ -8736,9 +9354,7 @@
    "lib_source": "petari/src/RVL_SDK/gx/GXInit.c",
    "group": "petari",
    "functions": 6,
-   "renames": {
-    "fn_80308090": "GXSetViewport"
-   },
+   "renames": {},
    "ranges": {
     ".text": [
      "0x80300E0C",
@@ -8868,6 +9484,96 @@
     ".data": [
      "0x803A0730",
      "0x803A07A8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/petari/src/RVL_SDK/kpad/KPAD.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/kpad/KPAD.c",
+   "group": "petari",
+   "functions": 21,
+   "renames": {
+    "fn_8030A920": "reset_kpad",
+    "fn_8030AAF4": "KPADiUpdateSensorHeight",
+    "fn_8030AC68": "calc_button_repeat",
+    "fn_8030ADFC": "calc_acc_horizon",
+    "fn_8030AF90": "calc_acc_vertical",
+    "fn_8030B0B4": "read_kpad_acc",
+    "fn_8030B6BC": "select_2obj_first",
+    "fn_8030B8A4": "select_2obj_continue",
+    "fn_8030BACC": "select_1obj_first",
+    "fn_8030BC80": "select_1obj_continue",
+    "fn_8030BDF4": "calc_dpd_variable",
+    "fn_8030C1DC": "read_kpad_dpd",
+    "fn_8030C634": "clamp_stick_circle",
+    "fn_8030C75C": "clamp_stick_cross",
+    "fn_8030C980": "read_kpad_stick",
+    "fn_8030CBF8": "KPADRead",
+    "fn_8030D310": "KPADInit",
+    "fn_8030D66C": "KPADDisableDPD",
+    "fn_8030D688": "KPADEnableDPD",
+    "lbl_804A17D8": "inside_kpads",
+    "lbl_804CADA0": "kp_obj_interval",
+    "lbl_804CADA4": "kp_acc_horizon_pw",
+    "lbl_804CADA8": "kp_ah_circle_radius",
+    "lbl_804CADAC": "kp_ah_circle_pw",
+    "lbl_804CADB0": "kp_ah_circle_ct",
+    "lbl_804CADB4": "kp_err_outside_frame",
+    "lbl_804CADB8": "kp_err_dist_max",
+    "lbl_804CADBC": "kp_err_dist_speed",
+    "lbl_804CADC0": "kp_err_first_inpr",
+    "lbl_804CADC4": "kp_err_next_inpr",
+    "lbl_804CADC8": "kp_err_acc_inpr",
+    "lbl_804CADCC": "kp_err_up_inpr",
+    "lbl_804CADD0": "kp_err_near_pos",
+    "lbl_804CC5E8": "kp_stick_clamp_cross",
+    "lbl_804CC5FC": "kp_err_dist_min"
+   },
+   "dead_stripped": [
+    "@1844",
+    "dpd_scale$859",
+    "dpd_cx$861",
+    "dpd_cy$863",
+    "KPADSetBtnRepeat",
+    "KPADSetPosParam",
+    "KPADSetHoriParam",
+    "KPADSetDistParam",
+    "KPADSetAccParam",
+    "KPADSetObjInterval",
+    "calc_acc",
+    "calc_obj_horizon",
+    "get_kobj",
+    "check_kobj_outside_frame",
+    "check_kobj_same_position",
+    "read_kpad_button",
+    "KPADReset"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8030A920",
+     "0x8030D918"
+    ],
+    ".data": [
+     "0x803A08B8",
+     "0x803A0910"
+    ],
+    ".bss": [
+     "0x804A17D8",
+     "0x804A2C68"
+    ],
+    ".sdata": [
+     "0x804CAD88",
+     "0x804CADF8"
+    ],
+    ".sbss": [
+     "0x804CC5E0",
+     "0x804CC600"
+    ],
+    ".sdata2": [
+     "0x804D1648",
+     "0x804D16A8"
     ]
    },
    "status": "Matching"
@@ -9060,6 +9766,63 @@
     ".text": [
      "0x8031E010",
      "0x8031E070"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/petari/src/RVL_SDK/os/OSThread.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/os/OSThread.c",
+   "group": "petari",
+   "functions": 25,
+   "renames": {
+    "fn_8031F404": "DefaultSwitchThreadCallback",
+    "fn_8031F69C": "OSGetCurrentThread",
+    "fn_8031F6A8": "OSIsThreadSuspended",
+    "fn_8031F6BC": "OSIsThreadTerminated",
+    "fn_8031F760": "UnsetRun",
+    "fn_8031F7C8": "__OSGetEffectivePriority",
+    "fn_8031F804": "SetEffectivePriority",
+    "fn_8031F9B8": "__OSPromoteThread",
+    "fn_8031FC48": "OSCreateThread",
+    "fn_8031FEB4": "OSExitThread",
+    "fn_803207C8": "OSWakeupThread",
+    "fn_8031FF98": "OSCancelThread",
+    "fn_80320170": "OSJoinThread",
+    "fn_803202B0": "OSResumeThread",
+    "fn_80320548": "OSSuspendThread",
+    "fn_803208BC": "OSSetIdleFunction",
+    "fn_80320954": "SleepAlarmHandler",
+    "fn_80320978": "OSSleepTicks",
+    "lbl_804B7EF0": "RunQueue",
+    "lbl_804B7FF0": "IdleContext"
+   },
+   "dead_stripped": [
+    "OSYieldThread",
+    "OSDetachThread",
+    "OSSetThreadPriority",
+    "OSGetThreadPriority"
+   ],
+   "symbol_sizes": {
+    "lbl_804B82B8": "0x318"
+   },
+   "ranges": {
+    ".text": [
+     "0x8031F404",
+     "0x80320A2C"
+    ],
+    ".bss": [
+     "0x804B7BD8",
+     "0x804B85D0"
+    ],
+    ".sdata": [
+     "0x804CAEA8",
+     "0x804CAEB0"
+    ],
+    ".sbss": [
+     "0x804CC6F0",
+     "0x804CC700"
     ]
    },
    "status": "Matching"
@@ -9276,6 +10039,52 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/alloc.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/alloc.c",
+   "group": "wii-ipl",
+   "functions": 4,
+   "renames": {
+    "fn_8028CA60": "Block_link",
+    "fn_8028CC58": "deallocate_from_fixed_pools",
+    "fn_8028CE44": "free"
+   },
+   "dead_stripped": [
+    "__init_pool_obj",
+    "__pool_free",
+    "@416",
+    "@417",
+    "__malloc_pool"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8028CA60",
+     "0x8028CF74"
+    ],
+    "extab": [
+     "0x80006520",
+     "0x80006538"
+    ],
+    "extabindex": [
+     "0x80006690",
+     "0x800066B4"
+    ],
+    ".rodata": [
+     "0x803741D0",
+     "0x803741E8"
+    ],
+    ".bss": [
+     "0x80432F20",
+     "0x80432F58"
+    ],
+    ".sbss": [
+     "0x804CC118",
+     "0x804CC120"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/buffer_io.c",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/buffer_io.c",
@@ -9297,6 +10106,37 @@
     "extabindex": [
      "0x80006708",
      "0x80006714"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/math_api.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/math_api.c",
+   "group": "wii-ipl",
+   "functions": 2,
+   "renames": {
+    "fn_8028E9FC": "__signbitd",
+    "fn_8028EA14": "__fpclassifyd"
+   },
+   "dead_stripped": [
+    "@43",
+    "@44",
+    "__fpclassifyf"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8028E9FC",
+     "0x8028EA94"
+    ],
+    "extab": [
+     "0x800065B0",
+     "0x800065C0"
+    ],
+    "extabindex": [
+     "0x80006768",
+     "0x80006780"
     ]
    },
    "status": "Matching"
@@ -9342,6 +10182,30 @@
     ".text": [
      "0x8028E72C",
      "0x8028E9FC"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/rand.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/rand.c",
+   "group": "wii-ipl",
+   "functions": 1,
+   "renames": {
+    "fn_80290EAC": "rand"
+   },
+   "dead_stripped": [
+    "srand"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80290EAC",
+     "0x80290ECC"
+    ],
+    ".sdata": [
+     "0x804CAB90",
+     "0x804CAB98"
     ]
    },
    "status": "Matching"
@@ -9427,6 +10291,104 @@
     ".sbss": [
      "0x804CC128",
      "0x804CC130"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_animation.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_animation.cpp",
+   "group": "wii-ipl",
+   "functions": 11,
+   "renames": {
+    "fn_80350B78": "GetFrameSize__Q36nw4hbm3lyt13AnimTransformCFv",
+    "fn_80350B84": "__ct__Q36nw4hbm3lyt18AnimTransformBasicFv",
+    "fn_80350BBC": "__dt__Q36nw4hbm3lyt18AnimTransformBasicFv",
+    "fn_80350C48": "SetResource__Q36nw4hbm3lyt18AnimTransformBasicFPCQ46nw4hbm3lyt3res14AnimationBlockPQ36nw4hbm3lyt16ResourceAccessor",
+    "fn_80350D90": "Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt4Paneb",
+    "fn_80350E90": "Bind__Q36nw4hbm3lyt18AnimTransformBasicFPQ36nw4hbm3lyt8Material",
+    "fn_80350F4C": "Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt4Pane",
+    "fn_8035113C": "Animate__Q36nw4hbm3lyt18AnimTransformBasicFUlPQ36nw4hbm3lyt8Material",
+    "fn_8035142C": "FindAnimationLink__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>PQ36nw4hbm3lyt13AnimTransform",
+    "lbl_803B4DB0": "__vt__Q36nw4hbm3lyt18AnimTransformBasic",
+    "fn_8035197C": "EqualsMaterialName__Q36nw4hbm3lyt6detailFPCcPCc",
+    "fn_80356A94": "AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink",
+    "fn_8035781C": "AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink",
+    "lbl_803B4E00": "__RTTI__Q36nw4hbm3lyt18AnimTransformBasic",
+    "lbl_803B4E28": "__RTTI__Q36nw4hbm3lyt13AnimTransform"
+   },
+   "dead_stripped": [
+    "__ct__Q36nw4hbm3lyt13AnimTransformFv",
+    "__dt__Q36nw4hbm2ut11NonCopyableFv",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm3lyt13AnimTransformFv",
+    "IsLoopData__Q36nw4hbm3lyt13AnimTransformCFv",
+    "__vt__Q36nw4hbm3lyt13AnimTransform"
+   ],
+   "drop_functions": [
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x803508C4",
+     "0x80351460"
+    ],
+    ".rodata": [
+     "0x803785E8",
+     "0x80378608"
+    ],
+    ".data": [
+     "0x803B4DB0",
+     "0x803B4E30"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_bounding.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_bounding.cpp",
+   "group": "wii-ipl",
+   "functions": 6,
+   "renames": {
+    "fn_803517EC": "__ct__Q36nw4hbm3lyt8BoundingFPCQ46nw4hbm3lyt3res8BoundingRCQ36nw4hbm3lyt11ResBlockSet",
+    "fn_80351828": "__dt__Q36nw4hbm3lyt8BoundingFv",
+    "fn_80351880": "DrawSelf__Q36nw4hbm3lyt8BoundingFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_803518F0": "__dt__Q36nw4hbm2ut5ColorFv",
+    "fn_80351930": "GetRuntimeTypeInfo__Q36nw4hbm3lyt8BoundingCFv",
+    "lbl_804C9F80": "typeInfo__Q36nw4hbm3lyt8Bounding",
+    "fn_80356C2C": "__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane",
+    "fn_80356D54": "__dt__Q36nw4hbm3lyt4PaneFv",
+    "fn_80356FA8": "GetVtxColor__Q36nw4hbm3lyt4PaneCFUl",
+    "fn_80356FB4": "SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color",
+    "fn_80357604": "AnimateSelf__Q36nw4hbm3lyt4PaneFUl",
+    "fn_8035777C": "UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_80357850": "FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_803578C8": "SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb",
+    "fn_80357A88": "GetVtxPos__Q36nw4hbm3lyt4PaneCFv",
+    "lbl_804C9FB8": "typeInfo__Q36nw4hbm3lyt4Pane",
+    "lbl_803B4F40": "__RTTI__Q36nw4hbm3lyt8Bounding",
+    "lbl_803B4F68": "__RTTI__Q36nw4hbm3lyt4Pane",
+    "lbl_803B4F90": "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "fn_80357010": "SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc"
+   },
+   "ranges": {
+    ".text": [
+     "0x803517EC",
+     "0x80351950"
+    ],
+    ".ctors": [
+     "0x80360A64",
+     "0x80360A68"
+    ],
+    ".data": [
+     "0x803B4EB0",
+     "0x803B4F98"
+    ],
+    ".bss": [
+     "0x804C9F80",
+     "0x804C9F88"
     ]
    },
    "status": "Matching"
@@ -9538,7 +10500,6 @@
     "fn_803535D8": "BuildPaneObj__Q36nw4hbm3lyt6LayoutFlPCvRCQ36nw4hbm3lyt11ResBlockSet",
     "lbl_804C9FB0": "mspAllocator__Q36nw4hbm3lyt6Layout",
     "lbl_803B4FF0": "__vt__Q36nw4hbm3lyt6Layout",
-    "fn_80356C2C": "__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane",
     "fn_80356E88": "AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane",
     "lbl_803B5038": "__RTTI__Q36nw4hbm3lyt6Layout"
    },
@@ -9573,6 +10534,251 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_material.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_material.cpp",
+   "group": "wii-ipl",
+   "functions": 23,
+   "renames": {
+    "fn_80353B14": "__ct__Q36nw4hbm2ut5ColorFv",
+    "fn_80353B20": "__ct__Q36nw4hbm3lyt8MaterialFPCQ46nw4hbm3lyt3res8MaterialRCQ36nw4hbm3lyt11ResBlockSet",
+    "fn_80354D6C": "__dt__Q36nw4hbm3lyt8MaterialFv",
+    "fn_80354E1C": "ReserveGXMem__Q36nw4hbm3lyt8MaterialFUcUcUcUcbUcUcbbbb",
+    "fn_80355594": "GetTexSRTAry__Q36nw4hbm3lyt8MaterialCFv",
+    "fn_803555A8": "GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialCFv",
+    "fn_803555C8": "GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialCFv",
+    "fn_80355620": "SetTextureNum__Q36nw4hbm3lyt8MaterialFUc",
+    "fn_803556B0": "SetTexCoordGenNum__Q36nw4hbm3lyt8MaterialFUc",
+    "fn_80355804": "SetTextureNoWrap__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette",
+    "fn_80355888": "SetTexture__Q36nw4hbm3lyt8MaterialFUcRC9_GXTexObj",
+    "fn_803558DC": "SetColorElement__Q36nw4hbm3lyt8MaterialFUls",
+    "fn_80355AB8": "SetupGX__Q36nw4hbm3lyt8MaterialFbUc",
+    "fn_8035696C": "BindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_80356988": "UnbindAnimation__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_80356A08": "UnbindAllAnimation__Q36nw4hbm3lyt8MaterialFv",
+    "fn_80356A1C": "Animate__Q36nw4hbm3lyt8MaterialFv",
+    "fn_80356A94": "AddAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimationLink",
+    "fn_80356AC8": "FindAnimationLink__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_80356AD0": "SetAnimationEnable__Q36nw4hbm3lyt8MaterialFPQ36nw4hbm3lyt13AnimTransformb",
+    "fn_80356B1C": "GetTextureSize__Q36nw4hbm3lyt6detailFPQ36nw4hbm3lyt8MaterialUc",
+    "lbl_803B5080": "__vt__Q36nw4hbm3lyt8Material",
+    "lbl_803B50C0": "__RTTI__Q36nw4hbm3lyt8Material"
+   },
+   "dead_stripped": [
+    "__ct__Q36nw4hbm3lyt8MaterialFv",
+    "__dt__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut11NonCopyableFv",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>Fv",
+    "Init__Q36nw4hbm3lyt8MaterialFv",
+    "InitBitGXNums__Q36nw4hbm3lyt8MaterialFPQ46nw4hbm3lyt6detail9BitGXNums",
+    "GetTexMapAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetTexMapAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetTexSRTAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetTexCoordGenAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetChanCtrlAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetChanCtrlAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetMatColAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetMatColAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetTevSwapAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetTevSwapAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetAlphaComparePtr__Q36nw4hbm3lyt8MaterialCFv",
+    "GetAlphaComparePtr__Q36nw4hbm3lyt8MaterialFv",
+    "GetBlendModePtr__Q36nw4hbm3lyt8MaterialCFv",
+    "GetBlendModePtr__Q36nw4hbm3lyt8MaterialFv",
+    "GetIndirectStageAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetIndirectStageAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetIndTexSRTAry__Q36nw4hbm3lyt8MaterialFv",
+    "GetTevStageAry__Q36nw4hbm3lyt8MaterialCFv",
+    "GetTevStageAry__Q36nw4hbm3lyt8MaterialFv",
+    "SetName__Q36nw4hbm3lyt8MaterialFPCc",
+    "SetTevStageNum__Q36nw4hbm3lyt8MaterialFUc",
+    "SetIndStageNum__Q36nw4hbm3lyt8MaterialFUc",
+    "GetTexture__Q36nw4hbm3lyt8MaterialCFP9_GXTexObjUc",
+    "SetTexture__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette"
+   ],
+   "drop_functions": [
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm2ut5ColorFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x803537F8",
+     "0x80356C2C"
+    ],
+    ".rodata": [
+     "0x80378628",
+     "0x80378658"
+    ],
+    ".data": [
+     "0x803B5040",
+     "0x803B50C8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_pane.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_pane.cpp",
+   "group": "wii-ipl",
+   "functions": 28,
+   "renames": {
+    "fn_80356FA8": "GetVtxColor__Q36nw4hbm3lyt4PaneCFUl",
+    "fn_80356FB4": "SetVtxColor__Q36nw4hbm3lyt4PaneFUlQ36nw4hbm2ut5Color",
+    "fn_80357008": "GetVtxColorElement__Q36nw4hbm3lyt4PaneCFUl",
+    "fn_80357010": "SetVtxColorElement__Q36nw4hbm3lyt4PaneFUlUc",
+    "fn_80357014": "FindPaneByName__Q36nw4hbm3lyt4PaneFPCcb",
+    "fn_803570C0": "FindMaterialByName__Q36nw4hbm3lyt4PaneFPCcb",
+    "fn_80357178": "CalculateMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_80357478": "Draw__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_803574FC": "DrawSelf__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_80357578": "Animate__Q36nw4hbm3lyt4PaneFUl",
+    "fn_80357604": "AnimateSelf__Q36nw4hbm3lyt4PaneFUl",
+    "fn_803576B8": "BindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb",
+    "fn_803576D4": "UnbindAnimation__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformb",
+    "fn_80357764": "UnbindAllAnimation__Q36nw4hbm3lyt4PaneFb",
+    "fn_8035777C": "UnbindAnimationSelf__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_8035781C": "AddAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimationLink",
+    "fn_80357850": "FindAnimationLink__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_803578C8": "SetAnimationEnable__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt13AnimTransformbb",
+    "fn_80357980": "LoadMtx__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_80357A88": "GetVtxPos__Q36nw4hbm3lyt4PaneCFv",
+    "fn_80357B88": "GetMaterial__Q36nw4hbm3lyt4PaneCFv",
+    "fn_80356C2C": "__ct__Q36nw4hbm3lyt4PaneFPCQ46nw4hbm3lyt3res4Pane",
+    "fn_80356D54": "__dt__Q36nw4hbm3lyt4PaneFv",
+    "fn_80356E88": "AppendChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane",
+    "fn_80356ED8": "GetPaneRect__Q36nw4hbm3lyt4PaneCFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_80356FB8": "GetColorElement__Q36nw4hbm3lyt4PaneCFUl",
+    "fn_80356FE0": "SetColorElement__Q36nw4hbm3lyt4PaneFUlUc",
+    "lbl_804C9FB8": "typeInfo__Q36nw4hbm3lyt4Pane",
+    "fn_80346670": "GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv",
+    "lbl_803B50C8": "__vt__Q36nw4hbm3lyt4Pane"
+   },
+   "dead_stripped": [
+    "@4996",
+    "@4997",
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "__vt__Q46nw4hbm3lyt6detail8PaneBase",
+    "@4998",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__ct__Q36nw4hbm3lyt4PaneFv",
+    "__dt__Q36nw4hbm2ut11NonCopyableFv",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q46nw4hbm3lyt6detail8PaneBaseFv",
+    "__dt__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>Fv",
+    "__dt__Q36nw4hbm2ut40LinkList<Q36nw4hbm3lyt13AnimationLink,0>Fv",
+    "Init__Q36nw4hbm3lyt4PaneFv",
+    "SetName__Q36nw4hbm3lyt4PaneFPCc",
+    "SetUserData__Q36nw4hbm3lyt4PaneFPCc",
+    "PrependChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane",
+    "InsertChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4PanePQ36nw4hbm3lyt4Pane",
+    "InsertChild__Q36nw4hbm3lyt4PaneFQ46nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>8IteratorPQ36nw4hbm3lyt4Pane",
+    "RemoveChild__Q36nw4hbm3lyt4PaneFPQ36nw4hbm3lyt4Pane",
+    "__dt__Q36nw4hbm2ut4RectFv",
+    "CalculateMtxChild__Q36nw4hbm3lyt4PaneFRCQ36nw4hbm3lyt8DrawInfo",
+    "GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv"
+   ],
+   "drop_functions": [
+    "GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv",
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm2ut5ColorFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80356C2C",
+     "0x80357BA0"
+    ],
+    ".ctors": [
+     "0x80360A68",
+     "0x80360A6C"
+    ],
+    ".rodata": [
+     "0x80378658",
+     "0x80378678"
+    ],
+    ".data": [
+     "0x803B50C8",
+     "0x803B5130"
+    ],
+    ".bss": [
+     "0x804C9FB8",
+     "0x804C9FC0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_picture.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_picture.cpp",
+   "group": "wii-ipl",
+   "functions": 11,
+   "renames": {
+    "fn_80357BA0": "__ct__Q36nw4hbm3lyt7PictureFPCQ46nw4hbm3lyt3res7PictureRCQ36nw4hbm3lyt11ResBlockSet",
+    "fn_80357CC8": "__dt__Q36nw4hbm3lyt7PictureFv",
+    "fn_80357D98": "Append__Q36nw4hbm3lyt7PictureFP10TPLPalette",
+    "fn_80357DE4": "Append__Q36nw4hbm3lyt7PictureFRC9_GXTexObj",
+    "fn_80357F54": "GetVtxColor__Q36nw4hbm3lyt7PictureCFUl",
+    "fn_80357F80": "SetVtxColor__Q36nw4hbm3lyt7PictureFUlQ36nw4hbm2ut5Color",
+    "fn_80357FAC": "GetVtxColorElement__Q36nw4hbm3lyt7PictureCFUl",
+    "fn_80357FC4": "SetVtxColorElement__Q36nw4hbm3lyt7PictureFUlUc",
+    "fn_80357FDC": "DrawSelf__Q36nw4hbm3lyt7PictureFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_803580B8": "GetRuntimeTypeInfo__Q36nw4hbm3lyt7PictureCFv",
+    "lbl_804C9FC0": "typeInfo__Q36nw4hbm3lyt7Picture",
+    "lbl_803B5130": "__vt__Q36nw4hbm3lyt7Picture",
+    "lbl_803B51C8": "__RTTI__Q36nw4hbm3lyt7Picture"
+   },
+   "dead_stripped": [
+    "@4428",
+    "@4429",
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "@4430",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__ct__Q36nw4hbm3lyt7PictureFUc",
+    "__ct__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut5ColorFv",
+    "Init__Q36nw4hbm3lyt7PictureFUc",
+    "ReserveTexCoord__Q36nw4hbm3lyt7PictureFUc",
+    "SetTexCoordNum__Q36nw4hbm3lyt7PictureFUc",
+    "GetTexCoordNum__Q36nw4hbm3lyt7PictureCFv",
+    "GetTexCoord__Q36nw4hbm3lyt7PictureCFUlPQ36nw4hbm4math4VEC2",
+    "SetTexCoord__Q36nw4hbm3lyt7PictureFUlPCQ36nw4hbm4math4VEC2"
+   ],
+   "drop_functions": [
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__ct__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut5ColorFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80357BA0",
+     "0x803580D8"
+    ],
+    ".ctors": [
+     "0x80360A6C",
+     "0x80360A70"
+    ],
+    ".rodata": [
+     "0x80378678",
+     "0x80378680"
+    ],
+    ".data": [
+     "0x803B5130",
+     "0x803B51D0"
+    ],
+    ".bss": [
+     "0x804C9FC0",
+     "0x804C9FC8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_resourceAccessor.cpp",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_resourceAccessor.cpp",
@@ -9599,6 +10805,77 @@
     ".data": [
      "0x803B51D0",
      "0x803B51E8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_window.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_window.cpp",
+   "group": "wii-ipl",
+   "functions": 21,
+   "renames": {
+    "fn_803597C4": "__ct__Q36nw4hbm3lyt6WindowFPCQ46nw4hbm3lyt3res6WindowRCQ36nw4hbm3lyt11ResBlockSet",
+    "fn_803599D4": "__dt__Q36nw4hbm3lyt6WindowFv",
+    "fn_80359B18": "FindMaterialByName__Q36nw4hbm3lyt6WindowFPCcb",
+    "fn_80359C14": "FindAnimationLink__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_80359CB8": "SetAnimationEnable__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransformbb",
+    "fn_80359D4C": "GetVtxColor__Q36nw4hbm3lyt6WindowCFUl",
+    "fn_80359D78": "SetVtxColor__Q36nw4hbm3lyt6WindowFUlQ36nw4hbm2ut5Color",
+    "fn_80359DA4": "GetVtxColorElement__Q36nw4hbm3lyt6WindowCFUl",
+    "fn_80359DBC": "SetVtxColorElement__Q36nw4hbm3lyt6WindowFUlUc",
+    "fn_80359DD4": "DrawSelf__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm3lyt8DrawInfo",
+    "fn_80359F14": "AnimateSelf__Q36nw4hbm3lyt6WindowFUl",
+    "fn_80359FA4": "UnbindAnimationSelf__Q36nw4hbm3lyt6WindowFPQ36nw4hbm3lyt13AnimTransform",
+    "fn_8035A034": "DrawContent__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt15WindowFrameSizeUc",
+    "fn_8035A148": "DrawFrame__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2RCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc",
+    "fn_8035A724": "DrawFrame4__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc",
+    "fn_8035ADEC": "DrawFrame8__Q36nw4hbm3lyt6WindowFRCQ36nw4hbm4math4VEC2PCQ46nw4hbm3lyt6Window5FrameRCQ36nw4hbm3lyt15WindowFrameSizeUc",
+    "fn_8035BB1C": "GetFrameSize__Q36nw4hbm3lyt6WindowFUcPCQ46nw4hbm3lyt6Window5Frame",
+    "fn_8035BC1C": "GetFrameMaterial__Q36nw4hbm3lyt6WindowCFUl",
+    "fn_8035BC44": "GetContentMaterial__Q36nw4hbm3lyt6WindowCFv",
+    "fn_8035BC54": "GetRuntimeTypeInfo__Q36nw4hbm3lyt6WindowCFv",
+    "lbl_804C9FD0": "typeInfo__Q36nw4hbm3lyt6Window",
+    "lbl_803B52D4": "__vt__Q36nw4hbm3lyt6Window",
+    "lbl_803B5378": "__RTTI__Q36nw4hbm3lyt6Window"
+   },
+   "dead_stripped": [
+    "@4846",
+    "@4847",
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "@4848",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__ct__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q46nw4hbm3lyt6Window7ContentFv"
+   ],
+   "drop_functions": [
+    "__RTTI__Q36nw4hbm3lyt4Pane",
+    "__RTTI__Q46nw4hbm3lyt6detail8PaneBase",
+    "__ct__Q36nw4hbm2ut5ColorFv",
+    "__dt__Q36nw4hbm2ut5ColorFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x803597C4",
+     "0x8035BC74"
+    ],
+    ".ctors": [
+     "0x80360A74",
+     "0x80360A78"
+    ],
+    ".rodata": [
+     "0x80378698",
+     "0x803786B0"
+    ],
+    ".data": [
+     "0x803B5298",
+     "0x803B5380"
+    ],
+    ".bss": [
+     "0x804C9FD0",
+     "0x804C9FD8"
     ]
    },
    "status": "Matching"
@@ -9637,6 +10914,26 @@
     ".data": [
      "0x803B5380",
      "0x803B6498"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_CharStrmReader.cpp",
+   "group": "wii-ipl",
+   "functions": 4,
+   "renames": {
+    "fn_8035BF6C": "ReadNextCharUTF8__Q36nw4hbm2ut14CharStrmReaderFv",
+    "fn_8035BFE4": "ReadNextCharUTF16__Q36nw4hbm2ut14CharStrmReaderFv",
+    "fn_8035C000": "ReadNextCharCP1252__Q36nw4hbm2ut14CharStrmReaderFv",
+    "fn_8035C01C": "ReadNextCharSJIS__Q36nw4hbm2ut14CharStrmReaderFv"
+   },
+   "ranges": {
+    ".text": [
+     "0x8035BF6C",
+     "0x8035C07C"
     ]
    },
    "status": "Matching"
@@ -9704,6 +11001,27 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_Font.cpp",
+   "group": "wii-ipl",
+   "functions": 1,
+   "renames": {
+    "fn_8035DB6C": "InitReaderFunc__Q36nw4hbm2ut4FontFQ36nw4hbm2ut12FontEncoding"
+   },
+   "ranges": {
+    ".text": [
+     "0x8035DB6C",
+     "0x8035DC14"
+    ],
+    ".data": [
+     "0x803B6498",
+     "0x803B64C8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_LinkList.cpp",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_LinkList.cpp",
@@ -9723,6 +11041,56 @@
     ".text": [
      "0x8035DC14",
      "0x8035DD0C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFont.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_ResFont.cpp",
+   "group": "wii-ipl",
+   "functions": 4,
+   "renames": {
+    "fn_8035DE6C": "__ct__Q36nw4hbm2ut7ResFontFv",
+    "fn_8035DEA8": "__dt__Q36nw4hbm2ut7ResFontFv",
+    "fn_8035DF00": "SetResource__Q36nw4hbm2ut7ResFontFPv",
+    "fn_8035E044": "Rebuild__Q36nw4hbm2ut7ResFontFPQ36nw4hbm2ut16BinaryFileHeader",
+    "fn_8035BEF8": "IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs",
+    "fn_8035E170": "__ct__Q46nw4hbm2ut6detail11ResFontBaseFv",
+    "fn_8035E1B4": "__dt__Q46nw4hbm2ut6detail11ResFontBaseFv",
+    "fn_8035E1F4": "SetResourceBuffer__Q46nw4hbm2ut6detail11ResFontBaseFPvPQ36nw4hbm2ut15FontInformation",
+    "fn_8035E200": "GetWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E20C": "GetHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E218": "GetAscent__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E224": "GetDescent__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E238": "GetBaselinePos__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E24C": "GetCellHeight__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E25C": "GetCellWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E26C": "GetMaxCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E27C": "GetType__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E284": "GetTextureFormat__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E294": "GetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E2A4": "GetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "fn_8035E2BC": "SetDefaultCharWidths__Q46nw4hbm2ut6detail11ResFontBaseFRCQ36nw4hbm2ut10CharWidths",
+    "fn_8035E2DC": "SetAlternateChar__Q46nw4hbm2ut6detail11ResFontBaseFUs",
+    "fn_8035E374": "SetLineFeed__Q46nw4hbm2ut6detail11ResFontBaseFi",
+    "fn_8035E380": "GetCharWidth__Q46nw4hbm2ut6detail11ResFontBaseCFUs",
+    "fn_8035E3CC": "GetCharWidths__Q46nw4hbm2ut6detail11ResFontBaseCFUs",
+    "fn_8035E4B8": "GetGlyph__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs",
+    "fn_8035E55C": "GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv",
+    "lbl_803B6548": "__RTTI__Q36nw4hbm2ut7ResFont",
+    "lbl_803B6580": "__RTTI__Q46nw4hbm2ut6detail11ResFontBase",
+    "lbl_803B65A0": "__RTTI__Q36nw4hbm2ut4Font"
+   },
+   "ranges": {
+    ".text": [
+     "0x8035DE6C",
+     "0x8035E170"
+    ],
+    ".data": [
+     "0x803B64C8",
+     "0x803B65A8"
     ]
    },
    "status": "Matching"
@@ -9764,6 +11132,49 @@
     ".data": [
      "0x803B6668",
      "0x803B66F0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_binaryFileFormat.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_binaryFileFormat.cpp",
+   "group": "wii-ipl",
+   "functions": 1,
+   "renames": {
+    "fn_8035BEF8": "IsValidBinaryFile__Q26nw4hbm2utFPCQ36nw4hbm2ut16BinaryFileHeaderUlUsUs"
+   },
+   "ranges": {
+    ".text": [
+     "0x8035BEF8",
+     "0x8035BF6C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp",
+   "group": "wii-ipl",
+   "functions": 5,
+   "renames": {
+    "fn_8035DD0C": "List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs",
+    "fn_8035DD24": "List_Append__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv",
+    "fn_8035DD94": "List_Remove__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv",
+    "fn_8035DE00": "List_GetNext__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv",
+    "fn_8035DE20": "List_GetNth__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListUs"
+   },
+   "dead_stripped": [
+    "List_Prepend__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPv",
+    "List_Insert__Q26nw4hbm2utFPQ36nw4hbm2ut4ListPvPv",
+    "List_GetPrev__Q26nw4hbm2utFPCQ36nw4hbm2ut4ListPCv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8035DD0C",
+     "0x8035DE6C"
     ]
    },
    "status": "Matching"
@@ -10635,6 +12046,28 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/RVL_SDK/src/card/CARDRead.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/RVL_SDK/src/card/CARDRead.c",
+   "group": "wii-ipl",
+   "functions": 3,
+   "renames": {
+    "fn_802F503C": "__CARDSeek",
+    "fn_802F531C": "CARDReadAsync"
+   },
+   "dead_stripped": [
+    "CARDRead",
+    "CARDCancel"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802F503C",
+     "0x802F545C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/RVL_SDK/src/card/CARDStat.c",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/RVL_SDK/src/card/CARDStat.c",
@@ -11423,6 +12856,45 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wiiplay/src/MSL/strtoul.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/strtoul.c",
+   "group": "wiiplay",
+   "functions": 2,
+   "renames": {
+    "fn_802914EC": "__strtoul",
+    "fn_8029191C": "atoi"
+   },
+   "dead_stripped": [
+    "@342",
+    "@343",
+    "@385",
+    "@344",
+    "@386",
+    "__strtoull",
+    "strtol"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802914EC",
+     "0x802919E0"
+    ],
+    "extab": [
+     "0x80006630",
+     "0x80006640"
+    ],
+    "extabindex": [
+     "0x80006828",
+     "0x80006840"
+    ],
+    ".data": [
+     "0x803939C0",
+     "0x80393A08"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wiiplay/src/MSL/w_sqrt.c",
    "kind": "lib",
    "lib_source": "wiiplay/src/MSL/w_sqrt.c",
@@ -12005,6 +13477,138 @@
    "status": "Matching"
   },
   {
+   "name": "lib/xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp",
+   "kind": "lib",
+   "lib_source": "xeno/libs/RVL_SDK/src/revolution/hbm/HBMGUIManager.cpp",
+   "group": "xeno",
+   "functions": 52,
+   "renames": {
+    "fn_80345840": "drawLine___Q210homebutton3guiFfffffUcR8_GXColor",
+    "fn_80345A04": "update__Q310homebutton3gui9ComponentFiffUlUlUlPv",
+    "fn_80345C0C": "isVisible__Q310homebutton3gui9ComponentFv",
+    "fn_80345C14": "isPointed__Q310homebutton3gui9ComponentFi",
+    "fn_80345C20": "onMove__Q310homebutton3gui9ComponentFff",
+    "fn_80345C24": "onEvent__Q310homebutton3gui7ManagerFUlUlPv",
+    "fn_80345C44": "onEvent__Q310homebutton3gui12EventHandlerFUlUlPv",
+    "fn_80345C48": "getID__Q310homebutton3gui9ComponentFv",
+    "fn_80345C50": "setPointed__Q310homebutton3gui9ComponentFib",
+    "fn_80345C5C": "onPoint__Q310homebutton3gui9ComponentFv",
+    "fn_80345C60": "offPoint__Q310homebutton3gui9ComponentFv",
+    "fn_80345C64": "__dt__Q310homebutton3gui7ManagerFv",
+    "fn_80345D20": "init__Q310homebutton3gui7ManagerFv",
+    "fn_80345D88": "init__Q310homebutton3gui9ComponentFv",
+    "fn_80345DB4": "addComponent__Q310homebutton3gui7ManagerFPQ310homebutton3gui9Component",
+    "fn_80345E78": "setManager__Q310homebutton3gui9ComponentFPQ310homebutton3gui7Manager",
+    "fn_80345E80": "getComponent__Q310homebutton3gui7ManagerFUl",
+    "fn_80345EAC": "update__Q310homebutton3gui7ManagerFiffUlUlUlPv",
+    "fn_80346050": "isTriggerTarger__Q310homebutton3gui9ComponentFv",
+    "fn_80346058": "onTrig__Q310homebutton3gui9ComponentFUlR3Vec",
+    "fn_80346088": "calc__Q310homebutton3gui7ManagerFv",
+    "fn_803460F0": "calc__Q310homebutton3gui9InterfaceFv",
+    "fn_803460F4": "draw__Q310homebutton3gui7ManagerFv",
+    "fn_8034615C": "draw__Q310homebutton3gui9InterfaceFv",
+    "fn_80346160": "setAllComponentTriggerTarget__Q310homebutton3gui7ManagerFb",
+    "fn_803461D8": "setTriggerTarget__Q310homebutton3gui9ComponentFb",
+    "fn_803461E0": "__dt__Q310homebutton3gui11PaneManagerFv",
+    "fn_80346334": "__dt__Q310homebutton3gui13PaneComponentFv",
+    "fn_80346374": "__dt__Q310homebutton3gui9ComponentFv",
+    "fn_803463B4": "createLayoutScene__Q310homebutton3gui11PaneManagerFRCQ36nw4hbm3lyt6Layout",
+    "fn_803463D8": "walkInChildren__Q310homebutton3gui11PaneManagerFRQ36nw4hbm2ut30LinkList<Q36nw4hbm3lyt4Pane,4>",
+    "fn_80346668": "setPane__Q310homebutton3gui13PaneComponentFPQ36nw4hbm3lyt4Pane",
+    "fn_80346670": "GetRuntimeTypeInfo__Q36nw4hbm3lyt4PaneCFv",
+    "fn_8034667C": "getPaneComponentByPane__Q310homebutton3gui11PaneManagerFPQ36nw4hbm3lyt4Pane",
+    "fn_803466F4": "setAllBoundingBoxComponentTriggerTarget__Q310homebutton3gui11PaneManagerFb",
+    "fn_803467C4": "contain__Q310homebutton3gui13PaneComponentFff",
+    "fn_803468F0": "getDrawInfo__Q310homebutton3gui11PaneManagerFv",
+    "fn_803468F8": "draw__Q310homebutton3gui13PaneComponentFv",
+    "fn_80346B98": "IsVisible__Q36nw4hbm3lyt4PaneCFv",
+    "fn_80346BA4": "GetParent__Q36nw4hbm3lyt4PaneCFv",
+    "fn_80346BAC": "isVisible__Q310homebutton3gui13PaneComponentFv",
+    "fn_80346C80": "draw__Q310homebutton3gui9InterfaceFRA3_A4_f",
+    "fn_80346C84": "create__Q310homebutton3gui9InterfaceFv",
+    "fn_80346C88": "update__Q310homebutton3gui9ComponentFiPC10KPADStatusffPv",
+    "fn_80346C90": "setDraggingButton__Q310homebutton3gui9ComponentFUl",
+    "fn_80346C98": "onDrag__Q310homebutton3gui9ComponentFff",
+    "fn_80346C9C": "getPane__Q310homebutton3gui13PaneComponentFv",
+    "fn_80346CA4": "setEventHandler__Q310homebutton3gui7ManagerFPQ310homebutton3gui12EventHandler",
+    "fn_80346CD0": "setManager__Q310homebutton3gui12EventHandlerFPQ310homebutton3gui7Manager",
+    "fn_80346CD8": "update__Q310homebutton3gui7ManagerFiPC10KPADStatusffPv",
+    "fn_80346CE0": "setDrawInfo__Q310homebutton3gui11PaneManagerFPCQ36nw4hbm3lyt8DrawInfo",
+    "lbl_804C9DA0": "suIDCounter__Q310homebutton3gui11PaneManager",
+    "lbl_803B3BD8": "__vt__Q310homebutton3gui7Manager",
+    "lbl_803B3B48": "__vt__Q310homebutton3gui11PaneManager",
+    "lbl_803B3C48": "__vt__Q310homebutton3gui9Component",
+    "lbl_803B3AA0": "__vt__Q310homebutton3gui13PaneComponent",
+    "lbl_803B3B40": "__RTTI__Q310homebutton3gui13PaneComponent",
+    "lbl_803B3BD0": "__RTTI__Q310homebutton3gui11PaneManager",
+    "lbl_803B3C40": "__RTTI__Q310homebutton3gui7Manager",
+    "lbl_803B3CD0": "__RTTI__Q310homebutton3gui9Component",
+    "lbl_803B3CF8": "__RTTI__Q310homebutton3gui9Interface"
+   },
+   "dead_stripped": [
+    "__dt__Q310homebutton3gui9InterfaceFv",
+    "__dt__Q36nw4hbm2ut4RectFv",
+    "init__Q310homebutton3gui9InterfaceFv",
+    "__vt__Q310homebutton3gui9Interface"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80345840",
+     "0x80346CE8"
+    ],
+    ".rodata": [
+     "0x80378230",
+     "0x80378240"
+    ],
+    ".data": [
+     "0x803B3AA0",
+     "0x803B3D00"
+    ],
+    ".bss": [
+     "0x804C9DA0",
+     "0x804C9DA8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp",
+   "kind": "lib",
+   "lib_source": "xeno/libs/RVL_SDK/src/revolution/hbm/nw4hbm/lyt/lyt_arcResourceAccessor.cpp",
+   "group": "xeno",
+   "functions": 6,
+   "renames": {
+    "fn_80351684": "__ct__Q36nw4hbm3lyt19ArcResourceAccessorFv",
+    "fn_803516E0": "Attach__Q36nw4hbm3lyt19ArcResourceAccessorFPvPCc",
+    "fn_8035175C": "GetResource__Q36nw4hbm3lyt19ArcResourceAccessorFUlPCcPUl",
+    "fn_8035177C": "GetFont__Q36nw4hbm3lyt19ArcResourceAccessorFPCc",
+    "lbl_803B4E80": "__RTTI__Q36nw4hbm3lyt19ArcResourceAccessor"
+   },
+   "dead_stripped": [
+    "FindFont__Q36nw4hbm3lyt6detailFPQ36nw4hbm2ut38LinkList<Q36nw4hbm3lyt11FontRefLink,0>PCc",
+    "__dt__Q46nw4hbm2ut37@unnamed@lyt_arcResourceAccessor_cpp@11NonCopyableFv",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm2ut38LinkList<Q36nw4hbm3lyt11FontRefLink,0>Fv",
+    "Detach__Q36nw4hbm3lyt19ArcResourceAccessorFv",
+    "__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv"
+   ],
+   "drop_functions": [
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
+    "__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80351460",
+     "0x803517EC"
+    ],
+    ".data": [
+     "0x803B4E30",
+     "0x803B4EB0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rA_800068A0/tu_800068A0.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -12555,18 +14159,9 @@
    "functions": 35,
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp",
+    "src/game/rA_800068A0/fn_800125A8.cpp",
     "src/game/rA_800068A0/fn_800148C0.c"
    ],
-   "asm_functions": [
-    "fn_800125A8",
-    "fn_80012F00",
-    "fn_8001393C",
-    "fn_80013CF0",
-    "fn_80014158",
-    "fn_8001444C"
-   ],
-   "asm_bytes": 7976,
-   "asm_data": [],
    "ranges": {
     ".text": [
      "0x80011E28",
@@ -12577,12 +14172,12 @@
      "0x80360D24"
     ],
     ".data": [
-     "0x803787C0",
-     "0x80378828"
+     "0x80378780",
+     "0x80378878"
     ],
     ".sdata2": [
      "0x804CCB20",
-     "0x804CCB30"
+     "0x804CCB58"
     ]
    },
    "status": "Matching"
@@ -12611,6 +14206,15 @@
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
    ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
+   ],
    "ranges": {
     ".text": [
      "0x80014D40",
@@ -12626,6 +14230,15 @@
    "functions": 1,
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
+   ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
    ],
    "ranges": {
     ".text": [
@@ -12643,6 +14256,15 @@
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
    ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
+   ],
    "ranges": {
     ".text": [
      "0x80014E24",
@@ -12658,6 +14280,15 @@
    "functions": 1,
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
+   ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
    ],
    "ranges": {
     ".text": [
@@ -12675,6 +14306,15 @@
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
    ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
+   ],
    "ranges": {
     ".text": [
      "0x80015070",
@@ -12690,6 +14330,15 @@
    "functions": 1,
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
+   ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
    ],
    "ranges": {
     ".text": [
@@ -12707,6 +14356,15 @@
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
    ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
+   ],
    "ranges": {
     ".text": [
      "0x80015174",
@@ -12722,6 +14380,15 @@
    "functions": 1,
    "sources": [
     "src/game/rA_800068A0/fn_80011E28.cpp"
+   ],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE"
    ],
    "ranges": {
     ".text": [
@@ -12752,6 +14419,54 @@
    ],
    "asm_bytes": 1136,
    "asm_data": [],
+   "dead_stripped": [
+    "sTev",
+    "sTexMap",
+    "sTexCoord",
+    "sTexMtx",
+    "sInd",
+    "sD",
+    "sE",
+    "fn_800149F4__tu_inl",
+    "fn_80011E28__tu_inl",
+    "fn_80011E80__tu_inl",
+    "fn_80011EAC__tu_inl",
+    "fn_80011EB4__tu_inl",
+    "fn_80011F0C__tu_inl",
+    "fn_80011F38__tu_inl",
+    "fn_80011F90__tu_inl",
+    "fn_80011FBC__tu_inl",
+    "fn_80011FC4__tu_inl",
+    "fn_8001201C__tu_inl",
+    "fn_80012048__tu_inl",
+    "fn_800120A0__tu_inl",
+    "fn_800120CC__tu_inl",
+    "fn_800120D4__tu_inl",
+    "fn_8001212C__tu_inl",
+    "fn_80012170__tu_inl",
+    "fn_800121C8__tu_inl",
+    "fn_80012218__tu_inl",
+    "fn_80012268__tu_inl",
+    "fn_800122F0__tu_inl",
+    "fn_80012308__tu_inl",
+    "fn_80012430__tu_inl",
+    "fn_800138B8__tu_inl",
+    "fn_80013C54__tu_inl",
+    "fn_800140A0__tu_inl",
+    "fn_800146A8__tu_inl",
+    "fn_80014760__tu_inl",
+    "fn_80014818__tu_inl",
+    "fn_80014D40__tu_inl",
+    "fn_80014DE4__tu_inl",
+    "fn_80014E24__tu_inl",
+    "fn_80014F64__tu_inl",
+    "fn_80015070__tu_inl",
+    "fn_800150F4__tu_inl",
+    "fn_80015174__tu_inl",
+    "fn_800151EC__tu_inl",
+    "@477",
+    "@553"
+   ],
    "ranges": {
     ".text": [
      "0x8001528C",
@@ -26678,308 +28393,6 @@
    "status": "Matching"
   },
   {
-   "name": "tu/game/rF_8017F400/tu_8018708C.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 16,
-   "sources": [
-    "src/game/rF_8017F400/fn_80191134.cpp"
-   ],
-   "asm_functions": [
-    "fn_8018708C",
-    "fn_8018732C",
-    "fn_801875CC",
-    "fn_8018E6B0",
-    "fn_8018EB3C",
-    "fn_8018ED90",
-    "fn_8018F19C",
-    "fn_8018F394",
-    "fn_8018F3AC",
-    "fn_8018F4F4"
-   ],
-   "asm_bytes": 41128,
-   "asm_data": [],
-   "ranges": {
-    ".text": [
-     "0x8018708C",
-     "0x801912E0"
-    ],
-    ".data": [
-     "0x803884A0",
-     "0x803885A0"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "tu/game/rI_801DD7D4/tu_801E351C.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 29,
-   "sources": [
-    "src/game/rI_801DD7D4/fn_801E2E00.cpp",
-    "src/game/rI_801DD7D4/fn_801E41E4.cpp",
-    "src/game/rI_801DD7D4/fn_801E5448.cpp",
-    "src/game/rI_801DD7D4/fn_801E5640.cpp"
-   ],
-   "asm_functions": [
-    "fn_801E41E4",
-    "fn_801E459C",
-    "fn_801E495C",
-    "fn_801E4D1C",
-    "fn_801E4F50",
-    "fn_801E518C",
-    "fn_801E5448",
-    "fn_801E5734",
-    "fn_801E59A8",
-    "fn_801E5D60",
-    "fn_801E6120"
-   ],
-   "asm_bytes": 8152,
-   "asm_data": [],
-   "dead_stripped": [
-    "tu_ord_fn_801E351C",
-    "fn_801E2E00__tu_inl",
-    "fn_801E30C8__tu_inl"
-   ],
-   "ranges": {
-    ".text": [
-     "0x801E351C",
-     "0x801E6A88"
-    ],
-    ".sdata2": [
-     "0x804CF8F8",
-     "0x804CF908"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "tu/game/rI_801DD7D4/tu_801E6D40.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 15,
-   "sources": [
-    "src/game/rI_801DD7D4/fn_801E5448.cpp",
-    "src/game/rI_801DD7D4/fn_801E7024.cpp",
-    "src/game/rI_801DD7D4/fn_801E7218.cpp",
-    "src/game/rI_801DD7D4/fn_801E733C.cpp",
-    "src/game/rI_801DD7D4/fn_801E75B0.cpp"
-   ],
-   "asm_functions": [
-    "fn_801E6D40"
-   ],
-   "asm_bytes": 16,
-   "asm_data": [],
-   "dead_stripped": [
-    "tu_ord_fn_801E6DA0"
-   ],
-   "ranges": {
-    ".text": [
-     "0x801E6D40",
-     "0x801E75B0"
-    ],
-    ".sdata2": [
-     "0x804CF910",
-     "0x804CF920"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "tu/game/rI_801DD7D4/tu_801EBA94.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 84,
-   "sources": [
-    "src/game/rI_801DD7D4/fn_801E9270.cpp",
-    "src/game/rI_801DD7D4/fn_801EC2BC.cpp",
-    "src/game/rI_801DD7D4/fn_801ECF94.cpp",
-    "src/game/rI_801DD7D4/fn_801EDC18.cpp",
-    "src/game/rI_801DD7D4/fn_801EFF40.cpp",
-    "src/game/rI_801DD7D4/fn_801EFF40b.cpp",
-    "src/game/rI_801DD7D4/fn_801F0178.cpp"
-   ],
-   "asm_functions": [
-    "fn_801EBA94",
-    "fn_801EBBC4",
-    "fn_801EBCF4",
-    "fn_801EBF00",
-    "fn_801EC414",
-    "fn_801EC928",
-    "fn_801ECE40",
-    "fn_801ECF24",
-    "fn_801ED010",
-    "fn_801ED13C",
-    "fn_801ED290",
-    "fn_801ED8FC",
-    "fn_801EDC18",
-    "fn_801EE018",
-    "fn_801EE144",
-    "fn_801EE298",
-    "fn_801EE904",
-    "fn_801EEC20",
-    "fn_801EF020",
-    "fn_801EF14C",
-    "fn_801EF2A0",
-    "fn_801EF90C",
-    "fn_801EFC28"
-   ],
-   "asm_bytes": 14028,
-   "asm_data": [],
-   "dead_stripped": [
-    "fn_801E9270__tu_inl",
-    "fn_801E9348__tu_inl",
-    "fn_801E97E4__tu_inl",
-    "fn_801E9850__tu_inl",
-    "fn_801E9858__tu_inl",
-    "fn_801E9860__tu_inl",
-    "fn_801E9868__tu_inl",
-    "fn_801E98C0__tu_inl",
-    "fn_801E9AC4__tu_inl",
-    "fn_801E9B28__tu_inl",
-    "fn_801E9BE0__tu_inl",
-    "fn_801E9BF4__tu_inl",
-    "fn_801E9C08__tu_inl",
-    "fn_801E9C64__tu_inl",
-    "fn_801E9C7C__tu_inl",
-    "fn_801EA48C__tu_inl",
-    "fn_801EA49C__tu_inl",
-    "fn_801EA518__tu_inl",
-    "fn_801EA538__tu_inl",
-    "fn_801EAC6C__tu_inl",
-    "fn_801EB3DC__tu_inl",
-    "fn_801EB904__tu_inl",
-    "fn_801EB90C__tu_inl",
-    "fn_801EB914__tu_inl",
-    "fn_801EB968__tu_inl",
-    "fn_801EB9A8__tu_inl",
-    "fn_801EB9FC__tu_inl",
-    "fn_801EBA3C__tu_inl",
-    "fn_801FF9F0__tu_inl",
-    "@224",
-    "@913",
-    "@914",
-    "@915"
-   ],
-   "ranges": {
-    ".text": [
-     "0x801EBA94",
-     "0x801F15A4"
-    ],
-    ".data": [
-     "0x8038D100",
-     "0x8038D1A8"
-    ],
-    ".sdata2": [
-     "0x804CF9E0",
-     "0x804CF9E8"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "tu/game/rI_801DD7D4/tu_801F17C4.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 183,
-   "sources": [
-    "src/game/auto/801F0000/fn_801F28F4.c",
-    "src/game/auto/801F0000/fn_801F3CE8.c",
-    "src/game/auto/801F0000/fn_801FBA8C.c",
-    "src/game/auto/801F0000/fn_801FBB34.c",
-    "src/game/auto/801F0000/fn_801FD518.c",
-    "src/game/auto/801F0000/fn_801FD690.c",
-    "src/game/auto/801F0000/fn_801FE520.cpp",
-    "src/game/rI_801DD7D4/fn_801ECF94.cpp",
-    "src/game/rI_801DD7D4/fn_801EDC18.cpp",
-    "src/game/rI_801DD7D4/fn_801EFF40b.cpp",
-    "src/game/rI_801DD7D4/fn_801F0178.cpp",
-    "src/game/rI_801DD7D4/fn_801F17C4.cpp",
-    "src/game/rI_801DD7D4/fn_801F1FB0.cpp",
-    "src/game/rI_801DD7D4/fn_801F2228.cpp",
-    "src/game/rI_801DD7D4/fn_801F28C0.cpp",
-    "src/game/rI_801DD7D4/fn_801F3A3C.cpp",
-    "src/game/rI_801DD7D4/fn_801F4148.cpp",
-    "src/game/rI_801DD7D4/fn_801F56C4.cpp",
-    "src/game/rI_801DD7D4/fn_801F5A44.cpp",
-    "src/game/rI_801DD7D4/fn_801F6490.cpp",
-    "src/game/rI_801DD7D4/fn_801F69A4.cpp",
-    "src/game/rI_801DD7D4/fn_801F7110.cpp",
-    "src/game/rI_801DD7D4/fn_801F7388.cpp",
-    "src/game/rI_801DD7D4/fn_801F7CCC.cpp",
-    "src/game/rI_801DD7D4/fn_801F8394.cpp",
-    "src/game/rI_801DD7D4/fn_801F9938.cpp",
-    "src/game/rI_801DD7D4/fn_801F99A0.cpp",
-    "src/game/rI_801DD7D4/fn_801FA508.cpp",
-    "src/game/rI_801DD7D4/fn_801FA670.cpp",
-    "src/game/rI_801DD7D4/fn_801FAD10.cpp",
-    "src/game/rI_801DD7D4/fn_801FB194.cpp",
-    "src/game/rI_801DD7D4/fn_801FC014.cpp",
-    "src/game/rI_801DD7D4/fn_801FDC38.cpp",
-    "src/game/rI_801DD7D4/fn_801FDE7C.cpp",
-    "src/game/rI_801DD7D4/fn_801FE504.cpp",
-    "src/game/rI_801DD7D4/fn_801FE5F8.cpp",
-    "src/game/rI_801DD7D4/fn_801FF6D4.cpp",
-    "src/game/rI_801DD7D4/fn_80200E50.cpp",
-    "src/game/rI_801DD7D4/fn_80224BCC.cpp"
-   ],
-   "asm_functions": [
-    "fn_801F19A0",
-    "fn_801F2228",
-    "fn_801F243C",
-    "fn_801F2954",
-    "fn_801F3D28",
-    "fn_801F43E0",
-    "fn_801F4850",
-    "fn_801F6C54",
-    "fn_801F8798",
-    "fn_801F9030",
-    "fn_801F977C",
-    "fn_801FA9BC",
-    "fn_801FB050",
-    "fn_801FB560",
-    "fn_801FC8BC",
-    "fn_801FCCEC",
-    "fn_801FCF7C",
-    "fn_801FD28C",
-    "fn_801FD718",
-    "fn_801FD894",
-    "fn_801FE108",
-    "fn_801FE938",
-    "fn_801FEA10",
-    "fn_801FEF10",
-    "fn_801FF064",
-    "fn_801FF9F0",
-    "fn_801FFCBC"
-   ],
-   "asm_bytes": 26476,
-   "asm_data": [],
-   "renames": {
-    "lbl_8038CB1C": "__vt__8HbWidget",
-    "lbl_8038C1C0": "__vt__9HbHelpBar"
-   },
-   "dead_stripped": [
-    "__vt__4HbRc",
-    "tu_ord_fn_801F17C4"
-   ],
-   "ranges": {
-    ".text": [
-     "0x801F17C4",
-     "0x802007A8"
-    ],
-    ".data": [
-     "0x8038D6D0",
-     "0x8038D714"
-    ],
-    ".sdata2": [
-     "0x804CFA08",
-     "0x804CFA24"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
    "name": "tu/game/rD_8008E3B4/tu_8009C454.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -28308,18 +29721,16 @@
    "functions": 27,
    "sources": [
     "src/game/rG_800A3D88/fn_800C1220.cpp",
-    "src/game/rG_800A3D88/fn_800C219C.cpp"
+    "src/game/rG_800A3D88/fn_800C14F0.cpp",
+    "src/game/rG_800A3D88/fn_800C18A4.cpp",
+    "src/game/rG_800A3D88/fn_800C219C.cpp",
+    "src/game/rG_800A3D88/fn_800C242C.cpp",
+    "src/game/rG_800A3D88/fn_800C283C.cpp"
    ],
    "asm_functions": [
-    "fn_800C1220",
-    "fn_800C14F0",
-    "fn_800C18A4",
-    "fn_800C242C",
-    "fn_800C283C",
-    "fn_800C308C",
-    "fn_800C3460"
+    "fn_800C308C"
    ],
-   "asm_bytes": 6296,
+   "asm_bytes": 352,
    "asm_data": [],
    "dead_stripped": [
     "fn_800C3558__tu_inl",
@@ -28334,8 +29745,8 @@
      "0x800C3558"
     ],
     ".sdata2": [
-     "0x804CD4E8",
-     "0x804CD4F0"
+     "0x804CD4B8",
+     "0x804CD548"
     ]
    },
    "status": "Matching"
@@ -28920,6 +30331,38 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rG_800A3D88/tu_800CCF84.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CCF84",
+     "0x800CCFF8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CCFF8.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CCFF8",
+     "0x800CD06C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rG_800A3D88/tu_800CD06C.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -28970,6 +30413,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rG_800A3D88/tu_800CD104.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CD104",
+     "0x800CD13C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rG_800A3D88/tu_800CD13C.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -29004,6 +30463,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rG_800A3D88/tu_800CD1CC.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CD1CC",
+     "0x800CD204"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rG_800A3D88/tu_800CD204.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -29019,6 +30494,22 @@
     ".sdata2": [
      "0x804CD6C8",
      "0x804CD6D0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CD4A4.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CD4A4",
+     "0x800CD4DC"
     ]
    },
    "status": "Matching"
@@ -29072,6 +30563,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rG_800A3D88/tu_800CD548.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CD548",
+     "0x800CD580"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rG_800A3D88/tu_800CD580.c",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -29107,7 +30614,7 @@
    "name": "tu/game/rG_800A3D88/tu_800CD5F4.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
-   "functions": 67,
+   "functions": 18,
    "sources": [
     "src/game/auto/800C0000/fn_800CD7F4.cpp",
     "src/game/auto/800C0000/fn_800CD878.c",
@@ -29119,50 +30626,220 @@
     "src/game/auto/800C0000/fn_800CDA94.c",
     "src/game/auto/800C0000/fn_800CDB4C.c",
     "src/game/auto/800C0000/fn_800CDF00.c",
-    "src/game/auto/800C0000/fn_800CDF44.c",
-    "src/game/auto/800C0000/fn_800CDF54.c",
-    "src/game/auto/800C0000/fn_800CDF7C.c",
-    "src/game/auto/800C0000/fn_800CDFA4.c",
-    "src/game/auto/800C0000/fn_800CE004.c",
-    "src/game/auto/800C0000/fn_800CE018.cpp",
-    "src/game/auto/800C0000/fn_800CE168.cpp",
-    "src/game/auto/800C0000/fn_800CE1B4.c",
+    "src/game/rK_800CF8BC/fn_800CCF84.cpp"
+   ],
+   "asm_functions": [
+    "fn_800CD5F4",
+    "fn_800CD9F0"
+   ],
+   "asm_bytes": 676,
+   "asm_data": [],
+   "dead_stripped": [
+    "fn_800CCF84__tu_inl",
+    "fn_800CCFF8__tu_inl",
+    "fn_800CD104__tu_inl",
+    "fn_800CD1CC__tu_inl",
+    "fn_800CD4A4__tu_inl",
+    "fn_800CD548__tu_inl"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CD5F4",
+     "0x800CDF44"
+    ],
+    ".sdata2": [
+     "0x804CD6F0",
+     "0x804CD6F8"
+    ]
+   },
+   "symbol_sizes": {
+    "lbl_804CD6F4": "0x4"
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CDF44.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CDF44.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CDF44",
+     "0x800CDF54"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CDF54.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CDF54.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CDF54",
+     "0x800CDF7C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CDF7C.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CDF7C.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CDF7C",
+     "0x800CDFA4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CDFA4.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CDFA4.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CDFA4",
+     "0x800CE004"
+    ],
+    ".ctors": [
+     "0x803609EC",
+     "0x803609F0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE004.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CE004.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE004",
+     "0x800CE018"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE018.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CE018.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE018",
+     "0x800CE04C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE04C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CE04C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE04C",
+     "0x800CE168"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE168.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CE168.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE168",
+     "0x800CE1B4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE1B4.c",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/auto/800C0000/fn_800CE1B4.c"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE1B4",
+     "0x800CE208"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE208.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rK_800CF8BC/fn_800CE04C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800CE208",
+     "0x800CE240"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rG_800A3D88/tu_800CE240.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 39,
+   "sources": [
     "src/game/rK_800CF8BC/fn_800CE04C.cpp",
+    "src/game/rK_800CF8BC/fn_800CEB4C.cpp",
     "src/game/rK_800CF8BC/fn_800CF890.cpp",
     "src/game/rK_800CF8BC/fn_800CF8BC.cpp"
    ],
    "asm_functions": [
-    "fn_800CD5F4",
-    "fn_800CD8D4",
-    "fn_800CD920",
-    "fn_800CD9F0",
-    "fn_800CDADC",
-    "fn_800CDB98",
-    "fn_800CDCEC",
-    "fn_800CDE60",
     "fn_800CE8D0",
-    "fn_800CEB4C",
-    "fn_800CEC24",
-    "fn_800CECFC",
-    "fn_800CEDD4",
-    "fn_800CEEAC",
-    "fn_800CEF84",
-    "fn_800CF05C",
-    "fn_800CF134",
-    "fn_800CF20C",
-    "fn_800CF2D8",
-    "fn_800CF3A4",
-    "fn_800CF470",
-    "fn_800CF53C",
-    "fn_800CF608",
-    "fn_800CF6E0",
-    "fn_800CF7B8",
     "fn_800CF96C",
     "fn_800CF9B4",
     "fn_800CF9FC",
     "fn_800CFA54"
    ],
-   "asm_bytes": 5944,
+   "asm_bytes": 748,
    "asm_data": [],
    "dead_stripped": [
     "tu_ord_fn_800CE240",
@@ -29171,16 +30848,16 @@
    ],
    "ranges": {
     ".text": [
-     "0x800CD5F4",
+     "0x800CE240",
      "0x800CFA94"
     ],
     ".ctors": [
-     "0x803609EC",
+     "0x803609F0",
      "0x803609F4"
     ],
     ".data": [
      "0x80383998",
-     "0x80383A78"
+     "0x803839D0"
     ],
     ".sdata2": [
      "0x804CD6F8",
@@ -40003,6 +41680,59 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rF_8017F400/tu_80186FA4.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rF_8017F400/fn_80186FA4.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80186FA4",
+     "0x8018708C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rF_8017F400/tu_8018708C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 16,
+   "sources": [
+    "src/game/rF_8017F400/fn_8018732C.cpp",
+    "src/game/rF_8017F400/fn_8018EB3C.cpp",
+    "src/game/rF_8017F400/fn_8018ED90.cpp",
+    "src/game/rF_8017F400/fn_80191134.cpp"
+   ],
+   "asm_functions": [
+    "fn_8018708C",
+    "fn_8018732C",
+    "fn_801875CC",
+    "fn_8018E6B0",
+    "fn_8018F19C",
+    "fn_8018F3AC",
+    "fn_8018F4F4"
+   ],
+   "asm_bytes": 39472,
+   "asm_data": [],
+   "dead_stripped": [
+    "__dt__Q25tu_f16IGuardFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8018708C",
+     "0x801912E0"
+    ],
+    ".data": [
+     "0x803884A0",
+     "0x803885A0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rF_8017F400/tu_80192F48.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -41221,49 +42951,11 @@
    "cc": "GC/3.0a5.2",
    "functions": 15,
    "sources": [
-    "src/game/rF_8017F400/fn_801AD0D0.cpp"
-   ],
-   "asm_functions": [
-    "fn_801ADED4",
-    "fn_801AEB78",
-    "fn_801AEDC4",
-    "fn_801AF078",
-    "fn_801AF104",
-    "fn_801AF2A8",
-    "fn_801AFEB0"
-   ],
-   "asm_bytes": 7116,
-   "asm_data": [],
-   "dead_stripped": [
-    "@86",
-    "@90",
-    "@116",
-    "@162",
-    "@163",
-    "@166",
-    "@202",
-    "@223",
-    "fn_801AD11C__tu_inl",
-    "fn_801AD208__tu_inl",
-    "fn_801AD21C__tu_inl",
-    "fn_801AD304__tu_inl",
-    "fn_801AD3E4__tu_inl",
-    "fn_801AD400__tu_inl",
-    "fn_801AD418__tu_inl",
-    "fn_801AD428__tu_inl",
-    "fn_801AD434__tu_inl",
-    "fn_801AD46C__tu_inl",
-    "fn_801AD4A4__tu_inl",
-    "fn_801AD4DC__tu_inl",
-    "fn_801AD514__tu_inl",
-    "fn_801AD5A4__tu_inl",
-    "fn_801AD614__tu_inl",
-    "fn_801ADA54__tu_inl",
-    "fn_801ADB38__tu_inl",
-    "fn_801ADC34__tu_inl",
-    "fn_801ADD1C__tu_inl",
-    "fn_801ADD8C__tu_inl",
-    "fn_801ADE00__tu_inl"
+    "src/game/rF_8017F400/fn_801AD0D0.cpp",
+    "src/game/rF_8017F400/fn_801ADED4.cpp",
+    "src/game/rF_8017F400/fn_801AEB78.cpp",
+    "src/game/rF_8017F400/fn_801AF104.cpp",
+    "src/game/rF_8017F400/fn_801AF2A8.cpp"
    ],
    "ranges": {
     ".text": [
@@ -41272,7 +42964,7 @@
     ],
     ".sdata2": [
      "0x804CF100",
-     "0x804CF108"
+     "0x804CF1D8"
     ]
    },
    "status": "Matching"
@@ -44643,6 +46335,34 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rI_801DD7D4/tu_801E351C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 29,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_801E2E00.cpp",
+    "src/game/rI_801DD7D4/fn_801E41E4.cpp",
+    "src/game/rI_801DD7D4/fn_801E4D1C.cpp",
+    "src/game/rI_801DD7D4/fn_801E5448.cpp",
+    "src/game/rI_801DD7D4/fn_801E5640.cpp"
+   ],
+   "dead_stripped": [
+    "__dt__Q25tu_f017Gd<5RList,5LNode>Fv",
+    "__dt__Q25tu_f233Gd<Q25tu_f25RList,Q25tu_f25LNode>Fv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801E351C",
+     "0x801E6A88"
+    ],
+    ".sdata2": [
+     "0x804CF8F8",
+     "0x804CF908"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rI_801DD7D4/tu_801E6A88.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -44819,6 +46539,78 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rI_801DD7D4/tu_801E6D40.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 15,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_801E5448.cpp",
+    "src/game/rI_801DD7D4/fn_801E7024.cpp",
+    "src/game/rI_801DD7D4/fn_801E7218.cpp",
+    "src/game/rI_801DD7D4/fn_801E733C.cpp",
+    "src/game/rI_801DD7D4/fn_801E75B0.cpp"
+   ],
+   "asm_functions": [
+    "fn_801E6D40"
+   ],
+   "asm_bytes": 16,
+   "asm_data": [],
+   "dead_stripped": [
+    "fn_801E5558__tu_inl",
+    "fn_801E5880__tu_inl",
+    "fn_801E5890__tu_inl",
+    "fn_801E58A0__tu_inl",
+    "fn_801E5954__tu_inl",
+    "fn_801E6AE0__tu_inl",
+    "fn_801E6B64__tu_inl",
+    "fn_801E6BBC__tu_inl",
+    "fn_801E6BD8__tu_inl",
+    "fn_801E6C0C__tu_inl",
+    "fn_801E6C10__tu_inl",
+    "fn_801E6C44__tu_inl",
+    "fn_801E6C8C__tu_inl",
+    "fn_801E6CC0__tu_inl",
+    "fn_801E6D0C__tu_inl",
+    "tu_ord_fn_801E6DA0",
+    "fn_801E75B0__tu_inl",
+    "__dt__Q25tu_f433Gd<Q25tu_f45HList,Q25tu_f45HNode>Fv",
+    "__dt__Q25tu_f42HVFv",
+    "fn_801E769C__tu_inl",
+    "fn_801E8D60__tu_inl"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801E6D40",
+     "0x801E75B0"
+    ],
+    ".sdata2": [
+     "0x804CF910",
+     "0x804CF920"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rI_801DD7D4/tu_801E75B0.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_801E75B0.cpp"
+   ],
+   "dead_stripped": [
+    "__dt__Q25tu_f033Gd<Q25tu_f05HList,Q25tu_f05HNode>Fv",
+    "__dt__Q25tu_f02HVFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801E75B0",
+     "0x801E769C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rI_801DD7D4/tu_801E769C.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -44913,6 +46705,62 @@
     ".text": [
      "0x801E7BC0",
      "0x801E7C10"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rI_801DD7D4/tu_801E7C10.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 21,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_801E7024.cpp",
+    "src/game/rI_801DD7D4/fn_801E75B0.cpp",
+    "src/game/rI_801DD7D4/fn_801E9270.cpp",
+    "src/game/rI_801DD7D4/fn_801F8394.cpp"
+   ],
+   "asm_functions": [
+    "fn_801E7E1C",
+    "fn_801E82D4",
+    "fn_801E84FC",
+    "fn_801E8680",
+    "fn_801E8A84",
+    "fn_801E8E88",
+    "fn_801E941C"
+   ],
+   "asm_bytes": 5596,
+   "asm_data": [],
+   "dead_stripped": [
+    "fn_801F8394__tu_inl",
+    "tu_ord_fn_801E7C10",
+    "fn_801E7024__tu_inl",
+    "fn_801E70C4__tu_inl",
+    "fn_801E7114__tu_inl",
+    "fn_801E7164__tu_inl",
+    "fn_801E71B4__tu_inl",
+    "fn_801E7204__tu_inl",
+    "fn_801E7490__tu_inl",
+    "fn_801E7730__tu_inl",
+    "fn_801E7938__tu_inl",
+    "fn_801E7BC0__tu_inl",
+    "fn_801E75B0__tu_inl",
+    "__dt__Q25tu_f233Gd<Q25tu_f25HList,Q25tu_f25HNode>Fv",
+    "__dt__Q25tu_f22HVFv",
+    "fn_801E769C__tu_inl"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801E7C10",
+     "0x801E97E4"
+    ],
+    ".rodata": [
+     "0x8036EEE0",
+     "0x8036EF08"
+    ],
+    ".sdata2": [
+     "0x804CF930",
+     "0x804CF940"
     ]
    },
    "status": "Matching"
@@ -45409,6 +47257,96 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rI_801DD7D4/tu_801EBA94.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 84,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_801E4D1C.cpp",
+    "src/game/rI_801DD7D4/fn_801E9270.cpp",
+    "src/game/rI_801DD7D4/fn_801EC2BC.cpp",
+    "src/game/rI_801DD7D4/fn_801ECF94.cpp",
+    "src/game/rI_801DD7D4/fn_801EDC18.cpp",
+    "src/game/rI_801DD7D4/fn_801EFF40.cpp",
+    "src/game/rI_801DD7D4/fn_801EFF40b.cpp",
+    "src/game/rI_801DD7D4/fn_801F0178.cpp"
+   ],
+   "asm_functions": [
+    "fn_801EBA94",
+    "fn_801EBBC4",
+    "fn_801EBCF4",
+    "fn_801EBF00",
+    "fn_801EC414",
+    "fn_801EC928",
+    "fn_801ECE40",
+    "fn_801ED13C",
+    "fn_801ED290",
+    "fn_801ED8FC",
+    "fn_801EDC18",
+    "fn_801EE144",
+    "fn_801EE298",
+    "fn_801EE904",
+    "fn_801EEC20",
+    "fn_801EF14C",
+    "fn_801EF2A0",
+    "fn_801EF90C",
+    "fn_801EFC28"
+   ],
+   "asm_bytes": 13268,
+   "asm_data": [],
+   "dead_stripped": [
+    "fn_801E9270__tu_inl",
+    "fn_801E9348__tu_inl",
+    "fn_801E97E4__tu_inl",
+    "fn_801E9850__tu_inl",
+    "fn_801E9858__tu_inl",
+    "fn_801E9860__tu_inl",
+    "fn_801E9868__tu_inl",
+    "fn_801E98C0__tu_inl",
+    "fn_801E9AC4__tu_inl",
+    "fn_801E9B28__tu_inl",
+    "fn_801E9BE0__tu_inl",
+    "fn_801E9BF4__tu_inl",
+    "fn_801E9C08__tu_inl",
+    "fn_801E9C64__tu_inl",
+    "fn_801E9C7C__tu_inl",
+    "fn_801EA48C__tu_inl",
+    "fn_801EA49C__tu_inl",
+    "fn_801EA518__tu_inl",
+    "fn_801EA538__tu_inl",
+    "fn_801EAC6C__tu_inl",
+    "fn_801EB3DC__tu_inl",
+    "fn_801EB904__tu_inl",
+    "fn_801EB90C__tu_inl",
+    "fn_801EB914__tu_inl",
+    "fn_801EB968__tu_inl",
+    "fn_801EB9A8__tu_inl",
+    "fn_801EB9FC__tu_inl",
+    "fn_801EBA3C__tu_inl",
+    "__dt__Q25tu_f329Gd<Q25tu_f33RL2,Q25tu_f33LN2>Fv",
+    "fn_801FF9F0__tu_inl",
+    "@224",
+    "@1009",
+    "@1010",
+    "@1011"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801EBA94",
+     "0x801F15A4"
+    ],
+    ".data": [
+     "0x8038D0A0",
+     "0x8038D0D8"
+    ],
+    ".sdata2": [
+     "0x804CF9E0",
+     "0x804CF9E8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rI_801DD7D4/tu_801F15A4.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -45436,6 +47374,108 @@
     ".text": [
      "0x801F1688",
      "0x801F17C4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rI_801DD7D4/tu_801F17C4.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 183,
+   "sources": [
+    "src/game/auto/801F0000/fn_801F28F4.c",
+    "src/game/auto/801F0000/fn_801F3CE8.c",
+    "src/game/auto/801F0000/fn_801FBA8C.c",
+    "src/game/auto/801F0000/fn_801FBB34.c",
+    "src/game/auto/801F0000/fn_801FD518.c",
+    "src/game/auto/801F0000/fn_801FD690.c",
+    "src/game/auto/801F0000/fn_801FE520.cpp",
+    "src/game/rI_801DD7D4/fn_801E4D1C.cpp",
+    "src/game/rI_801DD7D4/fn_801ECF94.cpp",
+    "src/game/rI_801DD7D4/fn_801EDC18.cpp",
+    "src/game/rI_801DD7D4/fn_801EFF40b.cpp",
+    "src/game/rI_801DD7D4/fn_801F0178.cpp",
+    "src/game/rI_801DD7D4/fn_801F17C4.cpp",
+    "src/game/rI_801DD7D4/fn_801F1FB0.cpp",
+    "src/game/rI_801DD7D4/fn_801F2228.cpp",
+    "src/game/rI_801DD7D4/fn_801F28C0.cpp",
+    "src/game/rI_801DD7D4/fn_801F3A3C.cpp",
+    "src/game/rI_801DD7D4/fn_801F4148.cpp",
+    "src/game/rI_801DD7D4/fn_801F56C4.cpp",
+    "src/game/rI_801DD7D4/fn_801F5A44.cpp",
+    "src/game/rI_801DD7D4/fn_801F6490.cpp",
+    "src/game/rI_801DD7D4/fn_801F69A4.cpp",
+    "src/game/rI_801DD7D4/fn_801F7110.cpp",
+    "src/game/rI_801DD7D4/fn_801F7388.cpp",
+    "src/game/rI_801DD7D4/fn_801F7CCC.cpp",
+    "src/game/rI_801DD7D4/fn_801F8394.cpp",
+    "src/game/rI_801DD7D4/fn_801F9938.cpp",
+    "src/game/rI_801DD7D4/fn_801F99A0.cpp",
+    "src/game/rI_801DD7D4/fn_801FA508.cpp",
+    "src/game/rI_801DD7D4/fn_801FA670.cpp",
+    "src/game/rI_801DD7D4/fn_801FAD10.cpp",
+    "src/game/rI_801DD7D4/fn_801FB194.cpp",
+    "src/game/rI_801DD7D4/fn_801FC014.cpp",
+    "src/game/rI_801DD7D4/fn_801FDC38.cpp",
+    "src/game/rI_801DD7D4/fn_801FDE7C.cpp",
+    "src/game/rI_801DD7D4/fn_801FE504.cpp",
+    "src/game/rI_801DD7D4/fn_801FE5F8.cpp",
+    "src/game/rI_801DD7D4/fn_801FF6D4.cpp",
+    "src/game/rI_801DD7D4/fn_80200E50.cpp",
+    "src/game/rI_801DD7D4/fn_80224BCC.cpp"
+   ],
+   "asm_functions": [
+    "fn_801F19A0",
+    "fn_801F2228",
+    "fn_801F243C",
+    "fn_801F2954",
+    "fn_801F3D28",
+    "fn_801F43E0",
+    "fn_801F4850",
+    "fn_801F6C54",
+    "fn_801F8798",
+    "fn_801F9030",
+    "fn_801F977C",
+    "fn_801FA9BC",
+    "fn_801FB050",
+    "fn_801FB560",
+    "fn_801FC8BC",
+    "fn_801FCCEC",
+    "fn_801FCF7C",
+    "fn_801FD28C",
+    "fn_801FD718",
+    "fn_801FD894",
+    "fn_801FE108",
+    "fn_801FEA10",
+    "fn_801FEF10",
+    "fn_801FF064",
+    "fn_801FF9F0",
+    "fn_801FFCBC"
+   ],
+   "asm_bytes": 26260,
+   "asm_data": [],
+   "renames": {
+    "lbl_8038CB1C": "__vt__8HbWidget",
+    "lbl_8038C1C0": "__vt__9HbHelpBar"
+   },
+   "dead_stripped": [
+    "__vt__4HbRc",
+    "tu_ord_fn_801F17C4",
+    "__dt__Q26tu_f3531Gd<Q26tu_f353RL2,Q26tu_f353LN2>Fv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x801F17C4",
+     "0x802007A8"
+    ],
+    ".data": [
+     "0x8038D6D0",
+     "0x8038D714"
+    ],
+    ".sdata2": [
+     "0x804CFA08",
+     "0x804CFA24"
     ]
    },
    "status": "Matching"
@@ -46993,6 +49033,25 @@
     ".text": [
      "0x802236D8",
      "0x80223708"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rI_801DD7D4/tu_80223708.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rI_801DD7D4/fn_80223708.cpp"
+   ],
+   "dead_stripped": [
+    "__dt__Q25tu_f017Gd<5RList,5LNode>Fv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80223708",
+     "0x802237FC"
     ]
    },
    "status": "Matching"
@@ -50696,26 +52755,20 @@
    "name": "tu/game/rN_8025EEF0/tu_8027F9B0.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
-   "functions": 22,
+   "functions": 11,
    "sources": [
     "src/game/auto/80280000/fn_80280990.c",
     "src/game/rN_8025EEF0/fn_8027D46C.cpp",
-    "src/game/rN_8025EEF0/fn_8027F7DC.cpp",
     "src/game/rN_8025EEF0/fn_8027F9B0.cpp",
-    "src/game/rN_8025EEF0/fn_80280DF8.cpp",
-    "src/game/rN_8025EEF0/fn_80282720.cpp"
+    "src/game/rN_8025EEF0/fn_80280DF8.cpp"
    ],
    "asm_functions": [
     "fn_80280060",
     "fn_80280A00",
     "fn_80280B24",
-    "fn_80280CB4",
-    "fn_80280F1C",
-    "fn_802811E8",
-    "fn_802818FC",
-    "fn_80282848"
+    "fn_80280CB4"
    ],
-   "asm_bytes": 9416,
+   "asm_bytes": 3180,
    "asm_data": [],
    "dead_stripped": [
     "tu_ord_fn_8027F9B0",
@@ -50747,17 +52800,80 @@
     "fn_8027E85C__tu_inl",
     "fn_8027E870__tu_inl",
     "fn_8027F2A8__tu_inl",
-    "fn_8027F2FC__tu_inl",
-    "fn_8027F7DC__tu_inl"
+    "fn_8027F2FC__tu_inl"
    ],
    "ranges": {
     ".text": [
      "0x8027F9B0",
-     "0x802828B4"
+     "0x80280E5C"
     ],
     ".sdata2": [
      "0x804D07A0",
      "0x804D07B8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rN_8025EEF0/tu_80280E5C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rN_8025EEF0/fn_8027D46C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80280E5C",
+     "0x80280E68"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rN_8025EEF0/tu_80280E68.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rN_8025EEF0/fn_8027D46C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80280E68",
+     "0x80280EA4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rN_8025EEF0/tu_80280EA4.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rN_8025EEF0/fn_8027D46C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80280EA4",
+     "0x80280EE0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rN_8025EEF0/tu_80280EE0.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rN_8025EEF0/fn_8027D46C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80280EE0",
+     "0x80280F1C"
     ]
    },
    "status": "Matching"
@@ -50912,20 +53028,29 @@
     "src/game/rN_8025EEF0/fn_8027D46C.cpp",
     "src/game/rN_8025EEF0/fn_80280A00.cpp",
     "src/game/rN_8025EEF0/fn_8028893C.cpp",
+    "src/game/rN_8025EEF0/fn_80288A98.cpp",
     "src/game/rN_8025EEF0/fn_8028A070.cpp"
    ],
    "asm_functions": [
-    "fn_80288A98",
-    "fn_80289214",
-    "fn_8028A3F8",
-    "fn_8028A45C",
-    "fn_8028A4C0"
+    "fn_80289214"
    ],
-   "asm_bytes": 4852,
-   "asm_data": [],
+   "asm_bytes": 3676,
+   "asm_data": [
+    "lbl_804D0B20",
+    "lbl_804D0B2C",
+    "lbl_804D0B30",
+    "lbl_804D0B34",
+    "lbl_804D0B3C",
+    "lbl_804D0B40",
+    "lbl_804D0B44",
+    "lbl_804D0B48",
+    "lbl_804D0B4C",
+    "lbl_804D0B50",
+    "lbl_804D0B54",
+    "lbl_804D0B58"
+   ],
    "dead_stripped": [
-    "tu_ord_fn_80288E90",
-    "tu_ord_fn_8028905C"
+    "tu_lit_fn_80289214_4"
    ],
    "ranges": {
     ".text": [
@@ -50933,8 +53058,8 @@
      "0x8028A540"
     ],
     ".sdata2": [
-     "0x804D0AF8",
-     "0x804D0B20"
+     "0x804D0AE8",
+     "0x804D0B60"
     ]
    },
    "status": "Matching"

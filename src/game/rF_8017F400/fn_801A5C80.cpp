@@ -2,7 +2,11 @@
 #pragma auto_inline off
 #pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
+/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
+   other files' StringPool scaffolding in the link) */
+#pragma push
+#pragma force_active off
+void StringPool_801A5C80(const char** p) {
     p[0] = "%7d";
     p[1] = "%s%s %s%s";
     p[2] = "MD_TOMAP";
@@ -31,6 +35,7 @@ void StringPool(const char** p) {
     p[25] = "";
     p[26] = "E_JyokyoMap";
 }
+#pragma pop
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
 extern int fn_800625F0(void*, int*, int*, int*);

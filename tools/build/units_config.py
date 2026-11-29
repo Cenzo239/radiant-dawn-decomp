@@ -42,7 +42,8 @@ def unit_libs(Object, version: str) -> List[Dict[str, Any]]:
         done = u.get("status") == "Matching"
         if u["kind"] == "game":
             game_objs.append(Object(done, u["name"], mw_version=u.get("cc", "GC/3.0a5.2"),
-                                    cflags=gflags + u.get("extra_cflags", []), shift_jis=False))
+                                    cflags=gflags + u.get("extra_cflags", []), shift_jis=False,
+                                    drop_functions=u.get("drop_functions") or None))
         else:
             m = manifest[u["lib_source"]]
             flags = [f for f in m["flags"]] + u.get("extra_cflags", [])
