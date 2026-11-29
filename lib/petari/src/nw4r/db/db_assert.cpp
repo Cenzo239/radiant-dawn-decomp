@@ -108,5 +108,14 @@ namespace nw4r {
             PPCHalt();
         }
 
+        // FE10 (m29c): the DOL's .data keeps the "%s:%d Warning:" string of VWarning, which the
+        // original link dead-stripped (the pooled .data stays whole); the dead-strip model and
+        // MWLD drop the function again.
+        void VWarning(const char* file, int line, const char* fmt, va_list vlist) {
+            OSReport("%s:%d Warning:", file, line);
+            OSVReport(fmt, vlist);
+            OSReport("\n");
+        }
+
     };  // namespace db
 };  // namespace nw4r

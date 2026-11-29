@@ -5,7 +5,7 @@ ogws/src/MSL/e_asin.c	ok	1	.text:80291FB4-8029224C .sdata2:804D0C98-804D0D20
 ogws/src/MSL/e_atan2.c	ok	1	.text:8029224C-802924BC .sdata2:804D0D20-804D0D78	
 ogws/src/MSL/e_fmod.c	ok	1	.text:802924BC-802927EC .rodata:80374E00-80374E10	
 ogws/src/MSL/e_log10.c	ok	1	.text:80292AA0-80292BB4 .sbss:804CC140-804CC148 .sdata2:804D0DF8-804D0E28	
-ogws/src/MSL/e_pow.c	codegen	1		.rodata split edge 0x80374E20 lies inside symbol lbl_80374E10 (0x80374E10+0x30); fix its size in symbols.txt
+ogws/src/MSL/e_pow.c	ok	1	.text:80292BB4-802933FC .rodata:80374E10-80374E40 .sdata2:804D0E28-804D0F38	
 ogws/src/MSL/e_rem_pio2.c	ok	1	.text:802933FC-80293794 .rodata:80374E40-80374FC8 .sdata2:804D0F38-804D0F90	
 ogws/src/MSL/e_sqrt.c	ok	1	.text:80295AA8-80295CF0 .sdata2:804D1108-804D1110	
 ogws/src/MSL/k_cos.c	ok	1	.text:80293794-802938A4 .sdata2:804D0F90-804D0FD8	
@@ -35,6 +35,7 @@ ogws/src/RVLFaceLib/RFL_Model.c	extra-symbol	0		expected one .text section, foun
 ogws/src/egg/audio/eggAudioArcPlayerMgr.cpp	extra-symbol	0		expected one .text section, found 0
 ogws/src/egg/core/eggDvdFile.cpp	extra-symbol	0		expected one .text section, found 0
 ogws/src/homebuttonMiniLib/HBMAnmController.cpp	ok	3	.text:80345734-80345840 .data:803B3A58-803B3AA0	
+ogws/src/homebuttonMiniLib/HBMBase.cpp	ok	36	.text:80348A28-803508C4 .rodata:80378280-803785D4 .data:803B4080-803B4DB0 .bss:804C9F50-804C9F80	
 ogws/src/homebuttonMiniLib/HBMFrameController.cpp	ok	3	.text:8034558C-80345734 .rodata:80378228-80378230	
 ogws/src/homebuttonMiniLib/HBMGUIManager.cpp	ok	52	.text:80345840-80346CE8 .rodata:80378230-80378240 .data:803B3AA0-803B3D00 .bss:804C9DA0-804C9DA8	
 ogws/src/homebuttonMiniLib/HBMRemoteSpk.cpp	ok	15	.text:803477BC-80347FBC .data:803B3D00-803B3D30 .bss:804C9F40-804C9F48	
@@ -100,7 +101,7 @@ ogws/src/nw4r/snd/snd_SoundSystem.cpp	ok	6	.text:802B22CC-802B25E0 .ctors:80360A
 ogws/src/nw4r/snd/snd_SoundThread.cpp	ok	9	.text:802B25E0-802B2CD4 .bss:8044CCB8-8044D060 .sbss:804CC200-804CC208	
 ogws/src/nw4r/snd/snd_StrmChannel.cpp	ok	3	.text:802B2CD4-802B2EB0	
 ogws/src/nw4r/snd/snd_StrmFile.cpp	ok	9	.text:802B2EB0-802B3804	
-ogws/src/nw4r/snd/snd_StrmPlayer.cpp	codegen	48		.sdata2: cannot derive a single base (0x804d1350, 0x804d135c, 0x804d1360, 0x804d1374, 0x804d1378)
+ogws/src/nw4r/snd/snd_StrmPlayer.cpp	ok	45	.text:802B3804-802B601C .data:803941A0-80394218 .bss:8044D060-80451078 .sbss:804CC208-804CC210 .sdata2:804D1360-804D1388	
 ogws/src/nw4r/snd/snd_StrmSound.cpp	ok	16	.text:802B601C-802B67AC .ctors:80360A4C-80360A50 .data:80394218-80394250 .sbss:804CC210-804CC218 .sdata2:804D1388-804D1398	
 ogws/src/nw4r/snd/snd_StrmSoundHandle.cpp	ok	1	.text:802B67AC-802B67E4	
 ogws/src/nw4r/snd/snd_Task.cpp	ok	1	.text:802B67E4-802B6824	
@@ -146,7 +147,6 @@ ogws/src/revolution/DB/db.c	ok	5	.text:802F5770-802F5858 .data:8039E860-8039E878
 ogws/src/revolution/DSP/dsp.c	ok	8	.text:802F5858-802F5A94 .data:8039E878-8039E8F8 .sdata:804CACC8-804CACD0 .sbss:804CC410-804CC418	
 ogws/src/revolution/DSP/dsp_debug.c	ok	1	.text:802F5A94-802F5AE4	
 ogws/src/revolution/DSP/dsp_task.c	ok	5	.text:802F5AE4-802F6378 .data:8039E8F8-8039EA38 .sbss:804CC418-804CC430	
-ogws/src/revolution/DVD/dvd.c	ok	54	.text:802F6E18-802FB688 .data:8039EBA0-8039EE68 .bss:8049B840-804A0410 .sdata:804CACE0-804CACF8 .sbss:804CC450-804CC4D8	
 ogws/src/revolution/DVD/dvdFatal.c	ok	4	.text:802FBCD8-802FBE14 .rodata:80377F50-80377F70 .data:8039EE98-8039F348 .sbss:804CC4E0-804CC4E8 .sdata2:804D1538-804D1540	
 ogws/src/revolution/DVD/dvd_broadway.c	ok	23	.text:802FBE14-802FD800 .data:8039F348-8039FF40 .bss:804A0620-804A0740 .sdata:804CACF8-804CAD08 .sbss:804CC4E8-804CC510	
 ogws/src/revolution/DVD/dvderror.c	ok	6	.text:802FB8E0-802FBBE8 .data:8039EE68-8039EE98 .bss:804A0440-804A0620 .sbss:804CC4D8-804CC4E0	
@@ -155,7 +155,7 @@ ogws/src/revolution/DVD/dvdqueue.c	ok	6	.text:802FB688-802FB8E0 .bss:804A0410-80
 ogws/src/revolution/EUART/euart.c	ok	3	.text:802FD800-802FDB70 .sbss:804CC510-804CC520	
 ogws/src/revolution/EXI/EXICommon.c	ok	1	.text:802FF864-802FF9F0 .sdata2:804D1540-804D1548	
 ogws/src/revolution/EXI/EXIUart.c	ok	2	.text:802FF530-802FF864 .sbss:804CC528-804CC538	
-ogws/src/revolution/FS/fs.c	codegen	25		.data range 0x8039FF88-0x8039FFA9 is not 4-aligned (dtk cannot split there)
+ogws/src/revolution/FS/fs.c	ok	25	.text:802FF9F0-80300E0C .data:8039FF88-8039FFC0 .sdata:804CAD10-804CAD20 .sbss:804CC538-804CC550	
 ogws/src/revolution/GX/GXAttr.c	ok	12	.text:80302B80-80303880 .data:803A0230-803A03F8 .sdata:804CAD28-804CAD38	
 ogws/src/revolution/GX/GXDisplayList.c	ok	3	.text:803079FC-80307BCC .bss:804A0F08-804A1608	
 ogws/src/revolution/GX/GXLight.c	ok	12	.text:803051B0-8030585C .data:803A04E8-803A0508 .sdata2:804D1580-804D15B8	
@@ -174,7 +174,7 @@ ogws/src/revolution/MTX/quat.c	ok	2	.text:803135A8-80313910 .rodata:80377F70-803
 ogws/src/revolution/MTX/vec.c	codegen	6		function PSVECScale at 0x803134A8 breaks contiguity (expected 0x80313484)
 ogws/src/revolution/NAND/NANDCheck.c	ok	2	.text:80316424-803165E8 .data:803A1600-803A16B0 .sdata:804CAE38-804CAE48	
 ogws/src/revolution/NAND/NANDCore.c	ok	25	.text:80314E20-80316424 .rodata:80377F80-803780C0 .data:803A14E0-803A1600 .bss:804A7020-804A7060 .sdata:804CAE08-804CAE38 .sbss:804CC628-804CC630	
-ogws/src/revolution/NAND/NANDOpenClose.c	extra-symbol	12		.data range 0x803A14A0-0x803A14CF is not 4-aligned (dtk cannot split there)
+ogws/src/revolution/NAND/NANDOpenClose.c	ok	12	.text:80314484-80314E20 .data:803A14A0-803A14E0 .sdata:804CAE00-804CAE08 .sbss:804CC620-804CC628	
 ogws/src/revolution/NAND/nand.c	ok	20	.text:80313910-80314484	
 ogws/src/revolution/NWC24/NWC24Ipc.c	ok	1	.text:80322234-80322250 .sbss:804CC754-804CC758	
 ogws/src/revolution/NdevExi2AD/DebuggerDriver.c	ok	9	.text:8029B430-8029B764 .sdata:804CABA8-804CABB0 .sbss:804CC158-804CC170	
@@ -186,18 +186,17 @@ ogws/src/revolution/OS/OSArena.c	ok	13	.text:8031831C-803183B0 .sdata:804CAE78-8
 ogws/src/revolution/OS/OSAudioSystem.c	ok	3	.text:803183B0-80318864 .data:803A1AB0-803A1B30	
 ogws/src/revolution/OS/OSCache.c	ok	18	.text:80318864-80318E5C .data:803A1B30-803A1D68	
 ogws/src/revolution/OS/OSContext.c	ok	15	.text:80318E5C-803196E4 .data:803A1D68-803A1F48	
-ogws/src/revolution/OS/OSExec.c	ok	12	.text:80319E18-8031B148 .data:803A2268-803A2298 .bss:804A7140-804B2E40 .sdata:804CAE88-804CAE98 .sbss:804CC690-804CC6B0 .sdata2:804D1700-804D1708	
+ogws/src/revolution/OS/OSExec.c	ok	12	.text:80319E18-8031B148 .data:803A2268-803A2298 .bss:804A7140-804B78A0 .sdata:804CAE88-804CAE98 .sbss:804CC690-804CC6B0 .sdata2:804D1700-804D1708	
 ogws/src/revolution/OS/OSFatal.c	ok	4	.text:8031B148-8031BD6C .bss:804B78A0-804B7B74 .sdata:804CAE98-804CAEA0 .sdata2:804D1708-804D1748	
 ogws/src/revolution/OS/OSFont.c	ok	9	.text:8031BD6C-8031CA88 .data:803A2298-803A2DA8 .sdata:804CAEA0-804CAEA8 .sbss:804CC6B0-804CC6C0 .sdata2:804D1748-804D1750	
-ogws/src/revolution/OS/OSIdle.c	ok	1	.text:803208BC-80320954 .bss:804B82B8-804B85D0	
 ogws/src/revolution/OS/OSInterrupt.c	ok	11	.text:8031CA88-8031D20C .data:803A2DA8-803A2DD8 .sbss:804CC6C0-804CC6D8	
 ogws/src/revolution/OS/OSIpc.c	ok	3	.text:80320D40-80320D68 .sdata:804CAEB0-804CAEB8 .sbss:804CC700-804CC708	
 ogws/src/revolution/OS/OSLink.c	ok	1	.text:8031D20C-8031D224	
 ogws/src/revolution/OS/OSMemory.c	ok	17	.text:8031D4F8-8031DD0C .data:803A2DD8-803A2DE8	
 ogws/src/revolution/OS/OSMessage.c	ok	4	.text:8031D224-8031D4F8	
 ogws/src/revolution/OS/OSMutex.c	ok	5	.text:8031DD0C-8031E010	
-ogws/src/revolution/OS/OSNet.c	data-base	8		.data: cannot derive a single base (0x803aee10, 0x803aee9c, 0x803aeee4, 0x803aeefc)
-ogws/src/revolution/OS/OSPlayRecord.c	ok	4	.text:803213B8-80321AB0 .data:803AEDA0-803AEDE8 .bss:804B86A0-804B8720 .sdata:804CAEB8-804CAEC0 .sbss:804CC730-804CC750	
+ogws/src/revolution/OS/OSNet.c	data-base	8		.data: cannot derive a single base (0x803aee10, 0x803aee28, 0x803aee70, 0x803aee88)
+ogws/src/revolution/OS/OSPlayRecord.c	ok	4	.text:803213B8-80321AB0 .data:803AEDA0-803AEDE8 .bss:804B86A0-804B8898 .sdata:804CAEB8-804CAEC0 .sbss:804CC730-804CC750	
 ogws/src/revolution/OS/OSReset.c	ok	11	.text:8031E084-8031E7D0 .data:803A2DE8-803A2E98 .sbss:804CC6E0-804CC6F0	
 ogws/src/revolution/OS/OSRtc.c	ok	11	.text:8031E7D0-8031F2B4 .bss:804B7B80-804B7BD8	
 ogws/src/revolution/OS/OSStateFlags.c	ok	2	.text:80321AB0-80321CBC .data:803AEDE8-803AEE10 .bss:804B88A0-804B88C0	
@@ -207,7 +206,6 @@ ogws/src/revolution/OS/OSThread.c	codegen	23		function OSIsThreadTerminated at 0
 ogws/src/revolution/OS/OSTime.c	ok	4	.text:80320A2C-80320B08	
 ogws/src/revolution/OS/OSUtf.c	ok	4	.text:80320B08-80320D40 .data:803A2E98-803AECD8	
 ogws/src/revolution/OS/__ppc_eabi_init.c	ok	3	.text:80322540-803225F4 .init:800063C8-80006420	
-ogws/src/revolution/PAD/Pad.c	ok	1	.text:80323E30-80323E8C .sbss:804CC770-804CC774	
 ogws/src/revolution/SC/scapi.c	ok	17	.text:803257F0-80325C5C	
 ogws/src/revolution/SC/scsystem.c	ok	22	.text:80323E8C-803257F0 .rodata:803780C0-80378118 .data:803AEFF0-803AF1C0 .bss:804B8A00-804C0BA0 .sdata:804CAEE8-804CAFE8 .sbss:804CC798-804CC7B0	
 ogws/src/revolution/SI/SISamplingRate.c	ok	2	.text:80327D34-80327E14 .data:803AF2F8-803AF390 .sbss:804CC7C8-804CC7D0	
@@ -219,7 +217,7 @@ ogws/src/revolution/VI/vi.c	codegen	1		lbl_804CC994 (0x804CC994) is referenced f
 ogws/src/revolution/WENC/wenc.c	ok	1	.text:80333854-80333B2C .rodata:803781A8-803781E8 .sdata2:804D17F0-804D17F8	
 ogws/src/revolution/WPAD/WPAD.c	ok	63	.text:80333B2C-8033B0D4 .rodata:803781E8-80378228 .data:803B0ED8-803B11C0 .bss:804C4820-804C7F00 .sdata:804CB058-804CB068 .sbss:804CC9E8-804CCA18 .sdata2:804D17F8-804D1800	
 ogws/src/revolution/WPAD/debug_msg.c	ok	1	.text:80340C30-80340C80	
-ogws/src/revolution/WUD/WUD.c	codegen	64		.data: cannot derive a single base (0x803b2948, 0x803b2a44, 0x803b2b20, 0x803b2b54, 0x803b2b6c, 0x803b2b88, 0x803b2ca8, 0x803b2f04, 0x803b3080)
+ogws/src/revolution/WUD/WUD.c	ok	64	.text:80340C80-80344FF0 .data:803B2948-803B37B0 .bss:804C7FC0-804C9DA0 .sdata:804CB068-804CB070 .sbss:804CCA38-804CCA54 .sdata2:804D1828-804D1830	
 ogws/src/revolution/WUD/WUDHidHost.c	ok	5	.text:80344FF0-8034553C .data:803B37B0-803B3A30	
 ogws/src/revolution/WUD/debug_msg.c	ok	1	.text:8034553C-8034558C	
 ogws/src/runtime/__mem.c	ok	1	.text:8028BCD4-8028BCF0 .init:80004000-80004134	
@@ -331,7 +329,7 @@ petari/src/RVL_SDK/os/OSExec.c	codegen	11		function __OSLaunchMenu at 0x8031A504
 petari/src/RVL_SDK/os/OSLaunch.c	codegen	2		function __OSRelaunchTitle size 0x200, DOL has 0x14C
 petari/src/RVL_SDK/os/OSReboot.c	ok	1	.text:8031E010-8031E070	
 petari/src/RVL_SDK/os/OSRtc.c	codegen	9		function UnlockSram at 0x8031EB58 breaks contiguity (expected 0x8031EB08)
-petari/src/RVL_SDK/os/OSThread.c	duplicate	25		overlaps another library source that places
+petari/src/RVL_SDK/os/OSThread.c	ok	25	.text:8031F404-80320A2C .bss:804B7BD8-804B85D0 .sdata:804CAEA8-804CAEB0 .sbss:804CC6F0-804CC700	
 petari/src/RVL_SDK/os/__ppc_eabi_init.c	duplicate	3		overlaps another library source that places
 petari/src/RVL_SDK/sc/scapi_prdinfo.c	ok	2	.text:80325C5C-80325E4C .data:803AF1C0-803AF208 .sdata:804CAFE8-804CAFF0	
 petari/src/RVL_SDK/thp/THPAudio.c	ok	1	.text:8032D644-8032DAD8	
@@ -339,7 +337,7 @@ petari/src/RVL_SDK/thp/THPDec.c	ok	16	.text:8032A274-8032D644 .rodata:80378118-8
 petari/src/RVL_SDK/vi/i2c.c	ok	3	.text:80331794-803321B0 .sdata:804CB038-804CB040 .sbss:804CC9C8-804CC9D0	
 petari/src/RVL_SDK/vi/vi3in1.c	codegen	13		.sdata: cannot derive a single base (0x804cb03c, 0x804cb041, 0x804cb04c)
 petari/src/RVL_SDK/wpad/WPADEncrypt.c	ok	3	.text:8033FB88-80340C30 .data:803B1620-803B2948 .sbss:804CCA30-804CCA38	
-petari/src/nw4r/db/db_assert.cpp	other	4		.data range 0x80393B48-0x80393BB5 is not 4-aligned (dtk cannot split there)
+petari/src/nw4r/db/db_assert.cpp	ok	4	.text:8029BFC4-8029C2A0 .data:80393B48-80393BC8 .sdata:804CABB0-804CABB8 .sbss:804CC170-804CC178	
 petari/src/nw4r/db/db_console.cpp	ok	2	.text:8029BEF0-8029BFC4	
 wii-ipl/libs/EGG/src/core/eggHeap.cpp	stripped	8		function alloc__Q23EGG4HeapFUliPQ23EGG4Heap not in symbols.txt
 wii-ipl/libs/MSL/src/MSL_Common/alloc.c	extab	4		extabindex entry 0x80006690 for fn_8028CA60 is not emitted by the object (exception table)
@@ -396,7 +394,7 @@ wii-ipl/libs/RVL_SDK/src/ax/AXAux.c	duplicate	22		overlaps another library sourc
 wii-ipl/libs/RVL_SDK/src/ax/AXOut.c	codegen	12		function __AXOutAiCallback size 0xB0, DOL has 0xA4
 wii-ipl/libs/RVL_SDK/src/axfx/AXFXChorusExp.c	ok	7	.text:802C1E50-802C2954 .sdata2:804D14B0-804D14E0	
 wii-ipl/libs/RVL_SDK/src/axfx/AXFXReverbHiExp.c	codegen	10		function AXFXReverbHiExpCallback size 0x51C, DOL has 0x518
-wii-ipl/libs/RVL_SDK/src/bte/bd.c	extra-symbol	2		.sbss2 range 0x804D1850-0x804D1856 is not 4-aligned (dtk cannot split there)
+wii-ipl/libs/RVL_SDK/src/bte/bd.c	ok	2	.text:802C6AB0-802C6B84 .sbss2:804D1850-804D1858	
 wii-ipl/libs/RVL_SDK/src/bte/bta_dm_act.c	duplicate	56		overlaps another library source that places
 wii-ipl/libs/RVL_SDK/src/bte/bta_dm_api.c	duplicate	11		overlaps another library source that places
 wii-ipl/libs/RVL_SDK/src/bte/bta_hh_api.c	duplicate	8		overlaps another library source that places
@@ -461,7 +459,7 @@ wii-ipl/libs/RVL_SDK/src/mtx/mtx.c	ok	19	.text:80312318-80312DB4 .sdata:804CADF8
 wii-ipl/libs/RVL_SDK/src/nand/NANDCore.c	codegen	24		function nandConvertErrorCode size 0x160, DOL has 0xD0
 wii-ipl/libs/RVL_SDK/src/os/OSNandbootInfo.c	ok	2	.text:80322250-80322540 .data:803AEF78-803AEF98	
 wii-ipl/libs/RVL_SDK/src/os/OSSemaphore.c	ok	2	.text:8031F2B4-8031F384	
-wii-ipl/libs/RVL_SDK/src/pad/Pad.c	duplicate	17		overlaps another library source that places
+wii-ipl/libs/RVL_SDK/src/pad/Pad.c	ok	17	.text:803225F4-80323E8C .data:803AEF98-803AEFF0 .bss:804B8980-804B8A00 .sdata:804CAEC8-804CAEE8 .sbss:804CC768-804CC798	
 wii-ipl/libs/RVL_SDK/src/sc/scsystem.c	codegen	22		.data: cannot derive a single base (0x803aefc8, 0x803aefe0)
 wii-ipl/libs/RVL_SDK/src/si/SIBios.c	ok	20	.text:803267B4-80327D34 .data:803AF288-803AF2F8 .bss:804C0BA0-804C0DC0 .sdata:804CAFF0-804CAFF8 .sbss:804CC7B8-804CC7C8	
 wii-ipl/libs/RVL_SDK/src/tpl/TPL.c	ok	3	.text:8032DAD8-8032DCEC .data:803AFE78-803AFEA8 .sdata:804CB000-804CB008 .sdata2:804D17E8-804D17F0	
@@ -496,7 +494,7 @@ wiiplay/src/revolution/WPAD/WPADHIDParser.c	ok	22	.text:8033B0D4-8033FB88 .data:
 xd/libs/dolphin/src/seq/seq.c	ok	11	.text:80325E4C-803267B4 .data:803AF208-803AF288 .sbss:804CC7B0-804CC7B8 .sdata2:804D1750-804D1778	
 xd/libs/dolphin/src/syn/syn.c	ok	7	.text:80327E14-8032829C .bss:804C0DC0-804C4540 .sbss:804CC7D0-804CC7E0	
 xd/libs/dolphin/src/syn/synctrl.c	ok	7	.text:8032829C-80328E24 .data:803AF390-803AF5B0 .sdata2:804D1778-804D1788	
-xd/libs/dolphin/src/syn/synenv.c	data-base	4		.sdata2: cannot derive a single base (0x804d1780, 0x804d1784, 0x804d1788, 0x804d1794)
+xd/libs/dolphin/src/syn/synenv.c	ok	4	.text:80328E24-803295F8 .sdata2:804D1788-804D17A8	
 xd/libs/dolphin/src/syn/synlfo.c	ok	2	.text:803295F8-80329758 .data:803AF5B0-803AF6B0 .sdata2:804D17A8-804D17B0	
 xd/libs/dolphin/src/syn/synmix.c	ok	5	.text:80329758-803298F8 .data:803AF6B0-803AFA40	
 xd/libs/dolphin/src/syn/synpitch.c	ok	4	.text:803298F8-80329B7C .data:803AFA40-803AFE30 .sdata2:804D17B0-804D17C8	

@@ -6,6 +6,17 @@
 
 #include "__syn.h"
 
+/* FE10 (m29c): .sdata2 pool order. MWCC creates a function's float literals in source order when it
+ * parses it; the DOL pool (0x804D1788) is 2.0, 65536*1200.0f, 1000.0f, 65535*1200.0f, then the
+ * conversion constant. This function, parsed first, creates them in that order; nothing references it
+ * (the dead-strip model and MWLD drop it, the constants are shared with __SYNGetEnvelopeTime). */
+void __SYNPoolOrder(f32* out, f64* dout) {
+    dout[0] = 2.0;
+    out[0] = 65536 * 1200;
+    out[1] = 1000.0f;
+    out[2] = 65535 * 1200;
+}
+
 static s32 __SYNGetEnvelopeTime(s32 scale, s32 mod, u8 key) { // FE10: no out-of-line copy
     s32 time; // the local keeps both float-to-int conversions on one stack temp
 

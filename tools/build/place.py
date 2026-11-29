@@ -248,6 +248,11 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
                 hi = mid - 1
         return best
     refs = {k: set() for k in spans}
+    # a section-relative reference ("...bss.0", "...data.0", a section symbol) makes MWLD keep
+    # the object's whole section: every symbol of it stays, referenced or not (tested with
+    # GC/3.0a5.2's mwldeppc: a function using a pooled "...bss.0" base kept all unreferenced
+    # .bss statics of its object; without such a reference they are stripped)
+    secrefs = {}
     for si, rl in relocs.items():
         if si not in alloc:
             continue
@@ -257,6 +262,8 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
             if tk is None:
                 continue
             if syms[tk]["type"] not in (1, 2) and syms[tk]["shndx"] in alloc:   # section-relative
+                if src is not None and syms[tk]["shndx"] in per:
+                    secrefs.setdefault(src, set()).add(syms[tk]["shndx"])
                 tk = sym_at(syms[tk]["shndx"], syms[tk]["value"] + addend)
             tk = owner.get(tk, tk)
             if src is not None and tk is not None:
@@ -462,23 +469,69 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
                  and syms[k].get("bind", 1) != 2}
     roots |= kept_data
     keep = set()
+    # a data object is a root by its DOL name only when it is global: MWLD strips an unreferenced
+    # local (static) object even when a symbol map gives it a DOL label (unit 0x8024CF54, s9:
+    # the static sGroups, mapped to lbl_8042E894 and used only by asm functions, was dropped by
+    # the real link and moved the rest of .bss by -0x190)
     todo = [k for k in spans if k in roots or (in_dol(syms[k]["name"]) is not None and k not in elsewhere
-                                                and secs[spans[k][0]]["name"] != ".text") or spans[k][0] in whole]
+                                                and secs[spans[k][0]]["name"] != ".text"
+                                                and syms[k].get("bind", 1) != 0) or spans[k][0] in whole]
 
     def weak_elsewhere(k):
         return k in elsewhere
-    while todo:
-        k = todo.pop()
-        if k in keep:
-            continue
-        keep.add(k)
-        todo += [t for t in refs.get(k, ()) if t in spans and t not in keep and not weak_elsewhere(t)]
+    # A section kept whole by a section-relative reference keeps every byte, and its non-weak symbols
+    # stay live. A weak data object of it that nothing live references keeps only its bytes: MWLD does
+    # not apply its relocations nor keep what it references when its DOL copy lies elsewhere, when it
+    # references a weak function the DOL lacks, or when only such passive objects reference it
+    # (HBMBase: the gui::Interface vtable and RTTI are zero in the DOL and ~Interface is stripped);
+    # otherwise (HBMBase's gui::EventHandler vtable) it is live.
+    whole_secs = set()
+    passive_only = set()
+
+    def closure(todo):
+        while todo:
+            k = todo.pop()
+            if k in keep:
+                continue
+            keep.add(k)
+            todo += [t for t in refs.get(k, ()) if t in spans and t not in keep and not weak_elsewhere(t)]
+            for si_ in secrefs.get(k, ()):
+                if si_ not in whole_secs:
+                    whole_secs.add(si_)
+                    todo += [t for t in per[si_] if t not in keep and not weak_elsewhere(t)
+                             and (syms[t].get("bind", 1) != 2 or secs[si_]["name"] == ".text")]
+    closure(todo)
+    while True:
+        w = [t for si_ in whole_secs for t in per[si_] if t not in keep and t not in passive_only]
+        if not w:
+            break
+        referrers = {}
+        for r, ts in refs.items():
+            for t in ts:
+                referrers.setdefault(t, set()).add(r)
+        changed = True
+        while changed:
+            changed = False
+            for t in w:
+                if t in passive_only:
+                    continue
+                rs = referrers.get(t, set()) - {t}
+                if weak_elsewhere(t) or any(syms[r]["type"] == 2 and syms[r].get("bind", 1) == 2 and r in spans
+                                            and secs[spans[r][0]]["name"] == ".text" and in_dol(syms[r]["name"]) is None
+                                            for r in refs.get(t, ())) or (rs and rs <= passive_only):
+                    passive_only.add(t)
+                    changed = True
+        live = [t for t in w if t not in passive_only]
+        if not live:
+            break
+        closure(live)
+    keep |= passive_only
     dropped = [syms[k]["name"] for k in spans if k not in keep]
     import os as _o
     if _o.environ.get('PLDBG'):
         for k in spans:
             if 'PaneBase' in syms[k]['name']: print('DBG',syms[k]['name'],k in keep,k in elsewhere,'fa',fa.get(k,0),'dol',in_dol(syms[k]['name']),k in roots,[syms[r]['name'] for r,v in refs.items() if k in v and r in keep],file=sys.stderr)
-    if not dropped:
+    if not dropped and not passive_only:
         return (secs, syms, relocs, aligns, {syms[k]["name"] for k in kept_data}, matched), []
     # new offsets
     remap = {}     # si -> list of (old_start, old_end, new_start)
@@ -542,6 +595,8 @@ def strip_object(obj, in_dol, keep_data=(), natural=False, extra_else=()):
         lst = []
         for off, rtype, tname, addend, tsym in rl:
             tk = sid.get(id(tsym))
+            if si in alloc and passive_only and sym_at(si, off) in passive_only:
+                continue    # relocations of a passive object (see above) are not applied
             if si in remap:
                 no = new_off(si, off, True)   # a relocation of a dropped span is dropped with it
                 if no is None:

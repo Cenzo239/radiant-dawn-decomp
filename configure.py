@@ -289,6 +289,9 @@ def MatchingFor(*versions):
 
 config.warn_missing_config = True
 config.warn_missing_source = False
+import json  # noqa: E402
+
+_ICE = json.loads((Path(__file__).parent / "lib" / "manifest.json").read_text())["wii-ipl/libs/Runtime/src/__init_cpp_exceptions.cpp"]
 config.libs = [
     {
         "lib": "Runtime.PPCEABI.H",
@@ -297,7 +300,12 @@ config.libs = [
         "progress_category": "sdk",  # str | List[str]
         "objects": [
             
-            Object(NonMatching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp"),
+            # linked from the verified wii-ipl source (lib/verified.json), with its
+            # lib/manifest.json flags as tools/lib/check_lib.py checked it; the split keeps
+            # the .ctors$10/.dtors$10/.dtors$15 renames and owns fragmentID (.sdata)
+            Object(Matching, "Runtime.PPCEABI.H/__init_cpp_exceptions.cpp",
+                   source="lib/wii-ipl/libs/Runtime/src/__init_cpp_exceptions.cpp", src_dir=".",
+                   mw_version=_ICE["cc"], cflags=_ICE["flags"], shift_jis=False),
         ],
     },
 ]

@@ -309,8 +309,12 @@ def lib_unit(key, lib_map, manifest):
     # one name in several objects (Callback, OnShutdown) would clash)
     glob = {s["name"] for s in syms if s["shndx"] and s["shndx"] < 0xFF00 and s.get("bind", 1) != 0}
     renames = {}
+    # a DOL symbol that the object defines under its own name keeps that name: a label the
+    # object puts at the same address (asm `entry __RAS_OSDisableInterrupts_begin`,
+    # `_savegpr_14`) must not rename the function (objdiff then finds no function of that name)
+    own = {old for new, old in names.items() if new == old}
     for new, old in names.items():   # functions first: a label at a function's address
-        if new != old and new in glob and old not in renames:   # (__RAS_..._begin) keeps the function name
+        if new != old and new in glob and old not in renames and old not in own:
             renames[old] = new
     for b_, t_ in sorted(ext_rn.items()):
         renames.setdefault(b_, t_)

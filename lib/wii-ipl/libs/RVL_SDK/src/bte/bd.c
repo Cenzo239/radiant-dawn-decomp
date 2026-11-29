@@ -1,3 +1,7 @@
+/* FE10 (m29c): bd_addr_null is the last object of .sbss2; the DOL pads it to 8 bytes up to the
+ * section end (symbols.txt size 0x8), but a dtk split must end 4-aligned, so it is defined below
+ * with the padding (as u8[8]; the header's BD_ADDR declaration is renamed away here). */
+#define bd_addr_null bd_addr_null_hdr
 #include "bd.h"
 
 /* Original source:
@@ -26,9 +30,10 @@
 /* Includes changes by muff1n1634 and for this repository (KoopTheKoopa) */
 
 #include "bt_types.h"
+#undef bd_addr_null
 
 BD_ADDR const bd_addr_any = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
-BD_ADDR const bd_addr_null = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
+UINT8 const bd_addr_null[BD_ADDR_LEN + 2] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
 void bdcpy(BD_ADDR a, BD_ADDR const b)
 {

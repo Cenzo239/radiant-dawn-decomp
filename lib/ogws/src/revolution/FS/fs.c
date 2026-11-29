@@ -6,6 +6,10 @@
 
 #define FS_HEAP_SIZE 0x1500
 
+// FE10 (m29c): fs.c's only .data object; the DOL pads it with zeros up to the next object
+// (0x8039FFC0), and a dtk split must end 4-aligned, so the string carries that padding.
+static char sNoArenaMsg[0x38] = "APP ERROR: Not enough IPC arena\n";
+
 // Longest name obtainable from ReadDir ioctl
 #define FS_DIR_NAME_MAX (12 + 1)
 
@@ -163,7 +167,7 @@ s32 ISFS_OpenLib(void) {
     __devfs = (char*)ROUND_UP_PTR(lo, 32);
 
     if (firstFl && __devfs + FS_MAX_PATH > (char*)hi) {
-        OSReport("APP ERROR: Not enough IPC arena\n");
+        OSReport(sNoArenaMsg);
         ret = IPC_RESULT_ALLOC_FAILED;
         goto end;
     }
@@ -179,7 +183,7 @@ s32 ISFS_OpenLib(void) {
     base = (u8*)__devfs;
 
     if (firstFl && base + FS_MAX_PATH + FS_HEAP_SIZE > (u8*)hi) {
-        OSReport("APP ERROR: Not enough IPC arena\n");
+        OSReport(sNoArenaMsg);
         ret = IPC_RESULT_ALLOC_FAILED;
         goto end;
     }

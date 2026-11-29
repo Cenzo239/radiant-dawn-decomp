@@ -31,6 +31,17 @@ inline TDerived DynamicCastNullable(TBase* pPtr) {
 
 } // namespace
 
+// FE10 (m29c): .sdata2 pool order. MWCC creates a function's float literals and then its int-to-float
+// conversion constants when it generates the function; the DOL pool (0x804D1360) is 0.0f, the signed
+// and the unsigned conversion constant, then 1.0f, 127.0f, 63.0f (InitParam, UpdateVoiceParams). A
+// function generated before InitParam that uses exactly 0.0f and the two conversions gives that order;
+// nothing references it, so the dead-strip model and MWLD drop it (its constants are shared).
+void StrmPlayer_PoolOrder(f32* pOut, int s, u32 u) {
+    pOut[0] = 0.0f;
+    pOut[1] = s;
+    pOut[2] = u;
+}
+
 StrmPlayer::StrmPlayer()
     : mSetupFlag(false), mActiveFlag(false), mFileStream(NULL) {
 

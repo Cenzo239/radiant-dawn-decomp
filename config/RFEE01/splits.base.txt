@@ -18,3 +18,4 @@ Runtime.PPCEABI.H/__init_cpp_exceptions.cpp:
 	.ctors      start:0x803609A0 end:0x803609A4 rename:.ctors$10
 	.dtors      start:0x80360A80 end:0x80360A84 rename:.dtors$10
 	.dtors      start:0x80360A84 end:0x80360A88 rename:.dtors$15
+	.sdata      start:0x804CAB80 end:0x804CAB88

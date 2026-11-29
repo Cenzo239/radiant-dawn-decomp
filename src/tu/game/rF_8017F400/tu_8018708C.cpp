@@ -8608,7 +8608,7 @@ asm void fn_8018ED90(void) {
     opword 0x3FA08038 /* 8018EFF4  lis r29, lbl_80380F00@ha */
     opword 0x3BBD0F00 /* 8018EFF8  addi r29, r29, lbl_80380F00@l */
     opword 0x93A10008 /* 8018EFFC  stw r29, 0x8(r1) */
-    opword 0x4818DA89 /* 8018F000  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x4818DA89 /* 8018F000  bl OSDisableInterrupts */
     opword 0x9061000C /* 8018F004  stw r3, 0xc(r1) */
     opword 0x480B0BED /* 8018F008  bl fn_8023FBF4 */
     opword 0x7C7A1B78 /* 8018F00C  mr r26, r3 */

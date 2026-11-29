@@ -417,6 +417,17 @@ HomeButton::HomeButton(const HBMDataInfo* pDataInfo)
     OSInitMutex(&sMutex);
 }
 
+// FE10 (m29c): the DOL has the weak ArcResourceAccessor destructor right after the constructor
+// (0x80348F08): the original defined ~HomeButton here (FE10's link dead-stripped it, nothing calls
+// HBMDelete) and its non-virtual destructor call emitted that copy, which the ArcResourceAccessor
+// vtable then bound to. Body reduced to that call.
+#pragma push
+#pragma dont_inline on
+HomeButton::~HomeButton() {
+    mpResAccessor->nw4r::lyt::ArcResourceAccessor::~ArcResourceAccessor();
+}
+#pragma pop
+
 void HomeButton::create() {
     int i;
     char anmNameBuf[64];

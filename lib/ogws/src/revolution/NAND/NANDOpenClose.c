@@ -335,7 +335,10 @@ s32 NANDSafeClose(NANDFileInfo* info) {
         }
         return nandConvertErrorCode(err);
     } else {
-        OSReport("Illegal NANDFileInfo.\n");
+        // FE10 (m29c): the last .data object of this file; the DOL pads it with zeros up to the
+        // next object (0x803A14E0) and a dtk split must end 4-aligned, so it carries the padding
+        static char sIllegalInfoMsg[0x28] = "Illegal NANDFileInfo.\n";
+        OSReport(sIllegalInfoMsg);
         return NAND_RESULT_FATAL_ERROR;
     }
 }

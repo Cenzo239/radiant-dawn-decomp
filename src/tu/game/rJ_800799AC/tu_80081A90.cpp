@@ -1111,17 +1111,17 @@ asm void fn_80085FC4(void) {
     opword 0x3803FFFF /* 800863CC  subi r0, r3, 0x1 */
     opword 0x9804002D /* 800863D0  stb r0, 0x2d(r4) */
     /* .L_800863D4: */
-    opword 0x482966B5 /* 800863D4  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482966B5 /* 800863D4  bl OSDisableInterrupts */
     opword 0x839D0024 /* 800863D8  lwz r28, 0x24(r29) */
     opword 0x7C7F1B78 /* 800863DC  mr r31, r3 */
     opword 0x2C1C0000 /* 800863E0  cmpwi r28, 0x0 */
     opword 0x41820184 /* 800863E4  beq .L_80086568 */
-    opword 0x482966A1 /* 800863E8  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482966A1 /* 800863E8  bl OSDisableInterrupts */
     opword 0x833C0024 /* 800863EC  lwz r25, 0x24(r28) */
     opword 0x7C7E1B78 /* 800863F0  mr r30, r3 */
     opword 0x2C190000 /* 800863F4  cmpwi r25, 0x0 */
     opword 0x41820088 /* 800863F8  beq .L_80086480 */
-    opword 0x4829668D /* 800863FC  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x4829668D /* 800863FC  bl OSDisableInterrupts */
     opword 0x80190024 /* 80086400  lwz r0, 0x24(r25) */
     opword 0x7C7A1B78 /* 80086404  mr r26, r3 */
     opword 0x2C000000 /* 80086408  cmpwi r0, 0x0 */
@@ -1160,7 +1160,7 @@ asm void fn_80085FC4(void) {
     opword 0x833C001C /* 80086480  lwz r25, 0x1c(r28) */
     opword 0x2C190000 /* 80086484  cmpwi r25, 0x0 */
     opword 0x41820088 /* 80086488  beq .L_80086510 */
-    opword 0x482965FD /* 8008648C  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482965FD /* 8008648C  bl OSDisableInterrupts */
     opword 0x80190024 /* 80086490  lwz r0, 0x24(r25) */
     opword 0x7C7A1B78 /* 80086494  mr r26, r3 */
     opword 0x2C000000 /* 80086498  cmpwi r0, 0x0 */
@@ -1222,12 +1222,12 @@ asm void fn_80085FC4(void) {
     opword 0x839D001C /* 80086568  lwz r28, 0x1c(r29) */
     opword 0x2C1C0000 /* 8008656C  cmpwi r28, 0x0 */
     opword 0x41820184 /* 80086570  beq .L_800866F4 */
-    opword 0x48296515 /* 80086574  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x48296515 /* 80086574  bl OSDisableInterrupts */
     opword 0x833C0024 /* 80086578  lwz r25, 0x24(r28) */
     opword 0x7C7E1B78 /* 8008657C  mr r30, r3 */
     opword 0x2C190000 /* 80086580  cmpwi r25, 0x0 */
     opword 0x41820088 /* 80086584  beq .L_8008660C */
-    opword 0x48296501 /* 80086588  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x48296501 /* 80086588  bl OSDisableInterrupts */
     opword 0x80190024 /* 8008658C  lwz r0, 0x24(r25) */
     opword 0x7C7A1B78 /* 80086590  mr r26, r3 */
     opword 0x2C000000 /* 80086594  cmpwi r0, 0x0 */
@@ -1266,7 +1266,7 @@ asm void fn_80085FC4(void) {
     opword 0x833C001C /* 8008660C  lwz r25, 0x1c(r28) */
     opword 0x2C190000 /* 80086610  cmpwi r25, 0x0 */
     opword 0x41820088 /* 80086614  beq .L_8008669C */
-    opword 0x48296471 /* 80086618  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x48296471 /* 80086618  bl OSDisableInterrupts */
     opword 0x80190024 /* 8008661C  lwz r0, 0x24(r25) */
     opword 0x7C7A1B78 /* 80086620  mr r26, r3 */
     opword 0x2C000000 /* 80086624  cmpwi r0, 0x0 */
@@ -2349,17 +2349,17 @@ asm void fn_80087F78(void) {
     opword 0x3803FFFF /* 800883A0  subi r0, r3, 0x1 */
     opword 0x9804002D /* 800883A4  stb r0, 0x2d(r4) */
     /* .L_800883A8: */
-    opword 0x482946E1 /* 800883A8  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482946E1 /* 800883A8  bl OSDisableInterrupts */
     opword 0x82F80024 /* 800883AC  lwz r23, 0x24(r24) */
     opword 0x7C7A1B78 /* 800883B0  mr r26, r3 */
     opword 0x2C170000 /* 800883B4  cmpwi r23, 0x0 */
     opword 0x41820178 /* 800883B8  beq .L_80088530 */
-    opword 0x482946CD /* 800883BC  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482946CD /* 800883BC  bl OSDisableInterrupts */
     opword 0x82970024 /* 800883C0  lwz r20, 0x24(r23) */
     opword 0x7C7B1B78 /* 800883C4  mr r27, r3 */
     opword 0x2C140000 /* 800883C8  cmpwi r20, 0x0 */
     opword 0x41820084 /* 800883CC  beq .L_80088450 */
-    opword 0x482946B9 /* 800883D0  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482946B9 /* 800883D0  bl OSDisableInterrupts */
     opword 0x80140024 /* 800883D4  lwz r0, 0x24(r20) */
     opword 0x7C751B78 /* 800883D8  mr r21, r3 */
     opword 0x2C000000 /* 800883DC  cmpwi r0, 0x0 */
@@ -2397,7 +2397,7 @@ asm void fn_80087F78(void) {
     opword 0x8297001C /* 80088450  lwz r20, 0x1c(r23) */
     opword 0x2C140000 /* 80088454  cmpwi r20, 0x0 */
     opword 0x41820084 /* 80088458  beq .L_800884DC */
-    opword 0x4829462D /* 8008845C  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x4829462D /* 8008845C  bl OSDisableInterrupts */
     opword 0x80140024 /* 80088460  lwz r0, 0x24(r20) */
     opword 0x7C751B78 /* 80088464  mr r21, r3 */
     opword 0x2C000000 /* 80088468  cmpwi r0, 0x0 */
@@ -2457,12 +2457,12 @@ asm void fn_80087F78(void) {
     opword 0x82F8001C /* 80088530  lwz r23, 0x1c(r24) */
     opword 0x2C170000 /* 80088534  cmpwi r23, 0x0 */
     opword 0x41820178 /* 80088538  beq .L_800886B0 */
-    opword 0x4829454D /* 8008853C  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x4829454D /* 8008853C  bl OSDisableInterrupts */
     opword 0x82970024 /* 80088540  lwz r20, 0x24(r23) */
     opword 0x7C7B1B78 /* 80088544  mr r27, r3 */
     opword 0x2C140000 /* 80088548  cmpwi r20, 0x0 */
     opword 0x41820084 /* 8008854C  beq .L_800885D0 */
-    opword 0x48294539 /* 80088550  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x48294539 /* 80088550  bl OSDisableInterrupts */
     opword 0x80140024 /* 80088554  lwz r0, 0x24(r20) */
     opword 0x7C751B78 /* 80088558  mr r21, r3 */
     opword 0x2C000000 /* 8008855C  cmpwi r0, 0x0 */
@@ -2500,7 +2500,7 @@ asm void fn_80087F78(void) {
     opword 0x8297001C /* 800885D0  lwz r20, 0x1c(r23) */
     opword 0x2C140000 /* 800885D4  cmpwi r20, 0x0 */
     opword 0x41820084 /* 800885D8  beq .L_8008865C */
-    opword 0x482944AD /* 800885DC  bl __RAS_OSDisableInterrupts_begin */
+    opword 0x482944AD /* 800885DC  bl OSDisableInterrupts */
     opword 0x80140024 /* 800885E0  lwz r0, 0x24(r20) */
     opword 0x7C751B78 /* 800885E4  mr r21, r3 */
     opword 0x2C000000 /* 800885E8  cmpwi r0, 0x0 */

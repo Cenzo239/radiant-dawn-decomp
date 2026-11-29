@@ -735,7 +735,11 @@ def try_libs(j):
     GU.GLOBAL_RENAMES.update(RENAMES)
 
     _WORK.update(lib_map=lib_map, manifest=manifest)
-    res = pmap(_lib_one, lib_candidates(), j)
+    # sources in config/RFEE01/lib_exclude.txt never take a range, so an alternative source of the
+    # same code (later in candidate order) can place instead of being reported as a duplicate
+    excl = os.path.join(ROOT, "config/RFEE01/lib_exclude.txt")
+    excluded = {l.strip() for l in open(excl) if l.strip() and not l.startswith("#")} if os.path.exists(excl) else set()
+    res = pmap(_lib_one, [k for k in lib_candidates() if k not in excluded], j)
     # two sources of the same code (different repos): keep the first that places
     import gen_config as GC
     taken = [(a, b) for a, b, _n in GC.base_ranges()]

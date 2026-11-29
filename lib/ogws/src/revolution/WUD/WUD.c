@@ -42,6 +42,17 @@ static u8 __bte_trace_level = BT_TRACE_LEVEL_NONE;
 
 static OSAlarm _arm;
 
+// FE10 (m29c): WUD.c is the last object of .sdata, .sbss and .sdata2. The DOL pads each of them
+// with zeros up to the section end, but a dtk split must end 4-aligned, so the object carries the
+// padding itself: __WUD_sbss_pad (laid out after _discNumResps), sWudFileName (OS_ERROR's __FILE__
+// string, 6 bytes, sized 8) and __WUD_sdata2_pad (in __WUD_pad, which the build drops; the constant
+// stays because it is force_active).
+#pragma push
+#pragma force_active on
+u16 __WUD_sbss_pad;
+#pragma pop
+static char sWudFileName[8] = "WUD.c";
+
 static u8 _discNumResps;
 static s8 _discRssi;
 
@@ -2756,7 +2767,7 @@ void WUDVendorSpecificCallback(UINT8 len, UINT8* pData) {
 
         // clang-format off
 #line 3877
-        OS_ERROR("MODULE FATAL ERROR\n");
+        OSPanic(sWudFileName, __LINE__, "MODULE FATAL ERROR\n");
         // clang-format on
         break;
     }
@@ -2889,7 +2900,7 @@ void WUDStoredLinkKeyCallback(void* p1) {
     default: {
         // clang-format off
 #line 4029
-        OS_ERROR("Unknown event\n");
+        OSPanic(sWudFileName, __LINE__, "Unknown event\n");
         // clang-format on
     }
     }
@@ -2988,3 +2999,11 @@ DECOMP_FORCEACTIVE(WUD_c_2,
                    "_WUDStartSyncDevice()\n",
                    "_WUDDeleteStoreDevice()\n",
                    "dev number = %d\n");
+
+#pragma push
+#pragma force_active on
+void __WUD_pad(void) {
+    static const u8 __WUD_sdata2_pad = 0;
+    *(volatile const u8*)&__WUD_sdata2_pad;
+}
+#pragma pop

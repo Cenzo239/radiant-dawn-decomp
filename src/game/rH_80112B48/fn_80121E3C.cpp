@@ -1,4 +1,4 @@
-/* Unit checks and reset, stat limits, 80121E3C..80122F14. */
+/* Unit checks and reset, 80121E3C..801221E8. */
 #include "game/rH_80112B48/unit.h"
 #include "game/rH_80112B48/map.h"
 #pragma auto_inline off
@@ -116,7 +116,7 @@ struct SkFn {
     SkFn() {}
     SkFn(SkMF x) : f(x) {}
 };
-extern SkMF lbl_80385D70;
+extern u32 lbl_80385D70[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
 static inline SkFn Mk(SkMF f) { return SkFn(f); }
 
 static inline SkFn SkEach(Sk* a, Sk* e, SkFn f) {
@@ -163,7 +163,7 @@ void fn_801221E8(Unit* u, int k) {
     u->pad121[1] = 0;
     u->pad121[0] = 0;
     {
-        SkFn g(lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
+        SkFn g(*(SkMF*)lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
     }
     {
         int i;
@@ -214,35 +214,5 @@ void fn_801221E8(Unit* u, int k) {
     u->b380 = -1;
 }
 #pragma pop
-
-static inline s16 StatLim(Unit* u, int i) {
-    int m = u->job->max[i];
-    if (u->job->promoted && fn_8011B77C(u->skills, lbl_804CA4EC)) {
-        m = ((Job*)u->job->promoted)->max[i];
-    }
-    return m - (u->person->base[i] + u->job->base[i]);
-}
-
-s16 fn_80122F14(Unit* u, u32 k) {
-    switch (k) {
-    case 0:
-        return StatLim(u, 0);
-    case 1:
-        return StatLim(u, 1);
-    case 2:
-        return StatLim(u, 2);
-    case 3:
-        return StatLim(u, 3);
-    case 4:
-        return StatLim(u, 4);
-    case 5:
-        return StatLim(u, 5);
-    case 6:
-        return StatLim(u, 6);
-    case 7:
-        return StatLim(u, 7);
-    }
-    return -1;
-}
 
 }
