@@ -1,4 +1,7 @@
-/* NEAR MISS: 9 lines: entry pointer e should be r27, name s r28; declaration order has no effect. */
+/* fn_80287B54. Register colouring: the entry pointer is written as the byte-offset base
+   `(EntAt*)((u8*)rep + k * 8)` (fields at +0xC..), which makes it a named local that follows declaration order;
+   `&rep->e[k]` turns it into a compiler temp that is coloured before every local. Declared s, e, s2, v so that
+   e is coloured after s. */
 /* Result report: list body */
 #include "game/rN_8025EEF0/prim2d.h"
 
@@ -12,6 +15,7 @@ struct Rep {
     Ent e[0x40];
     f32 pad;
 };
+struct EntAt { u8 padC[0xC]; u8 id; u8 p1; s16 m2; int v; };
 struct Rect16 { s16 x, y, w, h; };
 
 extern "C" {
@@ -49,16 +53,14 @@ static inline f32 frac(f32 v) { return v - (f32)(int)v; }
 static inline f32 row(int i, f32 v) { return (f32)i - (v - (f32)(int)v); }
 void fn_80287B54(f32 x, f32 y) {
     char buf[0x10];
-/*P*/
     int i;
     const char* s;
+    EntAt* e;
     const char* s2;
-    Ent* e;
     void* v;
     void* b;
     int k;
     f32 yy;
-/*E*/
     b = lbl_804CC0D4->bar;
     fn_8017980C(b, (int)(505.0f + x), (int)(86.0f + y), 0x10C);
     { f32 mm = *(f32*)((u8*)lbl_804CC0D4 + 0x210); fn_80179888(b, mm * 28.0f); }
@@ -103,7 +105,7 @@ void fn_80287B54(f32 x, f32 y) {
     for (i = 0; i < 10; i++) {
         k = i + (int)*(f32*)((u8*)lbl_804CC0D4 + 0x210);
         if (k >= lbl_804CC0D4->n) break;
-        e = &lbl_804CC0D4->e[k];
+        e = (EntAt*)((u8*)lbl_804CC0D4 + k * 8);
         v = fn_8010B094(e->id);
         yy = 28.0f * ((f32)i - frac(*(f32*)((u8*)lbl_804CC0D4 + 0x210))) + (96.0f + y);
         if (i == 0) fn_8028784C(54.0f + x, yy);

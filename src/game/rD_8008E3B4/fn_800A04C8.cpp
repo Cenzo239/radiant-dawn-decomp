@@ -153,8 +153,37 @@ BOOL fn_800A08F0(int n)
     return fn_801D0E18(fn_800C3558()) != 0;
 }
 
+/* By-value pass-through: puts flagFind one inline level deeper, so evNth's
+   counter is coloured before the name. */
+static inline int flagFindW(FlagTable* t, const char* name)
+{
+    return flagFind(t, name);
+}
+
 #pragma push
 #pragma use_lmw_stmw on
+
+void fn_800A0998(int n, void* parent)
+{
+    u8* p;
+    void* proc;
+    p = evNth(n);
+    lbl_803E50B0.e = 0;
+    proc = fn_80081194(lbl_80381B80, parent);
+    flagClrBit(&lbl_803CAB38, flagFindW(&lbl_803CAB38, lbl_80364B30));
+    lbl_804CB700 &= ~1;
+    ((RunBits*)&lbl_804CB700)->b4 = 0;
+    *(void**)(fn_800C3558() + 0x20) = proc;
+    fn_801D0D58(fn_800C3558(), p);
+    fn_801D0E18(fn_800C3558());
+    if (fn_800C357C() == 0) {
+        u8* c = fn_800C3558();
+        u8 z = 0;
+        *(int*)(c + 0x20) = z;
+        lbl_803C8DA0[0xa1] = z;
+        fn_80081A90(proc);
+    }
+}
 
 int fn_800A0BE8(u8* a, u8* b, int c, void* parent)
 {

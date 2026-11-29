@@ -1,4 +1,4 @@
-/* fn_800F15AC: functionally equal (renamed, 18 of 96 words differ in registers only). Written in round 18 as C++ (reference parameter and assignment copies), although its neighbours in fn_800F080C.c are C. Evs() and the declaration order only set the entry schedule. */
+/* fn_800F15AC: exact (round m34). C++ (reference parameter and assignment copies), although its neighbours in fn_800F080C.c are C. */
 /* fn_800F15AC: plays the up to four sound events of a model (ids at +0x8C, with a condition word:
    1000 = only while the frame counter is not negative, 2000 = only while it is not positive) at the
    position of its "se" joint, or at (x, y, z) when it has none. Below z = -1000 the sound is not positional. */
@@ -23,9 +23,13 @@ static inline void SePlay(u32 s, const Vec& v) {
 }
 static inline SeEv* Evs(SeHost* h) { return h->ev; }
 static inline char* Base() { return (char*)lbl_803674B4; }
-void fn_800F15AC(f32 x, f32 y, f32 z, SeHost* h) {
+/* The host comes in untyped and is cast into a local: the cast copy is coloured with the own locals in
+   declaration order (base, h, e, i), not last like a parameter. */
+void fn_800F15AC(f32 x, f32 y, f32 z, void* h0) {
+    char* base;
+    SeHost* h = (SeHost*)h0;
     SeEv* e = Evs(h);
-    char* base = (char*)lbl_803674B4;
+    base = (char*)lbl_803674B4;
     f32 lim = -1000.0f;
     f32 zero = 0.0f;
     int i;

@@ -1,15 +1,15 @@
 /*
- * fn_800659B0 (round 22, `regs`: 21 words, all register choice; symcheck --anon --xargs: 58 blocks,
- * 0 differ). Start of the trade screen's alternative entry: same body as fn_800656BC
- * (auto/80060000/wip/fn_800656BC.cpp) with the cursor position passed in.
+ * fn_800659B0. Start of the trade screen's alternative entry: same body as fn_800656BC
+ * (auto/80060000/fn_800656BC.cpp) with the cursor position passed in.
  *   parent: parent proc; x45: stored at proc+0x45; side/index: initial cursor (side < 0: none, then the
  *   cursor goes to the first usable slot and the proc starts at label 0 instead of jumping to label 1).
  * Fills the two 7-slot columns lbl_803CB4D0[2][7] (0x30 bytes each: position, copied item slot from
  * unit+0x1BC+i*0x28, enabled flag) for the two units in lbl_803CA870, creates the help panel, and,
  * when a side is given, refreshes the flags again and jumps to label 1.
- * What differs: the slot counter and the "enabled" temporary of the first RefreshSlots copy swap
- * r24/r31, and the second copy uses another register assignment (r27/r24/r31/r25/r26 in the original).
- * Local declaration orders were searched (main function and inline), best is this one.
+ * Exact (round m34). Register colouring: the 0/1 flag is set with `e++` (a local whose definitions are all
+ * constants is coloured before every other local); the first refresh shares the function's own `p` by
+ * reference (so it is coloured with the own locals, after all inline locals); the second copy has its own
+ * declaration order (inline locals are coloured in reverse declaration order).
  */
 #include "game/rC2_8005259C/base.h"
 #pragma use_lmw_stmw on
@@ -69,12 +69,11 @@ void fn_8017A968(Panel* p, const char* name);
 void fn_80083DC4(Proc* p, int label);
 }
 
-static inline void RefreshSlots(TradeProc* o)
+static inline void RefreshSlots(TradeProc* o, TradeSlot*& p)
 {
     u8 e;
-    TradeSlot* p;
-    int j;
     TradeSlot* row;
+    int j;
     int i;
     row = lbl_803CB4D0[0];
     for (i = 0; i < 2; i++, row += 7) {
@@ -83,7 +82,30 @@ static inline void RefreshSlots(TradeProc* o)
             if (o->filter) {
                 e = 0;
                 if (p->item.item && (fn_801116B8(&p->item)->l & 0x60)) {
-                    e = 1;
+                    e++;
+                }
+                p->enabled = e;
+            } else {
+                p->enabled = p->item.item != 0;
+            }
+        }
+    }
+}
+static inline void RefreshSlots2(TradeProc* o)
+{
+    TradeSlot* p;
+    TradeSlot* row;
+    u8 e;
+    int j;
+    int i;
+    row = lbl_803CB4D0[0];
+    for (i = 0; i < 2; i++, row += 7) {
+        p = row;
+        for (j = 0; j < 7; j++, p++) {
+            if (o->filter) {
+                e = 0;
+                if (p->item.item && (fn_801116B8(&p->item)->l & 0x60)) {
+                    e++;
                 }
                 p->enabled = e;
             } else {
@@ -154,7 +176,7 @@ extern "C" void fn_800659B0(Proc* parent, u8 x45, s8 side, s8 index)
     o->filter = 0;
     fn_8012CAD8(o->a);
     fn_8012CAD8(o->b);
-    RefreshSlots(o);
+    RefreshSlots(o, p);
     o->side = 0;
     o->index = FirstEnabled(0);
     if (o->index < 0) {
@@ -178,7 +200,7 @@ extern "C" void fn_800659B0(Proc* parent, u8 x45, s8 side, s8 index)
     if (side >= 0) {
         o->phase = 0;
         o->flag = 0;
-        RefreshSlots(o);
+        RefreshSlots2(o);
         o->side = side;
         o->index = index;
         fn_80083DC4((Proc*)o, 1);

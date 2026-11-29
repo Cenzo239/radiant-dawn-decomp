@@ -1,4 +1,4 @@
-/* fn_80103410: functionally equal (renamed, 13 of 41 words differ in registers only). Written in round 18; helpers from fn_800FD7F0.cpp (exported bodies removed). */
+/* fn_80103410: exact (round m34). Helpers from fn_800FD7F0.cpp (exported bodies removed). */
 #include "game/rE_800E5DE4/mapunit.h"
 #pragma auto_inline off
 
@@ -302,18 +302,21 @@ void* fn_80081194(void*, void*);
 void fn_800FF998(Mv* p, MapUnit* u, int fl);
 void fn_800FFFDC(Mv* p, const u8* s);
 #pragma use_lmw_stmw on
-Mv* fn_80103410(MapUnit* u, const u8* path, int fl, void* parent) {
+/* The unit comes in untyped and is cast into a local declared before q: a cast copy of a parameter is a
+   value of its own, coloured with the own locals in declaration order (a plain `w = u` copy is not). */
+Mv* fn_80103410(void* u, const u8* path, int fl, void* parent) {
+    MapUnit* w = (MapUnit*)u;
     Probe s;
     Mv* q;
     if (fl & 0x2000) {
-        fn_800F39DC(u);
+        fn_800F39DC(w);
         return 0;
     }
-    s.a = u;
+    s.a = w;
     q = (Mv*)fn_800893E4(lbl_80385290, fn_80104AA4, &s);
     if (q == 0) {
         q = (Mv*)fn_80081194(lbl_80385290, parent);
-        fn_800FF998(q, u, fl);
+        fn_800FF998(q, w, fl);
     }
     fn_800FFFDC(q, path);
     fn_80100384(q);

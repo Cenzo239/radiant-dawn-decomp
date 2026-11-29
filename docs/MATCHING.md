@@ -1205,3 +1205,17 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
 - To push an inline parameter deeper, the wrapper must compute the argument itself (`rw(q) { row(f(q), q); }`); pass-through wrappers keep the value at the outer depth. `const T&` wrappers change depth without adding struct copies, so they move the colouring order and the stack order of by-value temps separately.
 - Test the colouring model on toy functions before blind variants: it found the rule in about an hour after ~300 blind variants had not.
 - Placing it in its unit (0x802889D8): the pooled-literal form left the TU's string pool starting at offset 0 (the original's strings sit at lbl_80373ECC+0x1BF.., after other functions' strings), which dropped one `addi`; the strings are now `lbl_80373ECC + off` like fn_80288A98's, with unchanged colouring. The colour tables k0/k1/k2 are `__declspec(section ".sdata2") static C4` (they are lbl_804D0B20 in .sdata2; `static const` changes the schedule). The unit links all C.
+
+## Round m34 (two Fable agents, register walls with the m32/m33 colouring model)
+
+- 16 new exact functions: fn_800A0998, fn_800642B4, fn_800649AC, fn_800656BC, fn_800659B0, fn_80063A80, fn_800EB988, fn_800A84A4, fn_80103410, fn_800F15AC, fn_800F1C30 (low half), fn_8016EDE8, fn_801BFB58, fn_80287B54, fn_80263B64 (high half), each with its lever in the file header.
+- Refinements of the colouring order (from toys and matches; build/tmp/m34/{a,b}/ toys, local):
+  - Rough order: call-result copies and other "delayed" values; machine-level temps (hoisted `lis`, address `addi`, a constant kept in a saved register across calls); inline locals (shallower first, call order, reverse declaration inside one inline); IR temps (CSE, strength reduction, `&p->arr[k]` with a non-zero offset); the function's own named locals in declaration order; parameters in reverse parameter order.
+  - "High-interference first" behaves like Chaitin simplify with a fixed visit order (parameters, then own locals in reverse declaration order, then temps; a value with too many remaining neighbours is deferred and so coloured earlier). Whether a long-lived local counts as high therefore depends on what is declared after it.
+  - A local whose definitions are all constants (`yes = 0; ... yes = 1;`) is coloured before everything; one non-constant definition (`yes++`, still `li 1`) puts it back into declaration order. Same for an inline returning `0`/`-1`/`i`.
+  - A cast copy of a parameter (`T* w = (T*)p;`, or through `void*`, or a `T* const` parameter) is a value of its own, coloured with the own locals in declaration order; a plain copy is coalesced back. Cheapest fix for one parameter in the wrong saved register; works for `this`.
+  - An own local passed into an inline by reference is coloured with the own locals, not the inline's.
+  - A pointer initialised with `&p->arr[k]` (non-zero offset) becomes a compiler temp and ignores its declaration; `(T*)((u8*)p + k*N)` with the offset inside T makes it a real local.
+  - Where a local is first defined matters: defined after a call it can behave like a hoisted temp.
+  - Still open: moving a hoisted `lis` or a shared constant 0 relative to one specific local (fn_8027ECA4, fn_80264034, fn_8012FA44, fn_8010A958); volatile-register choices (r4/r5) are outside the model.
+- Many EQUIVALENT.tsv counts are stale; real counts: build/tmp/m34/a/recheck.tsv, build/tmp/m34/b/recheck.txt (local).

@@ -1,4 +1,4 @@
-/* Six words differ in the availability-loop registers; control flow matches. */
+/* The 0/1 flag is set with ++ (not "= 1"): a local whose every definition is a constant is coloured before all other locals. */
 #pragma use_lmw_stmw on
 extern "C" {
 struct Flags { int pad; unsigned int flags; };
@@ -6,21 +6,18 @@ Flags* fn_801116B8(void*);
 struct Slot { int pad; void* item; unsigned char p8[0x24]; unsigned char enabled; unsigned char p2d[3]; };
 extern Slot lbl_803CB4D0[2][7];
 struct O { unsigned char pad[0x3c]; signed char side,index,oldSide,oldIndex;unsigned char a,b,pad42[2],mode; };
-static inline int enabled(Slot* p, int yes) {if(p->item) {if(fn_801116B8(&p->item)->flags&0x60)yes=1;}return yes;}
 void fn_800649AC(O* o) {
-/*P*/
- int j;
  int i;
+ int j;
  int yes;
  Slot* row;
  Slot* p;
-/*E*/
  o->b=0;o->a=1;
  row=lbl_803CB4D0[0];
  for(i=0;i<2;i++,row+=7) {
   p=row;
   for(j=0;j<7;j++,p++) {
-   if(o->mode) {p->enabled=enabled(p, 0);}
+   if(o->mode) {yes=0;if(p->item){if(fn_801116B8(&p->item)->flags&0x60)yes++;}p->enabled=yes;}
    else p->enabled=p->item!=0;
   }
  }

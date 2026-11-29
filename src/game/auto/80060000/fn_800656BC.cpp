@@ -1,7 +1,4 @@
-/* WIP: 6 of 189 words differ; size and references match.
- * Availability outer counter wants r29 (currently r28); Boolean wants r28
- * (currently r29). Offsets: 0x10C, 0x12C, 0x14C, 0x150, 0x17C, 0x184.
- */
+/* The 0/1 flag is set with ++ (not "= 1"): a local whose every definition is a constant is coloured before all other locals. */
 extern "C" {
 typedef unsigned char u8;
 struct F { int pad; unsigned int flags; };
@@ -30,7 +27,6 @@ static inline int find(int row) {
  for(;;p++,i++) {if(i>=7){i=-1;break;}if(p[row*7].enabled)break;} return i;
 }
 void fn_800656BC(void* parent) {
-/*P*/
  O* o;
  int j;
  int x;
@@ -41,7 +37,6 @@ void fn_800656BC(void* parent) {
  Slot* row;
  int y;
  int off;
-/*E*/
  o=fn_80081194(lbl_8037F800,parent);
  u8* a=lbl_803CA870.a;u8* b=lbl_803CA870.b;o->a=a;o->b=b;
  o->x3a=-1;o->x38=-1;o->mode=0;o->flag=0;
@@ -54,8 +49,8 @@ void fn_800656BC(void* parent) {
  }}
  o->filter=0;fn_8012CAD8(o->a);fn_8012CAD8(o->b);
  row2=lbl_803CB4D0[0];
- for(x=0;x<2;x++,row2+=7){p2=row2;for(j=0;j<7;j++,p2++){
- if(o->filter){i=0;if(*(void**)p2->item){if(fn_801116B8(p2->item)->flags&0x60)i=1;}p2->enabled=i;}
+ for(i=0;i<2;i++,row2+=7){p2=row2;for(j=0;j<7;j++,p2++){
+ if(o->filter){x=0;if(*(void**)p2->item){if(fn_801116B8(p2->item)->flags&0x60)x++;}p2->enabled=x;}
  else p2->enabled=*(void**)p2->item!=0;
  }}
  o->side=0;o->index=find(0);if((signed char)o->index<0){o->side=1;o->index=find(1);}

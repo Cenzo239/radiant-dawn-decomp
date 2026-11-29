@@ -1,5 +1,4 @@
-/* fn_800EB988: 3 of 123 words (n is r26, r28 in the original). fn_800EBE80: 8 of 146 words (return temp and copy of the fn_800D5B4C Vec are swapped on the stack).
- * fn_800EBB74 from this file is matched in ../fn_800EBB74.cpp. */
+/* fn_800EB988: exact (round m34). n is read in a two-level inline (GetN2 -> GetN): as a depth-2 inline local it is coloured after the item handle and before the loop values (r28), while the PopN call stays at function level so the by-value Vec temps keep their stack order. fn_800EBB74 and fn_800EBE80 are in their own files. */
 #include "game/rE_800E5DE4/types.h"
 #pragma auto_inline off
 
@@ -177,10 +176,12 @@ static inline void Notify(BtlProc* p) {
     p->b45++;
     p->b46++;
 }
+static inline s16 GetN(BtlProc* p) { s16 n = p->h2->unkE; return n; }
+static inline s16 GetN2(BtlProc* p) { return GetN(p); }
 #pragma use_lmw_stmw on
 void fn_800EB988(BtlProc* p) {
     void* b = Act(p->h2);
-    s16 n = p->h2->unkE;
+    s16 n = GetN2(p);
     fn_800EFEB8(p->h2, n, p);
     if (p->b40 != 2) {
         PopN(fn_800D5C44(p->h2), n, p);
@@ -196,60 +197,4 @@ void fn_800EB988(BtlProc* p) {
     }
 }
 #pragma use_lmw_stmw off
-static inline void Fx(BtlProc* p) {
-    char* s = fn_800D621C(p->seq);
-    if (s) {
-        void* c = fn_800E3810(s, p);
-        if (c) {
-            fn_800E5BB0(c, p->h2->obj);
-            fn_800E49AC(c, fn_800D5F6C(p->h2));
-        }
-    }
-}
-void fn_800EBB74(BtlProc* p) {
-    void* a = Act(p->h1);
-    void* b = Act(p->h2);
-    if (p->b40 != 2) {
-        if (p->seq->kind == 0x70) {
-            Pop1(fn_800D5C44(p->h2), p);
-        } else {
-            Pop2(fn_800D5C44(p->h2), p);
-        }
-    }
-    Fx(p);
-    Snd("SFX_BMP_NO_DAMAGE1", fn_800D5B4C(p->h2));
-    lbl_804CB5B8->Rumble(4);
-    Notify(p);
-    if (b) {
-        if (p->b48 >= 0) {
-            fn_80102928(b, p->b48, 2, 0, 0);
-            fn_80102D70(b, OUCH, 8, 0);
-        }
-        fn_80103234(b, 1, 2, p);
-    }
-    if (a && p->b49 >= 0) {
-        fn_80102928(a, p->b49, 2, 0, 0);
-        fn_80102D70(a, OUCH, 8, 0);
-        p->b46 = 0;
-    }
-}
-void fn_800EBE80(BtlProc* p) {
-    void* a = Act(p->h1);
-    void* b = Act(p->h2);
-    if (p->b40 != 2) {
-        Pop1(fn_800D5C44(p->h2), p);
-    }
-    Notify(p);
-    Snd3(p->h2);
-    if (b) {
-        if (p->b48 >= 0) {
-            fn_80102928(b, p->b48, 2, 0, 0);
-            fn_80102D70(b, OUCH, 8, 0);
-        }
-        if (p->b49 >= 0) {
-            fn_80102928(a, p->b49, 2, 0, 0);
-            fn_80102D70(a, OUCH, 8, 0);
-        }
-    }
-}
 }

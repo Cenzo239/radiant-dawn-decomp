@@ -1,6 +1,7 @@
-/* functionally equal (regs, 2 words: m wants r29). Unit info page with the rank letter.
-   Helpers from ../fn_801BDF20.cpp, body from wip/fn_801BDF20.cpp; round 18: the rank-letter table sits in an inline under
-   pool_strings off so its four short strings are separate .sdata2 objects (lbl_804CF380..38C) as in the original. */
+/* fn_801BFB58: unit info page with the rank letter.
+   The rank-letter table sits in an inline under pool_strings off so its four short strings are separate .sdata2
+   objects (lbl_804CF380..38C). Register colouring: the weapon pointer is a parameter of the depth-1 inline RankOf
+   and Hdr is called through HdrW (depth 2), so the pointer is coloured before Hdr's locals and takes r29. */
 #include "game/rF_8017F400/drawinl.h"
 #pragma auto_inline off
 #pragma pool_strings on
@@ -378,6 +379,11 @@ static inline void GetC3v(char* buf, char* name, u8* unit, int i, int& col) {
 
 
 
+static inline void HdrW(int tile, f32 x, f32 y) { Hdr(tile, x, y); }
+static inline u8 RankOf(void* u, void* m, f32 x, f32 y) {
+    fn_800CB3A8(1.0f, 0.0f, 367.0f + x, 31.0f + y, 1, 1, 0, fn_80118C44(*(void**)((u8*)m + 0xEC)));
+    return fn_8012E8BC(u, (s8)fn_8012E9B4(u, m));
+}
 void fn_801BFB58(u8* d) {
     fn_8007E154();
     fn_8007E7DC(*(u8*)(d + 0x20));
@@ -405,16 +411,14 @@ void fn_801BFB58(u8* d) {
         y = *(f32*)(d + 0x28);
         u = *(void**)(d + 0x44);
         SetScale(-1.0f);
-        Hdr(0x1D, 461.0f + x, 12.0f + y);
+        HdrW(0x1D, 461.0f + x, 12.0f + y);
         { f32 q = 191.0f; Bar(0xA0, 361.0f + x, 49.0f + y, q, 9); }
         SetScale(-1.0f);
         FontReset();
         if (fn_8012E3A4(u)) {
             const char* r;
-            void* m = fn_8012E3A4(u);
-            fn_800CB3A8(1.0f, 0.0f, 367.0f + x, 31.0f + y, 1, 1, 0, fn_80118C44(*(void**)((u8*)m + 0xEC)));
             {
-            u8 k = fn_8012E8BC(u, (s8)fn_8012E9B4(u, m));
+            u8 k = RankOf(u, fn_8012E3A4(u), x, y);
             r = RankStr(k);
             fn_800CB3A8(1.0f, 0.0f, 540.0f + x - 0.5f * fn_800CA3DC(r, -1, 1.0f), 31.0f + y, 1, 1, 0, r);
             }
