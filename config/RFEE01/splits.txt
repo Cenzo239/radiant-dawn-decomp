@@ -5350,8 +5350,9 @@ tu/game/rF_8017F400/tu_801BC5E0.cpp:
 
 tu/game/rF_8017F400/tu_801BC88C.cpp:
 	.text       start:0x801BC88C end:0x801C6F48
-	.rodata     start:0x8036E118 end:0x8036E3E0
-	.sdata2     start:0x804CF478 end:0x804CF47C
+	.rodata     start:0x8036E060 end:0x8036E0D0
+	.data       start:0x8038A038 end:0x8038A8A8
+	.sdata2     start:0x804CF390 end:0x804CF4B0
 
 tu/game/rF_8017F400/tu_801C6F48.c:
 	.text       start:0x801C6F48 end:0x801C6FB8

@@ -1,10 +1,15 @@
+/* fn_801A6220 (0x9DC): unit-info window of the map menu. Exact (round m40).
+   Colouring levers (CW colours "stuck" values first: an own local with 16 or more neighbour temps, the s16 cast
+   temps of the fn_800CB278 calls count; then the rest):
+   - the tail's x is the same variable as the first part's (xi reused), its y a separate local declared at the top;
+   - yi through a block temp ({ int t = ...; yi = t; }), tile declared at the top;
+   - the row loop's y as an own local `ly` declared right after `def`;
+   - declaration order xi, it, tile, sel, h, yi, y2, def, ly, w, u, i (found by random search over these knobs);
+   - strings through lbl_8036D22C + offset like the rest of the unit ("%s" 0x66, "MP_LV" 0x69, "%2d" 0x6F,
+     "MP_HP" 0x73, "%3d" 0x5B, "/%3d" 0x79). */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "%7d"; p[1] = "%s%s %s%s"; p[2] = "MD_TOMAP"; p[3] = "MD_LEADER"; p[4] = "MD_CUR"; p[5] = "MD_RTN"; p[6] = "E_TutEvent"; p[7] = "MCTTUT00_0"; p[8] = "MCTTUT00_1"; p[9] = "MCTTUT00_2"; p[10] = "%3d"; p[11] = "%02d"; p[12] = ":"; p[13] = "%s"; p[14] = "MP_LV"; p[15] = "%2d"; p[16] = "MP_HP"; p[17] = "/%3d";
-}
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
 struct Vec3 { f32 x, y, z; };
@@ -94,25 +99,26 @@ void fn_801A6220(f32 x, f32 y) {
     u8 m3[0x30];
     u8 m4[0x30];
     u8 m5[0x30];
-/*P*/
     int xi;
-    void* def;
-    int w;
-    int h;
-    int i;
-    int yi;
-    Unit* u;
-    Sel* sel;
     ItemRef* it;
-/*E*/
+    u16 tile;
+    Sel* sel;
+    int h;
+    int yi;
+    int y2;
+    void* def;
+    int ly;
+    int w;
+    Unit* u;
+    int i;
     sel = lbl_804CB964->x320;
     if (sel == 0) return;
     if (sel->u == 0) return;
     fn_801BCA5C(-1.0f);
     xi = (int)x;
-    yi = (int)(17.0f + y);
+    { int t = (int)(17.0f + y); yi = t; }
     {
-    u16 tile = sel->x0 + 0xB;
+    tile = sel->x0 + 0xB;
     w = 0x150; h = 0x90;
     F(tile, 0xC4, xi, yi, w, h);
     }
@@ -121,41 +127,39 @@ void fn_801A6220(f32 x, f32 y) {
     u = sel->u;
     def = u->xEC;
     fn_801BCA5C(-1.0f);
-    for (i = 0; i < 4; i++) fn_80074EB4(xi + 0xC, yi + 0x28 + i * 0x1C, 200, 160);
+    ly = yi + 0x28; for (i = 0; i < 4; i++) { fn_80074EB4(xi + 0xC, ly, 200, 160); ly += 0x1C; }
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    fn_80290DDC(buf, "%s", fn_80118C44(def));
+    fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80118C44(def));
     fn_800CB278(xi + 0x2A, yi + 0x14, 1, buf);
     {
     ((IconFont*)lbl_803E7290)->draw(xi + 0x12, yi + 0x14, fn_801196F0(Cls(u)));
     }
     fn_801BCA94();
-    fn_80290DDC(buf, "%s", fn_80118F00(u->xF0));
+    fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80118F00(u->xF0));
     fn_800CB278(xi + 0x12, yi + 0x30, 1, buf);
-    fn_800CB278(xi + 0x12, yi + 0x4C, 9, fn_800D0864("MP_LV"));
-    fn_800CB278(xi + 0x32, yi + 0x4C, 1, "%2d", u->xFE);
-    fn_800CB278(xi + 0x56, yi + 0x4C, 9, fn_800D0864("MP_HP"));
-    fn_800CB278(xi + 0x72, yi + 0x4C, 1, "%3d", u->x114);
-    fn_800CB278(xi + 0x9E, yi + 0x4C, 0xC, "/%3d", fn_801237EC(u));
+    fn_800CB278(xi + 0x12, yi + 0x4C, 9, fn_800D0864(lbl_8036D22C + 0x69));
+    fn_800CB278(xi + 0x32, yi + 0x4C, 1, lbl_8036D22C + 0x6F, u->xFE);
+    fn_800CB278(xi + 0x56, yi + 0x4C, 9, fn_800D0864(lbl_8036D22C + 0x73));
+    fn_800CB278(xi + 0x72, yi + 0x4C, 1, lbl_8036D22C + 0x5B, u->x114);
+    fn_800CB278(xi + 0x9E, yi + 0x4C, 0xC, lbl_8036D22C + 0x79, fn_801237EC(u));
     if (fn_8012759C(u)) {
         it = fn_8012759C(u);
-        fn_80290DDC(buf, "%s", fn_80110F08(it));
+        fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80110F08(it));
         fn_800CB278(xi + 0x2A, yi + 0x68, 1, buf);
         ((IconFont*)lbl_803E7290)->draw(xi + 0x12, yi + 0x68, (u8)(it->d ? it->d->x16 : 0) + 0x81);
     }
     {
-    int y2;
-    int x2;
-    x2 = (int)(4.0f + x);
+    xi = (int)(4.0f + x);
     y2 = (int)y;
-    G(0xF, x2, y2, 1.0f);
+    G(0xF, xi, y2, 1.0f);
     {
     int ww = 0x128, hh = 0x18;
-    F(0x10, 0xFF, x2 + 0x10, y2, ww, hh);
+    F(0x10, 0xFF, xi + 0x10, y2, ww, hh);
     }
-    G(0x11, x2 + 0x138, y2, 1.0f);
+    G(0x11, xi + 0x138, y2, 1.0f);
     fn_801BCA5C(-1.0f);
-    G(0x12, x2 + 0x10, y2 + 6, 1.0f);
+    G(0x12, xi + 0x10, y2 + 6, 1.0f);
     {
     Vec3 v = fn_800FB178(u, 1.0f);
     f32 fy, fx;
@@ -164,10 +168,10 @@ void fn_801A6220(f32 x, f32 y) {
     fn_80312DB4(m0, &v, &v);
     fx = v.x;
     fn_8031292C(m1, 4.0f, 4.0f, 4.0f);
-    fn_80312654(m3, 0x78, 3.141592f);
+    fn_80312654(m3, 0x78, 3.14159265f);
     fn_80312654(m4, 0x79, 0.5235988f);
     fn_80312654(m5, 0x78, 0.5235988f);
-    fn_803128AC(m2, (f32)(x2 + 0x104) + fx, (f32)(y2 + 0x82) + fy, 120.0f);
+    fn_803128AC(m2, (f32)(xi + 0x104) + fx, (f32)(y2 + 0x82) + fy, 120.0f);
     fn_80312378(m3, m1, m0);
     fn_80312378(m4, m0, m0);
     fn_80312378(m5, m0, m0);

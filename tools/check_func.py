@@ -41,12 +41,19 @@ DEFAULT_FLAGS = (
 )
 
 
-def load_all_symbol_addresses():
+def load_all_symbol_addresses(skip_local_at=False):
     addrs = {}
     pat = re.compile(r"^(\S+) = \S+:0x([0-9A-Fa-f]+);")
     for line in open(SYMBOLS):
         m = pat.match(line)
         if m:
+            # (round m40) compiler-made local names (`@62`, `@stringBase0`, ...) of the original
+            # objects are not names an object can refer to: a string `@62` in our object is a
+            # different object. Resolving it here compared table pointers against an unrelated
+            # address, so object-local `@` names are never resolved through scope:local entries.
+            # (Opt-in: the library checkers importing this keep the old behaviour.)
+            if skip_local_at and m.group(1).startswith("@") and "scope:local" in line:
+                continue
             addrs[m.group(1)] = int(m.group(2), 16)
     return addrs
 
@@ -139,7 +146,7 @@ def main():
         secs, syms, relocs = parse_elf(obj)
 
     orig_syms = load_symbols()
-    all_addrs = load_all_symbol_addresses()
+    all_addrs = load_all_symbol_addresses(skip_local_at=True)  # round m40
     if args.symbol_map:
         try:
             with open(args.symbol_map) as f:
@@ -262,6 +269,23 @@ def main():
                         elif rsym["shndx"] == s["shndx"]:
                             ours_off = rsym["value"] + radd - s["value"]
                             ok &= orig_entry - addr == ours_off
+                        elif rsym["name"].startswith("@") and 0 < rsym["shndx"] < len(secs) \
+                                and secs[rsym["shndx"]]["type"] != 8 \
+                                and not secs[rsym["shndx"]]["name"].startswith(".text"):
+                            # (round m40) an object-local compiler object (a string of a table):
+                            # compare its bytes with what the original entry points at
+                            rblob = secs[rsym["shndx"]]["data"]
+                            rs = rsym["value"] + radd
+                            if rsym["size"] > radd:
+                                re_ = rsym["value"] + rsym["size"]
+                            elif b"\0" in rblob[rs:rs + 256]:
+                                re_ = rblob.index(b"\0", rs) + 1
+                            else:
+                                re_ = rs + 4
+                            try:
+                                ok &= read(orig_entry, re_ - rs) == bytes(rblob[rs:re_])
+                            except KeyError:
+                                ok = False
                         else:
                             unverified.add(rsym["name"])
                         if table_orig is not None:

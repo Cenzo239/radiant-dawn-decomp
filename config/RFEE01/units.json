@@ -44450,19 +44450,11 @@
     "src/game/rF_8017F400/fn_801A4068.cpp",
     "src/game/rF_8017F400/fn_801A4744.cpp",
     "src/game/rF_8017F400/fn_801A5C80.cpp",
+    "src/game/rF_8017F400/fn_801A6220.cpp",
     "src/game/rF_8017F400/fn_801A6BFC.cpp",
     "src/game/rF_8017F400/fn_801A6F54.cpp",
     "src/game/rF_8017F400/fn_801A7150.cpp",
     "src/game/rF_8017F400/fn_801A77A0.cpp"
-   ],
-   "asm_functions": [
-    "fn_801A6220"
-   ],
-   "asm_bytes": 2524,
-   "asm_data": [
-    "lbl_804CEDDC",
-    "lbl_804CEDE0",
-    "lbl_804CEDE4"
    ],
    "ranges": {
     ".text": [
@@ -45330,18 +45322,15 @@
     "src/game/auto/801C0000/fn_801C6D9C.c",
     "src/game/auto/801C0000/fn_801C6E64.c",
     "src/game/auto/801C0000/fn_801C6E78.c",
+    "src/game/rF_8017F400/fn_801BC88C.cpp",
     "src/game/rF_8017F400/fn_801BCB08.cpp",
     "src/game/rF_8017F400/fn_801C6034.cpp",
     "src/game/rF_8017F400/fn_801C6114.cpp",
+    "src/game/rF_8017F400/fn_801C62D8.cpp",
     "src/game/rF_8017F400/fn_801C63F0.cpp",
     "src/game/rF_8017F400/fn_801C6830.cpp"
    ],
    "asm_functions": [
-    "fn_801BC88C",
-    "fn_801BCB08",
-    "fn_801BCD90",
-    "fn_801BD170",
-    "fn_801BD2EC",
     "fn_801BD420",
     "fn_801BD780",
     "fn_801BDF20",
@@ -45363,15 +45352,15 @@
     "fn_801C4268",
     "fn_801C4F0C",
     "fn_801C5874",
-    "fn_801C62D8",
     "fn_801C6564",
     "fn_801C66F4",
     "fn_801C6830",
     "fn_801C6C30"
    ],
-   "asm_bytes": 39756,
+   "asm_bytes": 36940,
    "asm_data": [],
    "dead_stripped": [
+    "tu_ord_fn_801BCB08",
     "fn_801C8380__tu_inl",
     "fn_801C8434__tu_inl",
     "fn_801C8598__tu_inl",
@@ -45407,12 +45396,16 @@
      "0x801C6F48"
     ],
     ".rodata": [
-     "0x8036E118",
-     "0x8036E3E0"
+     "0x8036E060",
+     "0x8036E0D0"
+    ],
+    ".data": [
+     "0x8038A038",
+     "0x8038A8A8"
     ],
     ".sdata2": [
-     "0x804CF478",
-     "0x804CF47C"
+     "0x804CF390",
+     "0x804CF4B0"
     ]
    },
    "status": "Matching"

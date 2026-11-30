@@ -152,7 +152,6 @@ fn_8019FFE4	sched	6	6812	src/game/rF_8017F400/equiv/fn_8019FFE4.cpp	clean
 fn_801A2588	regs	9	2444	src/game/rF_8017F400/wip/fn_801A2588.cpp	clean
 fn_801A32BC	regs	27	1500	src/game/rF_8017F400/wip/fn_801A32BC_r15.cpp	1 blocks flagged
 fn_801A4744	slots	85	2432	src/game/rF_8017F400/equiv/fn_801A4744.cpp	3 blocks flagged
-fn_801A6220	regs	35	2524	src/game/rF_8017F400/equiv/fn_801A6220.cpp	clean
 fn_801A8E20	sched	11	3980	src/game/rF_8017F400/equiv/fn_801A8E20.cpp	clean
 fn_801AC084	sched	31	1832	src/game/rF_8017F400/equiv/fn_801AC084.cpp	1 blocks flagged
 fn_801AF2A8	regs	53	3080	src/game/rF_8017F400/wip/fn_801AF2A8.cpp	clean
