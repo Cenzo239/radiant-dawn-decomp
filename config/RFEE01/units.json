@@ -16882,6 +16882,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rT_80026898/tu_80027D9C.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rB_8002E1C4/fn_80027D9C.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80027D9C",
+     "0x800282A0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rT_80026898/tu_800282A0.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -32183,6 +32199,7 @@
     "src/game/rK_800CF8BC/fn_800DADA0.cpp",
     "src/game/rK_800CF8BC/fn_800DC770.cpp",
     "src/game/rK_800CF8BC/fn_800DC770_m10.cpp",
+    "src/game/rK_800CF8BC/fn_800DC824.cpp",
     "src/game/rK_800CF8BC/fn_800DE534.cpp",
     "src/game/rK_800CF8BC/fn_800DE794.cpp",
     "src/game/rK_800CF8BC/fn_800DF0B8.cpp",
@@ -32190,13 +32207,11 @@
    ],
    "asm_functions": [
     "fn_800DA1FC",
-    "fn_800DC824",
-    "fn_800DC9D4",
     "fn_800DE044",
     "fn_800DE1B8",
     "fn_800DFD3C"
    ],
-   "asm_bytes": 2708,
+   "asm_bytes": 2020,
    "asm_data": [
     "lbl_804CD8BC"
    ],

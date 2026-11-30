@@ -1,12 +1,14 @@
-/* WIP (round 18): class `other`. Structure and all calls/references are right; what is left is
-   scheduling inside the inlined std::vector code on a LOCAL vector:
-   - push_back: the original computes `0x3FFFFFFF - cap` twice from the same register (no CSE, no
-     reload of cap); ours either reloads cap or keeps the difference in a register;
-   - reserve/push_back swap tail: the original reloads buf.cap from the stack after memcpy/memset,
-     ours forwards the register (`mr`);
-   - fn_8023E264/fn_8023E8EC use all 18 saved registers: the original keeps the lock pointer in r14
-     and leaves `lis lbl_80387C78@ha` in the loop; ours hoists the `lis` and rematerialises the lock;
-   - ~PVec: original has `size - size` as lwz/subf, ours folds it to li 0.
+/* WIP (round 18, updated m39): class `other`. Structure and all calls/references are right.
+   m39 (364 -> 330 of 417 words, register-masked 11 -> 7 lines, size 0x678 -> 0x684 of 0x688):
+   - the first push_back length check is `0x3FFFFFFFUL - c < 1` (MSL size_t is unsigned long); the
+     different type stops CW from CSE-ing it with the later `0x3FFFFFFF - cc`, so the subtraction is
+     recomputed as in the original;
+   - ~PVec clears with `int n = ((u8*)data + size) - (u8*)data; size -= n;` (gives the original lwz/subf).
+   What is left: the original keeps the lock pointer (pool base + 0x24) in r14 across the collect loop
+   and so has no free register for the `lis lbl_80387C78@ha` that ours hoists into r14 (probably a
+   post-RA hoist into free registers: replacing that string by a non-invariant value makes ours keep
+   the lock in r14 at once). No spelling of the lock (Guard, named k, self-copy cast, inline
+   parameter, const&) and no opt_* pragma made CW keep the lock value; it re-derives base + 0x24.
    Needs fn_XXXX.symbols.json ({"...bss.0": "lbl_80425478"}) for the fn_fe.h statics. */
 /* Archive/file entry manager: evict unreferenced entries to make room.
    fn_8023E264 works on the MEM1 list (sA), fn_8023E8EC on the MEM2 list (sB). Candidates are
@@ -80,7 +82,7 @@ struct PVec {
     u32 cap;
     PVec() { data = 0; size = 0; cap = 0; }
     void shrink(u32 n) { size -= n; }
-    ~PVec() { if (data) { shrink(size); fn_80079210(data); } }
+    ~PVec() { if (data) { int n = ((u8*)data + size) - (u8*)data; size -= n; fn_80079210(data); } }
     T* begin() { return data; }
     T* end() { return data + size; }
     static u32 dist(T* const& a, T* const& b) { return b - a; }
@@ -133,7 +135,7 @@ static inline void push_back(PVec* v, T const& x) {
         v->size = ns;
         v->data[ns - 1] = x;
     } else {
-        if (0x3FFFFFFF - c < 1) {
+        if (0x3FFFFFFFUL - c < 1) {
             lengthError();
         }
         SplitBuffer buf(0, &v->cap); n = v->size + 1 - c;

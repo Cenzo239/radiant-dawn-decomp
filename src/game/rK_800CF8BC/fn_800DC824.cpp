@@ -1,11 +1,7 @@
-/* Round 21 draft of fn_800DC9D4, level `other`, now COMPLETE (the r20 file lacked the
-   camera look-at block). What differs from the original: three `frsp`
-   instructions (105 vs 108 instructions in fn_800DC824). The original copies the
-   saved point to cam+0x44 and then stores frsp(x), frsp(y), frsp(z) to
-   cam+0x38; this compiler drops the float->double->float round trip for every
-   spelling tried (double parameters, long double, a double-returning inline,
-   opt_propagation off, a double temporary struct). frsp of a single-precision
-   value is the identity, so behaviour is the same. */
+/* fn_800DC824 (PastMapCamera), fn_800DC9D4 (InstantPastMapCamera): restore the map camera saved by
+ * fn_800DC770. Exact (round m39). Lever over the r21 drafts (12 bytes short each, three missing `frsp`):
+ * the look-at point is stored as `c->v38 = c->v44 = v;` (MATCHING.md round 9: a chained Vec assignment
+ * reads the stored floats back and emits stfs; frsp; stfs). */
 /* Event commands not reached in fn_800D7D74.cpp: map camera save and restore,
  * rescue/drop/child-send, hide point, tile highlight and post effect colour. */
 #include "game/rK_800CF8BC/types.h"
@@ -236,23 +232,11 @@ int fn_800E0CDC(int id, u8 r, u8 g, u8 b);
 #pragma use_lmw_stmw off
 /* ---- from rK_800CF8BC/wip/fn_800DC770.cpp ---- */
 extern "C" {
-/* Near misses from fn_800DC770.cpp. Same declarations as that file.
- * fn_800DC770 (CopyMapCamera): 5 words, f0/f2 colouring of two float loads.
- * fn_800DC824 (PastMapCamera), fn_800DC9D4 (InstantPastMapCamera): the look-at
- *   copy wants `lfs f1; frsp f3,f1; stfs f1,0x44; stfs f3,0x38`. No spelling tried
- *   emits the frsp, so they are 12 bytes short. camSet below is empty on purpose:
- *   its body was being varied by script.
- * fn_800DFD3C: 44 words, only the FIFO base: lis 0xCC01 should be r6 above the
- *   four colour bytes, but it lands in r5 and the alpha byte takes r6. */
-#define WGF (*(volatile f32*)0xCC008000)
-#define WGB (*(volatile u8*)0xCC008000)
 
 
-/* Look-at: the point goes to +0x44 and, through a double-typed path, to +0x38. */
-static inline void vset(Vec* d, f64 x, f64 y, f64 z) { d->x = x; d->y = y; d->z = z; }
+/* Look-at: the point goes to +0x44 and +0x38; the chained assignment reads the stored value back (frsp). */
 static inline void camLook(Cam* c, const Vec& v) {
-    c->v44 = v;
-    vset(&c->v38, v.x, v.y, v.z);
+    c->v38 = c->v44 = v;
 }
 
 #define RESTORE_A(c, s)                     \
@@ -278,6 +262,26 @@ static inline void restoreB(Cam* c, SavedCam* s) {
     fn_800620A8(&lbl_803CAB38, s->tx, s->ty);
 }
 
+int fn_800DC824() {
+    if (lbl_804CB700 & 0x8001) {
+        if (lbl_803E8F78.valid) {
+            Cam* c = fn_8012FCD0();
+            if (c) {
+                SavedCam* s = &lbl_803E8F78;
+                RESTORE_A(c, s)
+            }
+        }
+    } else {
+        if (lbl_803E8F78.valid) {
+            Cam* c = fn_8012FCD0();
+            if (c) {
+                restoreB(c, &lbl_803E8F78);
+            }
+        }
+    }
+    return 1;
+}
+
 int fn_800DC9D4() {
     if (lbl_803E8F78.valid) {
         Cam* c = fn_8012FCD0();
@@ -289,10 +293,4 @@ int fn_800DC9D4() {
     return 1;
 }
 
-static inline void pos3(f32 x, f32 y, f32 z) {
-    WGF = x;
-    WGF = y;
-    WGF = z;
-}
-static inline void col4(TileFx* p) {}
 }

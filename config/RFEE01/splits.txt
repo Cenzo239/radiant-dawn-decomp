@@ -493,6 +493,9 @@ tu/game/rT_80026898/tu_80027AE0.cpp:
 	.text       start:0x80027AE0 end:0x80027D9C
 	.data       start:0x803793E8 end:0x80379438
 
+tu/game/rT_80026898/tu_80027D9C.cpp:
+	.text       start:0x80027D9C end:0x800282A0
+
 tu/game/rT_80026898/tu_800282A0.cpp:
 	.text       start:0x800282A0 end:0x800285CC
 

@@ -1,5 +1,16 @@
-/* NEAR MISS: fn_80027D9C. Structure is right (317 of 321 words before register fixes); saved-register ranking is wrong: wants n r31, got r30, uses r29, params r24..r28, f r20. Wrapping the body in an inline moves the params down, but a head-level s8 f pushes them back up. */
+/* fn_80027D9C: one combatant's strike sequence (Astra x5, Adept +1, doubling skills; names guessed).
+ * Exact (round m39). Levers over the r21 wip draft (233 words, 16 bytes short):
+ *   - the battle context as `extern Battle lbl_803C8E80` with `#define BT (&lbl_803C8E80)` (as in fn_8002AAEC)
+ *     instead of a cast of the u8[] extern: CW then re-forms its address per loop / per roll test (size right);
+ *   - the Astra/Adept/double block as `static inline Loops(...)` taking n, got, uses by reference (they colour
+ *     first) and the skill value as `r.f` by value, with the defender's biorhythm calls inside the inline (keeps
+ *     the `lbz` of f before them and colours f after the parameters);
+ *   - in Loops, `int k` at inline level and the first loop's `int i` block-scoped;
+ *   - the strike loop reads the roll table through a local `Roll* rl = &lbl_803C8DA0;`.
+ */
+#define lbl_803C8E80 lbl_unused
 #include "game/rB_8002E1C4/battle.h"
+#undef lbl_803C8E80
 
 /* One combatant's strike sequence, repeated for Astra, Adept and doubling skills. */
 struct Rec7 { s8 a, b, c, d, e, f, g; };
@@ -29,10 +40,11 @@ void fn_80026360(Roll* r, int k);
 void fn_80026440(Roll* r, int k);
 void fn_8002FFDC(BU* p, Slot* s);
 void fn_80025FD0(Roll* r);
-void fn_8002600C(void* log, int code, int v);
+void fn_8002600C(void* log, u8 code, int v);
 void fn_800285CC(Battle* b, BU* a, BU* d, int i);
 void fn_80027AE0(Battle* b, BU* a, BU* d);
-#define BT ((Battle*)lbl_803C8E80)
+extern Battle lbl_803C8E80;
+#define BT (&lbl_803C8E80)
 
 static inline int rollP(int n) {
     if (BT->f15ec & 0x4000) {
@@ -47,25 +59,14 @@ static inline int over(Battle* b) {
 }
 
 #pragma use_lmw_stmw on
-static inline void fn_80027D9C_b(Battle* b, BU* a, BU* d, u8 code, int follow) {
-    a->x482 = 0;
-    if (fn_80030CBC(a)->data && !fn_8010931C(a->u.x110) && !fn_8011B77C(a->u.x12c, lbl_804CA580)) {
-    {
-    int n = 1;
-    if (fn_801116B8(fn_80030CBC(a))->lo & 0x100) n = 2;
-    {
-    int got = 0;
-    int uses = 0;
-    if (fn_80030CBC(a)->data) uses = fn_80030CBC(a)->uses;
-    f32 bioA = fn_80127868(a);
-    Rec7 r = fn_801278B8(a, bioA);
-    s8 f = r.f;
+static inline void Loops(Battle* b, BU* a, BU* d, s8 f, int& n, int& got, int& uses) {
+    int k;
     f32 bioB = fn_80127868(d);
     fn_801278B8(d, bioB);
     {
         int i;
         for (i = 0; i < n; i++) {
-            int k = i + got;
+            k = i + got;
             if (!(lbl_803C8DA0.x20[lbl_803C8DA0.xa0 + k] & 1)) {
                 if (!fn_8011B77C(a->u.x12c, lbl_804CA5E8)) continue;
                 if (b->f15ec & 0x100) continue;
@@ -101,17 +102,32 @@ static inline void fn_80027D9C_b(Battle* b, BU* a, BU* d, u8 code, int follow) {
             n *= 2;
         }
     }
+}
+void fn_80027D9C(Battle* b, BU* a, BU* d, int code, int follow) {
+    a->x482 = 0;
+    if (fn_80030CBC(a)->data && !fn_8010931C(a->u.x110) && !fn_8011B77C(a->u.x12c, lbl_804CA580)) {
+    {
+    int n = 1;
+    if (fn_801116B8(fn_80030CBC(a))->lo & 0x100) n = 2;
+    {
+    int got = 0;
+    int uses = 0;
+    if (fn_80030CBC(a)->data) uses = fn_80030CBC(a)->uses;
+    f32 bioA = fn_80127868(a);
+    Rec7 r = fn_801278B8(a, bioA);
+    Loops(b, a, d, r.f, n, got, uses);
     }
     fn_8002FFDC(a, fn_80030CBC(a));
     a->x486 = 0;
     a->x488 = 0;
     {
         int i;
+        Roll* rl = &lbl_803C8DA0;
         for (i = 0; i < n; i++) {
-            u8 c = lbl_803C8DA0.x0[lbl_803C8DA0.xa0];
+            u8 c = rl->x0[rl->xa0];
             if (c & 8) return;
             if (c & 0x10) {
-                fn_80025FD0(&lbl_803C8DA0);
+                fn_80025FD0(rl);
             } else {
                 fn_8002600C(b->log, 0x24, 0);
                 fn_8002600C(b->log, code, 0);
@@ -132,9 +148,6 @@ static inline void fn_80027D9C_b(Battle* b, BU* a, BU* d, u8 code, int follow) {
         fn_8002600C(b->log, 0x71, 0);
         fn_8002600C(b->log, 0x2a, 0);
     }
-}
-void fn_80027D9C(Battle* b, BU* a, BU* d, u8 code, int follow) {
-    fn_80027D9C_b(b, a, d, code, follow);
 }
 #pragma use_lmw_stmw reset
 }

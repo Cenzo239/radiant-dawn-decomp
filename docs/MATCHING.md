@@ -1258,3 +1258,9 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
 - An index temporary CW CSEs (`i*4` for `tbl[i]`) is coloured before own locals; to colour it late, make it an own local assigned after the call with a cast self-copy.
 - A struct-wrapped constant used as an inline call expression at each use (`#define csp mkcs()`) colours differently from a local holding it (fn_8005586C 9 -> 5).
 - Volatile pairs (fn_80055A64, fn_8005586C, fn_8019555C) still have no source lever.
+
+## Round m39 (two Opus agents, far drafts)
+
+- 3 new exact: fn_80027D9C (rB, 0x504: the battle context as a typed extern `extern Battle lbl_803C8E80; #define BT (&lbl_803C8E80)` instead of a cast `u8[]` gives the per-loop address re-forms (233 -> 85); the Astra/Adept block as an inline with own locals by reference and the defender's calls moved inside; `Roll* rl = &lbl_803C8DA0;`), fn_800DC824 and fn_800DC9D4 (rK cameras: `c->v38 = c->v44 = v;`).
+- Improved drafts (wip updated): fn_800FA590 240 -> 59 words at the right size, fn_80144324 78 -> 30, fn_8023E264/fn_8023E8EC 364 -> 330 (lock pointer vs hoisted `lis` wall). Scratch: build/tmp/m39/{a,b}/ (local), with triage files (b/tri2.txt has register-masked diff counts: several 100+-word rows are register-only).
+- Lessons: a typed global extern stops address CSE across loops; own locals used in an inline colour first even by value, pass a member expression to colour one late; an inline's aggregate templates are created once at its definition (parse order sets .rodata order); a different integer type (`0x3FFFFFFFUL - c` vs `0x3FFFFFFF - c`) prevents CSE; which loop invariants CW hoists decides which long-lived value keeps a register; a global-base local assigned at function top stays separate, assigned just before the loop it is merged.
