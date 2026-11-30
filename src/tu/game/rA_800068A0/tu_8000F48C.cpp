@@ -197,6 +197,10 @@ static inline void GCamera_UpdateView(GCamera* c) {
     GCamera_UpdateViewProj(c);
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8000F48C(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = 608.0f; tu_f = 448.0f; tu_f = 1.0f; tu_f = 2.0f; tu_f = 2000.0f; tu_f = 80.0f; tu_f = 30.0f; tu_f = 1.3333332538604736f; } }
+#pragma pop
 extern "C" {
 /* GCamera_Init */
 void fn_8000F48C(GCamera* c) {
@@ -450,6 +454,10 @@ extern "C" {
 /* PSMTXInverse? */
 extern void fn_80312378(Mtx a, Mtx b, Mtx ab);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8000FBA0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.100000023841858f; tu_f = 0.01745329238474369f; tu_f = 0.5f; tu_f = 0.6666666865348816f; } }
+#pragma pop
 extern "C" {
 /* PSMTXConcat */
 
@@ -3841,6 +3849,10 @@ extern "C" {
 /* GXInitLightColor */
 extern void fn_80305568(GXLightObj* lt, u32 id);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80011280(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = -10000.0f; tu_f = 64.0f; tu_f = -63.0f; } }
+#pragma pop
 extern "C" {
 /* GXLoadLightObjImm */
 

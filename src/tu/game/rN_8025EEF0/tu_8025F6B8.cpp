@@ -234,16 +234,14 @@ Dict14* fn_802600A4(const char* s) {
 /* ---- fn_80260140: not matching yet, assembled from the original instructions */
 /* no C version of fn_80260140 yet */
 namespace tu_asm {
-extern "C" { extern __declspec(section ".data") unsigned char lbl_80391920[16] = {0x3F, 0x80, 0x00, 0x00, 0x3F, 0x13, 0x9C, 0x6B, 0x3E, 0xB2, 0x7E, 0xD3, 0x3F, 0x13, 0x9C, 0x6B}; }
-extern "C" { extern __declspec(section ".data") unsigned char lbl_80391930[16] = {0x3F, 0x80, 0x00, 0x00, 0x3F, 0x13, 0x7A, 0x6F, 0x3E, 0xB2, 0x16, 0x43, 0x3F, 0x13, 0x7A, 0x6F}; }
 #pragma push
 #pragma force_active off
-extern "C" { void tu_lit_fn_80260140_2(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.3486238420009613f; tu_f = 0.6513761281967163f; tu_f = 0.3478260934352875f; tu_f = 0.6521738767623901f; tu_f = 0.0f; tu_f = 230.0f; tu_f = 256.0f; } }
+extern "C" { void tu_lit_fn_80260140_0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.3486238420009613f; tu_f = 0.6513761281967163f; tu_f = 0.3478260934352875f; tu_f = 0.6521738767623901f; tu_f = 0.0f; tu_f = 230.0f; tu_f = 256.0f; } }
 #pragma pop
 __declspec(section ".sdata2") static const unsigned char tu_d_804D00AC[4] __attribute__((aligned(4))) = {0x42, 0xC2, 0x00, 0x00}; /* lbl_804D00AC */
 #pragma push
 #pragma force_active off
-extern "C" { void tu_lit_fn_80260140_4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; } }
+extern "C" { void tu_lit_fn_80260140_2(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; } }
 #pragma pop
 extern "C" {
 asm void fn_80260140(void) {

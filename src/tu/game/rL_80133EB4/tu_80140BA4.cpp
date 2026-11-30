@@ -449,10 +449,6 @@ extern void fn_80303D74(void);
 extern "C" {
 extern void fn_803061BC(void);
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_80140E68(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 5.0f; tu_f = 304.0f; tu_f = 448.0f; tu_f = 64.0f; } }
-#pragma pop
 extern "C" {
 void fn_80140E68(void) {
     Wk* w;

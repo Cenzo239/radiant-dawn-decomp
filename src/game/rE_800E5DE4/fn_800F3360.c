@@ -203,7 +203,7 @@ extern void* lbl_804CA4E0;
 extern void* lbl_804CA4E4;
 extern void* lbl_804CA4E8;
 extern void* lbl_804CA4EC;
-extern u8 lbl_80367BA4[];
+extern char lbl_80367BA4[];   /* (char like the other files of the unit: one definition fits all, m37) */
 #if TARGET_PC
 extern FE10_PROTO int fn_80007630(void*, char *);
 #else

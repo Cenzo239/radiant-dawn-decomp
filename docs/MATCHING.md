@@ -1245,3 +1245,9 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
 - Walls: fn_801586C8 (the first-computed compare flag always takes r31; a threshold effect of the number of live values), fn_802818FC, fn_80136E74, fn_8004564C, fn_80275FD4.
 - Near misses: fn_8000A838 14 diff lines (build/tmp/m36/c/a838_best.cpp), fn_8015F07C 10, fn_8005586C 9, fn_80054378 12, fn_8015804C 3 (drafts in build/tmp/m36/b/, local).
 - Triage note: grep and definition regexes miss token-pasted names (`fn_##addr` macros) and functions in files named after another function; check every candidate file with check_func.
+
+## Round m37 (three Opus agents)
+
+- 5 new exact functions: fn_801F19A0 (self-copy of a pointer right before its store swaps r0/r5), fn_8015F07C (narrow-cast class chosen per value: `int cx = (s16)...` early, `s16 cy` normal; flag save/restore moved into a static inline), fn_80280060 (a named `f32 b = 1.0f;` block local loads that literal first; self-copied `s16` call argument), fn_801E7990 (self-copy of an intermediate expression `d = (s16)(int)d;` fixes a three-way volatile rotation), fn_801C63F0 (both float arguments of a call as named locals in the original's load order).
+- Notes: the cast self-copy does not work for floats, a plain named local does; a constant self-copy in straight-line code folds away; wrapping a field load in a trivial inline moves a value later; `(Block*)h->p20` vs `(Block*)((u8*)h + 0x20)` decides store-to-load forwarding.
+- Near misses: fn_8015804C 3, fn_8019555C 2, fn_8021CF08 8, fn_8005586C 9, fn_80054378 12, fn_8015DC64 11, fn_80109DF8 3, fn_800785FC 5, fn_8023DC38 3, fn_80161A54 7 (drafts in build/tmp/m37/{a,b}/, local).

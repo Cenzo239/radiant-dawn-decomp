@@ -569,6 +569,58 @@ def ctor_entry(f):
 DATA_SECS = (".sdata2", ".rodata", ".data", ".sdata")
 
 
+_C_NAMED = set()     # labels the C sources of the unit being generated name (see generate)
+_C_SECS = set()      # data sections the C side of that unit uses (see generate)
+
+
+def _asm_only(t, asm_fns, S, seen=None):
+    """t is referenced only by asm functions of the unit, or by data that itself is referenced
+    only by them (a string that only an asm function's table points at: the table's bytes carry
+    no relocation, so nothing else defines the string; round m37)."""
+    o = S.get(t)
+    if o is None or not o.refby:
+        return False
+    seen = set() if seen is None else seen
+    if t in seen:
+        return True
+    seen.add(t)
+    for r in o.refby:
+        if r in asm_fns:
+            continue
+        ro = S.get(r)
+        if ro is None or ro.sec not in DATA_SECS or not _asm_only(r, asm_fns, S, seen):
+            return False
+    return True
+
+
+def lit_extent(o, S=None):
+    """(address, size) of the literal an .sdata2 symbol really is. dtk splits a float followed
+    by a 4-byte aggregate template whose last byte the code loads with lbz into a 7-byte and a
+    1-byte item (804CDB2C/33, 804CED78/7F, ...): the 7-byte item is the 4-byte float, the
+    1-byte item the last byte of the template word (round m37). Same for 7 + 9 bytes (804CF7F8:
+    0.1f and three colour templates)."""
+    if o.sec != ".sdata2" or not ((o.size == 7 and o.addr % 4 == 0) or (o.size % 4 == 1 and o.addr % 4 == 3)):
+        return o.addr, o.size
+    import bisect
+    import place as PL
+    S = S or PL.dolmodel()[0]
+    by = PL.dolmodel()[2]
+
+    def at(a):
+        k = bisect.bisect_left(by, (a, ""))
+        while k < len(by) and by[k][0] == a:
+            x = S.get(by[k][1])
+            if x is not None and x.sec == ".sdata2":
+                return x
+            k += 1
+        return None
+    if o.size == 7:
+        n = at(o.addr + 7)
+        return (o.addr, 4) if n is not None and n.size % 4 == 1 else (o.addr, o.size)
+    p = at(o.addr - 7)
+    return (o.addr - 3, o.size + 3) if p is not None and p.size == 7 else (o.addr, o.size)
+
+
 def asm_private_data(f, asm_fns, done, shared=False, lang=".c", named=(), decl_text=""):
     """Data only the asm functions of the unit reference (literals, strings, jump tables, ...):
     in the original TU the compiler emitted it at the function's position, so the TU defines
@@ -585,13 +637,16 @@ def asm_private_data(f, asm_fns, done, shared=False, lang=".c", named=(), decl_t
     S = PL.dolmodel()[0]
     dol = _dol()[0]
     out = []
+    asm_set = set(asm_fns)
     for t, _add in S[f].refs:
         o = S.get(t)
         if o is None or o.sec not in DATA_SECS or t in done or not o.size:
             continue
         if not o.refby:
             continue
-        if not o.refby <= set(asm_fns):
+        if _C_SECS and o.sec not in _C_SECS:
+            continue
+        if not _asm_only(t, asm_set, S):
             if not shared:
                 continue
             first = min(o.refby, key=lambda n: S[n].addr if n in S else 1 << 32)
@@ -606,23 +661,34 @@ def asm_private_data(f, asm_fns, done, shared=False, lang=".c", named=(), decl_t
                 done.add(t)
                 out.append((o.addr, o, "@@DEF" + d))
                 continue
-            if o.sec != ".sdata2" or o.size not in (4, 8):
+            la, ls = lit_extent(o, S)
+            if o.sec != ".sdata2" or ls not in (4, 8) or la != o.addr:
                 continue
-            stmt = _lit_stmt(dol.read(o.addr, o.size))
+            stmt = _lit_stmt(dol.read(la, ls))
             if stmt is None:
                 continue
             done.add(t)
             out.append((o.addr, o, stmt))
             continue
         done.add(t)
-        if o.sec == ".sdata2" and o.size in (4, 8) and not any(dol.read(o.addr, o.size)):
-            # all-zero constant bytes would go to .sbss2: a 0.0 literal pools in .sdata2
-            out.append((o.addr, o, "tu_f = 0.0f;" if o.size == 4 else "tu_d = 0.0;"))
-            continue
-        kind = o.attrs.get("data", "")
-        al = int(o.attrs.get("align", "0"), 0) or {"double": 8, "float": 4, "4byte": 4, "2byte": 2, "byte": 1,
-                                                  "string": 1, "wstring": 2}.get(kind) or (4 if o.addr % 4 == 0 else 1)
-        out.append((o.addr, o, al))
+        out.append(_private_item(o, dol))
+    # data that only this data references (strings of a pointer table, ...): emitted with it,
+    # in address order (the table's bytes hold their absolute addresses; round m37)
+    work = [o for _a, o, al in out if not isinstance(al, str)]
+    while work:
+        o = work.pop()
+        for t, _add in o.refs:
+            o2 = S.get(t)
+            if o2 is None or o2.sec not in DATA_SECS or t in done or not o2.size or t in _C_NAMED or \
+                    (_C_SECS and o2.sec not in _C_SECS):
+                continue
+            if not _asm_only(t, asm_set, S):
+                continue
+            done.add(t)
+            it = _private_item(o2, dol)
+            out.append(it)
+            if not isinstance(it[2], str):
+                work.append(o2)
     lines = []
     group = []
 
@@ -649,12 +715,128 @@ def asm_private_data(f, asm_fns, done, shared=False, lang=".c", named=(), decl_t
             continue
         flush()
         names.append(o.name)
-        b = dol.read(o.addr, o.size)
+        la, ls = lit_extent(o, S)
+        b = dol.read(la, ls)
         const = "const " if o.sec in (".sdata2", ".rodata") else ""
-        lines.append(f'__declspec(section "{o.sec}") static {const}unsigned char tu_d_{o.addr:08X}[{o.size}] '
-                     f'__attribute__((aligned({al}))) = {{{", ".join("0x%02X" % x for x in b)}}}; /* {o.name} */\n')
+        lines.append(_bytes_decl(o, la, b, al, const))
     flush()
     return "".join(lines), names
+
+
+def anchored_private_data(functions, asm_fns):
+    """Data that only asm-private data references (no function at all: the strings of a pointer
+    table only asm functions read), and asm-private data the pool puts before its asm user
+    (file-scope tables) -> {function: [objects]}: each is defined right before the
+    first function of the unit that is the first user of an object at a higher address in the
+    same section, i.e. where the original compiler made it while parsing the table (a file-scope
+    table is parsed before the functions that use it; round m37)."""
+    import place as PL
+    S = PL.dolmodel()[0]
+    asm_set = set(asm_fns)
+    fset = set(functions)
+    items, seen = [], set()
+    user = {}     # direct items: the asm function that would define it (asm_private_data)
+    for f in functions:
+        if f not in asm_set or f not in S:
+            continue
+        work = [S[t] for t, _a in S[f].refs if t in S and S[t].sec in DATA_SECS and _asm_only(t, asm_set, S)]
+        for o in work:
+            if o.name not in seen and o.size:
+                seen.add(o.name)
+                items.append(o)
+                user[o.name] = f
+        while work:
+            o = work.pop()
+            for t, _a in o.refs:
+                o2 = S.get(t)
+                if o2 is None or t in seen or o2.sec not in DATA_SECS or not o2.size:
+                    continue
+                seen.add(t)
+                if all(r in S and S[r].sec in DATA_SECS for r in o2.refby) and _asm_only(t, asm_set, S):
+                    items.append(o2)
+                work.append(o2)
+    out = {}
+    for o in items:
+        at = None
+        for f in functions:
+            if f not in S:
+                continue
+            for t, _a in S[f].refs:
+                x = S.get(t)
+                if x is None or x.sec != o.sec or x.addr <= o.addr:
+                    continue
+                first = min((r for r in x.refby if r in fset), key=lambda n: S[n].addr, default=None)
+                if first == f:
+                    at = f
+                    break
+            if at:
+                break
+        if o.name in user:
+            # referenced by an asm function directly: earlier than it only when the pool says
+            # so (a file-scope table parsed before the functions; else asm_private_data)
+            if at is None or functions.index(at) >= functions.index(user[o.name]):
+                continue
+            if o.sec == ".sdata2" and lit_extent(o)[1] in (4, 8) and _lit_stmt(_dol()[0].read(*lit_extent(o))) is not None:
+                continue    # (float literals: made by the asm function's own position/helpers)
+        if at:
+            out.setdefault(at, []).append(o)
+    return out
+
+
+def _bytes_decl(o, la, b, al, const):
+    """The definition of the bytes b of data object o (at la) for its place in its section.
+    MWCC gives every array (and struct) at least 4-byte alignment, `aligned(1)` notwithstanding,
+    so data that sits off a word boundary or is followed by data off a word boundary (the
+    u8 variables 804CA4B0/B1/B2) is written as unsigned char scalars, which MWCC packs; an
+    object whose size is a multiple of 8 at 4 mod 8 is split (lbl_80367B8C, 24 bytes); zero
+    bytes would go to .bss/.sbss/.sbss2, hence explicit_zero_data (round m37)."""
+    import bisect
+    import place as PL
+    S, _d, by = PL.dolmodel()
+    end = la + len(b)
+    k = bisect.bisect_left(by, (end, ""))
+    nxt = next((S[n] for a, n in by[k:k + 4] if a == end and n in S and S[n].sec == o.sec), None)
+    if la % 4 or (end % 4 and nxt is not None):
+        d = "".join(f'__declspec(section "{o.sec}") static {const}unsigned char tu_d_{la:08X}_{i} = 0x{x:02X};\n'
+                    for i, x in enumerate(b))
+        return f"/* {o.name} */\n#pragma push\n#pragma explicit_zero_data on\n{d}#pragma pop\n"
+    if la % 8 == 4 and len(b) % 8 == 0:
+        # MWCC 8-aligns every object whose size is a multiple of 8 (arrays, structs, whatever
+        # `aligned()` says): at 4 mod 8 it is written as a word and the rest
+        return _bytes_decl(o, la, b[:4], al, const) + _bytes_decl(o, la + 4, b[4:], al, const)
+    d = (f'__declspec(section "{o.sec}") static {const}unsigned char tu_d_{la:08X}[{len(b)}] '
+         f'__attribute__((aligned({al}))) = {{{", ".join("0x%02X" % x for x in b)}}}; /* {o.name} */\n')
+    if not any(b):
+        d = "#pragma push\n#pragma explicit_zero_data on\n" + d + "#pragma pop\n"
+    return d
+
+
+def private_bytes(objs, lang):
+    """Byte definitions of data objects (see anchored_private_data)."""
+    dol = _dol()[0]
+    lines = []
+    for o in sorted(objs, key=lambda o: o.addr):
+        la, ls = lit_extent(o)
+        b = dol.read(la, ls)
+        al = _private_item(o, dol)[2]
+        al = al if isinstance(al, int) else 4
+        const = "const " if o.sec in (".sdata2", ".rodata") else ""
+        lines.append(_bytes_decl(o, la, b, al, const))
+    return "".join(lines)
+
+
+def _private_item(o, dol):
+    """(address, object, alignment or literal statement) of one asm-private data object."""
+    la, ls = lit_extent(o)
+    if o.sec == ".sdata2" and ls in (4, 8) and la == o.addr and not any(dol.read(la, ls)):
+        # all-zero constant bytes would go to .sbss2: a 0.0 literal pools in .sdata2
+        return (o.addr, o, "tu_f = 0.0f;" if ls == 4 else "tu_d = 0.0;")
+    if (la, ls) != (o.addr, o.size):
+        return (la, o, 4)
+    kind = o.attrs.get("data", "")
+    al = int(o.attrs.get("align", "0"), 0) or {"double": 8, "float": 4, "4byte": 4, "2byte": 2, "byte": 1,
+                                              "string": 1, "wstring": 2}.get(kind) or (4 if o.addr % 4 == 0 else 1)
+    return (o.addr, o, al)
 
 
 _FLOAT_DECL = r"(?m)^[ \t]*extern\s+(?:const\s+|volatile\s+)*(f32|float|f64|double)\s+%s\s*;"
@@ -675,20 +857,23 @@ def literal_rewrites(names, parsed, files, decl_text):
     out = {}
     for n in names:
         o = S.get(n)
-        if o is None or o.sec != ".sdata2" or o.size not in (4, 8):
+        if o is None or o.sec != ".sdata2":
+            continue
+        la, ls = lit_extent(o, S)
+        if ls not in (4, 8) or la != o.addr:
             continue
         m = re.search(_FLOAT_DECL % n, decl_text)
-        if not m or {"f32": 4, "float": 4, "f64": 8, "double": 8}[m.group(1)] != o.size:
+        if not m or {"f32": 4, "float": 4, "f64": 8, "double": 8}[m.group(1)] != ls:
             continue
         if re.search(r"&\s*%s\b" % n, funcs) or re.search(r"\b%s\s*(?:\[|=[^=]|\+\+|--|\+=|-=|\*=|/=)" % n, funcs):
             continue
-        v = _st.unpack(">f" if o.size == 4 else ">d", dol.read(o.addr, o.size))[0]
+        v = _st.unpack(">f" if ls == 4 else ">d", dol.read(la, ls))[0]
         if not math.isfinite(v):
             continue
         txt = repr(v)
         if "e" not in txt and "." not in txt:
             txt += ".0"
-        out[n] = f"({txt}f)" if o.size == 4 else f"({txt})"
+        out[n] = f"({txt}f)" if ls == 4 else f"({txt})"
     return out
 
 
@@ -717,16 +902,20 @@ def order_helper(f, unit, named, done, lang):
     stmts = []
     for t, _a in sorted(S[f].refs, key=lambda x: S[x[0]].addr if x[0] in S else 0):
         o = S.get(t)
-        if o is None or o.sec != ".sdata2" or o.size not in (4, 8) or t in done or t in named or not o.refby:
+        if o is None or o.sec != ".sdata2" or t in done or t in named or not o.refby:
             continue
         if not o.refby <= unit:
             continue
         first = min(o.refby, key=lambda n: S[n].addr if n in S else 1 << 32)
         if first != f:
             continue
-        st = _lit_stmt(dol.read(o.addr, o.size))
+        la, ls = lit_extent(o, S)
+        st = _lit_stmt(dol.read(la, ls)) if ls in (4, 8) and la == o.addr else None
         if st is None:
-            continue
+            # the function's own aggregate initialiser template ({0, 0, 0, 0xFF}, ...): MWCC
+            # makes it while parsing, in source order with the literals; a helper would put the
+            # literals after it ahead of it, so the helper stops here (round m37)
+            break
         done.add(t)
         stmts.append(st)
     if len(stmts) < 2:
@@ -973,7 +1162,8 @@ def define_item(name, lang, decl_text):
     S = _dol()[1]
     o = S[name]
     m = re.search(r"(?m)^[ \t]*extern\s+(?!\"C\")([^;{}()=]*?\b%s\b[^;{}()=]*);" % re.escape(name), decl_text)
-    arr = re.search(r"(?m)^[ \t]*extern\s+((?:const\s+|volatile\s+)*)(u8|s8|char|unsigned char|signed char|u16|s16|u32|s32|int|f32|float)\s+%s\s*\[\s*(0x[0-9A-Fa-f]+|\d*)\s*\]\s*;" % re.escape(name), decl_text)
+    # (also one declarator of a list, `extern char lbl_A[], lbl_B[];`: round m37)
+    arr = re.search(r"(?m)^[ \t]*extern\s+((?:const\s+|volatile\s+)*)(u8|s8|char|unsigned char|signed char|u16|s16|u32|s32|int|f32|float)\s+(?:\w+\s*\[[^\]\n]*\]\s*,\s*)*%s\s*\[\s*(0x[0-9A-Fa-f]+|\d*)\s*\]\s*[;,]" % re.escape(name), decl_text)
     if o.sec in (".bss", ".sbss") and m:
         d = re.sub(r"\bconst\b", "", m.group(1)).strip() + ";"
     elif arr and o.sec not in (".bss", ".sbss"):
@@ -1508,8 +1698,36 @@ def generate(functions, ok_files, header_note="", fallback=False, force_asm=(), 
     rw = literal_rewrites(lit_rw, parsed, files, decl_text) if lit_rw else {}
     named -= set(rw)
     order_done = set()
+    anchored = {}
+    if asm_data:
+        # (not the labels a C source of the unit names or defines itself)
+        c_named = {n for p in files for ch in parsed[p] for n in re.findall(r"\blbl_[0-9A-F]{8}\b", ch.text)}
+        # (defined, not only declared: a line naming it without `extern`)
+        c_defined = {n for p in files for ch in parsed[p] if ch.kind == "decl"
+                     for ln in strip_comments(ch.text).split("\n") if "extern" not in ln
+                     for n in re.findall(r"\blbl_[0-9A-F]{8}\b", ln)}
+        _C_NAMED.clear()
+        _C_NAMED.update(c_defined)    # (nor in asm_private_data's closure)
+        # data sections the C side of the unit has data of its own in (literals and statics:
+        # code references to data only the unit uses that the sources do not name as extern;
+        # labels its sources define): asm-private data of any other section is left to dtk's split around the unit;
+        # bytes there would only give the object a section place.py cannot base (opwords carry
+        # no relocation; .sdata of the u8 variables 804CA4B0.. in unit 0x800F22E8; round m37)
+        import place as PL
+        S_ = PL.dolmodel()[0]
+        _C_SECS.clear()
+        fset_ = set(functions)
+        _C_SECS.update(S_[t].sec for f in functions if f not in asm_fns and f in S_ for t, _a in S_[f].refs
+                       if t in S_ and t not in c_named and S_[t].refby and all(r in fset_ or (r in S_ and S_[r].sec in DATA_SECS)
+                                                         for r in S_[t].refby))
+        _C_SECS.update(S_[n].sec for n in c_defined if n in S_)
+        for f, objs in anchored_private_data(functions, asm_fns).items():
+            objs = [o for o in objs if o.name not in c_defined and o.sec in _C_SECS]
+            data_done.update(o.name for o in objs)
+            if objs:
+                anchored[f] = objs
     for f in functions:
-        defs = []
+        defs = [private_bytes(anchored[f], lang)] if f in anchored else []
         for name in def_at.get(f, ()):
             dl = lang if f in asm_fns or lang == ".c" else (".c" if c_native and origin.get(f, "").endswith(".c") else ".cpp")
             d = define_item(name, dl, decl_text)

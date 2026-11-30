@@ -161,6 +161,15 @@ static inline void GX2(s16 x, s16 y, s16 u, s16 w) {
     FIFO_S = w;
 }
 }
+/* lbl_804CD59C: named by the C code, defined at its first user */
+extern "C" { __declspec(section ".sdata2") const f32 lbl_804CD59C = 1.0f; }
+
+/* lbl_804CD5A4: named by the C code, defined at its first user */
+extern "C" { __declspec(section ".sdata2") const f32 lbl_804CD5A4 = 448.0f; }
+
+/* lbl_804CD5A8: named by the C code, defined at its first user */
+extern "C" { __declspec(section ".sdata2") const f32 lbl_804CD5A8 = 608.0f; }
+
 #pragma push
 #pragma force_active off
 extern "C" { void tu_ord_fn_800C7B74(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 255.99000549316406f; tu_f = 1.0f; tu_f = 0.0f; tu_f = 448.0f; tu_f = 608.0f; tu_f = -1000.0f; tu_f = 10.0f; tu_f = 0.009999999776482582f; tu_d = tu_u; } }

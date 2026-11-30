@@ -3,7 +3,7 @@
 typedef struct W2 { u32 a, b; } W2;
 typedef struct W3 { W2 ab; u32 c; } W3;
 extern "C" {
-extern W3 lbl_80367AD0;
+extern u32 lbl_80367AD0[4];   /* (m37: an array the build can define in place, def=) */
 extern W3 lbl_80367AA0;
 extern void fn_80312654(f32 (*)[4], int, f32);
 extern void fn_80312AC0(f32 (*)[4], const Vec*, const Vec*, const Vec*);
@@ -28,7 +28,7 @@ void fn_800F33A4(int i, f32 (*out)[4], f32 x, f32 y, f32 w, f32 h, f32 ang) {
     e0.x = x;
     e0.y = y;
     *(W3*)&eye = *(W3*)&e0;
-    *(W3*)&up = lbl_80367AD0;
+    *(W3*)&up = *(W3*)lbl_80367AD0;
     if (0.0f != ang) {
         fn_80312654(r, 0x5A, 0.017453292f * ang);
         if (i == 0) fn_80312DB4(r, &up, &up);

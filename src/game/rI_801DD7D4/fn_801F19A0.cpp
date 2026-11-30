@@ -1,5 +1,7 @@
 /* fn_801F19A0: builds the four widgets of a unit-list screen (0x84 unit list, 0x7c selector,
-   0x50 caption, 0x50 detail box) and fills the list from both unit chains. */
+   0x50 caption, 0x50 detail box) and fills the list from both unit chains.
+   Lever (m37): the caption text pointer as a cast self-copy local right before its store
+   (`char* s = lbl_8036F03C + 1; s = (char*)(void*)s;`) swaps the r0/r5 volatile pair. */
 #include "game/rI_801DD7D4/fn_wf.h"
 #pragma auto_inline off
 extern "C" {
@@ -16,9 +18,34 @@ struct L50b { WF w; int a40; u8 p44[8]; int a4c; };
 struct Units { u8* h0; u8 p[0x38]; u8* h3c; };
 struct Sc { u8 p[0x40]; L84* x40; L50b* x44; L50a* x48; L7C* x4c; };
 
+static inline void gInitB(G40* g, s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy1, s16 a26, int fl) {
+    wfInit(&g->w, x0, y0, x1, y1, ix1, iy1, a26, fl);
+    g->w.vt = lbl_8038CAF0;
+    g->a40 = 0;
+    {LN* l = &g->l44; l->next = l; l->prev = l;}
+}
+static inline void lnInitB(L84* o) { LN* l = &o->l74; l->next = l; l->prev = l; }
+static inline void l74Init(L84* o) { lnInitB(o); }
+static inline void l84InitB(L84* o, s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy1, s16 a26, int fl) {
+    gInitB((G40*)o, x0, y0, x1, y1, ix1, iy1, a26, fl);
+    o->w.vt = lbl_8038CD00;
+    o->a4c = 0;
+    o->a50 = 1;
+    o->a51 = 0;
+    o->a52 = 0;
+    o->a56 = -0x8000;
+    o->a58 = -0x8000;
+    o->a5a = 0;
+    o->a5c = 3;
+    o->a5e = 0x1e;
+    o->a60 = 0.0f;
+    o->a64 = 0;
+    o->a70 = 0; lnInitB(o); o->a7c = 0;
+    ((Lst*)o)->v2C();
+}
 static inline L84* newL() {
     L84* o = (L84*)fn_80079150(0x84);
-    if (o != NULL) l84Init(o, 0, 0x1c, 0x260, 0xe4, 0x260, 0xc8, 0x226, 0x10);
+    if (o != NULL) l84InitB(o, 0, 0x1c, 0x260, 0xe4, 0x260, 0xc8, 0x226, 0x10);
     return o;
 }
 static inline L7C* newN() {
@@ -87,7 +114,8 @@ extern "C" void fn_801F19A0(Sc* o) {
     }
     o->x48->w.a28 = 8;
     o->x48->w.id = 0x102;
-    o->x48->a40 = lbl_8036F03C + 1;
+    char* s = lbl_8036F03C + 1; s = (char*)(void*)s;
+    o->x48->a40 = s;
     fn_801E5448(o, o->x48);
     {
         L50b* p = newD();

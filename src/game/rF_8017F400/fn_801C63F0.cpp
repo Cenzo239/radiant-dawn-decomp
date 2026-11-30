@@ -1,6 +1,7 @@
-/* r20: `sched` (check_regs.py). fn_801C63F0 from wip/fn_801BCB08.cpp made self-contained with the declarations of fn_801BCB08.cpp
-   (tools/equiv/mkself.py). Moved (dd.py): two `lfs` loads of a position pair against the `addi` of a global address. The symbolic block check (r20_symcheck.py --anon)
-   finds every block equal. */
+/* fn_801C63F0 (round m37, exact): draws the help text of a battle-info link. Lever: the position pair as
+ * named f32 locals at the two direct-from-e calls (load order of the lfs pair against the global address),
+ * and `for (k = 0, n = 0; ...)` with k declared first for the order of the two zero inits. Declarations
+ * from the self-contained draft (tools/equiv/mkself.py). */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
 extern "C" {
@@ -149,13 +150,15 @@ void fn_801C63F0(BData* d, BLink* e) {
     u8 t = e->type;
     if (t >= 2 && t <= 8) {
         int want = t - 2;
-        int n = 0;
         int k;
-        for (k = 0; k < 7; k++) {
+        int n;
+        for (k = 0, n = 0; k < 7; k++) {
             u8* inv = d->unit + 0x1BC;
             if (*(u32*)(inv + k * 0x28) != 0) n++;
             if (n - 1 == want) {
-                fn_801A1F64(lbl_8041EB20, inv + k * 0x28, e->x, e->y);
+                f32 xx = e->x;
+                f32 yy = e->y;
+                fn_801A1F64(lbl_8041EB20, inv + k * 0x28, xx, yy);
                 return;
             }
         }
@@ -166,7 +169,9 @@ void fn_801C63F0(BData* d, BLink* e) {
     } else if (t == 0x12) {
         fn_801A1DCC(lbl_8041EB20, fn_80118F68(*(void**)(d->unit + 0xF0)), e2->x, e2->y);
     } else {
-        fn_801A1DCC(lbl_8041EB20, e->help, e->x, e->y);
+        f32 xx = e->x;
+        f32 yy = e->y;
+        fn_801A1DCC(lbl_8041EB20, e->help, xx, yy);
     }
 }
 }

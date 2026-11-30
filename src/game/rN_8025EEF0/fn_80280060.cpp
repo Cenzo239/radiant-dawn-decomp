@@ -1,5 +1,7 @@
-/* r19: copied from wip/fn_80280060_r17.cpp; `sched` level (same instructions per basic block, order differs). */
-/* NEAR MISS (round 17): 16 positional lines. s16 c,d on the fn_8027FD08 prototype gave the in-place extsh; left: float literal load order at the two first calls, OBJ[1] load placement in the D1 calls. */
+/* fn_80280060: countdown numbers with pulsing rings. Exact (round m37): the first two draw calls take their
+ * 1.0f scale as a block local (`f32 b = 1.0f;`), which loads it before the 0.0f; the first four D1 calls
+ * take OBJ[1] as a self-copied block local (`s16 o = OBJ[1]; o = (s16)(int)o;`) and the last a named
+ * `f32 x = 1.0f / s;` (m36 straight-line self-copy lever, found by the call-argument hoist sweep). */
 /* Countdown numbers with pulsing rings */
 #include "game/rN_8025EEF0/calls.h"
 
@@ -54,9 +56,9 @@ void fn_80280060(void) {
             fn_80253EE4(lbl_803738BC + 0x5D, 0.0f);
         }
     }
-    fn_8027F9B0(0.0f, 1.0f, OBJ[0], 0, 0, 0xFF, 0x10);
+    { f32 b = 1.0f; fn_8027F9B0(0.0f, b, OBJ[0], 0, 0, 0xFF, 0x10); }
     d = 50.0 * s;
-    fn_8027FD08(0.0f, 1.0f, OBJ[1], 0, 0, 0xFF, 0x10);
+    { f32 b = 1.0f; fn_8027FD08(0.0f, b, OBJ[1], 0, 0, 0xFF, 0x10); }
     k = -(50.0 * s - (f32)OBJ[10]);
     if (k >= 0 && k <= d) {
         f32 u = fn_8017F68C(1.3f / s, 1.0f, k, d, 4);
@@ -83,14 +85,14 @@ void fn_80280060(void) {
         j = (s16)(int)-(90.0f * s - (f32)OBJ[10]);
         if (j >= 0 && j <= d2) a = fn_8017F68C(255.0f, 0.0f, j, d2, 0);
     }
-    D1(OBJ[1], 1.5f / s, 0.0f / s, a);
-    D1(OBJ[1], -1.5f / s, 0.0f / s, a);
-    D1(OBJ[1], 0.0f / s, 1.5f / s, a);
-    D1(OBJ[1], 0.0f / s, -1.5f / s, a);
+    { s16 o = OBJ[1]; o = (s16)(int)o; D1(o, 1.5f / s, 0.0f / s, a); }
+    { s16 o = OBJ[1]; o = (s16)(int)o; D1(o, -1.5f / s, 0.0f / s, a); }
+    { s16 o = OBJ[1]; o = (s16)(int)o; D1(o, 0.0f / s, 1.5f / s, a); }
+    { s16 o = OBJ[1]; o = (s16)(int)o; D1(o, 0.0f / s, -1.5f / s, a); }
     D1(OBJ[1], 1.0f / s, 1.0f / s, a);
     D1(OBJ[1], -1.0f / s, -1.0f / s, a);
     D1(OBJ[1], -1.0f / s, 1.0f / s, a);
-    D1(OBJ[1], 1.0f / s, -1.0f / s, a);
+    { f32 x = 1.0f / s; D1(OBJ[1], x, -1.0f / s, a); }
     fn_8007E154();
     fn_8007E7DC(0xFF);
     fn_8007E164();

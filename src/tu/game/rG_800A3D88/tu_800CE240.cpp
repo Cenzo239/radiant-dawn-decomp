@@ -135,11 +135,6 @@ static inline void blinkDraw(Spr* p, int x, int y, int k, int v) {
     Colr c = {v, v, v, 255};
     p->v20(x, y, k, c);
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_800CE240(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_d = tu_u; } }
-extern "C" { void tu_ord_fn_800CE240_1(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_d = tu_i; } }
-#pragma pop
 extern "C" void fn_800CE240(Spr* p, int x, int y, int k, int on, u32 a, int period) {
     if (on == 0) {
         p->v18(x, y, k);

@@ -107,10 +107,6 @@ static inline void colp0(const C4* p) { C4 c = *p; (fn_80080508)(&c); }
 extern "C" {
 static inline void colp(const C4* p) { colp0(p); }
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8027E884(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 52.0f; tu_f = 7.0f; tu_f = 1.0f; tu_f = 31.0f; tu_f = 458.0f; tu_d = tu_i; } }
-#pragma pop
 extern "C" {
 void fn_8027E884(WarRow* e) {
     char buf[0x40];

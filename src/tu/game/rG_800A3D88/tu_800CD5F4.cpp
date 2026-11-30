@@ -907,6 +907,10 @@ void fn_800CDCEC() {
 namespace tu_f4 {
 #pragma push
 #pragma pool_strings on
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_800CDE60(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = 1.0f; } }
+#pragma pop
 extern "C" {
 void fn_800CDE60() {
     int i;

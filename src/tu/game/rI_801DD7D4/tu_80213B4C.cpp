@@ -518,7 +518,7 @@ static inline L44* new4() {
 }
 }
 /* lbl_8038F740: named by the C code, defined at its first user */
-extern "C" { extern __declspec(section ".data") unsigned char lbl_8038F740[23] = {0x4D, 0x45, 0x53, 0x53, 0x5F, 0x53, 0x55, 0x50, 0x50, 0x4F, 0x52, 0x54, 0x5F, 0x52, 0x45, 0x41, 0x44, 0x59, 0x5F, 0x4E, 0x55, 0x4D, 0x00}; }
+extern "C" { __declspec(section ".data") u8 lbl_8038F740[23] = {77, 69, 83, 83, 95, 83, 85, 80, 80, 79, 82, 84, 95, 82, 69, 65, 68, 89, 95, 78, 85, 77, 0}; }
 
 extern "C" {
 void fn_80213F8C(Sc* s) {
