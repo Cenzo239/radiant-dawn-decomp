@@ -1234,3 +1234,14 @@ All 71 never-tried rows measured, none exact or stale, none within 6 words. Kind
   - A named `LN* l = &o->l44` inside an inline makes an address temp an inline local.
   - Volatile argument registers follow the inline's parameter order.
 - Near misses: fn_8019555C 2 (volatile), fn_801F19A0 6 (volatile), fn_8021CF08 8, fn_8015DC64 11, fn_8005586C ~6, fn_80054378 ~12; drafts in build/tmp/m35/{a,b}/ (local).
+
+## Round m36 (three Opus agents)
+
+- 11 new exact functions: fn_80087F78, fn_80085FC4 (rJ, the m28 "one value lowest" pattern), fn_80057B7C, fn_800578FC (rC2), fn_80167F5C (rQ), and the six animation track evaluators fn_8000AB6C, fn_8000AE38, fn_8000B100, fn_8000B3C8, fn_8000B690, fn_8000B958 (rA, one file).
+- Levers:
+  - Deeper inline layers written as macros (or in place) make their locals the shallower inline's own locals, coloured in that inline's reverse declaration order and so before a counter declared earlier (fn_80087F78). One shared inline local for two disjoint expansions colours as one value at its declaration (fn_80085FC4); a cast copy of a parameter works inside an inline too.
+  - Cast self-copy in straight-line code (`v = load; v = (T)(int)v;`) changes which volatile register a load gets and the order of two loads: write it for the value the original loads first or puts in the lower register (fn_80057B7C, fn_800578FC, fn_80167F5C). It can also move a value inside saved-register colouring (fn_8015F07C 30 -> 10).
+  - Moving a block into a `static inline` changes its values' class (inline locals are coloured before the function's own locals and IR temps); that fixed swaps that ~10,000 declaration orders never moved (fn_8000AB6C family). Clue: a long-lived local in a lower volatile register than overlapping short temps was coloured before them, so it is probably an inline local in the source.
+- Walls: fn_801586C8 (the first-computed compare flag always takes r31; a threshold effect of the number of live values), fn_802818FC, fn_80136E74, fn_8004564C, fn_80275FD4.
+- Near misses: fn_8000A838 14 diff lines (build/tmp/m36/c/a838_best.cpp), fn_8015F07C 10, fn_8005586C 9, fn_80054378 12, fn_8015804C 3 (drafts in build/tmp/m36/b/, local).
+- Triage note: grep and definition regexes miss token-pasted names (`fn_##addr` macros) and functions in files named after another function; check every candidate file with check_func.

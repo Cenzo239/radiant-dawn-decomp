@@ -1,7 +1,7 @@
-/* fn_80167F5C (0x13C): functionally equal at `sched` level (tools/check_regs.py, round 20). AI: turn-order
- * priority of a unit (names guessed). Body from wip/near.cpp, declarations from fn_80165B48.cpp (bodies stripped by
- * tools/equiv/mkself.py). Moved instructions (dd.py): the two argument loads `lbz 0x103(u)` (y) and `lbz 0x102(u)`
- * (x) for fn_801676D8 are swapped; both are plain reads of the unit.
+/* fn_80167F5C (0x13C): exact (round m36). AI: turn-order priority of a unit (names guessed). Body from
+ * wip/near.cpp, declarations from fn_80165B48.cpp (bodies stripped by tools/equiv/mkself.py). Lever: the y argument
+ * of fn_801676D8 as a local with a cast self-copy (`s8 yy = u->y; yy = (s8)(int)yy;`) swaps the two argument loads
+ * (y loaded first into r0, x into r3), which was the last `sched` difference.
  */
 /* AI: move range setup, turn order. */
 #include "game/rQ_80163178/types.h"
@@ -195,7 +195,8 @@ extern "C" {
 
 
 int fn_80167F5C(Unit* u) {
-    int d = fn_801676D8(u->x, u->y) >> 4;
+    s8 yy = u->y; yy = (s8)(int)yy;
+    int d = fn_801676D8(u->x, yy) >> 4;
     int s;
     s8 v = fn_8012408C(u);
     s = -(v + d);

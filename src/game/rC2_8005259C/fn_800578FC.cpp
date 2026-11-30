@@ -1,5 +1,4 @@
-/* NEAR MISS: 4 of 80 words (fn_80057B7C is the mirror image). Only the two y loads swap registers
- * (want p->y in r4 and t->y in r5). fn_800577BC and fn_80057A3C, the same search on the other axis, match. */
+/* fn_800578FC: exact (round m36), nearest tile to the right (links it at +0x18); fn_80057B7C is the mirror. Lever: a cast self-copy right after the second load (`ty = t->y; ty = (s8)(int)ty;`) swaps the two volatile load registers (p->y r4, t->y r5). */
 #include "game/rC2_8005259C/decls.h"
 #pragma use_lmw_stmw on
 typedef struct Tile { s8 x; s8 y; u8 pad2[0x12]; struct Tile* n14; struct Tile* n18; struct Tile* n1c; struct Tile* n20; struct Tile* n24; } Tile;
@@ -24,6 +23,7 @@ extern "C" int fn_800578FC(Tile* t) {
         if (t->x >= p->x) continue;
         oy = p->y;
         ty = t->y;
+        ty = (s8)(int)ty;
         a2 = ty - oy;
         a = t->x - p->x;
 
