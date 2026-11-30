@@ -1,9 +1,9 @@
 /* Save slot entry fill: fn_80196E14 inits an entry and fn_801972FC refreshes one. The statics s_c1..s_b2 stand in for lbl_8041C9F8, lbl_8041CA08, lbl_8041DA78 and lbl_8041DA88 (pooled file statics, so the base register matches; the checker compares offsets only). */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/fm_bss.h"
 extern "C" {
 typedef struct SInfo { u8 pad[0x28]; s64 time; u8 x30[4]; u8 x34, x35, x36, x37; u8 pad38[8]; u32 x40; } SInfo;
 typedef struct SEnt { s16 flags; s16 x2; s16 x4; u8 pad6[0x14-6]; s16 x14; u8 pad16[0x1a-0x16]; s16 x1a; u8 pad1c[0x26-0x1c]; s16 x26; int x28, x2c, x30; s16 x34; s16 x36; char x38[0x40]; f32 x78; } SEnt;
-static u8 s_c1[0x10]; static u8 s_b1[0x1070]; static u8 s_c2[0x10]; static u8 s_b2[0x1070];
 extern s8 lbl_804CB938;
 extern s8 lbl_804CB939;
 extern int lbl_804CBFCC;

@@ -1,5 +1,6 @@
 /* File menu: choice cursor input (three choices). */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/fm_bss.h"
 
 extern "C" {
 
@@ -83,10 +84,6 @@ extern const char lbl_8036C5E8[0x3D0];
 extern u8 lbl_803886D8[0x14];
 extern s8 lbl_804CB938;
 extern s8 lbl_804CB939;
-extern u8 lbl_8041CA08[0x1070];
-extern u8 lbl_8041DA88[0x1098];
-extern DtorChain lbl_8041C9F8;
-extern DtorChain lbl_8041DA78;
 extern int lbl_804CBFCC;
 extern void fn_8019FAC8(void* p, int del);
 extern void fn_80245C88(void* p);

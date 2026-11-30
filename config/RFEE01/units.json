@@ -25259,6 +25259,22 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rO_80065D64/tu_800785FC.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rJ_800799AC/fn_800785FC.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x800785FC",
+     "0x800787E4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rO_80065D64/tu_80078C2C.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
@@ -30216,6 +30232,7 @@
     "src/game/rG_800A3D88/fn_800C48A8.cpp",
     "src/game/rG_800A3D88/fn_800C4A58.cpp",
     "src/game/rG_800A3D88/fn_800C4DDC.cpp",
+    "src/game/rG_800A3D88/fn_800C5EA4.cpp",
     "src/game/rG_800A3D88/fn_800C6118.cpp",
     "src/game/rG_800A3D88/fn_800C6210.cpp",
     "src/game/rG_800A3D88/fn_800C67F8.cpp",
@@ -30227,12 +30244,11 @@
     "fn_800C57B0",
     "fn_800C5A34",
     "fn_800C5D90",
-    "fn_800C5EA4",
     "fn_800C6468",
     "fn_800C6634",
     "fn_800C725C"
    ],
-   "asm_bytes": 5560,
+   "asm_bytes": 4932,
    "asm_data": [],
    "dead_stripped": [
     "fn_800C3784__tu_inl",
@@ -43875,6 +43891,7 @@
     "src/game/rF_8017F400/fn_8019467C.cpp",
     "src/game/rF_8017F400/fn_80194D58.cpp",
     "src/game/rF_8017F400/fn_801958C0.cpp",
+    "src/game/rF_8017F400/fn_80196E14.cpp",
     "src/game/rF_8017F400/fn_8019846C.cpp",
     "src/game/rF_8017F400/fn_8019F0F4.cpp",
     "src/game/rF_8017F400/fn_8019F3A8.cpp"
@@ -43883,8 +43900,6 @@
     "fn_801951BC",
     "fn_8019555C",
     "fn_801959A0",
-    "fn_80196E14",
-    "fn_801972FC",
     "fn_80197928",
     "fn_80197BF0",
     "fn_801985DC",
@@ -43897,7 +43912,7 @@
     "fn_8019F534",
     "fn_8019F5E8"
    ],
-   "asm_bytes": 38680,
+   "asm_bytes": 36172,
    "asm_data": [],
    "dead_stripped": [
     "tu_ord_fn_801945E8"
@@ -43907,9 +43922,17 @@
      "0x801945C0",
      "0x8019FABC"
     ],
+    ".data": [
+     "0x80388748",
+     "0x803887CC"
+    ],
+    ".bss": [
+     "0x8041C9F8",
+     "0x8041EB20"
+    ],
     ".sdata2": [
      "0x804CE8B0",
-     "0x804CE8D0"
+     "0x804CE8E8"
     ]
    },
    "status": "Matching"

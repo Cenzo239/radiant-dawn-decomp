@@ -1,4 +1,6 @@
-/* fn_800C5EA4: functionally equal (renamed, 26 of 157 words differ in registers only). Helpers from fn_800C6210.cpp (exported bodies removed), body from wip/fn_800C6210.cpp plus the missing f->m30 = NULL at the end of the second branch and a separate return in the first. */
+/* fn_800C5EA4: create a font context in slot i. Exact (round m38): `par` as a cast copy of a u32 parameter
+ * (m37 draft), and the slot offset as an own local assigned right after the font lookup with a self-copy
+ * (`k = i * (int)sizeof(Fc*); k = (int)(unsigned)k;`): it is coloured after r and par and stays after the call. */
 #include "game/rG_800A3D88/types.h"
 extern "C" {
 struct FR { u8 p[0x20]; u16 m20; u8 p22[2]; u8 m24; u8 m25; };
@@ -47,13 +49,13 @@ struct Fx4 { u8 p[0x30]; void* m30; };
 /* ---- from rG_800A3D88/wip/fn_800C6210.cpp ---- */
 extern "C" {
 // Near misses, see NOTES.md. Needs declarations from ../fn_800C6210.cpp.
-Fc* fn_800C5EA4(int i, const char* name, int x, int y, u32 fl, int z, int par) {
-/*P*/
+Fc* fn_800C5EA4(int i, const char* name, int x, int y, u32 fl, int z, u32 par0) {
     Fc* f;
     FR* r;
-/*E*/
-    r = FontGet(name);
-    if (lbl_803E50D0[i] != NULL) return NULL;
+    int par = (int)par0;
+    int k;
+    r = FontGet(name); k = i * (int)sizeof(Fc*); k = (int)(unsigned)k;
+    if (*(Fc**)((u8*)lbl_803E50D0 + k) != NULL) return NULL;
     if (fl & 0x100) {
         if (par == 0) par = 3;
         f = fn_80081050(lbl_803827A8, par);
@@ -70,7 +72,7 @@ Fc* fn_800C5EA4(int i, const char* name, int x, int y, u32 fl, int z, int par) {
         }
         f->m4c = NULL;
         f->m50 = NULL;
-        lbl_803E50D0[i] = f;
+        *(Fc**)((u8*)lbl_803E50D0 + k) = f;
         f->m30 = NULL;
         return f;
     } else {
@@ -89,7 +91,7 @@ Fc* fn_800C5EA4(int i, const char* name, int x, int y, u32 fl, int z, int par) {
         }
         f->m4c = NULL;
         f->m50 = NULL;
-        lbl_803E50D0[i] = f;
+        *(Fc**)((u8*)lbl_803E50D0 + k) = f;
         if (fn_80291480(name, lbl_80365E0C + 0x44)) f->m48 |= 0x1000;
         if (!(fl & 0x200)) {
             if (r->m20 & 2) f->m4c = fn_80081050(lbl_803827F8, (int)f);

@@ -1,4 +1,5 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/fm_bss.h"
 
 extern "C" {
 
@@ -82,10 +83,6 @@ extern const char lbl_8036C5E8[0x3D0];
 extern u8 lbl_803886D8[0x14];
 extern s8 lbl_804CB938;
 extern s8 lbl_804CB939;
-extern u8 lbl_8041CA08[0x1070];
-extern u8 lbl_8041DA88[0x1098];
-extern DtorChain lbl_8041C9F8;
-extern DtorChain lbl_8041DA78;
 extern int lbl_804CBFCC;
 extern void fn_8019FAC8(void* p, int del);
 extern void fn_80245C88(void* p);
@@ -232,7 +229,7 @@ void* fn_80194A28(int slot)
 {
     if (!lbl_804CB938) {
         fn_80245C88(lbl_8041CA08);
-        __register_global_object(lbl_8041CA08, fn_8019FAC8, &lbl_8041C9F8);
+        __register_global_object(lbl_8041CA08, fn_8019FAC8, lbl_8041C9F8);
         lbl_804CB938 = 1;
     }
     fn_8024B978(slot, lbl_8041CA08, 0);
@@ -247,7 +244,7 @@ void* fn_80194AC0(int slot)
 {
     if (!lbl_804CB939) {
         fn_80245C88(lbl_8041DA88);
-        __register_global_object(lbl_8041DA88, fn_8019FAC8, &lbl_8041DA78);
+        __register_global_object(lbl_8041DA88, fn_8019FAC8, lbl_8041DA78);
         lbl_804CB939 = 1;
     }
     fn_8024BB8C(slot, lbl_8041DA88, 0);
@@ -322,6 +319,16 @@ static inline void FM_CloseCursor(void)
     memset(cur, 0, 0x28);
     cur->x2 = 1;
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The 8-byte strings of the file menu tables lbl_8036C52C (fn_8019F108) and lbl_8036C578
+   (fn_8019A82C) went to .sdata2 at this point of the original TU (after fn_8019467C's literals,
+   before fn_801951BC's); the tables and their longer strings are in .rodata. */
+extern const char lbl_804CE8D0[8], lbl_804CE8D8[8], lbl_804CE8E0[8];
+__declspec(section ".sdata2") const char lbl_804CE8D0[8] = "FM_LOAD";
+__declspec(section ".sdata2") const char lbl_804CE8D8[8] = "FM_COPY";
+__declspec(section ".sdata2") const char lbl_804CE8E0[8] = "FM_HARD";
+#endif
 
 void fn_801950F4(void)
 {

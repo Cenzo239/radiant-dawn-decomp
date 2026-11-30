@@ -42,7 +42,6 @@ fn_800769D0	sched	4	600	src/game/rO_80065D64/equiv/fn_800769D0.cpp	clean
 fn_80076D48	regs	7	524	src/game/rO_80065D64/equiv/fn_80076D48.cpp	clean
 fn_800776F8	sched	2	432	src/game/rO_80065D64/equiv/fn_800776F8.cpp	clean
 fn_80077A58	regs	16	392	src/game/rJ_800799AC/equiv/fn_80077A58.cpp	clean
-fn_800785FC	regs	8	488	src/game/rJ_800799AC/equiv/fn_800785FC.cpp	clean
 fn_800787E4	regs	60	1096	src/game/rJ_800799AC/equiv/fn_800787E4.cpp	clean
 fn_8007A1CC	sched	7	276	src/game/rJ_800799AC/equiv/fn_8007A1CC.cpp	clean
 fn_80088948	renamed	40	2204	src/game/rJ_800799AC/equiv/fn_80088948.cpp	clean
@@ -60,7 +59,6 @@ fn_800AF584	regs	13	1720	src/game/rG_800A3D88/wip/fn_800AF584_b.cpp	clean
 fn_800B1120	renamed	19	1056	src/game/rG_800A3D88/wip/fn_800B1120_b.cpp	clean
 fn_800B8BC4	sched	7	1076	src/game/rG_800A3D88/wip/fn_800B8BC4.cpp	2 blocks flagged
 fn_800BBE94	regs	56	3520	src/game/rG_800A3D88/wip/fn_800BBE94.cpp	clean
-fn_800C5EA4	renamed	26	628	src/game/rG_800A3D88/equiv/fn_800C5EA4.cpp	clean
 fn_800CB69C	sched	8	4224	src/game/rG_800A3D88/equiv/fn_800CB69C.cpp	6 blocks flagged
 fn_800D0BFC	sched	1	448	src/game/rK_800CF8BC/equiv/fn_800D0BFC.cpp	clean
 fn_800D1D14	regs	18	456	src/game/rK_800CF8BC/equiv/fn_800D1D14.cpp	clean

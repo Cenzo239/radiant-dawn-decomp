@@ -210,7 +210,11 @@ extern s16 lbl_804CB93C;
 extern s16 lbl_804CB93E;
 extern int lbl_804CB940;
 extern u8 lbl_803886EC[0x34];
+#if TARGET_PC
 extern u8 lbl_80388798[0x34];
+#else
+extern void* lbl_80388798[13];
+#endif
 extern void* fn_80081194(void* cls, void* parent);
 #if TARGET_PC
 extern FE10_PROTO int fn_802F4318(int a, int b, p32arg);
@@ -334,6 +338,19 @@ void fn_80197908(void)
 {
     lbl_804CB934->mode = 2;
 }
+
+/* lbl_80388798: class of the save-data inherit process (fn_801958D0, fn_801959A0, fn_801978E8,
+   fn_80197908); the original TU defines it here, between the jump tables of fn_801972FC and
+   fn_80198CC0. */
+extern void fn_801959A0(void* proc);
+extern const char lbl_8036C5CC[]; /* "E_FmInherit" */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void* lbl_80388798[13] = {
+    (void*)0x2003, (void*)lbl_8036C5CC, (void*)0x54911001, (void*)0x2004, (void*)fn_80197908,
+    (void*)0x100A, (void*)0x200F, (void*)fn_801978E8, (void*)0x2005, (void*)fn_801958D0,
+    (void*)0x201A, (void*)fn_801959A0, 0,
+};
+#endif
 
 void* fn_80197918(void* parent)
 {

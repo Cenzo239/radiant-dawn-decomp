@@ -1971,6 +1971,9 @@ tu/game/rO_80065D64/tu_800784E0.cpp:
 tu/game/rO_80065D64/tu_8007857C.cpp:
 	.text       start:0x8007857C end:0x800785FC
 
+tu/game/rO_80065D64/tu_800785FC.cpp:
+	.text       start:0x800785FC end:0x800787E4
+
 tu/game/rO_80065D64/tu_80078C2C.cpp:
 	.text       start:0x80078C2C end:0x80078CCC
 
@@ -5129,7 +5132,9 @@ tu/game/rF_8017F400/tu_80193590.cpp:
 
 tu/game/rF_8017F400/tu_801945C0.cpp:
 	.text       start:0x801945C0 end:0x8019FABC
-	.sdata2     start:0x804CE8B0 end:0x804CE8D0
+	.data       start:0x80388748 end:0x803887CC
+	.bss        start:0x8041C9F8 end:0x8041EB20
+	.sdata2     start:0x804CE8B0 end:0x804CE8E8
 
 tu/game/rF_8017F400/tu_8019FABC.cpp:
 	.text       start:0x8019FABC end:0x8019FAC8

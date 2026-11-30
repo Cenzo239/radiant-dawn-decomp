@@ -38,6 +38,12 @@ static inline void DrawC(void* arch, int tile, GXColor c, u32 fl, f32 x, f32 y, 
 static inline void Sprite2(int col, u8 alpha, int tile, u32 fl, f32 x, f32 y, f32 w, f32 h) {
     DrawC(lbl_804CB92C, tile, mk(fn_800CD204(col), alpha), fl, x, y, w, h);
 }
+/* The two tables' strings are const objects of the original TU: the long ones (and the templates,
+   lbl_8036C578/lbl_8036C5B0) in .rodata in this order, "FM_HARD" (8 bytes) in .sdata2, where
+   fn_801945C0.cpp defines it (lbl_804CE8E0, created before this function in the original). */
+extern const char lbl_804CE8E0[8];
+#pragma push
+#pragma readonly_strings on
 void fn_8019A82C(DEnt* e) {
     /*P*/
     Sys* sys;
@@ -75,7 +81,7 @@ void fn_8019A82C(DEnt* e) {
     tw = fn_800CA3DC(s, -1, 1.0f);
     {f32 q = tw/2; int x = 208.0f + -hw - q; fn_800CB278(x, 30.0f + -hh, 8, s);}
     {
-    const char* t[3] = { "FM_NORMAL", "FM_HARD", "FM_MANIAC" };
+    const char* t[3] = { "FM_NORMAL", lbl_804CE8E0, "FM_MANIAC" };
     for (i = 0; i < 3; i++) {
         s2 = fn_800D0864(t[i]);
         fn_800800D4(5);
@@ -128,4 +134,5 @@ void fn_8019A82C(DEnt* e) {
         fn_80179214(e->x24);
     }
 }
+#pragma pop
 }
