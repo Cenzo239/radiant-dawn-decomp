@@ -877,3 +877,26 @@ Two build agents and one library agent, then one pipeline run. Result: `main.dol
 - Unit 0x801945C0: the four save buffers lbl_8041C9F8.. defined once in fm_bss.h (three files had their own static copies, which lost the pooled base register in the merged TU), the FM_* .sdata2 strings and the E_FmInherit class lbl_80388798 defined in C at their file position (under `!TARGET_PC`), fn_8019A82C under `readonly_strings on`. 16 -> 14 asm; a proposed try_units patch (make the asmlit minority asm first when it is much smaller, build/tmp/m38/a/try_units_m38.patch) gives 4 but needs a full-round comparison.
 - Unit 0x801BC88C: the table lbl_8038A038 can be generated in C byte-exact, but check_func then resolves a string's local `@62` to the unrelated local `@62` in symbols.txt; check_func should ignore `scope:local` `@` names. Also the unit's .data cut is wrong (0x8038A038 belongs to it, not to the previous unit); same for 0x802167C8 (.data from 0x8038F758, .sdata2 from 0x804CFB60).
 - Result: `main.dol: OK`, 72.81% code, 89.31% functions.
+
+## Incremental integration: fn_80025894
+
+Join `80025388-80025444`, `80025444-8002545C`, and `8002545C-80025A74`
+into `80025388-80025A74 cnative order hoist inl`. All 17 functions then
+place as C/C++, including the previously assembled `fn_80025894` (64 bytes) and
+`fn_80025388` (188 bytes).
+The merged `.sdata2` pool starts at aligned address `0x804CCCB8` and ends
+at `0x804CCCC8`. Leave the string pool `lbl_80361260` external; forcing
+its definition in this merged unit exposes conflicting char/u8 declarations.
+
+The rejected alternative was an extern reference to `lbl_804CCCC4` instead
+of the `3000.0f` literal. Although it passed individual and unit checks,
+full regeneration lost the neighboring 96-function unit's constant-pool
+layout. The source change was reverted. A matching DOL alone is not enough:
+also compare the linked C coverage to catch automatic assembly fallbacks.
+
+Validation: full `configure.py` / `ninja -j 10` build reports `main.dol: OK`.
+Code coverage rises from 2,573,072 bytes / 11,431 functions to 2,573,324
+bytes / 11,433 functions (73.03%). The 168-byte string pool moves from C
+data back to assembly; its bytes and address remain unchanged. No new
+per-function implementation is claimed: these two existing exact sources
+are now actually linked as C.
