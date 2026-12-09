@@ -338,12 +338,9 @@ tu/game/rA_800068A0/tu_80023360.cpp:
 	.text       start:0x80023360 end:0x80025388
 	.sdata2     start:0x804CCC98 end:0x804CCCB0
 
-tu/game/rA_800068A0/tu_80025444.c:
-	.text       start:0x80025444 end:0x8002545C
-
-tu/game/rA_800068A0/tu_8002545C.cpp:
-	.text       start:0x8002545C end:0x80025A74
-	.rodata     start:0x80361260 end:0x80361308
+tu/game/rA_800068A0/tu_80025388.cpp:
+	.text       start:0x80025388 end:0x80025A74
+	.sdata2     start:0x804CCCB8 end:0x804CCCC8
 
 tu/game/rA_800068A0/tu_80025A74.cpp:
 	.text       start:0x80025A74 end:0x80025B0C

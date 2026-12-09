@@ -16023,27 +16023,12 @@
    "status": "Matching"
   },
   {
-   "name": "tu/game/rA_800068A0/tu_80025444.c",
+   "name": "tu/game/rA_800068A0/tu_80025388.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
-   "functions": 1,
+   "functions": 17,
    "sources": [
-    "src/game/auto/80020000/fn_80025444.c"
-   ],
-   "ranges": {
-    ".text": [
-     "0x80025444",
-     "0x8002545C"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
-   "name": "tu/game/rA_800068A0/tu_8002545C.cpp",
-   "kind": "game",
-   "cc": "GC/3.0a5.2",
-   "functions": 15,
-   "sources": [
+    "src/game/auto/80020000/fn_80025444.c",
     "src/game/auto/80020000/fn_8002545C.c",
     "src/game/auto/80020000/fn_8002563C.c",
     "src/game/auto/80020000/fn_80025660.c",
@@ -16056,11 +16041,6 @@
     "src/game/rA_800068A0/fn_800235B8.cpp",
     "src/game/rA_800068A0/fn_800247D4.cpp"
    ],
-   "asm_functions": [
-    "fn_80025894"
-   ],
-   "asm_bytes": 64,
-   "asm_data": [],
    "dead_stripped": [
     "fn_800235B8__tu_inl",
     "fn_8002386C__tu_inl",
@@ -16072,23 +16052,20 @@
     "fn_80024640__tu_inl",
     "fn_800249E8__tu_inl",
     "fn_80024E80__tu_inl",
-    "fn_80025388__tu_inl",
+    "tu_ord_fn_80025388",
     "fn_800236AC__tu_inl",
     "fn_800247D4__tu_inl",
     "fn_80024AD8__tu_inl",
-    "@133",
-    "@156",
-    "@157",
-    "@158"
+    "@123"
    ],
    "ranges": {
     ".text": [
-     "0x8002545C",
+     "0x80025388",
      "0x80025A74"
     ],
-    ".rodata": [
-     "0x80361260",
-     "0x80361308"
+    ".sdata2": [
+     "0x804CCCB8",
+     "0x804CCCC8"
     ]
    },
    "status": "Matching"
