@@ -76,6 +76,9 @@ int fn_801608E4(Unit* u, AiCmd* c);
 extern "C" {
 int fn_80160978(Unit* u, AiCmd* c);
 }
+/* lbl_8036AED8: named by the C code, defined at its first user */
+extern "C" { __declspec(section ".rodata") char lbl_8036AED8[360] = {73, 73, 68, 95, 74, 79, 71, 95, 83, 80, 0, 73, 73, 68, 95, 74, 79, 71, 95, 83, 76, 0, 73, 73, 68, 95, 74, 79, 71, 95, 83, 68, 0, 73, 73, 68, 95, 67, 69, 80, 72, 69, 82, 65, 78, 95, 83, 76, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 87, 72, 76, 65, 84, 75, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 87, 72, 76, 65, 84, 75, 76, 84, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 87, 72, 76, 65, 84, 75, 68, 75, 0, 67, 80, 95, 68, 72, 69, 71, 73, 78, 72, 65, 78, 83, 69, 65, 87, 72, 76, 65, 84, 75, 0, 67, 80, 95, 67, 69, 80, 72, 69, 82, 65, 78, 87, 72, 76, 65, 84, 75, 76, 84, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 78, 71, 76, 65, 84, 75, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 78, 71, 76, 65, 84, 75, 76, 84, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 78, 71, 76, 65, 84, 75, 68, 75, 0, 67, 80, 95, 67, 69, 80, 72, 69, 82, 65, 78, 83, 78, 71, 76, 65, 84, 75, 76, 84, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 76, 78, 67, 87, 65, 86, 69, 0, 67, 80, 95, 76, 69, 75, 65, 73, 78, 83, 76, 78, 67, 87, 65, 86, 69, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 80, 82, 76, 89, 90, 87, 65, 86, 69, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 77, 78, 83, 80, 82, 84, 0, 67, 80, 95, 73, 90, 67, 65, 83, 77, 78, 68, 85, 68, 76, 65, 71, 85, 90, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 80, 82, 84, 72, 69, 65, 76, 0, 67, 80, 95, 65, 83, 84, 65, 82, 84, 69, 83, 80, 82, 84, 72, 69, 65, 76, 83, 80, 0, 0}; }
+
 extern "C" {
 int fn_80160A0C(Unit* u, AiCmd* c) {
     u32 x;
@@ -374,13 +377,73 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
-/* Tail: pool-order helper, not needed in the TU */
+static inline void Tail(Act2* p, u8 fl, s8& x, s8& y) {
+    if (fl & 1) {
+        (fn_800453B4)((AiAct*)p, 0x25);
+        p->y = y;
+        p->x = x;
+        lbl_804183F0.res[4] = 0xC;
+    } else if (fl & 2) {
+        (fn_800453B4)((AiAct*)p, 0x2E);
+        p->y = y;
+        p->x = x;
+        lbl_804183F0.res[4] = 0xD;
+    }
+}
 }
 extern "C" {
-void fn_80160508(u8 act, Unit* t, int tx, int ty, int itm, int a, int b);
+#undef fn_80160508
+#define fn_80160508 fn_80160508__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80160508(u8 act, Unit* t, int tx, int ty, int itm, int a, int b) {
+    s8 x, y;
+    Act2* p = (Act2*)&lbl_803CA870;
+    (fn_800453B4)((AiAct*)p, act);
+    p->t = t;
+    p->tx = tx;
+    p->ty = ty;
+    p->itm = itm;
+    p->a = a;
+    p->b = b;
+    lbl_804183F0.res[4] = 0;
+    {
+        Unit* u = lbl_803CA870.unit;
+        x = u->x;
+        y = u->y;
+        Tail(p, (fn_80172664)(u, &x, &y), x, y);
+    }
+    lbl_804183F0.done = 1;
+}
+#pragma pop
 }
 extern "C" {
-void fn_80160610(u8 act, int mx, int my, Unit* t, int tx, int ty, int itm, int a, int b);
+#undef fn_80160610
+#define fn_80160610 fn_80160610__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80160610(u8 act, int mx, int my, Unit* t, int tx, int ty, int itm, int a, int b) {
+    s8 x, y;
+    Act2* p = (Act2*)&lbl_803CA870;
+    (fn_800453B4)((AiAct*)p, act);
+    p->x = mx;
+    p->y = my;
+    p->t = t;
+    p->tx = tx;
+    p->ty = ty;
+    p->itm = itm;
+    p->a = a;
+    p->b = b;
+    lbl_804183F0.res[4] = 0;
+    {
+        Unit* u = lbl_803CA870.unit;
+        x = u->x;
+        y = u->y;
+        Tail(p, (fn_80172664)(u, &x, &y), x, y);
+    }
+    lbl_804183F0.done = 1;
+}
+#pragma pop
 }
 extern "C" {
 BOOL fn_801610E8(Unit* u, Unit* v, u32 lim, u8 a, u8 b, s16* ox, s16* oy) {
@@ -428,6 +491,8 @@ BOOL fn_801610E8(Unit* u, Unit* v, u32 lim, u8 a, u8 b, s16* ox, s16* oy) {
 /* ---- fn_801612B4 from src/game/rM_8014C9F8/fn_801612B4.cpp */
 namespace tu_f2 {
 #pragma push
+#undef fn_80160508
+#undef fn_80160610
 extern "C" {
 /* AI: lowest-HP target search by name, fn_801612B4 and fn_80161684. */
 }
@@ -461,6 +526,10 @@ extern BOOL fn_801610E8(Unit*, Unit*, u32, u8, u8, s16*, s16*);
 extern "C" {
 static inline u32 IsFoeT(Unit* a, Unit* b) { return (u8)(fn_8010E398)(a->team, b->team) == 1; }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_801612B4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 100.0f; tu_d = tu_i; } }
+#pragma pop
 extern "C" {
 int fn_801612B4(Unit* u, Cmd* c) {
     
@@ -824,7 +893,9 @@ extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
-/* Same: pool-order helper, not needed in the TU */
+static inline BOOL Same(Unit* a, Unit* b, int w) {
+    return (u8)(fn_8010E398)(a->team, b->team) == w;
+}
 }
 extern "C" {
 /* SameB: pool-order helper, not needed in the TU */
@@ -833,85 +904,245 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80161E04(void);
+#undef fn_80161E04
+#define fn_80161E04 fn_80161E04__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80161E04(void) { return 1; }
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80161E0C(void);
+#undef fn_80161E0C
+#define fn_80161E0C fn_80161E0C__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80161E0C(void) { return 1; }
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_80161E14(const F* f, Unit* v);
+#undef fn_80161E14
+#define fn_80161E14 fn_80161E14__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_80161E14(const F* f, Unit* v) {
+    return (u8)(fn_8010E398)(f->u->team, v->team) == 0;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80161E4C(const F* f, Unit* v);
+#undef fn_80161E4C
+#define fn_80161E4C fn_80161E4C__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80161E4C(const F* f, Unit* v) {
+    int r = 1;
+    if (!Same(f->u, v, 0) && !Same(f->u, v, 2)) {
+        r = 0;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_80161ED8(const F* f, Unit* v);
+#undef fn_80161ED8
+#define fn_80161ED8 fn_80161ED8__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_80161ED8(const F* f, Unit* v) {
+    return (u8)(fn_8010E398)(f->u->team, v->team) == 1;
+}
+#pragma pop
 }
 extern "C" {
-/* SideB: pool-order helper, not needed in the TU */
+static inline BOOL SideB(u8 k, Unit* me, Unit* v) {
+    BOOL r = 0;
+    switch (k) {
+    case 0:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 0;
+        break;
+    case 1:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 1;
+        break;
+    case 2:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 2;
+        break;
+    case 3:
+        r = 1;
+        break;
+    }
+    return r;
+}
 }
 extern "C" {
-/* SideTest: pool-order helper, not needed in the TU */
+static inline BOOL SideTest(Unit* me, u8 k, Unit* v) {
+    BOOL r = 0;
+    switch (k) {
+    case 0:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 0;
+        break;
+    case 1:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 1;
+        break;
+    case 2:
+        r = (u8)(fn_8010E398)(me->team, v->team) == 2;
+        break;
+    case 3:
+        r = 1;
+        break;
+    }
+    return r;
+}
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80161FA4(const F* f, Unit* v);
+#undef fn_80161FA4
+#define fn_80161FA4 fn_80161FA4__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80161FA4(const F* f, Unit* v) {
+    BOOL t = SideTest(f->u, f->k, v);
+    int r = 0;
+    if (t != 0 && (fn_80291188)((char*)f->s, *(char**)v->person) == 0) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_801620A0(const F* f, Unit* v);
+#undef fn_801620A0
+#define fn_801620A0 fn_801620A0__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_801620A0(const F* f, Unit* v) {
+    BOOL t = SideTest(f->u, f->k, v);
+    int r = 0;
+    if (t != 0 && (fn_80291188)((char*)f->s, *(char**)v->person) != 0) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
-/* NameEq: pool-order helper, not needed in the TU */
+static inline u32 NameEq(const char* a, const char* b) {
+    return (fn_80291188)(a, b) == 0;
+}
 }
 extern "C" {
-/* NameIn: pool-order helper, not needed in the TU */
+static inline u32 NameIn(const char* n, char** s) {
+    u32 r = 0;
+    while (*s != NULL) {
+        r = NameEq(*s++, n);
+        if (r == 1) {
+            break;
+        }
+    }
+    return r;
+}
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_8016219C(const F* f, Unit* v);
+#undef fn_8016219C
+#define fn_8016219C fn_8016219C__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_8016219C(const F* f, Unit* v) {
+    BOOL r = SideB(f->k, f->u, v);
+    if (r != 0) {
+        r = NameIn(*(char**)v->person, f->s);
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_801622AC(const F* f, Unit* v);
+#undef fn_801622AC
+#define fn_801622AC fn_801622AC__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_801622AC(const F* f, Unit* v) {
+    BOOL r = SideB(f->k, f->u, v);
+    if (r != 0) {
+        r = NameIn(*(char**)v->person, f->s) == 0;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_801623C4(const F* f, Unit* v);
+#undef fn_801623C4
+#define fn_801623C4 fn_801623C4__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_801623C4(const F* f, Unit* v) {
+    BOOL r = SideB(f->k, f->u, v);
+    if (r != 0) {
+        r = NameIn(*(char**)v->job, f->s);
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_801624D4(const F* f, Unit* v);
+#undef fn_801624D4
+#define fn_801624D4 fn_801624D4__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_801624D4(const F* f, Unit* v) {
+    BOOL r = SideB(f->k, f->u, v);
+    if (r != 0) {
+        r = NameIn(*(char**)v->job, f->s) == 0;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_801625EC(const G* f, Unit* v);
+#undef fn_801625EC
+#define fn_801625EC fn_801625EC__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_801625EC(const G* f, Unit* v) {
+    BOOL t = SideTest(f->u, f->k, v);
+    int r = 0;
+    if (t != 0 && v == *(Unit**)((u8*)f->u + 0x3C4)) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 struct H {
@@ -928,25 +1159,65 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80162D24(const G* f, Unit* v);
+#undef fn_80162D24
+#define fn_80162D24 fn_80162D24__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80162D24(const G* f, Unit* v) {
+    BOOL t = SideTest(f->u, f->k, v);
+    int r = 0;
+    if (t != 0 && v == (fn_80106F54)(f->u->ai)) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-int fn_80162E1C(const G* f, Unit* v);
+#undef fn_80162E1C
+#define fn_80162E1C fn_80162E1C__tu_inl
+#pragma push
+#pragma force_active off
+static int fn_80162E1C(const G* f, Unit* v) {
+    BOOL t = SideTest(f->u, f->k, v);
+    int r = 0;
+    if (t != 0 && (fn_80121DEC)(v) != 0) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-BOOL fn_80162FDC(void* f, Unit* unused, int x, int y);
+#undef fn_80162FDC
+#define fn_80162FDC fn_80162FDC__tu_inl
+#pragma push
+#pragma force_active off
+static BOOL fn_80162FDC(void* f, Unit* unused, int x, int y) {
+    BOOL r = 0;
+    if (x == lbl_803CA870.x && y == lbl_803CA870.y) {
+        r = 1;
+    }
+    return r;
+}
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-void fn_80163010(void);
+#undef fn_80163010
+#define fn_80163010 fn_80163010__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80163010(void) {}
+#pragma pop
 }
 extern "C" {
 struct Sv {
@@ -963,7 +1234,25 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-void fn_80163014(Sv* s, Unit* u);
+#undef fn_80163014
+#define fn_80163014 fn_80163014__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80163014(Sv* s, Unit* u) {
+    s->b = lbl_804183F0.b1;
+    s->p[0] = *(u32*)((u8*)u + 0x394);
+    s->p[1] = *(u32*)((u8*)u + 0x398);
+    s->p[2] = *(u32*)((u8*)u + 0x39C);
+    s->p[3] = *(u32*)((u8*)u + 0x3A0);
+    s->p[4] = *(u32*)((u8*)u + 0x3A4);
+    s->fl = u->w3B4;
+    s->h = *(u16*)((u8*)u + 0x3B8);
+    s->c[0] = ((u8*)u)[0x3B0];
+    s->c[1] = ((u8*)u)[0x3B1];
+    s->c[2] = ((u8*)u)[0x3B2];
+    s->c[3] = ((u8*)u)[0x3B3];
+}
+#pragma pop
 }
 extern "C" {
 extern void fn_801293F0(Unit*, u32);
@@ -984,7 +1273,37 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-void fn_80163080(Sv* s, Unit* u);
+#undef fn_80163080
+#define fn_80163080 fn_80163080__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_80163080(Sv* s, Unit* u) {
+    if (u != NULL) {
+        lbl_804183F0.b1 = s->b;
+        (fn_801293F0)(u, s->p[0]);
+        (fn_80129438)(u, s->p[1]);
+        (fn_80129480)(u, s->p[2]);
+        (fn_801294C8)(u, s->p[3]);
+        (fn_80129510)(u, s->p[4]);
+        u->w3B4 = s->fl;
+        *(u16*)((u8*)u + 0x3B8) = s->h;
+        ((u8*)u)[0x3B0] = s->c[0];
+        ((u8*)u)[0x3B1] = s->c[1];
+        ((u8*)u)[0x3B2] = s->c[2];
+        ((u8*)u)[0x3B3] = s->c[3];
+    }
+    s->b = 0;
+    s->p[4] = 0;
+    s->p[3] = 0;
+    s->p[2] = 0;
+    s->p[1] = 0;
+    s->p[0] = 0;
+    s->c[3] = 0;
+    s->c[2] = 0;
+    s->c[1] = 0;
+    s->c[0] = 0;
+}
+#pragma pop
 }
 extern "C" {
 struct J {
@@ -1098,6 +1417,24 @@ void* fn_80161CD0(Unit* u) {
 /* ---- fn_80161D98 from src/game/rM_8014C9F8/fn_80160728.cpp */
 namespace tu_f0 {
 #pragma push
+#undef fn_80161E04
+#undef fn_80161E0C
+#undef fn_80161E14
+#undef fn_80161E4C
+#undef fn_80161ED8
+#undef fn_80161FA4
+#undef fn_801620A0
+#undef fn_8016219C
+#undef fn_801622AC
+#undef fn_801623C4
+#undef fn_801624D4
+#undef fn_801625EC
+#undef fn_80162D24
+#undef fn_80162E1C
+#undef fn_80162FDC
+#undef fn_80163010
+#undef fn_80163014
+#undef fn_80163080
 #undef FOR_SIDE0
 #define FOR_SIDE0(n)                               \
     {                                              \
