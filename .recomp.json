@@ -1,0 +1,19 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Fire Emblem: Radiant Dawn",
+  "system": "Wii",
+  "type": "decomp",
+  "original": {
+    "region": "USA",
+    "revision": "1",
+    "serial": "RFEE01",
+    "files": [{ "name": "main.dol", "sha1": "d1b8deabfec5a96bf38945665ffe203867612c1c" }]
+  },
+  "status": "in-progress",
+  "toolchain": "Decomp-toolkit",
+  "approach": "Matching decompilation, CodeWarrior GC/3.0a5.2, byte-identical main.dol",
+  "links": [
+    { "label": "Progress", "url": "https://bytematch.dev/Cenzo239/radiant-dawn-decomp" },
+    { "label": "Native port", "url": "https://github.com/Cenzo239/fe10dc-port" }
+  ]
+}
