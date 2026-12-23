@@ -74,11 +74,11 @@ class WK { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
     u8 p4[0x1a]; s16 x1e; u8 p20[0x18]; u32 x38; u8 p3c[0x22]; s16 x5e; u8 p60[0x24]; void* x84; };
 #pragma pool_strings off
 static inline const char* grade(u8 i) {
-    const char* t[] = {"|", "b", "a", "`"};
+    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
     return t[i];
 }
 static inline void grade2(u8 i, const char*& s) {
-    const char* t[] = {"|", "b", "a", "`"};
+    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
     s = t[i];
 }
 extern "C" void fn_801E8A84(WK* o, int x, int y, void* a, C7* t, int e) {
