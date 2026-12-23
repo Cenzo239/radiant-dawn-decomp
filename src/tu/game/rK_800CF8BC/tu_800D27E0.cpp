@@ -7,6 +7,7 @@
  * Sources:
  *   src/game/rK_800CF8BC/fn_800D2560.cpp
  *   src/game/rK_800CF8BC/fn_800D306C.cpp
+ *   src/game/rK_800CF8BC/fn_800D363C.cpp
  */
 #pragma force_active off
 #include "game/rK_800CF8BC/types.h"
@@ -1590,221 +1591,180 @@ void fn_800D339C(WinProc* p, const char* name) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800D363C: not matching yet, assembled from the original instructions */
-/* no C version of fn_800D363C yet */
-namespace tu_asm {
-__declspec(section ".sdata2") static const unsigned char tu_d_804CD7F0[8] __attribute__((aligned(1))) = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00}; /* lbl_804CD7F0 */
-__declspec(section ".sdata2") static const unsigned char tu_d_804CD7F8[4] __attribute__((aligned(4))) = {0x41, 0xA0, 0x00, 0x00}; /* lbl_804CD7F8 */
-__declspec(section ".sdata2") static const unsigned char tu_d_804CD7FC[4] __attribute__((aligned(4))) = {0x42, 0x90, 0x00, 0x00}; /* lbl_804CD7FC */
+/* ---- fn_800D363C from src/game/rK_800CF8BC/fn_800D363C.cpp */
+namespace tu_f2 {
 #pragma push
-#pragma force_active off
-extern "C" { void tu_lit_fn_800D363C_3(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 448.0f; } }
-#pragma pop
-__declspec(section ".sdata2") static const unsigned char tu_d_804CD804[4] __attribute__((aligned(4))) = {0x44, 0x01, 0x00, 0x00}; /* lbl_804CD804 */
-__declspec(section ".sdata2") static const unsigned char tu_d_804CD808[4] __attribute__((aligned(4))) = {0x44, 0x06, 0x00, 0x00}; /* lbl_804CD808 */
+#undef fn_800D2560
+#undef fn_800D2578
+#undef fn_800D25D4
+#undef fn_800D2768
 extern "C" {
-asm void fn_800D363C(void) {
-    nofralloc
-    opword 0x9421FFB0 /* 800D363C  stwu r1, -0x50(r1) */
-    opword 0x7C0802A6 /* 800D3640  mflr r0 */
-    opword 0x90010054 /* 800D3644  stw r0, 0x54(r1) */
-    opword 0xDBE10040 /* 800D3648  stfd f31, 0x40(r1) */
-    opword 0xF3E10048 /* 800D364C  psq_st f31, 0x48(r1), 0, qr0 */
-    opword 0x3C004330 /* 800D3650  lis r0, 0x4330 */
-    opword 0xC8428D68 /* 800D3654  lfd f2, lbl_804CD7C8@sda21(r0) */
-    opword 0x93E1003C /* 800D3658  stw r31, 0x3c(r1) */
-    opword 0x7C7F1B78 /* 800D365C  mr r31, r3 */
-    opword 0x80830030 /* 800D3660  lwz r4, 0x30(r3) */
-    opword 0x90010030 /* 800D3664  stw r0, 0x30(r1) */
-    opword 0xA0040006 /* 800D3668  lhz r0, 0x6(r4) */
-    opword 0xC0030048 /* 800D366C  lfs f0, 0x48(r3) */
-    opword 0x90010034 /* 800D3670  stw r0, 0x34(r1) */
-    opword 0xC8210030 /* 800D3674  lfd f1, 0x30(r1) */
-    opword 0xEC211028 /* 800D3678  fsubs f1, f1, f2 */
-    opword 0xEFE0082A /* 800D367C  fadds f31, f0, f1 */
-    opword 0x4BFAAAD5 /* 800D3680  bl fn_8007E154 */
-    opword 0xFC60F890 /* 800D3684  fmr f3, f31 */
-    opword 0xC03F0040 /* 800D3688  lfs f1, 0x40(r31) */
-    opword 0xC05F0044 /* 800D368C  lfs f2, 0x44(r31) */
-    opword 0xC09F004C /* 800D3690  lfs f4, 0x4c(r31) */
-    opword 0xC0BF0050 /* 800D3694  lfs f5, 0x50(r31) */
-    opword 0xC0DF0054 /* 800D3698  lfs f6, 0x54(r31) */
-    opword 0xC0FF0058 /* 800D369C  lfs f7, 0x58(r31) */
-    opword 0xC11F005C /* 800D36A0  lfs f8, 0x5c(r31) */
-    opword 0x4BFAAF1D /* 800D36A4  bl fn_8007E5C0 */
-    opword 0x807F0030 /* 800D36A8  lwz r3, 0x30(r31) */
-    opword 0x8803000F /* 800D36AC  lbz r0, 0xf(r3) */
-    opword 0x5400077E /* 800D36B0  clrlwi r0, r0, 29 */
-    opword 0x2C000003 /* 800D36B4  cmpwi r0, 0x3 */
-    opword 0x41820044 /* 800D36B8  beq .L_800D36FC */
-    opword 0x40800014 /* 800D36BC  bge .L_800D36D0 */
-    opword 0x2C000001 /* 800D36C0  cmpwi r0, 0x1 */
-    opword 0x41820018 /* 800D36C4  beq .L_800D36DC */
-    opword 0x40800020 /* 800D36C8  bge .L_800D36E8 */
-    opword 0x48000030 /* 800D36CC  b .L_800D36FC */
-    /* .L_800D36D0: */
-    opword 0x2C000005 /* 800D36D0  cmpwi r0, 0x5 */
-    opword 0x40800028 /* 800D36D4  bge .L_800D36FC */
-    opword 0x4800001C /* 800D36D8  b .L_800D36F4 */
-    /* .L_800D36DC: */
-    opword 0x38600001 /* 800D36DC  li r3, 0x1 */
-    opword 0x4BFAB16D /* 800D36E0  bl fn_8007E84C */
-    opword 0x48000018 /* 800D36E4  b .L_800D36FC */
-    /* .L_800D36E8: */
-    opword 0x38600002 /* 800D36E8  li r3, 0x2 */
-    opword 0x4BFAB161 /* 800D36EC  bl fn_8007E84C */
-    opword 0x4800000C /* 800D36F0  b .L_800D36FC */
-    /* .L_800D36F4: */
-    opword 0x38600003 /* 800D36F4  li r3, 0x3 */
-    opword 0x4BFAB155 /* 800D36F8  bl fn_8007E84C */
-    /* .L_800D36FC: */
-    opword 0x887F0064 /* 800D36FC  lbz r3, 0x64(r31) */
-    opword 0x4BFAB0DD /* 800D3700  bl fn_8007E7DC */
-    opword 0x887F0065 /* 800D3704  lbz r3, 0x65(r31) */
-    opword 0x4BFAB0E1 /* 800D3708  bl fn_8007E7E8 */
-    opword 0x4BFAAA59 /* 800D370C  bl fn_8007E164 */
-    opword 0x807F0030 /* 800D3710  lwz r3, 0x30(r31) */
-    opword 0xC03F003C /* 800D3714  lfs f1, 0x3c(r31) */
-    opword 0x4BFFFB01 /* 800D3718  bl fn_800D3218 */
-    opword 0x4BFAAA39 /* 800D371C  bl fn_8007E154 */
-    opword 0x386000FF /* 800D3720  li r3, 0xff */
-    opword 0x4BFAB0B9 /* 800D3724  bl fn_8007E7DC */
-    opword 0x38600080 /* 800D3728  li r3, 0x80 */
-    opword 0x4BFAB0BD /* 800D372C  bl fn_8007E7E8 */
-    opword 0x4BFAAA35 /* 800D3730  bl fn_8007E164 */
-    opword 0x801F0060 /* 800D3734  lwz r0, 0x60(r31) */
-    opword 0x2C000000 /* 800D3738  cmpwi r0, 0x0 */
-    opword 0x418201D0 /* 800D373C  beq .L_800D390C */
-    opword 0x4BFAAA15 /* 800D3740  bl fn_8007E154 */
-    opword 0xC0228D70 /* 800D3744  lfs f1, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D98 /* 800D3748  lfs f3, lbl_804CD7F8@sda21(r0) */
-    opword 0xFC400890 /* 800D374C  fmr f2, f1 */
-    opword 0xC0828D74 /* 800D3750  lfs f4, lbl_804CD7D4@sda21(r0) */
-    opword 0x4BFAAD91 /* 800D3754  bl fn_8007E4E4 */
-    opword 0x887F0064 /* 800D3758  lbz r3, 0x64(r31) */
-    opword 0x4BFAB081 /* 800D375C  bl fn_8007E7DC */
-    opword 0x807F0060 /* 800D3760  lwz r3, 0x60(r31) */
-    opword 0x38800000 /* 800D3764  li r4, 0x0 */
-    opword 0x38A00011 /* 800D3768  li r5, 0x11 */
-    opword 0x4BFAAC09 /* 800D376C  bl fn_8007E374 */
-    opword 0x4BFAA9F5 /* 800D3770  bl fn_8007E164 */
-    opword 0x89428D90 /* 800D3774  lbz r10, lbl_804CD7F0@sda21(r0) */
-    opword 0x38600001 /* 800D3778  li r3, 0x1 */
-    opword 0x89228D91 /* 800D377C  lbz r9, lbl_804CD7F0+0x1@sda21(r0) */
-    opword 0x89028D92 /* 800D3780  lbz r8, lbl_804CD7F0+0x2@sda21(r0) */
-    opword 0x88E28D93 /* 800D3784  lbz r7, lbl_804CD7F0+0x3@sda21(r0) */
-    opword 0x88C28D94 /* 800D3788  lbz r6, lbl_804CD7F0+0x4@sda21(r0) */
-    opword 0x88A28D95 /* 800D378C  lbz r5, lbl_804CD7F0+0x5@sda21(r0) */
-    opword 0x88828D96 /* 800D3790  lbz r4, lbl_804CD7F0+0x6@sda21(r0) */
-    opword 0x88028D97 /* 800D3794  lbz r0, lbl_804CD7F0+0x7@sda21(r0) */
-    opword 0x9941000C /* 800D3798  stb r10, 0xc(r1) */
-    opword 0x9921000D /* 800D379C  stb r9, 0xd(r1) */
-    opword 0x9901000E /* 800D37A0  stb r8, 0xe(r1) */
-    opword 0x98E1000F /* 800D37A4  stb r7, 0xf(r1) */
-    opword 0x98C10008 /* 800D37A8  stb r6, 0x8(r1) */
-    opword 0x98A10009 /* 800D37AC  stb r5, 0x9(r1) */
-    opword 0x9881000A /* 800D37B0  stb r4, 0xa(r1) */
-    opword 0x9801000B /* 800D37B4  stb r0, 0xb(r1) */
-    opword 0x4BFAC91D /* 800D37B8  bl fn_800800D4 */
-    opword 0xC0228D70 /* 800D37BC  lfs f1, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D9C /* 800D37C0  lfs f3, lbl_804CD7FC@sda21(r0) */
-    opword 0xFC400890 /* 800D37C4  fmr f2, f1 */
-    opword 0xC0828DA0 /* 800D37C8  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACBBD /* 800D37CC  bl fn_80080388 */
-    opword 0xC0228D70 /* 800D37D0  lfs f1, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D9C /* 800D37D4  lfs f3, lbl_804CD7FC@sda21(r0) */
-    opword 0xFC400890 /* 800D37D8  fmr f2, f1 */
-    opword 0xC0828DA0 /* 800D37DC  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACBE9 /* 800D37E0  bl fn_800803C8 */
-    opword 0x4BFACB25 /* 800D37E4  bl fn_80080308 */
-    opword 0x38600003 /* 800D37E8  li r3, 0x3 */
-    opword 0x4BFAC8E9 /* 800D37EC  bl fn_800800D4 */
-    opword 0xC0228D9C /* 800D37F0  lfs f1, lbl_804CD7FC@sda21(r0) */
-    opword 0xC0428D70 /* 800D37F4  lfs f2, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D98 /* 800D37F8  lfs f3, lbl_804CD7F8@sda21(r0) */
-    opword 0xC0828DA0 /* 800D37FC  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACB89 /* 800D3800  bl fn_80080388 */
-    opword 0xC0228D9C /* 800D3804  lfs f1, lbl_804CD7FC@sda21(r0) */
-    opword 0xC0428D70 /* 800D3808  lfs f2, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D98 /* 800D380C  lfs f3, lbl_804CD7F8@sda21(r0) */
-    opword 0xC0828DA0 /* 800D3810  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACBB5 /* 800D3814  bl fn_800803C8 */
-    opword 0x38600000 /* 800D3818  li r3, 0x0 */
-    opword 0x4BFACD5D /* 800D381C  bl fn_80080578 */
-    opword 0x80E10008 /* 800D3820  lwz r7, 0x8(r1) */
-    opword 0x3861002C /* 800D3824  addi r3, r1, 0x2c */
-    opword 0x8001000C /* 800D3828  lwz r0, 0xc(r1) */
-    opword 0x38810028 /* 800D382C  addi r4, r1, 0x28 */
-    opword 0x90E10020 /* 800D3830  stw r7, 0x20(r1) */
-    opword 0x38A10024 /* 800D3834  addi r5, r1, 0x24 */
-    opword 0x38C10020 /* 800D3838  addi r6, r1, 0x20 */
-    opword 0x90010024 /* 800D383C  stw r0, 0x24(r1) */
-    opword 0x90E10028 /* 800D3840  stw r7, 0x28(r1) */
-    opword 0x9001002C /* 800D3844  stw r0, 0x2c(r1) */
-    opword 0x4BFAD0F9 /* 800D3848  bl fn_80080940 */
-    opword 0x4BFACABD /* 800D384C  bl fn_80080308 */
-    opword 0x38600003 /* 800D3850  li r3, 0x3 */
-    opword 0x4BFAC881 /* 800D3854  bl fn_800800D4 */
-    opword 0xC0228DA4 /* 800D3858  lfs f1, lbl_804CD804@sda21(r0) */
-    opword 0xC0428D70 /* 800D385C  lfs f2, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D98 /* 800D3860  lfs f3, lbl_804CD7F8@sda21(r0) */
-    opword 0xC0828DA0 /* 800D3864  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACB21 /* 800D3868  bl fn_80080388 */
-    opword 0xC0228D9C /* 800D386C  lfs f1, lbl_804CD7FC@sda21(r0) */
-    opword 0xC0428D70 /* 800D3870  lfs f2, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D98 /* 800D3874  lfs f3, lbl_804CD7F8@sda21(r0) */
-    opword 0xC0828DA0 /* 800D3878  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACB4D /* 800D387C  bl fn_800803C8 */
-    opword 0x4BFACC15 /* 800D3880  bl fn_80080494 */
-    opword 0x38600000 /* 800D3884  li r3, 0x0 */
-    opword 0x4BFACCF1 /* 800D3888  bl fn_80080578 */
-    opword 0x80E1000C /* 800D388C  lwz r7, 0xc(r1) */
-    opword 0x3861001C /* 800D3890  addi r3, r1, 0x1c */
-    opword 0x80010008 /* 800D3894  lwz r0, 0x8(r1) */
-    opword 0x38810018 /* 800D3898  addi r4, r1, 0x18 */
-    opword 0x90E10010 /* 800D389C  stw r7, 0x10(r1) */
-    opword 0x38A10014 /* 800D38A0  addi r5, r1, 0x14 */
-    opword 0x38C10010 /* 800D38A4  addi r6, r1, 0x10 */
-    opword 0x90010014 /* 800D38A8  stw r0, 0x14(r1) */
-    opword 0x90E10018 /* 800D38AC  stw r7, 0x18(r1) */
-    opword 0x9001001C /* 800D38B0  stw r0, 0x1c(r1) */
-    opword 0x4BFAD08D /* 800D38B4  bl fn_80080940 */
-    opword 0x4BFACA51 /* 800D38B8  bl fn_80080308 */
-    opword 0x38600001 /* 800D38BC  li r3, 0x1 */
-    opword 0x4BFAC815 /* 800D38C0  bl fn_800800D4 */
-    opword 0xC0228DA8 /* 800D38C4  lfs f1, lbl_804CD808@sda21(r0) */
-    opword 0xC0428D70 /* 800D38C8  lfs f2, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D9C /* 800D38CC  lfs f3, lbl_804CD7FC@sda21(r0) */
-    opword 0xC0828DA0 /* 800D38D0  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACAB5 /* 800D38D4  bl fn_80080388 */
-    opword 0xC0228D70 /* 800D38D8  lfs f1, lbl_804CD7D0@sda21(r0) */
-    opword 0xC0628D9C /* 800D38DC  lfs f3, lbl_804CD7FC@sda21(r0) */
-    opword 0xFC400890 /* 800D38E0  fmr f2, f1 */
-    opword 0xC0828DA0 /* 800D38E4  lfs f4, lbl_804CD800@sda21(r0) */
-    opword 0x4BFACAE1 /* 800D38E8  bl fn_800803C8 */
-    opword 0x4BFACBA9 /* 800D38EC  bl fn_80080494 */
-    opword 0x4BFACA19 /* 800D38F0  bl fn_80080308 */
-    opword 0x4BFAA861 /* 800D38F4  bl fn_8007E154 */
-    opword 0x386000FF /* 800D38F8  li r3, 0xff */
-    opword 0x4BFAAEE1 /* 800D38FC  bl fn_8007E7DC */
-    opword 0x38600080 /* 800D3900  li r3, 0x80 */
-    opword 0x4BFAAEE5 /* 800D3904  bl fn_8007E7E8 */
-    opword 0x4BFAA85D /* 800D3908  bl fn_8007E164 */
-    /* .L_800D390C: */
-    opword 0xE3E10048 /* 800D390C  psq_l f31, 0x48(r1), 0, qr0 */
-    opword 0x80010054 /* 800D3910  lwz r0, 0x54(r1) */
-    opword 0xCBE10040 /* 800D3914  lfd f31, 0x40(r1) */
-    opword 0x83E1003C /* 800D3918  lwz r31, 0x3c(r1) */
-    opword 0x7C0803A6 /* 800D391C  mtlr r0 */
-    opword 0x38210050 /* 800D3920  addi r1, r1, 0x50 */
-    opword 0x4E800020 /* 800D3924  blr */
+/* fn_800D363C: exact. Draws a layout window and, on wide screens, the two side fences.
+ * Lever for the stack order: the two fence colours come from inlines returning by value, so the colour objects
+ * sit one inline down, below the by-value colour arguments of the two fn_80080940 calls. */
 }
+struct Color {
+    u8 r, g, b, a;
+};
+struct Layout {
+    u8 pad0[6];
+    u16 z; /* 0x06 */
+    u8 pad8[7];
+    u8 bF; /* 0x0F */
+};
+struct WinProc {
+    u8 proc[0x30];
+    Layout* l; /* 0x30 */
+    u8 pad34[8];
+    f32 cur;     /* 0x3C */
+    f32 x;       /* 0x40 */
+    f32 y;       /* 0x44 */
+    f32 z;       /* 0x48 */
+    f32 w;       /* 0x4C */
+    f32 h;       /* 0x50 */
+    f32 sx;      /* 0x54 */
+    f32 sy;      /* 0x58 */
+    f32 rot;     /* 0x5C */
+    void* fence; /* 0x60 */
+    u8 alpha;    /* 0x64 */
+    u8 b65;      /* 0x65 */
+};
+extern "C" {
+void fn_8007E154();
 }
-} /* namespace tu_asm */
+extern "C" {
+void fn_8007E164();
+}
+extern "C" {
+void fn_8007E374(void*, int, int);
+}
+extern "C" {
+void fn_8007E4E4(f32, f32, f32, f32);
+}
+extern "C" {
+void fn_8007E5C0(f32, f32, f32, f32, f32, f32, f32, f32);
+}
+extern "C" {
+void fn_8007E7DC(int);
+}
+extern "C" {
+void fn_8007E7E8(int);
+}
+extern "C" {
+void fn_8007E84C(int);
+}
+extern "C" {
+void fn_800800D4(int);
+}
+extern "C" {
+void fn_80080308();
+}
+extern "C" {
+void fn_80080388(f32, f32, f32, f32);
+}
+extern "C" {
+void fn_800803C8(f32, f32, f32, f32);
+}
+extern "C" {
+void fn_80080494();
+}
+extern "C" {
+void fn_80080578(int);
+}
+extern "C" {
+void fn_80080940(Color, Color, Color, Color);
+}
+extern "C" {
+void fn_800D3218(Layout*, f32);
+}
+extern "C" {
+void fn_800D363C(WinProc* p);
+}
+static inline Color White() {
+    Color c = {0xFF, 0xFF, 0xFF, 0xFF};
+    return c;
+}
+static inline Color ClearWhite() {
+    Color c = {0xFF, 0xFF, 0xFF, 0x00};
+    return c;
+}
+void fn_800D363C(WinProc* p) {
+    f32 z = p->z + p->l->z;
+    (fn_8007E154)();
+    (fn_8007E5C0)(p->x, p->y, z, p->w, p->h, p->sx, p->sy, p->rot);
+    switch (p->l->bF & 7) {
+    case 1:
+        (fn_8007E84C)(1);
+        break;
+    case 2:
+        (fn_8007E84C)(2);
+        break;
+    case 4:
+        (fn_8007E84C)(3);
+        break;
+    case 3:
+        break;
+    }
+    (fn_8007E7DC)(p->alpha);
+    (fn_8007E7E8)(p->b65);
+    (fn_8007E164)();
+    (fn_800D3218)(p->l, p->cur);
+    (fn_8007E154)();
+    (fn_8007E7DC)(0xFF);
+    (fn_8007E7E8)(0x80);
+    (fn_8007E164)();
+    if (p->fence) {
+        (fn_8007E154)();
+        (fn_8007E4E4)(0.0f, 0.0f, 20.0f, 1.0f);
+        (fn_8007E7DC)(p->alpha);
+        (fn_8007E374)(p->fence, 0, 0x11);
+        (fn_8007E164)();
+
+        Color c0 = White();
+        Color c1 = ClearWhite();
+        (fn_800800D4)(1);
+        (fn_80080388)(0.0f, 0.0f, 72.0f, 448.0f);
+        (fn_800803C8)(0.0f, 0.0f, 72.0f, 448.0f);
+        (fn_80080308)();
+        (fn_800800D4)(3);
+        (fn_80080388)(72.0f, 0.0f, 20.0f, 448.0f);
+        (fn_800803C8)(72.0f, 0.0f, 20.0f, 448.0f);
+        (fn_80080578)(0);
+        (fn_80080940)(c0, c1, c0, c1);
+        (fn_80080308)();
+        (fn_800800D4)(3);
+        (fn_80080388)(516.0f, 0.0f, 20.0f, 448.0f);
+        (fn_800803C8)(72.0f, 0.0f, 20.0f, 448.0f);
+        (fn_80080494)();
+        (fn_80080578)(0);
+        (fn_80080940)(c1, c0, c1, c0);
+        (fn_80080308)();
+        (fn_800800D4)(1);
+        (fn_80080388)(536.0f, 0.0f, 72.0f, 448.0f);
+        (fn_800803C8)(0.0f, 0.0f, 72.0f, 448.0f);
+        (fn_80080494)();
+        (fn_80080308)();
+
+        (fn_8007E154)();
+        (fn_8007E7DC)(0xFF);
+        (fn_8007E7E8)(0x80);
+        (fn_8007E164)();
+    }
+}
+#pragma pop
+} /* namespace tu_f2 */
 
 /* ---- fn_800D3928 from src/game/rK_800CF8BC/fn_800D2560.cpp */
 namespace tu_f0 {
 #pragma push
+#undef fn_800D2560
+#define fn_800D2560 fn_800D2560__tu_inl
+#undef fn_800D2578
+#define fn_800D2578 fn_800D2578__tu_inl
+#undef fn_800D25D4
+#define fn_800D25D4 fn_800D25D4__tu_inl
+#undef fn_800D2768
+#define fn_800D2768 fn_800D2768__tu_inl
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1934,28 +1894,41 @@ void fn_800D3B00(FadeProc* p) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800D3BCC from src/game/rK_800CF8BC/fn_800D2560.cpp */
-namespace tu_f0 {
-#pragma push
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
-/* lbl_80383D68: named by the C code, defined at its first user */
-extern "C" { __declspec(section ".data") u8 lbl_80383D68[20] = {0, 0, 32, 3, 128, 54, 100, 168, 0, 0, 32, 26, 128, 13, 59, 0, 0, 0, 0, 0}; }
-
+/* ---- fn_800D3BCC: not matching yet, assembled from the original instructions */
+/* no C version of fn_800D3BCC yet */
+namespace tu_asm {
+extern "C" { extern __declspec(section ".data") unsigned char lbl_80383D68[20] = {0x00, 0x00, 0x20, 0x03, 0x80, 0x36, 0x64, 0xA8, 0x00, 0x00, 0x20, 0x1A, 0x80, 0x0D, 0x3B, 0x00, 0x00, 0x00, 0x00, 0x00}; }
 extern "C" {
-void fn_800D3BCC(WinProc* w, int d) {
-    FadeProc* p = (FadeProc*)(fn_80081050)(lbl_80383D68, w);
-    p->win = w;
-    p->t = 0;
-    p->d = d;
-    p->from = 0;
-    p->to = 0xFF;
-    w->alpha = 0;
+asm void fn_800D3BCC(void) {
+    nofralloc
+    opword 0x9421FFF0 /* 800D3BCC  stwu r1, -0x10(r1) */
+    opword 0x7C0802A6 /* 800D3BD0  mflr r0 */
+    opword 0x90010014 /* 800D3BD4  stw r0, 0x14(r1) */
+    opword 0x93E1000C /* 800D3BD8  stw r31, 0xc(r1) */
+    opword 0x7C9F2378 /* 800D3BDC  mr r31, r4 */
+    opword 0x93C10008 /* 800D3BE0  stw r30, 0x8(r1) */
+    opword 0x7C7E1B78 /* 800D3BE4  mr r30, r3 */
+    opword 0x3C608038 /* 800D3BE8  lis r3, lbl_80383D68@ha */
+    opword 0x7FC4F378 /* 800D3BEC  mr r4, r30 */
+    opword 0x38633D68 /* 800D3BF0  addi r3, r3, lbl_80383D68@l */
+    opword 0x4BFAD45D /* 800D3BF4  bl fn_80081050 */
+    opword 0x93C30030 /* 800D3BF8  stw r30, 0x30(r3) */
+    opword 0x38800000 /* 800D3BFC  li r4, 0x0 */
+    opword 0x380000FF /* 800D3C00  li r0, 0xff */
+    opword 0x90830034 /* 800D3C04  stw r4, 0x34(r3) */
+    opword 0x93E30038 /* 800D3C08  stw r31, 0x38(r3) */
+    opword 0x9083003C /* 800D3C0C  stw r4, 0x3c(r3) */
+    opword 0x90030040 /* 800D3C10  stw r0, 0x40(r3) */
+    opword 0x989E0064 /* 800D3C14  stb r4, 0x64(r30) */
+    opword 0x83E1000C /* 800D3C18  lwz r31, 0xc(r1) */
+    opword 0x83C10008 /* 800D3C1C  lwz r30, 0x8(r1) */
+    opword 0x80010014 /* 800D3C20  lwz r0, 0x14(r1) */
+    opword 0x7C0803A6 /* 800D3C24  mtlr r0 */
+    opword 0x38210010 /* 800D3C28  addi r1, r1, 0x10 */
+    opword 0x4E800020 /* 800D3C2C  blr */
 }
 }
-#pragma pop
-} /* namespace tu_f0 */
+} /* namespace tu_asm */
 
 /* ---- fn_800D3C30 from src/game/rK_800CF8BC/fn_800D2560.cpp */
 namespace tu_f0 {
@@ -1963,6 +1936,9 @@ namespace tu_f0 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
+extern "C" {
+void fn_800D3BCC(WinProc* w, int d);
+}
 extern "C" {
 void fn_800D3C30(WinProc* w, int d) {
     FadeProc* p = (FadeProc*)(fn_80081050)(lbl_80383D68, w);

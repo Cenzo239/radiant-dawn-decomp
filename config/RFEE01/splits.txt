@@ -2561,7 +2561,7 @@ tu/game/rJ_800799AC/tu_8008D750.c:
 
 tu/game/rJ_800799AC/tu_8008D75C.cpp:
 	.text       start:0x8008D75C end:0x8008E398
-	.sdata2     start:0x804CD1B0 end:0x804CD1B8
+	.sdata2     start:0x804CD1A8 end:0x804CD1B8
 
 tu/game/rJ_800799AC/tu_8008E398.c:
 	.text       start:0x8008E398 end:0x8008E3B4
