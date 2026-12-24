@@ -1,17 +1,12 @@
 /* Unit slot menu: swap two slots, close the gap in the source group */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/divforce.h"
 
 extern "C" {
 
-struct Slot {
-    void* unit; s16 a; s16 b;
-    void clear();
-    Slot& operator=(const Slot& o) { unit = o.unit; a = o.a; b = o.b; return *this; }
-};
 typedef void (Slot::*SlotMF)();
 struct SlotFn { SlotMF f; SlotFn() {} SlotFn(SlotMF x) : f(x) {} };
-extern SlotMF lbl_80391B24;
-extern Slot lbl_80430740[3][20];
+extern SlotMF lbl_80391B24; /* &Slot::clear */
 
 struct SlotAnim { u8 pad[0x30]; u8 m30; u8 m31; u8 pad32[0x16]; f32 m48; f32 m4C; f32 m50; };
 struct SlotCur { u8 pad[0x3C]; void* unit; };

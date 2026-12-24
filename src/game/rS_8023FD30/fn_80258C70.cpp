@@ -80,28 +80,6 @@ struct SndCfg {
     f32 getFxSendAt(f32 dist) const { return dist * (fxSendRate / 127.0f); }
 };
 
-/* The effect object at lbl_8042E798 + 0x294: volume and send faders. */
-class SndMix {
-public:
-    u8 pad[8];
-    virtual void u08();
-    virtual void u0C();
-    virtual void u10();
-    virtual void u14();
-    virtual void u18();
-    virtual void u1C();
-    virtual void u20();
-    virtual void u24();
-    virtual void u28();
-    virtual void u2C();
-    virtual void u30();
-    virtual void u34();
-    virtual void u38();
-    virtual f32 volume();      /* +0x3C */
-    virtual f32 mainSend();    /* +0x40 */
-    virtual f32 fxSend();      /* +0x44 */
-};
-
 /* nw4r::snd::SoundHandle */
 struct SoundHandle {
     void* sound;
@@ -118,15 +96,6 @@ struct SoundHandle {
 
 class SndPlayer3D;
 typedef void (*SndCallback)(SndPlayer3D*);
-struct FlagSet {
-    u32 pad;
-    u32 w[1];
-};
-extern "C" {
-extern SndCallback lbl_804CBFF4;
-extern f32 lbl_804CAACC;
-extern FlagSet lbl_804CBFE8;
-}
 
 static inline u32 testFlag(SndLockable& m, u32 n) {
     m.lock();
@@ -142,7 +111,7 @@ static inline u32 testFlag(SndLockable& m, u32 n) {
 
 static inline SndCallback getCallback(SndLockable& m) {
     m.lock();
-    SndCallback cb = lbl_804CBFF4;
+    SndCallback cb = (SndCallback)lbl_804CBFF4;
     m.unlock();
     return cb;
 }
@@ -212,7 +181,7 @@ public:
     virtual const Vec3& position(); /* +0xB4 */
 
     void* groups;
-    SndMix* mix;
+    SndArchivePlayer* mix;
     SndCfg* cfg;
     u8 pad10[0x48];
     s32 delay;                 /* +0x58 */
@@ -244,15 +213,15 @@ inline void SndPlayer3D::update() {
             handle.StartPrepared();
         }
     }
-    handle.SetVolume(Max(lbl_804CAACC, fade() + randomVolume()) * (mix->volume() * cfg->getVolume()), 0);
+    handle.SetVolume(Max(lbl_804CAACC, fade() + randomVolume()) * (mix->GetVolume() * cfg->getVolume()), 0);
     handle.SetPitch(randomPitch() * (cfg->getPitch() * pitch()));
     handle.SetPan(cfg->getPan() + pan());
     handle.SetSurroundPan(cfg->getSurroundPan() + surroundPan());
     handle.SetLpfFreq(cfg->getLpf() + lpf());
     if (cfg->noSend != 1) {
-        handle.SetMainSend(mainSend() + (mix->mainSend() + cfg->getMainSend()));
-        handle.SetFxSend(0, fxSend() + (mix->fxSend() + cfg->getFxSend()));
-        handle.SetFxSend(1, fxSend() + (mix->fxSend() + cfg->getFxSend()));
+        handle.SetMainSend(mainSend() + (mix->GetMainSend() + cfg->getMainSend()));
+        handle.SetFxSend(0, fxSend() + (mix->GetFxSend() + cfg->getFxSend()));
+        handle.SetFxSend(1, fxSend() + (mix->GetFxSend() + cfg->getFxSend()));
     } else {
         handle.SetMainSend(0.0f);
         handle.SetFxSend(0, 0.0f);
@@ -280,8 +249,8 @@ extern "C" void fn_80258C70(SndPlayer3D* p) {
 
     p->handle.SetLpfFreq(p->lpf() + (p->cfg->getLpf() + p->cfg->getLpfAt(dist)));
     if (p->cfg->noSend != 1) {
-        p->handle.SetMainSend(p->mainSend() + (p->cfg->getMainSendAt(dist) + (p->mix->mainSend() + p->cfg->getMainSend())));
-        p->handle.SetFxSend(0, p->fxSend() + (p->cfg->getFxSendAt(dist) + (p->mix->fxSend() + p->cfg->getFxSend())));
-        p->handle.SetFxSend(1, p->fxSend() + (p->cfg->getFxSendAt(dist) + (p->mix->fxSend() + p->cfg->getFxSend())));
+        p->handle.SetMainSend(p->mainSend() + (p->cfg->getMainSendAt(dist) + (p->mix->GetMainSend() + p->cfg->getMainSend())));
+        p->handle.SetFxSend(0, p->fxSend() + (p->cfg->getFxSendAt(dist) + (p->mix->GetFxSend() + p->cfg->getFxSend())));
+        p->handle.SetFxSend(1, p->fxSend() + (p->cfg->getFxSendAt(dist) + (p->mix->GetFxSend() + p->cfg->getFxSend())));
     }
 }

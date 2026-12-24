@@ -8,6 +8,7 @@
  * those of std::list::push_back. Class, helper and field names are guesses.
  * Compiler names: __vt__8ConvItem = lbl_80390F30, __nw__FUl = fn_80079150. */
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_list.h" /* TalkItem, ConvItem */
 #pragma auto_inline off
 
 /* MSL std::string: long form, or up to 10 characters in place. */
@@ -20,29 +21,8 @@ struct String {
 };
 struct FwdTag { FwdTag() {} char c; }; /* std::forward_iterator_tag */
 
-/* A row of the list. */
-class Item {
-public:
-    virtual ~Item();
-    virtual const char* name();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual int v1C();
-    virtual int v20();
-    int kind;
-    Item(int k) : kind(k) {}
-};
-class ConvItem : public Item {
-public:
-    virtual ~ConvItem();
-    int index;
-    void* info;
-    ConvItem(int i, void* p) : Item(1), index(i), info(p) {}
-};
-
-/* std::list<Item*>: size, then the end node. */
-struct ListNode { ListNode* prev; ListNode* next; Item* val; };
+/* std::list<TalkItem*>: size, then the end node. */
+struct ListNode { ListNode* prev; ListNode* next; TalkItem* val; };
 struct ItemList { s32 size; ListNode* prev; ListNode* next; };
 struct ListWin {
     u8 pad00[0x56];
@@ -53,7 +33,6 @@ struct ListWin {
 struct NamedThing { const char* name; };
 
 extern "C" {
-extern char lbl_80372780[]; /* strings: +0x2D "CONV_INFO_DATA_", +0x3D "_" */
 extern char lbl_803CAB38[];
 extern char lbl_80389464[];
 extern char __files[];
@@ -121,8 +100,8 @@ static inline ListNode* nodeAlloc(void) {
 }
 static inline ListNode* listTail(ItemList* l) { return (ListNode*)&l->prev; }
 static inline ListNode* listEnd(ItemList* l) { return listTail(l); }
-static inline void construct(Item** p, Item* const& x) { if (p != NULL) *p = x; }
-static inline void listPushBack(ItemList* l, Item* const& x) {
+static inline void construct(TalkItem** p, TalkItem* const& x) { if (p != NULL) *p = x; }
+static inline void listPushBack(ItemList* l, TalkItem* const& x) {
     ListNode* end = listEnd(l);
     ListNode* n = nodeAlloc();
     NodeGuard<ListNode*, ListNode> guard;
@@ -145,7 +124,7 @@ static inline void listPopBack(ItemList* l) {
 }
 
 static inline const char* nameOf(NamedThing* t) { return t->name; }
-static inline Item* newItem(int i, void* info) { return new ConvItem(i, info); }
+static inline TalkItem* newItem(int i, void* info) { return new ConvItem(i, info); }
 
 #pragma use_lmw_stmw on
 extern "C" void fn_8024044C(ListWin* w) {
@@ -160,11 +139,11 @@ extern "C" void fn_8024044C(ListWin* w) {
             NamedThing* chapter = fn_8006074C(lbl_803CAB38);
             const char* entry = fn_800A074C(i);
             String s;
-            strInit(&s, lbl_80372780 + 0x2D);
+            strInit(&s, "CONV_INFO_DATA_");
             strAdd(&s, nameOf(chapter));
-            strAdd(&s, lbl_80372780 + 0x3D);
+            strAdd(&s, "_");
             strAdd(&s, entry);
-            Item* item = newItem(i, fn_80076F54(strData(&s)));
+            TalkItem* item = newItem(i, fn_80076F54(strData(&s)));
             listPushBack(&w->items, item);
             if (s.l.isLong) fn_80079210(s.l.data);
         }

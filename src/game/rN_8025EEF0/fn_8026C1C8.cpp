@@ -1,7 +1,11 @@
 /* FE8 (Path of Radiance) save transfer: copies person data through a stream */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/fe8_import.h"
 
 #pragma use_lmw_stmw on
+/* the strings of the functions go into the unit's pool, see fe8_import.h */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 struct BufData { u8* buf; u8* cur; int size; u8 own; };
 class Buf : public BufData {
@@ -16,7 +20,6 @@ extern "C" {
 
 extern u8 lbl_80380928[];
 extern u8 lbl_80380940[];
-extern char lbl_8037336C[];
 extern char lbl_804CA3B8[8];
 #if TARGET_PC
 FE10_PROTO void fn_8008A4B0(Reader* r, ptr32<const void> s, ...);
@@ -51,6 +54,35 @@ static inline void readerDtor(Reader* r) {
     }
 }
 
+/* The characters of Path of Radiance. Numbers used elsewhere in this file: 0 is "nobody". */
+// Original address: 0x803922E8.
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+NamePair lbl_803922E8[FE8_CHARACTERS] = {
+    /* 0x00 */
+    {"", 0}, {"IKE", 0}, {"TIAMAT", 0}, {"SENERIO", 0}, {"MIST", 0}, {"GREIL", 0}, {"GREIL_MAP1", 0}, {"OSCAR", 0},
+    {"BOLE", 0}, {"BOLE_MAP1", 0}, {"LOFA", 0}, {"CHINON", 0}, {"GATRIE", 0}, {"DUMMY1", 0},
+    {"ERINCIA_QUEEN", "ERINCIA"}, {"GEOFFRAY", 0},
+    /* 0x10 */
+    {"ULYSSES", 0}, {"KEVIN", 0}, {"KILROY", 0}, {"LUCHINO", 0}, {"ZIHARK", 0}, {"DALAHOWE", "WUHALADA"}, {"DUMMY2", 0},
+    {"CEPHERAN_FAKE", 0}, {"ZELGIUS", 0}, {"BLACKKNIGHT", "DARKKNIGHT"}, {"SIGRUN", 0}, {"TANIS", 0}, {"MARCIA", 0},
+    {"MAKAROV", 0}, {"TOPUCK", 0}, {"MWARIM", 0},
+    /* 0x20 */
+    {"SOANVALCKE", "SOANEVALCKE"}, {"ELAICE", 0}, {"CALILL", 0}, {"LARGO", "CALILL"}, {"STELLA", 0}, {"VOKE", "VOLKE"},
+    {"SOTHE", 0}, {"WAYU", 0}, {"DUMMY4", 0}, {"LEKAIN", 0}, {"HETZEL", 0}, {"OLIVER", 0}, {"HEATHER", 0}, {"MELTY", 0},
+    {"ASHNARD", 0}, {"PRAGUE", 0},
+    /* 0x30 */
+    {"BEUFORRES", 0}, {"ENA", 0}, {"HAAR", 0}, {"JILL", 0}, {"TAURONEO", 0}, {"NEPENEE", "NEPHENEE"}, {"CHAP", 0},
+    {"DUMMY5", 0}, {"DUMMY6", 0}, {"DUMMY7", 0}, {"NASIR", 0}, {"CAINEGHIS", 0}, {"GIFFCA", 0}, {"LETHE", "RETHE"},
+    {"MORDY", 0}, {"LAY", 0},
+    /* 0x40 */
+    {"TIBARN", 0}, {"VULCI", 0}, {"JANAFF", 0}, {"NAESALA", 0}, {"NEALUCHI", 0}, {"RIEUSION", 0}, {"LEARNE", 0},
+};
+#pragma pop
+#endif
+
 BOOL fn_8026C1C8(BufObj* p, void* a, void* b) {
     Reader r;
     Reader& rr = r;
@@ -75,8 +107,8 @@ BOOL fn_8026C1C8(BufObj* p, void* a, void* b) {
     fn_8026C4C0(p, (Buf*)&rr);
     fn_8026CA0C(p, (u8*)p->v08());
     fn_8026CDD0(p, (u8*)p->v08());
-    fn_80077174(lbl_8037336C);
-    fn_80077174(lbl_8037336C + 5);
+    fn_80077174("J8DB");
+    fn_80077174("P8DB");
     fn_800763E0(a);
     readerDtor(&r);
     return 1;
@@ -91,12 +123,12 @@ int fn_8026C348(Buf*, Buf* w) {
     int n;
     int i;
     Reader r;
-    fn_8008A4B0(&r, lbl_8037336C + 0xA, 0);
+    fn_8008A4B0(&r, "PersonData8", 0);
     n = fn_8008A1DC(&r);
     if ((u32)n > 0x47) {
         n = 0x47;
     }
-    fn_80076D48(lbl_8037336C + 5, w->v10());
+    fn_80076D48("P8DB", w->v10());
     for (i = 0; i < n; i++) {
         fn_8008A5AC(w, i + 1);
         r.cur += 0x18;
@@ -112,15 +144,14 @@ int fn_8026C348(Buf*, Buf* w) {
     return n;
 }
 
-static inline const char* SS() { return lbl_8037336C; }
 int fn_8026C4C0(Buf*, Buf* w) {
     Reader r;
     int n;
     int v;
     int i;
-    fn_8008A4B0(&r, lbl_8037336C + 0x16, 0);
+    fn_8008A4B0(&r, "JobData8", 0);
     n = fn_8008A1DC(&r);
-    fn_80076D48(lbl_8037336C, w->v10());
+    fn_80076D48("J8DB", w->v10());
     for (i = 0; i < n; i++) {
         fn_8008A5AC(w, i + 1);
         r.cur += 0x14;
@@ -128,7 +159,7 @@ int fn_8026C4C0(Buf*, Buf* w) {
         v = 0;
         { for (int m = 0; m < 5; m++) {
             const char* t = (const char*)fn_8008A1DC(&r);
-            if (t != 0 && fn_80291188(t, lbl_8037336C + 0x1F) == 0) {
+            if (t != 0 && fn_80291188(t, "SI8_HIGHER") == 0) {
                 v = 0x14;
             }
         } }
@@ -207,8 +238,6 @@ int fn_8026C75C(void*, Buf* w, void* src) {
     return i;
 }
 
-struct NamePair { const char* a; const char* b; };
-extern NamePair lbl_803922E8[];
 struct PairHdr { u8 pad[4]; int n; };
 struct PairTbl { PairHdr* h; u8* items; };
 
@@ -277,8 +306,8 @@ void fn_8026CA0C(void*, u8* data) {
     u8* t1;
     e = data + 8;
     n = *(u32*)(data + 4);
-    t1 = fn_80077064(lbl_8037336C + 5);
-    t2 = fn_80077064(lbl_8037336C);
+    t1 = fn_80077064("P8DB");
+    t2 = fn_80077064("J8DB");
     for (i = 0; i < n; e += 0x24, i++) {
         s8 id;
         u8* a;
@@ -349,7 +378,7 @@ u8* q;
     const char* s;
     base = data + 8;
     count = *(int*)(data + 4);
-    fn_8008A4B0(&r, lbl_8037336C + 0x2A, 0);
+    fn_8008A4B0(&r, "RelianceData8", 0);
     n = fn_8008A1DC(&r);
     zero = 0;
     for (i = 0; i < n; i++) {

@@ -1,16 +1,16 @@
 /* Unit slot menu: start of the menu proc, fills the three groups */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/divforce.h"
 
 extern "C" {
 
-struct Slot { void* unit; s16 a; s16 b; };
-extern Slot lbl_80430740[3][20];
 extern u8* lbl_804CB814;
-extern void* lbl_80391A10[][2];
-extern u8 lbl_80391A48[];
-extern u8 lbl_80391D78[];
+/* defined in fn_8026700C.cpp */
+extern const char* lbl_80391A10[][2]; /* sprites by language */
+extern void* lbl_80391A48[];         /* class UnitInfoProc */
+extern char lbl_80391D78[];          /* "MESS_LIST_DIV1" */
 extern char lbl_804CA380[8];
-void fn_800068A0(void* p, void* q);
+void fn_800068A0(void* p, const char* q);
 void fn_800C4A58(void* p);
 void fn_8017F44C(void* p, int v, int n);
 void* fn_8017AA08(void* p);

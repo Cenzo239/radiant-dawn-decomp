@@ -1,11 +1,8 @@
 /* Conversation room: list input */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/room.h"
 
 extern "C" {
 
-extern char lbl_8037359C[];
-extern u8* lbl_804CC06C;
-extern u8* lbl_804CC068;
 u8* fn_80272A14(void);
 u8* fn_80272A8C(void);
 u8* fn_80272B08(void);
@@ -85,19 +82,19 @@ void fn_8027BC1C(void) {
     if (*(s16*)(fn_80272B08() + 0x1C) > 0) return;
     if (*(s16*)(fn_80272A8C() + 0x12) > 0) return;
     if (pr & 0x800) {
-        fn_80253EE4(lbl_8037359C + 0xA2, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083DC4(lbl_804CC068, 3);
     } else if (*(s16*)(fn_80272A8C() + 0xC) == 0) {
         if ((held & 0x800008) && fn_80272B84() != 0) {
             old = fn_80272B84();
             fn_80272C68(fn_80272B84() - 1);
             fn_802732FC(fn_80272B84(), 0, 4);
-            if (old != fn_80272B84()) fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+            if (old != fn_80272B84()) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         } else if ((held & 0x400004) && fn_80272B84() != 1) {
             old = fn_80272B84();
             fn_80272C68(fn_80272B84() + 1);
             fn_802732FC(fn_80272B84(), 0, 4);
-            if (old != fn_80272B84()) fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+            if (old != fn_80272B84()) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         } else if (held & 0x200002) {
             switch (fn_80272B84()) {
             case 0:
@@ -109,28 +106,28 @@ void fn_8027BC1C(void) {
                 { int vv = (int)fn_80272D58(); fn_802732FC(fn_80272B84(), vv, 4); }
                 break;
             }
-            fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     } else {
         old = fn_80272B84();
         if (pr & 0x400) {
             if (fn_80274E00()) {
                 fn_802732FC(0, 0, 4);
-                fn_80253EE4(lbl_8037359C + 0xCE, 0.0f);
+                fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
                 fn_80083DC4(lbl_804CC068, 1);
             }
         } else {
             switch (*(s16*)(fn_80272A8C() + 0xC)) {
-            case 1: n = *(int*)(lbl_804CC06C + 0x14); break;
-            case 2: n = *(int*)(lbl_804CC06C + 0x1C); break;
+            case 1: n = lbl_804CC06C->m14; break;
+            case 2: n = lbl_804CC06C->m1C; break;
             }
             scrollUp(n, pr, held);
             scrollDown(n, pr, held);
-            if (old != fn_80272B84()) fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+            if (old != fn_80272B84()) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
             if (held & 0x100001) {
                 *(s16*)(fn_80272A8C() + 0xC) = 0;
                 fn_802732FC(fn_80272B84(), 0, 4);
-                fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+                fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
             }
         }
     }

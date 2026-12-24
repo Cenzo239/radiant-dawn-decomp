@@ -56,7 +56,6 @@ void fn_800B8810(void* p);
 void fn_800B8154(void* p);
 
 extern u8 lbl_80391E80[];
-extern char lbl_8037307C[];
 
 struct UnitAnimCmd {
     u8 pad[0x14];
@@ -150,7 +149,6 @@ extern u8 lbl_804CC038;
 struct GameCfg { u32 f0 : 3; u32 mode : 2; u32 rest : 27; };
 
 struct IntroEnt { u8 id; u8 pad[0x3F]; };
-#define INTRO_NAME (lbl_8037307C + 0x3F)
 
 
 

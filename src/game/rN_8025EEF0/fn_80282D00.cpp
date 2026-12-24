@@ -4,7 +4,6 @@
 
 extern "C" {
 
-extern char lbl_80373AA0[];
 int fn_800CA3DC(const char* s, int a, f32 v);
 
 void fn_80282D00(Dlg* p) {
@@ -46,8 +45,8 @@ void fn_80282D00(Dlg* p) {
         }
         break;
     }
-    a = fn_800CA3DC(fn_800D0864(lbl_80373AA0), -1, 1.0f);
-    b = fn_800CA3DC(fn_800D0864(lbl_80373AA0 + 7), -1, 1.0f);
+    a = fn_800CA3DC(fn_800D0864("FM_YES"), -1, 1.0f);
+    b = fn_800CA3DC(fn_800D0864("FM_NO"), -1, 1.0f);
     k = (p->st & 4) ? 0x28 : 0;
     switch (p->sel) {
     case 0:

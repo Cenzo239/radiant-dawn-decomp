@@ -1,4 +1,5 @@
 #include "game/rS_8023FD30/audio.h"
+#include "game/rS_8023FD30/snd_archive_player.h"
 struct UCfg {
     const char* name;
     u8 pad04[4];
@@ -14,26 +15,6 @@ struct UCfg {
     s8 v12;
     s8 v13;
     u8 v14;
-};
-class UMgr {
-public:
-    u8 pad[8];
-    virtual void u08();
-    virtual void u0C();
-    virtual void u10();
-    virtual void u14();
-    virtual void u18();
-    virtual void u1C();
-    virtual void u20();
-    virtual void u24();
-    virtual void u28();
-    virtual void u2C();
-    virtual void u30();
-    virtual void u34();
-    virtual void u38();
-    virtual f32 v3C();
-    virtual f32 v40();
-    virtual f32 v44();
 };
 class UP {
 public:
@@ -75,7 +56,7 @@ public:
     virtual void v94();
     virtual int v98();
     void* groups;
-    UMgr* mgr;
+    SndArchivePlayer* mgr;
     UCfg* cfg;
     u8 pad10[0x48];
     s32 v58f;
@@ -83,11 +64,6 @@ public:
 };
 typedef void (*UCb)(UP*);
 extern "C" {
-extern UCb lbl_804CBFF4;
-extern f32 lbl_804CAACC;
-extern f32 lbl_804CAAC8;
-extern f32 lbl_804CAAC4;
-extern f32 lbl_804CAAC0;
 double fn_80295AA4(double, f32);
 void fn_802A1E30(void*);
 void fn_802A2F5C(void*, f32, int);
@@ -105,8 +81,6 @@ void SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi(void*, int); /* at 0x802A
 void fn_802AA734(void*);
 }
 
-struct FlagSet { u32 pad; u32 w[1]; };
-extern "C" FlagSet lbl_804CBFE8;
 static inline u32 test(SndMutex& m, u32 n) {
     m.lock();
     const u32* p = lbl_804CBFE8.w;
@@ -120,7 +94,7 @@ static inline u32 test(SndMutex& m, u32 n) {
 }
 static inline UCb getCb(SndMutex& m) {
     m.lock();
-    UCb cb = lbl_804CBFF4;
+    UCb cb = (UCb)lbl_804CBFF4;
     m.unlock();
     return cb;
 }
@@ -142,11 +116,11 @@ static inline f32 g0(UP* p, f32 x) {
     return x * p->v6C();
 }
 static inline f32 g11(UP* p, f32 x) {
-    f32 m = p->mgr->v40();
+    f32 m = p->mgr->GetMainSend();
     return m + x;
 }
 static inline f32 g12(UP* p, f32 x) {
-    f32 m = p->mgr->v44();
+    f32 m = p->mgr->GetFxSend();
     return m + x;
 }
 /* Raw on/off guards: a real scoped lock in the expanded body puts the slots in the wrong order. */
@@ -155,8 +129,8 @@ struct RawGuard {
     SndMutex* m;
     RawGuard() {}
     ~RawGuard() {}
-    void on(SndMutex& x) { vt = lbl_80391888; m = &x; x.lock(); }
-    void off() { vt = lbl_80391888; m->unlock(); }
+    void on(SndMutex& x) { SND_LOCK_TABLE(this); m = &x; x.lock(); }
+    void off() { SND_LOCK_TABLE(this); m->unlock(); }
 };
 struct HRef { void* h; };
 static inline void hsetB(HRef& s, int v) { if (s.h) fn_802BAB0C(s.h, v); }
@@ -187,11 +161,11 @@ void NAME(UP* p) { \
                 SndLock g2(lbl_8042E798); \
                 mm = &lbl_8042E798; \
                 mm->lock(); \
-                cb = lbl_804CBFF4; \
+                cb = (UCb)lbl_804CBFF4; \
                 mm->unlock(); \
                 if (cb) { \
                     mm->lock(); \
-                    cb2 = lbl_804CBFF4; \
+                    cb2 = (UCb)lbl_804CBFF4; \
                     mm->unlock(); \
                     cb2(p); \
                 } \
@@ -205,7 +179,7 @@ void NAME(UP* p) { \
     { \
         f32 t = p->v64() + p->v8C(); \
         if (MIN < t) rr = &t; else rr = &MIN; \
-        f32 m = p->mgr->v3C(); \
+        f32 m = p->mgr->GetVolume(); \
         f32 v = *rr * (m * a); \
         if (p->handle) fn_802A2F5C(p->handle, v, 0); \
     } \
@@ -297,11 +271,11 @@ void NAME(UP* p) { \
                 g2.on(lbl_8042E798); \
                 mm = &lbl_8042E798; \
                 mm->lock(); \
-                cb = lbl_804CBFF4; \
+                cb = (UCb)lbl_804CBFF4; \
                 mm->unlock(); \
                 if (cb) { \
                     mm->lock(); \
-                    cb2 = lbl_804CBFF4; \
+                    cb2 = (UCb)lbl_804CBFF4; \
                     mm->unlock(); \
                     cb2(p); \
                 } \
@@ -316,7 +290,7 @@ void NAME(UP* p) { \
     { \
         t = p->v64() + p->v8C(); \
         if (MIN < t) rr = &t; else rr = &MIN; \
-        f32 m = p->mgr->v3C(); \
+        f32 m = p->mgr->GetVolume(); \
         f32 v = *rr * (m * a); \
         if (p->handle) fn_802A2F5C(p->handle, v, 0); \
     } \

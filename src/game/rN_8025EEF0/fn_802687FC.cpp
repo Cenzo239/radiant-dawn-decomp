@@ -1,14 +1,12 @@
 /* Unit slot menu: draw the three groups and the cursors */
 #pragma inline_max_size(4000)
 #include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/divforce.h"
 
 struct GXC { u8 r, g, b, a; };
 
 extern "C" {
 
-struct Slot { void* unit; s16 a; s16 b; };
-extern Slot lbl_80430740[3][20];
-extern s8 lbl_804CC031;
 struct SlotDraw {
     u8 pad[0x34];
     void* tex;

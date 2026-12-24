@@ -3,7 +3,6 @@
 /* Command queue of the sound thread. lbl_804CBFF8 counts pending commands. */
 extern "C" {
 
-extern s32 lbl_804CBFF8;
 int fn_8031D284(void*, void*, s32);
 u32* fn_80077064(const char*);
 u32 fn_802AD3C0(void*, u32);

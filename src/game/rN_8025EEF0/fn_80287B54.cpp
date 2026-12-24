@@ -3,27 +3,14 @@
    `&rep->e[k]` turns it into a compiler temp that is coloured before every local. Declared s, e, s2, v so that
    e is coloured after s. */
 /* Result report: list body */
+#include "game/rN_8025EEF0/result_report.h"
 #include "game/rN_8025EEF0/prim2d.h"
 
 struct GXC { u8 r, g, b, a; };
-struct Ent { u8 id; u8 p1; s16 m2; int v; };
-struct Rep {
-    void* tex;
-    void* bar;
-    s16 n;
-    u8 padA[2];
-    Ent e[0x40];
-    f32 pad;
-};
-struct EntAt { u8 padC[0xC]; u8 id; u8 p1; s16 m2; int v; };
-struct Rect16 { s16 x, y, w, h; };
+struct EntAt { u8 padC[0xC]; ReportRow row; };
 
 extern "C" {
 
-extern Rep* lbl_804CC0D4;
-extern s8 lbl_804CC0D8;
-extern Rect16 lbl_804CC0E0;
-extern char lbl_80373CF0[];
 void fn_80287834(void* p, void* arg);
 void fn_8007E74C(void* f, void* a);
 void fn_8007E7B4(void);
@@ -63,7 +50,7 @@ void fn_80287B54(f32 x, f32 y) {
     f32 yy;
     b = lbl_804CC0D4->bar;
     fn_8017980C(b, (int)(505.0f + x), (int)(86.0f + y), 0x10C);
-    { f32 mm = *(f32*)((u8*)lbl_804CC0D4 + 0x210); fn_80179888(b, mm * 28.0f); }
+    { f32 mm = lbl_804CC0D4->cur; fn_80179888(b, mm * 28.0f); }
     if (lbl_804CC0D4->n > 0) {
         fn_8017985C(b, lbl_804CC0D4->n * 0x1C);
         fn_80179864(b, 0xFC);
@@ -103,19 +90,19 @@ void fn_80287B54(f32 x, f32 y) {
     fn_8007E74C(fn_80287834, &lbl_804CC0E0);
     fn_8007E164();
     for (i = 0; i < 10; i++) {
-        k = i + (int)*(f32*)((u8*)lbl_804CC0D4 + 0x210);
+        k = i + (int)lbl_804CC0D4->cur;
         if (k >= lbl_804CC0D4->n) break;
         e = (EntAt*)((u8*)lbl_804CC0D4 + k * 8);
-        v = fn_8010B094(e->id);
-        yy = 28.0f * ((f32)i - frac(*(f32*)((u8*)lbl_804CC0D4 + 0x210))) + (96.0f + y);
+        v = fn_8010B094(e->row.chapter);
+        yy = 28.0f * ((f32)i - frac(lbl_804CC0D4->cur)) + (96.0f + y);
         if (i == 0) fn_8028784C(54.0f + x, yy);
         fn_801BCA94();
         s = fn_800928B0(v);
         fn_801C6DA0((98.0f + x) - (f32)(fn_800CA3DC(s, -1, 1.0f) / 2), 2.0f + yy, 8, s);
         s2 = fn_80092904(v);
         fn_801C6DA0((160.0f + x) - (f32)(fn_800CA3DC(fn_80092904(v), -1, 1.0f) / 2), 2.0f + yy, 8, s2);
-        fn_801C6DA0(220.0f + x, 2.0f + yy, 8, fn_8010B1B4(e->m2) != 0 ? fn_80118C44(fn_8010B1B4(e->m2)) : fn_800D0864(lbl_80373CF0));
-        fn_80290DDC(buf, lbl_80373CF0 + 0x12, e->v);
+        fn_801C6DA0(220.0f + x, 2.0f + yy, 8, fn_8010B1B4(e->row.person) != 0 ? fn_80118C44(fn_8010B1B4(e->row.person)) : fn_800D0864("MESS_RESREPO_NONE"));
+        fn_80290DDC(buf, "%6d", e->row.value);
         fn_801BCA94();
         fn_800800D4(5);
         fn_80080330((int)(386.0f + x), (int)(2.0f + yy));

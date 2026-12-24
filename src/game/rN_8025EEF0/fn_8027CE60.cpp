@@ -1,19 +1,12 @@
 /* Conversation room setup (normal and FE8 data) */
-#include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/room.h"
 
 struct C4 { u8 r, g, b, a; };
-struct RoomA { u8 pad[0x40]; s16 m40, m42, m44, m46; f32 m48, m4C, m50; s16 m54; u8 pad56[2]; void* m58; };
-struct RoomB { s16 m[8]; };
-struct RoomC { f32 m[8]; };
-struct Bar { u8 pad[0x28]; void* vt; };
 
 extern "C" {
 
-extern u8* lbl_804CC06C;
-extern u8* lbl_804CC074;
-extern char lbl_8037359C[];
 void* memset(void* p, int v, u32 n);
-RoomA* fn_80272A14(void);
+Room* fn_80272A14(void);
 u8* fn_80272A8C(void);
 f32* fn_80272B08(void);
 void fn_80272FAC(int a, int b, int c);
@@ -46,24 +39,24 @@ void fn_8027CE60(void) {
     f32 c;
     f32 n;
 /*E*/
-    memset(lbl_804CC06C, 0, 0x1F0);
-    *(s16*)(lbl_804CC06C + 0x1E8) = 0xFF;
+    memset(lbl_804CC06C, 0, sizeof(ConvSt));
+    lbl_804CC06C->m1E8 = 0xFF;
     fn_80272A14()->m48 = 304.0f;
     fn_80272A14()->m4C = 244.0f;
     fn_80272A14()->m50 = 1.0f;
     fn_80272A14()->m54 = 5;
     fn_80272FAC(-100, -100, 0);
-    *(u8**)(lbl_804CC06C + 8) = fn_8024BC94();
-    *(void**)(lbl_804CC06C + 4) = fn_80075D78(lbl_8037359C + 0xEC);
+    lbl_804CC06C->m8 = fn_8024BC94();
+    lbl_804CC06C->m4 = fn_80075D78("conversationroom.bin");
     {
-        int* fp = *(int**)(lbl_804CC06C + 4);
+        int* fp = (int*)lbl_804CC06C->m4;
         int j;
-        *(int*)(lbl_804CC06C + 0x14) = *fp++;
-        *(int**)(lbl_804CC06C + 0x18) = fp;
-        for (j = 0; j < *(int*)(lbl_804CC06C + 0x14); j++, fp++) {
+        lbl_804CC06C->m14 = *fp++;
+        lbl_804CC06C->names = (char**)fp;
+        for (j = 0; j < lbl_804CC06C->m14; j++, fp++) {
         }
-        *(int*)(lbl_804CC06C + 0x1C) = *fp;
-        *(int**)(lbl_804CC06C + 0x20) = fp + 1;
+        lbl_804CC06C->m1C = *fp;
+        lbl_804CC06C->names2 = (char**)(fp + 1);
     }
     {
         rr = fn_8027D784(0x2C);
@@ -75,22 +68,22 @@ void fn_8027CE60(void) {
         C4 cc = *fn_800CD204(4);
         fn_80179A58(fn_80272A14()->m58, &cc);
     }
-    fn_801C6EAC(lbl_8037359C + 0x101, lbl_8037359C + 0x12A, buf);
-    fn_800068A0(lbl_804CC06C + 0x164, buf);
-    f = (int*)fn_80076F54(lbl_8037359C + 0x12F);
-    *(int*)(lbl_804CC06C + 0xC) = *f;
-    *(int**)(lbl_804CC06C + 0x10) = f + 1;
+    fn_801C6EAC("window/conversationroom/conversationroom", ".cms", buf);
+    fn_800068A0(&lbl_804CC06C->room.m5C, buf);
+    f = (int*)fn_80076F54("CONV_INFO_DATA");
+    lbl_804CC06C->n = *f;
+    lbl_804CC06C->tbl = (u8*)(f + 1);
     fn_80274A14();
     *(s16*)(fn_80272A8C() + 0xC) = 1;
     fn_802732FC(0, 0, 0);
     i = 0;
     off = 0;
     c = 0.0f;
-    n = *(int*)(lbl_804CC06C + 0xC);
-    for (; i < *(int*)(lbl_804CC06C + 0xC); off += 0x30, i++) {
-        if (fn_80272E3C(fn_8027D6F8(*(u8**)(lbl_804CC06C + 0x10) + off)) != 0) c += 1.0f;
+    n = lbl_804CC06C->n;
+    for (; i < lbl_804CC06C->n; off += 0x30, i++) {
+        if (fn_80272E3C(fn_8027D6F8(lbl_804CC06C->tbl + off)) != 0) c += 1.0f;
     }
-    *(int*)(lbl_804CC06C + 0x1EC) = (int)(100.0f * (c / n));
+    lbl_804CC06C->m1EC = (int)(100.0f * (c / n));
 }
 
 }

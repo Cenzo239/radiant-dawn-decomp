@@ -1,21 +1,13 @@
 /* fn_80288094: round m1, exact (from wip/fn_80288094.cpp, 11 words). The fix: the sprintf arguments
    are nested calls, evaluated last to first, instead of named locals. */
 /* Result report window draw */
+#include "game/rN_8025EEF0/result_report.h"
 #include "game/rN_8025EEF0/prim2d.h"
 
 struct GXC { u8 r, g, b, a; };
 
 extern "C" {
 
-struct Rep {
-    void* tex;
-    void* win;
-    s16 m8;
-    u8 padA[0x21C - 0xA];
-    char text[1];
-};
-extern Rep* lbl_804CC0D4;
-extern char lbl_80373CF0[];
 void fn_801C6EAC(const char* a, const char* b, char* out);
 void fn_800068A0(void* p, void* q);
 u16** fn_80006A0C(void* tex, int i);
@@ -53,7 +45,7 @@ static inline void bg(f32 x, f32 y) {
 
 void fn_80288094(void) {
     char name[0x60];
-    fn_801C6EAC(lbl_80373CF0 + 0x16, lbl_80373CF0 + 0x37, name);
+    fn_801C6EAC("window/resultreport/resultreport", ".cms", name);
     if (fn_8023F880(name) == 0) {
         return;
     }
@@ -67,16 +59,14 @@ void fn_80288094(void) {
     bg(0.0f, 0.0f);
     fn_80287B54(20.0f, 16.0f);
     fn_801BCA5C(-0.5f);
-    {
-    if (lbl_804CC0D4->m8 < 9) {
-        fn_80290DDC(lbl_804CC0D4->text, lbl_80373CF0 + 0x3C, fn_800CEC24(), fn_800D0864(lbl_80373CF0 + 0x41));
+    if (lbl_804CC0D4->n < 9) {
+        fn_80290DDC(lbl_804CC0D4->text, "%s%s", fn_800CEC24(), fn_800D0864("MESS_RESREPO_RETURN"));
     } else {
-        fn_80290DDC(lbl_804CC0D4->text, lbl_80373CF0 + 0x55, fn_800CF53C(), fn_800D0864(lbl_80373CF0 + 0x5F), fn_800CEC24(), fn_800D0864(lbl_80373CF0 + 0x41));
-    }
+        fn_80290DDC(lbl_804CC0D4->text, "%s%s %s%s", fn_800CF53C(), fn_800D0864("MESS_RESREPO_SCROLL"), fn_800CEC24(), fn_800D0864("MESS_RESREPO_RETURN"));
     }
     fn_801C6D9C(lbl_804CC0D4->text, 0xFF, 0xFF, 0);
     fn_801BCA5C(0.5f);
-    fn_80179A84(lbl_804CC0D4->win);
+    fn_80179A84(lbl_804CC0D4->bar);
     fn_8007E154();
     fn_8007E7DC(0xFF);
     fn_8007E164();

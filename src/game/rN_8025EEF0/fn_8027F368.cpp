@@ -1,14 +1,9 @@
 /* Text-run list setup: merges runs of equal attribute into a vector of 8-byte items */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/war_record.h"
 
 extern "C" {
-extern char __files[];
-extern char lbl_80392A48[];
 extern const char* lbl_803929B0[][2];
 extern u8 lbl_803CAB38[];
-int fn_80290B48(void*, const char*, ...);
-void fn_80291BD0(void);
-void* fn_80079150(u32);
 void fn_80079210(void*);
 void* fn_8001D3B4(const char* s);
 int fn_8006041C(void* p);
@@ -106,11 +101,7 @@ static inline void push_back(PVec* v, T const& x) {
         if (cc > 0x1FFFFFFF) {
             lengthError();
         }
-        mem = (T*)fn_80079150(cc * sizeof(T));
-        if (mem == 0) {
-            fn_80290B48(__files + 0xa0, lbl_80392A48);
-            fn_80291BD0();
-        }
+        mem = (T*)warRecordAlloc(cc);
         buf.first = mem;
         buf.cap = cc;
         buf.start = v->size;

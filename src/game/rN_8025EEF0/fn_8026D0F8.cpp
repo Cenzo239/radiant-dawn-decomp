@@ -1,14 +1,15 @@
 /* Support bonuses: preloads three resources and applies every pair's support level. */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/fe8_import.h"
 
 #pragma use_lmw_stmw on
+/* the strings of the functions go into the unit's pool, see fe8_import.h */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 extern "C" {
 
-extern char lbl_8037336C[];
 void fn_80105260(void* a, const char* s);
-struct NamePair { const char* a; const char* b; };
-extern NamePair lbl_803922E8[];
 struct PairHdr { u8 pad[4]; int n; };
 struct PairTbl { PairHdr* h; u8* items; };
 
@@ -78,7 +79,7 @@ void fn_8026D0F8(PairTbl* p) {
     fn_80105704(v);
     n = *(int*)p->h;
     { for (int i0 = 0; i0 < n; i0++) {
-        fn_80105260(v, lbl_8037336C + 0x38);
+        fn_80105260(v, "IID_COIN");
     } }
     lbl_804CB80C = 0;
     lbl_804CB800 = 0;
@@ -96,26 +97,26 @@ void fn_8026D0F8(PairTbl* p) {
                     other = lbl_803922E8[*(s8*)o].a;
                     if (w <= *(u32*)other) {
                         if (q[0x1C] >= 1) {
-                            fn_80290D04(buf88, 0x40, lbl_8037336C + 0x41, name, other);
+                            fn_80290D04(buf88, 0x40, "FLG_8_%s_%s_C", name, other);
                             fn_802452B4(fn_8024BC94(), buf88);
                         }
                         if (q[0x1C] >= 2) {
-                            fn_80290D04(buf88, 0x40, lbl_8037336C + 0x4F, name, other);
+                            fn_80290D04(buf88, 0x40, "FLG_8_%s_%s_B", name, other);
                             fn_802452B4(fn_8024BC94(), buf88);
                         }
                         if (q[0x1C] >= 3) {
-                            fn_80290D04(buf88, 0x40, lbl_8037336C + 0x5D, name, other);
+                            fn_80290D04(buf88, 0x40, "FLG_8_%s_%s_A", name, other);
                             fn_802452B4(fn_8024BC94(), buf88);
                         }
                         flag = 1;
-                        if (fn_80291188(name, lbl_8037336C + 0x6B) != 0 && fn_80291188(other, lbl_8037336C + 0x6B) != 0) {
+                        if (fn_80291188(name, "LARGO") != 0 && fn_80291188(other, "LARGO") != 0) {
                             flag = 0;
                         }
                         dispName(a, name);
                         dispName(b, other);
                         if (a != 0 && b != 0) {
-                            fn_80290D04(buf48, 0x40, lbl_8037336C + 0x71, a);
-                            fn_80290D04(buf8, 0x40, lbl_8037336C + 0x71, b);
+                            fn_80290D04(buf48, 0x40, "PID_%s", a);
+                            fn_80290D04(buf8, 0x40, "PID_%s", b);
                             u1 = fn_8010B1D8(buf48);
                             u2 = fn_8010B1D8(buf8);
                             if (u1 != 0 && u2 != 0) {

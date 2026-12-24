@@ -4,10 +4,6 @@
 
 extern "C" {
 
-extern u32 lbl_804CC100;
-extern int lbl_804CAB78;
-extern u8 lbl_804CC104;
-extern void* lbl_804CC0FC;
 u32 fn_8028C1A0(f32 v);
 void fn_80308090(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f);
 void fn_80312F48(void* m, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f);

@@ -1,11 +1,8 @@
 /* Conversation room: list input */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/room.h"
 
 extern "C" {
 
-extern char lbl_8037359C[];
-extern u8* lbl_804CC06C;
-extern u8* lbl_804CC068;
 u8* fn_80272A14(void);
 u8* fn_80272A8C(void);
 u8* fn_80272B08(void);
@@ -87,21 +84,21 @@ void fn_8027C1B4(void) {
     if (pr & 0x800) {
         fn_80274A14();
         { int vv = (int)fn_80272D58(); fn_802732FC(fn_80272B84(), vv, 4); }
-        fn_80253EE4(lbl_8037359C + 0xA2, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083DC4(lbl_804CC068, 0);
     } else if (pr & 0x400) {
-        if (fn_80272E3C(fn_8027D6F8(*(void**)(lbl_804CC06C + fn_80272B84() * 4 + 0x24)))) {
-            fn_80253EE4(lbl_8037359C + 0xCE, 0.0f);
+        if (fn_80272E3C(fn_8027D6F8(lbl_804CC06C->items[fn_80272B84()]))) {
+            fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
             fn_80083DC4(lbl_804CC068, 2);
         } else {
-            fn_80253EE4(lbl_8037359C + 0xDE, 0.0f);
+            fn_80253EE4("SFX_SYS_MISS1", 0.0f);
         }
     } else {
-        n = *(int*)(lbl_804CC06C + 0xC4);
+        n = lbl_804CC06C->count;
         old = fn_80272B84();
         scrollUp(n, pr, held);
         scrollDown(n, pr, held);
-        if (old != fn_80272B84()) fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+        if (old != fn_80272B84()) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     }
 }
 

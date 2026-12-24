@@ -1,14 +1,11 @@
 /* fn_8027C5CC: exact (round m7). The count-1 value at the end reuses the variable `n` (or `i`: both match) and
  * `#pragma opt_lifetimes off` keeps it in that variable's register (r27). */
 /* Conversation room (FE8): support list input */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/room.h"
 
 #pragma opt_lifetimes off
 extern "C" {
 
-extern char lbl_8037359C[];
-extern u8* lbl_804CC074;
-extern u8* lbl_804CC070;
 u8* fn_80272A14(void);
 u8* fn_80272A8C(void);
 u8* fn_80272B08(void);
@@ -35,12 +32,12 @@ void* fn_8027D708(void* p);
 void* fn_8027D728(void* p);
 
 static inline void clampC(u8* q) {
-    int c = fn_802401F4(*(u8**)(lbl_804CC074 + 8) + *(s16*)(q + 8) * 0x2C);
+    int c = fn_802401F4(&lbl_804CC074->items[*(s16*)(q + 8)]);
     if (fn_80272B84() > c - 1) fn_80272C68(c - 1);
 }
 static inline void go(f32 v) { fn_802732FC(fn_80272B84(), (int)v, 4); }
 
-static inline int cntm1(void) { return fn_802401F4(*(u8**)(lbl_804CC074 + 8) + *(s16*)(fn_80272A8C() + 8) * 0x2C) - 1; }
+static inline int cntm1(void) { return fn_802401F4(&lbl_804CC074->items[*(s16*)(fn_80272A8C() + 8)]) - 1; }
 static inline void go2(void) { fn_802732FC(fn_80272B84(), (int)fn_80272D58(), 4); }
 
 void fn_8027C5CC(void) {
@@ -64,15 +61,15 @@ void fn_8027C5CC(void) {
     if (*(s16*)(fn_80272B08() + 0x1C) > 0) return;
     if (*(s16*)(fn_80272A8C() + 0x12) > 0) return;
     if (pr & 0x800) {
-        fn_80253EE4(lbl_8037359C + 0xA2, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083DC4(lbl_804CC070, 5);
         return;
     }
-    n = *(int*)(lbl_804CC074 + 4);
+    n = lbl_804CC074->n;
     if (*(s16*)(fn_80272A8C() + 0xC) != 5) return;
     q = fn_80272A8C();
     if (pr & 0x400) {
-        e = *(u8**)(lbl_804CC074 + 8) + *(s16*)(fn_80272A8C() + 8) * 0x2C;
+        e = &lbl_804CC074->items[*(s16*)(fn_80272A8C() + 8)];
         b[0] = fn_8027D710(e);
         b[1] = fn_8027D718(e);
         b[2] = fn_8027D720(e);
@@ -91,10 +88,10 @@ void fn_8027C5CC(void) {
             if (*pb != 0) {
                 if (k == fn_80272B84()) {
                     if (fn_80272E3C(a[i])) {
-                        fn_80253EE4(lbl_8037359C + 0xCE, 0.0f);
+                        fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
                         fn_80272F8C(b[i]);
                     } else {
-                        fn_80253EE4(lbl_8037359C + 0xDE, 0.0f);
+                        fn_80253EE4("SFX_SYS_MISS1", 0.0f);
                     }
                     break;
                 }
@@ -148,19 +145,19 @@ void fn_8027C5CC(void) {
         clampC(q);
         go(v);
     }
-    if (old != *(s16*)(q + 8)) fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+    if (old != *(s16*)(q + 8)) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     if (held & 0x100001) {
-        n = fn_802401F4(*(u8**)(lbl_804CC074 + 8) + *(s16*)(fn_80272A8C() + 8) * 0x2C) - 1;
+        n = fn_802401F4(&lbl_804CC074->items[*(s16*)(fn_80272A8C() + 8)]) - 1;
         d2 = fn_80272B84();
         if (d2 != n) {
             fn_80272C68(fn_80272B84() + 1);
             go2();
-            fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     } else if ((held & 0x200002) && fn_80272B84() > 0) {
         fn_80272C68(fn_80272B84() - 1);
         go2();
-        fn_80253EE4(lbl_8037359C + 0xB2, 0.0f);
+        fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     }
 }
 

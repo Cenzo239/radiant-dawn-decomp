@@ -4,10 +4,6 @@
 #include "game/rN_8025EEF0/roomdraw.h"
 
 extern "C" {
-extern char lbl_80373558[];
-extern char lbl_80373564[];
-extern s8 lbl_804CC078;
-extern RC lbl_804CC080;
 
 static inline void pA(int i, int x, int y) {
     GXC t;
@@ -41,16 +37,16 @@ static inline void drawTopicRow(int x, int y, int i, f32 sc, f32 fr) {
     int n;
     fn_80074EB4(tx, ty + 0x12, 0xC0, 0x80);
     n = (int)sc + i;
-    if (n >= 0 && n <= ((ConvSt*)lbl_804CC06C)->m1C - 1) {
+    if (n >= 0 && n <= lbl_804CC06C->m1C - 1) {
         fn_801BCA5C(-1.0f);
-        char** t = ((ConvSt*)lbl_804CC06C)->names2;
+        char** t = lbl_804CC06C->names2;
         char* name = t[n];
         const char* s;
-        if (fn_80291188(name, lbl_8037359C + 0x2F) != 0) {
+        if (fn_80291188(name, "OTHER") != 0) {
             if (fn_8010B1D8(name) == 0) return;
             s = fn_80118C44(fn_8010B1D8(t[n]));
         } else {
-            s = fn_800D0864(lbl_8037359C + 0x35);
+            s = fn_800D0864("MCR_OTHER");
         }
         fn_800CB3A8(tx + 8, ty, 1, 1, 0, 1.0f, 0.0f, s);
         fn_801BCA5C(1.0f);
@@ -83,7 +79,11 @@ void fn_80275FD4(void) {
     fn_8007E4E4(roomData()->m48, roomData()->m4C, 100.0f, roomData()->m50);
     fn_8007E164();
     {
-        const char* names[2] = {lbl_80373558, lbl_80373564};
+        /* the strings of an initialiser are not in the pool: they stand alone at the start of the file's .rodata */
+#pragma push
+#pragma pool_strings off
+        const char* names[2] = {"MCR_CHAPTER", "MCR_PERSON"};
+#pragma pop
         for (row = 0; row < 2; row++) {
             int xx = x + 0xC;
             int yy = y + 0xE + row * 0x1C;
@@ -162,11 +162,11 @@ void fn_80275FD4(void) {
                 int n;
                 fn_80074EB4(tx, ty0 + 0x12, 0xC0, 0x80);
                 n = (int)sc + line;
-                if (n >= 0 && n <= ((ConvSt*)lbl_804CC06C)->m14 - 1) {
+                if (n >= 0 && n <= lbl_804CC06C->m14 - 1) {
                     const char* s;
                     void* e;
                     fn_801BCA5C(-1.0f);
-                    e = fn_8010B100(((ConvSt*)lbl_804CC06C)->names[n]);
+                    e = fn_8010B100(lbl_804CC06C->names[n]);
                     fn_800CB3A8(tx + 8, ty0, 1, 1, 0, 1.0f, 0.0f, fn_8009285C(e));
                     s = fn_800929AC(e);
                     fn_800CB3A8(tx + 0x80 - fn_800CA3DC(fn_800929AC(e), -1, 1.0f) / 2, ty0, 1, 1, 0, 1.0f, 0.0f, s);
@@ -194,10 +194,10 @@ void fn_80275FD4(void) {
         int cnt;
         switch (roomData()->m24[0]) {
         case 0:
-            cnt = ((ConvSt*)lbl_804CC06C)->m14;
+            cnt = lbl_804CC06C->m14;
             break;
         case 1:
-            cnt = ((ConvSt*)lbl_804CC06C)->m1C;
+            cnt = lbl_804CC06C->m1C;
             break;
         }
         fn_8017980C(roomData()->m58, (int)((f32)(x + w - 0x1E) + roomData()->m48), (int)((f32)(y + 0xC) + roomData()->m4C), h - 0x18);
@@ -205,7 +205,7 @@ void fn_80275FD4(void) {
         fn_8017985C(roomData()->m58, cnt * 0x1C);
     }
     fn_80179864(roomData()->m58, 0xC4);
-    fn_80179A7C(roomData()->m58, (u8)*(s16*)(lbl_804CC06C + 0x1E8));
+    fn_80179A7C(roomData()->m58, (u8)lbl_804CC06C->m1E8);
     fn_80179854(roomData()->m58, 95.0f);
     if (1.0f == roomData()->m50) {
         fn_80179A84(roomData()->m58);

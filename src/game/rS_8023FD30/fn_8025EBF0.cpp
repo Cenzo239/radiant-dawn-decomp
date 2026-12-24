@@ -3,8 +3,8 @@
    fn_8025EBF0.symbols.json: "...bss.0" = lbl_8042E798). Hand-written; the
    original is the compiler's __sinit for the static objects named in the
    comments below: a lockable (vtable lbl_80380888 + OSMutex), the heap, three
-   library objects with their destructors, the effect object (vtables
-   lbl_80391840 / +0x14, three floats 1, 0, 0), two effect blocks, the faders
+   library objects with their destructors, the archive player (sEffect), two
+   effect blocks, the faders
    (the default one at 1.0, the rest 0.0), four arrays of eight channel faders
    (constructor fn_8025F398) and the command mutex.
    The statics are defined once for the unit in sndmgr.h (included here).
@@ -14,10 +14,11 @@
 #include "game/rS_8023FD30/sndmgr.h"
 #pragma use_lmw_stmw off
 
-/* The statics are sndmgr.h's block (one definition for the unit); the effect object is
-   sEffect seen through its fields. */
-struct Effect { u8 pad0[8]; void* vt8; void* vtC; u8 pad10[0xd0]; f32 xe0, xe4, xe8; };
-#define sEffectObj (*(Effect*)sEffect)
+#if TARGET_PC /* the port takes the class table from the dtk split and stores it by hand */
+struct ArchivePlayerFields { u8 pad0[8]; void* vt8; void* vtC; u8 pad10[0xd0]; f32 volume, mainSend, fxSend; };
+#define sEffectObj (*(ArchivePlayerFields*)&sEffect)
+extern "C" u8 lbl_80391840[];
+#endif
 
 extern "C" {
 void fn_8031DD0C(void*);        /* OSInitMutex */
@@ -39,9 +40,7 @@ void fn_802A5F28(void*);
 void __dt__Q34nw4r3snd8FxChorusFv(void*, int);
 void fn_8025F398(void*);
 extern u8 lbl_80380888[];
-extern u8 lbl_80391840[];
 extern u8 lbl_80391150[];
-extern void* lbl_804CBFE8;
 
 static inline void finit(SndFader& f, f32 v) {
     f.t = 0;
@@ -65,18 +64,22 @@ void fn_8025EBF0(void) {
     __register_global_object(sPad098, fn_8025EF50, sChain088);
     fn_802A47F4(sGroups);
     __register_global_object(sGroups, fn_802A4840, sChain0F0);
+#if TARGET_PC
     fn_802AEFEC(&sEffectObj);
     sEffectObj.vt8 = lbl_80391840;
     sEffectObj.vtC = lbl_80391840 + 0x14;
-    sEffectObj.xe0 = 1.0f;
-    sEffectObj.xe4 = 0.0f;
-    sEffectObj.xe8 = 0.0f;
-    __register_global_object(&sEffectObj, fn_8025F1D4, sChain288);
+    sEffectObj.volume = 1.0f;
+    sEffectObj.mainSend = 0.0f;
+    sEffectObj.fxSend = 0.0f;
+#else
+    sEffect.__ct();   /* the compiler's own name of the constructor; this call makes it write the class table */
+#endif
+    __register_global_object(&sEffect, fn_8025F1D4, sChain288);
     fn_802A6310(sEffA);
     __register_global_object(sEffA, __dt__Q34nw4r3snd10FxReverbHiFv, sChain380);
     fn_802A5F28(sEffB);
     __register_global_object(sEffB, __dt__Q34nw4r3snd8FxChorusFv, sChain518);
-    lbl_804CBFE8 = lbl_80391150;
+    lbl_804CBFE8.vt = lbl_80391150;
     finit(sFaderDefault, 1.0f);
     finit(sFader6A4, 0.0f);
     finit(sFader6B8, 0.0f);

@@ -22,7 +22,6 @@ extern "C" {
 extern SndFader lbl_8042F170;
 extern SndFader lbl_8042F184;
 extern SndFader lbl_8042F198;
-extern void* lbl_804CBFF4;
 void fn_802A2030(void*, s32, s32);
 int fn_802A23B8(void*);
 void fn_802ABCC4(void*, s32);
@@ -42,10 +41,10 @@ FADE_SET(80257A14, lbl_8042F170)
 FADE_SET(80257AC0, lbl_8042F184)
 FADE_SET(80257B6C, lbl_8042F198)
 
-void* fn_80257C18(void* cb) {
+SndStartCallback fn_80257C18(SndStartCallback cb) {
     SndMutex& m = lbl_8042E798;
     SndLock l(m);
-    void* old;
+    SndStartCallback old;
     m.lock();
     old = lbl_804CBFF4;
     m.unlock();

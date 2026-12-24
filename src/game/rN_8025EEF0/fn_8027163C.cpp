@@ -1,19 +1,14 @@
-/* Conversation room: pick the next topic entry and set its caption text */
-#include "game/rN_8025EEF0/types.h"
+/* Epilogue: go to the next character and set the portrait and the text */
+#include "game/rN_8025EEF0/epilogue.h"
 
 struct Empty { Empty() {} char c; };
 
 extern "C" {
 extern void* lbl_80392768[3];
 extern void* lbl_80392750[3];
-extern char lbl_803927FC[];
 void* fn_80079150(u32 n);
-const char* fn_800D0864(const char* s);
 u32 strlen(const char* s);
 void fn_800250B0(u32* s, int a, u32 n, const char* b, const char* e, Empty t);
-u32* fn_80077064(const char* s);
-u8* fn_8012CE54(const char* s);
-u8* fn_8010B1D8(const char* s);
 u8* fn_8012E3A4(u8* u);
 s8 fn_8012E9B4(u8* u, u8* v);
 u8 fn_8012E8BC(u8* u, int k);
@@ -67,30 +62,6 @@ struct Txt {
     f32 x104;
 };
 
-struct Ent {
-    const char* id;
-    const char* m4;
-    const char* m8;
-    const char* mC;
-    const char* m10;
-    const char* m14;
-    const char* m18;
-    const char* m1C;
-    const char* m20;
-    const char* m24;
-    u8 x28;
-    u8 pad29[3];
-};
-
-
-
-struct Room {
-    u8 pad0[0x38];
-    int x38;
-    u32 x3C;
-    int x40;
-};
-
 struct Side {
     u8 pad0[0x50];
     Cap* x50;
@@ -102,12 +73,12 @@ struct Side {
     Obj* x68;
 };
 
-static inline u32 idx(const Room* r) { return r->x3C; }
+static inline u32 idx(const EpilogueProc* r) { return r->x3C; }
 
-static inline Cap* newCap(Room* r) {
+static inline Cap* newCap(EpilogueProc* r) {
     Cap* c = (Cap*)fn_80079150(sizeof(Cap));
     if (c != 0) {
-        int m = r->x38;
+        int m = (int)r->x38;
         int k = r->x40;
         c->vt = lbl_80392768;
         c->x4 = k;
@@ -131,10 +102,10 @@ static inline Cap* newCap(Room* r) {
     return c;
 }
 
-static inline Txt* newTxt(Room* r) {
+static inline Txt* newTxt(EpilogueProc* r) {
     Txt* t = (Txt*)fn_80079150(sizeof(Txt));
     if (t != 0) {
-        int m = r->x38;
+        int m = (int)r->x38;
         int k = r->x40;
         t->vt = lbl_80392750;
         t->x4 = k;
@@ -183,12 +154,12 @@ static inline void setText(Side* o, const char* key) {
 
 extern "C" {
 
-void fn_8027163C(Room* r) {
+void fn_8027163C(EpilogueProc* r) {
 /*P*/
     Cap* c;
     Txt* x;
     Side* o;
-    Ent* e;
+    EpilogueEntry* e;
     u8* u;
     u8* b;
     u32* tbl;
@@ -205,14 +176,14 @@ void fn_8027163C(Room* r) {
     o->x60 = newTxt(r);
     o->x50->x1C = 0.0f;
     o->x60->x104 = 0.0f;
-    tbl = fn_80077064(lbl_803927FC);
+    tbl = r->Table();
     u = 0;
     b = 0;
     e = 0;
     while (idx(r) < tbl[0]) {
         u32 i = r->x3C;
         r->x3C = i + 1;
-        e = (Ent*)(tbl + 1) + i;
+        e = (EpilogueEntry*)(tbl + 1) + i;
         u = fn_8012CE54(e->id);
         if (u != 0) break;
         if (e->x28) {

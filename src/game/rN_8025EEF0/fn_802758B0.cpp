@@ -76,7 +76,7 @@ void fn_802758B0(int frame, const char* msg, int val) {
     s = fn_800D0864(msg);
     fn_801BCA94();
     fn_800CB3A8((s16)(0x130 - fn_800CA3DC(s, -1, 0.8f) / 2), 0x43, 0x3E, 0, 0, 0.8f, 0.0f, s);
-    fn_80290DDC(buf, lbl_8037359C + 0x3F, val);
+    fn_80290DDC(buf, "%3d \x81\x93" /* a wide percent sign */, val);
     fn_800CB3A8(0x208, 0x21, 0x3E, 0, 0, 1.0f, 0.0f, buf);
     fn_801BCA5C(2.0f);
 }

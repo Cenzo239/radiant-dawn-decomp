@@ -13,8 +13,12 @@
 /* functionally equal (renamed). Helpers from ../fn_8026A724.cpp, body from wip/fn_8026A9D4.cpp */
 /* Title-screen intro movies (FE10Intro.bin): procs that play character intro scenes. */
 #include "game/rN_8025EEF0/types.h"
+#include "game/rN_8025EEF0/intro_str.h"
 
 #pragma use_lmw_stmw on
+/* the strings go into the unit's pool, see intro_str.h */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 extern "C" {
 
@@ -48,7 +52,6 @@ void fn_800B8810(void* p);
 void fn_800B8154(void* p);
 
 extern u8 lbl_80391E80[];
-extern char lbl_8037307C[];
 
 struct UnitAnimCmd {
     u8 pad[0x14];
@@ -133,12 +136,19 @@ int fn_800A64AC(int a);
 int fn_80290DDC(char* b, const char* f, ...);
 void fn_800A947C(void* scene);
 extern u8 lbl_803CAB38[];
-extern u8 lbl_804CC038;
+#if TARGET_PC
+extern u8 lbl_804CC038; /* the port takes the data objects from the dtk split */
+#else
+/* The group of character intros to play next (first field of the FE10Intro.bin records): fn_8026A334 resets it,
+   fn_8026A340 steps it after each showing, up to the number of clear records (6 at most). */
+// Original address: 0x804CC038.
+u8 lbl_804CC038;
+#endif
 
 struct GameCfg { u32 f0 : 3; u32 mode : 2; u32 rest : 27; };
 
 struct IntroEnt { u8 id; u8 pad[0x3F]; };
-#define INTRO_NAME (lbl_8037307C + 0x3F)
+#define INTRO_NAME "FE10Intro"
 
 
 
@@ -146,54 +156,6 @@ struct IntroEnt { u8 id; u8 pad[0x3F]; };
 
 
 
-static inline int introFind(int i, int id) {
-    int n;
-    int ofs;
-    void* h;
-    u8* t;
-    h = fn_80077064(INTRO_NAME);
-    n = (s16)fn_80109A2C(&h);
-    ofs = i * 0x40;
-    for (; i < n; ofs += 0x40, i++) {
-        t = fn_80077064(INTRO_NAME) + 4;
-        if (id == t[ofs]) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline int introFind0(int id) {
-    int n;
-    int i;
-    int ofs;
-    void* h;
-    u8* t;
-    h = fn_80077064(INTRO_NAME);
-    n = (s16)fn_80109A2C(&h);
-    for (i = 0, ofs = 0; i < n; ofs += 0x40, i++) {
-        t = fn_80077064(INTRO_NAME) + 4;
-        if (id == t[ofs]) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline int introFindR0(int id, s16& n, int& ofs) {
-    int i;
-    void* h;
-    u8* t;
-    h = fn_80077064(INTRO_NAME);
-    n = (s16)fn_80109A2C(&h);
-    for (i = 0, ofs = 0; i < n; ofs += 0x40, i++) {
-        t = fn_80077064(INTRO_NAME) + 4;
-        if (id == t[ofs]) {
-            return i;
-        }
-    }
-    return -1;
-}
 static inline int introFindR1(int id, s16& n, int& i, int& ofs) {
     void* h;
     u8* t;
@@ -217,9 +179,9 @@ void fn_8026A9D4(u8* q) {
     int i;
     int ofs;
     fn_800A8660();
-    fn_80075D78(lbl_8037307C + 0x19);
-    p->m6C = fn_8001D3B4(lbl_8037307C + 0x27);
-    p->m78 = fn_80075D78(fn_800D0DBC(lbl_8037307C + 0x37));
+    fn_80075D78("FE10Intro.bin");
+    p->m6C = fn_8001D3B4("intro/intro.cms");
+    p->m78 = fn_80075D78(fn_800D0DBC("intro.m"));
     p->skip = 0;
     *(void**)(q + 0x7C) = fn_80177260(p);
     fn_800CD4A4(4);

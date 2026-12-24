@@ -1,4 +1,4 @@
-/* Soundroom/dialog screen draw: two sides of portraits and text boxes */
+/* Epilogue: draw the two sides, each with a frame, a portrait and a text */
 #include "game/rN_8025EEF0/calls.h"
 
 struct C4 { u8 r, g, b, a; };
@@ -35,7 +35,6 @@ void fn_800804F4(u8 a);
 char* fn_802910CC(char* d, const char* s, int n);
 f32 fn_8017F68C(f32 a, f32 b, f32 c, f32 d, int e);
 int fn_800CA3DC(const char* s, int a, f32 v);
-extern char lbl_804CAB18[8];
 
 struct Icon { u8 pad0[4]; int x4; void* x8; s16 xC; s16 xE; };
 struct Pt { u8 pad0[4]; int x4; void* x8; void* xC; void* x10; s16 x14; s16 x16; s16 x18; s16 x1A; f32 x1C; s16 x20; s16 x22; s16 x24; s16 x26; };
@@ -145,7 +144,7 @@ static inline void drawT(TB* t, char* tmp, char* hd, int& z, void*& u, int& y0, 
     u = t->xF8 ? *(void**)(t->xF8 + 0xEC) : t->xFC;
     hd[0x7F] = 0;
     a = fn_80118C44(u);
-    fn_80290D04(hd, 0x7F, lbl_804CAB18, fn_80118CA4(u), a);
+    fn_80290D04(hd, 0x7F, "%s\x81\x40%s" /* a wide space between the names */, fn_80118CA4(u), a);
     fn_800800D4(5);
     col(k0, 0x38);
     fn_80080ABC(1, 2.0f);

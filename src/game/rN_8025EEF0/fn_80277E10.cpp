@@ -3,18 +3,6 @@
 #include "game/rN_8025EEF0/roomdraw.h"
 
 extern "C" {
-extern s8 lbl_804CC088;
-extern RC lbl_804CC090;
-
-static inline int roomFlag(int k) {
-    if (isProc(lbl_8037359C)) {
-        return fn_80245368(((ConvSt*)lbl_804CC06C)->m8, k);
-    }
-    if (isProc(lbl_8037359C + 0x13)) {
-        return fn_80245368(*(void**)lbl_804CC074, k);
-    }
-    return 0;
-}
 
 static inline int rAlign(int r, const char* s) { return r - fn_800CA3DC(s, -1, 1.0f); }
 
@@ -93,7 +81,7 @@ void fn_80277E10(void) {
         pB(bx + 7, by + 0x1C, bw, 8.0f, 0xB);
         fn_801BCA94();
         {
-            const char* s = ((ConvSt*)lbl_804CC06C)->text;
+            const char* s = lbl_804CC06C->text;
             fn_800CB3A8(bx + 0x80 - fn_800CA3DC(s, -1, 1.0f) / 2, by + 4, 0x35, 1, 0, 1.0f, 0.0f, s);
         }
     }
@@ -122,15 +110,15 @@ void fn_80277E10(void) {
         for (i = 0; i < 8; i++) {
             ty = (int)(28.0f * ((f32)i - fr) + (f32)(y + 0x1C));
             int n = (int)(sc + (f32)i);
-            if (n >= ((ConvSt*)lbl_804CC06C)->count) break;
+            if (n >= lbl_804CC06C->count) break;
             fn_80074EB4(tx, ty + 0x12, 0x18A, 0x80);
             fn_801BCA5C(-1.0f);
             {
-                int f = itemFlag(((ConvItem*)((ConvSt*)lbl_804CC06C)->items[n]));
-                drawLabel(tx + 8, ty, f ? 1 : 0, ((ConvItem*)((ConvSt*)lbl_804CC06C)->items[n]));
+                int f = itemFlag(((ConvItem*)lbl_804CC06C->items[n]));
+                drawLabel(tx + 8, ty, f ? 1 : 0, ((ConvItem*)lbl_804CC06C->items[n]));
             }
             if (roomData()->m24[0] == 1) {
-                void* e = fn_8010B100(((ConvItem*)((ConvSt*)lbl_804CC06C)->items[n])->m0);
+                void* e = fn_8010B100(((ConvItem*)lbl_804CC06C->items[n])->m0);
                 const char* s = fn_800929AC(e);
                 int rx;
                 rx = rAlign(tx + 0x182, fn_800929AC(e));
@@ -153,9 +141,9 @@ void fn_80277E10(void) {
     fn_801BCA5C(2.0f);
     fn_8017980C(roomData()->m58, (int)((f32)(x + w - 0x16) + roomData()->m48), (int)((f32)(y + 0xC) + roomData()->m4C), h - 0x18);
     fn_80179888(roomData()->m58, (int)(28.0f * curF()));
-    fn_8017985C(roomData()->m58, ((ConvSt*)lbl_804CC06C)->count * 0x1C);
+    fn_8017985C(roomData()->m58, lbl_804CC06C->count * 0x1C);
     fn_80179864(roomData()->m58, 0xC4);
-    fn_80179A7C(roomData()->m58, (u8)*(s16*)(lbl_804CC06C + 0x1E8));
+    fn_80179A7C(roomData()->m58, (u8)lbl_804CC06C->m1E8);
     fn_80179854(roomData()->m58, 95.0f);
     if (1.0f == roomData()->m50) {
         fn_80179A84(roomData()->m58);

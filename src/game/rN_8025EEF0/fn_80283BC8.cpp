@@ -2,21 +2,12 @@
 /* functionally equal (check_regs: regs). Unit record list: collect the army's units of the listed affiliations into a vector of {unit, object} pairs,
    bubble-sort them, set up the first entry's object and the last five portraits. Round 18, written from the asm;
    the vector code is the push_back of fn_8027F368.cpp with a pointer-pair element. */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/unit_ranking.h"
 
 extern "C" {
-extern char __files[];
-extern char lbl_80392D00[];
-extern void* lbl_80392C58[][2];
-extern int lbl_804CAB50;
 extern u8* lbl_804CB810;
-int fn_80290B48(void*, const char*, ...);
-void fn_80291BD0(void);
-void* fn_80079150(u32);
-void fn_80079210(void*);
-void* fn_8001D3B4(void* p);
+void* fn_8001D3B4(const char* s);
 u8* fn_8024BCA0(void);
-void* memset(void*, int, u32);
 u32* fn_80006E1C(void);
 void* fn_800F4544(u8* u, const char* s);
 void* fn_8000BD3C(void* res);
@@ -105,11 +96,7 @@ static inline void push_back(PVec* v, u8* xu, u32* xp) {
         if (cc > 0x1FFFFFFF) {
             lengthError();
         }
-        mem = (T*)fn_80079150(cc * sizeof(T));
-        if (mem == 0) {
-            fn_80290B48(__files + 0xa0, lbl_80392D00);
-            fn_80291BD0();
-        }
+        mem = (T*)unitRankAlloc(cc);
         buf.first = mem;
         buf.cap = cc;
         buf.start = v->size;
@@ -156,6 +143,46 @@ static inline u8* unitAt(u8 id) { return id ? lbl_804CB810 + (id - 1) * 0x3F0 : 
 #define ID(u) (*(u16*)(*(u8**)((u) + 0xEC) + 0x1C))
 
 extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern const char* lbl_80392C58[][2];
+#else
+void fn_80283B08(void);
+void fn_80283B5C(void* p);
+void fn_80283BC8(RecObj* o);
+void fn_802841E0(void* p);
+void fn_80286A3C(void* p);
+void fn_80286B44(void* p);
+void fn_80068C58(void);
+void fn_80068C08(void);
+
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+/* The archives of the screen by language (save data +0x1BC8); [1] = widescreen */
+const char* lbl_80392C58[7][2] = {
+    {"window/unitranking.cms", "window/unitranking_w_en.cms"},
+    {"window/unitranking_en.cms", "window/unitranking_w_en.cms"},
+    {"window/unitranking_de.cms", "window/unitranking_w_de.cms"},
+    {"window/unitranking_fr.cms", "window/unitranking_w_fr.cms"},
+    {"window/unitranking_es.cms", "window/unitranking_w_es.cms"},
+    {"window/unitranking_it.cms", "window/unitranking_w_it.cms"},
+    {"window/unitranking_en.cms", "window/unitranking_w_en.cms"},
+};
+/* The script of the process (fn_80287188 starts it): load the archive and wait for it, set up, fade in, fn_80286B44 every
+   frame until it breaks or a button sends the process to label 0, fade out. The commands: 0x2003 name, 0x2004 callback at
+   the end, 0x100A wait a frame, 0x200F call, 0x201A call every frame until fn_80083B78, 0x2005 callback of every frame (the
+   drawing), 0x2102 fade in (2) or out (3) in the given time (ms), 0x1104 wait for the fade, 0x1001 label. fn_80068C58 and
+   fn_80068C08 turn the sound of the map down and up again. */
+void* lbl_80392C90[28] = {
+    (void*)0x2003, (void*)"E_UnitRanking", (void*)0x2004, (void*)fn_80286A3C, (void*)0x100A,
+    (void*)0x200F, (void*)fn_80283B08, (void*)0x201A, (void*)fn_80283B5C, (void*)0x200F, (void*)fn_80283BC8,
+    (void*)0x2005, (void*)fn_802841E0, (void*)0x200F, (void*)fn_80068C58, (void*)0x1104,
+    (void*)0x22102, (void*)0x190, (void*)0x1104, (void*)0x201A, (void*)fn_80286B44,
+    (void*)0x1001, (void*)0x32102, (void*)0x190, (void*)0x1104, (void*)0x200F, (void*)fn_80068C08, 0,
+};
+#pragma pop
+#endif
+
 #pragma use_lmw_stmw on
 void fn_80283BC8(RecObj* o) {
     const u8* p;
@@ -173,8 +200,7 @@ void fn_80283BC8(RecObj* o) {
     o->x38 = fn_8001D3B4(lbl_80392C58[lang][fn_801D09F0()]);
     const u8 tbl[8] = {0x00, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0xFF};
     u8 seen[0xB];
-    memset(seen, (u8)lbl_804CAB50, 0xB);
-    { int k; for (k = 0; tbl[k] != 0xFF; k++) seen[tbl[k]] = 1; }
+    unitRankMark(seen, tbl);
     for (i = 1; i <= 0xFE; i++) {
         u8* u = unitAt(i);
         if (*(void**)(u + 0xEC) != 0 && seen[TY(u)] != 0) push_back(&o->v, u, 0);

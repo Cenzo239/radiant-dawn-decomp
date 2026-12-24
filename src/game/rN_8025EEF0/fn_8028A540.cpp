@@ -1,4 +1,4 @@
-/* GX state for the framebuffer capture quad */
+/* HOME Menu: the process scripts; the GX state for the quad with the captured frame */
 #include "game/rN_8025EEF0/calls.h"
 #include "game/rN_8025EEF0/homemenu.h"
 
@@ -33,6 +33,38 @@ void fn_80306FD8(int a, int b, int c, int d, int e);
 void fn_80021BA4(int a, int b, int c, int d);
 void fn_80021860(int a, int b, int c);
 void fn_80021808(int a, int b, int c, int d, int e);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8028A7C8(void);
+void fn_8028A88C(void);
+void fn_8028B120(void);
+void fn_8028B154(void);
+void fn_8028B27C(void* p);
+void fn_8028B2E0(void* p);
+void fn_8028B6F4(void);
+void fn_8028B708(void);
+
+/* The scripts. lbl_80392ED8 (fn_8028BBD0 starts it): prepare, let the sound fade for 280 ms, capture a frame, the loop of
+   the menu, close. lbl_80392F10 (fn_8028B120 starts it): capture the frame. lbl_80392F30 (fn_8028BBD0 and fn_8028BC24 start
+   it): the icon that says the menu is not available. The commands: 0x2003 name, 0x1001 label (0x5491 is one that no goto
+   uses), 0x200F call, 0x1028 sleep (ms), 0x100A wait a frame, 0x1008 end another process of the same script, 0x2004
+   callback at the end, 0x201A call every frame until fn_80083B78. */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_80392ED8[14] = {
+    (void*)0x2003, (void*)"HomeButtonMenuProc", (void*)0x54911001, (void*)0x200F, (void*)fn_8028B154, (void*)0x1181028,
+    (void*)0x200F, (void*)fn_8028B120, (void*)0x100A, (void*)0x200F, (void*)fn_8028A88C, (void*)0x200F, (void*)fn_8028A7C8, 0,
+};
+void* lbl_80392F10[7] = {
+    (void*)0x2003, (void*)"HomeButtonMenuShotProc", (void*)0x54911001, (void*)0x100A, (void*)0x200F, (void*)fn_8028B27C, 0,
+};
+void* lbl_80392F30[10] = {
+    (void*)0x2003, (void*)"HomeButtonMenuBanProc", (void*)0x1008, (void*)0x2004, (void*)fn_8028B708,
+    (void*)0x200F, (void*)fn_8028B6F4, (void*)0x201A, (void*)fn_8028B2E0, 0,
+};
+#pragma pop
+#endif
 
 void fn_8028A540(void* tex) {
     u8 m2[0x40];

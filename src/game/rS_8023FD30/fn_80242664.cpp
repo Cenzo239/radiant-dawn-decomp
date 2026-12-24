@@ -1,4 +1,5 @@
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_proc.h"
 class TalkItem2 {
 public:
     virtual void v08();
@@ -20,7 +21,6 @@ void* fn_800D4228(const char*);
 void fn_800893D4(void* proc);
 void* fn_8024BC94(void);
 void fn_801E5870(void);
-extern char lbl_803728A8[];
 #if TARGET_PC
 FE10_PROTO void fn_80068D34(ptr32<const void>);
 #else
@@ -58,7 +58,7 @@ void fn_80242664(Proc18* self) {
     if (fn_80058718() == 0 && fn_8002460C() == 0) {
         fn_801D23AC(self->v18);
     } else {
-        void* proc = fn_800D4228(lbl_803728A8 + 0x7A);
+        void* proc = fn_800D4228("RID_SALLY_BGMASK");
         if (proc) {
             fn_800893D4(proc);
         }

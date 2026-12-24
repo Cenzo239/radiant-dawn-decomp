@@ -2,6 +2,8 @@
 #define RS_8023FD30_AUDIO_H
 #include "game/rS_8023FD30/types.h"
 #include "game/rS_8023FD30/sndlit.h"
+#include "game/rS_8023FD30/sndclass.h"
+#include "game/rS_8023FD30/sndvar.h"
 
 /* Mutex-like object with virtual lock/unlock; the first member of the sound manager. */
 class SndMutex {
@@ -13,22 +15,21 @@ public:
 };
 
 extern "C" {
-extern char lbl_80391888[];
 extern SndMutex lbl_8042E798;
 extern u8 lbl_8042F1B0[];
 }
 
-/* Scoped lock on the stack. The vtable is stored by hand so the checker can verify it. */
+/* Scoped lock on the stack; SND_LOCK_TABLE (sndclass.h) stores its class table. */
 struct SndLock {
     void* vt;
     SndMutex* m;
     SndLock(SndMutex& x) {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m = &x;
         x.lock();
     }
     ~SndLock() {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m->unlock();
     }
 };

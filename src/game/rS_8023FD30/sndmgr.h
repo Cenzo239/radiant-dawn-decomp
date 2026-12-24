@@ -2,6 +2,9 @@
 #define RS_8023FD30_SNDMGR_H
 #include "game/rS_8023FD30/types.h"
 #include "game/rS_8023FD30/sndlit.h"
+#include "game/rS_8023FD30/sndclass.h"
+#include "game/rS_8023FD30/sndvar.h"
+#include "game/rS_8023FD30/snd_archive_player.h"
 
 /* The sound manager's state, written as the file statics the original seems to have used.
    CodeWarrior pools statics of one file behind a shared base register, which is what the
@@ -111,9 +114,9 @@ struct SndHeap {
    not declared here.
    The objects that start at a symbols.txt label are global and carry that label as their name,
    so that a generated TU that also holds the files declaring them `extern` (audio.h, the
-   pools/faders of fn_8024F3FC.cpp, fn_8025095C.cpp, ...) defines each label once, and so that
-   fn_8024CCF8 (outside the link unit) finds lbl_8042E798. MWCC pools globals and statics of one
-   section alike (same code as all statics). lbl_8042E798 sits in a namespace because audio.h
+   pools/faders of fn_8024F3FC.cpp, fn_8025095C.cpp, ...) defines each label once. MWCC pools
+   globals and statics of one section alike (same code as all statics). The TU holds fn_8024CCF8
+   (the thread fn_8024CF54 starts) too. lbl_8042E798 sits in a namespace because audio.h
    declares it with its class type at global scope (MWCC accepts the other declaration there).
    force_active: the whole block must stay in the object (MWLD keeps every symbol of an
    object's .bss once code references "...bss.0", and drops unreferenced statics otherwise; the
@@ -141,7 +144,18 @@ u8 lbl_8042E894[0x288 - 0xFC];      /* +0x0FC sGroups; size not 8-divisible or i
 }
 #define sGroups lbl_8042E894
 static u32 sChain288[3];            /* +0x288 */
-static u8 sEffect[0x380 - 0x294];   /* +0x294 effect object (fields at +0x8, +0xC, +0xE0..) */
+/* +0x294 sEffect, the archive player. fn_8025EBF0 is the block's static initialiser, written by hand; the two
+   pragmas keep the compiler from making one for this object, and the destructor record that goes with it. */
+#if TARGET_PC
+static u8 sEffectRaw[0x380 - 0x294];
+#define sEffect (*(SndArchivePlayer*)sEffectRaw)
+#else
+#pragma suppress_init_code on
+#pragma no_static_dtors on
+static SndArchivePlayer sEffect;
+#pragma no_static_dtors reset
+#pragma suppress_init_code reset
+#endif
 static u32 sChain380[3];            /* +0x380 */
 extern "C" {
 u8 lbl_8042EB24[0x518 - 0x38C];     /* +0x38C sEffA */
@@ -206,20 +220,16 @@ SndCmd lbl_80430568[24];            /* +0x1DD0 sCmds (8-aligned) */
 #define sMutex (*(SndLockable*)&sMutexRaw)
 #define sCmdMutex (*(SndCmdLock*)&sCmdMutexRaw)
 
-extern "C" {
-extern char lbl_80391888[];
-}
-
 struct SndCmdGuard {
     void* vt;
     SndCmdLock* m;
     SndCmdGuard(SndCmdLock& x) {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m = &x;
         x.lock();
     }
     ~SndCmdGuard() {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m->unlock();
     }
 };
@@ -228,12 +238,12 @@ struct SndGuard {
     void* vt;
     SndLockable* m;
     SndGuard(SndLockable& x) {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m = &x;
         x.lock();
     }
     ~SndGuard() {
-        vt = lbl_80391888;
+        SND_LOCK_TABLE(this);
         m->unlock();
     }
 };

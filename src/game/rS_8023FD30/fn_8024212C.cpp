@@ -1,4 +1,5 @@
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_proc.h"
 /* Talk list proc update: tracks the current row, handles confirm, help and cancel input. */
 struct Pt16 { s16 x, y; };
 class Item {
@@ -22,7 +23,6 @@ extern "C" {
 extern u32 lbl_804CB700;
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_8041EB20[];
-extern char lbl_803728A8[];
 ListW* fn_801E5640(void*, s32, s32);
 Item* fn_80240868(ListW*);
 void fn_801E5954(void*);
@@ -59,10 +59,10 @@ void fn_8024212C(void* proc) {
         u32 k = lbl_804CB5B8->v48();
         if ((k & 0x400) && !fn_801A2224(lbl_8041EB20)) {
             if (cur->v20()) {
-                Pt16 p = mk(a->v30()); fn_801E6B64(lbl_803728A8 + 0x25, proc, p.x, p.y);
+                Pt16 p = mk(a->v30()); fn_801E6B64("MH_INFO_TALKED_NG", proc, p.x, p.y);
             } else {
                 fn_80083B78(proc);
-                fn_80253EE4(lbl_803728A8 + 0x37, 0.0f);
+                fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
             }
         } else if ((k & 0x2000) && !fn_801A2224(lbl_8041EB20)) {
             Pt16 p = mk(a->v30()); fn_801A1AC4(lbl_8041EB20, proc, fn_80240804(a), p.x, p.y);
@@ -71,7 +71,7 @@ void fn_8024212C(void* proc) {
             fn_801A1CFC(lbl_8041EB20);
         } else if ((k & 0x800) && !fn_801A2224(lbl_8041EB20)) {
             fn_80083DC4(proc, 7);
-            fn_80253EE4(lbl_803728A8 + 0x47, 0.0f);
+            fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         }
     }
 }

@@ -1,4 +1,4 @@
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
 #define RN_FLAGS_PLAIN
 #include "game/rN_8025EEF0/calls.h"
 
@@ -16,51 +16,8 @@ struct Bars {
 extern Bars* lbl_804CC0A8;
 extern char lbl_803738BC[];
 
-extern u8 lbl_80392C18[];
 extern const char* lbl_80392C58[][2];
 extern const char* lbl_80392DC8[][2];
-extern void* lbl_804CC0B0[2];
-extern int lbl_804CC0C4;
-extern int lbl_804CC0B8;
-extern const char* lbl_804CC0BC;
-extern const char* lbl_804CC0C0;
-extern u8 lbl_804CC0C8;
-extern s16 lbl_804CC0CA;
-extern char lbl_80373AD0[];
-
-extern char lbl_80373AA0[];
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode) {
-    const char* s = lbl_80373AA0 + 0x4D;
-    if (mode == 1) {
-        fn_80081050(lbl_80392C18, parent);
-    } else {
-        fn_80081194(lbl_80392C18, parent);
-    }
-    lbl_804CC0B0[0] = a;
-    lbl_804CC0B0[1] = 0;
-    lbl_804CC0C4 = c;
-    lbl_804CC0B8 = d;
-    lbl_804CC0BC = s;
-    lbl_804CC0C0 = s;
-    lbl_804CC0C8 = g;
-    lbl_804CC0CA = mode;
-}
-
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode) {
-    if (mode == 1) {
-        fn_80081050(lbl_80392C18, parent);
-    } else {
-        fn_80081194(lbl_80392C18, parent);
-    }
-    lbl_804CC0B0[0] = a;
-    lbl_804CC0B0[1] = (void*)b;
-    lbl_804CC0C4 = c;
-    lbl_804CC0B8 = d;
-    lbl_804CC0BC = e;
-    lbl_804CC0C0 = f;
-    lbl_804CC0C8 = g;
-    lbl_804CC0CA = mode;
-}
 
 void fn_80283B5C(void* p) {
     int lang = (s8)fn_8024BC94()[0x1BC8];
@@ -115,52 +72,6 @@ void fn_8028A45C(u8* p) {
     } else {
         fn_80083B78(p);
     }
-}
-
-void fn_800A8660(void);
-void fn_800BEC84(void* p);
-#if TARGET_PC
-FE10_PROTO void* fn_800A75E8(p32arg, int b);
-#else
-void* fn_800A75E8(int a, int b);
-#endif
-void fn_800B1120(void* p);
-#if TARGET_PC
-FE10_PROTO void fn_800B1628(void* p, p32arg);
-#else
-void fn_800B1628(void* p, int a);
-#endif
-#if TARGET_PC
-FE10_PROTO void fn_800B5344(void* p, p32arg);
-FE10_PROTO void fn_800B4574(void* p, p32arg, int b);
-#else
-void fn_800B5344(void* p, int a);
-void fn_800B4574(void* p, int a, int b);
-#endif
-void fn_800B54DC(void* p, int a);
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-extern char lbl_80373720[];
-
-void fn_8027D948(u8* p) {
-    void* u = *(void**)(p + 0x78);
-    fn_800A8660();
-    fn_800BEC84(p);
-    if (u == 0) {
-        u = fn_800A75E8(*(int*)(p + 0x9C), 0);
-    }
-    if (u == 0) {
-        fn_80081A90(p);
-        return;
-    }
-    *(void**)(p + 0x78) = u;
-    p[0x57] = 0;
-    fn_800B1120(p);
-    fn_800B1628(p, *(int*)(p + 0x9C));
-    fn_800B5344(p, *(int*)(p + 0x9C));
-    fn_800B4574(p, *(int*)(p + 0xA0), 0);
-    fn_800B54DC(p, -1);
-    int v = 0xFFFF;
-    fn_800B26B0(p, lbl_80373720, -1, v);
 }
 
 void fn_8027F728(u8* p) {
@@ -220,69 +131,6 @@ void fn_8028A4C0(void* parent) {
     }
 }
 
-extern u8 lbl_80430920[];
-extern u8 lbl_80430D00[];
-extern u8 lbl_80430D2C[];
-extern u8 lbl_80430CE0[];
-extern char lbl_803932EC[], lbl_803932FC[];
-extern void* lbl_804CC0F0;
-int fn_80348D78(void);
-void fn_8008A068(int a);
-void fn_8024E3AC(f32 v);
-#if TARGET_PC
-FE10_PROTO void fn_80256BF8(ptr32<const void>);
-FE10_PROTO void fn_80256D70(ptr32<const void>);
-#else
-void fn_80256BF8(void* p);
-void fn_80256D70(void* p);
-#endif
-void* fn_8029C7D8(void);
-void fn_8029D3E8(void* a, int b, int c);
-void fn_8030D66C(int i);
-void fn_8030D688(int i);
-void fn_800893AC(void* proc);
-void fn_8008939C(void* proc);
-
-void fn_8028A7C8(void) {
-    switch (fn_80348D78()) {
-    case 1:
-        fn_8008A068(0xFE);
-        break;
-    case 2:
-        fn_8008A068(0);
-        break;
-    default: {
-        int i;
-        fn_8024E3AC(250.0f);
-        fn_80256BF8(lbl_80430D00);
-        fn_80256D70(lbl_80430D2C);
-        fn_8029D3E8(fn_8029C7D8(), 2, 0);
-        for (i = 0; i < 4; i++) {
-            fn_8030D66C(i);
-        }
-        break;
-    }
-    }
-    {
-        int proc = fn_80085708(lbl_803932FC);
-        if (proc != 0) {
-            fn_800893AC((void*)proc);
-        }
-    }
-    lbl_804CB700 &= ~0x100000;
-}
-
-void fn_8024DEF0(f32 v);
-void fn_80256EE8(void* p);
-void fn_8025704C(f32 v);
-void fn_80256FA4(void* p);
-void fn_802570D0(f32 v);
-u32 fn_8030585C(int w, int h, int a, int b, int c);
-void* fn_80079958(u32 size, int align);
-void DCInvalidateRange(void* p, u32 n);
-void fn_80305A40(void* o, void* p, int w, int h, int a, int b, int c, int d);
-void fn_80305C94(void* o, int a, int b, int c, int d, int e, f32 x, f32 y, f32 z);
-
 extern u8 lbl_80392ED8[];
 extern u8 lbl_80392F30[];
 class PadV {
@@ -316,14 +164,6 @@ PadV* fn_8028BACC(void) {
         }
     }
     return found;
-}
-
-void fn_80283A58(void) {
-    if (procFound(lbl_80392C18)) {
-        *(s16*)(lbl_80430920 + 0x14) = 0x12C;
-        *(s16*)lbl_80430920 = 0;
-        fn_80083DC4(fn_80083B84(lbl_80392C18), 0xE7);
-    }
 }
 
 void fn_80280A00(void) {

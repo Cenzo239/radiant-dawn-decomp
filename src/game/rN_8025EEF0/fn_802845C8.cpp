@@ -1,27 +1,15 @@
 /* Unit record list page */
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
-#include "game/rN_8025EEF0/prim2d.h"
-
-struct C4 { u8 r, g, b, a; };
+#include "game/rN_8025EEF0/unit_ranking.h"
 
 extern "C" {
 
-extern char lbl_80392D1C[];
-extern char lbl_80392D28[];
-extern char lbl_80392D34[];
-extern char lbl_80392D40[];
-extern char lbl_804CAB58[8];
-extern char lbl_804CAB60[8];
-extern char lbl_804CAB68[4];
-extern char lbl_804CAB6C[4];
-extern char lbl_804CAB70[8];
 void fn_802852E0(void*);
 void fn_802852F4(void*);
 void fn_800804D4(int r, int g, int b, int a);
 void fn_80080330(f32 x, f32 y);
 void fn_80080388(f32 a, f32 b, f32 c, f32 d);
-void fn_80080508(C4* c);
 void fn_80080940(C4* a, C4* b, C4* c, C4* d);
 #if TARGET_PC
 FE10_PROTO void fn_80080910(ptr32<const void>, ptr32<const void>);
@@ -42,9 +30,6 @@ const char* fn_80118C44(void* p);
 const char* fn_80118F00(void* p);
 C4* fn_800CD204(int i);
 int fn_800CA3DC(const char* s, int a, f32 v);
-void* fn_8010B094(int a);
-const char* fn_80092904(void* p);
-const char* fn_8009285C(void* p);
 
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -145,17 +130,7 @@ void fn_802845C8(Rec* o) {
     Pair* e;
     int j;
     int i;
-    const char* n;
-    void* t0;
-    u8 b;
-    void* t;
-    u8 b2;
-    u8 a;
-    u8 a2;
-    const char* m;
     s8 lang;
-    void* v;
-    void* v2;
     u8* u;
     u16 w2;
     u16 w3;
@@ -166,10 +141,8 @@ void fn_802845C8(Rec* o) {
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 100.0f, 1.0f);
     fn_8007E164();
-    a = o->m52; b = o->m50; t0 = o->tex;
-    img(t0, 1, b, a, 0.0f, 24.0f, 608.0f, 80.0f);
-    a2 = o->m52; b2 = o->m50; t = o->tex;
-    img(t, 2, b2, a2, 0.0f, 400.0f, 608.0f, 24.0f);
+    img(o->tex, 1, o->m50, o->m52, 0.0f, 24.0f, 608.0f, 80.0f);
+    img(o->tex, 2, o->m50, o->m52, 0.0f, 400.0f, 608.0f, 24.0f);
     fn_8007E154();
     fn_8007E74C(fn_802852E0, 0);
     fn_8007E164();
@@ -183,10 +156,8 @@ void fn_802845C8(Rec* o) {
             fn_8007E154();
             fn_8007E4E4(0.0f, y, 800.0f, 1.0f);
             fn_8007E164();
-            t = o->tex;
-            img(t, 3, 0xFF, 0xFF, 96.0f, 8.0f, 160.0f, 22.0f);
-            t = o->tex;
-            img(t, 4, 0xFF, 0xFF, 456.0f, 8.0f, 120.0f, 22.0f);
+            img(o->tex, 3, 0xFF, 0xFF, 96.0f, 8.0f, 160.0f, 22.0f);
+            img(o->tex, 4, 0xFF, 0xFF, 456.0f, 8.0f, 120.0f, 22.0f);
             fn_8007E154();
             fn_8007E174(0, 0x12);
             fn_8007E164();
@@ -222,28 +193,12 @@ void fn_802845C8(Rec* o) {
                     w3 = fn_800CA3DC(buf, -1, 1.0f);
                     txt((s16)(0x1BC - ((u32)w3 >> 1)), 22.0f, 8, 0x2A, buf);
                 } else if (lang == 0) {
-                    v = fn_8010B094(u[0x38E]);
-                    if (*(u32*)(u + 0x10C) & 0x20) {
-                        m = fn_800D0864(lbl_80392D28);
-                        n = fn_80092904(v);
-                        fn_80290DDC(buf, lbl_804CAB60, fn_8009285C(v), n, m);
-                    } else {
-                        m = fn_800D0864(lbl_80392D1C);
-                        n = fn_80092904(v);
-                        fn_80290DDC(buf, lbl_804CAB58, fn_8009285C(v), n, m);
-                    }
+                    unitRankChapterDefeat(buf, u);
                     txt(260.0f, 22.0f, 2, 0x2A, buf);
                 } else {
-                    if (*(u32*)(u + 0x10C) & 0x20) {
-                        fn_80290DDC(buf, lbl_804CAB6C, fn_800D0864(lbl_80392D40));
-                    } else {
-                        fn_80290DDC(buf, lbl_804CAB68, fn_800D0864(lbl_80392D34));
-                    }
+                    unitRankDefeat(buf, u);
                     txt(260.0f, 22.0f, 2, 0x2A, buf);
-                    {
-                        v2 = fn_8010B094(((u8*)e->first)[0x38E]);
-                        fn_80290DDC(buf, lbl_804CAB70, fn_8009285C(v2), fn_80092904(v2));
-                    }
+                    unitRankChapter(buf, (u8*)e->first);
                     txt(260.0f, 43.0f, 2, 0x2A, buf);
                 }
             }

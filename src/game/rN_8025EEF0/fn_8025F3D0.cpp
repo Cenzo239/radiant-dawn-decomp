@@ -32,8 +32,6 @@ FE10_PROTO int fn_80313CFC(void* p, void* a, int b, void (*cb)(int, void*), void
 int fn_80313CFC(void* p, int a, int b, void (*cb)(int, void*), void* arg);
 #endif
 
-extern u8 lbl_80391910[];
-
 struct ReadReq {
     u8 pad[0xB8];
     void (*cb)(int, void*);
@@ -51,6 +49,19 @@ struct Reader {
     void* mC8;      /* 0xC8 */
 };
 
+/* Class table of the reader: its destructor is the only virtual function. */
+struct ReaderVt {
+    void* rtti;                          /* none */
+    int offset;
+    Reader* (*destroy)(Reader*, int del);   /* +0x08 del > 0: frees the memory too */
+};
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern ReaderVt lbl_80391910;
+#else
+Reader* fn_8025F43C(Reader* r, int del);
+ReaderVt lbl_80391910 = { 0, 0, fn_8025F43C };
+#endif
+
 void fn_8025F3D0(int result, void* arg) {
     ReadReq* req = (ReadReq*)arg;
     void (*cb)(int, void*) = req->cb;
@@ -61,7 +72,7 @@ void fn_8025F3D0(int result, void* arg) {
 }
 
 void fn_8025F41C(Reader* r) {
-    r->vt = lbl_80391910;
+    r->vt = &lbl_80391910;
     r->m18 = 0;
     r->m1C = 0;
     r->mC8 = 0;
@@ -69,7 +80,7 @@ void fn_8025F41C(Reader* r) {
 
 Reader* fn_8025F43C(Reader* r, int del) {
     if (r != 0) {
-        r->vt = lbl_80391910;
+        r->vt = &lbl_80391910;
         if (r->mC8 != 0) {
             if (r->mC8 != 0) {
                 fn_8030EB68(r->m1C);
