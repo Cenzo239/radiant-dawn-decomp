@@ -7,21 +7,28 @@
  *   src/game/rA_800068A0/fn_800125A8.cpp
  *   src/game/rA_800068A0/fn_800148C0.c
  */
+#define GMaterialStrPool GMaterialStrPool__tu_fn_80011E28
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
 #include "game/rA_800068A0/gmtab.h"
+#include "game/rA_800068A0/u_80011E28.h"
 #pragma force_active on
 
 /* ---- fn_80011E28 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
 extern "C" {
-extern char lbl_80360D24[];
+/* GMaterial.c: allocators for the GX TEV stage / tex map / tex coord / tex mtx
+ * / channel / indirect resources used by one material, and texture binding. */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
+/* The number of allocated resources of each kind; defined in fn_800125A8.cpp, because this file feeds several link
+ * units */
 extern u8 lbl_804CB098;
 }
 extern "C" {
@@ -46,7 +53,7 @@ extern "C" {
 /* GMaterial_AllocTevStage */
 u32 fn_80011E28(void) {
     if (lbl_804CB098 >= 0x10) {
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     return sTev[lbl_804CB098++];
 }
@@ -57,6 +64,8 @@ u32 fn_80011E28(void) {
 /* ---- fn_80011E80 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_LastTevStage */
 u32 fn_80011E80(void) {
@@ -72,6 +81,8 @@ u32 fn_80011E80(void) {
 /* ---- fn_80011EAC from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_80011EAC(void) {
     return lbl_804CB098;
@@ -83,11 +94,13 @@ u32 fn_80011EAC(void) {
 /* ---- fn_80011EB4 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_AllocTexMap */
 u32 fn_80011EB4(void) {
     if (lbl_804CB099 >= 8) {
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER);
     }
     return sTexMap[lbl_804CB099++];
 }
@@ -98,6 +111,8 @@ u32 fn_80011EB4(void) {
 /* ---- fn_80011F0C from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_LastTexMap */
 u32 fn_80011F0C(void) {
@@ -113,11 +128,13 @@ u32 fn_80011F0C(void) {
 /* ---- fn_80011F38 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_AllocTexCoord */
 u32 fn_80011F38(void) {
     if (lbl_804CB09A >= 8) {
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER);
     }
     return sTexCoord[lbl_804CB09A++];
 }
@@ -128,6 +145,8 @@ u32 fn_80011F38(void) {
 /* ---- fn_80011F90 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_LastTexCoord */
 u32 fn_80011F90(void) {
@@ -143,6 +162,8 @@ u32 fn_80011F90(void) {
 /* ---- fn_80011FBC from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_80011FBC(void) {
     return lbl_804CB09A;
@@ -154,11 +175,13 @@ u32 fn_80011FBC(void) {
 /* ---- fn_80011FC4 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_AllocTexMtx */
 u32 fn_80011FC4(void) {
     if (lbl_804CB09B >= 0x3C) {
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     return sTexMtx[lbl_804CB09B++];
 }
@@ -169,6 +192,8 @@ u32 fn_80011FC4(void) {
 /* ---- fn_8001201C from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 /* GMaterial_LastTexMtx */
 u32 fn_8001201C(void) {
@@ -184,10 +209,12 @@ u32 fn_8001201C(void) {
 /* ---- fn_80012048 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_80012048(void) {
     if (lbl_804CB09C >= 4) {
-        (fn_8001E008)(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
+        (fn_8001E008)("GMaterial.c", 0xBB, STR_IND_OVER);
     }
     return sInd[lbl_804CB09C++];
 }
@@ -198,6 +225,8 @@ u32 fn_80012048(void) {
 /* ---- fn_800120A0 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_800120A0(void) {
     if (lbl_804CB09C == 0) {
@@ -212,6 +241,8 @@ u32 fn_800120A0(void) {
 /* ---- fn_800120CC from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_800120CC(void) {
     return lbl_804CB09C;
@@ -223,10 +254,12 @@ u32 fn_800120CC(void) {
 /* ---- fn_800120D4 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_800120D4(void) {
     if (lbl_804CB09D >= 3) {
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER);
     }
     return sD[lbl_804CB09D++];
 }
@@ -237,6 +270,8 @@ u32 fn_800120D4(void) {
 /* ---- fn_8001212C from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_8001212C(s32 i) {
     switch (i) {
@@ -257,10 +292,12 @@ u32 fn_8001212C(s32 i) {
 /* ---- fn_80012170 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_80012170(void) {
     if (lbl_804CB09E >= 4) {
-        (fn_8001E008)(lbl_80360D24, 0x11B, lbl_80360D24 + 0xA0);
+        (fn_8001E008)("GMaterial.c", 0x11B, STR_KCOLOR_OVER);
     }
     return sE[lbl_804CB09E++];
 }
@@ -271,6 +308,8 @@ u32 fn_80012170(void) {
 /* ---- fn_800121C8 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_800121C8(s32 i) {
     switch (i) {
@@ -293,6 +332,8 @@ u32 fn_800121C8(s32 i) {
 /* ---- fn_80012218 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 u32 fn_80012218(s32 i) {
     switch (i) {
@@ -315,6 +356,8 @@ u32 fn_80012218(s32 i) {
 /* ---- fn_80012268 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 extern void fn_80306B24(u32 stage);
 }
@@ -349,6 +392,8 @@ void fn_80012268(void) {
 /* ---- fn_800122F0 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 typedef struct GXTexObj {
     u32 data[8];
@@ -390,6 +435,8 @@ extern "C" {
 extern GTexCache lbl_803B7850;
 }
 extern "C" {
+/* defined in fn_800125A8.cpp */
+
 /* GMaterial_ClearTexCache */
 void fn_800122F0(void) {
     lbl_803B7850.res = NULL;
@@ -402,6 +449,8 @@ void fn_800122F0(void) {
 /* ---- fn_80012308 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 extern void fn_80006A64(GTexRes* res, GXTexObj* obj, u16 index);
 }
@@ -471,6 +520,8 @@ GXTexObj* fn_80012308(GTexRes* res, GTexDesc* desc) {
 /* ---- fn_80012430 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 extern "C" {
 #pragma use_lmw_stmw off
@@ -558,33 +609,39 @@ void fn_80012430(GMaterial* m) {
 namespace tu_f1 {
 #pragma push
 extern "C" {
-extern char lbl_80360D24[];
-}
-extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
-extern u8 lbl_804CB098;
+/* .sbss 0x804CB098-0x804CB0A0: how many resources of each kind the material has allocated, which is the index of the
+ * next one in its table of gmtab.h; fn_80012268 sets them all to 0 */
+u8 lbl_804CB098;
 }
 extern "C" {
-extern u8 lbl_804CB099;
+/* TEV stages */
+u8 lbl_804CB099;
 }
 extern "C" {
-extern u8 lbl_804CB09A;
+/* texture maps */
+u8 lbl_804CB09A;
 }
 extern "C" {
-extern u8 lbl_804CB09B;
+/* texture coordinates */
+u8 lbl_804CB09B;
 }
 extern "C" {
-extern u8 lbl_804CB09C;
+/* texture matrices */
+u8 lbl_804CB09C;
 }
 extern "C" {
-extern u8 lbl_804CB09D;
+/* indirect stages */
+u8 lbl_804CB09D;
 }
 extern "C" {
-extern u8 lbl_804CB09E;
+/* TEV registers */
+u8 lbl_804CB09E;
 }
 extern "C" {
+/* TEV constant colours */
 typedef struct GMatLayer {
     u16 flags;
     u8 stage;
@@ -651,7 +708,7 @@ extern void fn_80303634(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 extern "C" {
 static inline u32 AllocTev(void) {
     if (lbl_804CB098 >= 0x10) {
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     return sTev[lbl_804CB098++];
 }
@@ -738,7 +795,7 @@ extern "C" {
 #undef ALLOC_TEV
 #define ALLOC_TEV(x) \
     if (lbl_804CB098 >= 0x10) { \
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC); \
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER); \
     } \
     x = sTev[lbl_804CB098++];
 }
@@ -746,14 +803,14 @@ extern "C" {
 #undef ALLOC_K
 #define ALLOC_K(x) \
     if (lbl_804CB09D >= 3) { \
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88); \
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER); \
     } \
     x = sD[lbl_804CB09D++];
 }
 extern "C" {
 static inline u32 AllocK(void) {
     if (lbl_804CB09D >= 3) {
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER);
     }
     return sD[lbl_804CB09D++];
 }
@@ -837,7 +894,9 @@ extern "C" {
 typedef struct GTexCache { GTexRes* res; GTexDesc* desc; GXTexObj obj; } GTexCache;
 }
 extern "C" {
-extern GTexCache lbl_803B7850;
+/* .bss 0x803B7850-0x803B7878: the texture object that fn_80012308 or fn_80012F00 built last, with what it was built
+ * from; fn_800122F0 empties it */
+GTexCache lbl_803B7850;
 }
 extern "C" {
 extern void fn_80006A64(GTexRes* res, GXTexObj* obj, u16 index);
@@ -900,7 +959,7 @@ extern "C" {
 #undef ALLOC_TEX
 #define ALLOC_TEX(x) \
     if (lbl_804CB09A >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40); \
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER); \
     } \
     x = sTexCoord[lbl_804CB09A++];
 }
@@ -908,7 +967,7 @@ extern "C" {
 #undef ALLOC_MAP
 #define ALLOC_MAP(x) \
     if (lbl_804CB099 >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28); \
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER); \
     } \
     x = sTexMap[lbl_804CB099++];
 }
@@ -916,7 +975,7 @@ extern "C" {
 #undef ALLOC_MTX
 #define ALLOC_MTX(x) \
     if (lbl_804CB09B >= 0x3C) { \
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A); \
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER); \
     } \
     x = sTexMtx[lbl_804CB09B++];
 }
@@ -1213,6 +1272,8 @@ namespace tu_f0 {
 #undef ALLOC_TEX
 #undef ALLOC_MAP
 #undef ALLOC_MTX
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
@@ -1248,13 +1309,13 @@ namespace tu_f1 {
 #undef ALLOC_TEV
 #define ALLOC_TEV(x) \
     if (lbl_804CB098 >= 0x10) { \
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC); \
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER); \
     } \
     x = sTev[lbl_804CB098++];
 #undef ALLOC_K
 #define ALLOC_K(x) \
     if (lbl_804CB09D >= 3) { \
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88); \
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER); \
     } \
     x = sD[lbl_804CB09D++];
 #undef KA
@@ -1262,19 +1323,19 @@ namespace tu_f1 {
 #undef ALLOC_TEX
 #define ALLOC_TEX(x) \
     if (lbl_804CB09A >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40); \
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER); \
     } \
     x = sTexCoord[lbl_804CB09A++];
 #undef ALLOC_MAP
 #define ALLOC_MAP(x) \
     if (lbl_804CB099 >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28); \
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER); \
     } \
     x = sTexMap[lbl_804CB099++];
 #undef ALLOC_MTX
 #define ALLOC_MTX(x) \
     if (lbl_804CB09B >= 0x3C) { \
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A); \
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER); \
     } \
     x = sTexMtx[lbl_804CB09B++];
 extern "C" {
@@ -1297,7 +1358,7 @@ void fn_8001393C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     }
     if (m->flags & 0x20) {
         if (lbl_804CB098 >= 0x10) {
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     s = sTev[lbl_804CB098++];
         (fn_80021CB4)(s, 0xFF, 0xFF, 4);
@@ -1314,7 +1375,7 @@ void fn_8001393C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     tc = sTexCoord[lbl_804CB09A - 1];
     }
     if (lbl_804CB09B >= 0x3C) {
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     tm= sTexMtx[lbl_804CB09B++];
         (fn_80019D9C)(m3);
@@ -1351,6 +1412,8 @@ namespace tu_f0 {
 #undef ALLOC_TEX
 #undef ALLOC_MAP
 #undef ALLOC_MTX
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1379,13 +1442,13 @@ namespace tu_f1 {
 #undef ALLOC_TEV
 #define ALLOC_TEV(x) \
     if (lbl_804CB098 >= 0x10) { \
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC); \
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER); \
     } \
     x = sTev[lbl_804CB098++];
 #undef ALLOC_K
 #define ALLOC_K(x) \
     if (lbl_804CB09D >= 3) { \
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88); \
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER); \
     } \
     x = sD[lbl_804CB09D++];
 #undef KA
@@ -1393,19 +1456,19 @@ namespace tu_f1 {
 #undef ALLOC_TEX
 #define ALLOC_TEX(x) \
     if (lbl_804CB09A >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40); \
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER); \
     } \
     x = sTexCoord[lbl_804CB09A++];
 #undef ALLOC_MAP
 #define ALLOC_MAP(x) \
     if (lbl_804CB099 >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28); \
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER); \
     } \
     x = sTexMap[lbl_804CB099++];
 #undef ALLOC_MTX
 #define ALLOC_MTX(x) \
     if (lbl_804CB09B >= 0x3C) { \
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A); \
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER); \
     } \
     x = sTexMtx[lbl_804CB09B++];
 extern "C" {
@@ -1513,6 +1576,8 @@ namespace tu_f0 {
 #undef ALLOC_TEX
 #undef ALLOC_MAP
 #undef ALLOC_MTX
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1567,13 +1632,13 @@ namespace tu_f1 {
 #undef ALLOC_TEV
 #define ALLOC_TEV(x) \
     if (lbl_804CB098 >= 0x10) { \
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC); \
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER); \
     } \
     x = sTev[lbl_804CB098++];
 #undef ALLOC_K
 #define ALLOC_K(x) \
     if (lbl_804CB09D >= 3) { \
-        (fn_8001E008)(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88); \
+        (fn_8001E008)("GMaterial.c", 0xDD, STR_TEVREG_OVER); \
     } \
     x = sD[lbl_804CB09D++];
 #undef KA
@@ -1581,19 +1646,19 @@ namespace tu_f1 {
 #undef ALLOC_TEX
 #define ALLOC_TEX(x) \
     if (lbl_804CB09A >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40); \
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER); \
     } \
     x = sTexCoord[lbl_804CB09A++];
 #undef ALLOC_MAP
 #define ALLOC_MAP(x) \
     if (lbl_804CB099 >= 8) { \
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28); \
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER); \
     } \
     x = sTexMap[lbl_804CB099++];
 #undef ALLOC_MTX
 #define ALLOC_MTX(x) \
     if (lbl_804CB09B >= 0x3C) { \
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A); \
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER); \
     } \
     x = sTexMtx[lbl_804CB09B++];
 #pragma use_lmw_stmw on
@@ -1669,7 +1734,7 @@ extern "C" {
 extern "C" {
 static inline u32 AllocInd(void) {
     if (lbl_804CB09C >= 4) {
-        (fn_8001E008)(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
+        (fn_8001E008)("GMaterial.c", 0xBB, STR_IND_OVER);
     }
     return sInd[lbl_804CB09C++];
 }
@@ -1702,15 +1767,15 @@ void fn_80014158(GMaterial* m, void* buf) {
     }
     st2 = LastTev();
     if (lbl_804CB09A >= 8) {
-        (fn_8001E008)(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+        (fn_8001E008)("GMaterial.c", 0x76, STR_TEXCOORD_OVER);
     }
     x2 = sTexCoord[lbl_804CB09A++];
     if (lbl_804CB09B >= 0x3C) {
-        (fn_8001E008)(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        (fn_8001E008)("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     tm2 = sTexMtx[lbl_804CB09B++];
     if (lbl_804CB099 >= 8) {
-        (fn_8001E008)(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+        (fn_8001E008)("GMaterial.c", 0x55, STR_TEXMAP_OVER);
     }
     tmap2 = sTexMap[lbl_804CB099++];
     (fn_80305A40)(obj, img, 0x260, 0x1C0, 4, 0, 0, 0);
@@ -1767,7 +1832,7 @@ BOOL fn_8001444C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     }
     if ((*a & 0x800) || m->nLayers == 0) {
         if (lbl_804CB098 >= 0x10) {
-        (fn_8001E008)(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        (fn_8001E008)("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     s = sTev[lbl_804CB098++];
         (fn_80021CB4)(s, 0xFF, 0xFF, 4);
@@ -1813,6 +1878,8 @@ namespace tu_f0 {
 #undef ALLOC_TEX
 #undef ALLOC_MAP
 #undef ALLOC_MTX
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1853,6 +1920,8 @@ BOOL fn_800146A8(u32* a, void* b, GMaterial* m, void* d) {
 /* ---- fn_80014760 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1891,6 +1960,8 @@ BOOL fn_80014760(u32* a, void* b, GMaterial* m, void* d) {
 /* ---- fn_80014818 from src/game/rA_800068A0/fn_80011E28.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
@@ -1928,7 +1999,6 @@ BOOL fn_80014818(u32* a, void* b, GMaterial* m, void* d) {
 #pragma cplusplus off
 /* GMaterial hook slots and GActor particle copy. */
 
-extern char lbl_80360D24[];
 extern void* fn_80078CCC(u32, const char*, u32);
 typedef struct MatHook { u8 type; u8 b1; u16 h2; void* func; } MatHook;
 typedef struct GMat { u8 pad[7]; u8 flags; u8 pad8[0x10]; MatHook* hooks; } GMat;
@@ -1939,7 +2009,7 @@ void fn_800148C0(GMat* m, void* func, u8 type) {
         return;
     }
     if (m->hooks == 0) {
-        h = fn_80078CCC(0x40, lbl_80360D24 + 0xBB, 0);
+        h = fn_80078CCC(0x40, "", 0);
         m->hooks = h;
         for (i = 0; i < 8; i++) {
             h[i].type = 0;

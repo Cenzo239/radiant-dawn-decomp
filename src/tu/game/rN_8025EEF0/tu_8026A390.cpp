@@ -10,10 +10,12 @@
  *   src/game/rN_8025EEF0/fn_8026AB7C.cpp
  *   src/game/rN_8025EEF0/fn_8026BE70.cpp
  *   src/game/rN_8025EEF0/fn_8026B200.cpp
- *   src/game/rN_8025EEF0/fn_8025F6A0.cpp
+ *   src/game/rN_8025EEF0/fn_8026B958.cpp
  */
+#define IntroStringPool IntroStringPool__tu_fn_8026A390
 #pragma force_active off
 #include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/intro_str.h"
 #include "game/rN_8025EEF0/types.h"
 #include "game/rN_8025EEF0/calls.h"
 #pragma force_active on
@@ -26,6 +28,11 @@ extern "C" {
 }
 #pragma auto_inline off
 #pragma use_lmw_stmw on
+extern "C" {
+/* the strings go into the unit's pool, see intro_str.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026A390(void* tex, int x, int y, int w, int scale, int max, int val) {
     if (val != 0 && max != 0) {
@@ -68,11 +75,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_800CB3A8(int x, int y, int a, int b, int c, f32 s, f32 t, const char* f, ...);
-}
-extern "C" {
-extern char lbl_8037307C[];
 }
 extern "C" {
 #pragma push
@@ -87,7 +93,7 @@ void fn_8026A5A0(void* tex, const char* msg, int x, int y, int scale, int max, i
     (fn_8007E4E4)(0.0f, 0.0f, 101.0f, 1.0f);
     (fn_8007E164)();
     (fn_800CB3A8)((s16)(x + 0x10), (s16)(y - 0xE), 9, 1, 0, 1.0f, 0.0f, (fn_800D0864)(msg));
-    (fn_800CB3A8)((s16)(x + 0xAA), (s16)(y - 0xE), 1, 1, 0, 1.0f, 0.0f, lbl_8037307C, val);
+    (fn_800CB3A8)((s16)(x + 0xAA), (s16)(y - 0xE), 1, 1, 0, 1.0f, 0.0f, "%2d", val);
     (fn_8007E154)();
     (fn_8007E4E4)(0.0f, 0.0f, 105.0f, 1.0f);
     (fn_8007E374)(tex, 3, 0x11);
@@ -109,6 +115,11 @@ extern "C" {
 /* Title-screen intro movies (FE10Intro.bin): procs that play character intro scenes. */
 }
 #pragma use_lmw_stmw on
+extern "C" {
+/* the strings go into the unit's pool, see intro_str.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void* fn_80083B84(void* cls);
 }
@@ -197,9 +208,6 @@ extern "C" {
 extern u8 lbl_80391E80[];
 }
 extern "C" {
-extern char lbl_8037307C[];
-}
-extern "C" {
 struct UnitAnimCmd {
     u8 pad[0x14];
     u8* u;  /* 0x14 */
@@ -238,6 +246,8 @@ void fn_8026A724(void*, void*, UnitAnimCmd* c) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026A7C4(void*, void*, UnitAnimCmd* c) {
     void* obj;
@@ -354,9 +364,6 @@ extern "C" {
 extern u8 lbl_80391E80[];
 }
 extern "C" {
-extern char lbl_8037307C[];
-}
-extern "C" {
 struct UnitAnimCmd {
     u8 pad[0x14];
     u8* u;  /* 0x14 */
@@ -456,10 +463,6 @@ struct GameCfg { u32 f0 : 3; u32 mode : 2; u32 rest : 27; };
 }
 extern "C" {
 struct IntroEnt { u8 id; u8 pad[0x3F]; };
-}
-extern "C" {
-#undef INTRO_NAME
-#define INTRO_NAME (lbl_8037307C + 0x3F)
 }
 extern "C" {
 void fn_8026A864(void*, void*, UnitAnimCmd* c) {
@@ -495,17 +498,18 @@ void fn_8026A864(void*, void*, UnitAnimCmd* c) {
 /* ---- fn_8026A94C from src/game/rN_8025EEF0/fn_8026A724.cpp */
 namespace tu_f1 {
 #pragma push
-#undef INTRO_NAME
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026A864(void*, void*, UnitAnimCmd* c);
 }
 extern "C" {
 void fn_8026A94C(void** p) {
     void* o = (fn_80007F3C)(*(void**)p[12]);
-    (fn_80014E24)(o, lbl_8037307C + 4, (void*)fn_8026A724, 2);
-    (fn_80014E24)(o, lbl_8037307C + 0xB, (void*)fn_8026A7C4, 2);
-    (fn_80014E24)(o, lbl_8037307C + 0x12, (void*)fn_8026A864, 2);
+    (fn_80014E24)(o, "mat_jp", (void*)fn_8026A724, 2);
+    (fn_80014E24)(o, "mat_en", (void*)fn_8026A7C4, 2);
+    (fn_80014E24)(o, "mat_ml", (void*)fn_8026A864, 2);
 }
 }
 #pragma pop
@@ -531,6 +535,11 @@ extern "C" {
 /* Title-screen intro movies (FE10Intro.bin): procs that play character intro scenes. */
 }
 #pragma use_lmw_stmw on
+extern "C" {
+/* the strings go into the unit's pool, see intro_str.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void* fn_80083B84(void* cls);
 }
@@ -617,9 +626,6 @@ void fn_800B8154(void* p);
 }
 extern "C" {
 extern u8 lbl_80391E80[];
-}
-extern "C" {
-extern char lbl_8037307C[];
 }
 extern "C" {
 struct UnitAnimCmd {
@@ -714,7 +720,10 @@ extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
-extern u8 lbl_804CC038;
+/* The group of character intros to play next (first field of the FE10Intro.bin records): fn_8026A334 resets it,
+   fn_8026A340 steps it after each showing, up to the number of clear records (6 at most). */
+// Original address: 0x804CC038.
+u8 lbl_804CC038;
 }
 extern "C" {
 struct GameCfg { u32 f0 : 3; u32 mode : 2; u32 rest : 27; };
@@ -724,46 +733,7 @@ struct IntroEnt { u8 id; u8 pad[0x3F]; };
 }
 extern "C" {
 #undef INTRO_NAME
-#define INTRO_NAME (lbl_8037307C + 0x3F)
-}
-extern "C" {
-static inline int introFind(int i, int id) {
-    int n;
-    int ofs;
-    void* h;
-    u8* t;
-    h = (fn_80077064)(INTRO_NAME);
-    n = (s16)(fn_80109A2C)(&h);
-    ofs = i * 0x40;
-    for (; i < n; ofs += 0x40, i++) {
-        t = (fn_80077064)(INTRO_NAME) + 4;
-        if (id == t[ofs]) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline int introFind0(int id) {
-    int n;
-    int i;
-    int ofs;
-    void* h;
-    u8* t;
-    h = (fn_80077064)(INTRO_NAME);
-    n = (s16)(fn_80109A2C)(&h);
-    for (i = 0, ofs = 0; i < n; ofs += 0x40, i++) {
-        t = (fn_80077064)(INTRO_NAME) + 4;
-        if (id == t[ofs]) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-/* introFindR0: pool-order helper, not needed in the TU */
+#define INTRO_NAME "FE10Intro"
 }
 extern "C" {
 static inline int introFindR1(int id, s16& n, int& i, int& ofs) {
@@ -795,9 +765,9 @@ void fn_8026A9D4(u8* q) {
     int i;
     int ofs;
     (fn_800A8660)();
-    (fn_80075D78)(lbl_8037307C + 0x19);
-    p->m6C = (fn_8001D3B4)(lbl_8037307C + 0x27);
-    p->m78 = (fn_80075D78)((fn_800D0DBC)(lbl_8037307C + 0x37));
+    (fn_80075D78)("FE10Intro.bin");
+    p->m6C = (fn_8001D3B4)("intro/intro.cms");
+    p->m78 = (fn_80075D78)((fn_800D0DBC)("intro.m"));
     p->skip = 0;
     *(void**)(q + 0x7C) = (fn_80177260)(p);
     (fn_800CD4A4)(4);
@@ -819,6 +789,8 @@ namespace tu_f1 {
 #pragma push
 #undef INTRO_NAME
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 struct IntroProc {
     u8 pad[0x54];
@@ -839,9 +811,9 @@ extern "C" {
 void fn_8026AB04(IntroProc* p) {
     (fn_800761F0)(p->m78);
     (fn_8001D424)(p->m6C);
-    (fn_800763E0)(lbl_8037307C + 0x19);
+    (fn_800763E0)("FE10Intro.bin");
     (fn_800A8B70)();
-    (fn_80252418)(lbl_8037307C + 0x49, 2000.0f);
+    (fn_80252418)("BGM_TITLE1", 2000.0f);
     (fn_80250E38)(0, 1.0f, 0.0f);
     (fn_80250F0C)(0, 1.0f, 0.0f);
 }
@@ -858,6 +830,11 @@ extern "C" {
 /* Title-screen intro movies (FE10Intro.bin): procs that play character intro scenes. */
 }
 #pragma use_lmw_stmw on
+extern "C" {
+/* the strings go into the unit's pool, see intro_str.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void* fn_80083B84(void* cls);
 }
@@ -944,9 +921,6 @@ void fn_800B8154(void* p);
 }
 extern "C" {
 extern u8 lbl_80391E80[];
-}
-extern "C" {
-extern char lbl_8037307C[];
 }
 extern "C" {
 struct UnitAnimCmd {
@@ -1051,7 +1025,7 @@ struct IntroEnt { u8 id; u8 pad[0x3F]; };
 }
 extern "C" {
 #undef INTRO_NAME
-#define INTRO_NAME (lbl_8037307C + 0x3F)
+#define INTRO_NAME "FE10Intro"
 }
 extern "C" {
 static inline int introFindR(int i, int id, s16& n, int& ofs) {
@@ -1101,12 +1075,14 @@ namespace tu_f1 {
 #pragma push
 #undef INTRO_NAME
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 struct ScriptObj { u8 pad[0x30]; u8* d; };
 }
 extern "C" {
 void fn_8026AC20(void* parent) {
-    ScriptObj* o = (ScriptObj*)(fn_800E3810)(lbl_8037307C + 0x54, parent);
+    ScriptObj* o = (ScriptObj*)(fn_800E3810)("EID_UNIT_PROFILE", parent);
     if (o != 0) {
         *(s16*)(o->d + 8) = 200;
         *(void**)(o->d + 0x98) = (void*)fn_8026A94C;
@@ -1121,6 +1097,8 @@ void fn_8026AC20(void* parent) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 static inline void introSkip(IntroProc* p) {
     if ((lbl_804CB5B8->v48() & 0xFFF0) != 0) {
@@ -1150,6 +1128,8 @@ void fn_8026AC84(IntroProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026AD20(IntroProc* p) {
     if (p->skip != 0) {
@@ -1164,6 +1144,8 @@ void fn_8026AD20(IntroProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026AE04(IntroProc* p);
 }
@@ -1232,19 +1214,19 @@ struct IntroEnt { u8 id; u8 pad[0x3F]; };
 }
 extern "C" {
 #undef INTRO_NAME
-#define INTRO_NAME (lbl_8037307C + 0x3F)
+#define INTRO_NAME "FE10Intro"
 }
 extern "C" {
 void fn_8026AD38(u8* q) {
     char buf[0x48];
     IntroProc* p = (IntroProc*)q;
     int i = *(s16*)(q + 0x5E);
-    u8* b = (fn_80077064)(lbl_8037307C + 0x3F) + 4;
+    u8* b = (fn_80077064)(INTRO_NAME) + 4;
     p->m74 = b + i * 0x40;
     p->m56 = (fn_800A64AC)(*(int*)(p->m74 + 0x14));
-    (fn_80290DDC)(buf, lbl_8037307C + 0x65, *(int*)(p->m74 + 0x18));
+    (fn_80290DDC)(buf, "intro/%s.cms", *(int*)(p->m74 + 0x18));
     p->m70 = (fn_8001D3B4)(buf);
-    ScriptObj* o = (ScriptObj*)(fn_800E3810)(lbl_8037307C + 0x72, p);
+    ScriptObj* o = (ScriptObj*)(fn_800E3810)("EID_INTRO", p);
     if (o != 0) {
         *(s16*)(o->d + 8) = 200;
         *(void**)(o->d + 0x98) = (void*)fn_8026A94C;
@@ -1259,6 +1241,8 @@ void fn_8026AD38(u8* q) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026AE04(IntroProc* p) {
     if ((fn_800E44CC)() == 0) {
@@ -1275,6 +1259,8 @@ void fn_8026AE04(IntroProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026AEA0(IntroProc* p) {
     if (p->skip != 0) {
@@ -1289,6 +1275,8 @@ void fn_8026AEA0(IntroProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026AEB8(IntroProc* p) {
     void* a = (fn_800AAD1C)(4);
@@ -1309,72 +1297,6 @@ extern "C" {
 /* Base-menu loaders, the bonus-exp reader, misc procs. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-int fn_800E272C(const char* s);
-}
-extern "C" {
-void fn_800E24F8(const char* s);
-}
-extern "C" {
-extern char lbl_803921F0[], lbl_803921E4[], lbl_803921D8[], lbl_803921C4[], lbl_803921B0[], lbl_8039219C[], lbl_8039218C[];
-}
-extern "C" {
-extern char lbl_80392160[], lbl_80392154[], lbl_80392148[], lbl_80392134[], lbl_80392120[], lbl_8039210C[], lbl_803920FC[];
-}
-extern "C" {
-extern const char* lbl_80391FA0[][2];
-}
-extern "C" {
-extern char lbl_8039216C[], lbl_803920DC[];
-}
-extern "C" {
-void fn_8026BE70(void* p);
-}
-extern "C" {
-void fn_8026BF7C(void);
-}
-extern "C" {
-int fn_800CD4DC(void);
-}
-extern "C" {
-void fn_80252418(const char* s, f32 v);
-}
-extern "C" {
-void fn_80250D64(int a, f32 b, f32 c);
-}
-extern "C" {
-extern char lbl_803922D8[];
-}
-extern "C" {
-extern u8 lbl_804CAB08;
-}
-extern "C" {
-void fn_8026C034(u8* p);
-}
-extern "C" {
-int fn_800D2150(void);
-}
-extern "C" {
-void fn_8026C0B0(void* p);
-}
-extern "C" {
-void fn_800D1D14(const char* s, int a, int b);
-}
-extern "C" {
-extern char lbl_803920B8[], lbl_803920CC[];
-}
-extern "C" {
-void fn_8026C118(void);
-}
-extern "C" {
-extern u8 lbl_80391FD8[];
-}
-extern "C" {
-struct Proc54 { u8 pad[0x4C]; int m4C; int m50; u8 m54; };
-}
-extern "C" {
-void fn_8026C17C(void* parent);
-}
 extern "C" {
 /* Byte stream over a file, with an owned buffer. Stack object. */
 struct Reader { u8* buf; u8* cur; int size; u8 own; void* vt; };
@@ -1567,8 +1489,10 @@ void fn_8026AF24(IntroScene* p) {
 namespace tu_f1 {
 #pragma push
 #undef INTRO_NAME
-#define INTRO_NAME (lbl_8037307C + 0x3F)
+#define INTRO_NAME "FE10Intro"
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026B0E8(u8* q) {
     IntroProc* p = (IntroProc*)q;
@@ -1588,6 +1512,8 @@ void fn_8026B0E8(u8* q) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8026B1A4(IntroProc* p) {
     (fn_800A99C4)(p);
@@ -1609,11 +1535,13 @@ namespace tu_f6 {
 extern "C" {
 /* Title intro: unit profile screen */
 }
+extern "C" {
+/* the strings go into the unit's pool, see intro_str.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 struct C4 { u8 r, g, b, a; };
 class Info { public: virtual void v8(); };
-extern "C" {
-extern char lbl_8037307C[];
-}
 extern "C" {
 extern u8 lbl_803E7290[];
 }
@@ -1742,12 +1670,12 @@ void fn_8026B200(Prof* o) {
     (fn_80080308)();
     n = o->m60;
     if (n > 100) n = 100;
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0x7C, 0x29, 0x6B, n, 0x14, *(s8*)(o->unit + 0xFD));
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0x83, 0x29, 0x87, n, 0x14, *(s8*)(o->unit + 0xFE));
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0x8B, 0x29, 0xA3, n, 0x14, *(s8*)(o->unit + 0xFF));
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0x93, 0x29, 0xBF, n, 0x14, *(s8*)(o->unit + 0x100));
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0x9C, 0x29, 0xDB, n, 0x14, *(s8*)(o->unit + 0x102));
-    (fn_8026A5A0)(o->tex, lbl_8037307C + 0xA3, 0x29, 0xF7, n, 0x14, *(s8*)(o->unit + 0x103));
+    (fn_8026A5A0)(o->tex, "MP_STR", 0x29, 0x6B, n, 0x14, *(s8*)(o->unit + 0xFD));
+    (fn_8026A5A0)(o->tex, "MP_MPOW", 0x29, 0x87, n, 0x14, *(s8*)(o->unit + 0xFE));
+    (fn_8026A5A0)(o->tex, "MP_TECH", 0x29, 0xA3, n, 0x14, *(s8*)(o->unit + 0xFF));
+    (fn_8026A5A0)(o->tex, "MP_QUICK", 0x29, 0xBF, n, 0x14, *(s8*)(o->unit + 0x100));
+    (fn_8026A5A0)(o->tex, "MP_DEF", 0x29, 0xDB, n, 0x14, *(s8*)(o->unit + 0x102));
+    (fn_8026A5A0)(o->tex, "MP_MDEF", 0x29, 0xF7, n, 0x14, *(s8*)(o->unit + 0x103));
     (fn_8007E154)();
     (fn_8007E4E4)(0.0f, 0.0f, 106.0f, 1.0f);
     (fn_8007E374)(o->tex, 4, 0x11);
@@ -1856,157 +1784,106 @@ void fn_8026B200(Prof* o) {
 #pragma pop
 } /* namespace tu_f6 */
 
-/* ---- fn_8026B958 from src/game/rN_8025EEF0/fn_8025F6A0.cpp */
+/* ---- fn_8026B958 from src/game/rN_8025EEF0/fn_8026B958.cpp */
 namespace tu_f7 {
 #pragma push
 extern "C" {
-/* Tail-call stubs and small procs */
+/* Title intro: the process script of the character intros and the function that starts it. */
 }
 #pragma use_lmw_stmw on
 extern "C" {
-int fn_8025F6B8(const char* s, int mode);
+void* fn_80081194(void* script, void* parent);
 }
 extern "C" {
-int fn_8025F6A0(const char* s);
+/* Proc_CreateBlocking */
+
+void fn_8026A9D4(void* p);
 }
 extern "C" {
-int fn_8025F6A8(const char* s);
+void fn_8026AB04(void* p);
 }
 extern "C" {
-int fn_8025F6B0(const char* s);
+void fn_8026AB7C(void* p);
 }
 extern "C" {
-/* Rect from a stored s16 box */
-struct Box { s16 x, y, w, h; };
+void fn_8026AC20(void* p);
 }
 extern "C" {
-void fn_80263B4C(void*, Box* b);
+void fn_8026AC84(void* p);
 }
 extern "C" {
-void fn_8026D458(void*, Box* b);
+void fn_8026AD20(void* p);
 }
 extern "C" {
-void fn_80272F94(void*, Box* b);
+void fn_8026AD38(void* p);
 }
 extern "C" {
-void fn_80287834(void*, Box* b);
+void fn_8026AE04(void* p);
 }
 extern "C" {
-void fn_8026A114(void);
+void fn_8026AEA0(void* p);
 }
 extern "C" {
-void fn_801C6D2C(void* a, void* b, int c, void (*cb)(void), int d);
+void fn_8026AEB8(void* p);
 }
 extern "C" {
-void fn_801BA3D8(int a, void* b);
+void fn_8026AF24(void* p);
 }
 extern "C" {
-extern u8 lbl_804CC031;
+void fn_8026B0E8(void* p);
 }
 extern "C" {
-extern u8 lbl_804CC038;
+void fn_8026B1A4(void* p);
 }
 extern "C" {
-extern u8 lbl_803CAB38[];
+void fn_8026B200(void* p);
 }
 extern "C" {
-extern u8 lbl_803CA870[];
+void fn_800E4548(void* p);
 }
 extern "C" {
-void fn_8026A134(void);
+/* Class of the intro process. Commands: the opcode in the low 12 bits (0x003 name, 0x005 idle function, 0x00A yield,
+   0x00C go to label, 0x00F call, 0x01A loop function, 0x028 sleep in ms, 0x001 label; 0x102 fade and 0x104 wait for
+   it, 0x10F wait until the callbacks queued for the end of drawing have run), the length in words in bits 12-15, the
+   argument in the high half. */
+// Original address: 0x80391E80.
 }
 extern "C" {
-void fn_8026A118(u8* p);
+#pragma push
 }
 extern "C" {
-void fn_8026A144(void);
+#pragma pool_strings off /* the name stands alone in front of the unit's string pool (0x80373070) */
 }
 extern "C" {
-void fn_8026A154(void);
+#pragma readonly_strings on
 }
 extern "C" {
-void fn_8026A164(u8* p);
-}
-extern "C" {
-void fn_8026A1BC(void);
-}
-extern "C" {
-int fn_8010E2F4(void* p);
-}
-extern "C" {
-extern u8* lbl_804CB814;
-}
-extern "C" {
-extern u8 lbl_80391B30[];
-}
-extern "C" {
-extern u8 lbl_80391C0C[];
-}
-extern "C" {
-struct SlotMenuInit {
-    u8 pad[0x30];
-    void* vt;
-    int m34, m38, m3C, m40, m44;
-    u8 m48, m49, m4A, m4B;
-    s16 m4C, m4E, m50, m52, m54, m56;
+void* lbl_80391E80[72] = {
+    (void*)0x2003, (void*)"E_IntroProc", (void*)0x100A,
+    (void*)0x200F, (void*)fn_8026A9D4,
+    /* the "unit profile" effect in front of the characters; any button skips to label 4 */
+    (void*)0x22102, 0, (void*)0x200F, (void*)fn_8026AC20, (void*)0x201A, (void*)fn_8026AC84, (void*)0x32102, 0,
+    (void*)0x200F, (void*)fn_800E4548, (void*)0x200F, (void*)fn_8026AD20, (void*)0x100A, (void*)0x110F,
+    /* label 0: the effect with the current character */
+    (void*)0x1001, (void*)0x1114, (void*)0x22102, 0,
+    (void*)0x200F, (void*)fn_8026AD38, (void*)0x100A, (void*)0x200F, (void*)fn_8026AEB8,
+    (void*)0x201A, (void*)fn_8026AE04, (void*)0x32102, 0,
+    (void*)0x200F, (void*)fn_800E4548, (void*)0x200F, (void*)fn_8026AEA0, (void*)0x100A, (void*)0x110F,
+    /* label 1: the character's profile screen */
+    (void*)0x11001, (void*)0x200F, (void*)fn_8026AF24, (void*)0x2005, (void*)fn_8026B200,
+    (void*)0x22102, (void*)0x10A, (void*)0x1104, (void*)0x201A, (void*)fn_8026B0E8,
+    (void*)0x32102, (void*)0x1F4, (void*)0x1104, (void*)0x200F, (void*)fn_800E4548, (void*)0x2005, 0,
+    /* label 2: free the scene */
+    (void*)0x21001, (void*)0x200F, (void*)fn_8026B1A4, (void*)0x100A, (void*)0x110F, (void*)0x3100C,
+    /* label 3: the next character of the group and back to label 0; behind the last one, label 4 */
+    (void*)0x31001, (void*)0x200F, (void*)fn_8026AB7C, (void*)0x100C,
+    /* label 4: the end */
+    (void*)0x41001, (void*)0x200F, (void*)fn_8026AB04, (void*)0x100A, (void*)0x110F, (void*)0x7D01028,
+    0,
 };
 }
 extern "C" {
-void* fn_8026A1CC(void* parent);
-}
-extern "C" {
-void fn_80253EE4(void* p, f32 v);
-}
-extern "C" {
-extern u8 lbl_80391E38[];
-}
-extern "C" {
-int fn_8026A2A0(void);
-}
-extern "C" {
-int fn_8026A2E0(void);
-}
-extern "C" {
-extern char lbl_804CAAD0[8];
-}
-extern "C" {
-extern char lbl_804CAAD8[8];
-}
-extern "C" {
-extern char lbl_804CAAE0[8];
-}
-extern "C" {
-const char* fn_8026A2E8(void);
-}
-extern "C" {
-int fn_8026A2F0(void);
-}
-extern "C" {
-int fn_8026A308(void);
-}
-extern "C" {
-const char* fn_8026A310(void);
-}
-extern "C" {
-const char* fn_8026A318(void);
-}
-extern "C" {
-void fn_8026A320(void);
-}
-extern "C" {
-void fn_8026A334(void);
-}
-extern "C" {
-int fn_802457BC(void* p);
-}
-extern "C" {
-void fn_8026A340(void);
-}
-extern "C" {
-extern u8 lbl_80391E80[];
-}
-extern "C" {
-extern u8 lbl_80392068[];
+#pragma pop
 }
 extern "C" {
 void* fn_8026B958(void* parent) { return (fn_80081194)(lbl_80391E80, parent); }

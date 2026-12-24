@@ -41,6 +41,8 @@
 /* ---- fn_801C9FC4 from src/game/auto/801C0000/fn_801C9FC4.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
 #pragma use_lmw_stmw on
 M2C_UNK fn_80006E94();
 M2C_UNK fn_80006F20();
@@ -56,7 +58,6 @@ s8 * fn_80109A88();
 f32 fn_80109AD0();
 s32 fn_8017F37C();
 s32 fn_8023F838(s32);
-extern u8 lbl_8036E9AC[0x3c];
 s32
 fn_801C9FC4(
 s8 *arg0, s32 arg1, s32 arg2
@@ -80,13 +81,13 @@ s8 *arg0, s32 arg1, s32 arg2
     fn_80109A2C(&sp8);
     temp_r30 = arg0 + 4;
     fn_80006E94(temp_r30);
-    M2C_FIELD(temp_r30, s32 *, 0x40) = fn_8000EB68(fn_8017F37C(arg2, temp_r3, lbl_8036E9AC));
-    M2C_FIELD(temp_r30, s32 *, 0x48) = fn_80017F10(fn_8017F37C(arg2, temp_r3, lbl_8036E9AC + 3));
-    if (fn_8023F838(fn_8017F37C(arg2, lbl_8036E9AC + 7, lbl_8036E9AC + 0xF)) != 0) {
-        M2C_FIELD(temp_r30, s32 *, 0x4C) = fn_8001D3B4(fn_8017F37C(arg2, lbl_8036E9AC + 7, lbl_8036E9AC + 0xF));
+    M2C_FIELD(temp_r30, s32 *, 0x40) = fn_8000EB68(fn_8017F37C(arg2, temp_r3, ".g"));
+    M2C_FIELD(temp_r30, s32 *, 0x48) = fn_80017F10(fn_8017F37C(arg2, temp_r3, ".gs"));
+    if (fn_8023F838(fn_8017F37C(arg2, "texpack", ".tpl")) != 0) {
+        M2C_FIELD(temp_r30, s32 *, 0x4C) = fn_8001D3B4(fn_8017F37C(arg2, "texpack", ".tpl"));
     }
     if (M2C_FIELD(arg0, s32 *, 0xB8) & 0x200) {
-        fn_80008F6C(temp_r30, fn_8017F37C(arg2, temp_r3, lbl_8036E9AC + 0x14));
+        fn_80008F6C(temp_r30, fn_8017F37C(arg2, temp_r3, ".ga"));
     }
     fn_80006F20(temp_r30);
     fn_80007ABC(temp_r30, 1);
@@ -642,6 +643,23 @@ extern "C" {
 /* fn_801CA688: map object animation state set (0 closed, 1 open, 5 play to the last key and re-anchor). */
 }
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4, which come first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CA688: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 }
@@ -756,9 +774,6 @@ extern "C" {
 extern void fn_80312378(void*, void*, void*);
 }
 extern "C" {
-extern char lbl_8036E9AC[];
-}
-extern "C" {
 typedef struct Mtx34 { f32 m[3][4]; } Mtx34;
 }
 extern "C" {
@@ -799,7 +814,7 @@ void fn_801CA688(PX* p) {
         }
         if (in->xB8 & 0x01000000) a->flags |= 0x20;
         else a->flags |= 0x10;
-        j = (fn_80007630)(a, lbl_8036E9AC + 0x18);
+        j = (fn_80007630)(a, "root");
         if (j >= 0) {
             (fn_80007C58)(a);
             (fn_80007860)(a, j, &m1);
@@ -1174,6 +1189,8 @@ extern "C" {
 /* #line 1 "fn_801CAE88.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 typedef struct RGBA { u8 r, g, b, a; } RGBA;
 }
@@ -1279,9 +1296,6 @@ extern "C" {
 typedef struct PV { u8 pad[0x30]; struct { u8 pad[0xA4]; void* xA4; }* x30; } PV;
 }
 extern "C" {
-extern char lbl_8036EA00[];
-}
-extern "C" {
 extern BOOL fn_800B41C0(void*, const char*, Pt*, int, int);
 }
 extern "C" {
@@ -1289,6 +1303,18 @@ extern void fn_800E48C8(void*, Pt*);
 }
 extern "C" {
 void fn_801CD994(PV* p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CE068: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 extern u32 fn_8030585C(int, int, int, int, int);
@@ -1378,6 +1404,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB0A4(MObj* m, void* parent, RGBA c, int t) { void* e = (fn_800893E4)( lbl_8038AD60, (void*)fn_801CA674, m); if (e) (fn_80081A90)(e); if (t == 0) { RGBA z = c; void* a = m->x14; (fn_80008F10)(a, z.r, z.g, z.b); (fn_80008F20)(a, z.a); } else { PZ* p = (PZ*)(fn_800811E4)( lbl_8038AD60, parent); p->x40 = c; p->x38 = t; p->m = m; } }
 }
@@ -1510,9 +1538,6 @@ typedef struct Pt { f32 x, y, z; } Pt;
 }
 extern "C" {
 typedef struct PV { u8 pad[0x30]; struct { u8 pad[0xA4]; void* xA4; }* x30; } PV;
-}
-extern "C" {
-extern char lbl_8036EA00[];
 }
 extern "C" {
 extern BOOL fn_800B41C0(void*, const char*, Pt*, int, int);
@@ -1700,6 +1725,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB4B8(PZ* p) {
 p->m->xCD = p->x40i;
@@ -1716,6 +1743,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB504(PZ* p) {
 f32 v;
@@ -1736,6 +1765,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB5EC(MObj* m, void* parent, int v, int t) {
 void* e = (fn_800893E4)(lbl_8038ADA8, (void*)fn_801CA674, m);
@@ -1777,6 +1808,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB6D4(PZ* p) {
 RGBA c = p->x3Cc;
@@ -1795,6 +1828,11 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 void fn_801CB734(PQ* p) {
 RGBA c;
@@ -1819,6 +1857,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CB920(MObj* m, void* parent, RGBA c, int t) { void* e = (fn_800893E4)( lbl_8038ADD0, (void*)fn_801CA674, m); if (e) (fn_80081A90)(e); if (t == 0) { RGBA z = c; void* a = m->x14; (fn_80008F10)(a, z.r, z.g, z.b); (fn_80008F20)(a, z.a); } else { PZ* p = (PZ*)(fn_800811E4)( lbl_8038ADD0, parent); p->x40 = c; p->x38 = t; p->m = m; } }
 }
@@ -1856,30 +1896,6 @@ extern "C" {
 extern void* lbl_8038ADD0[];
 }
 extern "C" {
-extern char lbl_8036E930[];
-}
-extern "C" {
-/* "E_BuildAnim" */
-extern char lbl_8036E93C[];
-}
-extern "C" {
-/* "E_BuildRotate" */
-extern char lbl_8036E94C[];
-}
-extern "C" {
-/* "E_BuildColor" */
-extern char lbl_8036E95C[];
-}
-extern "C" {
-/* "E_BuildFade" */
-extern char lbl_8036E968[];
-}
-extern "C" {
-/* "E_BuildBright" */
-extern char lbl_8036E978[];
-}
-extern "C" {
-/* "E_BuildFlash" */
 extern void fn_801CA688(void*);
 }
 extern "C" {
@@ -1934,41 +1950,53 @@ extern "C" {
 extern void fn_801CB734(void*);
 }
 extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the names are objects of their own, in front of the functions' pool */
+}
+extern "C" {
+#pragma readonly_strings on /* .rodata */
+}
+extern "C" {
 void* lbl_8038ACF8[16] = {
-    (void*)0x2003, lbl_8036E930, (void*)0x100A, (void*)0x1001, (void*)0x200F, (void*)fn_801CA688,
+    (void*)0x2003, (void*)"E_BuildAnim", (void*)0x100A, (void*)0x1001, (void*)0x200F, (void*)fn_801CA688,
     (void*)0x2004, (void*)fn_801CA9C4, (void*)0x201A, (void*)fn_801CA858, (void*)0x63100C, (void*)0xA1001,
     (void*)0x201A, (void*)fn_801CA920, (void*)0x631001, 0,
 };
 }
 extern "C" {
 void* lbl_8038AD38[10] = {
-    (void*)0x2003, lbl_8036E93C, (void*)0x100A, (void*)0x2004, (void*)fn_801CAC38,
+    (void*)0x2003, (void*)"E_BuildRotate", (void*)0x100A, (void*)0x2004, (void*)fn_801CAC38,
     (void*)0x200F, (void*)fn_801CABAC, (void*)0x201A, (void*)fn_801CAC64, 0,
 };
 }
 extern "C" {
 void* lbl_8038AD60[10] = {
-    (void*)0x2003, lbl_8036E94C, (void*)0x100A, (void*)0x2004, (void*)fn_801CAE28,
+    (void*)0x2003, (void*)"E_BuildColor", (void*)0x100A, (void*)0x2004, (void*)fn_801CAE28,
     (void*)0x200F, (void*)fn_801CADE0, (void*)0x201A, (void*)fn_801CAE88, 0,
 };
 }
 extern "C" {
 void* lbl_8038AD88[8] = {
-    (void*)0x2003, lbl_8036E95C, (void*)0x100A, (void*)0x2004, (void*)fn_801CB190,
+    (void*)0x2003, (void*)"E_BuildFade", (void*)0x100A, (void*)0x2004, (void*)fn_801CB190,
     (void*)0x201A, (void*)fn_801CB1A0, 0,
 };
 }
 extern "C" {
 void* lbl_8038ADA8[10] = {
-    (void*)0x2003, lbl_8036E968, (void*)0x100A, (void*)0x2004, (void*)fn_801CB4B8,
+    (void*)0x2003, (void*)"E_BuildBright", (void*)0x100A, (void*)0x2004, (void*)fn_801CB4B8,
     (void*)0x200F, (void*)fn_801CB4A0, (void*)0x201A, (void*)fn_801CB504, 0,
 };
 }
 extern "C" {
 void* lbl_8038ADD0[10] = {
-    (void*)0x2003, lbl_8036E978, (void*)0x100A, (void*)0x2004, (void*)fn_801CB6D4,
+    (void*)0x2003, (void*)"E_BuildFlash", (void*)0x100A, (void*)0x2004, (void*)fn_801CB6D4,
     (void*)0x200F, (void*)fn_801CB6A4, (void*)0x201A, (void*)fn_801CB734, 0,
 };
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void fn_801CBA0C(void) {
@@ -1986,6 +2014,23 @@ void fn_801CBA0C(void) {
 namespace tu_f18 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4 and fn_801CA688, which come first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CBA60: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 /* map object init from the map stream */
 typedef struct MDef { u8 pad[0xB8]; u32 fl; } MDef;
@@ -2062,9 +2107,6 @@ extern "C" {
 extern int fn_8000A168(void*, int, u16*);
 }
 extern "C" {
-extern char lbl_8036E9AC[];
-}
-extern "C" {
 static inline void L4(MObj* o, int& any) { int y; int x; for (y = o->x5; y <= o->x7; y++) { for (x = o->x4; x <= o->x6; x++) { if ((fn_800A05B0)(9, (s8)x, (s8)y)) any = 1; } } }
 }
 extern "C" {
@@ -2118,14 +2160,14 @@ void* fn_801CBA60(MObj* o, void* st) {
         if (d->fl & 0x20000) (fn_80008F54)(h, 0x8A);
         if (d->fl & 0x2000) {
             (fn_80008F54)(h, 0x93);
-            if ((fn_80008110)(h, lbl_8036E9AC + 0x1D) == 0) h->fl |= 0x80, h->fl |= 0xA0000000;
+            if ((fn_80008110)(h, "map_trans") == 0) h->fl |= 0x80, h->fl |= 0xA0000000;
         }
         if (d->fl & 0x800) (fn_80008F54)(h, 0x94);
         if (d->fl & 0x20) (fn_80008F54)(h, 0x95);
         break;
     case 1: case 2: case 3:
         (fn_80008F54)(h, 0x86);
-        if ((fn_80014D40)(mdl, lbl_8036E9AC + 0x27, 0) >= 0) (fn_80008F54)(h, 0x82);
+        if ((fn_80014D40)(mdl, "kbsand", 0) >= 0) (fn_80008F54)(h, 0x82);
         if (d->fl & 0x4000000) (fn_80008F54)(h, 0x93);
         if (d->fl & 0x20) (fn_80008F54)(h, 0x95);
         if (d->fl & 0x80) (fn_80008F54)(h, 0x8B);
@@ -2264,9 +2306,6 @@ extern "C" {
 extern int fn_8000A168(void*, int, u16*);
 }
 extern "C" {
-extern char lbl_8036E9AC[];
-}
-extern "C" {
 typedef struct Vc { f32 x, y, z; } Vc;
 }
 extern "C" {
@@ -2354,9 +2393,6 @@ extern "C" {
 extern void fn_80011838(int);
 }
 extern "C" {
-extern const Vc lbl_8036E988;
-}
-extern "C" {
 extern void fn_800081D4(void*);
 }
 extern "C" {
@@ -2412,7 +2448,7 @@ void fn_801CC06C(u8* o) {
     (fn_80021EF8)(0, 0);
     (fn_8001D44C)(o + 0x20, mtx);
     {
-    Vc v = lbl_8036E988;
+    Vc v = {2.5f, 2.0f, 2.5f};
     f32 x, y;
     (fn_80312DB4)(mtx, &v, &v);
     x = v.x;
@@ -2659,12 +2695,6 @@ extern "C" {
 typedef struct BObj { u8 pad[0x10]; BDef* def; u8 pad14[0x24 - 0x14]; f32 mtx[3][4]; u8 pad54[0xb0 - 0x54]; Vec3 mn; Vec3 mx; } BObj;
 }
 extern "C" {
-extern Vec3 lbl_8036E994;
-}
-extern "C" {
-extern Vec3 lbl_8036E9A0;
-}
-extern "C" {
 extern void fn_80312DB4(void*, Vec3*, Vec3*);
 }
 extern "C" {
@@ -2684,8 +2714,8 @@ void fn_801CCA38(BObj* o, f32 t) {
     c[5].x = b.x; c[5].y = a.y; c[5].z = b.z;
     c[6].x = a.x; c[6].y = b.y; c[6].z = b.z;
     c[7].x = b.x; c[7].y = b.y; c[7].z = b.z;
-    { Vec3 k = lbl_8036E994; o->mn = k; }
-    { Vec3 k = lbl_8036E9A0; o->mx = k; }
+    { Vec3 k = {10000.0f, 10000.0f, 10000.0f}; o->mn = k; }
+    { Vec3 k = {-10000.0f, -10000.0f, -10000.0f}; o->mx = k; }
     for (i = 0, p = c; i < 8; i++, p++) {
         Vec3 r;
         (fn_80312DB4)(o->mtx, p, &r);
@@ -2729,6 +2759,8 @@ namespace tu_f10 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_801CCCA0(MObj* m) {
 if (m->x10->xB8 & 0x400) (fn_80017DF0)(m->x14);
@@ -2937,6 +2969,24 @@ extern "C" {
  * the map height tables, set the units' heights, then refresh the world matrices. */
 }
 #pragma use_lmw_stmw off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4, fn_801CA688 and fn_801CBA60, which come
+ * first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CD478: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 typedef struct Mat34 { f32 m[12]; } Mat34;
 }
@@ -2970,9 +3020,6 @@ extern HMap lbl_803EC898;
 }
 extern "C" {
 extern MUnit* lbl_804CB810;
-}
-extern "C" {
-extern char lbl_8036E9AC[];
 }
 extern "C" {
 extern BAnim* fn_80007EE4(void*);
@@ -3095,7 +3142,7 @@ void fn_801CD478(MObj* o) {
         }
     }
     {
-    int j = (fn_80007630)(a, lbl_8036E9AC + 0x2E);
+    int j = (fn_80007630)(a, "height");
     if (j >= 0) {
         Mat34 t;
         Vec3 v;

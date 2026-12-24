@@ -7,7 +7,6 @@
  *   src/game/rI_801DD7D4/fn_80226BF0.cpp
  *   src/game/auto/80230000/fn_802357E4.c
  *   src/game/rI_801DD7D4/fn_8023580C.cpp
- *   src/game/rI_801DD7D4/fn_802355D4.cpp
  */
 #pragma force_active off
 #include "game/rI_801DD7D4/fn_thp.h"
@@ -20,9 +19,9 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* fn_802356BC: CreateAudioDecodeThread of the DolphinSDK THPPlayer sample (THPAudioDecode.c).
+/* fn_802356BC: CreateAudioDecodeThread, fn_802358B8: AudioDecode of the DolphinSDK THPPlayer sample (THPAudioDecode.c).
    The thread, its stack, the two queues and their message arrays are that file's .bss
-   (0x8041F090..0x80420418) and are defined here, once: the function reaches all of them through one
+   (0x8041F090..0x80420418) and are defined here, once, with its .sbss: fn_802356BC reaches all of them through one
    pooled base, and the file's other functions use the thread and the queues by their lbl_ names. */
 }
 #pragma auto_inline off
@@ -43,6 +42,10 @@ u8 lbl_804203C8[0x20];
 }
 extern "C" {
 /* DecodedAudioBufferQueue */
+int lbl_804CBF48;
+}
+extern "C" {
+/* AudioDecodeThreadCreated */
 static u32 FreeAudioBufferMessage[6];
 }
 extern "C" {
@@ -51,10 +54,6 @@ static u32 DecodedAudioBufferMessage[6];
 }
 extern "C" {
 /* lbl_804203C8 + 0x38 */
-extern int lbl_804CBF48;
-}
-extern "C" {
-/* AudioDecodeThreadCreated */
 void fn_802357E4(void*);
 }
 extern "C" {
@@ -397,15 +396,6 @@ extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 }
 extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-void fn_8022860C(void* s);
-}
-extern "C" {
 struct Sc3 { u8 p[0x40]; u8 a40; };
 }
 extern "C" {
@@ -446,12 +436,6 @@ extern char lbl_80390198[];
 }
 extern "C" {
 void* fn_8022919C(void);
-}
-extern "C" {
-extern char lbl_80371F70[];
-}
-extern "C" {
-char* fn_8022A7C0(void);
 }
 extern "C" {
 void fn_8022B5A0(VO0N* o);
@@ -530,24 +514,6 @@ void fn_8022DDB4(u8* o);
 }
 extern "C" {
 int fn_8022DFD8(void);
-}
-extern "C" {
-extern char lbl_803902B0[];
-}
-extern "C" {
-struct Tb { const char* p[1]; };
-}
-extern "C" {
-/* tblOf: pool-order helper, not needed in the TU */
-}
-extern "C" {
-int fn_8022B6A0(int k);
-}
-extern "C" {
-int fn_8022B620(int k);
-}
-extern "C" {
-extern char lbl_80371F98[];
 }
 extern "C" {
 const char* fn_8022B6DC(int k, int x, int y);
@@ -640,18 +606,6 @@ extern "C" {
 void fn_8022F5F8(void* s);
 }
 extern "C" {
-extern char lbl_80372600[];
-}
-extern "C" {
-void fn_80230524(void* s);
-}
-extern "C" {
-void fn_80232508(void* s);
-}
-extern "C" {
-void fn_80234640(void* s);
-}
-extern "C" {
 struct S3C { u8 p[0x38]; u8* a38; u8* a3c; };
 }
 extern "C" {
@@ -671,20 +625,6 @@ void fn_8023285C(void* s);
 }
 extern "C" {
 void fn_80234454(u8* s);
-}
-extern "C" {
-extern int lbl_804CBF28;
-}
-extern "C" {
-extern int lbl_804CBF38;
-}
-extern "C" {
-int
-fn_802356AC(void);
-}
-extern "C" {
-int
-fn_802356B4(void);
 }
 extern "C" {
 void fn_8031D284(void*, void*, int);
@@ -807,143 +747,39 @@ void fn_8023580C(void* ptr) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_802358B8 from src/game/rI_801DD7D4/fn_802355D4.cpp */
-namespace tu_f4 {
+/* ---- fn_802358B8 from src/game/rI_801DD7D4/fn_802356BC.cpp */
+namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+struct AudioBuffer { void* buffer; void* curPtr; u32 validSample; };
+/* THPAudioBuffer */
+struct ReadBuffer { void* ptr; int frameNumber; };
 extern "C" {
-extern u8 lbl_804203A8[], lbl_804203C8[];
+/* THPReadBuffer */
+extern "C" u32 fn_8032D644(void* audio, u32 data, int channel);
 }
 extern "C" {
-extern u8 lbl_804209C0[], lbl_804209E0[], lbl_80420A98[];
+/* THPAudioDecode: returns the number of samples */
 }
-extern "C" {
-extern u8 lbl_80420680[], lbl_804206A0[], lbl_804206C0[];
+#undef ActivePlayer
+#define ActivePlayer lbl_80420420
+static inline AudioBuffer* PopFreeAudioBuffer(void) {
+    AudioBuffer* m;
+    (fn_8031D34C)(lbl_804203A8, &m, 1);
+    return m;
 }
-extern "C" {
-int fn_8032D5A8(void);
-}
-extern "C" {
-void* fn_802BCD60(void*);
-}
-extern "C" {
-void fn_80237428(void);
-}
-extern "C" {
-void DCFlushRange(void*, u32);
-}
-extern "C" {
-void DCInvalidateRange(void*, u32);
-}
-extern "C" {
-void fn_802BCDA4(void*, u32);
-}
-extern "C" {
-void fn_802BCE20(void);
-}
-extern "C" {
-extern int lbl_804CBF50, lbl_804CBF5C, lbl_804CBF64, lbl_804CBF68, lbl_804CBF6C;
-}
-extern "C" {
-extern void* lbl_804CBF60;
-}
-extern "C" {
-extern void (*lbl_804CBF58)(void);
-}
-extern "C" {
-int fn_802F6C90(void*, void*, int, int, int);
-}
-extern "C" {
-void fn_80236A48(int);
-}
-extern "C" {
-u32 fn_8032D644(void*, u32, int);
-}
-extern "C" {
-int fn_802370F4(void);
-}
-extern "C" {
-int fn_80238184(int);
-}
-extern "C" {
-int fn_8033119C(void);
-}
-extern "C" {
-void fn_80235B18(void);
-}
-extern "C" {
-void fn_80235A00(void);
-}
-extern "C" {
-struct C4 { u8 r,g,b,a; };
-}
-extern "C" {
-void fn_80235FF4x(void*, void*, void*, int, int, int, C4, int, int, int, int);
-}
-extern "C" {
-void fn_80235FF4(void*, void*, void*, s16, s16, s16, C4, s16, s16, s16, s16);
-}
-extern "C" {
-void fn_80021860(int, int, int);
-}
-extern "C" {
-void fn_80021FEC(int);
-}
-extern "C" {
-void fn_80304EE4(void*, int);
-}
-extern "C" {
-void fn_80303CB4(void);
-}
-extern "C" {
-u32 fn_80331194(void);
-}
-extern "C" {
-void fn_803310B0(void*);
-}
-extern "C" {
-void fn_8033111C(int);
-}
-extern "C" {
-void fn_80330F9C(void);
-}
-extern "C" {
-void fn_80330018(void);
-}
-extern "C" {
-extern u32 lbl_804CB5F0;
-}
-extern "C" {
-extern volatile u32 lbl_804CB5F4;
-}
-extern "C" {
-extern u8 lbl_804CAA90;
-}
-extern "C" {
-extern void* lbl_804CBF30, *lbl_804CBF34, *lbl_804CBF38;
-}
-#undef T
-#define T lbl_80420420
-struct RB { void* ptr; int frame; };
-struct AB { void* a0; void* a4; u32 a8; };
-extern "C" {
-void fn_802355D4(void);
-}
-extern "C" {
-static inline AB* popAB(void) { AB* m; (fn_8031D34C)(lbl_804203A8, &m, 1); return m; }
-}
-extern "C" {
-void fn_802358B8(RB* rb) {
-    AB* m; u32 i;
+/* Decodes the sound of a frame, one component among the picture and others, into a free buffer. */
+extern "C" void fn_802358B8(ReadBuffer* rb) {
+    AudioBuffer* m; u32 i;
     u32* sizes = (u32*)((u8*)rb->ptr + 8);
-    u8* ptr = (u8*)rb->ptr + T.a6c * 4 + 8;
-    m = popAB();
-    for (i = 0; i < T.a6c; i++) {
-        switch (T.a70[i]) {
+    u8* ptr = (u8*)rb->ptr + ActivePlayer.a6c * 4 + 8;
+    m = PopFreeAudioBuffer();
+    for (i = 0; i < ActivePlayer.a6c; i++) {
+        switch (ActivePlayer.a70[i]) {
         case 1: {
-            AB* msg = m;
-            msg->a8 = (fn_8032D644)(msg->a0, (u32)ptr + *sizes * T.ec, 0);
-            msg->a4 = msg->a0;
+            AudioBuffer* msg = m;
+            msg->validSample = (fn_8032D644)(msg->buffer, (u32)ptr + *sizes * ActivePlayer.ec, 0);
+            msg->curPtr = msg->buffer;
             (fn_8031D284)(lbl_804203C8, msg, 1);
             return; }
         }
@@ -951,14 +787,13 @@ void fn_802358B8(RB* rb) {
         sizes++;
     }
 }
-}
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f0 */
 
 /* ---- fn_802359A8 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
 namespace tu_f1 {
 #pragma push
-#undef T
+#undef ActivePlayer
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on

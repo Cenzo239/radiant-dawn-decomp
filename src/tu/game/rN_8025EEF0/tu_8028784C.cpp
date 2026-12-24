@@ -11,8 +11,10 @@
  *   src/game/rN_8025EEF0/fn_8028893C.cpp
  *   src/game/rN_8025EEF0/fn_802889AC.cpp
  */
+#define ResultReportStrPool ResultReportStrPool__tu_fn_8028784C
 #pragma force_active off
 #include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/result_report.h"
 #include "game/rN_8025EEF0/calls.h"
 #pragma force_active on
 
@@ -110,29 +112,7 @@ extern "C" {
 /* Result report: list body */
 }
 struct GXC { u8 r, g, b, a; };
-struct Ent { u8 id; u8 p1; s16 m2; int v; };
-struct Rep {
-    void* tex;
-    void* bar;
-    s16 n;
-    u8 padA[2];
-    Ent e[0x40];
-    f32 pad;
-};
-struct EntAt { u8 padC[0xC]; u8 id; u8 p1; s16 m2; int v; };
-struct Rect16 { s16 x, y, w, h; };
-extern "C" {
-extern Rep* lbl_804CC0D4;
-}
-extern "C" {
-extern s8 lbl_804CC0D8;
-}
-extern "C" {
-extern Rect16 lbl_804CC0E0;
-}
-extern "C" {
-extern char lbl_80373CF0[];
-}
+struct EntAt { u8 padC[0xC]; ReportRow row; };
 extern "C" {
 void fn_80287834(void* p, void* arg);
 }
@@ -224,7 +204,7 @@ void fn_80287B54(f32 x, f32 y) {
     f32 yy;
     b = lbl_804CC0D4->bar;
     (fn_8017980C)(b, (int)(505.0f + x), (int)(86.0f + y), 0x10C);
-    { f32 mm = *(f32*)((u8*)lbl_804CC0D4 + 0x210); (fn_80179888)(b, mm * 28.0f); }
+    { f32 mm = lbl_804CC0D4->cur; (fn_80179888)(b, mm * 28.0f); }
     if (lbl_804CC0D4->n > 0) {
         (fn_8017985C)(b, lbl_804CC0D4->n * 0x1C);
         (fn_80179864)(b, 0xFC);
@@ -264,19 +244,19 @@ void fn_80287B54(f32 x, f32 y) {
     (fn_8007E74C)(fn_80287834, &lbl_804CC0E0);
     (fn_8007E164)();
     for (i = 0; i < 10; i++) {
-        k = i + (int)*(f32*)((u8*)lbl_804CC0D4 + 0x210);
+        k = i + (int)lbl_804CC0D4->cur;
         if (k >= lbl_804CC0D4->n) break;
         e = (EntAt*)((u8*)lbl_804CC0D4 + k * 8);
-        v = (fn_8010B094)(e->id);
-        yy = 28.0f * ((f32)i - frac(*(f32*)((u8*)lbl_804CC0D4 + 0x210))) + (96.0f + y);
+        v = (fn_8010B094)(e->row.chapter);
+        yy = 28.0f * ((f32)i - frac(lbl_804CC0D4->cur)) + (96.0f + y);
         if (i == 0) (fn_8028784C)(54.0f + x, yy);
         (fn_801BCA94)();
         s = (fn_800928B0)(v);
         (fn_801C6DA0)((98.0f + x) - (f32)((fn_800CA3DC)(s, -1, 1.0f) / 2), 2.0f + yy, 8, s);
         s2 = (fn_80092904)(v);
         (fn_801C6DA0)((160.0f + x) - (f32)((fn_800CA3DC)((fn_80092904)(v), -1, 1.0f) / 2), 2.0f + yy, 8, s2);
-        (fn_801C6DA0)(220.0f + x, 2.0f + yy, 8, (fn_8010B1B4)(e->m2) != 0 ? (fn_80118C44)((fn_8010B1B4)(e->m2)) : (fn_800D0864)(lbl_80373CF0));
-        (fn_80290DDC)(buf, lbl_80373CF0 + 0x12, e->v);
+        (fn_801C6DA0)(220.0f + x, 2.0f + yy, 8, (fn_8010B1B4)(e->row.person) != 0 ? (fn_80118C44)((fn_8010B1B4)(e->row.person)) : (fn_800D0864)("MESS_RESREPO_NONE"));
+        (fn_80290DDC)(buf, "%6d", e->row.value);
         (fn_801BCA94)();
         (fn_800800D4)(5);
         (fn_80080330)((int)(386.0f + x), (int)(2.0f + yy));
@@ -304,21 +284,6 @@ extern "C" {
 /* Result report window draw */
 }
 struct GXC { u8 r, g, b, a; };
-extern "C" {
-struct Rep {
-    void* tex;
-    void* win;
-    s16 m8;
-    u8 padA[0x21C - 0xA];
-    char text[1];
-};
-}
-extern "C" {
-extern Rep* lbl_804CC0D4;
-}
-extern "C" {
-extern char lbl_80373CF0[];
-}
 extern "C" {
 void fn_801C6EAC(const char* a, const char* b, char* out);
 }
@@ -379,7 +344,7 @@ static inline void bg(f32 x, f32 y) {
 extern "C" {
 void fn_80288094(void) {
     char name[0x60];
-    (fn_801C6EAC)(lbl_80373CF0 + 0x16, lbl_80373CF0 + 0x37, name);
+    (fn_801C6EAC)("window/resultreport/resultreport", ".cms", name);
     if ((fn_8023F880)(name) == 0) {
         return;
     }
@@ -393,16 +358,14 @@ void fn_80288094(void) {
     bg(0.0f, 0.0f);
     (fn_80287B54)(20.0f, 16.0f);
     (fn_801BCA5C)(-0.5f);
-    {
-    if (lbl_804CC0D4->m8 < 9) {
-        (fn_80290DDC)(lbl_804CC0D4->text, lbl_80373CF0 + 0x3C, (fn_800CEC24)(), (fn_800D0864)(lbl_80373CF0 + 0x41));
+    if (lbl_804CC0D4->n < 9) {
+        (fn_80290DDC)(lbl_804CC0D4->text, "%s%s", (fn_800CEC24)(), (fn_800D0864)("MESS_RESREPO_RETURN"));
     } else {
-        (fn_80290DDC)(lbl_804CC0D4->text, lbl_80373CF0 + 0x55, (fn_800CF53C)(), (fn_800D0864)(lbl_80373CF0 + 0x5F), (fn_800CEC24)(), (fn_800D0864)(lbl_80373CF0 + 0x41));
-    }
+        (fn_80290DDC)(lbl_804CC0D4->text, "%s%s %s%s", (fn_800CF53C)(), (fn_800D0864)("MESS_RESREPO_SCROLL"), (fn_800CEC24)(), (fn_800D0864)("MESS_RESREPO_RETURN"));
     }
     (fn_801C6D9C)(lbl_804CC0D4->text, 0xFF, 0xFF, 0);
     (fn_801BCA5C)(0.5f);
-    (fn_80179A84)(lbl_804CC0D4->win);
+    (fn_80179A84)(lbl_804CC0D4->bar);
     (fn_8007E154)();
     (fn_8007E7DC)(0xFF);
     (fn_8007E164)();
@@ -416,22 +379,6 @@ namespace tu_f3 {
 #pragma push
 extern "C" {
 /* Result report: scroll input */
-}
-struct Rep {
-    u8 pad[8];
-    s16 n;
-    u8 padA[0x202];
-    s16 t, tMax;
-    f32 cur, from, to;
-};
-extern "C" {
-extern Rep* lbl_804CC0D4;
-}
-extern "C" {
-extern void* lbl_804CC0D0;
-}
-extern "C" {
-extern char lbl_80373CF0[];
 }
 extern "C" {
 f32 fn_8017F68C(f32 a, f32 b, f32 c, f32 d, int e);
@@ -468,7 +415,7 @@ void fn_8028831C(void) {
     }
     if (lbl_804CC0D4->t > 0) return;
     if (pr & 0x800) {
-        (fn_80253EE4)(lbl_80373CF0 + 0x73, 0.0f);
+        (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
         (fn_80083B78)(lbl_804CC0D0);
         return;
     }
@@ -509,7 +456,7 @@ void fn_8028831C(void) {
         go8(1.0f + lbl_804CC0D4->to);
     }
     if (old != lbl_804CC0D4->to) {
-        (fn_80253EE4)(lbl_80373CF0 + 0x83, 0.0f);
+        (fn_80253EE4)("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     }
 }
 }
@@ -523,21 +470,6 @@ extern "C" {
 /* Result report: creation, one row per chapter */
 }
 struct C4 { u8 r, g, b, a; };
-extern "C" {
-struct RepRow { u8 id; u8 pad; s16 m2; int m4; };
-}
-extern "C" {
-struct Rep { void* tex; void* win; s16 m8; u8 padA[2]; RepRow rows[1]; };
-}
-extern "C" {
-extern Rep* lbl_804CC0D4;
-}
-extern "C" {
-extern u8* lbl_804CC0D0;
-}
-extern "C" {
-extern char lbl_80373CF0[];
-}
 extern "C" {
 extern char lbl_804CA798[8];
 }
@@ -578,27 +510,25 @@ void fn_8028871C(void* parent) {
     C4 col;
     s16 a10, aE, aC, aA;
     u8 k9, k8;
-    {
-        lbl_804CC0D0 = (u8*)parent;
-    }
-    *(void**)(lbl_804CC0D0 + 0x30) = (fn_80078CCC)(0x29C, lbl_80373CF0 + 0x9F, 0);
-    memset(*(void**)(lbl_804CC0D0 + 0x30), 0, 0x29C);
-    lbl_804CC0D4 = *(Rep**)(lbl_804CC0D0 + 0x30);
-    lbl_804CC0D4->m8 = 0;
+    lbl_804CC0D0 = (ResultReportProc*)parent;
+    lbl_804CC0D0->m30 = (ResultReport*)(fn_80078CCC)(sizeof(ResultReport), "", 0);
+    memset(lbl_804CC0D0->m30, 0, sizeof(ResultReport));
+    lbl_804CC0D4 = lbl_804CC0D0->m30;
+    lbl_804CC0D4->n = 0;
     {
         int i;
         void* l = lbl_803CAB38 + 0x554;
         for (i = (fn_8006041C)(l) - 1; i >= 0; i--) {
-            RepRow* r = &lbl_804CC0D4->rows[lbl_804CC0D4->m8];
+            ReportRow* r = &lbl_804CC0D4->rows[lbl_804CC0D4->n];
             if (i == (fn_8006041C)(l) - 1) {
-                (fn_8006054C)(l, i, &r->id, &a10, &a24, &r->m2, &r->m4);
-                lbl_804CC0D4->m8++;
+                (fn_8006054C)(l, i, &r->chapter, &a10, &a24, &r->person, &r->value);
+                lbl_804CC0D4->n++;
             } else {
                 (fn_8006054C)(l, i, &k9, &a10, &a24, &aC, &a1C);
                 (fn_8006054C)(l, i + 1, &k8, &aE, &a20, &aA, &a18);
                 if (k9 != k8) {
-                    (fn_8006054C)(l, i, &r->id, &a10, &a24, &r->m2, &r->m4);
-                    lbl_804CC0D4->m8++;
+                    (fn_8006054C)(l, i, &r->chapter, &a10, &a24, &r->person, &r->value);
+                    lbl_804CC0D4->n++;
                 }
             }
         }
@@ -608,16 +538,16 @@ void fn_8028871C(void* parent) {
         if (w != 0) {
             w = (fn_80179660)(w);
         }
-        lbl_804CC0D4->win = w;
+        lbl_804CC0D4->bar = w;
     }
     {
-        void* w = lbl_804CC0D4->win;
+        void* w = lbl_804CC0D4->bar;
         (fn_80179854)(w, 95.0f);
         col = *(fn_800CD204)(4);
         (fn_80179A58)(w, &col);
         (fn_801798A8)(w, 1);
     }
-    (fn_801C6EAC)(lbl_80373CF0 + 0x16, lbl_80373CF0 + 0x37, name);
+    (fn_801C6EAC)("window/resultreport/resultreport", ".cms", name);
     (fn_8023F1A0)(name, 0);
 }
 }
@@ -665,12 +595,62 @@ void fn_8028893C(void) {
 namespace tu_f6 {
 #pragma push
 extern "C" {
+void fn_8028893C(void);
+}
+extern "C" {
+void fn_8028871C(void* parent);
+}
+extern "C" {
+void fn_80288094(void);
+}
+extern "C" {
+void fn_8028831C(void);
+}
+extern "C" {
+int fn_800C7FA0(void);
+}
+extern "C" {
+/* is the screen faded out? */
+int fn_801D3DEC(void);
+}
+extern "C" {
+/* does "BaseProc" run, the base between the chapters? */
+
+/* The script of the result report: set up; unless the screen is dark, fade out; fade in, fn_8028831C every frame until it
+   breaks, fade out; except in the base, fade in again. The commands: 0x2003 name, 0x1001 label (0x5491 is one
+   that no goto uses), 0x2004 callback at the end, 0x200F call, 0x2010 go to a label if the call returns nonzero, 0x2102 fade
+   in (2) or out (3) in the given time (ms), 0x1104 wait for the fade, 0x1110 wait for the file reads, 0x2005 callback of
+   every frame (the drawing), 0x201A call every frame until fn_80083B78. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+void* lbl_80392D50[29] = {
+    (void*)0x2003, (void*)"E_ResultReport", (void*)0x54911001, (void*)0x2004, (void*)fn_8028893C,
+    (void*)0x200F, (void*)fn_8028871C, (void*)0x2010, (void*)fn_800C7FA0, (void*)0x32102, (void*)0xF0, (void*)0x1104,
+    (void*)0x1001, (void*)0x1110, (void*)0x2005, (void*)fn_80288094, (void*)0x22102, (void*)0xF0,
+    (void*)0x201A, (void*)fn_8028831C, (void*)0x32102, (void*)0xF0, (void*)0x1104,
+    (void*)0x12010, (void*)fn_801D3DEC, (void*)0x22102, (void*)0xF0, (void*)0x11001, 0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 // Create the process with a normal call and return, as in the original.
 }
-#pragma push
-#pragma optimize_tail_call off
 extern "C" {
-extern unsigned char lbl_80392D50[];
+#pragma push
+}
+extern "C" {
+#pragma optimize_tail_call off
 }
 extern "C" {
 void* fn_80081194(void*, void*);

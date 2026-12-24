@@ -7,25 +7,29 @@
  *   src/game/rI_801DD7D4/fn_80225470.cpp
  *   src/game/rI_801DD7D4/fn_80225650.cpp
  *   src/game/rI_801DD7D4/fn_8021CA54.cpp
- *   src/game/rI_801DD7D4/fn_80225DB4.cpp
+ *   src/game/rI_801DD7D4/fn_8022609C.cpp
  *   src/game/rI_801DD7D4/fn_80226410.cpp
  *   src/game/rI_801DD7D4/fn_802267D8.c
  *   src/game/rI_801DD7D4/fn_80226BF0.cpp
  *   src/game/rI_801DD7D4/fn_80226C14.cpp
+ *   src/game/rI_801DD7D4/fn_80225DB4.cpp
  *   src/game/rI_801DD7D4/fn_8022776C.cpp
  *   src/game/rI_801DD7D4/fn_802289EC.cpp
  *   src/game/rI_801DD7D4/fn_80227DFC.cpp
+ *   src/game/rI_801DD7D4/fn_8022860C.cpp
  *   src/game/rI_801DD7D4/fn_802286A4.cpp
  *   src/game/rI_801DD7D4/fn_80228900.cpp
  *   src/game/rI_801DD7D4/fn_80228DC4.cpp
  *   src/game/rI_801DD7D4/fn_80204348.cpp
  */
+#define AssignSkillStrPool AssignSkillStrPool__tu_fn_8022516C
 #pragma force_active off
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_skill.h"
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
-#define __nw__FUl __nw__FUl__tu_alt5
+#define __nw__FUl __nw__FUl__tu_alt6
 #include "game/rI_801DD7D4/rlist.h"
 #undef __nw__FUl
 #include "game/rI_801DD7D4/unit_panel.h"
@@ -51,15 +55,6 @@ int fn_8002460C(void);
 }
 extern "C" {
 void* fn_801E5640(void*, int, int);
-}
-extern "C" {
-extern char lbl_80371CCC[];
-}
-extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-extern char lbl_803712F8[];
 }
 struct WA { WF w; const char* a40; s16 a44; u8 a46; };
 struct Sc { u8 p[0x5c]; WA* a5c; };
@@ -94,14 +89,14 @@ void fn_8022516C(Sc* s) {
     }
     s->a5c->w.id = 0x80;
     s->a5c->w.a28 = 8;
-    s->a5c->a40 = lbl_80371E1C;
+    s->a5c->a40 = "MESS_EDU_SKL_SELECTUNIT";
     (fn_801E5448)(s, s->a5c);
     {
         HbHelpBar* b = new HbHelpBar;
         int one = 1;
         b->id = -0x1000;
         b->s.w[3] = one;
-        b->a64 = lbl_80371E1C + 0x18;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;
@@ -111,7 +106,7 @@ void fn_8022516C(Sc* s) {
             if (h != NULL) h->a60 = one;
         }
     }
-    setHelp(s, lbl_80371E1C + 0x19);
+    setHelp(s, "MESS_EDU_SKL_HELP00");
 }
 }
 #pragma pop
@@ -479,27 +474,34 @@ int fn_80225C70(Bk* o) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_80225DB4 from src/game/rI_801DD7D4/fn_80225DB4.cpp */
+/* ---- fn_80225DB4 from src/game/rI_801DD7D4/fn_8022609C.cpp */
 namespace tu_f4 {
 #pragma push
+extern "C" {
+/* Pages of the "assign skill" screen, called by its process script (lbl_8038FF24, fn_80226410.cpp):
+ *   fn_80225DB4 (0x2E8, label 4)    brings the unit list up
+ *   fn_8022609C (0x374, label 5)    input of the unit list
+ *   fn_80226DF8 (0x560, label 9)    input of the list of skills the unit can learn
+ *   fn_80228118 (0x4F4, label 0xE)  input of the list of skills the unit has
+ * Child widgets by id: 0x80 caption, 0x81 unit list, 0x82 the unit's skills, 0x83 name, 0x84 panel, 0x85 skill list,
+ * 0x87 question, 0x88 item; -0x1000 is the help bar.
+ *
+ * The strings are literals: together with those of the other files of the unit the compiler pools them into one object
+ * (lbl_80371E1C). Exact; names and fields are guesses. */
+}
 #pragma auto_inline off
 extern "C" {
 void* fn_801E5640(void*, int, int);
 }
 extern "C" {
+/* child widget by id */
 void fn_801E5734(void*, void*);
 }
 extern "C" {
 void fn_801E518C(void*, void*, int, f32);
 }
 extern "C" {
-void fn_801E4D1C(void*, void*, int);
-}
-extern "C" {
 void fn_801E495C(void*, void*, void*, int);
-}
-extern "C" {
-f32 fn_801E33B4(void*);
 }
 extern "C" {
 f32 fn_801E3468(void*);
@@ -508,50 +510,125 @@ extern "C" {
 void fn_801EA538(void*, void*);
 }
 extern "C" {
+void fn_801E5954(void*);
+}
+extern "C" {
+void fn_801E6D50(void*, void*);
+}
+extern "C" {
+void fn_801E6B64(const char*, void*, f32, f32);
+}
+extern "C" {
+/* shows a message at a position */
 void fn_80083B78(void*);
 }
 extern "C" {
+/* next command of the script */
 void fn_80083DC4(void*, int);
 }
 extern "C" {
-void* fn_8010B22C(int);
+/* goes to a label of the script */
+void fn_80253EE4(const char*, f32);
+}
+extern "C" {
+/* plays a sound */
+void fn_800451D4(void*, void*);
+}
+extern "C" {
+void** fn_8022291C(void*);
+}
+extern "C" {
+void* fn_80223998(void*);
+}
+extern "C" {
+void* fn_8011A0A8(void*);
+}
+extern "C" {
+void* fn_8011A158(void*);
 }
 extern "C" {
 int fn_8011B8A4(void*);
 }
 extern "C" {
-void* fn_8014C2AC(void*);
+int fn_8011B680(void*, void*);
 }
 extern "C" {
-extern char lbl_80371E1C[];
+int fn_80119F24(void*, void*);
 }
 extern "C" {
+int fn_80127A90(void*);
+}
+extern "C" {
+int fn_80129A8C(void*);
+}
+extern "C" {
+int fn_80060754(void*);
+}
+extern "C" {
+int* fn_801059B0(void);
+}
+extern "C" {
+int fn_80105194(void*);
+}
+extern "C" {
+int fn_801A2224(void*);
+}
+extern "C" {
+void fn_801A1CFC(void*);
+}
+extern "C" {
+void fn_801E6C44(void*, void*, int);
+}
+extern "C" {
+void fn_801A1DCC(void*, int, f32, f32);
+}
+extern "C" {
+void fn_801A1AC4(void*, void*, int, f32, f32);
+}
+extern "C" {
+struct Ms { u32 fl; u8 p[0x100]; };
+}
+extern "C" {
+extern Ms lbl_8041EB20;
+}
+extern "C" {
+/* the help window */
 extern u8 lbl_803CA870[0x130];
 }
 extern "C" {
-extern u8 lbl_8038FB98[];
+/* 0x0 unit, 0x18 skill, 0x1c line of the unit list */
+extern u8 lbl_803CAB38[];
 }
 extern "C" {
-void fn_80232864(void* p, void* arg);
+extern VO0N* lbl_804CB5B8;
 }
 extern "C" {
 struct XY { s16 x, y; };
 }
 extern "C" {
-class MV { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(void*); };
+/* The virtual functions of the widgets this file calls. */
+class Wv {
+public:
+    virtual int v08(int); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
+    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual u32 v30(); virtual int v34(void*);
+    virtual int v38(); virtual u32 v3C(); virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C();
+    virtual int v50(void*);
+};
 }
 extern "C" {
-struct Wy { void* vt; int rc; s16 id; s16 x, y; u8 pe[0x22]; f32 a30, a34; u8 p38[4]; Wy* parent; const char* a40; u8 p44[8]; u8 a4c, a4d, a4e, p4f; u8 a50, a51; u8 p52[2]; void* a54; u8 p58[8]; u8 a60; u8 p61[7]; u8 a68; u8 p69[0x13]; void* a7c; int a80; };
+struct Wy {
+    void* vt; int rc; s16 id; s16 x, y; u8 pe[0x22]; f32 a30, a34; u8 p38[4]; Wy* parent; const char* a40; u8 p44[8];
+    u8 a4c, a4d, a4e, p4f; u8 a50, a51; u8 p52[2]; void* a54; u8 p58[8]; u8 a60;
+};
 }
 extern "C" {
-static inline void mv(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E459C)(s, w, &p, f); }
-}
-extern "C" {
-static inline void mv3(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E495C)(s, w, &p, f); }
+struct C0 { void* vt; int rc; };
 }
 extern "C" {
 struct HH { u8 p[0x64]; const char* a64; };
+}
+extern "C" {
+static inline void mv(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E459C)(s, w, &p, f); }
 }
 extern "C" {
 static inline void setHelpR(void* s, const char* const& str) { HH* h = (HH*)(fn_801E5640)(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
@@ -582,7 +659,7 @@ void fn_80225DB4(S4* s) {
     if (1.0f != v0) (fn_801E518C)(s, a, 1, 1.0f);
     FIND(b, 0x82, a4c)
     if (b->x != 0x20) mv(s, b, 0x20, b->y, 0);
-    ((MV*)b)->v34((fn_801E7A28)(a));
+    ((Wv*)b)->v34((fn_801E7A28)(a));
     b->a4c = 0;
     b->a60 = 0;
     FIND(b, 0x84, a50)
@@ -593,305 +670,22 @@ void fn_80225DB4(S4* s) {
     *(void**)((u8*)b + 0x50) = (fn_801E7A28)(a);
     {
         Wy* t = (Wy*)(fn_801E5640)(s, 0x80, 0);
-        const char* c = lbl_80371E1C;
-        t->a40 = c;
+        t->a40 = "MESS_EDU_SKL_SELECTUNIT";
         (fn_801E5734)(s, a);
-        setHelpR(s, c + 0x19);
     }
+    setHelpR(s, "MESS_EDU_SKL_HELP00");
 }
 }
 #pragma pop
 } /* namespace tu_f4 */
 
-/* ---- fn_8022609C from src/game/rI_801DD7D4/fn_80225DB4.cpp */
+/* ---- fn_8022609C from src/game/rI_801DD7D4/fn_8022609C.cpp */
 namespace tu_f4 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
-struct S3 { u8 p[0x7c]; Wy* a7c; u8 p80[8]; struct { u8 p[0x48]; void* a48; u8 p4c[0x44]; const char* a90; }* a88; };
-}
-extern "C" {
-void fn_80233000(S3* s);
-}
-extern "C" {
-struct WU { WF w; f32 a40; void* a44; void* a48; };
-}
-extern "C" {
-static inline WU* newU(void) {
-    WU* o = (WU*)(fn_80079150)(0x4c);
-    if (o != NULL) {
-        wfInit(&o->w, 0x191, 0x45, 0x297, 0x13b, 0x106, 0xf6, 0x1b8, 0x10);
-        o->w.vt = lbl_8038FB98;
-        o->a40 = -1.0f;
-        o->a44 = 0;
-        o->a48 = 0;
-        ((VO0N*)o)->v2C();
-    }
-    return o;
-}
-}
-extern "C" {
-static inline void newUnit(void* s, void* u) {
-    WU* o = newU();
-    o->w.id = 0x86;
-    o->w.a28 = 8;
-    {
-        void* g = *(void**)lbl_803CA870;
-        f32 f;
-        o->a44 = g;
-        f = g != NULL ? (f32)(fn_8011B8A4)((u8*)g + 0x12c) : -1.0f;
-        o->a40 = f;
-    }
-    o->a48 = u;
-    (fn_801E5448)(s, o);
-    mv(s, (Wy*)o, 0x13d, o->w.y0, 1);
-}
-}
-extern "C" {
-void fn_80227528(void* s);
-}
-extern "C" {
-void fn_801E41E4(void*, void*, void*, int);
-}
-extern "C" {
-static inline void mv2(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E41E4)(s, w, &p, f); }
-}
-extern "C" {
-s16 fn_802225E8(void*, int);
-}
-extern "C" {
-void** fn_8022291C(void*);
-}
-extern "C" {
-extern u8 lbl_8038FBD0[];
-}
-extern "C" {
-struct WQ { WF w; void* a40; };
-}
-extern "C" {
-struct S5 { u8 p[0x48]; Wy* a48; u8 p4c[0xc]; Wy* a58; };
-}
-extern "C" {
-static inline WQ* newQ(void) {
-    WQ* o = (WQ*)(fn_80079150)(0x4c);
-    if (o != NULL) {
-        wfInit(&o->w, 0x191, 0x45, 0x297, 0x10b, 0x106, 0xc6, 0x1cc, 0x10);
-        o->w.vt = lbl_8038FBD0;
-        o->a40 = 0;
-        ((VO0N*)o)->v2C();
-    }
-    return o;
-}
-}
-extern "C" {
-struct LS { u8 p[0x4c]; u8 a4c; u8 p4d[3]; s16 a50; };
-}
-extern "C" {
-/* clampPos: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_801E4F50(void*, void*, int);
-}
-extern "C" {
-struct S6 { u8 p[0x88]; struct { u8 p[0x4c]; void* a4c; u8 p50[0x28]; void* a78; }* a88; };
-}
-extern "C" {
-struct W7 { u8 p[0x4e]; u8 a4e; u8 p4f[0x19]; u8 a68; };
-}
-extern "C" {
-void fn_802336E8(S6* s);
-}
-extern "C" {
-void fn_80233944(S6* s);
-}
-extern "C" {
-void fn_801E5954(void*);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-extern char lbl_80372600[];
-}
-extern "C" {
-extern VO0N* lbl_804CB5B8;
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-int fn_80060754(void*);
-}
-extern "C" {
-int* fn_801059B0(void);
-}
-extern "C" {
-int fn_80105158(int*);
-}
-extern "C" {
-void fn_801E6C44(void*, void*, int);
-}
-extern "C" {
-void fn_801E6D50(void*, void*);
-}
-extern "C" {
-class TW { public: virtual int v08(int); virtual int v0C(int); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(void*); virtual int v38(); virtual int v3C();
-    virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C(); virtual int v50(void*); };
-}
-extern "C" {
-struct RC { void* vt; int rc; };
-}
-extern "C" {
-struct S8 { u8 p[0x81]; u8 a81; u8 p82[6]; struct { u8 p[0x68]; void* a68; u8 p6c[0x10]; void* a7c; u8 p80[0x24]; const char* aa4; }* a88; };
-}
-extern "C" {
-/* rel: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80233324(S8* s);
-}
-extern "C" {
-void* fn_802167C8(void*, int, int, int, int, int, int);
-}
-extern "C" {
-void fn_8021A434(void*, void*);
-}
-extern "C" {
-void fn_8021CCF0(void*, int);
-}
-extern "C" {
-void* fn_8021CD4C(void*);
-}
-extern "C" {
-struct C4 { s8 r, g, b, a; };
-}
-extern "C" {
-C4* fn_8021CD58(void*);
-}
-extern "C" {
-void fn_800D0B38(int, void*);
-}
-extern "C" {
-void* fn_8024BC94(void);
-}
-extern "C" {
-const char* fn_8010F5E0(void*);
-}
-extern "C" {
-int fn_8010F64C(void*, int);
-}
-extern "C" {
-void fn_80290DDC(char*, const char*, ...);
-}
-extern "C" {
-int fn_8010B228(void*);
-}
-extern "C" {
-extern u8 lbl_8038F8D0[], lbl_8038F898[], lbl_8038F7F0[];
-}
-extern "C" {
-extern u8 lbl_80390B4C[];
-}
-extern "C" {
-struct WP { void* vt; u8 p[0x70]; u8 a74; u8 p75[0x13]; int a88; };
-}
-extern "C" {
-struct WN { WF w; s8 a40; int a44; u8 a48; };
-}
-extern "C" {
-struct Un { u8 p[0x16]; u16 a16; };
-}
-extern "C" {
-struct S9 { u8 p[0x70]; struct { u8 p[0x70]; void* a70; }* a70; Wy* a74; u8 p78[0x10]; struct { u8 p[0x24]; void* a24; void* a28; u8 p2c[0xc]; void* a38; void* a3c; u8 p40[0x64]; const char* aa4; }* a88; };
-}
-extern "C" {
-/* newP: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* newN: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* fmtUnit: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80230A34(S9* s);
-}
-extern "C" {
-struct S10 { u8 p[0x70]; struct { u8 p[0x70]; void* a70; }* a70; u8 p74[0x14]; struct { u8 p[0x38]; void* a38; void* a3c; u8 p40[0x64]; const char* aa4; }* a88; };
-}
-extern "C" {
-struct WO { WF w; s8 a40; u8 p41[3]; void* a44; };
-}
-extern "C" {
-/* newO: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80231DC0(S10* s);
-}
-extern "C" {
-void fn_800D3C30(void*, int);
-}
-extern "C" {
-void* fn_80081194(void*, void*);
-}
-extern "C" {
-extern u8 lbl_8038F828[], lbl_80390A38[];
-}
-extern "C" {
-struct WR { WF w; int a40; LN l44; int a4c, a50, a54, a58, a5c; u8 a60; s8 a61; u8 p62[6]; u8 a68; u8 p69; s16 a6a, a6c, a6e; };
-}
-extern "C" {
-struct PR { u8 p[0x30]; u8 a30; s8 a31; s8 a32; u8 p33[5]; void* a38; };
-}
-extern "C" {
-struct S11 { u8 p[0x88]; struct { u8 p[0x30]; void* a30; u8 p34[0x60]; const char* a94; }* a88; void* a8c; };
-}
-extern "C" {
-/* newR: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800451D4(void*, void*);
-}
-extern "C" {
-void fn_801E6B64(const char*, void*, f32, f32);
-}
-extern "C" {
-int fn_801204E8(void*);
-}
-extern "C" {
-f32 fn_8021DA10(void*, int);
-}
-extern "C" {
-f32 fn_80062850(void*);
-}
-extern "C" {
-void* fn_8011A158(void*);
-}
-extern "C" {
-extern char lbl_80371CCC[];
-}
-extern "C" {
-extern u8 lbl_8038FB60[];
-}
-extern "C" {
-class SV { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(void*); virtual int v38(); virtual u32 v3C();
-    virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C(); virtual int v50(void*); };
-}
-extern "C" {
-struct SS { u8 p[0x40]; u8 a40; };
-}
-extern "C" {
-static inline void popup(const char* m, void* s, XY p) { f32 x = p.x; f32 y = p.y; (fn_801E6B64)(m, s, x, y); }
-}
-extern "C" {
+/* The position v30 and v3C return in one register. */
 static inline XY mk(u32 r) { XY q; q.x = r >> 16; q.y = r; return q; }
-}
-extern "C" {
-static inline void msgAt(const char* m, void* s, Wy* a) {
-    popup(m, s, mk(((SV*)a)->v3C()));
-}
 }
 extern "C" {
 static inline void mv6i(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E495C)(s, w, &p, f); }
@@ -910,6 +704,9 @@ static inline void fz(void* s, Wy* a) {
     if (p) { v1 = p->a34; q = p->parent; if (q) { v2 = q->a34; r = q->parent; if (r) { v3 = r->a34; t2 = r->parent; if (t2) { v3 *= (fn_801E3468)(t2); } v2 *= v3; } v1 *= v2; } v0 *= v1; }
     if (0.5f != v0) (fn_801E518C)(s, a, 0, 0.5f);
 }
+}
+extern "C" {
+struct SS { u8 p[0x40]; u8 a40; };
 }
 #pragma push
 #pragma force_active off
@@ -936,14 +733,17 @@ void fn_8022609C(SS* s) {
         f = (fn_801E7A28)(a);
         (fn_801EA538)(c, f);
     }
-    ((SV*)b)->v34(f);
+    ((Wv*)b)->v34(f);
     *(void**)((u8*)d + 0x50) = f;
     if (inputBlocked()) return;
     {
         int k = lbl_804CB5B8->v48();
         if ((k & 0x400) && f != NULL) {
-            if (((SV*)a)->v50(f) == 0) {
-                msgAt(lbl_80371E1C + 0x2d, s, a);
+            if (((Wv*)a)->v50(f) == 0) {
+                XY p = mk(((Wv*)a)->v3C());
+                f32 x = p.x;
+                f32 y = p.y;
+                (fn_801E6B64)("MH_EDU_SKL_NONE_NG", s, x, y);
             } else {
                 (fn_800451D4)(lbl_803CA870, f);
                 *(int*)(lbl_803CA870 + 0x1c) = (s8)*(s16*)((u8*)a + 0x5a);
@@ -951,7 +751,7 @@ void fn_8022609C(SS* s) {
                 mv6(s, c, 0x17e, c->y, 0);
                 b->a60 = 1;
                 (fn_80083DC4)(s, 6);
-                (fn_80253EE4)(lbl_80371E1C + 0x40, 0.0f);
+                (fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
             }
         } else if ((k & 0x2000) && f != NULL) {
             (fn_801E6C44)(f, s, 1);
@@ -963,7 +763,7 @@ void fn_8022609C(SS* s) {
             (fn_80083DC4)(s, 0x12);
         } else if (k & 0x800) {
             (fn_80083DC4)(s, 0x13);
-            (fn_80253EE4)(lbl_80371E1C + 0x50, 0.0f);
+            (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
         }
     }
 }
@@ -974,6 +774,13 @@ void fn_8022609C(SS* s) {
 /* ---- fn_80226410 from src/game/rI_801DD7D4/fn_80226410.cpp */
 namespace tu_f5 {
 #pragma push
+extern "C" {
+/* fn_80226410 (0x3C8): page of the "assign skill" screen (its script is below, label 6): moves the unit list, the unit's
+ * skills and the name box to their places and opens the menu "learn a skill / remove a skill" for the unit.
+ *
+ * This file also has the data of the unit 0x8022516C-0x802291A8: .data 0x8038FF18-0x80390238 and .sbss
+ * 0x804CBF08-0x804CBF20. Exact; names and fields are guesses. */
+}
 #pragma auto_inline off
 extern "C" {
 void* fn_801E5640(void*, int, int);
@@ -994,16 +801,7 @@ extern "C" {
 void* fn_800D5448(void*, void*, int);
 }
 extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-extern u8 lbl_8038FF18[], lbl_8038C8A8[], lbl_80390140[], lbl_803900E8[];
-}
-extern "C" {
-extern s8 lbl_804CBF08, lbl_804CBF18;
-}
-extern "C" {
-extern void* lbl_804CBF10, *lbl_804CBF1C;
+extern u8 lbl_8038C8A8[];
 }
 extern "C" {
 struct XY { s16 x, y; };
@@ -1030,8 +828,230 @@ extern "C" {
 static inline void setPos(Wy* w, s16 x, s16 y) { s16 ww = w->x1 - w->x; w->x = x; w->x1 = x + ww; s16 hh = w->y1 - w->y; w->y1 = y + hh; w->y = y; }
 }
 extern "C" {
+/* The two entries of the menu: objects with a vtable only, except for the reason why the first one is greyed (see
+ * fn_8022906C: -1 six skills already, -2 no capacity left, -3 nothing to learn). */
+struct LearnEntry { void* vt; s8 why; };
+}
+extern "C" {
+struct RemoveEntry { void* vt; };
+}
+extern "C" {
+void fn_80226410(S5*);
+}
+extern "C" {
+void fn_8002460C(void), fn_80024DA0(void), fn_80024DA8(void), fn_80024DB0(void), fn_80024DB8(void), fn_80024DC0(void);
+}
+extern "C" {
+void fn_80024DC8(void), fn_80024DD0(void), fn_80024DD8(void), fn_80024DE0(void), fn_80024DFC(void), fn_80024E18(void);
+}
+extern "C" {
+void fn_80024E20(void), fn_80058718(void), fn_800D568C(void), fn_80119F24(void), fn_801DE348(void), fn_801DE3B8(void);
+}
+extern "C" {
+void fn_801DE450(void), fn_801E58A0(void);
+}
+extern "C" {
+void fn_8022516C(void), fn_80225470(void), fn_80225650(void), fn_80225DB4(void), fn_8022609C(void), fn_802267D8(void);
+}
+extern "C" {
+void fn_80226C14(void), fn_80226DF8(void), fn_80227358(void), fn_80227528(void), fn_8022776C(void), fn_80227950(void);
+}
+extern "C" {
+void fn_80227B2C(void), fn_80227DFC(void), fn_80228118(void), fn_8022860C(void), fn_802286A4(void), fn_80228900(void);
+}
+extern "C" {
+void fn_802289EC(void), fn_80228BB8(void), fn_80228C78(void), fn_80228DC4(void), fn_80228E5C(void), fn_80228F74(void);
+}
+extern "C" {
+void fn_80228F80(void), fn_80228F8C(void), fn_8022906C(void), fn_80229190(void), fn_8022919C(void);
+}
+extern "C" {
+/* The entries, built on the first call, each behind its guard byte, and the list the menu gets. */
+s8 lbl_804CBF08;
+}
+extern "C" {
+LearnEntry lbl_804CBF10;
+}
+extern "C" {
+s8 lbl_804CBF18;
+}
+extern "C" {
+RemoveEntry lbl_804CBF1C;
+}
+extern "C" {
+void* lbl_8038FF18[3] = { &lbl_804CBF10, &lbl_804CBF1C, NULL };
+}
+extern "C" {
+/* Process script of the screen, started by fn_80228D38. A command word holds the opcode in bits 0-11, the length in words
+ * in bits 12-15 and an argument in the upper half (format: rJ_800799AC/NOTES.md). Used here:
+ *   0x2003 name                      0x100A sleep
+ *   0x2004 callback at the end       0x100C go to a label
+ *   0x2005 callback of every frame   0x200F call
+ *   0x1001 label                     0x201A call every frame until fn_80083B78 stops it
+ *   0x2010 go to a label if the call returns nonzero, 0x2011 if it returns zero
+ *   0x2102, 0x2103 screen fade (operand: its time), 0x1104 wait for it, 0x1023 the parent goes on
+ *   0x1200 go to a label (low byte) if this is the answer of the menu (high byte), 0x1201 if it was cancelled */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8038FF24[109] = {
+    (void*)0x2003, (void*)"BaseAssignSkillProc",
+    (void*)0x54911001,
+    (void*)0x2004, (void*)fn_80225470,
+    (void*)0x100A,
+    (void*)0x2005, (void*)fn_801E58A0,
+    (void*)0x22010, (void*)fn_80058718,
+    (void*)0x22010, (void*)fn_8002460C,
+    (void*)0x11001,
+    (void*)0x22103, (void*)300,
+    (void*)0x100C,
+    (void*)0x21001,
+    (void*)0x72102, (void*)300,
+    (void*)0x100C,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_8022516C, /* caption and help bar */
+    (void*)0x31001,
+    (void*)0x200F, (void*)fn_80225650, /* builds the lists */
+    (void*)0x41001, /* choose a unit */
+    (void*)0x200F, (void*)fn_80225DB4,
+    (void*)0x51001,
+    (void*)0x201A, (void*)fn_8022609C,
+    (void*)0x61001, /* learn or remove? */
+    (void*)0x200F, (void*)fn_80226410,
+    (void*)0x1104,
+    (void*)0x41201,
+    (void*)0x80071200,
+    (void*)0x810C1200,
+    (void*)0x54911001,
+    (void*)0x71001, /* choose the skill to learn */
+    (void*)0x200F, (void*)fn_802267D8,
+    (void*)0x81001,
+    (void*)0x200F, (void*)fn_80226C14,
+    (void*)0x91001,
+    (void*)0x201A, (void*)fn_80226DF8,
+    (void*)0xA1001, /* question */
+    (void*)0x200F, (void*)fn_80227358,
+    (void*)0x201A, (void*)fn_80227528,
+    (void*)0xB1001, /* learns it */
+    (void*)0x200F, (void*)fn_8022776C,
+    (void*)0x201A, (void*)fn_80227950,
+    (void*)0x8100C,
+    (void*)0xC1001, /* choose the skill to remove */
+    (void*)0x200F, (void*)fn_80227B2C,
+    (void*)0xD1001,
+    (void*)0x200F, (void*)fn_80227DFC,
+    (void*)0xE1001,
+    (void*)0x201A, (void*)fn_80228118,
+    (void*)0xF1001, /* question */
+    (void*)0x200F, (void*)fn_8022860C,
+    (void*)0x201A, (void*)fn_802286A4,
+    (void*)0x101001, /* removes it */
+    (void*)0x200F, (void*)fn_80228900,
+    (void*)0x201A, (void*)fn_802289EC,
+    (void*)0xD100C,
+    (void*)0x111001, /* back from the unit's info page (fn_801E6C44): selects the unit it showed last */
+    (void*)0x200F, (void*)fn_80228BB8,
+    (void*)0x1104,
+    (void*)0x11100C,
+    (void*)0x121001, /* back from the list of units (fn_801E6D50) */
+    (void*)0x200F, (void*)fn_80228C78,
+    (void*)0x12100C,
+    (void*)0x131001, /* leave */
+    (void*)0x1104,
+    (void*)0x142010, (void*)fn_80058718,
+    (void*)0x142010, (void*)fn_8002460C,
+    (void*)0x32103, (void*)300,
+    (void*)0x1104,
+    (void*)0x141001,
+    (void*)0x152011, (void*)fn_80058718,
+    (void*)0x152011, (void*)fn_8002460C,
+    (void*)0x72103, (void*)300,
+    (void*)0x1023,
+    (void*)0x100A,
+    (void*)0x151001,
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+/* pointer to the member function fn_80119F24 ("can this unit learn the skill?"), for fn_802267D8 */
+void* lbl_803900D8[3] = { 0, (void*)-1, (void*)fn_80119F24 };
+}
+extern "C" {
+/* Vtables of the two entries (class MenuItem of rK_800CF8BC/menu.h) and the strings of their functions. In the original
+ * these functions are inline members: their tables and strings are weak objects, so the code reaches them by name and
+ * never through the start of .data. */
+__declspec(weak) void* lbl_803900E8[22] = { /* remove */
+    0, 0,
+    (void*)fn_80024E18,
+    (void*)fn_80228F80, /* 0x0C text */
+    (void*)fn_80228F74, /* 0x10 help text */
+    (void*)fn_80024E20, (void*)fn_80024DFC, (void*)fn_80024DE0, (void*)fn_80024DD8,
+    (void*)fn_80228E5C, /* 0x24 state: 0 usable, 2 greyed */
+    (void*)fn_800D568C,
+    (void*)fn_801DE450, /* 0x2C draw */
+    (void*)fn_80228DC4, /* 0x30 chosen */
+    (void*)fn_80024DD0, (void*)fn_80024DC8, (void*)fn_80024DC0, (void*)fn_80024DB8, (void*)fn_80024DB0, (void*)fn_80024DA8, (void*)fn_80024DA0,
+    (void*)fn_801DE348, (void*)fn_801DE3B8,
+};
+}
+extern "C" {
+__declspec(weak) void* lbl_80390140[22] = { /* learn */
+    0, 0,
+    (void*)fn_80024E18,
+    (void*)fn_8022919C, /* 0x0C text */
+    (void*)fn_80229190, /* 0x10 help text */
+    (void*)fn_80024E20, (void*)fn_80024DFC, (void*)fn_80024DE0, (void*)fn_80024DD8,
+    (void*)fn_8022906C, /* 0x24 state: 0 usable, 2 greyed */
+    (void*)fn_800D568C,
+    (void*)fn_801DE450, /* 0x2C draw */
+    (void*)fn_80228F8C, /* 0x30 chosen */
+    (void*)fn_80024DD0, (void*)fn_80024DC8, (void*)fn_80024DC0, (void*)fn_80024DB8, (void*)fn_80024DB0, (void*)fn_80024DA8, (void*)fn_80024DA0,
+    (void*)fn_801DE348, (void*)fn_801DE3B8,
+};
+}
+extern "C" {
+__declspec(weak) char lbl_80390198[] = "MMM_GET_SKL";
+}
+extern "C" {
+/* fn_8022919C */
+__declspec(weak) char lbl_803901A4[] = "MH_BGETONSKILL";
+}
+extern "C" {
+/* fn_80229190 */
+__declspec(weak) char lbl_803901B4[] = "MH_EDU_SKL_NODSKILL_NG";
+}
+extern "C" {
+/* fn_80228F8C, nothing to learn */
+__declspec(weak) char lbl_803901CC[] = "MH_EDU_SKL_CAPACITY_NG";
+}
+extern "C" {
+/* no capacity left */
+__declspec(weak) char lbl_803901E4[] = "MH_EDU_SKL_SKILLNUM_NG";
+}
+extern "C" {
+/* six skills already */
+__declspec(weak) char lbl_803901FC[] = "MMM_DROP_SKL";
+}
+extern "C" {
+/* fn_80228F80 */
+__declspec(weak) char lbl_80390210[] = "MH_BGETOFFSKILL";
+}
+extern "C" {
+/* fn_80228F74 */
+/* fn_80228DC4 (not weak only for tools/build/place.py, which looks for the weak objects between two others) */
+char lbl_80390220[] = "MH_EDU_SKL_GETOFF_NG";
+}
+extern "C" {
 #undef LZ
-#define LZ(g, o, v) if (!g) { g = 1; o = v; }
+#define LZ(g, o, v) if (!g) { g = 1; o.vt = v; }
 }
 extern "C" {
 #define CHAIN(o, fld, fn, v0, v1, v2, v3) { \
@@ -1089,7 +1109,7 @@ void fn_80226410(S5* s) {
     }
     {
         Wy* t = (Wy*)(fn_801E5640)(s, 0x80, 0);
-        t->a40 = lbl_80371E1C + 0x60;
+        t->a40 = "MESS_EDU_SKL_SELECTOP";
         (fn_801E5734)(s, a);
     }
     LZ(lbl_804CBF08, lbl_804CBF10, lbl_80390140);
@@ -1104,7 +1124,7 @@ void fn_80226410(S5* s) {
         e->x1e = 4;
         (fn_800D5448)(e, s, 0);
     }
-    setHelpR(s, lbl_80371E1C + 0x76);
+    setHelpR(s, "MESS_EDU_SKL_HELP01");
 }
 }
 #pragma pop
@@ -1489,9 +1509,6 @@ extern "C" {
 static inline void setHelpR(void* s, const char* const& str) { Wi* h = (Wi*)(fn_801E5640)(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
 }
 extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
 struct Wa { u8 p[0x40]; const char* a40; };
 }
 extern "C" {
@@ -1523,15 +1540,15 @@ void fn_80226C14(S54* s) {
     } else if (b->x != 0x150 || b->y != 0x112) {
         mv2(s, b, 0x150, 0x112, 0);
     }
-    { Wa* t = (Wa*)(fn_801E5640)(s, 0x80, 0); t->a40 = lbl_80371E1C + 0x8a; }
+    { Wa* t = (Wa*)(fn_801E5640)(s, 0x80, 0); t->a40 = "MESS_EDU_SKL_SELECTSKILL"; }
     (fn_801E5734)(s, a);
-    setHelpR(s, lbl_80371E1C + 0x76);
+    setHelpR(s, "MESS_EDU_SKL_HELP01");
 }
 }
 #pragma pop
 } /* namespace tu_f8 */
 
-/* ---- fn_80226DF8 from src/game/rI_801DD7D4/fn_80225DB4.cpp */
+/* ---- fn_80226DF8 from src/game/rI_801DD7D4/fn_8022609C.cpp */
 namespace tu_f4 {
 #pragma push
 #undef SL12
@@ -1545,33 +1562,7 @@ namespace tu_f4 {
 #define FIND(v, id_, fld) v = (Wy*)(fn_801E5640)(s, id_, 0); if (v == NULL) { v = s->fld; (fn_801E5448)(s, v); }
 #pragma auto_inline off
 extern "C" {
-void fn_80220198(SS* s);
-}
-extern "C" {
-struct WQ2 { WF w; void* a40; };
-}
-extern "C" {
-/* newQ2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-static inline WQ2* newV(void) {
-    WQ2* o = (WQ2*)(fn_80079150)(0x44);
-    if (o != NULL) {
-        wfInit(&o->w, 0x198, 0x13c, 0x28e, 0x19c, 0xf6, 0x60, 0x1e0, 0x10);
-        o->w.vt = lbl_8038FB60;
-        o->a40 = 0;
-        ((VO0N*)o)->v2C();
-    }
-    return o;
-}
-}
-extern "C" {
-struct S12 { u8 p[0x58]; WQ2* a58; };
-}
-extern "C" {
-void fn_80227B2C(S12* s);
-}
-extern "C" {
+/* Slides a child out to x, at its height. The nesting of the calls decides the order of the stack slots. */
 template <class T> static inline void mvRi(void* s, T*& w, s16 x) { XY p; s16 y = ((Wy*)w)->y; p.x = x; p.y = y; (fn_801E495C)(s, w, &p, 0); }
 }
 extern "C" {
@@ -1581,341 +1572,47 @@ extern "C" {
 template <class T> static inline void mvR(void* s, T*& w, s16 x) { mvRj(s, w, x); }
 }
 extern "C" {
-int fn_802172F8(void*);
-}
-extern "C" {
-int fn_801A2224(void*);
-}
-extern "C" {
-void fn_801A1DCC(void*, int, f32, f32);
-}
-extern "C" {
-void fn_801A1AC4(void*, void*, int, f32, f32);
-}
-extern "C" {
-void fn_801A1CFC(void*);
-}
-extern "C" {
-void fn_801A1F64(void*, void*, f32, f32);
-}
-extern "C" {
-void fn_801A1BE0(void*, void*, void*, f32, f32);
-}
-extern "C" {
-struct Ms { u32 fl; u8 p[0x100]; };
-}
-extern "C" {
-extern Ms lbl_8041EB20;
-}
-extern "C" {
-class LV { public: virtual int v08(int); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual u32 v30(); virtual int v34(void*); virtual int v38(int); virtual int v3C();
-    virtual int v40(); virtual int v44(); virtual int v48(); virtual u32 v4C(); virtual int v50(void*); virtual int v54(); virtual int v58(); virtual int v5C(); virtual int v60(int); };
-}
-extern "C" {
-struct S13 { u8 p[0x40]; u32 a40; u8 p44[0x28]; LV* a6c; u8 p70[0x11]; u8 a81; f32 a84; struct { u8 p[0xc]; void* ac; u8 p10[0x40]; void* a50; u8 p54[0xc]; void* a60; u8 p64[0x38]; const char* a9c; u8 pa0[4]; const char* aa4; }* a88; };
-}
-extern "C" {
-struct WB4 { u8 p[0x44]; int a44; };
-}
-extern "C" {
-/* sf2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* shA: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* shB: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_8022EBB8(S13* s);
-}
-extern "C" {
-u32 fn_80217ABC(void*);
-}
-extern "C" {
-void fn_80110BB4(void*, u32);
-}
-extern "C" {
-int fn_80111074(void*);
-}
-extern "C" {
-int fn_800626E0(void*);
-}
-extern "C" {
-void fn_8022E7A0(void*);
-}
-extern "C" {
-struct C0 { void* vt; int rc; };
-}
-extern "C" {
-/* setUnit: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_8022F1A8(S13* s);
-}
-extern "C" {
-void* fn_8011A0A8(void*);
-}
-extern "C" {
-int fn_80105194(void*);
-}
-extern "C" {
-int fn_80129A8C(void*);
-}
-extern "C" {
-struct It2 { u8 p[0x1c]; u8 a1c; u8 p1d[3]; u8 a20; };
-}
-extern "C" {
-class LI { public: virtual int v08(int); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual u32 v30(); };
-}
-extern "C" {
-static inline void* curOf(void* a) { void* r; if ((fn_8022291C)(a) != NULL) { r = *(fn_8022291C)(a); } else { r = NULL; } return r; }
-}
-extern "C" {
-struct S14 { u8 p[0x58]; C0* a58; };
-}
-extern "C" {
-static inline BOOL canUse(void) {
-    if ((fn_80060754)(lbl_803CAB38) != 0 && (fn_80105194)((fn_801059B0)()) >= 0) return 1;
-    return ((u32)(fn_80129A8C)(*(void**)lbl_803CA870) >> 31) ^ 1;
-}
-}
-extern "C" {
-static inline void msgAt2(const char* m, void* s, void* a) {
-    popup(m, s, mk(((LI*)a)->v30()));
-}
-}
-extern "C" {
-static inline void sh1(void* a, void* cur) {
-    XY c = mk(((LI*)a)->v30());
-    void* v = (fn_8011A0A8)(cur);
-    f32 x = c.x; f32 y = c.y;
-    (fn_801A1DCC)(&lbl_8041EB20, (int)v, x, y);
-}
-}
-extern "C" {
-static inline void sh2(void* s, void* a, void* cur) {
-    XY c = mk(((LI*)a)->v30());
-    void* v = (fn_8011A0A8)(cur);
-    f32 x = c.x; f32 y = c.y;
-    (fn_801A1AC4)(&lbl_8041EB20, s, (int)v, x, y);
-    lbl_8041EB20.fl |= 2;
-}
-}
-extern "C" {
-void fn_80228118(S14* s);
-}
-extern "C" {
-extern u8 lbl_8038CE68[], lbl_8038CE30[];
-}
-extern "C" {
-void fn_8021FEC8(void* p);
-}
-extern "C" {
-struct K58 { WF w; void* a40; u8 a44; u8 a45[8]; };
-}
-extern "C" {
-struct K50 { WF w; void* a40; u8 a44; };
-}
-extern "C" {
-struct S15 { u8 p[0x48]; L84* a48; K58* a4c; K50* a50; };
-}
-extern "C" {
-/* newK84: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* newK58: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* newK50: pool-order helper, not needed in the TU */
-}
-extern "C" {
-static inline void addAll(Lst* l, u8* u) { for (; u != NULL; u = *(u8**)(u + 0xe8)) l->v30(u); }
-}
-extern "C" {
-void fn_8021FA30(S15* s);
-}
-extern "C" {
-int fn_80112364(void*, int, int, int, int);
-}
-extern "C" {
-class LS2 { public: virtual int v08(int); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(int); virtual int v34(); virtual int v38(int); virtual int v3C();
-    virtual int v40(); virtual int v44(); virtual int v48(); virtual u32 v4C(); };
-}
-extern "C" {
-struct Bf { u8 p5[5]; u8 b0 : 2; u8 fl : 1; u8 b3 : 5; };
-}
-extern "C" {
-struct S16 { u8 p[0x40]; u32 a40; u8 p44[0x28]; Wy* a6c; struct LS3 { LS2* d; }* dummy; u8 p74[0x10]; f32 a84; struct { u8 p[0x10]; void* a10; u8 p14[0x4c]; void* a60; u8 p64[0x28]; const char* a8c; u8 p90[0x14]; const char* aa4; }* a88; };
-}
-extern "C" {
-struct LI3 { void* vt; u8 p[0x6c]; Bf* a70; };
-}
-extern "C" {
-#undef L70
-#define L70(s) (*(LI3**)((u8*)(s) + 0x70))
-}
-extern "C" {
-u32 fn_8022A87C(void*);
-}
-extern "C" {
-void fn_8022BC00(void*, u32);
-}
-extern "C" {
-void fn_8022BA6C(void*, int);
-}
-extern "C" {
-void fn_8022B9B8(void*, int);
-}
-extern "C" {
-extern char lbl_80372034[];
-}
-extern "C" {
-class FO { public: virtual int v08(); virtual int v0C(); virtual void* v10(int, int); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(void*); virtual int v2C(); virtual int v30(int); };
-}
-extern "C" {
-void fn_8022D9E0(void* s);
-}
-extern "C" {
-void fn_8022BB24(void*);
-}
-extern "C" {
-void fn_8022B758(void*, const char*);
-}
-extern "C" {
-void fn_8022B880(void*, int);
-}
-extern "C" {
-void fn_800453B4(void*, int);
-}
-extern "C" {
-struct S20 { u8 p[0x40]; int a40; int a44; char a48[1]; const char* a4c; };
-}
-extern "C" {
-struct S21 { u8 p[0x40]; int a40; u32 a44; const char* a48; const char* a4c; };
-}
-extern "C" {
-class FP { public: virtual int v08(); virtual int v0C(); virtual void* v10(int, int); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(void*); virtual int v2C(); virtual int v30(int); virtual int v34(); virtual int v38(int); virtual int v3C();
-    virtual int v40(); virtual int v44(); virtual int v48(); virtual u32 v4C(); };
-}
-extern "C" {
-/* nm: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_8022D508(S21* s);
-}
-extern "C" {
-struct S22 { u8 p[0x44]; int a44; u8 p48[0x10]; struct { void* vt; int rc; u8 p8[0x40]; int a48; }* a58; };
-}
-extern "C" {
-void fn_80220B78(S22* s);
-}
-extern "C" {
-void fn_802313D0(S11* s);
-}
-extern "C" {
-void* fn_80081050(void*, void*);
-}
-extern "C" {
-struct PR2 { u8 p[0x30]; u8 a30; s8 a31; s8 a32; u8 p33; void* a34; void* a38; };
-}
-extern "C" {
-void fn_800D3BCC(void*, int);
-}
-extern "C" {
-struct WR2 { void* vt; u8 p4[0x48]; int a4c[5]; u8 a60; u8 p61[7]; u8 a68; u8 p69; s16 a6a; };
-}
-extern "C" {
-struct S23 { u8 p[0x8c]; void* a8c; };
-}
-extern "C" {
-/* rSel: pool-order helper, not needed in the TU */
-}
-extern "C" {
-class FO2 { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual u32 v34(); };
-}
-extern "C" {
-void fn_802315E8(S23* s);
-}
-extern "C" {
-void* fn_80223998(void*);
-}
-extern "C" {
-class LV2 { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); virtual u32 v3C(); };
-}
-extern "C" {
-int fn_80127A90(void*);
-}
-extern "C" {
-int fn_8011B680(void*, void*);
-}
-extern "C" {
-int fn_80119F24(void*, void*);
-}
-extern "C" {
-struct It3 { u8 p[0x1c]; u8 a1c; u8 p1d; u8 a1e; };
-}
-extern "C" {
-struct S24 { u8 p[0x54]; Wy* a54; Wy* a58; };
-}
-extern "C" {
 template <class T> static inline void mvR1(void* s, T*& w, s16 x) { XY p; s16 y = ((Wy*)w)->y; p.x = x; p.y = y; (fn_801E495C)(s, w, &p, 1); }
 }
 extern "C" {
 template <class T> static inline void mvRa(void* s, T*& w, s16 x) { mvR1(s, w, x); }
 }
 extern "C" {
-static inline void msg3(const char* m, void* s, void* a) { popup(m, s, mk(((LV2*)a)->v3C())); }
-}
-extern "C" {
-static inline void sha(void* a, void* cur) {
-    XY c = mk(((LV2*)a)->v3C());
-    void* v = (fn_8011A0A8)(cur);
-    f32 x = c.x; f32 y = c.y;
-    (fn_801A1DCC)(&lbl_8041EB20, (int)v, x, y);
-}
-}
-extern "C" {
-static inline void shb(void* s, void* a, void* cur) {
-    XY c = mk(((LV2*)a)->v3C());
-    void* v = (fn_8011A0A8)(cur);
-    f32 x = c.x; f32 y = c.y;
-    (fn_801A1AC4)(&lbl_8041EB20, s, (int)v, x, y);
-    lbl_8041EB20.fl |= 2;
-}
-}
-extern "C" {
 static inline void rel2(Wy*& w) {
     C0* p = (C0*)w;
     if (p) {
-        if (--p->rc == 0 && p) ((LI*)p)->v08(1);
+        if (--p->rc == 0 && p) ((Wv*)p)->v08(1);
         w = 0;
     }
 }
 }
 extern "C" {
+struct Skill { u8 p[0x1c]; u8 a1c; u8 p1d; u8 a1e; u8 p1f; u8 a20; };
+}
+extern "C" {
+/* 0x1c index, 0x1e capacity it takes, 0x20 can be removed */
+struct S24 { u8 p[0x54]; Wy* a54; Wy* a58; };
+}
+extern "C" {
 void fn_80226DF8(S24* s) {
 /*P*/
     u8* g;
-    It3* cur;
+    Skill* cur;
     int k;
 /*E*/
     *((u8*)s->a54 + 0x54) = 1;
     g = *(u8**)lbl_803CA870;
-    cur = (It3*)(fn_80223998)(s->a54);
+    cur = (Skill*)(fn_80223998)(s->a54);
     (fn_801E5954)(s);
     if (cur != (fn_80223998)(s->a54)) {
-        cur = (It3*)(fn_80223998)(s->a54);
+        cur = (Skill*)(fn_80223998)(s->a54);
         if ((fn_801A2224)(&lbl_8041EB20) != 0) {
-            if (cur != NULL) sha(s->a54, cur);
-            else (fn_801A1CFC)(&lbl_8041EB20);
+            if (cur != NULL) {
+                XY p = mk(((Wv*)s->a54)->v3C());
+                (fn_801A1DCC)(&lbl_8041EB20, (int)(fn_8011A0A8)(cur), p.x, p.y);
+            } else {
+                (fn_801A1CFC)(&lbl_8041EB20);
+            }
         }
     }
     if (inputBlocked()) return;
@@ -1926,19 +1623,24 @@ void fn_80226DF8(S24* s) {
         k -= (fn_8011B8A4)(g + 0x12c);
         if (k < 0) k = 0;
         if ((fn_8011B680)(g + 0x12c, cur) != 0) {
-            msg3(lbl_80371E1C + 0xa3, s, s->a54);
+            XY p = mk(((Wv*)s->a54)->v3C());
+            (fn_801E6B64)("MH_EDU_SKL_DUP_NG", s, p.x, p.y);
         } else if (k < cur->a1e) {
-            msg3(lbl_80371E1C + 0xb5, s, s->a54);
+            XY p = mk(((Wv*)s->a54)->v3C());
+            (fn_801E6B64)("MH_EDU_SKL_CAPACITY_NG", s, p.x, p.y);
         } else if ((fn_80119F24)(cur, g) == 0) {
-            msg3(lbl_80371E1C + 0xcc, s, s->a54);
+            XY p = mk(((Wv*)s->a54)->v3C());
+            (fn_801E6B64)("MH_EDU_SKL_ITEM_NG", s, p.x, p.y);
         } else {
             *(int*)(lbl_803CA870 + 0x18) = cur->a1c;
-            mvRj(s, s->a54, 0x191);
-            (fn_80253EE4)(lbl_80371E1C + 0x40, 0.0f);
+            mvRi(s, s->a54, 0x191);
+            (fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
             (fn_80083B78)(s);
         }
     } else if ((k & 0x2000) && (fn_801A2224)(&lbl_8041EB20) == 0 && cur != NULL) {
-        shb(s, s->a54, cur);
+        XY p = mk(((Wv*)s->a54)->v3C());
+        (fn_801A1AC4)(&lbl_8041EB20, s, (int)(fn_8011A0A8)(cur), p.x, p.y);
+        lbl_8041EB20.fl |= 2;
     } else if ((k & 0x2800) && (fn_801A2224)(&lbl_8041EB20) != 0) {
         (fn_801A1CFC)(&lbl_8041EB20);
     } else if ((k & 0x800) && (fn_801A2224)(&lbl_8041EB20) == 0) {
@@ -1946,7 +1648,7 @@ void fn_80226DF8(S24* s) {
         rel2(s->a54);
         mvRj(s, s->a58, 0x198);
         rel2(s->a58);
-        (fn_80253EE4)(lbl_80371E1C + 0x50, 0.0f);
+        (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
         (fn_80083DC4)(s, 6);
     }
 }
@@ -1957,7 +1659,6 @@ void fn_80226DF8(S24* s) {
 /* ---- fn_80227358 from src/game/rI_801DD7D4/fn_80226C14.cpp */
 namespace tu_f8 {
 #pragma push
-#undef L70
 #undef CHAIN
 #undef FIND
 #undef SL12
@@ -1995,28 +1696,134 @@ void fn_80227358(void* s) {
         m[0x24] = 1;
         (fn_800D5448)(m, s, 0);
     }
-    { Wa* t = (Wa*)(fn_801E5640)(s, 0x80, 0); t->a40 = lbl_80371E1C + 0xdf; }
-    setHelpR(s, lbl_80371E1C + 0xf8);
+    { Wa* t = (Wa*)(fn_801E5640)(s, 0x80, 0); t->a40 = "MESS_EDU_SKL_GET_CONFIRM"; }
+    setHelpR(s, "MESS_COMMON_HELP00");
 }
 }
 #pragma pop
 } /* namespace tu_f8 */
 
 /* ---- fn_80227528 from src/game/rI_801DD7D4/fn_80225DB4.cpp */
-namespace tu_f4 {
+namespace tu_f9 {
 #pragma push
 #undef SL12
+#pragma auto_inline off
+extern "C" {
+void* fn_801E5640(void*, int, int);
+}
+extern "C" {
+void fn_801E5734(void*, void*);
+}
+extern "C" {
+void fn_801E518C(void*, void*, int, f32);
+}
+extern "C" {
+void fn_801E4D1C(void*, void*, int);
+}
+extern "C" {
+void fn_801E495C(void*, void*, void*, int);
+}
+extern "C" {
+f32 fn_801E33B4(void*);
+}
+extern "C" {
+f32 fn_801E3468(void*);
+}
+extern "C" {
+void fn_801EA538(void*, void*);
+}
+extern "C" {
+void fn_80083B78(void*);
+}
+extern "C" {
+void fn_80083DC4(void*, int);
+}
+extern "C" {
+void* fn_8010B22C(int);
+}
+extern "C" {
+int fn_8011B8A4(void*);
+}
+extern "C" {
+void* fn_8014C2AC(void*);
+}
+extern "C" {
+extern u8 lbl_803CA870[0x130];
+}
+extern "C" {
+extern u8 lbl_8038FB98[];
+}
+extern "C" {
+void fn_80232864(void* p, void* arg);
+}
+extern "C" {
+struct XY { s16 x, y; };
+}
+extern "C" {
+class MV { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
+    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(void*); };
+}
+extern "C" {
+struct Wy { void* vt; int rc; s16 id; s16 x, y; u8 pe[0x22]; f32 a30, a34; u8 p38[4]; Wy* parent; const char* a40; u8 p44[8]; u8 a4c, a4d, a4e, p4f; u8 a50, a51; u8 p52[2]; void* a54; u8 p58[8]; u8 a60; u8 p61[7]; u8 a68; u8 p69[0x13]; void* a7c; int a80; };
+}
+extern "C" {
+static inline void mv(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E459C)(s, w, &p, f); }
+}
+extern "C" {
+static inline void mv3(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E495C)(s, w, &p, f); }
+}
+extern "C" {
+struct HH { u8 p[0x64]; const char* a64; };
+}
+extern "C" {
+static inline void setHelpR(void* s, const char* const& str) { HH* h = (HH*)(fn_801E5640)(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
+}
+extern "C" {
 #undef CHAIN
 #define CHAIN(o, fld, fn, v0, v1, v2, v3) { \
     Wy* p; Wy* q; Wy* r; Wy* t; \
     v0 = (o)->fld; p = (o)->parent; \
     if (p) { v1 = p->fld; q = p->parent; if (q) { v2 = q->fld; r = q->parent; if (r) { v3 = r->fld; t = r->parent; if (t) { v3 *= fn(t); } v2 *= v3; } v1 *= v2; } v0 *= v1; } \
 }
+}
+extern "C" {
 #undef FIND
 #define FIND(v, id_, fld) v = (Wy*)(fn_801E5640)(s, id_, 0); if (v == NULL) { v = s->fld; (fn_801E5448)(s, v); }
-#undef L70
-#define L70(s) (*(LI3**)((u8*)(s) + 0x70))
-#pragma auto_inline off
+}
+extern "C" {
+struct WU { WF w; f32 a40; void* a44; void* a48; };
+}
+extern "C" {
+static inline WU* newU(void) {
+    WU* o = (WU*)(fn_80079150)(0x4c);
+    if (o != NULL) {
+        wfInit(&o->w, 0x191, 0x45, 0x297, 0x13b, 0x106, 0xf6, 0x1b8, 0x10);
+        o->w.vt = lbl_8038FB98;
+        o->a40 = -1.0f;
+        o->a44 = 0;
+        o->a48 = 0;
+        ((VO0N*)o)->v2C();
+    }
+    return o;
+}
+}
+extern "C" {
+static inline void newUnit(void* s, void* u) {
+    WU* o = newU();
+    o->w.id = 0x86;
+    o->w.a28 = 8;
+    {
+        void* g = *(void**)lbl_803CA870;
+        f32 f;
+        o->a44 = g;
+        f = g != NULL ? (f32)(fn_8011B8A4)((u8*)g + 0x12c) : -1.0f;
+        o->a40 = f;
+    }
+    o->a48 = u;
+    (fn_801E5448)(s, o);
+    mv(s, (Wy*)o, 0x13d, o->w.y0, 1);
+}
+}
 extern "C" {
 void fn_80227528(void* s) {
     u8* g = lbl_803CA870;
@@ -2037,14 +1844,13 @@ void fn_80227528(void* s) {
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f9 */
 
 /* ---- fn_8022776C from src/game/rI_801DD7D4/fn_8022776C.cpp */
-namespace tu_f9 {
+namespace tu_f10 {
 #pragma push
 #undef CHAIN
 #undef FIND
-#undef L70
 #pragma auto_inline off
 extern "C" {
 void* fn_801E5640(void*, int, int);
@@ -2089,9 +1895,6 @@ extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
-extern int lbl_804CAA70;
-}
-extern "C" {
 extern u8* lbl_804CB810;
 }
 extern "C" {
@@ -2111,6 +1914,10 @@ static inline Un* unitAt(u8 id) { if (id != 0) return (Un*)(lbl_804CB810 + (id -
 }
 extern "C" {
 static inline void mk(u8* buf, u8* t) { for (u8* q = t; *q != 0xff; q++) buf[*q] = 1; }
+}
+extern "C" {
+/* std::fill_n: the value is a reference, so the compiler makes an object of the 0 the call passes (lbl_804CAA70, .sdata). */
+static inline void fillN(u8* p, int n, const int& v) { memset(p, (u8)v, n); }
 }
 extern "C" {
 static inline void useK(int k) { (fn_801053DC)((fn_801059B0)(), k); }
@@ -2146,7 +1953,7 @@ void fn_8022776C(S* s) {
     }
     {
         u8 t[3] = {0, 5, 0xff};
-        memset(buf, (u8)lbl_804CAA70, 0xb);
+        fillN(buf, 0xb, 0);
         u8 kk; q = t; while ((kk = *q) != 0xff) { buf[kk] = 1; q++; }
     }
     for (i = 1; i <= 0xfe; i++) {
@@ -2159,10 +1966,10 @@ void fn_8022776C(S* s) {
 }
 }
 #pragma pop
-} /* namespace tu_f9 */
+} /* namespace tu_f10 */
 
 /* ---- fn_80227950 from src/game/rI_801DD7D4/fn_802289EC.cpp */
-namespace tu_f10 {
+namespace tu_f11 {
 #pragma push
 extern "C" {
 void* memset(void*, int, u32);
@@ -2325,10 +2132,10 @@ void fn_80227950(PQ* o) {
 }
 }
 #pragma pop
-} /* namespace tu_f10 */
+} /* namespace tu_f11 */
 
 /* ---- fn_80227B2C from src/game/rI_801DD7D4/fn_80225DB4.cpp */
-namespace tu_f4 {
+namespace tu_f9 {
 #pragma push
 #undef REL
 #undef CHAIN
@@ -2339,9 +2146,118 @@ namespace tu_f4 {
 }
 #undef FIND
 #define FIND(v, id_, fld) v = (Wy*)(fn_801E5640)(s, id_, 0); if (v == NULL) { v = s->fld; (fn_801E5448)(s, v); }
-#undef L70
-#define L70(s) (*(LI3**)((u8*)(s) + 0x70))
 #pragma auto_inline off
+extern "C" {
+void fn_801E41E4(void*, void*, void*, int);
+}
+extern "C" {
+static inline void mv2(void* s, Wy* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; (fn_801E41E4)(s, w, &p, f); }
+}
+extern "C" {
+s16 fn_802225E8(void*, int);
+}
+extern "C" {
+void** fn_8022291C(void*);
+}
+extern "C" {
+extern u8 lbl_8038FBD0[];
+}
+extern "C" {
+struct WQ { WF w; void* a40; };
+}
+extern "C" {
+struct S5 { u8 p[0x48]; Wy* a48; u8 p4c[0xc]; Wy* a58; };
+}
+extern "C" {
+static inline WQ* newQ(void) {
+    WQ* o = (WQ*)(fn_80079150)(0x4c);
+    if (o != NULL) {
+        wfInit(&o->w, 0x191, 0x45, 0x297, 0x10b, 0x106, 0xc6, 0x1cc, 0x10);
+        o->w.vt = lbl_8038FBD0;
+        o->a40 = 0;
+        ((VO0N*)o)->v2C();
+    }
+    return o;
+}
+}
+extern "C" {
+struct LS { u8 p[0x4c]; u8 a4c; u8 p4d[3]; s16 a50; };
+}
+extern "C" {
+/* clampPos: pool-order helper, not needed in the TU */
+}
+extern "C" {
+void fn_801E4F50(void*, void*, int);
+}
+extern "C" {
+void fn_801E5954(void*);
+}
+extern "C" {
+void fn_80253EE4(const char*, f32);
+}
+extern "C" {
+extern VO0N* lbl_804CB5B8;
+}
+extern "C" {
+extern u8 lbl_803CAB38[];
+}
+extern "C" {
+int fn_80060754(void*);
+}
+extern "C" {
+int* fn_801059B0(void);
+}
+extern "C" {
+int fn_80105158(int*);
+}
+extern "C" {
+void fn_801E6C44(void*, void*, int);
+}
+extern "C" {
+void fn_801E6D50(void*, void*);
+}
+extern "C" {
+void fn_800451D4(void*, void*);
+}
+extern "C" {
+void fn_801E6B64(const char*, void*, f32, f32);
+}
+extern "C" {
+int fn_801204E8(void*);
+}
+extern "C" {
+f32 fn_8021DA10(void*, int);
+}
+extern "C" {
+f32 fn_80062850(void*);
+}
+extern "C" {
+void* fn_8011A158(void*);
+}
+extern "C" {
+extern u8 lbl_8038FB60[];
+}
+extern "C" {
+struct WQ2 { WF w; void* a40; };
+}
+extern "C" {
+/* newQ2: pool-order helper, not needed in the TU */
+}
+extern "C" {
+static inline WQ2* newV(void) {
+    WQ2* o = (WQ2*)(fn_80079150)(0x44);
+    if (o != NULL) {
+        wfInit(&o->w, 0x198, 0x13c, 0x28e, 0x19c, 0xf6, 0x60, 0x1e0, 0x10);
+        o->w.vt = lbl_8038FB60;
+        o->a40 = 0;
+        ((VO0N*)o)->v2C();
+    }
+    return o;
+}
+}
+extern "C" {
+struct S12 { u8 p[0x58]; WQ2* a58; };
+}
 extern "C" {
 void fn_80227B2C(S12* s) {
     void* cur;
@@ -2370,14 +2286,13 @@ void fn_80227B2C(S12* s) {
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f9 */
 
 /* ---- fn_80227DFC from src/game/rI_801DD7D4/fn_80227DFC.cpp */
-namespace tu_f11 {
+namespace tu_f12 {
 #pragma push
 #undef CHAIN
 #undef FIND
-#undef L70
 extern "C" {
 /* fn_80227DFC (0x31C): brings up the item page of the trade/convoy style window: deactivates the item list (0x82),
  * moves its cursor to the nearest valid slot, shows the item detail panel (0x87, 0x4C bytes, vtable lbl_8038FBD0;
@@ -2399,9 +2314,6 @@ void fn_801E5734(void*, void*);
 }
 extern "C" {
 void fn_801E41E4(void*, void*, void*, int);
-}
-extern "C" {
-extern char lbl_80371E1C[];
 }
 extern "C" {
 extern u8 lbl_8038FBD0[];
@@ -2513,17 +2425,16 @@ void fn_80227DFC(Win* s) {
     }
     {
         Caption* t = (Caption*)(fn_801E5640)(s, 0x80, 0);
-        const char* text = lbl_80371E1C;
-        t->text = text + 0x8a;
+        t->text = "MESS_EDU_SKL_SELECTSKILL";
         (fn_801E5734)(s, list);
-        SetHelp(s, text + 0x76);
+        SetHelp(s, "MESS_EDU_SKL_HELP01");
     }
 }
 }
 #pragma pop
-} /* namespace tu_f11 */
+} /* namespace tu_f12 */
 
-/* ---- fn_80228118 from src/game/rI_801DD7D4/fn_80225DB4.cpp */
+/* ---- fn_80228118 from src/game/rI_801DD7D4/fn_8022609C.cpp */
 namespace tu_f4 {
 #pragma push
 #undef CHAIN
@@ -2534,25 +2445,36 @@ namespace tu_f4 {
 }
 #undef FIND
 #define FIND(v, id_, fld) v = (Wy*)(fn_801E5640)(s, id_, 0); if (v == NULL) { v = s->fld; (fn_801E5448)(s, v); }
-#undef L70
-#define L70(s) (*(LI3**)((u8*)(s) + 0x70))
 #pragma auto_inline off
+extern "C" {
+static inline void* curOf(void* a) { void* r; if ((fn_8022291C)(a) != NULL) { r = *(fn_8022291C)(a); } else { r = NULL; } return r; }
+}
+extern "C" {
+static inline BOOL canUse(void) {
+    if ((fn_80060754)(lbl_803CAB38) != 0 && (fn_80105194)((fn_801059B0)()) >= 0) return 1;
+    return ((u32)(fn_80129A8C)(*(void**)lbl_803CA870) >> 31) ^ 1;
+}
+}
+extern "C" {
+struct S14 { u8 p[0x58]; C0* a58; };
+}
 extern "C" {
 void fn_80228118(S14* s) {
     void* a;
     Wy* w;
-    It2* cur;
+    Skill* cur;
     int k;
     a = (fn_801E5640)(s, 0x82, 0);
     w = (Wy*)(fn_801E5640)(s, 0x87, 0);
-    ((LS*)a)->a4c = 1;
-    cur = (It2*)curOf(a);
+    ((Wy*)a)->a4c = 1;
+    cur = (Skill*)curOf(a);
     (fn_801E5954)(s);
     if (cur != curOf(a)) {
-        cur = (It2*)curOf(a);
+        cur = (Skill*)curOf(a);
         if ((fn_801A2224)(&lbl_8041EB20) != 0) {
             if (cur != NULL) {
-                sh1(a, cur);
+                XY p = mk(((Wv*)a)->v30());
+                (fn_801A1DCC)(&lbl_8041EB20, (int)(fn_8011A0A8)(cur), p.x, p.y);
             } else {
                 (fn_801A1CFC)(&lbl_8041EB20);
             }
@@ -2564,16 +2486,20 @@ void fn_80228118(S14* s) {
     k = lbl_804CB5B8->v48();
     if ((k & 0x400) && cur != NULL && (fn_801A2224)(&lbl_8041EB20) == 0) {
         if (cur->a20 == 0) {
-            msgAt2(lbl_80371E1C + 0x10b, s, a);
+            XY p = mk(((Wv*)a)->v30());
+            (fn_801E6B64)("MH_EDU_SKL_FIXED_NG", s, p.x, p.y);
         } else if ((fn_8011A158)(cur) != NULL && !canUse()) {
-            msgAt2(lbl_80371E1C + 0x11f, s, a);
+            XY p = mk(((Wv*)a)->v30());
+            (fn_801E6B64)("MH_EDU_SKL_ITEMCAP_NG", s, p.x, p.y);
         } else {
             *(int*)(lbl_803CA870 + 0x18) = cur->a1c;
-            (fn_80253EE4)(lbl_80371E1C + 0x40, 0.0f);
+            (fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
             (fn_80083B78)(s);
         }
     } else if ((k & 0x2000) && (fn_801A2224)(&lbl_8041EB20) == 0 && cur != NULL) {
-        sh2(s, a, cur);
+        XY p = mk(((Wv*)a)->v30());
+        (fn_801A1AC4)(&lbl_8041EB20, s, (int)(fn_8011A0A8)(cur), p.x, p.y);
+        lbl_8041EB20.fl |= 2;
     } else if ((k & 0x2800) && (fn_801A2224)(&lbl_8041EB20) != 0) {
         (fn_801A1CFC)(&lbl_8041EB20);
     } else if ((k & 0x800) && (fn_801A2224)(&lbl_8041EB20) == 0) {
@@ -2582,11 +2508,11 @@ void fn_80228118(S14* s) {
         {
             C0* p = s->a58;
             if (p) {
-                if (--p->rc == 0 && p) ((LI*)p)->v08(1);
+                if (--p->rc == 0 && p) ((Wv*)p)->v08(1);
                 s->a58 = 0;
             }
         }
-        (fn_80253EE4)(lbl_80371E1C + 0x50, 0.0f);
+        (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
         (fn_80083DC4)(s, 6);
     }
 }
@@ -2594,38 +2520,51 @@ void fn_80228118(S14* s) {
 #pragma pop
 } /* namespace tu_f4 */
 
-/* ---- fn_8022860C from src/game/rI_801DD7D4/fn_80226BF0.cpp */
-namespace tu_f7 {
+/* ---- fn_8022860C from src/game/rI_801DD7D4/fn_8022860C.cpp */
+namespace tu_f13 {
 #pragma push
 #undef CHAIN
 #undef FIND
-#undef L70
+extern "C" {
+/* fn_8022860C (0x98): page of the "assign skill" screen (script lbl_8038FF24, label 0xF): asks whether to drop the skill
+ * picked from the unit's list and sets the caption (0x80) and the help bar (-0x1000). The answer is read by fn_802286A4.
+ * Exact; names and fields are guesses. */
+}
 #pragma auto_inline off
 extern "C" {
-struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
+void* fn_801E5640(void*, int, int);
 }
 extern "C" {
-static inline void setHelp(void* s, const char* const& str) { Wi* h = (Wi*)(fn_801E5640)(s, -0x1000, 0); if (h != 0 ) h->a64 = str; }
+/* child widget by id */
+void* fn_801E041C(const char*, const char*);
 }
 extern "C" {
-extern char lbl_80371E1C[];
+/* yes/no menu */
+void* fn_800D5448(void*, void*, int);
+}
+extern "C" {
+/* opens a menu */
+struct Text { u8 p[0x40]; const char* caption; u8 p44[0x20]; const char* help; };
+}
+extern "C" {
+static inline void setHelp(void* s, const char* const& str) { Text* h = (Text*)(fn_801E5640)(s, -0x1000, 0); if (h != NULL) h->help = str; }
 }
 extern "C" {
 void fn_8022860C(void* s) {
-u8* m = (u8*)(fn_801E041C)(0, 0);
-*(s16*)(m + 8) = 0x180;
-*(s16*)(m + 0xa) = 0x1b;
-m[0x24] = 1;
-(fn_800D5448)(m, s, 0);
-{ Wi* t = (Wi*)(fn_801E5640)(s, 0x80, 0); t->a40 = lbl_80371E1C + 0x135; }
-setHelp(s, lbl_80371E1C + 0xf8);
+    u8* m = (u8*)(fn_801E041C)(0, 0);
+    *(s16*)(m + 8) = 0x180;
+    *(s16*)(m + 0xa) = 0x1b;
+    m[0x24] = 1;
+    (fn_800D5448)(m, s, 0);
+    { Text* t = (Text*)(fn_801E5640)(s, 0x80, 0); t->caption = "MESS_EDU_SKL_DROP_CONFIRM"; }
+    setHelp(s, "MESS_COMMON_HELP00");
 }
 }
 #pragma pop
-} /* namespace tu_f7 */
+} /* namespace tu_f13 */
 
 /* ---- fn_802286A4 from src/game/rI_801DD7D4/fn_802286A4.cpp */
-namespace tu_f12 {
+namespace tu_f14 {
 #pragma push
 extern "C" {
 /* fn_802286A4 (0x25C): answer to the yes/no question of the item page (sibling of fn_80227528). On "yes" (0x81) it
@@ -2739,10 +2678,10 @@ extern "C" void fn_802286A4(void* s) {
     }
 }
 #pragma pop
-} /* namespace tu_f12 */
+} /* namespace tu_f14 */
 
 /* ---- fn_80228900 from src/game/rI_801DD7D4/fn_80228900.cpp */
-namespace tu_f13 {
+namespace tu_f15 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
@@ -2812,10 +2751,10 @@ void fn_80228900(S* s) {
 }
 }
 #pragma pop
-} /* namespace tu_f13 */
+} /* namespace tu_f15 */
 
 /* ---- fn_802289EC from src/game/rI_801DD7D4/fn_802289EC.cpp */
-namespace tu_f10 {
+namespace tu_f11 {
 #pragma push
 #undef REL
 #define REL(fld) { RObj* r = (RObj*)o->fld; if (r) { if (--r->rc == 0 && r) r->destroy(1); o->fld = 0; } }
@@ -2864,13 +2803,16 @@ void fn_802289EC(PQ* o) {
 }
 }
 #pragma pop
-} /* namespace tu_f10 */
+} /* namespace tu_f11 */
 
 /* ---- fn_80228BB8 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
 namespace tu_f7 {
 #pragma push
 #undef REL
 #pragma auto_inline off
+extern "C" {
+struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
+}
 extern "C" {
 struct Sc3 { u8 p[0x40]; u8 a40; };
 }
@@ -2919,7 +2861,7 @@ return o;
 } /* namespace tu_f7 */
 
 /* ---- fn_80228DC4 from src/game/rI_801DD7D4/fn_80228DC4.cpp */
-namespace tu_f14 {
+namespace tu_f16 {
 #pragma push
 #pragma auto_inline off
 #pragma use_lmw_stmw on
@@ -3108,10 +3050,10 @@ int fn_80228DC4(void* a, P30* b, P39* c) {
 }
 }
 #pragma pop
-} /* namespace tu_f14 */
+} /* namespace tu_f16 */
 
 /* ---- fn_80228E5C from src/game/rI_801DD7D4/fn_80204348.cpp */
-namespace tu_f15 {
+namespace tu_f17 {
 #pragma push
 #undef SL12
 #undef animY
@@ -3159,7 +3101,7 @@ int fn_80228E5C(void) {
 }
 }
 #pragma pop
-} /* namespace tu_f15 */
+} /* namespace tu_f17 */
 
 /* ---- fn_80228F74 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
 namespace tu_f7 {
@@ -3188,7 +3130,7 @@ void* fn_80228F80(void) { return (fn_800D0864)(lbl_803901FC); }
 } /* namespace tu_f7 */
 
 /* ---- fn_80228F8C from src/game/rI_801DD7D4/fn_80228DC4.cpp */
-namespace tu_f14 {
+namespace tu_f16 {
 #pragma push
 #undef SL12
 #define SL12 virtual int s08(); virtual int s0C(); virtual int s10(); virtual int s14(); virtual int s18(); virtual int s1C(); virtual int s20(); virtual int s24(); virtual int s28(); virtual int s2C(); virtual int s30(); virtual int s34();
@@ -3224,10 +3166,10 @@ int fn_80228F8C(E4* e, P30* b, P39* c) {
 }
 }
 #pragma pop
-} /* namespace tu_f14 */
+} /* namespace tu_f16 */
 
 /* ---- fn_8022906C from src/game/rI_801DD7D4/fn_80204348.cpp */
-namespace tu_f15 {
+namespace tu_f17 {
 #pragma push
 #undef SL12
 #undef animY
@@ -3288,7 +3230,7 @@ int fn_8022906C(X4* o) {
 }
 }
 #pragma pop
-} /* namespace tu_f15 */
+} /* namespace tu_f17 */
 
 /* ---- fn_80229190 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
 namespace tu_f7 {

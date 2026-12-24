@@ -10,8 +10,10 @@
  *   src/game/rN_8025EEF0/fn_80289214.cpp
  *   src/game/rN_8025EEF0/fn_8028A070.cpp
  */
+#define StaffRollStrPool StaffRollStrPool__tu_fn_802889D8
 #pragma force_active off
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/staffroll.h"
 #include "game/rN_8025EEF0/prim2d.h"
 #pragma force_active on
 
@@ -22,92 +24,6 @@ extern "C" {
 /* Conversation room, and assorted small procs in the back half of the region. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
 extern "C" {
 extern char lbl_804CAB10[8];
 }
@@ -316,7 +232,7 @@ void fn_802889D8(void) {
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
 }
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
@@ -342,46 +258,10 @@ extern "C" {
 extern char lbl_803738BC[];
 }
 extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
 extern const char* lbl_80392C58[][2];
 }
 extern "C" {
 extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
 }
 extern "C" {
 void fn_80283B5C(void* p);
@@ -405,28 +285,10 @@ extern "C" {
 /* Staff roll: setup */
 }
 extern "C" {
-extern char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern char lbl_80392E98[];
-}
-extern "C" {
-extern char lbl_80392EBC[];
-}
-extern "C" {
-extern char lbl_80392EA4[];
-}
-extern "C" {
-extern char lbl_80373ECC[];
-}
-extern "C" {
 void* fn_8001D3B4(const char* s);
 }
 extern "C" {
 u8* fn_8024BCA0(void);
-}
-extern "C" {
-u8* fn_8012CE54(const char* s);
 }
 extern "C" {
 const char* fn_800D0DBC(const char* s);
@@ -465,15 +327,83 @@ struct Roll {
 };
 }
 extern "C" {
-static inline BOOL hasNl(const char* s) {
-    int i;
-    for (i = 0; s[i] != 0; i++) {
-        if (s[i] == '\n') {
-            return 1;
-        }
-    }
-    return 0;
+void fn_802889D8(void);
 }
+extern "C" {
+void fn_80288A2C(void* p);
+}
+extern "C" {
+void fn_80288A98(Roll* r);
+}
+extern "C" {
+void fn_80288DE8(void* p);
+}
+extern "C" {
+void fn_80288E90(void* p);
+}
+extern "C" {
+void fn_8028905C(void* p);
+}
+extern "C" {
+void fn_80289214(void* p);
+}
+extern "C" {
+void fn_8028A070(void* p);
+}
+extern "C" {
+void fn_8028A3F8(void* p);
+}
+extern "C" {
+void fn_8028A45C(void* p);
+}
+extern "C" {
+void fn_80068C58(void);
+}
+extern "C" {
+/* volume of sound channel 2 down: the map is hidden */
+void fn_80068C08(void);
+}
+extern "C" {
+/* and up again */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+/* The archives of the staff roll by language (save data +0x1BC8); [1] = widescreen */
+const char* lbl_80392DC8[7][2] = {
+    {"window/staffroll.cms", "window/staffroll_w_en.cms"},
+    {"window/staffroll_en.cms", "window/staffroll_w_en.cms"},
+    {"window/staffroll_de.cms", "window/staffroll_w_de.cms"},
+    {"window/staffroll_fr.cms", "window/staffroll_w_fr.cms"},
+    {"window/staffroll_es.cms", "window/staffroll_w_es.cms"},
+    {"window/staffroll_it.cms", "window/staffroll_w_it.cms"},
+    {"window/staffroll_en.cms", "window/staffroll_w_en.cms"},
+};
+}
+extern "C" {
+/* The script of the process (fn_8028A4C0 starts it): load the archive and wait for it, set up, show the title and the roll
+   (start pressed: on to label 1), then the copyright lines, fade out. The commands: 0x2003 name, 0x200F call, 0x2004
+   callback at the end, 0x100A wait a frame, 0x1001 label, 0x201A call every frame until fn_80083B78, 0x2005 callback of
+   every frame (the drawing), 0x1104 wait for the fade, 0x2102 fade in (2) or out (3) in the given time (ms). */
+void* lbl_80392E00[38] = {
+    (void*)0x2003, (void*)"StaffRollProc", (void*)0x200F, (void*)fn_80068C58, (void*)0x2004, (void*)fn_80288DE8,
+    (void*)0x100A, (void*)0x1001, (void*)0x200F, (void*)fn_802889D8, (void*)0x201A, (void*)fn_80288A2C,
+    (void*)0x200F, (void*)fn_80288A98, (void*)0x2005, (void*)fn_80289214, (void*)0x1104, (void*)0x22102, 0, (void*)0x1104,
+    (void*)0x201A, (void*)fn_8028A45C, (void*)0x201A, (void*)fn_80288E90, (void*)0x201A, (void*)fn_8028A070,
+    (void*)0x201A, (void*)fn_8028A3F8,
+    (void*)0x11001, (void*)0x201A, (void*)fn_8028905C,
+    (void*)0x21001, (void*)0x32102, (void*)0x7D0, (void*)0x1104, (void*)0x200F, (void*)fn_80068C08, 0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void fn_80288A98(Roll* r) {
@@ -492,12 +422,7 @@ void fn_80288A98(Roll* r) {
             r->m38 = 0;
         }
         if (sv[0x34] >= 2) {
-            u8* u = (fn_8012CE54)(lbl_80392E98);
-            BOOL b = 0;
-            if (u != 0 && (*(u8**)(u + 0xF4))[8] != 6) {
-                b = 1;
-            }
-            if (b) {
+            if (staffRollErlanAlive()) {
                 r->m30 = 1;
                 if ((s8)(fn_8024BC94)()[0x1BC8] == 0) {
                     r->m58 = -20;
@@ -511,36 +436,35 @@ void fn_80288A98(Roll* r) {
     }
 done:
     {
-        r->m84 = (fn_80075D78)((fn_800D0DBC)(lbl_80373ECC));
-        r->m88 = (fn_80075D78)(lbl_80373ECC + 0x9);
+        r->m84 = (fn_80075D78)((fn_800D0DBC)("ending.m"));
+        r->m88 = (fn_80075D78)("StaffRollData.bin");
         if (r->m30 == 0) {
-            r->m98 = (fn_8029191C)((fn_800D0864)(lbl_80373ECC + 0x1B));
-            r->m3C = *(fn_80077064)(lbl_80373ECC + 0x2F);
-            r->m40 = *(fn_80077064)(lbl_80373ECC + 0x45);
-            r->m44 = *(fn_80077064)(lbl_80373ECC + 0x5B);
-            r->m48 = *(fn_80077064)(lbl_80373ECC + 0x74);
-            r->m4C = *(fn_80077064)(lbl_80373ECC + 0x90);
-            r->m50 = *(fn_80077064)(lbl_80373ECC + 0xAB);
+            r->m98 = (fn_8029191C)((fn_800D0864)("MED_STAFFROLL_LINES"));
+            r->m3C = *(fn_80077064)("LBL_STAFFROLL_SOUND1A");
+            r->m40 = *(fn_80077064)("LBL_STAFFROLL_SOUND1B");
+            r->m44 = *(fn_80077064)("LBL_STAFFROLL_SND_BEGIN1");
+            r->m48 = *(fn_80077064)("LBL_STAFFROLL_SNDOUT_BEGIN1");
+            r->m4C = *(fn_80077064)("LBL_STAFFROLL_SNDOUT_TIME1");
+            r->m50 = *(fn_80077064)("LBL_STAFFROLL_SNDNEXT1");
         } else {
-            r->m98 = (fn_8029191C)((fn_800D0864)(lbl_80373ECC + 0x1B));
-            r->m3C = *(fn_80077064)(lbl_80373ECC + 0xC2);
-            r->m40 = *(fn_80077064)(lbl_80373ECC + 0xD8);
-            r->m44 = *(fn_80077064)(lbl_80373ECC + 0xEE);
-            r->m48 = *(fn_80077064)(lbl_80373ECC + 0x107);
-            r->m4C = *(fn_80077064)(lbl_80373ECC + 0x123);
-            r->m50 = *(fn_80077064)(lbl_80373ECC + 0x13E);
+            r->m98 = (fn_8029191C)((fn_800D0864)("MED_STAFFROLL_LINES"));
+            r->m3C = *(fn_80077064)("LBL_STAFFROLL_SOUND2A");
+            r->m40 = *(fn_80077064)("LBL_STAFFROLL_SOUND2B");
+            r->m44 = *(fn_80077064)("LBL_STAFFROLL_SND_BEGIN2");
+            r->m48 = *(fn_80077064)("LBL_STAFFROLL_SNDOUT_BEGIN2");
+            r->m4C = *(fn_80077064)("LBL_STAFFROLL_SNDOUT_TIME2");
+            r->m50 = *(fn_80077064)("LBL_STAFFROLL_SNDNEXT2");
         }
         r->m3A = 0;
-        r->m64 = *(f32*)(fn_80077064)(lbl_80373ECC + 0x155);
-        r->m60 = *(fn_80077064)(lbl_80373ECC + 0x16F);
-        r->m68 = *(fn_80077064)(lbl_80373ECC + 0x18E);
-        r->m9C = (fn_80077064)(lbl_80373ECC + 0x1AB);
+        r->m64 = *(f32*)(fn_80077064)("LBL_STAFFROLL_SCROLLSPEED");
+        r->m60 = *(fn_80077064)("LBL_STAFFROLL_SCROLLWAIT_BEGIN");
+        r->m68 = *(fn_80077064)("LBL_STAFFROLL_SCROLLWAIT_END");
+        r->m9C = (fn_80077064)("LBL_STAFFROLL_LYRIC");
     }
     {
         total = (s64)((f32)(r->m98 * 0x20 + 0x1C0) / r->m64);
         for (i = 0; i < r->m98; i++) {
-            (fn_80290DDC)(lbl_80392EBC, lbl_80392EA4, i);
-            if (hasNl((fn_800D0864)(lbl_80392EBC))) {
+            if (staffRollTwoLines(i)) {
                 total = (s64)((f32)total + 10.0f / r->m64);
             }
         }
@@ -730,11 +654,9 @@ void fn_8028905C(Roll* r) {
 namespace tu_f4 {
 #pragma push
 extern "C" {
-/* m33 place: the strings are reached as lbl_80373ECC + off (the pool lives in .rodata outside this unit; its first
-   0x1BF bytes are fn_80288A98's), not as pooled literals with a StringPool dummy: the TU drops the dummy, so the literal
-   pool started at offset 0 and the first reference lost its `addi r3,r3,0x1bf`. Colouring is unchanged (still exact).
-   k0/k1/k2 are `__declspec(section ".sdata2")` (they are lbl_804D0B20 in .sdata2; plain statics went to .sdata, which
-   the unit has no range for); `static const` instead changes the scheduling (27 wrong references). */
+/* The strings are literals; staffroll.h puts the pool of the file in its order (its first 0x1BF bytes are
+   fn_80288A98's). The two texts that are written over, one here and one in staffRollTwoLines(), are literals in the
+   original too. */
 /* m33: fn_80289214 exact. The last 10 words (COPY1-5 `w` in r19 instead of r21) were a colouring-order problem:
    CW colours values with few neighbours ("low", under about 18 virtual neighbours) after all long-lived ones, in the
    order: inline locals/parameters (shallower inline depth first, then call order, within one inline in REVERSE
@@ -765,22 +687,13 @@ extern "C" {
      does (the draft had two block-scoped zeros and one `li` too many);
    - the second line of a two-line left column is `(s16)(y + 0x14)`, the centred one `(s16)y + 0x14` (the draft had
      the two casts the other way round).
-   k0/k1/k2 hold the bytes of lbl_804D0B20+0/+4/+8 (000000FF, 000000FF, FFFFFFFF).
+   The colours of mk0/mk1/mk2 are the bytes of lbl_804D0B20+0/+4/+8 (000000FF, 000000FF, FFFFFFFF).
    Moved instruction (dd.py -u): one `extsh r5,r0` of the y argument against one `lfs f2` before fn_800CB520. */
 /* Staff roll: draw */
 }
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
 struct C4 { u8 r, g, b, a; };
-extern "C" {
-extern char lbl_80373ECC[];
-}
-extern "C" {
-extern char lbl_80392EBC[];
-}
-extern "C" {
-extern char lbl_80392EA4[];
-}
 extern "C" {
 void fn_800804D4(int r, int g, int b, int a);
 }
@@ -840,25 +753,16 @@ struct Roll {
 };
 }
 extern "C" {
-__declspec(section ".sdata2") static C4 k0 = {0, 0, 0, 0xFF};
-}
-extern "C" {
-__declspec(section ".sdata2") static C4 k1 = {0, 0, 0, 0xFF};
-}
-extern "C" {
-__declspec(section ".sdata2") static C4 k2 = {0xFF, 0xFF, 0xFF, 0xFF};
-}
-extern "C" {
 static inline void grad(C4 a, C4 b, C4 c, C4 d) { (fn_80080940)(&a, &b, &c, &d); }
 }
 extern "C" {
-static inline C4 mk0() { C4 r = k0; return r; }
+static inline C4 mk0() { C4 r = {0, 0, 0, 0xFF}; return r; }
 }
 extern "C" {
-static inline C4 mk1() { C4 r = k1; return r; }
+static inline C4 mk1() { C4 r = {0, 0, 0, 0xFF}; return r; }
 }
 extern "C" {
-static inline C4 mk2() { C4 r = k2; return r; }
+static inline C4 mk2() { C4 r = {0xFF, 0xFF, 0xFF, 0xFF}; return r; }
 }
 extern "C" {
 struct W { u32 v; };
@@ -889,15 +793,6 @@ extern "C" {
     (fn_80080A94)(sc); \
     (fn_80080C24)(s); \
     (fn_80080308)(); }
-}
-extern "C" {
-static inline BOOL hasNL(const char* s) {
-    int k;
-    for (k = 0; s[k] != 0; k++) {
-        if (s[k] == '\n') return 1;
-    }
-    return 0;
-}
 }
 extern "C" {
 static inline int findNL(const char* s) {
@@ -987,9 +882,9 @@ extern "C" {
 }
 extern "C" {
 static inline void row(const char* a, char* q, int i, int y, char* buf, const char*& b, const char*& c, int& n, int& k) {
-    (fn_80290DDC)(q, lbl_80373ECC + 0x1FE, i);
+    (fn_80290DDC)(q, "MED_STAFFROLL_L%03d_C", i);
     b = (fn_800D0864)(q);
-    (fn_80290DDC)(q, lbl_80373ECC + 0x214, i);
+    (fn_80290DDC)(q, "MED_STAFFROLL_L%03d_R", i);
     c = (fn_800D0864)(q);
     if (a != 0) colA(a, buf, y, n, k);
     if (b != 0) colB(b, y);
@@ -1072,7 +967,7 @@ void fn_80289214(Roll* o) {
         (fn_8007E7DC)((u8)o->m7C);
         (fn_8007E174)(0, 0x13);
         (fn_8007E164)();
-        CENTER(lbl_80373ECC + 0x1BF, 1.5f, )
+        CENTER("MED_STAFFROLL_TITLE", 1.5f, )
     }
     if (o->m7E != 0 && o->m30 == 1 && *o->m9C != 999) {
         if ((s8)(fn_8024BC94)()[0x1BC8] == 0) {
@@ -1126,18 +1021,17 @@ void fn_80289214(Roll* o) {
     i = 0;
     y = (int)o->m5C;
     if ((int)o->m98 > 0) {
-        q = (char*)lbl_80373ECC + 0x1D3;
+        q = "MED_STAFFROLL_?000_?";
         for (; i < o->m98; i++) {
             if (i != 0) {
-                (fn_80290DDC)(lbl_80392EBC, lbl_80392EA4, i - 1);
-                if (hasNL((fn_800D0864)(lbl_80392EBC))) {
+                if (staffRollTwoLines(i - 1)) {
                     y = (s16)(y + 0x2A);
                 } else {
                     y = (s16)(y + 0x20);
                 }
             }
             if (vis((s16)y)) {
-                (fn_80290DDC)(q, lbl_80373ECC + 0x1E8, i);
+                (fn_80290DDC)(q, "MED_STAFFROLL_L%03d_L", i);
                 rw_0(q, i, y, buf, b, c, n1, k1);
             }
         }
@@ -1149,11 +1043,11 @@ void fn_80289214(Roll* o) {
         (fn_8007E7DC)((u8)o->m82);
         (fn_8007E174)(0, 0x13);
         (fn_8007E164)();
-        cen5(lbl_80373ECC + 0x22A, -0x48);
-        cen5(lbl_80373ECC + 0x23E, -0x24);
-        cen5(lbl_80373ECC + 0x252, 0);
-        cen5(lbl_80373ECC + 0x266, +0x24);
-        cen5(lbl_80373ECC + 0x27A, +0x48);
+        cen5("MED_STAFFROLL_COPY1", -0x48);
+        cen5("MED_STAFFROLL_COPY2", -0x24);
+        cen5("MED_STAFFROLL_COPY3", 0);
+        cen5("MED_STAFFROLL_COPY4", +0x24);
+        cen5("MED_STAFFROLL_COPY5", +0x48);
     }
 }
 }
@@ -1325,39 +1219,6 @@ void fn_8028A45C(u8* p) {
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" {
-void fn_800A8660(void);
-}
-extern "C" {
-void fn_800BEC84(void* p);
-}
-extern "C" {
-void* fn_800A75E8(int a, int b);
-}
-extern "C" {
-void fn_800B1120(void* p);
-}
-extern "C" {
-void fn_800B1628(void* p, int a);
-}
-extern "C" {
-void fn_800B5344(void* p, int a);
-}
-extern "C" {
-void fn_800B4574(void* p, int a, int b);
-}
-extern "C" {
-void fn_800B54DC(void* p, int a);
-}
-extern "C" {
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-}
-extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
-void fn_8027D948(u8* p);
-}
 extern "C" {
 void fn_8027F728(u8* p);
 }

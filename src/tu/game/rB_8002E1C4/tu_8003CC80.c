@@ -106,7 +106,10 @@ BUnit u[3];
 u8 xde0[0x15ec - 0xde0];
 u32 flags;
 } BattleState;
-/* #line 3 "statefn.h" */	/* stack depth 1 */
+#pragma pool_strings on
+#pragma readonly_strings on
+/* RangeStrPool: pool-order helper, not needed in the TU */
+/* #line 4 "statefn.h" */	/* stack depth 1 */
 typedef struct MapUnit MapUnit;
 typedef struct RangeState {
 MapUnit* unit;
@@ -134,7 +137,32 @@ Sprite* x30;
 } Effect;
 Effect* fn_800E3C04(const char* name, void* p);
 void fn_800E4AD4(Effect* e, f32 v);
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 typedef struct StateObj {
 u32 x0;
 void* desc;
@@ -150,6 +178,20 @@ void* desc;
 int x8;
 Effect* xc;
 } BigStateObj;
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
 extern u8 lbl_StateBaseVt[];
 /* #line 1 "fn_8003CA20.c" */	/* stack depth 0 */
 extern RangeState lbl_803CA870;
@@ -162,31 +204,31 @@ void fn_80039FB4(MapUnit* u);
 void fn_800399B0(MapUnit* u, s8 n);
 extern s8 lbl_804CB198;
 extern StateObj lbl_804CB1A0;
-extern u8 lbl_80379DA0[];
+extern RangeStateVt lbl_80379DA0;
 void fn_8003CA20(void* a);
 extern s8 lbl_804CB1A8;
 extern StateObj lbl_804CB1B0;
 void fn_8003CA88(void* a);
 extern s8 lbl_804CB1B8;
 extern StateObj lbl_804CB1C0;
-extern u8 lbl_80379D6C[];
+extern RangeStateVt lbl_80379D6C;
 void fn_8003CAF0(void* a);
 extern s8 lbl_804CB1C8;
 extern StateObj lbl_804CB1D0;
-extern u8 lbl_80379D38[];
+extern RangeStateVt lbl_80379D38;
 void fn_8003CB54(void* a);
 extern s8 lbl_804CB1D8;
 extern StateObj lbl_804CB1E0;
-extern u8 lbl_80379D04[];
+extern RangeStateVt lbl_80379D04;
 void fn_8003CBB8(void* a);
 extern s8 lbl_804CB1E8;
 extern StateObj lbl_804CB1F0;
-extern u8 lbl_80379CD0[];
+extern RangeStateVt lbl_80379CD0;
 void fn_8003CC1C(void* a);
 extern s8 lbl_804CB1F8;
 extern StateObj lbl_804CB200;
-extern u8 lbl_80379C9C[];
-void fn_8003CC80(void* a) { fn_80039FB4(lbl_803CA870.unit); if (! lbl_804CB1F8) do { ((& lbl_804CB200)->desc = lbl_StateBaseVt, (& lbl_804CB200)->desc = ( lbl_80379C9C)); lbl_804CB1F8 = 1; } while (0); fn_800D042C(& lbl_804CB200, a); }
+extern RangeStateVt lbl_80379C9C;
+void fn_8003CC80(void* a) { fn_80039FB4(lbl_803CA870.unit); if (! lbl_804CB1F8) do { ((& lbl_804CB200)->desc = lbl_StateBaseVt, (& lbl_804CB200)->desc = &( lbl_80379C9C)); lbl_804CB1F8 = 1; } while (0); fn_800D042C(& lbl_804CB200, a); }
 #pragma pop
 
 #pragma force_active off

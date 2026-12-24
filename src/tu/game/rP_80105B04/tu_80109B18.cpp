@@ -23,15 +23,17 @@
  *   src/game/auto/80100000/fn_8010B240.c
  *   src/game/auto/80100000/fn_8010B250.c
  */
+#define fe10_pool_order_80109B18 fe10_pool_order_80109B18__tu_fn_80109B18
 #pragma force_active off
 #include "game/rP_80105B04/rp.h"
+#include "game/rP_80105B04/u_80109B18.h"
 #include "game/auto/m2c_prelude.h"
 #pragma force_active on
 
 /* ---- fn_80109B18 from src/game/rP_80105B04/fn_80109B18.cpp */
 namespace tu_f0 {
 #pragma push
-/* Table start-up: open the bin blocks, relocate headers, run the table loaders. */
+/* Table start-up: open the packages, look the tables up, register their names, run the table loaders. */
 struct RdBase { void* buf; u8 a[8]; u8 own; };
 class RdV : public RdBase {
 public:
@@ -46,9 +48,6 @@ struct RdS {
     void* vt;
     u8 b[4];
 };
-extern "C" {
-extern char lbl_80367F68[];
-}
 extern "C" {
 extern u8 lbl_80380940[];
 }
@@ -87,7 +86,7 @@ extern "C" {
 void fn_8010A958(void);
 }
 extern "C" {
-void fn_801198C8(u8*, u32);
+void fn_801198C8(RelianceData*, int);
 }
 extern "C" {
 void fn_8011D17C(void);
@@ -108,66 +107,6 @@ extern "C" {
 void fn_801221E4(void);
 }
 extern "C" {
-extern void* lbl_804CB780;
-}
-extern "C" {
-extern void* lbl_804CB784;
-}
-extern "C" {
-extern void* lbl_804CB788;
-}
-extern "C" {
-extern void* lbl_804CB78C;
-}
-extern "C" {
-extern u8* lbl_804CB7AC;
-}
-extern "C" {
-extern u32 lbl_804CB7A8;
-}
-extern "C" {
-extern u8* lbl_804CB7B4;
-}
-extern "C" {
-extern u8* lbl_804CB7D8;
-}
-extern "C" {
-extern u8* lbl_804CB7B0;
-}
-extern "C" {
-extern u8* lbl_804CB7BC;
-}
-extern "C" {
-extern int lbl_804CB7B8;
-}
-extern "C" {
-extern void* lbl_804CB7C0;
-}
-extern "C" {
-extern void* lbl_804CB7C4;
-}
-extern "C" {
-extern u8* lbl_804CB7CC;
-}
-extern "C" {
-extern int lbl_804CB7C8;
-}
-extern "C" {
-extern u32 lbl_804CB7D0;
-}
-extern "C" {
-extern void** lbl_804CB7D4;
-}
-extern "C" {
-extern u8* lbl_804CB7E0;
-}
-extern "C" {
-extern u32 lbl_804CB7DC;
-}
-extern "C" {
-extern u8* lbl_804CB7E4;
-}
-extern "C" {
 #undef BE32
 #define BE32(p) ((p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3])
 }
@@ -183,45 +122,45 @@ void fn_80109B18(const char* a, const char* b, const char* c, const char* d) {
     lbl_804CB784 = (fn_80075FB4)(b, 0x20);
     lbl_804CB788 = (fn_80075FB4)(c, 0x20);
     lbl_804CB78C = (fn_80075FB4)(d, 0xA0);
-    (fn_80077064)(lbl_80367F68);
-    e = (u8*)(fn_80077064)(lbl_80367F68 + 0xD);
-    { u8* o = e + 4; u32 v = BE32(e); lbl_804CB7AC = o; lbl_804CB7A8 = v; }
+    (fn_80077064)("DatabaseHead");
+    e = (u8*)(fn_80077064)("SkillData");
+    { u8* o = e + 4; u32 v = BE32(e); lbl_804CB7AC = (SkillData*)o; lbl_804CB7A8 = v; }
     (fn_80109DF8)();
     (fn_8010A2FC)();
     (fn_8010A958)();
-    e = (u8*)(fn_80077064)(lbl_80367F68 + 0x17);
-{ u32 v = BE32(e); lbl_804CB7B4 = e + 4; (fn_801198C8)(lbl_804CB7B4, v); }
-    lbl_804CB7D8 = (u8*)(fn_80077064)(lbl_80367F68 + 0x24) + 4;
-    lbl_804CB7B0 = (u8*)(fn_80077064)(lbl_80367F68 + 0x2F) + 4;
+    e = (u8*)(fn_80077064)("RelianceData");
+    { u32 v = BE32(e); lbl_804CB7B4 = (RelianceData*)(e + 4); (fn_801198C8)(lbl_804CB7B4, v); }
+    lbl_804CB7D8 = (DivineData*)((u8*)(fn_80077064)("DivineData") + 4);
+    lbl_804CB7B0 = (TerrainData*)((u8*)(fn_80077064)("TerrainData") + 4);
     (fn_8011D17C)();
-    e = (u8*)(fn_80077064)(lbl_80367F68 + 0x3B);
+    e = (u8*)(fn_80077064)("FE10AnimHeader");
     p = e + 4;
     i = 0;
-    { u16 v = (e[0] << 8) + e[1]; lbl_804CB7BC = p; lbl_804CB7B8 = v; }
+    { u16 v = (e[0] << 8) + e[1]; lbl_804CB7BC = (AnimData*)p; lbl_804CB7B8 = v; }
     for (; i < lbl_804CB7B8; i++, p += 0x14) {
         (fn_80076D48)(*(u32*)p, p);
     }
-    lbl_804CB7C0 = (fn_80077064)(lbl_80367F68 + 0x4A);
-    lbl_804CB7C4 = (fn_80077064)(lbl_80367F68 + 0x59);
-    e = (u8*)(fn_80077064)(lbl_80367F68 + 0x68);
+    lbl_804CB7C0 = (fn_80077064)("FE10AnimMotion");
+    lbl_804CB7C4 = (fn_80077064)("FE10AnimWeapon");
+    e = (u8*)(fn_80077064)("EffectData");
     q = e + 4;
     i2 = 0;
-    { u32 v = BE32(e); lbl_804CB7CC = q; lbl_804CB7C8 = v; }
+    { u32 v = BE32(e); lbl_804CB7CC = (EffectData*)q; lbl_804CB7C8 = v; }
     for (; i2 < lbl_804CB7C8; i2++, q += 0x18) {
         (fn_80076D48)(*(u32*)(q + 4), q);
     }
-    (fn_8008A48C)(&r, (fn_80077064)(lbl_80367F68 + 0x73));
+    (fn_8008A48C)(&r, (fn_80077064)("ChapterData"));
     lbl_804CB7D0 = (fn_8008A1DC)(&r);
-    lbl_804CB7D4 = AT(r);
+    lbl_804CB7D4 = (ChapterData*)AT(r);
     r.vt = lbl_80380940;
     if (r.own) {
         (fn_80078E24)(r.buf);
         r.buf = 0;
         r.own = 0;
     }
-    e = (u8*)(fn_80077064)(lbl_80367F68 + 0x7F);
-    { u8* o = e + 4; u32 v = BE32(e); lbl_804CB7E0 = o; lbl_804CB7DC = v; }
-    lbl_804CB7E4 = (u8*)(fn_80077064)(lbl_80367F68 + 0x89) + 4;
+    e = (u8*)(fn_80077064)("GroupData");
+    { u8* o = e + 4; u32 v = BE32(e); lbl_804CB7E0 = (GroupData*)o; lbl_804CB7DC = v; }
+    lbl_804CB7E4 = (KiznaData*)((u8*)(fn_80077064)("KiznaData") + 4);
     (fn_80112C84)();
     (fn_80112980)();
     (fn_8011936C)();
@@ -238,24 +177,9 @@ namespace tu_f1 {
 #undef AT
 #undef BE32
 extern "C" {
-/* fn_80109DF8: class/job table loader ("BinData" block, one big-endian record per entry, 0xFC bytes in memory).
+/* fn_80109DF8: loader of the character table (exact).
    Lever: the four words at +0xEC are one `int` loop over a u32[4]; CW unrolls it by two, which leaves the dead
    counter `addi` after the pointer step. A two-iteration loop over pairs puts it before. */
-}
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
-extern "C" {
-extern char lbl_80367F68[];
-}
-extern "C" {
-extern int lbl_804CB798;
-}
-extern "C" {
-extern u8* lbl_804CB79C;
 }
 extern "C" {
 extern void* lbl_804CA4E8;
@@ -323,12 +247,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
-extern int lbl_804CB790;
-}
-extern "C" {
-extern u8* lbl_804CB794;
-}
-extern "C" {
 extern void* lbl_804CA4DC;
 }
 extern "C" {
@@ -359,14 +277,14 @@ void fn_80109DF8() {
     u8 k;
     u32 v;
     {
-        u8* d = (fn_80077064)(lbl_80367F68 + 0x93);
+        u8* d = (fn_80077064)("PersonData");
         n = (d[0] << 24) + (d[1] << 16) + (d[2] << 8) + d[3];
         q = d + 4;
         lbl_804CB790 = n;
-        lbl_804CB794 = (fn_8028BE18)((fn_800791B0)(n * 0xFC + 0x10), (void*)fn_80118D24, 0, 0xFC, n);
+        lbl_804CB794 = (PersonData*)(fn_8028BE18)((fn_800791B0)(n * 0xFC + 0x10), (void*)fn_80118D24, 0, 0xFC, n);
         (fn_8017F44C)(lbl_804CB794, 0, lbl_804CB790 * 0xFC);
     }
-    j = lbl_804CB794;
+    j = (u8*)lbl_804CB794;
     for (i = 0; i < lbl_804CB790; i++) {
         H(j, 0x1C) = i + 1;
         nS = q[0];
@@ -432,21 +350,6 @@ namespace tu_f2 {
 #pragma push
 extern "C" {
 /* fn_8010A2FC: exact (round m35). Levers: `#pragma opt_lifetimes off` (one register per variable for the whole function) with variable reuse the way the original shares registers: `z` holds the record count, then the zero stored at +0x101, then the counter of the last loop (r26); `nA` is also the counter of the second inner loop (r25). The zero stays a real variable through a cast self-copy in the loop (`z = (int)(unsigned)z;`, no code); without it CW propagates the constant and re-hoists it as a temp coloured first (r31). Declaration order nB, q, j, i, k, z, nA = r31..r25. */
-}
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
-extern "C" {
-extern char lbl_80367F68[];
-}
-extern "C" {
-extern int lbl_804CB798;
-}
-extern "C" {
-extern u8* lbl_804CB79C;
 }
 extern "C" {
 extern void* lbl_804CA4E8;
@@ -524,14 +427,14 @@ void fn_8010A2FC() {
     int nA;
 
     {
-        u8* p = (fn_80077064)(lbl_80367F68 + 0x9E);
+        u8* p = (fn_80077064)("JobData");
         z = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
         q = p + 4;
         lbl_804CB798 = z;
-        lbl_804CB79C = (fn_8028BE18)((fn_800791B0)(z * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, z);
+        lbl_804CB79C = (JobData*)(fn_8028BE18)((fn_800791B0)(z * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, z);
         (fn_8017F44C)(lbl_804CB79C, 0, lbl_804CB798 * 0x11C);
     }
-    j = lbl_804CB79C;
+    j = (u8*)lbl_804CB79C;
     for (i = 0, z = 0; i < lbl_804CB798; i++) {
         H(j, 0xEC) = i + 1;
         W(j, 0x00) = Rd(q);
@@ -607,7 +510,7 @@ void fn_8010A2FC() {
         }
     }
     for (z = 0; z < lbl_804CB798; z++) {
-        (fn_801192F0)(lbl_804CB79C + z * 0x11C);
+        (fn_801192F0)(&lbl_804CB79C[z]);
     }
 }
 }
@@ -619,21 +522,6 @@ namespace tu_f3 {
 #pragma push
 extern "C" {
 /* fn_8010A958: exact (round m35). Same recipe as fn_8010A2FC: `#pragma opt_lifetimes off` with variable reuse the way the original shares registers: `z` is the record count, then the zero for the cleared bytes (r25); `nA` is also the counter of the second inner loop (r24); the flag byte lives in the read pointer `s` (r30) while s is dead. The zero stays a real variable through a cast self-copy in the loop (`z = (int)(unsigned)z;`, no code). Declaration order nB, s, q, j, i, k, z, nA = r31..r24. */
-}
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
-extern "C" {
-extern char lbl_80367F68[];
-}
-extern "C" {
-extern int lbl_804CB798;
-}
-extern "C" {
-extern u8* lbl_804CB79C;
 }
 extern "C" {
 extern void* lbl_804CA4E8;
@@ -698,12 +586,6 @@ extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
-extern int lbl_804CB7A0;
-}
-extern "C" {
-extern u8* lbl_804CB7A4;
-}
-extern "C" {
 void fn_8010AECC(void*);
 }
 extern "C" {
@@ -738,14 +620,14 @@ void fn_8010A958() {
 #define FL ((u32)s)
 
     {
-        u8* d = (fn_80077064)(lbl_80367F68 + 0xA6);
+        u8* d = (fn_80077064)("ItemData");
         z = (d[0] << 24) + (d[1] << 16) + (d[2] << 8) + d[3];
         s = d + 4;
         lbl_804CB7A0 = z;
-        lbl_804CB7A4 = (fn_8028BE18)((fn_800791B0)(z * 0x50 + 0x10), (void*)fn_8010AECC, 0, 0x50, z);
+        lbl_804CB7A4 = (ItemData*)(fn_8028BE18)((fn_800791B0)(z * 0x50 + 0x10), (void*)fn_8010AECC, 0, 0x50, z);
         (fn_8017F44C)(lbl_804CB7A4, 0, lbl_804CB7A0 * 0x50);
     }
-    j = lbl_804CB7A4;
+    j = (u8*)lbl_804CB7A4;
     for (i = 0, z = 0; i < lbl_804CB7A0; i++) {
         H(j, 0xE) = i + 1;
         W(j, 0) = Rd(s);
@@ -868,18 +750,12 @@ void fn_8010AECC(s8 *arg0) {
 namespace tu_f5 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7C8;
-}
-extern "C" {
-extern s32 lbl_804CB7CC;
-}
-extern "C" {
-s32
-fn_8010AF20(s32 arg0) {
-    if ((s32) lbl_804CB7C8 < arg0) {
+/* An effect by number. */
+EffectData* fn_8010AF20(s32 no) {
+    if (lbl_804CB7C8 < no) {
         return 0;
     }
-    return lbl_804CB7CC + (arg0 * 0x18);
+    return &lbl_804CB7CC[no];
 }
 }
 #pragma pop
@@ -898,7 +774,7 @@ void fn_8010AF44(void) {
     void* v;
     u32 n;
     u32 i;
-    (fn_8008A48C)(&r, (fn_80077064)(lbl_80367F68 + 0xAF));
+    (fn_8008A48C)(&r, (fn_80077064)("NOBTL_TABLE"));
     n = (fn_8008A1DC)(&r);
     for (i = 0; i < n; i++) {
         v = (fn_80076F54)(*AT(r));
@@ -932,32 +808,6 @@ namespace tu_f6 {
 #pragma push
 #undef AT
 #undef BE32
-/* Item table: lbl_804CB7D4, count lbl_804CB7D0, 0xB4 bytes each. */
-struct ItemRec {
-    char* name;  /* 0 */
-    u8 pad4[0x10];
-    char* a[3];  /* 0x14 */
-    u8 pad20[0x10];
-    char* b[3];  /* 0x30 */
-    u8 pad3C[0x84 - 0x3C];
-    u8 id;       /* 0x84 */
-    u8 pad85[0xB4 - 0x85];
-};
-extern "C" {
-extern int lbl_804CB7D0;
-}
-extern "C" {
-extern ItemRec* lbl_804CB7D4;
-}
-extern "C" {
-extern char lbl_80367F68[];
-}
-extern "C" {
-extern char lbl_803EC2D8[];
-}
-extern "C" {
-extern char lbl_803EC2F8[];
-}
 extern "C" {
 int fn_80291188(const char* a, const char* b);
 }
@@ -965,12 +815,9 @@ extern "C" {
 int fn_802912A4(const char* a, const char* b, int n);
 }
 extern "C" {
-char* strcpy(char* a, const char* b);
-}
-extern "C" {
-ItemRec* fn_8010B094(int id) {
+ChapterData* fn_8010B094(int id) {
     int n = lbl_804CB7D0;
-    ItemRec* p = lbl_804CB7D4;
+    ChapterData* p = lbl_804CB7D4;
     int i;
     for (i = 0; i < n; i++) {
         if (p->id == id) return p;
@@ -986,21 +833,15 @@ ItemRec* fn_8010B094(int id) {
 namespace tu_f7 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7D0;
-}
-extern "C" {
-extern s32 lbl_804CB7D4;
-}
-extern "C" {
-s32
-fn_8010B0CC(s32 arg0) {
-    if (arg0 < 0) {
+/* A chapter by its place in the table. */
+ChapterData* fn_8010B0CC(s32 i) {
+    if (i < 0) {
         return 0;
     }
-    if (arg0 >= (s32) lbl_804CB7D0) {
+    if (i >= lbl_804CB7D0) {
         return 0;
     }
-    return lbl_804CB7D4 + (arg0 * 0xB4);
+    return &lbl_804CB7D4[i];
 }
 }
 #pragma pop
@@ -1010,15 +851,15 @@ fn_8010B0CC(s32 arg0) {
 namespace tu_f6 {
 #pragma push
 extern "C" {
-ItemRec* fn_8010B100(const char* name) {
+ChapterData* fn_8010B100(const char* name) {
     int n;
-    ItemRec* p;
+    ChapterData* p;
     int i;
     i = 0;
     p = lbl_804CB7D4;
     n = lbl_804CB7D0;
     for (; i < n; i++, p++) {
-        if ((fn_80291188)(p->name, name) == 0) return p;
+        if ((fn_80291188)((const char*)p->name, name) == 0) return p;
     }
     return 0;
 }
@@ -1030,21 +871,15 @@ ItemRec* fn_8010B100(const char* name) {
 namespace tu_f8 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7DC;
-}
-extern "C" {
-extern s32 lbl_804CB7E0;
-}
-extern "C" {
-s32
-fn_8010B180(s32 arg0) {
-    if (arg0 < 0) {
+/* A group by number. */
+GroupData* fn_8010B180(s32 no) {
+    if (no < 0) {
         return 0;
     }
-    if (arg0 >= (s32) lbl_804CB7DC) {
+    if (no >= lbl_804CB7DC) {
         return 0;
     }
-    return lbl_804CB7E0 + (arg0 * 0xC);
+    return &lbl_804CB7E0[no];
 }
 }
 #pragma pop
@@ -1054,15 +889,12 @@ fn_8010B180(s32 arg0) {
 namespace tu_f9 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB794;
-}
-extern "C" {
-s32
-fn_8010B1B4(s32 arg0) {
-    if (arg0 == 0) {
+/* A character by number (from 1; 0 = none). */
+PersonData* fn_8010B1B4(s32 no) {
+    if (no == 0) {
         return 0;
     }
-    return lbl_804CB794 + ((arg0 - 1) * 0xFC);
+    return &lbl_804CB794[no - 1];
 }
 }
 #pragma pop
@@ -1086,15 +918,12 @@ s32 fn_8010B1D8(s32 arg0) {
 namespace tu_f11 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB79C;
-}
-extern "C" {
-s32
-fn_8010B1DC(s32 arg0) {
-    if (arg0 == 0) {
+/* A class by number (from 1; 0 = none). */
+JobData* fn_8010B1DC(s32 no) {
+    if (no == 0) {
         return 0;
     }
-    return lbl_804CB79C + ((arg0 - 1) * 0x11C);
+    return &lbl_804CB79C[no - 1];
 }
 }
 #pragma pop
@@ -1121,15 +950,12 @@ s32 arg0
 namespace tu_f13 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7A4;
-}
-extern "C" {
-s32
-fn_8010B204(s32 arg0) {
-    if (arg0 == 0) {
+/* An item by number (from 1; 0 = none). */
+ItemData* fn_8010B204(s32 no) {
+    if (no == 0) {
         return 0;
     }
-    return lbl_804CB7A4 + ((arg0 - 1) * 0x50);
+    return &lbl_804CB7A4[no - 1];
 }
 }
 #pragma pop
@@ -1156,12 +982,9 @@ s32 arg0
 namespace tu_f15 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7AC;
-}
-extern "C" {
-s32
-fn_8010B22C(s32 arg0) {
-    return lbl_804CB7AC + (arg0 * 0x2C);
+/* A skill by its place in the table. */
+SkillData* fn_8010B22C(s32 i) {
+    return &lbl_804CB7AC[i];
 }
 }
 #pragma pop
@@ -1185,11 +1008,9 @@ void fn_8010B23C(s32 arg0) {
 namespace tu_f17 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7B0;
-}
-extern "C" {
-s32 fn_8010B240(s32 arg0) {
-    return lbl_804CB7B0 + ((arg0 * 0x10) & 0xFF0);
+/* A terrain by number (one byte: a cell of the map). */
+TerrainData* fn_8010B240(u8 no) {
+    return &lbl_804CB7B0[no];
 }
 }
 #pragma pop
@@ -1199,12 +1020,9 @@ s32 fn_8010B240(s32 arg0) {
 namespace tu_f18 {
 #pragma push
 extern "C" {
-extern s32 lbl_804CB7D8;
-}
-extern "C" {
-s32
-fn_8010B250(s32 arg0) {
-    return lbl_804CB7D8 + (arg0 * 0xC);
+/* An affinity by number. */
+DivineData* fn_8010B250(s32 no) {
+    return &lbl_804CB7D8[no];
 }
 }
 #pragma pop
@@ -1232,7 +1050,7 @@ int fn_8010B260(u8* s) {
         if (s[2] == '_' || s[4] == '_') return 5;
         if ((s8)s[1] == 'Y') return 5;
     }
-    if ((fn_802912A4)((char*)s, lbl_80367F68 + 0xBB, 5) == 0) return 0xA;
+    if ((fn_802912A4)((char*)s, "SFXC_", 5) == 0) return 0xA;
     return 0;
 }
 }
@@ -1246,20 +1064,20 @@ extern "C" {
 char* fn_8010B384(int a, int b) {
     if (b) {
         switch (a) {
-        case 0: return lbl_80367F68 + 0xC1;
-        case 1: return lbl_80367F68 + 0xC2;
-        case 2: return lbl_80367F68 + 0xC5;
-        case 3: return lbl_80367F68 + 0xC9;
+        case 0: return "";
+        case 1: return "A ";
+        case 2: return "An ";
+        case 3: return "The ";
         }
     } else {
         switch (a) {
-        case 0: return lbl_80367F68 + 0xC1;
-        case 1: return lbl_80367F68 + 0xCE;
-        case 2: return lbl_80367F68 + 0xD1;
-        case 3: return lbl_80367F68 + 0xD5;
+        case 0: return "";
+        case 1: return "a ";
+        case 2: return "an ";
+        case 3: return "the ";
         }
     }
-    return lbl_80367F68 + 0xC1;
+    return "";
 }
 }
 #pragma pop

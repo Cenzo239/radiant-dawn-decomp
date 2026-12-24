@@ -19,14 +19,89 @@
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+struct Tw;
+struct Tf;
+struct Tb;
 extern "C" {
-extern char lbl_8038CB48[];
+void fn_801E351C(Tw* p);
 }
 extern "C" {
-extern char lbl_8038CBA8[];
+void fn_801E3778(Tw* p);
 }
 extern "C" {
-extern char lbl_8038CB88[];
+void fn_801E3B58(void*);
+}
+extern "C" {
+void fn_801E3C18(Tb* p);
+}
+extern "C" {
+void fn_801E3E1C(Tf* p);
+}
+extern "C" {
+void fn_801E3EE0(Tf* p);
+}
+extern "C" {
+void fn_801E64E0(Tw* p);
+}
+extern "C" {
+void fn_801E673C(Tw* p);
+}
+extern "C" {
+/* The processes that move or fade the windows of the base screens (.data 0x8038CB48..0x8038CBC8). A command of a process
+   script has its opcode in the lower half of a word; operands follow it. The names of the commands are guesses. */
+}
+extern "C" {
+#undef PS_NAME
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+}
+extern "C" {
+#undef PS_ON_END
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+}
+extern "C" {
+#undef PS_ON_IDLE
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+}
+extern "C" {
+#undef PS_STOP
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+}
+extern "C" {
+#undef PS_END
+#define PS_END 0
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the names are objects of their own */
+}
+extern "C" {
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+}
+extern "C" {
+/* moves a window; on the way it stays visible (fn_801E41E4), appears (fn_801E459C) or disappears (fn_801E495C; removed at
+   the end) */
+void* lbl_8038CB48[8] = { PS_NAME("BaseWindowSlideProc"), PS_ON_IDLE(fn_801E351C), PS_ON_END(fn_801E3778), PS_STOP, PS_END };
+}
+extern "C" {
+/* a window appears (fn_801E4D1C) or disappears (fn_801E4F50; removed at the end) in its place */
+void* lbl_8038CB68[8] = { PS_NAME("BaseWindowFadeProc"), PS_ON_END(fn_801E3C18), PS_ON_IDLE(fn_801E3B58), PS_STOP, PS_END };
+}
+extern "C" {
+/* a window gets darker or brighter (fn_801E518C) */
+void* lbl_8038CB88[8] = { PS_NAME("BaseWindowFadeBrightnessProc"), PS_ON_END(fn_801E3EE0), PS_ON_IDLE(fn_801E3E1C), PS_STOP, PS_END };
+}
+extern "C" {
+/* like the first one, but the end callback removes no window (fn_801E59A8, fn_801E5D60, fn_801E6120) */
+void* lbl_8038CBA8[8] = { PS_NAME("BaseWindowSlider"), PS_ON_IDLE(fn_801E64E0), PS_ON_END(fn_801E673C), PS_STOP, PS_END };
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+/* .sbss 0x804CBE30: while it is above 0 the windows are not drawn (fn_801E58A0); fn_801E5860 and fn_801E5870 count */
+s8 lbl_804CBE30;
 }
 extern "C" {
 void* fn_80081194(void*, void*);
@@ -241,6 +316,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -340,6 +419,11 @@ void fn_801E3778(Tw* p) {
 /* ---- fn_801E3B58 from src/game/rI_801DD7D4/fn_801E2E00.cpp */
 namespace tu_f1 {
 #pragma push
+#undef PS_NAME
+#undef PS_ON_END
+#undef PS_ON_IDLE
+#undef PS_STOP
+#undef PS_END
 #pragma auto_inline off
 extern "C" {
 void fn_80079210(void*);
@@ -536,7 +620,21 @@ void fn_801E3B58(Anim* o) {
 /* ---- fn_801E3C18 from src/game/rI_801DD7D4/fn_801E41E4.cpp */
 namespace tu_f0 {
 #pragma push
+#undef PS_NAME
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+#undef PS_ON_END
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+#undef PS_ON_IDLE
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+#undef PS_STOP
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+#undef PS_END
+#define PS_END 0
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -592,6 +690,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -606,6 +708,10 @@ void fn_801E3E1C(Tf* p) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -626,6 +732,11 @@ void fn_801E3EE0(Tf* p) {
 /* ---- fn_801E4094 from src/game/rI_801DD7D4/fn_801E2E00.cpp */
 namespace tu_f1 {
 #pragma push
+#undef PS_NAME
+#undef PS_ON_END
+#undef PS_ON_IDLE
+#undef PS_STOP
+#undef PS_END
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -681,7 +792,21 @@ void* fn_801E40B0(Anim* o, int del) {
 /* ---- fn_801E41E4 from src/game/rI_801DD7D4/fn_801E41E4.cpp */
 namespace tu_f0 {
 #pragma push
+#undef PS_NAME
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+#undef PS_ON_END
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+#undef PS_ON_IDLE
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+#undef PS_STOP
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+#undef PS_END
+#define PS_END 0
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -725,6 +850,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -767,6 +896,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -807,6 +940,11 @@ Tw* fn_801E495C(void* parent, RObj* w, const Ps* to, int block) {
 /* ---- fn_801E4D1C from src/game/rI_801DD7D4/fn_801E4D1C.cpp */
 namespace tu_f2 {
 #pragma push
+#undef PS_NAME
+#undef PS_ON_END
+#undef PS_ON_IDLE
+#undef PS_STOP
+#undef PS_END
 extern "C" {
 /* #line 1 "fn_801E4D1C.cpp" */	/* stack depth 0 */
 /* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
@@ -1397,7 +1535,21 @@ Fd* fn_801E4F50(void* parent, RObj* w, int block) { Fd* p; f32 r; if (block) { p
 /* ---- fn_801E518C from src/game/rI_801DD7D4/fn_801E41E4.cpp */
 namespace tu_f0 {
 #pragma push
+#undef PS_NAME
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+#undef PS_ON_END
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+#undef PS_ON_IDLE
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+#undef PS_STOP
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+#undef PS_END
+#define PS_END 0
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1448,6 +1600,11 @@ Tf* fn_801E518C(void* parent, RObj* w, int block, f32 to) {
 /* ---- fn_801E5448 from src/game/rI_801DD7D4/fn_801E4D1C.cpp */
 namespace tu_f2 {
 #pragma push
+#undef PS_NAME
+#undef PS_ON_END
+#undef PS_ON_IDLE
+#undef PS_STOP
+#undef PS_END
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
@@ -1469,12 +1626,354 @@ rAdd(&o->list, c);
 namespace tu_f3 {
 #pragma push
 extern "C" {
+/* #line 1 "fn_801E5448.cpp" */	/* stack depth 0 */
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "(command-line defines)" */	/* stack depth 2 */
+}
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "fn_801E5448.cpp" */	/* stack depth 0 */
+/* #line 1 "types.h" */	/* stack depth 1 */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned long long u64;
+typedef signed long long s64;
+typedef float f32;
+typedef double f64;
+typedef int BOOL;
+extern "C" {
+extern volatile u32 lbl_804CB700;
+}
+/* inputBlocked: pool-order helper, not needed in the TU */
+/* #line 1 "fn_801E5448.cpp" */	/* stack depth 0 */
+/* #line 1 "vobj.h" */	/* stack depth 1 */
+class VO4 {
+public:
+u32 x0;
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual int v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34();
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48();
+virtual int v4C();
+virtual int v50();
+virtual int v54();
+virtual int v58();
+virtual int v5C();
+virtual int v60();
+virtual int v64();
+virtual int v68();
+virtual int v6C();
+virtual f32 v70();
+virtual int v74();
+virtual int v78();
+virtual int v7C();
+virtual int v80();
+virtual int v84();
+virtual int v88();
+virtual int v8C();
+virtual int v90(int);
+virtual int v94();
+virtual int v98();
+virtual int v9C();
+virtual int vA0(void*);
+virtual int vA4();
+virtual int vA8();
+virtual int vAC();
+virtual int vB0();
+virtual int vB4();
+virtual int vB8();
+virtual int vBC();
+virtual int vC0();
+virtual int vC4();
+virtual int vC8();
+virtual int vCC();
+virtual int vD0();
+virtual int vD4();
+virtual int vD8();
+virtual int vDC();
+virtual int vE0();
+virtual int vE4();
+virtual int vE8();
+virtual int vEC();
+virtual int vF0();
+virtual int vF4();
+virtual int vF8();
+virtual int vFC();
+virtual int v100();
+virtual int v104();
+virtual int v108();
+virtual int v10C();
+virtual int v110();
+virtual int v114();
+virtual int v118();
+virtual int v11C();
+virtual int v120();
+virtual int v124();
+virtual int v128();
+virtual int v12C();
+virtual int v130();
+virtual int v134();
+virtual int v138();
+virtual int v13C();
+virtual int v140();
+virtual int v144();
+virtual int v148();
+virtual int v14C();
+virtual int v150();
+virtual int v154();
+virtual int v158();
+virtual int v15C();
+virtual int v160();
+virtual int v164();
+virtual int v168();
+virtual int v16C();
+virtual int v170();
+virtual int v174();
+virtual int v178();
+virtual int v17C();
+virtual int v180();
+virtual int v184();
+virtual int v188();
+virtual int v18C();
+virtual int v190();
+virtual int v194();
+virtual int v198();
+virtual int v19C();
+virtual int v1A0();
+virtual int v1A4();
+virtual int v1A8();
+virtual int v1AC();
+virtual int v1B0();
+virtual int v1B4();
+virtual int v1B8();
+virtual int v1BC();
+virtual int v1C0();
+virtual int v1C4();
+virtual int v1C8();
+virtual int v1CC();
+virtual int v1D0();
+virtual int v1D4();
+virtual int v1D8();
+virtual int v1DC();
+virtual int v1E0();
+virtual int v1E4();
+virtual int v1E8();
+virtual int v1EC();
+virtual int v1F0();
+virtual int v1F4();
+virtual int v1F8();
+virtual int v1FC();
+};
+class VO0 {
+public:
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual f32 v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34(int);
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48(int);
+virtual int v4C(int);
+virtual int v50();
+virtual int v54();
+virtual int v58(int);
+virtual int v5C();
+virtual int v60(int);
+virtual int v64();
+virtual int v68(int);
+virtual int v6C();
+virtual int v70(int);
+virtual int v74(void*);
+virtual int v78();
+virtual int v7C();
+};
+class VO0N {
+public:
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual int v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34();
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48();
+virtual int v4C();
+virtual int v50();
+virtual int v54();
+virtual int v58();
+virtual int v5C();
+virtual int v60();
+virtual int v64();
+virtual int v68();
+virtual int v6C();
+virtual int v70();
+virtual int v74();
+virtual int v78();
+virtual int v7C();
+};
+extern "C" {
+void fn_80079210(void*);
+}
+extern "C" {
+void* fn_80079150(int);
+}
+extern "C" {
+extern char lbl_80389464[];
+}
+extern "C" {
+extern char __files[];
+}
+extern "C" {
+int fn_80290B48(void*, const char*, ...);
+}
+extern "C" {
+void fn_80291BD0(void);
+}
+class RObj {
+public:
+virtual void destroy(int);
+virtual int contains(RObj*, int);
+virtual RObj* find(int, int);
+int rc;
+};
+typedef struct LNode {
+struct LNode* prev;
+struct LNode* next;
+RObj* val;
+} LNode;
+typedef struct RList {
+int size;
+LNode* prev;
+LNode* next;
+} RList;
+typedef struct NodeHolder {
+RList* list;
+LNode* node;
+} NodeHolder;
+static inline void rRelease(RObj* o) {
+if (o != 0 ) {
+if (--o->rc == 0) {
+if (o != 0 ) {
+o->destroy(1);
+}
+}
+}
+}
+static inline void listPopBack(RList* l) {
+LNode* n = l->prev;
+n->prev->next = n->next;
+n->next->prev = n->prev;
+(fn_80079210)(n);
+l->size--;
+}
+static inline void listClear(RList* l) {
+while (l->size != 0) {
+rRelease(l->prev->val);
+listPopBack(l);
+}
+}
+static inline void listFreeAll(RList* l) {
+if (l != 0 ) {
+if (l != 0 ) {
+if (l != 0 ) {
+LNode* p = l->next;
+LNode* e = (LNode*)&l->prev;
+if (p != e) {
+LNode* last = e->prev;
+p->prev->next = last->next;
+last->next->prev = p->prev;
+while (p != e) {
+LNode* t = p;
+p = p->next;
+(fn_80079210)(t);
+l->size--;
+}
+}
+}
+}
+}
+}
+static inline LNode* listFind(RList* l, RObj* c) {
+LNode* n = l->next;
+LNode* e = (LNode*)&l->prev;
+while (n != e && n->val != c) {
+n = n->next;
+}
+return n;
+}
+#pragma push
+#pragma force_active off
+class NodeGuard {
+public:
+RList* list;
+LNode* node;
+NodeGuard(RList* l, LNode* n) {
+list = l;
+node = n;
+}
+~NodeGuard() {
+if (node != 0 ) {
+fn_80079210(node);
+}
+}
+};
+#pragma pop
+static inline LNode* nodeAlloc(void) {
+LNode* n = (LNode*)(fn_80079150)(0xc);
+if (n == 0 ) {
+(fn_80290B48)(__files + 0xa0, lbl_80389464);
+(fn_80291BD0)();
+}
+return n;
+}
+/* listInsertN: pool-order helper, not needed in the TU */
+/* listInsert: pool-order helper, not needed in the TU */
+/* listPushBack: pool-order helper, not needed in the TU */
+extern "C" {
 typedef struct Seq {
-    u8 pad[0x30];
-    s8 x30;
-    u8 pad31[3];
-    RList list;
-    f32 x44;
+u8 pad[0x30];
+s8 x30;
+u8 pad31[3];
+RList list;
+f32 x44;
 } Seq;
 }
 extern "C" {
@@ -1482,30 +1981,6 @@ extern "C" {
 }
 extern "C" {
 extern s8 lbl_804CBE30;
-}
-extern "C" {
-extern char lbl_804CA958[8];
-}
-extern "C" {
-extern char lbl_804CA960[8];
-}
-extern "C" {
-extern char lbl_804CA950[8];
-}
-extern "C" {
-extern char lbl_804CA948[8];
-}
-extern "C" {
-extern char lbl_8038CBC8[];
-}
-extern "C" {
-extern char lbl_8038CBE8[];
-}
-extern "C" {
-extern char lbl_8038CC18[];
-}
-extern "C" {
-extern char lbl_8038CC80[];
 }
 extern "C" {
 extern char lbl_803CAB38[];
@@ -1578,27 +2053,27 @@ extern "C" {
 }
 extern "C" {
 void fn_801E5558(Seq* o, RObj* c, int rec) {
-    LNode* n;
-    LNode* e;
-    if (c == NULL) {
-        return;
-    }
-    n = o->list.next;
-    e = (LNode*)&o->list.prev;
-    for (; n != e; n = n->next) {
-        RObj* v = n->val;
-        if (v == c) {
-            n->prev->next = n->next;
-            n->next->prev = n->prev;
-            (fn_80079210)(n);
-            o->list.size--;
-            rRelease(c);
-            return;
-        }
-        if (rec != 0 && v->contains(c, rec)) {
-            return;
-        }
-    }
+LNode* n;
+LNode* e;
+if (c == 0 ) {
+return;
+}
+n = o->list.next;
+e = (LNode*)&o->list.prev;
+for (; n != e; n = n->next) {
+RObj* v = n->val;
+if (v == c) {
+n->prev->next = n->next;
+n->next->prev = n->prev;
+(fn_80079210)(n);
+o->list.size--;
+rRelease(c);
+return;
+}
+if (rec != 0 && v->contains(c, rec)) {
+return;
+}
+}
 }
 }
 #pragma pop
@@ -1698,6 +2173,9 @@ rPush(&o->list, e, c);
 /* ---- fn_801E5860 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -1712,6 +2190,9 @@ void fn_801E5860(void) { lbl_804CBE30++; }
 /* ---- fn_801E5870 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -1724,6 +2205,9 @@ void fn_801E5870(void) { lbl_804CBE30--; }
 /* ---- fn_801E5880 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -1736,6 +2220,9 @@ void fn_801E5880(Seq* o) { o->x30++; }
 /* ---- fn_801E5890 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -1751,35 +2238,38 @@ o->x30--;
 /* ---- fn_801E58A0 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 class SeqItem : public RObj {
 public:
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C(Seq*);
-    virtual void v20(Seq*);
-    virtual void v24();
-    virtual void v28(Seq*);
+virtual void v14();
+virtual void v18();
+virtual void v1C(Seq*);
+virtual void v20(Seq*);
+virtual void v24();
+virtual void v28(Seq*);
 };
 }
 extern "C" {
 void fn_801E58A0(Seq* o) {
-    if (lbl_804CBE30 <= 0 && o->x30 <= 0) {
-        LNode* n = o->list.next;
-        LNode* e = (LNode*)&o->list.prev;
-        for (; n != e; n = n->next) {
-            ((SeqItem*)n->val)->v1C(o);
-            ((SeqItem*)n->val)->v20(o);
-        }
-    }
-    (fn_8007E154)();
-    (fn_8007E7B4)();
-    (fn_8007E7DC)(0xff);
-    (fn_8007E7E8)(0x80);
-    (fn_8007E164)();
+if (lbl_804CBE30 <= 0 && o->x30 <= 0) {
+LNode* n = o->list.next;
+LNode* e = (LNode*)&o->list.prev;
+for (; n != e; n = n->next) {
+((SeqItem*)n->val)->v1C(o);
+((SeqItem*)n->val)->v20(o);
+}
+}
+(fn_8007E154)();
+(fn_8007E7B4)();
+(fn_8007E7DC)(0xff);
+(fn_8007E7E8)(0x80);
+(fn_8007E164)();
 }
 }
 #pragma pop
@@ -1788,19 +2278,22 @@ void fn_801E58A0(Seq* o) {
 /* ---- fn_801E5954 from src/game/rI_801DD7D4/fn_801E5448.cpp */
 namespace tu_f3 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 static inline RObj* seqBack(Seq* o) {
-    return o->list.size != 0 ? o->list.prev->val : NULL;
+return o->list.size != 0 ? o->list.prev->val : 0 ;
 }
 }
 extern "C" {
 void fn_801E5954(Seq* o) {
-    if (seqBack(o) != NULL) {
-        ((SeqItem*)seqBack(o))->v28(o);
-    }
+if (seqBack(o) != 0 ) {
+((SeqItem*)seqBack(o))->v28(o);
+}
 }
 }
 #pragma pop
@@ -1809,7 +2302,21 @@ void fn_801E5954(Seq* o) {
 /* ---- fn_801E59A8 from src/game/rI_801DD7D4/fn_801E41E4.cpp */
 namespace tu_f0 {
 #pragma push
+#undef PS_NAME
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+#undef PS_ON_END
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+#undef PS_ON_IDLE
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+#undef PS_STOP
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+#undef PS_END
+#define PS_END 0
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1847,6 +2354,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -1882,6 +2393,10 @@ Tw* fn_801E5D60(void* parent, RObj* w, const Ps* to, int block) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1919,6 +2434,10 @@ namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
 #pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
+#pragma push
 #pragma force_active off
 #pragma pop
 extern "C" {
@@ -1945,6 +2464,10 @@ void fn_801E64E0(Tw* p) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+#pragma pop
 #pragma push
 #pragma force_active off
 #pragma pop

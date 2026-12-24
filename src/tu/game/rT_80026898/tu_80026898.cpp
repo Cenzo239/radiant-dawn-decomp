@@ -38,6 +38,7 @@
 #include "game/rB_8002E1C4/battle.h"
 #undef NULL
 #include "game/rE_800E5DE4/types.h"
+#include "game/rT_80026898/u_80026898.h"
 #pragma force_active on
 #undef NULL
 #define NULL 0
@@ -2182,9 +2183,6 @@ extern "C" {
 extern Roll lbl_803C8DA0;
 }
 extern "C" {
-extern const char lbl_80361338[];
-}
-extern "C" {
 extern u8* lbl_804CB810;
 }
 extern "C" {
@@ -2304,6 +2302,8 @@ namespace tu_f12 {
 extern "C" {
 /* Height advantage of both combatants (names guessed). */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
 struct MapS {
     int w;
     int h;
@@ -2317,9 +2317,6 @@ extern MapS lbl_803EC898;
 }
 #undef M
 #define M (&lbl_803EC898)
-extern "C" {
-extern const char lbl_80361338[];
-}
 extern "C" {
 int fn_801148D8(MapS* m, int n);
 }
@@ -2400,8 +2397,8 @@ void fn_8002ABE0(Battle* b, BU* a, BU* d) {
     u8 k3;
     u8 k4;
     hit = 0;
-    m1 = (fn_80078D9C)(-(fn_801148D8)(M, 7), lbl_80361338, 0);
-    m2 = (fn_80078D9C)(-(fn_801148D8)(M, 9), lbl_80361338, 0);
+    m1 = (fn_80078D9C)(-(fn_801148D8)(M, 7), "", 0);
+    m2 = (fn_80078D9C)(-(fn_801148D8)(M, 9), "", 0);
     (fn_80114944)(M, 9, m2);
     s = (fn_80030CBC)(a);
     if (s->data && b->f15e8 > 1 && !((fn_801116B8)(s)->flags & 0x5000)) {
@@ -2457,6 +2454,8 @@ namespace tu_f13 {
 extern "C" {
 /* Terrain bonus of both combatants (names guessed). */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
 struct MapS {
     int w;
     int h;
@@ -2471,9 +2470,6 @@ extern "C" {
 extern MapS lbl_803EC898;
 }
 #define M (&lbl_803EC898)
-extern "C" {
-extern const char lbl_80361338[];
-}
 extern "C" {
 int fn_801148D8(MapS* m, int n);
 }
@@ -2567,8 +2563,8 @@ void fn_8002AFBC(Battle* b, BU* a, BU* d) {
     void* m2;
     d->x478 = 0;
     a->x478 = 0;
-    m1 = (fn_80078D9C)(-(fn_801148D8)(M, 7), lbl_80361338, 0);
-    m2 = (fn_80078D9C)(-(fn_801148D8)(M, 9), lbl_80361338, 0);
+    m1 = (fn_80078D9C)(-(fn_801148D8)(M, 7), "", 0);
+    m2 = (fn_80078D9C)(-(fn_801148D8)(M, 9), "", 0);
     (fn_80114944)(M, 9, m2);
     terr(a, d, m1);
     terr(d, a, m1);
@@ -2614,9 +2610,6 @@ extern MapS lbl_803EC898;
 #define M ((MapS*)&lbl_803EC898)
 extern "C" {
 extern Roll lbl_803C8DA0;
-}
-extern "C" {
-extern const char lbl_80361338[];
 }
 extern "C" {
 extern void* lbl_804CA698;
@@ -3350,6 +3343,15 @@ void fn_8002C84C(Battle* b, int f) {
 /* ---- fn_8002C86C from src/game/rB_8002E1C4/fn_8002C86C.cpp */
 namespace tu_f22 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
+extern "C" {
+/* Only the per-function check needs this helper: the pool starts with the "" of the functions before this one. */
+}
+#pragma push
+#pragma force_active off
+/* StringPool_8002C86C: pool-order helper, not needed in the TU */
+#pragma pop
 /* Decides whether this battle plays the long animation, plus one scripted Ike vs Ashera case. */
 struct VObjB {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -3358,9 +3360,6 @@ struct VObjB {
     virtual u32 buttons();
 };
 struct ItemL { u64 flags; };
-extern "C" {
-extern const char lbl_80361338[];
-}
 extern "C" {
 extern void* lbl_804CA5AC;
 }
@@ -3457,10 +3456,10 @@ void fn_8002C86C(Battle* b) {
     BU* o = other(b, pick(b));
     BU* p = pick(b);
     if (o && p
-        && (fn_80291188)((fn_801283C0)(o), lbl_80361338 + 1) == 0
-        && (fn_80291188)((fn_801283C0)(p), lbl_80361338 + 9) == 0) {
+        && (fn_80291188)((fn_801283C0)(o), "PID_IKE") == 0
+        && (fn_80291188)((fn_801283C0)(p), "PID_ASTARTE") == 0) {
         Slot* w = (fn_80030CF4)(o);
-        if (w && (fn_80291188)(itemName(w), lbl_80361338 + 0x15) == 0) {
+        if (w && (fn_80291188)(itemName(w), "IID_RAGNELL") == 0) {
             (fn_8011B060)(o->u.x12c, lbl_804CA5AC, 2, 0);
             {
             u32 f = b->f15ec;
@@ -3543,6 +3542,8 @@ A:
 /* ---- fn_8002CEB0 from src/game/rB_8002E1C4/fn_8002CEB0.cpp */
 namespace tu_f23 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
 struct MapS {
     int w;
     int h;
@@ -3567,9 +3568,6 @@ extern Roll lbl_803C8DA0;
 }
 extern "C" {
 extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern const char lbl_80361338[];
 }
 extern "C" {
 extern u8 lbl_804CB834;
@@ -3680,7 +3678,7 @@ void fn_8002CEB0(Battle* b) {
         int y = b->a.u.y103;
         int tx = b->b.u.x102;
         int ty = b->b.u.y103;
-        void* buf = (fn_80078D9C)(-(fn_801148D8)(M, 9), lbl_80361338, 0);
+        void* buf = (fn_80078D9C)(-(fn_801148D8)(M, 9), "", 0);
         Slot* w;
         (fn_80114944)(M, 9, buf);
         w = (fn_80030CBC)(&b->a);
@@ -4135,17 +4133,18 @@ int fn_8002DD1C(Battle* b) {
 /* ---- fn_8002DDD4 from src/game/rT_80026898/fn_8002DDD4.cpp */
 namespace tu_f25 {
 #pragma push
-/* fn_8002DDD4: static constructor of the battle context lbl_803C8E80 (three combatants, names guessed).
-   Hand-written stand-in for the compiler's __sinit: each combatant is built by one inline constructor
-   taking a reference to a local pointer. fn_8028BFD8 is __construct_array. */
+/* fn_8002DDD4: static constructor of the battle context lbl_803C8E80 (the attacker, the defender and a third unit).
+   Exact. Hand-written stand-in for the compiler's __sinit: each unit is built by one inline constructor taking a
+   reference to a local pointer. fn_8028BFD8 is __construct_array.
+
+   The file also holds the data that the original source (.text 0x80026898-0x8002E3D4) defines with it: the class table of
+   the flag sets and the variables. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef signed short s16;
-typedef unsigned long u32;
-typedef signed long s32;
-typedef unsigned long long u64;
-typedef float f32;
+typedef unsigned int u32;
+typedef signed int s32;
 extern "C" {
 extern void fn_80111B34(void*);
 }
@@ -4168,121 +4167,102 @@ extern "C" {
 extern void __register_global_object(void*, void*, void*);
 }
 extern "C" {
-extern u8 lbl_80379438[];
+/* ---- .data 0x80379438-0x80379448: class of the four flag sets of a unit. Both functions are inline in the original, so
+   the table is weak: every constructor of a unit (here, fn_8012E264 and fn_80185D0C) reaches it by name. */
+void fn_8002E1C4(void);
 }
 extern "C" {
-extern u8 lbl_803C8E70[];
+void fn_8002E1D8(void);
 }
 extern "C" {
-#pragma push
-#pragma force_active off
-struct SSlot {
-    u8* item;
-    u8 uses;
-    u8 flags;
-    u8 pad[2];
-    void init() {
-        item = 0;
-        uses = 2;
-        flags = 0;
-        if (item) {
-            flags |= item[0x20] == 0 ? 1 : 0;
-        }
+__declspec(weak) FlagSetVt lbl_80379438 = { 0, 0, fn_8002E1C4, fn_8002E1D8 };
+}
+extern "C" {
+/* ---- .bss 0x803C8E70-0x803CA4C8 */
+DtorRecord lbl_803C8E70;
+}
+extern "C" {
+/* of the context */
+BattleContext lbl_803C8E80;
+}
+extern "C" {
+/* Inline constructors */
+static inline void skillCtor(SkillSlot* s) {
+    s->skill = 0;
+    s->kind = 2;
+    s->flags = 0;
+    if (s->skill) {
+        s->flags |= s->skill[0x20] == 0 ? 1 : 0;
     }
-};
-#pragma pop
+}
 }
 extern "C" {
-struct CUnit {
-    u16 h0;
-    u8 pad2[0x108 - 2];
-    u64 flags;
-    u8 pad110[0x119 - 0x110];
-    s8 stat[8];
-    s8 pad121[8];
-    u8 pad129[3];
-    SSlot skills[18];
-    u8 inv[7][0x28];
-    u8 pad2d4[0x4a0 - 0x2d4];
-};
-}
-extern "C" {
-struct BattleCtx {
-    CUnit c[3];
-    u8 padDE0[0x15ec - 0xde0];
-    u32 f15ec;
-};
-}
-extern "C" {
-extern BattleCtx lbl_803C8E80;
-}
-extern "C" {
-static inline void combCtor(CUnit* const& u) {
+static inline void unitCtor(BattleUnit* const& p) {
     u32 z = 0;
-    *(u16*)u = z;
-    u->flags = z;
-    u->stat[7] = z;
-    u->stat[6] = z;
-    u->stat[5] = z;
-    u->stat[4] = z;
-    u->stat[3] = z;
-    u->stat[2] = z;
-    u->stat[1] = z;
-    u->stat[0] = z;
-    u->pad121[7] = z;
-    u->pad121[6] = z;
-    u->pad121[5] = z;
-    u->pad121[4] = z;
-    u->pad121[3] = z;
-    u->pad121[2] = z;
-    u->pad121[1] = z;
-    u->pad121[0] = z;
+    p->u.spriteFlags = z;
+    p->u.flags = z;
+    p->u.stat[7] = z;
+    p->u.stat[6] = z;
+    p->u.stat[5] = z;
+    p->u.stat[4] = z;
+    p->u.stat[3] = z;
+    p->u.stat[2] = z;
+    p->u.stat[1] = z;
+    p->u.stat[0] = z;
+    p->u.x121[7] = z;
+    p->u.x121[6] = z;
+    p->u.x121[5] = z;
+    p->u.x121[4] = z;
+    p->u.x121[3] = z;
+    p->u.x121[2] = z;
+    p->u.x121[1] = z;
+    p->u.x121[0] = z;
     {
-        SSlot* s = u->skills;
+        SkillSlot* s = p->u.skills;
         do {
-            s->init();
+            skillCtor(s);
             s++;
-        } while (s < (SSlot*)u->inv);
+        } while (s < (SkillSlot*)p->u.items);
     }
-    (fn_8028BFD8)(u->inv, (void*)fn_80111B34, (void*)fn_80111C24, 0x28, 7);
-    *(u16*)((u8*)u + 0x382) = 0;
-    *(u8**)((u8*)u + 0x2ec) = lbl_80379438;
-    *(u8**)((u8*)u + 0x348) = lbl_80379438;
-    *(u8**)((u8*)u + 0x358) = lbl_80379438;
-    *(u8**)((u8*)u + 0x368) = lbl_80379438;
-    *(u16*)((u8*)u + 0x384) = 0;
-    *(u16*)((u8*)u + 0x386) = 0;
-    *(u16*)((u8*)u + 0x388) = 0;
-    *(u16*)((u8*)u + 0x38a) = 0;
-    *(u16*)((u8*)u + 0x38c) = 0;
-    *((u8*)u + 0x38e) = 0;
-    *((u8*)u + 0x38f) = 0;
-    (fn_80129150)((u8*)u + 0x3c4);
-    (fn_80111B34)((u8*)u + 0x3f4);
-    (fn_80111B34)((u8*)u + 0x41c);
-    *(u16*)((u8*)u + 0x45e) = 0;
-    *((u8*)u + 0x49a) = 0;
-    *((u8*)u + 0x499) = 0;
-    *((u8*)u + 0x498) = 0;
-    *((u8*)u + 0x497) = 0;
-    *((u8*)u + 0x496) = 0;
-    *((u8*)u + 0x495) = 0;
-    *((u8*)u + 0x494) = 0;
-    *((u8*)u + 0x493) = 0;
-    (fn_8002E3D4)(u);
+    (fn_8028BFD8)(p->u.items, (void*)fn_80111B34, (void*)fn_80111C24, sizeof(ItemSlot), 7);
+    p->u.battles = 0;
+    p->u.talked.vt = &lbl_80379438;
+    p->u.talkA.vt = &lbl_80379438;
+    p->u.talkB.vt = &lbl_80379438;
+    p->u.talkC.vt = &lbl_80379438;
+    p->u.kills = 0;
+    p->u.chapterKills = 0;
+    p->u.steps = 0;
+    p->u.x38A = 0;
+    p->u.x38C = 0;
+    p->u.chapter = 0;
+    p->u.chapters = 0;
+    (fn_80129150)(&p->u.last);
+    (fn_80111B34)(&p->weapon);
+    (fn_80111B34)(&p->equipped);
+    p->effects = 0;
+    p->statGain[7] = 0;
+    p->statGain[6] = 0;
+    p->statGain[5] = 0;
+    p->statGain[4] = 0;
+    p->statGain[3] = 0;
+    p->statGain[2] = 0;
+    p->statGain[1] = 0;
+    p->statGain[0] = 0;
+    (fn_8002E3D4)(p);
 }
 }
 extern "C" {
 void fn_8002DDD4(void) {
-    BattleCtx* b = &lbl_803C8E80;
-    CUnit* c0 = b->c;
-    combCtor(c0);
-    CUnit* c1 = (CUnit*)((u8*)b + 0x4a0);
-    combCtor(c1);
-    CUnit* c2 = (CUnit*)((u8*)b + 0x940);
-    combCtor(c2);
-    b->f15ec = 0;
-    __register_global_object(&lbl_803C8E80, (void*)fn_8002E26C, lbl_803C8E70);
+    BattleContext* b = &lbl_803C8E80;
+    BattleUnit* attacker = b->units;
+    unitCtor(attacker);
+    BattleUnit* defender = &b->units[1];
+    unitCtor(defender);
+    BattleUnit* third = &b->units[2];
+    unitCtor(third);
+    b->flags = 0;
+    __register_global_object(&lbl_803C8E80, (void*)fn_8002E26C, &lbl_803C8E70);
 }
 }
 __declspec(section ".ctors") static void (* const tu_ctor_fn_8002DDD4)(void) = (void (*)(void))fn_8002DDD4;

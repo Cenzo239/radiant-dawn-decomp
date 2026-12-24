@@ -9,42 +9,179 @@
  *   src/game/rG_800A3D88/fn_800C219C.cpp
  *   src/game/rG_800A3D88/fn_800C242C.cpp
  *   src/game/rG_800A3D88/fn_800C283C.cpp
- *   src/game/auto/800C0000/fn_800C308C.c
  */
 #pragma force_active off
 #include "game/rG_800A3D88/types.h"
-#pragma cplusplus off
-#include "game/auto/m2c_prelude.h"
-#pragma cplusplus on
 #pragma force_active on
 
 /* ---- fn_800C1220 from src/game/rG_800A3D88/fn_800C1220.cpp */
 namespace tu_f0 {
 #pragma push
+extern "C" {
+/* Battle window processes: the HP gauge plate of one side (Title), the battle forecast (Title2), the name plate of one
+   side (Title3) and the tweens that fade and slide them. The table of their texture files and all their scripts are
+   here: the .data of the original translation unit, 0x80382650-0x803827A8. */
+}
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
-extern const char* lbl_80382650[][2];
+struct Title;
 }
 extern "C" {
-extern u8 lbl_80382688[];
+struct Title2;
 }
 extern "C" {
-extern u8 lbl_803826D8[];
+struct Title3;
 }
 extern "C" {
-extern u8 lbl_80382728[];
+struct TweenB;
 }
 extern "C" {
-extern u8 lbl_80382778[];
+struct TweenS;
 }
 extern "C" {
-extern u8 lbl_80382790[];
+void fn_800C1280(Title*);
 }
 extern "C" {
-extern void* lbl_804CB6B4;
+void fn_800C1340(Title*);
 }
 extern "C" {
-extern void* lbl_804CB6B8;
+void fn_800C13A4(Title*);
+}
+extern "C" {
+void fn_800C18A4(Title*);
+}
+extern "C" {
+void fn_800C219C(Title*);
+}
+extern "C" {
+void fn_800C229C(Title*);
+}
+extern "C" {
+void fn_800C2310();
+}
+extern "C" {
+void fn_800C2364(Title2*);
+}
+extern "C" {
+void fn_800C23C8(Title2*);
+}
+extern "C" {
+void fn_800C2D60(Title2*);
+}
+extern "C" {
+void fn_800C2D88(Title2*);
+}
+extern "C" {
+void fn_800C2DE8(Title2*);
+}
+extern "C" {
+void fn_800C2E84(Title3*);
+}
+extern "C" {
+void fn_800C2F24(Title3*);
+}
+extern "C" {
+void fn_800C2F88(Title3*);
+}
+extern "C" {
+void fn_800C308C(Title3*);
+}
+extern "C" {
+void fn_800C31EC(Title3*);
+}
+extern "C" {
+void fn_800C32EC(Title3*);
+}
+extern "C" {
+void fn_800C3374(TweenB*);
+}
+extern "C" {
+void fn_800C3460(TweenS*);
+}
+extern "C" {
+/* Texture file of the windows: [Save1::lang][wide screen (fn_801D09F0)] */
+const char* lbl_80382650[7][2] = {
+    {"window/krbtlwin.cms", "window/krbtlwin.cms"},
+    {"window/krbtlwin_en.cms", "window/krbtlwin_en_w.cms"},
+    {"window/krbtlwin_de.cms", "window/krbtlwin_de_w.cms"},
+    {"window/krbtlwin_fr.cms", "window/krbtlwin_fr_w.cms"},
+    {"window/krbtlwin_es.cms", "window/krbtlwin_es_w.cms"},
+    {"window/krbtlwin_it.cms", "window/krbtlwin_it_w.cms"},
+    {"window/krbtlwin_en.cms", "window/krbtlwin_en_w.cms"},
+};
+}
+extern "C" {
+/* Process scripts, run by rJ_800799AC/fn_8008580C.cpp. The upper half of a command word is its argument:
+   0x2003 name, 0x1001 label, 0x2004 callback at the end, 0x2005 callback every frame, 0x200F call,
+   0x201A call every frame until a jump or a break, 0x100A wait a frame, 0x1028 wait (milliseconds),
+   0x1110 wait for the file reads, 0x100B stop here until a jump, 0 end.
+   Label 10 is the closing part of a window; the name plate goes on to it by itself after one second. */
+void* lbl_80382688[19] = {
+    (void*)0x2003, (void*)"E_BWinHpGauge",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C1280,
+    (void*)0x2004, (void*)fn_800C229C,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C1340,
+    (void*)0x2005, (void*)fn_800C18A4,
+    (void*)0x200F, (void*)fn_800C13A4,
+    (void*)0x100B,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C219C,
+    0,
+};
+}
+extern "C" {
+void* lbl_803826D8[20] = {
+    (void*)0x2003, (void*)"E_BWinBattleInfo",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C2310,
+    (void*)0x2004, (void*)fn_800C2DE8,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C2364,
+    (void*)0x2005, (void*)fn_800C2D60,
+    (void*)0x200F, (void*)fn_800C23C8,
+    (void*)0x100B,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C2D88,
+    0,
+};
+}
+extern "C" {
+void* lbl_80382728[19] = {
+    (void*)0x2003, (void*)"E_BWinName",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C2E84,
+    (void*)0x2004, (void*)fn_800C32EC,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C2F24,
+    (void*)0x2005, (void*)fn_800C308C,
+    (void*)0x200F, (void*)fn_800C2F88,
+    (void*)0x03E81028,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C31EC,
+    0,
+};
+}
+extern "C" {
+/* tween of a u8 field (TweenB) */
+void* lbl_80382778[6] = {
+    (void*)0x2003, (void*)"E_IntplValueProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800C3374,
+    0,
+};
+}
+extern "C" {
+/* tween of an s16 field (TweenS) */
+void* lbl_80382790[6] = {
+    (void*)0x2003, (void*)"E_IntplValueProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800C3460,
+    0,
+};
 }
 extern "C" {
 struct Save1 { u8 pad[0x1BC8]; u8 lang; };
@@ -162,6 +299,7 @@ void fn_800C1220(Title* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C1280(Title* t) {
     (fn_8023F1A0)(TitleFile(), 0x40);
@@ -189,6 +327,7 @@ void fn_800C1280(Title* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C1340(Title* t) {
     t->m64 = (fn_8001D3EC)(TitleFile(), 0x40);
@@ -201,6 +340,7 @@ void fn_800C1340(Title* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C229C(Title* t);
 }
@@ -273,24 +413,6 @@ extern "C" {
 void fn_800C3460(TweenS* w);
 }
 extern "C" {
-void* fn_800C3558();
-}
-extern "C" {
-void fn_800C3560(void* v);
-}
-extern "C" {
-struct Fl { u8 pad[0x1F]; u8 m1f; };
-}
-extern "C" {
-void fn_800C3568(void* v);
-}
-extern "C" {
-void* fn_800C357C();
-}
-extern "C" {
-void fn_800C3584(void* v);
-}
-extern "C" {
 #undef TWEEN_B
 #define TWEEN_B(t, field, target, zero, cnt)                  \
     {                                                         \
@@ -355,15 +477,6 @@ struct Title {
 };
 }
 extern "C" {
-extern s16 lbl_804CA460;
-}
-extern "C" {
-extern s16 lbl_804CA462;
-}
-extern "C" {
-extern s16 lbl_804CA464;
-}
-extern "C" {
 void fn_8007E154();
 }
 extern "C" {
@@ -407,6 +520,7 @@ static inline int Cur(Title* t) {
 }
 }
 extern "C" {
+// The compiler makes one .sdata object per literal bound to these references (0x804CA460-0x804CA466: 30 each).
 static inline const s16& Min(const s16& a, const s16& b) { return b < a ? b : a; }
 }
 extern "C" {
@@ -436,7 +550,7 @@ int i;
             (fn_8007E374)(t->m64, 0x14, 0x11);
             (fn_8007E164)();
             (fn_800800D4)(10);
-            (fn_80080388)(x2, y2 + 1, Min(b, lbl_804CA460) * 5, 14.0f);
+            (fn_80080388)(x2, y2 + 1, Min(b, 30) * 5, 14.0f);
             (fn_800803C8)(0.0f, 0.0f, 5.0f, 14.0f);
             (fn_800808F8)(0.0f, 0.0f);
             (fn_80080308)();
@@ -444,7 +558,7 @@ int i;
             (fn_8007E374)(t->m64, 0x15, 0x11);
             (fn_8007E164)();
             (fn_800800D4)(1);
-            (fn_80080430)(x2 + Min(b, lbl_804CA462) * 5, y2, 0.0f, 0.0f, 7.0f, 16.0f);
+            (fn_80080430)(x2 + Min(b, 30) * 5, y2, 0.0f, 0.0f, 7.0f, 16.0f);
             (fn_80080578)(0);
             (fn_80080308)();
             (fn_8007E154)();
@@ -452,7 +566,7 @@ int i;
             (fn_8007E374)(t->m64, 0x16, 0x11);
             (fn_8007E164)();
             (fn_800800D4)(10);
-            (fn_80080388)(x2, y2 + 3, Min(a, lbl_804CA464) * 5, 10.0f);
+            (fn_80080388)(x2, y2 + 3, Min(a, 30) * 5, 10.0f);
             (fn_800803C8)(0.0f, 0.0f, 5.0f, 10.0f);
             (fn_800808F8)(0.0f, 0.0f);
             (fn_80080308)();
@@ -727,31 +841,14 @@ namespace tu_f3 {
 #undef BUS
 #pragma auto_inline off
 extern "C" {
-extern const char* lbl_80382650[][2];
+extern const char* lbl_80382650[7][2];
 }
 extern "C" {
-extern u8 lbl_80382688[];
+extern void* lbl_80382778[6];
 }
 extern "C" {
-extern u8 lbl_803826D8[];
-}
-extern "C" {
-extern u8 lbl_80382728[];
-}
-extern "C" {
-extern u8 lbl_80382778[];
-}
-extern "C" {
-extern u8 lbl_80382790[];
-}
-extern "C" {
-extern const f32 lbl_804CD4B8;
-}
-extern "C" {
-extern void* lbl_804CB6B4;
-}
-extern "C" {
-extern void* lbl_804CB6B8;
+/* the tween scripts, fn_800C1220.cpp */
+extern void* lbl_80382790[6];
 }
 extern "C" {
 struct Save1 { u8 pad[0x1BC8]; u8 lang; };
@@ -865,9 +962,6 @@ struct Title3 {
 };
 }
 extern "C" {
-struct Fl { u8 pad[0x1F]; u8 m1f; };
-}
-extern "C" {
 #undef TWEEN_B
 #define TWEEN_B(t, field, target, zero, cnt)                  \
     {                                                         \
@@ -922,6 +1016,7 @@ void fn_800C219C(Title* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C229C(Title* t) {
     if (t->m64 != NULL) {
@@ -936,6 +1031,7 @@ void fn_800C229C(Title* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 Title* fn_800C22B0(u8 a, void* parent) {
     Title* t = (Title*)(fn_80081050)(lbl_80382688, parent == NULL ? (void*)3 : parent);
@@ -953,6 +1049,7 @@ Title* fn_800C22B0(u8 a, void* parent) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2310() {
     (fn_8023F1A0)(TitleFile(), 0);
@@ -965,6 +1062,7 @@ void fn_800C2310() {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2364(Title2* t) {
     t->m50 = (fn_8001D3EC)(TitleFile(), 0x40);
@@ -977,6 +1075,7 @@ void fn_800C2364(Title2* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C23C8(Title2* t) {
     TweenB* p = (TweenB*)(fn_80081194)(lbl_80382778, t);
@@ -996,6 +1095,8 @@ namespace tu_f4 {
 #pragma push
 #undef TWEEN_B
 #undef TWEEN_X
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the unit is .rodata (0x80365D94) */
 extern "C" {
 struct Col { u8 r, g, b, a; };
 }
@@ -1011,21 +1112,6 @@ struct Title2 {
     u8 pad4e[2];
     void* m50;
 };
-}
-extern "C" {
-extern char lbl_80365D94[];
-}
-extern "C" {
-extern int lbl_804CA468;
-}
-extern "C" {
-extern int lbl_804CA46C;
-}
-extern "C" {
-extern int lbl_804CA470;
-}
-extern "C" {
-extern int lbl_804CA474;
 }
 extern "C" {
 void fn_8007E154();
@@ -1076,6 +1162,7 @@ extern "C" {
 void fn_80176EA8(int, int, int, const char*);
 }
 extern "C" {
+// The compiler makes one .sdata object per literal bound to these references (0x804CA468, 0x804CA46C: 0 each).
 static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
 }
 extern "C" {
@@ -1097,7 +1184,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         (fn_80176B54)(0x12, 5, 2, &c, 0, 0, 0xB, 0x10, k, m46);
         d1 = m3e - m44;
-        (fn_80176B54)(0x12, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA468, d1));
+        (fn_80176B54)(0x12, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d1));
         (fn_80176B54)(0x12, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4a);
     } else {
         (fn_8007E154)();
@@ -1106,17 +1193,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         (fn_800800D4)(5);
         *(u32*)&x1 = *(u32*)&c;
         (fn_80080508)(&x1);
-        (fn_80176EA8)(0x12, 0xD - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x12, 0xD - w, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x2 = *(u32*)&c;
         (fn_80080508)(&x2);
-        (fn_80176EA8)(0x12, 0x20 - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x12, 0x20 - w, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x3 = *(u32*)&c;
         (fn_80080508)(&x3);
-        (fn_80176EA8)(0x12, 0x33 - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x12, 0x33 - w, 2, "--");
         (fn_80080308)();
     }
     if (t->m3d > 0) {
@@ -1126,7 +1213,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         (fn_80176B54)(0x4C, 5, 2, &c, 0, 0, 0xB, 0x10, k, m48);
         d2 = m40 - m42;
-        (fn_80176B54)(0x4C, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA46C, d2));
+        (fn_80176B54)(0x4C, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d2));
         (fn_80176B54)(0x4C, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4c);
     } else {
         (fn_8007E154)();
@@ -1135,17 +1222,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         (fn_800800D4)(5);
         *(u32*)&x4 = *(u32*)&c;
         (fn_80080508)(&x4);
-        (fn_80176EA8)(0x4C, 0xD - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x4C, 0xD - w, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x5 = *(u32*)&c;
         (fn_80080508)(&x5);
-        (fn_80176EA8)(0x4C, 0x20 - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x4C, 0x20 - w, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x6 = *(u32*)&c;
         (fn_80080508)(&x6);
-        (fn_80176EA8)(0x4C, 0x33 - w, 2, lbl_80365D94);
+        (fn_80176EA8)(0x4C, 0x33 - w, 2, "--");
         (fn_80080308)();
     }
 }
@@ -1188,6 +1275,8 @@ int w;
 /* ---- fn_800C283C from src/game/rG_800A3D88/fn_800C283C.cpp */
 namespace tu_f5 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the unit is .rodata (0x80365D94) */
 extern "C" {
 struct Col { u8 r, g, b, a; };
 }
@@ -1203,21 +1292,6 @@ struct Title2 {
     u8 pad4e[2];
     void* m50;
 };
-}
-extern "C" {
-extern char lbl_80365D94[];
-}
-extern "C" {
-extern int lbl_804CA468;
-}
-extern "C" {
-extern int lbl_804CA46C;
-}
-extern "C" {
-extern int lbl_804CA470;
-}
-extern "C" {
-extern int lbl_804CA474;
 }
 extern "C" {
 void fn_8007E154();
@@ -1268,6 +1342,7 @@ extern "C" {
 void fn_80176EA8(int, int, int, const char*);
 }
 extern "C" {
+// The compiler makes one .sdata object per literal bound to these references (0x804CA470, 0x804CA474: 0 each).
 static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
 }
 extern "C" {
@@ -1306,7 +1381,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         (fn_80176B54)(0x59, 3, 2, &c, 0, 0, 0xB, 0x10, k, m46);
         d1 = m3e - m44;
-        (fn_80176B54)(0x59, 0x17, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA470, d1));
+        (fn_80176B54)(0x59, 0x17, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d1));
         (fn_80176B54)(0x59, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4a);
     } else {
         (fn_8007E154)();
@@ -1315,17 +1390,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         (fn_800800D4)(5);
         *(u32*)&x1 = *(u32*)&c;
         (fn_80080508)(&x1);
-        (fn_80176EA8)(0x59, 0, 2, lbl_80365D94);
+        (fn_80176EA8)(0x59, 0, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x2 = *(u32*)&c;
         (fn_80080508)(&x2);
-        (fn_80176EA8)(0x59, 0x14, 2, lbl_80365D94);
+        (fn_80176EA8)(0x59, 0x14, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x3 = *(u32*)&c;
         (fn_80080508)(&x3);
-        (fn_80176EA8)(0x59, 0x29, 2, lbl_80365D94);
+        (fn_80176EA8)(0x59, 0x29, 2, "--");
         (fn_80080308)();
     }
     (fn_8007E154)();
@@ -1354,7 +1429,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         (fn_80176B54)(0xC6, 3, 2, &c, 0, 0, 0xB, 0x10, k, m48);
         d2 = m40 - m42;
-        (fn_80176B54)(0xC6, 0x17, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA474, d2));
+        (fn_80176B54)(0xC6, 0x17, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d2));
         (fn_80176B54)(0xC6, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4c);
     } else {
         (fn_8007E154)();
@@ -1363,17 +1438,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         (fn_800800D4)(5);
         *(u32*)&x4 = *(u32*)&c;
         (fn_80080508)(&x4);
-        (fn_80176EA8)(0xC6, 0, 2, lbl_80365D94);
+        (fn_80176EA8)(0xC6, 0, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x5 = *(u32*)&c;
         (fn_80080508)(&x5);
-        (fn_80176EA8)(0xC6, 0x14, 2, lbl_80365D94);
+        (fn_80176EA8)(0xC6, 0x14, 2, "--");
         (fn_80080308)();
         (fn_800800D4)(5);
         *(u32*)&x6 = *(u32*)&c;
         (fn_80080508)(&x6);
-        (fn_80176EA8)(0xC6, 0x29, 2, lbl_80365D94);
+        (fn_80176EA8)(0xC6, 0x29, 2, "--");
         (fn_80080308)();
     }
 }
@@ -1421,6 +1496,7 @@ namespace tu_f0 {
         q->n = cnt;                                           \
     }
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2D60(Title2* t) {
     switch (t->m33) {
@@ -1440,6 +1516,7 @@ void fn_800C2D60(Title2* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2D88(Title2* t) {
     TweenB* p = (TweenB*)(fn_80081194)(lbl_80382778, t);
@@ -1458,6 +1535,7 @@ void fn_800C2D88(Title2* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2DE8(Title2* t) {
     if (t->m50 != NULL) {
@@ -1472,6 +1550,7 @@ void fn_800C2DE8(Title2* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2DFC(void* parent) {
     Title2* t = (Title2*)(fn_80081050)(lbl_803826D8, parent == NULL ? (void*)3 : parent);
@@ -1502,6 +1581,7 @@ void fn_800C2DFC(void* parent) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2E84(Title3* t) {
     (fn_8023F1A0)(TitleFile(), 0x40);
@@ -1524,6 +1604,7 @@ void fn_800C2E84(Title3* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2F24(Title3* t) {
     t->m40 = (fn_8001D3EC)(TitleFile(), 0x40);
@@ -1536,6 +1617,7 @@ void fn_800C2F24(Title3* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C2F88(Title3* t) {
     int z = 0;
@@ -1554,68 +1636,55 @@ void fn_800C2F88(Title3* t) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800C308C from src/game/auto/800C0000/fn_800C308C.c */
+/* ---- fn_800C308C from src/game/rG_800A3D88/fn_800C283C.cpp */
+namespace tu_f5 {
 #pragma push
 #undef TWEEN_B
 #undef TWEEN_X
-#pragma cplusplus off
-#pragma use_lmw_stmw on
-void fn_8007E174(void *, u16);
-void fn_8007E374(void *, void *, u16);
-void fn_8007E4E4(f32, f32, f32, f32);
-void fn_8007E720(f32);
-void fn_8007E7DC(u8);
-void fn_800800D4(u32);
-void fn_80080430(f32, f32, f32, f32, f32, f32);
-void fn_80080578(s32);
-s32 fn_800CB0FC(f32, s32);
-void fn_80176EA8(s32, s32, s32, char *);
-void fn_8007E154();
-void fn_8007E164();
-void fn_80080308();
-void fn_80080494();
-extern u8 lbl_80365D94[0xc];
-/* Title slide 3 (Title3 in fn_800C1220.cpp): one text line on a panel */
-struct Title3Text {
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the unit is .rodata (0x80365D94) */
+extern "C" {
+/* Name plate process (Title3 in fn_800C1220.cpp): one line of text on a panel */
+struct Title3 {
     u8 pad[0x30];
     s16 x, y, z;
-    u8 alpha, mode, panel;
+    u8 alpha, side, panel;
     u8 pad39[3];
-    s32 text;
-    s32 tex;
+    const char* text;
+    void* tex;
 };
-void fn_800C308C(struct Title3Text *t) {
-    s32 half;
-    u8 panel;
-
-    panel = t->panel;
-    fn_8007E154();
-    fn_8007E4E4(t->x, t->y, t->z, 1.0f);
-    fn_8007E374((void *) t->tex, (void *) (panel + 1), 0x11);
-    fn_8007E7DC(t->alpha);
-    fn_8007E164();
-    fn_800800D4(1);
-    fn_80080430(0.0f, 0.0f, 0.0f, 0.0f, 200.0f, 56.0f);
-    if (t->mode == 1) {
-        fn_80080494();
+}
+extern "C" {
+void fn_800C308C(Title3* t) {
+    u8 panel = t->panel;
+    (fn_8007E154)();
+    (fn_8007E4E4)(t->x, t->y, t->z, 1.0f);
+    (fn_8007E374)(t->tex, panel + 1, 0x11);
+    (fn_8007E7DC)(t->alpha);
+    (fn_8007E164)();
+    (fn_800800D4)(1);
+    (fn_80080430)(0.0f, 0.0f, 0.0f, 0.0f, 200.0f, 56.0f);
+    if (t->side == 1) {
+        (fn_80080494)();
     }
-    fn_80080578(0);
-    fn_80080308();
-    fn_8007E154();
-    fn_8007E720(-1.0f);
-    fn_8007E174(0, 0x13);
-    fn_8007E164();
-    half = fn_800CB0FC(1.0f, -1) >> 1;
-    fn_800800D4(5);
-    if (t->text != 0) {
-        fn_80176EA8(0x64, 0x16 - half, 2, (char *) t->text);
+    (fn_80080578)(0);
+    (fn_80080308)();
+    (fn_8007E154)();
+    (fn_8007E720)(-1.0f);
+    (fn_8007E174)(0, 0x13);
+    (fn_8007E164)();
+    int half = (fn_800CB0FC)(-1, 1.0f) >> 1;
+    (fn_800800D4)(5);
+    if (t->text != NULL) {
+        (fn_80176EA8)(0x64, 0x16 - half, 2, t->text);
     } else {
-        fn_80176EA8(0x64, 0x16 - half, 2, (char *) lbl_80365D94 + 3);
+        (fn_80176EA8)(0x64, 0x16 - half, 2, "\x81H\x81H\x81H\x81H"); // no name: four full-width question marks
     }
-    fn_80080308();
+    (fn_80080308)();
+}
 }
 #pragma pop
-#pragma cplusplus on
+} /* namespace tu_f5 */
 
 /* ---- fn_800C31EC from src/game/rG_800A3D88/fn_800C219C.cpp */
 namespace tu_f3 {
@@ -1672,6 +1741,7 @@ void fn_800C31EC(Title3* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C32EC(Title3* t) {
     if (t->m40 != NULL) {
@@ -1686,6 +1756,7 @@ void fn_800C32EC(Title3* t) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 Title3* fn_800C3300(u8 a, void* parent) {
     Title3* t = (Title3*)(fn_80081050)(lbl_80382728, parent == NULL ? (void*)3 : parent);
@@ -1710,6 +1781,7 @@ Title3* fn_800C3300(u8 a, void* parent) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C3374(TweenB* w) {
     int v;
@@ -1740,6 +1812,7 @@ void fn_800C3374(TweenB* w) {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 extern "C" {
 void fn_800C3460(TweenS* w) {
     int v;

@@ -8,8 +8,9 @@
  *   src/game/rN_8025EEF0/fn_80282FF4.cpp
  *   src/game/rN_8025EEF0/fn_80283528.cpp
  *   src/game/rN_8025EEF0/fn_8027D46C.cpp
- *   src/game/rN_8025EEF0/fn_80280A00.cpp
+ *   src/game/rN_8025EEF0/fn_8028392C.cpp
  */
+#define ConfirmDialogStrPool ConfirmDialogStrPool__tu_fn_802828B4
 #pragma force_active off
 #include "game/rN_8025EEF0/confirm_dialog.h"
 #include "game/rN_8025EEF0/calls.h"
@@ -41,11 +42,43 @@ int fn_800CA3DC(const char* s, int a, f32 v);
 }
 extern "C" {
 /* text width */
-extern char lbl_80373AA0[];
+
+/* The script of the dialog's process (fn_8028392C and fn_802839C4 start it): 0x2003 name, 0x1008 ends another process of
+   this script, 0x2004 called when it ends, 0x100A wait n frames, 0x200F call, 0x2005 called every frame, 0x201A called
+   every frame until it ends the loop, 0x1001 label (0x3E7; see fn_80283A58), 0 end. */
+void fn_80283528(void);
 }
 extern "C" {
-/* "FM_YES", "FM_NO", ... */
-
+void fn_8028366C(void);
+}
+extern "C" {
+void fn_80283688(void);
+}
+extern "C" {
+void fn_802836C0(void* p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the name stands alone, in front of the pool */
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+void* lbl_80392C18[16] = {
+    (void*)0x2003, (void*)"E_SysMessWin", (void*)0x1008,
+    (void*)0x2004, (void*)fn_8028366C, (void*)0x100A,
+    (void*)0x200F, (void*)fn_80283528, (void*)0x2005, (void*)fn_80283688, (void*)0x5100A,
+    (void*)0x201A, (void*)fn_802836C0,
+    (void*)0x3E71001, (void*)0x5100A, 0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 static inline void resetCursor(Dlg* d) {
     d->fl = 0;
     d->cx = d->cy = 0;
@@ -128,8 +161,8 @@ void fn_802828B4(Dlg* d, char** msg, int icon, s16 sel) {
         d->h = h + (iconSpace + 0x20);
     }
 
-    yesW = (s16)(fn_800CA3DC)((fn_800D0864)(lbl_80373AA0), -1, 1.0f);
-    noW = (s16)(fn_800CA3DC)((fn_800D0864)(lbl_80373AA0 + 7), -1, 1.0f);
+    yesW = (s16)(fn_800CA3DC)((fn_800D0864)("FM_YES"), -1, 1.0f);
+    noW = (s16)(fn_800CA3DC)((fn_800D0864)("FM_NO"), -1, 1.0f);
     iconH = (d->st & 4) ? 0x28 : 0;
     switch (d->sel) {
     case 0:
@@ -159,9 +192,6 @@ extern "C" {
 /* Confirm dialog: per-frame update */
 }
 #pragma inline_max_size(4000)
-extern "C" {
-extern char lbl_80373AA0[];
-}
 extern "C" {
 int fn_800CA3DC(const char* s, int a, f32 v);
 }
@@ -205,8 +235,8 @@ void fn_80282D00(Dlg* p) {
         }
         break;
     }
-    a = (fn_800CA3DC)((fn_800D0864)(lbl_80373AA0), -1, 1.0f);
-    b = (fn_800CA3DC)((fn_800D0864)(lbl_80373AA0 + 7), -1, 1.0f);
+    a = (fn_800CA3DC)((fn_800D0864)("FM_YES"), -1, 1.0f);
+    b = (fn_800CA3DC)((fn_800D0864)("FM_NO"), -1, 1.0f);
     k = (p->st & 4) ? 0x28 : 0;
     switch (p->sel) {
     case 0:
@@ -240,9 +270,6 @@ extern "C" {
 /* Confirm dialog: draw */
 }
 #pragma inline_max_size(4000)
-extern "C" {
-extern char lbl_80373AA0[];
-}
 extern "C" {
 extern void* lbl_804CB58C;
 }
@@ -344,8 +371,8 @@ void fn_80282FF4(Dlg* p) {
     }
     switch (p->sel) {
     case 1:
-        (fn_800CB3A8)(1.0f, 0.0f, XF(p->m20), YF(p->m22), 1, 1, 0, (fn_800D0864)(lbl_80373AA0));
-        (fn_800CB3A8)(1.0f, 0.0f, XF(p->m24), YF(p->m26), 1, 1, 0, (fn_800D0864)(lbl_80373AA0 + 7));
+        (fn_800CB3A8)(1.0f, 0.0f, XF(p->m20), YF(p->m22), 1, 1, 0, (fn_800D0864)("FM_YES"));
+        (fn_800CB3A8)(1.0f, 0.0f, XF(p->m24), YF(p->m26), 1, 1, 0, (fn_800D0864)("FM_NO"));
         break;
     }
     s2 = p->line[1][0];
@@ -375,72 +402,27 @@ extern "C" {
 /* (older header, kept for history)  fn_80283528 12 words, fn_802836C0 4 words: scheduling only, the loads of the x position and the duration constant come out in the other order. */
 /* Confirm dialog (lbl_80430920): open and input */
 }
-struct Cursor {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10;
-    u8 pad12[2];
-    s16 m14;
-    u8 pad16[0xA];
-    s16 m20, m22, m24, m26;
-};
 extern "C" {
-extern Cursor lbl_80430920;
-}
-extern "C" {
-extern u8 lbl_804CC0B0[8];
-}
-extern "C" {
-extern const char* lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern s16 lbl_804CC0CC;
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_802828B4(Cursor* c, void* a, int b, int d);
+void fn_802828B4(Dlg* d, char** msg, int icon, s16 sel);
 }
 extern "C" {
 void fn_80253EE4(const char* s, f32 v);
 }
 extern "C" {
-static inline void setPos(Cursor* c, int y, int d, int x) {
-    c->m6 = c->m2;
-    c->m8 = c->m4;
+/* Slide the cursor to (x, y) in d frames; 0: put it there */
+static inline void setPos(Dlg* c, int y, int d, int x) {
+    c->m6 = c->cx;
+    c->m8 = c->cy;
     c->mA = x;
     c->mC = y;
-    c->m10 = d;
-    c->mE = d;
+    c->max = d;
+    c->cnt = d;
     if (d == 0) {
-        c->m2 = x;
-        c->m4 = y;
+        c->cx = x;
+        c->cy = y;
     }
-    c->m0 |= 1;
+    c->fl |= 1;
 }
-}
-extern "C" {
-/* setPos1: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* setPos2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* setPos3: pool-order helper, not needed in the TU */
 }
 extern "C" {
 void fn_80283528(void) {
@@ -462,7 +444,7 @@ void fn_80283528(void) {
         break;
     }
     if (lbl_804CC0C8 != 0) {
-        (fn_80253EE4)(lbl_80373AA0 + 0xD, 0.0f);
+        (fn_80253EE4)("SFX_SYS_SAVE_ERROR1", 0.0f);
     }
 }
 }
@@ -476,92 +458,6 @@ extern "C" {
 /* Conversation room, and assorted small procs in the back half of the region. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
 extern "C" {
 extern char lbl_804CAB10[8];
 }
@@ -734,10 +630,10 @@ void fn_802836C0(void* p) {
     switch (lbl_804CC0CA) {
     case 0:
         if (k & 0x400) {
-            (fn_80253EE4)(lbl_80373AA0 + 0x21, 0.0f);
+            (fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
             lbl_804CC0CC = 3;
-            lbl_80430920.m14 = 300;
-            lbl_80430920.m0 = 0;
+            lbl_80430920.state = 300;
+            lbl_80430920.fl = 0;
             (fn_80083B78)(p);
         }
         break;
@@ -757,28 +653,28 @@ void fn_802836C0(void* p) {
                 }
                 lbl_804CC0CC = 2;
             }
-            lbl_80430920.m14 = 300;
-            lbl_80430920.m0 = 0;
+            lbl_80430920.state = 300;
+            lbl_80430920.fl = 0;
             (fn_80083B78)(p);
         } else if ((k & 0x800) && lbl_804CC0CA == 2) {
             if (lbl_804CC0C0 != 0) {
                 (fn_80253EE4)(lbl_804CC0C0, 0.0f);
             }
             lbl_804CC0CC = 4;
-            lbl_80430920.m14 = 300;
-            lbl_80430920.m0 = 0;
+            lbl_80430920.state = 300;
+            lbl_80430920.fl = 0;
             (fn_80083B78)(p);
         } else {
             if (k & 0x100001) {
                 if (lbl_804CC0C4 == 1) {
-                    (fn_80253EE4)(lbl_80373AA0 + 0x31, 0.0f);
+                    (fn_80253EE4)("SFX_SYS_CURSOR_WINDOW_MOVE2", 0.0f);
                 }
                 lbl_804CC0C4 = 0;
                 { int y = lbl_80430920.m22; int x = lbl_80430920.m20; setPos(&lbl_80430920, y, 4, x); }
             }
             if (k & 0x200002) {
                 if (lbl_804CC0C4 == 0) {
-                    (fn_80253EE4)(lbl_80373AA0 + 0x31, 0.0f);
+                    (fn_80253EE4)("SFX_SYS_CURSOR_WINDOW_MOVE2", 0.0f);
                 }
                 lbl_804CC0C4 = 1;
                 { int y = lbl_80430920.m26; int x = lbl_80430920.m24; setPos(&lbl_80430920, y, 4, x); }
@@ -791,323 +687,77 @@ void fn_802836C0(void* p) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_8028392C from src/game/rN_8025EEF0/fn_80280A00.cpp */
+/* ---- fn_8028392C from src/game/rN_8025EEF0/fn_8028392C.cpp */
 namespace tu_f5 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Confirm dialog (E_SysMessWin): open it with one or two texts, and close it from outside. */
 }
-#undef RN_FLAGS_PLAIN
-#define RN_FLAGS_PLAIN
 #pragma use_lmw_stmw on
 extern "C" {
-f32 fn_8017F68C(f32 a, f32 b, f32 t, f32 d, int mode);
+extern void* lbl_80392C18[];
 }
 extern "C" {
-void* memset(void* p, int v, unsigned n);
-}
-extern "C" {
-extern u8* lbl_804CC0AC;
-}
-extern "C" {
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-};
-}
-extern "C" {
-extern Bars* lbl_804CC0A8;
-}
-extern "C" {
-extern char lbl_803738BC[];
-}
-extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
-extern const char* lbl_80392C58[][2];
-}
-extern "C" {
-extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode) {
-    const char* s = lbl_80373AA0 + 0x4D;
-    if (mode == 1) {
+/* One text; the cursor starts on `choice`, and only YES has a sound of the caller's */
+void fn_8028392C(char* text, int choice, const char* yesSound, u8 icon, void* parent, int kind) {
+    const char* s = "SFX_SYS_CANCEL1";
+    if (kind == 1) {
         (fn_80081050)(lbl_80392C18, parent);
     } else {
         (fn_80081194)(lbl_80392C18, parent);
     }
-    lbl_804CC0B0[0] = a;
+    lbl_804CC0B0[0] = text;
     lbl_804CC0B0[1] = 0;
-    lbl_804CC0C4 = c;
-    lbl_804CC0B8 = d;
+    lbl_804CC0C4 = choice;
+    lbl_804CC0B8 = yesSound;
     lbl_804CC0BC = s;
     lbl_804CC0C0 = s;
-    lbl_804CC0C8 = g;
-    lbl_804CC0CA = mode;
+    lbl_804CC0C8 = icon;
+    lbl_804CC0CA = kind;
 }
 }
 #pragma pop
 } /* namespace tu_f5 */
 
-/* ---- fn_802839C4 from src/game/rN_8025EEF0/fn_80280A00.cpp */
+/* ---- fn_802839C4 from src/game/rN_8025EEF0/fn_8028392C.cpp */
 namespace tu_f5 {
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode) {
-    if (mode == 1) {
+void fn_802839C4(char* text, char* text2, int choice, const char* yesSound, const char* noSound, const char* cancelSound,
+                 u8 icon, void* parent, int kind) {
+    if (kind == 1) {
         (fn_80081050)(lbl_80392C18, parent);
     } else {
         (fn_80081194)(lbl_80392C18, parent);
     }
-    lbl_804CC0B0[0] = a;
-    lbl_804CC0B0[1] = (void*)b;
-    lbl_804CC0C4 = c;
-    lbl_804CC0B8 = d;
-    lbl_804CC0BC = e;
-    lbl_804CC0C0 = f;
-    lbl_804CC0C8 = g;
-    lbl_804CC0CA = mode;
+    lbl_804CC0B0[0] = text;
+    lbl_804CC0B0[1] = text2;
+    lbl_804CC0C4 = choice;
+    lbl_804CC0B8 = yesSound;
+    lbl_804CC0BC = noSound;
+    lbl_804CC0C0 = cancelSound;
+    lbl_804CC0C8 = icon;
+    lbl_804CC0CA = kind;
 }
 }
 #pragma pop
 } /* namespace tu_f5 */
 
-/* ---- fn_80283A58 from src/game/rN_8025EEF0/fn_80280A00.cpp */
+/* ---- fn_80283A58 from src/game/rN_8025EEF0/fn_8028392C.cpp */
 namespace tu_f5 {
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" {
-void fn_80283B5C(void* p);
-}
-extern "C" {
-void fn_80288A2C(void* p);
-}
-extern "C" {
-class SndObj {
-public:
-    virtual void v08(); virtual void v0C();
-    virtual int isPlaying();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void stop(int a);
-};
-}
-extern "C" {
-SndObj* fn_8024F3FC(int a);
-}
-extern "C" {
-void fn_80288DE8(u8* p);
-}
-extern "C" {
-void fn_8028A3F8(u8* p);
-}
-extern "C" {
-void fn_8028A45C(u8* p);
-}
-extern "C" {
-void fn_800A8660(void);
-}
-extern "C" {
-void fn_800BEC84(void* p);
-}
-extern "C" {
-void* fn_800A75E8(int a, int b);
-}
-extern "C" {
-void fn_800B1120(void* p);
-}
-extern "C" {
-void fn_800B1628(void* p, int a);
-}
-extern "C" {
-void fn_800B5344(void* p, int a);
-}
-extern "C" {
-void fn_800B4574(void* p, int a, int b);
-}
-extern "C" {
-void fn_800B54DC(void* p, int a);
-}
-extern "C" {
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-}
-extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
-void fn_8027D948(u8* p);
-}
-extern "C" {
-void fn_8027F728(u8* p);
-}
-extern "C" {
-extern u8 lbl_80392E00[];
-}
-extern "C" {
-struct Fade8A {
-    u8 pad[0x32];
-    s16 m32;
-    f32 m34;
-    u8 pad38;
-    u8 m39;
-    u8 pad3A[0x54 - 0x3A];
-    int m54;
-    s16 m58;
-    u8 m5A;
-    f32 m5C;
-    u8 pad60[0x6A - 0x60];
-    u8 m6A;
-    u8 pad6B[0x78 - 0x6B];
-    f32 m78;
-    s16 m7C, m7E, m80, m82;
-    int m84, m88;
-};
-}
-extern "C" {
-void fn_8028A4C0(void* parent);
-}
-extern "C" {
-extern u8 lbl_80430920[];
-}
-extern "C" {
-extern u8 lbl_80430D00[];
-}
-extern "C" {
-extern u8 lbl_80430D2C[];
-}
-extern "C" {
-extern u8 lbl_80430CE0[];
-}
-extern "C" {
-extern char lbl_803932EC[], lbl_803932FC[];
-}
-extern "C" {
-extern void* lbl_804CC0F0;
-}
-extern "C" {
-int fn_80348D78(void);
-}
-extern "C" {
-void fn_8008A068(int a);
-}
-extern "C" {
-void fn_8024E3AC(f32 v);
-}
-extern "C" {
-void fn_80256BF8(void* p);
-}
-extern "C" {
-void fn_80256D70(void* p);
-}
-extern "C" {
-void* fn_8029C7D8(void);
-}
-extern "C" {
-void fn_8029D3E8(void* a, int b, int c);
-}
-extern "C" {
-void fn_8030D66C(int i);
-}
-extern "C" {
-void fn_8030D688(int i);
-}
-extern "C" {
-void fn_800893AC(void* proc);
-}
-extern "C" {
-void fn_8008939C(void* proc);
-}
-extern "C" {
-void fn_8028A7C8(void);
-}
-extern "C" {
-void fn_8024DEF0(f32 v);
-}
-extern "C" {
-void fn_80256EE8(void* p);
-}
-extern "C" {
-void fn_8025704C(f32 v);
-}
-extern "C" {
-void fn_80256FA4(void* p);
-}
-extern "C" {
-void fn_802570D0(f32 v);
-}
-extern "C" {
-u32 fn_8030585C(int w, int h, int a, int b, int c);
-}
-extern "C" {
-void* fn_80079958(u32 size, int align);
-}
-extern "C" {
-void DCInvalidateRange(void* p, u32 n);
-}
-extern "C" {
-void fn_80305A40(void* o, void* p, int w, int h, int a, int b, int c, int d);
-}
-extern "C" {
-void fn_80305C94(void* o, int a, int b, int c, int d, int e, f32 x, f32 y, f32 z);
-}
-extern "C" {
-extern u8 lbl_80392ED8[];
-}
-extern "C" {
-extern u8 lbl_80392F30[];
-}
-extern "C" {
-class PadV {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual u32 v24();
-    virtual void v28();
-    virtual u32 v2C();
-};
-}
-extern "C" {
-PadV* fn_8007B594(int i);
-}
 extern "C" {
 static inline BOOL procFound(void* c) { return (fn_80083B84)(c) != 0; }
 }
 extern "C" {
-PadV* fn_8028BACC(void);
-}
-extern "C" {
+/* Start closing the dialog if it is open. The jump is meant for the label at the end of the script, but that one is
+   0x3E7, and fn_80083DC4 compares all 16 bits: it finds no label 0xE7 and leaves the process where it is. */
 void fn_80283A58(void) {
     if (procFound(lbl_80392C18)) {
-        *(s16*)(lbl_80430920 + 0x14) = 0x12C;
-        *(s16*)lbl_80430920 = 0;
+        lbl_80430920.state = 300;
+        lbl_80430920.fl = 0;
         (fn_80083DC4)((fn_80083B84)(lbl_80392C18), 0xE7);
     }
 }
@@ -1118,7 +768,6 @@ void fn_80283A58(void) {
 /* ---- fn_80283AC0 from src/game/rN_8025EEF0/fn_8027D46C.cpp */
 namespace tu_f4 {
 #pragma push
-#undef RN_FLAGS_PLAIN
 #pragma use_lmw_stmw on
 extern "C" {
 extern u8 lbl_80392C18[];

@@ -37,6 +37,7 @@
  */
 #pragma force_active off
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/mueffect.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
@@ -174,23 +175,7 @@ struct KeyList {
     KeyEntry e[1];
 };
 extern "C" {
-extern char lbl_803842E8[];
-}
-extern "C" {
-extern char lbl_803842F4[];
-}
-extern "C" {
-extern void* lbl_80384218[];
-}
-extern "C" {
-/* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
-}
-extern "C" {
-extern u8 lbl_80384278[];
-}
-extern "C" {
-extern u8 lbl_803842C8[];
 }
 extern "C" {
 extern u8 lbl_803EC898[];
@@ -490,21 +475,19 @@ extern "C" {
 void* fn_80076F60(const char*);
 }
 extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-void fn_800E1E00(WaitProc* p) {
-    /*P*/
-    int i;
-    Voice* v;
-    int j;
+/* These two are not static: the string of such an inline function is a writable object of its own behind the other data
+ * of the file, that of the last function first (0x803842F4 and 0x803842E8). It carries the function's name, which
+ * therefore must be unique in the link. The locals are declared in the order that gives the original registers. */
+inline void releaseAramSounds(WaitProc* p) {
     const char* s;
-/*E*/
+    int j;
+    Voice* v;
+    int i;
     for (i = 0; i < 16; i++) {
         v = (fn_8024F50C)(i);
         if (v && v->active() && v->sd) {
             s = v->sd->name;
-            if ((fn_80291480)(s, lbl_803842F4) == s) {
+            if ((fn_80291480)(s, "SFX_ARAM_") == s) {
                 v->stop(0);
             }
         }
@@ -513,6 +496,29 @@ void fn_800E1E00(WaitProc* p) {
         (fn_802573EC)();
     }
 }
+}
+extern "C" {
+inline BOOL aramVoicePlaying() {
+    const char* s;
+    Voice* v;
+    int i;
+    for (i = 0; i < 16; i++) {
+        v = (fn_8024F50C)(i);
+        if (v && v->active() && v->sd) {
+            s = v->sd->name;
+            if ((fn_80291480)(s, "SFX_ARAM_") == s) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+}
+extern "C" {
+#pragma use_lmw_stmw on
+}
+extern "C" {
+void fn_800E1E00(WaitProc* p) { releaseAramSounds(p); }
 }
 #pragma pop
 } /* namespace tu_f0 */
@@ -528,29 +534,9 @@ extern "C" {
 }
 extern "C" {
 void fn_800E1EC0(WaitProc* p) {
-    /*P*/
-    int i;
-    Voice* v;
-    const char* s;
-    int f;
-/*E*/
-    if (p->n30 <= 0) {
-        for (i = 0; i < 16; i++) {
-            v = (fn_8024F50C)(i);
-            if (v && v->active() && v->sd) {
-                s = v->sd->name;
-                if ((fn_80291480)(s, lbl_803842E8) == s) {
-                    f = 1;
-                    goto done;
-                }
-            }
-        }
-        f = 0;
-    done:
-        if (!f) {
-            if ((p->t38 = p->t38 + 1) >= 0x708) {
-                (fn_80083B78)(p);
-            }
+    if (p->n30 <= 0 && !aramVoicePlaying()) {
+        if ((p->t38 = p->t38 + 1) >= 0x708) {
+            (fn_80083B78)(p);
         }
     }
 }
@@ -586,18 +572,25 @@ namespace tu_f0 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
-/* lbl_80384218: class of the wait process above (fn_800E1E00 run, fn_800E1EC0
- * update); the TU defines it here, ahead of fn_800E21D0's jump table. */
-extern "C" void fn_800E1DEC(void);
+void fn_800E1DEC(WaitProc*);
 }
 extern "C" {
-extern char lbl_80366F18[];
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the names of the processes are not in the string pool */
 }
 extern "C" {
 void* lbl_80384218[9] = {
-    (void*)0x2003, lbl_80366F18, (void*)0x200F, (void*)fn_800E1DEC,
-    (void*)0x2004, (void*)fn_800E1E00, (void*)0x201A, (void*)fn_800E1EC0, 0,
+    (void*)0x2003, (void*)"E_MuSoundStack",
+    (void*)0x200F, (void*)fn_800E1DEC,
+    (void*)0x2004, (void*)fn_800E1E00,
+    (void*)0x201A, (void*)fn_800E1EC0,
+    0
 };
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void* fn_800E1FE0(ModelDef* m, void* h) {
@@ -643,6 +636,9 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
 extern "C" {
 static inline void cmpPath(char* path, ModelDef* m) {
     char name[0x40];
@@ -667,6 +663,9 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
 extern "C" {
 int fn_800E21D0(ModelDef* m) {
     if (m->flags & 0x1000) {
@@ -700,6 +699,9 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
 extern "C" {
 char* fn_800E22F8(ModelDef* m, char* buf) {
     strcpy(buf, m->name);
@@ -738,6 +740,55 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+extern "C" {
+void fn_800E2CA4(ModelProc*);
+}
+extern "C" {
+int fn_800E2D14(ModelProc*);
+}
+extern "C" {
+int fn_800E2D64(ModelProc*);
+}
+extern "C" {
+void fn_800E2D8C(ModelProc*);
+}
+extern "C" {
+void fn_800E3614(ModelProc*);
+}
+extern "C" {
+int fn_800E369C(ModelProc*);
+}
+extern "C" {
+void fn_800E376C(ModelProc*);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_80384278[20] = {
+    (void*)0x2003, (void*)"E_MuEffect",
+    (void*)0x2004, (void*)fn_800E376C,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800E2CA4, /* loads the files; goes to 0 if flag 0x8000 is clear */
+    (void*)0x2014, (void*)fn_800E2D14, /* until they are there */
+    (void*)0x1001,
+    (void*)0x2014, (void*)fn_800E2D64, /* start delay */
+    (void*)0x200F, (void*)fn_800E2D8C, /* makes the model; goes to 1 if there is no file */
+    (void*)0x201A, (void*)fn_800E3614,
+    (void*)0x2015, (void*)fn_800E369C, /* until its child effects are gone */
+    (void*)0x00011001,
+    0
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 Vec fn_800E240C(ModelProc* p) {
     Vec r = {0.0f, 0.0f, 0.0f};
@@ -892,23 +943,7 @@ struct KeyList {
     KeyEntry e[1];
 };
 extern "C" {
-extern char lbl_803842E8[];
-}
-extern "C" {
-extern char lbl_803842F4[];
-}
-extern "C" {
-extern void* lbl_80384218[];
-}
-extern "C" {
-/* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
-}
-extern "C" {
-extern u8 lbl_80384278[];
-}
-extern "C" {
-extern u8 lbl_803842C8[];
 }
 extern "C" {
 extern u8 lbl_803EC898[];
@@ -1664,6 +1699,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 static inline const char* subName(int k) {
     if (k >= 0) {
@@ -1712,6 +1753,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 struct Lst {
@@ -1875,23 +1922,7 @@ struct KeyList {
     KeyEntry e[1];
 };
 extern "C" {
-extern char lbl_803842E8[];
-}
-extern "C" {
-extern char lbl_803842F4[];
-}
-extern "C" {
-extern void* lbl_80384218[];
-}
-extern "C" {
-/* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
-}
-extern "C" {
-extern u8 lbl_80384278[];
-}
-extern "C" {
-extern u8 lbl_803842C8[];
 }
 extern "C" {
 extern u8 lbl_803EC898[];
@@ -2696,6 +2727,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E2A78(ModelProc* p) {
@@ -2830,6 +2867,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 static inline void setRx(ModelProc* p, f32 v) {
@@ -3118,6 +3161,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 static inline ModelProc* firstModel(ModelProc* q) {
@@ -3149,6 +3198,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E36E4(AnimHost** h) {
@@ -3168,7 +3223,6 @@ void fn_800E36E4(AnimHost** h) {
 M2C_UNK fn_80011CBC();
 s8 * fn_80083B84();
 extern u8 fn_800E36E4[0x88];
-extern u8 lbl_80384218[0x24];
 extern s32 lbl_804CB5F4;
 void fn_800E376C(s8 *arg0) {
     M2C_UNK (*temp_r12)();
@@ -3200,6 +3254,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E3810(const char* name, void* parent) {
@@ -3225,6 +3285,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E3A10(const char* name, void* parent) {
@@ -3247,6 +3313,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E3C04(const char* name, void* parent) {
@@ -3270,6 +3342,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E3E38(const char* name, void* parent) {
@@ -3293,6 +3371,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E4060(const char* name, void* parent) {
@@ -3313,6 +3397,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 ModelProc* fn_800E4278(const char* name, void* parent) {
@@ -3345,7 +3435,6 @@ s8 *fn_800E44B4(s8 *arg0) {
 s32 fn_800893E4();
 typedef u8 tu_T_fn_800E44B4_12[0x18];
 #define fn_800E44B4 (*(tu_T_fn_800E44B4_12*)&fn_800E44B4)
-extern u8 lbl_80384278[0x50];
 s32 fn_800E44CC(void) {
     return fn_800893E4(lbl_80384278, fn_800E44B4, 0) != 0;
 }
@@ -3472,6 +3561,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 int fn_800E4674(ModelProc* p) {
@@ -3504,6 +3599,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 static inline int kInl(ModelProc* p, int key) {
@@ -3530,6 +3631,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 static inline void setCol(ModelData* d, Colr c) {
@@ -3610,6 +3717,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E48C8(ModelProc* p, const Vec* v) {
@@ -3648,6 +3761,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E4918(ModelProc* p, f32 v) {
@@ -3664,6 +3783,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E49AC(ModelProc* p, f32 v) {
@@ -3680,6 +3805,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_800E4A40(ModelProc* p, f32 v) {
@@ -3722,6 +3853,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 extern "C" {
 class VoiceH {
@@ -3795,19 +3932,16 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 extern "C" {
 #pragma use_lmw_stmw off
-}
-extern "C" {
-/* 94.0f, negated at run time (lfs + fneg): a variable, not a literal (as a
- * literal the compiler folds -94.0f). The typedef keeps the build's literal
- * rewrite (rw=) away from it. */
-typedef f32 f32_var;
-}
-extern "C" {
-extern f32_var lbl_804CD91C;
 }
 extern "C" {
 void fn_800E4C14(ModelProc* p) {
@@ -3902,7 +4036,7 @@ void fn_800E4C14(ModelProc* p) {
             (fn_803128AC)(&mq, -304.0f, 0.0f, 0.0f);
             (fn_80312378)(&mq, &mo, &mo);
             if ((fn_800D44EC)()) {
-                (fn_803128AC)(&mq, lbl_804CD91C, 0.0f, 0.0f);
+                (fn_803128AC)(&mq, 94.0f, 0.0f, 0.0f);
                 (fn_80312378)(&mq, &mo, &mo);
             }
             break;
@@ -3913,7 +4047,8 @@ void fn_800E4C14(ModelProc* p) {
             (fn_803128AC)(&mq, 304.0f, 0.0f, 0.0f);
             (fn_80312378)(&mq, &mo, &mo);
             if ((fn_800D44EC)()) {
-                (fn_803128AC)(&mq, -lbl_804CD91C, 0.0f, 0.0f);
+                f32 dx = 94.0f;
+                (fn_803128AC)(&mq, -dx, 0.0f, 0.0f);
                 (fn_80312378)(&mq, &mo, &mo);
             }
             break;
@@ -3935,13 +4070,15 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
-extern "C" {
-/* defined here: after fn_800E4C14's literals, before fn_800E515C's */
-__declspec(section ".sdata2") f32_var lbl_804CD91C = 94.0f;
-}
 extern "C" {
 void fn_800E515C(ModelProc* p) {
     /*P*/
@@ -4056,15 +4193,13 @@ M2C_UNK fn_8007E154();
 M2C_UNK fn_8007E164();
 M2C_UNK fn_8007E174();
 void fn_8007E4E4(s32, f32, f32, f32, f32);
-/* prototyped: with float literals for the labels (the build's rw=), an unprototyped call would pass them as double constants */
+/* prototyped: an unprototyped call would pass the float literals as doubles */
 M2C_UNK fn_8007E7DC();
 M2C_UNK fn_800800D4();
 M2C_UNK fn_80080308();
 M2C_UNK fn_80080910();
 typedef u8 tu_T_fn_800E3594_26[0x80];
 #define fn_800E3594 (*(tu_T_fn_800E3594_26*)&fn_800E3594)
-extern f32 lbl_804CD8D8;
-extern f32 lbl_804CD8FC;
 void fn_800E56B8(s8 *arg0) {
     s32 temp_r3;
     s32 temp_r31;
@@ -4087,7 +4222,7 @@ void fn_800E56B8(s8 *arg0) {
         }
         fn_8007E154();
         temp_r3 = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x30), s16 *, 8);
-        fn_8007E4E4(temp_r3, (0.0f), (0.0f), (f32) temp_r3, (1.0f));
+        fn_8007E4E4(temp_r3, 0.0f, 0.0f, (f32) temp_r3, 1.0f);
         fn_8007E174(0, 0x410);
         fn_8007E7DC(0xFF);
         fn_8007E164();
@@ -4107,6 +4242,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -4139,6 +4280,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -4191,6 +4338,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -4261,7 +4414,7 @@ int a, s8 *p, s8 *q
 #pragma push
 #pragma cplusplus off
 void fn_800E5BCC(s8 *arg0) {
-    M2C_FIELD(arg0, f32 *, 0x50) = (f32) (0.0f);
+    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
 }
 #pragma pop
 #pragma cplusplus on
@@ -4273,6 +4426,12 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
@@ -4316,9 +4475,36 @@ namespace tu_f0 {
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+extern "C" {
+void fn_800E5BCC(RotProc*);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_803842C8[8] = {
+    (void*)0x2003, (void*)"E_MuShoot",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800E5BCC,
+    (void*)0x201A, (void*)fn_800E5BD8,
+    0
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 static inline void spawnRot(ModelProc* p, int n, Vec b, Vec a) {
     if (n >= 0) {

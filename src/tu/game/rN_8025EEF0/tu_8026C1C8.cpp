@@ -8,8 +8,10 @@
  *   src/game/rN_8025EEF0/fn_8025F6A0.cpp
  *   src/game/rN_8025EEF0/fn_8026D0F8.cpp
  */
+#define Fe8StringPool Fe8StringPool__tu_fn_8026C1C8
 #pragma force_active off
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/fe8_import.h"
 #pragma force_active on
 
 /* ---- fn_8026C1C8 from src/game/rN_8025EEF0/fn_8026C1C8.cpp */
@@ -19,6 +21,11 @@ extern "C" {
 /* FE8 (Path of Radiance) save transfer: copies person data through a stream */
 }
 #pragma use_lmw_stmw on
+extern "C" {
+/* the strings of the functions go into the unit's pool, see fe8_import.h */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 struct BufData { u8* buf; u8* cur; int size; u8 own; };
 class Buf : public BufData {
 public:
@@ -32,9 +39,6 @@ extern u8 lbl_80380928[];
 }
 extern "C" {
 extern u8 lbl_80380940[];
-}
-extern "C" {
-extern char lbl_8037336C[];
 }
 extern "C" {
 extern char lbl_804CA3B8[8];
@@ -92,6 +96,44 @@ static inline void readerDtor(Reader* r) {
 }
 }
 extern "C" {
+/* The characters of Path of Radiance. Numbers used elsewhere in this file: 0 is "nobody". */
+// Original address: 0x803922E8.
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+NamePair lbl_803922E8[FE8_CHARACTERS] = {
+    /* 0x00 */
+    {"", 0}, {"IKE", 0}, {"TIAMAT", 0}, {"SENERIO", 0}, {"MIST", 0}, {"GREIL", 0}, {"GREIL_MAP1", 0}, {"OSCAR", 0},
+    {"BOLE", 0}, {"BOLE_MAP1", 0}, {"LOFA", 0}, {"CHINON", 0}, {"GATRIE", 0}, {"DUMMY1", 0},
+    {"ERINCIA_QUEEN", "ERINCIA"}, {"GEOFFRAY", 0},
+    /* 0x10 */
+    {"ULYSSES", 0}, {"KEVIN", 0}, {"KILROY", 0}, {"LUCHINO", 0}, {"ZIHARK", 0}, {"DALAHOWE", "WUHALADA"}, {"DUMMY2", 0},
+    {"CEPHERAN_FAKE", 0}, {"ZELGIUS", 0}, {"BLACKKNIGHT", "DARKKNIGHT"}, {"SIGRUN", 0}, {"TANIS", 0}, {"MARCIA", 0},
+    {"MAKAROV", 0}, {"TOPUCK", 0}, {"MWARIM", 0},
+    /* 0x20 */
+    {"SOANVALCKE", "SOANEVALCKE"}, {"ELAICE", 0}, {"CALILL", 0}, {"LARGO", "CALILL"}, {"STELLA", 0}, {"VOKE", "VOLKE"},
+    {"SOTHE", 0}, {"WAYU", 0}, {"DUMMY4", 0}, {"LEKAIN", 0}, {"HETZEL", 0}, {"OLIVER", 0}, {"HEATHER", 0}, {"MELTY", 0},
+    {"ASHNARD", 0}, {"PRAGUE", 0},
+    /* 0x30 */
+    {"BEUFORRES", 0}, {"ENA", 0}, {"HAAR", 0}, {"JILL", 0}, {"TAURONEO", 0}, {"NEPENEE", "NEPHENEE"}, {"CHAP", 0},
+    {"DUMMY5", 0}, {"DUMMY6", 0}, {"DUMMY7", 0}, {"NASIR", 0}, {"CAINEGHIS", 0}, {"GIFFCA", 0}, {"LETHE", "RETHE"},
+    {"MORDY", 0}, {"LAY", 0},
+    /* 0x40 */
+    {"TIBARN", 0}, {"VULCI", 0}, {"JANAFF", 0}, {"NAESALA", 0}, {"NEALUCHI", 0}, {"RIEUSION", 0}, {"LEARNE", 0},
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 BOOL fn_8026C1C8(BufObj* p, void* a, void* b) {
     Reader r;
     Reader& rr = r;
@@ -116,8 +158,8 @@ BOOL fn_8026C1C8(BufObj* p, void* a, void* b) {
     (fn_8026C4C0)(p, (Buf*)&rr);
     (fn_8026CA0C)(p, (u8*)p->v08());
     (fn_8026CDD0)(p, (u8*)p->v08());
-    (fn_80077174)(lbl_8037336C);
-    (fn_80077174)(lbl_8037336C + 5);
+    (fn_80077174)("J8DB");
+    (fn_80077174)("P8DB");
     (fn_800763E0)(a);
     readerDtor(&r);
     return 1;
@@ -130,6 +172,12 @@ BOOL fn_8026C1C8(BufObj* p, void* a, void* b) {
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 void fn_8008A5E4(Buf* w, int v);
 }
@@ -147,12 +195,12 @@ int fn_8026C348(Buf*, Buf* w) {
     int n;
     int i;
     Reader r;
-    (fn_8008A4B0)(&r, lbl_8037336C + 0xA, 0);
+    (fn_8008A4B0)(&r, "PersonData8", 0);
     n = (fn_8008A1DC)(&r);
     if ((u32)n > 0x47) {
         n = 0x47;
     }
-    (fn_80076D48)(lbl_8037336C + 5, w->v10());
+    (fn_80076D48)("P8DB", w->v10());
     for (i = 0; i < n; i++) {
         (fn_8008A5AC)(w, i + 1);
         r.cur += 0x18;
@@ -175,18 +223,21 @@ int fn_8026C348(Buf*, Buf* w) {
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" {
-/* SS: pool-order helper, not needed in the TU */
-}
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 int fn_8026C4C0(Buf*, Buf* w) {
     Reader r;
     int n;
     int v;
     int i;
-    (fn_8008A4B0)(&r, lbl_8037336C + 0x16, 0);
+    (fn_8008A4B0)(&r, "JobData8", 0);
     n = (fn_8008A1DC)(&r);
-    (fn_80076D48)(lbl_8037336C, w->v10());
+    (fn_80076D48)("J8DB", w->v10());
     for (i = 0; i < n; i++) {
         (fn_8008A5AC)(w, i + 1);
         r.cur += 0x14;
@@ -194,7 +245,7 @@ int fn_8026C4C0(Buf*, Buf* w) {
         v = 0;
         { for (int m = 0; m < 5; m++) {
             const char* t = (const char*)(fn_8008A1DC)(&r);
-            if (t != 0 && (fn_80291188)(t, lbl_8037336C + 0x1F) == 0) {
+            if (t != 0 && (fn_80291188)(t, "SI8_HIGHER") == 0) {
                 v = 0x14;
             }
         } }
@@ -219,72 +270,6 @@ extern "C" {
 /* Base-menu loaders, the bonus-exp reader, misc procs. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-int fn_800E272C(const char* s);
-}
-extern "C" {
-void fn_800E24F8(const char* s);
-}
-extern "C" {
-extern char lbl_803921F0[], lbl_803921E4[], lbl_803921D8[], lbl_803921C4[], lbl_803921B0[], lbl_8039219C[], lbl_8039218C[];
-}
-extern "C" {
-extern char lbl_80392160[], lbl_80392154[], lbl_80392148[], lbl_80392134[], lbl_80392120[], lbl_8039210C[], lbl_803920FC[];
-}
-extern "C" {
-extern const char* lbl_80391FA0[][2];
-}
-extern "C" {
-extern char lbl_8039216C[], lbl_803920DC[];
-}
-extern "C" {
-void fn_8026BE70(void* p);
-}
-extern "C" {
-void fn_8026BF7C(void);
-}
-extern "C" {
-int fn_800CD4DC(void);
-}
-extern "C" {
-void fn_80252418(const char* s, f32 v);
-}
-extern "C" {
-void fn_80250D64(int a, f32 b, f32 c);
-}
-extern "C" {
-extern char lbl_803922D8[];
-}
-extern "C" {
-extern u8 lbl_804CAB08;
-}
-extern "C" {
-void fn_8026C034(u8* p);
-}
-extern "C" {
-int fn_800D2150(void);
-}
-extern "C" {
-void fn_8026C0B0(void* p);
-}
-extern "C" {
-void fn_800D1D14(const char* s, int a, int b);
-}
-extern "C" {
-extern char lbl_803920B8[], lbl_803920CC[];
-}
-extern "C" {
-void fn_8026C118(void);
-}
-extern "C" {
-extern u8 lbl_80391FD8[];
-}
-extern "C" {
-struct Proc54 { u8 pad[0x4C]; int m4C; int m50; u8 m54; };
-}
-extern "C" {
-void fn_8026C17C(void* parent);
-}
 extern "C" {
 /* Byte stream over a file, with an owned buffer. Stack object. */
 struct Reader { u8* buf; u8* cur; int size; u8 own; void* vt; };
@@ -335,6 +320,12 @@ BOOL fn_8026C650(void*, void* a) {
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 int fn_8026C75C(void*, Buf* w, void* src) {
     int c1;
@@ -407,12 +398,12 @@ int fn_8026C75C(void*, Buf* w, void* src) {
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" {
-struct NamePair { const char* a; const char* b; };
-}
-extern "C" {
-extern NamePair lbl_803922E8[];
-}
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 struct PairHdr { u8 pad[4]; int n; };
 }
@@ -491,8 +482,8 @@ void fn_8026CA0C(void*, u8* data) {
     u8* t1;
     e = data + 8;
     n = *(u32*)(data + 4);
-    t1 = (fn_80077064)(lbl_8037336C + 5);
-    t2 = (fn_80077064)(lbl_8037336C);
+    t1 = (fn_80077064)("P8DB");
+    t2 = (fn_80077064)("J8DB");
     for (i = 0; i < n; e += 0x24, i++) {
         s8 id;
         u8* a;
@@ -533,6 +524,12 @@ void fn_8026CA0C(void*, u8* data) {
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 static inline int findId2(const char* const& s) {
     NamePair* t = lbl_803922E8;
@@ -573,7 +570,7 @@ u8* q;
     const char* s;
     base = data + 8;
     count = *(int*)(data + 4);
-    (fn_8008A4B0)(&r, lbl_8037336C + 0x2A, 0);
+    (fn_8008A4B0)(&r, "RelianceData8", 0);
     n = (fn_8008A1DC)(&r);
     zero = 0;
     for (i = 0; i < n; i++) {
@@ -770,24 +767,6 @@ extern "C" {
 void fn_8026A340(void);
 }
 extern "C" {
-extern u8 lbl_80391E80[];
-}
-extern "C" {
-extern u8 lbl_80392068[];
-}
-extern "C" {
-void* fn_8026B958(void* parent);
-}
-extern "C" {
-void fn_8026B968(void);
-}
-extern "C" {
-void fn_8026C178(void);
-}
-extern "C" {
-void* fn_8026C1B8(void* parent);
-}
-extern "C" {
 void fn_8026D01C(void** p, u8* a) {
     p[0] = a;
     p[1] = a + 8;
@@ -802,6 +781,12 @@ namespace tu_f0 {
 #undef ADDS
 #define ADDS(i, j) e[i] += a[j] + b[j]
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 u8* fn_8026D02C(PairTbl* p, u8* q) {
     const char* s = (const char*)(q + 4);
@@ -820,16 +805,12 @@ extern "C" {
 }
 #pragma use_lmw_stmw on
 extern "C" {
-extern char lbl_8037336C[];
+/* the strings of the functions go into the unit's pool, see fe8_import.h */
 }
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_80105260(void* a, const char* s);
-}
-extern "C" {
-struct NamePair { const char* a; const char* b; };
-}
-extern "C" {
-extern NamePair lbl_803922E8[];
 }
 extern "C" {
 struct PairHdr { u8 pad[4]; int n; };
@@ -924,7 +905,7 @@ void fn_8026D0F8(PairTbl* p) {
     (fn_80105704)(v);
     n = *(int*)p->h;
     { for (int i0 = 0; i0 < n; i0++) {
-        (fn_80105260)(v, lbl_8037336C + 0x38);
+        (fn_80105260)(v, "IID_COIN");
     } }
     lbl_804CB80C = 0;
     lbl_804CB800 = 0;
@@ -942,26 +923,26 @@ void fn_8026D0F8(PairTbl* p) {
                     other = lbl_803922E8[*(s8*)o].a;
                     if (w <= *(u32*)other) {
                         if (q[0x1C] >= 1) {
-                            (fn_80290D04)(buf88, 0x40, lbl_8037336C + 0x41, name, other);
+                            (fn_80290D04)(buf88, 0x40, "FLG_8_%s_%s_C", name, other);
                             (fn_802452B4)((fn_8024BC94)(), buf88);
                         }
                         if (q[0x1C] >= 2) {
-                            (fn_80290D04)(buf88, 0x40, lbl_8037336C + 0x4F, name, other);
+                            (fn_80290D04)(buf88, 0x40, "FLG_8_%s_%s_B", name, other);
                             (fn_802452B4)((fn_8024BC94)(), buf88);
                         }
                         if (q[0x1C] >= 3) {
-                            (fn_80290D04)(buf88, 0x40, lbl_8037336C + 0x5D, name, other);
+                            (fn_80290D04)(buf88, 0x40, "FLG_8_%s_%s_A", name, other);
                             (fn_802452B4)((fn_8024BC94)(), buf88);
                         }
                         flag = 1;
-                        if ((fn_80291188)(name, lbl_8037336C + 0x6B) != 0 && (fn_80291188)(other, lbl_8037336C + 0x6B) != 0) {
+                        if ((fn_80291188)(name, "LARGO") != 0 && (fn_80291188)(other, "LARGO") != 0) {
                             flag = 0;
                         }
                         dispName(a, name);
                         dispName(b, other);
                         if (a != 0 && b != 0) {
-                            (fn_80290D04)(buf48, 0x40, lbl_8037336C + 0x71, a);
-                            (fn_80290D04)(buf8, 0x40, lbl_8037336C + 0x71, b);
+                            (fn_80290D04)(buf48, 0x40, "PID_%s", a);
+                            (fn_80290D04)(buf8, 0x40, "PID_%s", b);
                             u1 = (fn_8010B1D8)(buf48);
                             u2 = (fn_8010B1D8)(buf8);
                             if (u1 != 0 && u2 != 0) {

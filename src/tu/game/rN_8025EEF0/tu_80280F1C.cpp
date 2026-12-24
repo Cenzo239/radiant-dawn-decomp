@@ -27,13 +27,56 @@ extern "C" {
 /* Clear record list: input */
 }
 extern "C" {
-extern char lbl_80392C08[];
-}
-extern "C" {
 f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d);
 }
 extern "C" {
 double fn_80295CF0(double a);
+}
+extern "C" {
+/* The screen's window archives by language ([1] = widescreen), and lbl_80392B18, the script of its process
+   (fn_80282848 starts it): load the archive, set up, fade in, then fn_80280F1C each frame until it breaks, fade out. */
+void fn_80280F1C(RecScr* o);
+}
+extern "C" {
+void fn_802811E8(RecScr* o);
+}
+extern "C" {
+void fn_80282720(void* p);
+}
+extern "C" {
+void fn_802827BC(void* p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+const char* lbl_80392AE0[7][2] = {
+    {"window/clearrecord.cms", "window/clearrecord_w_en.cms"},
+    {"window/clearrecord_en.cms", "window/clearrecord_w_en.cms"},
+    {"window/clearrecord_de.cms", "window/clearrecord_w_de.cms"},
+    {"window/clearrecord_fr.cms", "window/clearrecord_w_fr.cms"},
+    {"window/clearrecord_es.cms", "window/clearrecord_w_es.cms"},
+    {"window/clearrecord_it.cms", "window/clearrecord_w_it.cms"},
+    {"window/clearrecord_en.cms", "window/clearrecord_w_en.cms"},
+};
+}
+extern "C" {
+void* lbl_80392B18[19] = {
+    (void*)0x2003, (void*)"ClearRecordProc", (void*)0x2004, (void*)fn_802827BC,
+    (void*)0x100A, (void*)0x201A, (void*)fn_80282720, (void*)0x200F, (void*)fn_802811E8, (void*)0x1104,
+    (void*)0x22102, (void*)0xC8, (void*)0x1104,
+    (void*)0x201A, (void*)fn_80280F1C,
+    (void*)0x32102, (void*)0xC8, (void*)0x1104, 0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void fn_80280F1C(RecScr* o) {
@@ -45,7 +88,7 @@ void fn_80280F1C(RecScr* o) {
     pr = lbl_804CB5B8->v48();
     held = lbl_804CB5B8->v3C();
     if ((pr & 0x400) || (pr & 0x800)) {
-        (fn_80253EE4)(lbl_80392C08, 0.0f);
+        clearRecPlayCancel();
         (fn_80083B78)(o);
         return;
     }
@@ -95,10 +138,7 @@ extern "C" {
 extern char __files[];
 }
 extern "C" {
-extern char lbl_80392B64[];
-}
-extern "C" {
-extern void* lbl_80392AE0[][2];
+extern const char* lbl_80392AE0[][2];
 }
 extern "C" {
 extern char lbl_804CA798[8];
@@ -116,7 +156,7 @@ void* fn_80079150(u32);
 }
 extern "C" {
 /* operator new */
-void* fn_8001D3B4(void* p);
+void* fn_8001D3B4(const char* s);
 }
 extern "C" {
 void* fn_80177284(void (*f)(void*), void* p);
@@ -180,6 +220,16 @@ static inline void msgOut(const char* m, void* f) {
     (fn_80291BD0)();
 }
 static inline void lengthError() { msgOut("vector length error", __files + 0xA0); }
+/* Room for n rows. Not static: its literal is a writable object of its own (0x80392B64, the first of those described in
+   clear_record.h, because the compiler reads this function after them); the name must be unique in the link. */
+inline Rec* clearRecAlloc(u32 n) {
+    Rec* mem = (Rec*)(fn_80079150)(n * sizeof(Rec));
+    if (mem == 0) {
+        (fn_80290B48)(__files + 0xA0, "Memory allocation failure");
+        (fn_80291BD0)();
+    }
+    return mem;
+}
 extern "C" {
 /* The library's vector<Rec>, with its split buffer. */
 }
@@ -244,11 +294,7 @@ static inline void push_back(RecVec* v, const Rec& x) {
             nc = MAX_SIZE;
         }
         if (nc > MAX_SIZE) lengthError();
-        mem = (Rec*)(fn_80079150)(nc * sizeof(Rec));
-        if (mem == 0) {
-            (fn_80290B48)(__files + 0xA0, lbl_80392B64);
-            (fn_80291BD0)();
-        }
+        mem = clearRecAlloc(nc);
         buf.first = mem;
         buf.cap = nc;
         buf.start = v->size;
@@ -358,12 +404,6 @@ static const C4 k11 = {0xFF, 0xFF, 0xFF, 0xFF};
 }
 extern "C" {
 static const C4 k10 = {0xFF, 0xFF, 0xFF, 0xFF};
-}
-extern "C" {
-extern char lbl_80392BD8[], lbl_80392BBC[], lbl_80392BAC[], lbl_80392BC8[], lbl_80392B98[], lbl_80392B80[], lbl_80392B8C[];
-}
-extern "C" {
-extern char lbl_804CAB48[4], lbl_804CAB40[8], lbl_804CAB38[8], lbl_804CAB30[4], lbl_804CAB2C[4], lbl_804CAB34[4], lbl_804CAB28[4], lbl_804CAB20[4], lbl_804CAB24[4];
 }
 extern "C" {
 void fn_8028270C(void*);
@@ -501,7 +541,7 @@ void fn_802818FC(RecScr* o) {
     (fn_80080578)(0);
     (fn_80080308)();
     pos(450.0f);
-    (fn_80290DDC)(buf, (fn_800D0864)(lbl_80392BD8));
+    clearRecTitle(buf);
     w = (fn_800CA3DC)(buf, -1, 0.8f);
     tbegin((s16)(0x130 - ((u32)w >> 1)), 67.0f);
     tend((fn_800CD204)(0x3E), 0.8f, buf);
@@ -544,32 +584,32 @@ void fn_802818FC(RecScr* o) {
                 pos2((u16)y, 300.0f);
                 (fn_8007E164)();
                 (fn_800D0AE4)(0, lv2);
-                (fn_80290DDC)(buf, lbl_804CAB48, (fn_800D0864)(lbl_804CAB40));
+                clearRecLap(buf);
                 tbegin(bx, 5.0f);
                 tend((fn_800CD204)(1), 0.8f, buf);
-                (fn_80290DDC)(buf, lbl_804CAB38, (fn_80118C44)(v));
+                clearRecName(buf, (fn_80118C44)(v));
                 tbegin(145.0f, 5.0f);
                 tend((fn_800CD204)(0x3E), 0.8f, buf);
                 switch (kind) {
                 case 2:
-                    (fn_80290DDC)(buf, lbl_804CAB34, (fn_800D0864)(lbl_80392BC8));
+                    clearRecManiac(buf);
                     mode = 0xE;
                     break;
                 case 1:
-                    (fn_80290DDC)(buf, lbl_804CAB30, (fn_800D0864)(lbl_80392BBC));
+                    clearRecHard(buf);
                     mode = 0xD;
                     break;
                 case 0:
-                    (fn_80290DDC)(buf, lbl_804CAB2C, (fn_800D0864)(lbl_80392BAC));
+                    clearRecNormal(buf);
                     mode = 0xC;
                     break;
                 }
                 tbegin(372.0f, 5.0f);
                 tend((fn_800CD204)(1), 0.8f, buf);
-                (fn_80290DDC)(buf, lbl_80392B98, tm / 3600, (tm % 3600) / 60, tm % 60);
+                clearRecTime(buf, tm);
                 tbegin(104.0f, 32.0f);
                 tend((fn_800CD204)(1), 1.0f, buf);
-                (fn_80290DDC)(buf, lbl_804CAB28, pts);
+                clearRecNumber(buf, pts);
                 if (pts > 9999) {
                     tbegin(381.0f, 32.0f);
                     tend((fn_800CD204)(1), 1.0f, buf);
@@ -612,9 +652,9 @@ void fn_802818FC(RecScr* o) {
     (fn_80179A84)(o->m50);
     pos(400.0f);
     if (o->m4D > 4) {
-        (fn_80290DDC)(buf, lbl_804CAB24, (fn_800D0864)(lbl_80392B8C));
+        clearRecHelpScroll(buf);
     } else {
-        (fn_80290DDC)(buf, lbl_804CAB20, (fn_800D0864)(lbl_80392B80));
+        clearRecHelp(buf);
     }
     (fn_801C6D9C)(buf, 0xFF, 0xFF, 0);
 }
@@ -631,92 +671,6 @@ extern "C" {
 /* Conversation room, and assorted small procs in the back half of the region. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
 extern "C" {
 extern char lbl_804CAB10[8];
 }

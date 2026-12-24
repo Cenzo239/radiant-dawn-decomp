@@ -4,7 +4,6 @@
  * game code 0x8027D7CC..0x8027DDD4 (3 functions)
  * Sources:
  *   src/game/rN_8025EEF0/fn_8027D7CC.cpp
- *   src/game/rN_8025EEF0/fn_80280A00.cpp
  *   src/game/rN_8025EEF0/fn_8027DA1C.cpp
  */
 #pragma force_active off
@@ -119,104 +118,19 @@ void fn_8027D7CC(u8* p) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_8027D948 from src/game/rN_8025EEF0/fn_80280A00.cpp */
+/* ---- fn_8027D948 from src/game/rN_8025EEF0/fn_8027DA1C.cpp */
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
-}
-#undef RN_FLAGS_PLAIN
-#define RN_FLAGS_PLAIN
-#pragma use_lmw_stmw on
-extern "C" {
-f32 fn_8017F68C(f32 a, f32 b, f32 t, f32 d, int mode);
+/* Model viewport proc: start it, place and draw the model */
 }
 extern "C" {
-void* memset(void* p, int v, unsigned n);
+/* The strings are Shift-JIS names, of an animation and of values in the unit's battle data. The compiler pools them
+   into one object, lbl_80373720. */
 }
-extern "C" {
-extern u8* lbl_804CC0AC;
-}
-extern "C" {
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-};
-}
-extern "C" {
-extern Bars* lbl_804CC0A8;
-}
-extern "C" {
-extern char lbl_803738BC[];
-}
-extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
-extern const char* lbl_80392C58[][2];
-}
-extern "C" {
-extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_80283B5C(void* p);
-}
-extern "C" {
-void fn_80288A2C(void* p);
-}
-extern "C" {
-class SndObj {
-public:
-    virtual void v08(); virtual void v0C();
-    virtual int isPlaying();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void stop(int a);
-};
-}
-extern "C" {
-SndObj* fn_8024F3FC(int a);
-}
-extern "C" {
-void fn_80288DE8(u8* p);
-}
-extern "C" {
-void fn_8028A3F8(u8* p);
-}
-extern "C" {
-void fn_8028A45C(u8* p);
-}
+#pragma pool_strings on
+#pragma readonly_strings on
+struct C4 { u8 r, g, b, a; };
 extern "C" {
 void fn_800A8660(void);
 }
@@ -245,9 +159,6 @@ extern "C" {
 void fn_800B26B0(void* p, const char* s, int a, u16 b);
 }
 extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
 void fn_8027D948(u8* p) {
     void* u = *(void**)(p + 0x78);
     (fn_800A8660)();
@@ -267,23 +178,17 @@ void fn_8027D948(u8* p) {
     (fn_800B4574)(p, *(int*)(p + 0xA0), 0);
     (fn_800B54DC)(p, -1);
     int v = 0xFFFF;
-    (fn_800B26B0)(p, lbl_80373720, -1, v);
+    (fn_800B26B0)(p, "\x8D\x5C\x82\xA6" /* "stance" */, -1, v);
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
 /* ---- fn_8027DA1C from src/game/rN_8025EEF0/fn_8027DA1C.cpp */
-namespace tu_f2 {
+namespace tu_f1 {
 #pragma push
-#undef RN_FLAGS_PLAIN
-extern "C" {
-/* Model viewport proc: place and draw the model */
-}
-struct C4 { u8 r, g, b, a; };
-extern "C" {
-extern char lbl_80373720[];
-}
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 f32 fn_800A7370(void* p, const char* s);
 }
@@ -364,16 +269,15 @@ void fn_8027DA1C(View* v) {
     u8 mrz[0x30];
     if (v->m78 != 0 && v->mdl != 0) {
     {
-        const char* s = lbl_80373720;
         f32 px = (f32)(v->x + v->w / 2);
-        f32 k = (fn_800A7370)(v->m78, s + 5);
+        f32 k = (fn_800A7370)(v->m78, "\x82\x51\x82\x63\x8D\x82\x93\x78" /* "2D height" */);
         f32 d = (f32)v->h * k / 100.0f;
         f32 py = (f32)v->y + d;
         f32 pz = (f32)v->z;
         f32 rx = 10.0f;
-        f32 ry = 3.6f * (fn_800A7370)(v->m78, s + 0xE);
+        f32 ry = 3.6f * (fn_800A7370)(v->m78, "\x82\x51\x82\x63\x89\xF1\x93\x5D" /* "2D rotation" */);
         f32 rz = 0.0f;
-        f32 sc = (fn_800A7370)(v->m78, s + 0x17);
+        f32 sc = (fn_800A7370)(v->m78, "\x82\x51\x82\x63\x83\x58\x83\x50\x81\x5B\x83\x8B" /* "2D scale" */);
         (fn_80312654)(mrx0, 0x78, 3.1415927f);
         (fn_80312654)(mrx, 0x78, 0.017453292f * rx);
         (fn_80312654)(mry, 0x79, 0.017453292f * ry);
@@ -420,6 +324,6 @@ void fn_8027DA1C(View* v) {
 }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f1 */
 
 #pragma force_active off

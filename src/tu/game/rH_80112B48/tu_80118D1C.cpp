@@ -41,12 +41,6 @@ extern "C" {
 extern void* memset(void*, int, u32);
 }
 extern "C" {
-extern f32 lbl_804CDCB8;
-}
-extern "C" {
-extern f32 lbl_804CDCC0;
-}
-extern "C" {
 Vec* fn_80118B20(void* o, Vec* ret, void* x, void* y, f32 fx, f32 fy);
 }
 extern "C" {

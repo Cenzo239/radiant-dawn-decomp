@@ -28,17 +28,6 @@ struct ListW {
     LNode* anchor;
     LNode* first;
 };
-class TalkItem {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual int v10();
-    int kind;
-    struct { u8 pad[4]; void* a; void* b; }* info;
-};
-extern "C" {
-extern char lbl_803728A8[];
-}
 extern "C" {
 extern char lbl_80390EF4[];
 }
@@ -49,51 +38,7 @@ extern "C" {
 void fn_801E2E00(void*, s32);
 }
 extern "C" {
-void* fn_801E5640(void*, s32, s32);
-}
-extern "C" {
-TalkItem* fn_80240868(void*);
-}
-extern "C" {
-BOOL fn_80058718(void);
-}
-extern "C" {
-BOOL fn_8002460C(void);
-}
-extern "C" {
-void fn_801D237C(void*);
-}
-extern "C" {
-void* fn_800D4228(const char*);
-}
-extern "C" {
-void fn_800893C4(void* proc);
-}
-extern "C" {
-void fn_801E5860(void);
-}
-extern "C" {
-void* fn_8010B1D8(void*);
-}
-extern "C" {
-void fn_800A0BE8(void*, void*, s32, void*);
-}
-extern "C" {
-void* fn_80068CF8(void);
-}
-extern "C" {
-BOOL fn_80068D74(void);
-}
-extern "C" {
-void fn_80068D34(s32);
-}
-extern "C" {
-void fn_80068C58(void);
-}
-extern "C" {
-void fn_800A0998(void*, void*);
-}
-extern "C" {
+/* Destructor of the list of conversations (slot +0x08 of its class table) */
 ListW* fn_80241A00(ListW* w, s32 del) {
     if (w) {
         w->vt = lbl_80390EF4;

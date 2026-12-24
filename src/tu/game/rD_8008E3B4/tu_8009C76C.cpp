@@ -144,18 +144,14 @@ typedef struct MovieProc {
 } MovieProc;
 }
 extern "C" {
-extern u8 lbl_80364968[];
-}
-extern "C" {
 extern u8 lbl_80381960[];
 }
 extern "C" {
+/* script "Finale", in fn_8009C4CC.cpp */
 extern u8 lbl_803819D8[];
 }
 extern "C" {
-void* fn_8009E554(void* cls, void* parent);
-}
-extern "C" {
+/* script "P_FIN", in fn_8009C4CC.cpp */
 void fn_80083B78(void* proc);
 }
 extern "C" {
@@ -279,9 +275,7 @@ extern "C" {
 void fn_8014C64C(void);
 }
 extern "C" {
-void* fn_8009C464(void* parent);
-}
-extern "C" {
+ 
 void* fn_8009C4BC(void* parent);
 }
 extern "C" {

@@ -321,15 +321,6 @@ extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 }
 extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-void fn_8022860C(void* s);
-}
-extern "C" {
 struct Sc3 { u8 p[0x40]; u8 a40; };
 }
 extern "C" {
@@ -370,12 +361,6 @@ extern char lbl_80390198[];
 }
 extern "C" {
 void* fn_8022919C(void);
-}
-extern "C" {
-extern char lbl_80371F70[];
-}
-extern "C" {
-char* fn_8022A7C0(void);
 }
 extern "C" {
 void fn_8022B5A0(VO0N* o);

@@ -4,14 +4,11 @@
  * game code 0x800AE940..0x800AF120 (12 functions)
  * Sources:
  *   src/game/rG_800A3D88/fn_800AE940.cpp
- *   src/game/rG_800A3D88/fn_800AE4AC.cpp
- *   src/game/rG_800A3D88/fn_800AAFAC.cpp
  *   src/game/rG_800A3D88/fn_800AEE68.cpp
  */
 #pragma force_active off
 #include "game/rG_800A3D88/types.h"
-#include "game/rG_800A3D88/battle.h"
-#include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AE940.h"
 #pragma force_active on
 
 /* ---- fn_800AE940 from src/game/rG_800A3D88/fn_800AE940.cpp */
@@ -25,13 +22,6 @@ struct Bg { u8 p[0x34]; f32 m34; void* m38; BgM* m3c; void* m40; };
 }
 extern "C" {
 struct BgE { u8 p[4]; const char* m4; };
-}
-extern "C" {
-extern char lbl_803656F8[];
-}
-extern "C" {
-#undef S
-#define S(a) (lbl_803656F8 + ((a) - 0x803656F8))
 }
 extern "C" {
 long long OSGetTime();
@@ -122,15 +112,15 @@ int fn_800AE940(Bg* b, int k) {
     }
     const char* n = (fn_800A7CE8)(k)->m4;
     if (n == NULL) return 0;
-    (fn_80290DDC)(f.buf, lbl_803656F8, n, n);
-    if ((fn_8023F9F4)((fn_8017F37C)(f.buf, S(0x80365702), 0)) == 0x40000) return 0;
-    b->m38 = (fn_8023F1A4)((fn_8017F37C)(f.buf, S(0x80365702), 0), 0x2040);
+    (fn_80290DDC)(f.buf, "sky/%s/%s", n, n);
+    if ((fn_8023F9F4)((fn_8017F37C)(f.buf, ".cmp", 0)) == 0x40000) return 0;
+    b->m38 = (fn_8023F1A4)((fn_8017F37C)(f.buf, ".cmp", 0), 0x2040);
     b->m3c = (fn_80006E1C)();
-    (fn_80009214)(b->m3c, (fn_8017F37C)(f.buf, S(0x80365707), 0), 0x2040);
-    (fn_80009274)(b->m3c, (fn_8017F37C)(f.buf, S(0x8036570B), 0), 0x2040);
-    (fn_800092D4)(b->m3c, (fn_8017F37C)(f.buf, S(0x8036570E), 0), 0x2040);
-    if ((fn_8023F9F4)((fn_8017F37C)(f.buf, S(0x80365713), 0)) != 0x40000) {
-        (fn_80009150)(b->m3c, (fn_8017F37C)(f.buf, S(0x80365713), 0), 0x2040);
+    (fn_80009214)(b->m3c, (fn_8017F37C)(f.buf, ".gs", 0), 0x2040);
+    (fn_80009274)(b->m3c, (fn_8017F37C)(f.buf, ".g", 0), 0x2040);
+    (fn_800092D4)(b->m3c, (fn_8017F37C)(f.buf, ".tpl", 0), 0x2040);
+    if ((fn_8023F9F4)((fn_8017F37C)(f.buf, ".ga", 0)) != 0x40000) {
+        (fn_80009150)(b->m3c, (fn_8017F37C)(f.buf, ".ga", 0), 0x2040);
         if ((fn_8000A168)((fn_80007F10)(b->m3c), 0x19, &f.c)) {
             b->m3c->m5c = (f32)f.c / 100.0f;
         }
@@ -139,13 +129,13 @@ int fn_800AE940(Bg* b, int k) {
     b->m3c->flags |= 0x20000;
     (fn_80008F54)(b->m3c, 0x8C);
     (fn_80008F5C)(b->m3c, 3);
-    if ((fn_80008110)(b->m3c, S(0x80365717))) {
+    if ((fn_80008110)(b->m3c, "lens01")) {
         b->m40 = (fn_800A91B0)(b);
         (fn_800A8B80)(b->m40, b->m3c);
     } else {
         b->m40 = NULL;
     }
-    b->m34 = (fn_800A84A4)(S(0x8036571E));
+    b->m34 = (fn_800A84A4)(STR_SKY_SCALE);
     OSGetTime();
     return 1;
 }
@@ -153,638 +143,14 @@ int fn_800AE940(Bg* b, int k) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800AEBD4 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AEBD4 from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
-#undef S
+extern "C" {
+/* The sky of the battle scene (one original file, 0x800AE940-0x800AF120): the process E_BSkyActor. fn_800AE940, which
+ * loads a sky, is in fn_800AE940.cpp. */
+}
 #pragma auto_inline off
-extern "C" {
-extern const f32 lbl_804CD380;
-}
-extern "C" {
-extern const f32 lbl_804CD384;
-}
-extern "C" {
-extern const f32 lbl_804CD3AC;
-}
-extern "C" {
-extern const f32 lbl_804CD3B0;
-}
-extern "C" {
-extern const f32 lbl_804CD3B8;
-}
-extern "C" {
-extern char lbl_80365488[];
-}
-extern "C" {
-extern char lbl_803656F8[];
-}
-extern "C" {
-extern u8 lbl_8038224C[];
-}
-extern "C" {
-extern u8 lbl_80382440[];
-}
-extern "C" {
-extern u8 lbl_803824E0[];
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-struct UnitH { u8 pad[0x3F0]; struct UnitD* m3f0; };
-}
-extern "C" {
-struct UnitD { u16 flags; };
-}
-extern "C" {
-UnitH* fn_8002C738(SceneGlobal*);
-}
-extern "C" {
-void fn_80186AF0(UnitD*, void*);
-}
-extern "C" {
-BOOL fn_800ACE88(void*);
-}
-extern "C" {
-int fn_800BD280(Chan*);
-}
-extern "C" {
-u8 fn_8024F7EC(const char*);
-}
-extern "C" {
-void fn_80252850(int, f32);
-}
-extern "C" {
-int fn_80251838(int, const char*, f32);
-}
-extern "C" {
-void fn_80252738(int, f32);
-}
-extern "C" {
-void fn_800C835C(int, u16);
-}
-extern "C" {
-void* fn_80081194(void*, void*);
-}
-extern "C" {
-void* fn_80081050(void*, void*);
-}
-extern "C" {
-void* fn_80083B84(void*);
-}
-extern "C" {
-void fn_80134DB0();
-}
-extern "C" {
-void fn_80062598(void*, void*);
-}
-extern "C" {
-void fn_8012D78C();
-}
-extern "C" {
-void fn_80062380(void*, void*);
-}
-extern "C" {
-void fn_80134E30();
-}
-extern "C" {
-void fn_80062454(void*);
-}
-extern "C" {
-void fn_801314E0();
-}
-extern "C" {
-void fn_8012D620();
-}
-extern "C" {
-void fn_8012D908();
-}
-extern "C" {
-void fn_80068AFC(int);
-}
-extern "C" {
-void fn_80068A6C(int);
-}
-extern "C" {
-void fn_80068AB4(int);
-}
-extern "C" {
-void fn_8002BCC4(SceneGlobal*);
-}
-extern "C" {
-UnitH* fn_8002C590(SceneGlobal*);
-}
-extern "C" {
-int fn_8011F428(UnitD*);
-}
-extern "C" {
-void fn_8010301C(void*, void*, int, int, int);
-}
-extern "C" {
-void fn_801868E8(UnitD*, void*);
-}
-extern "C" {
-void fn_80081A90(void*);
-}
-extern "C" {
-void fn_8009E554(const char*, void*);
-}
-extern "C" {
-int fn_800A7C28(const char*);
-}
-extern "C" {
-int fn_800AE940(void*, int);
-}
-extern "C" {
-void fn_80006EE0(void*);
-}
-extern "C" {
-void fn_8023F1A8(void*);
-}
-extern "C" {
-void fn_80011CBC(void (*)(void*), void*);
-}
-extern "C" {
-BOOL fn_800AE4FC(void* p);
-}
-extern "C" {
-void fn_800AE4AC(void* p);
-}
-extern "C" {
-/* ChGet: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800AE58C(Battle* p);
-}
-extern "C" {
-void fn_800AE61C(Battle* p);
-}
-extern "C" {
-void fn_800AE634(Battle* p);
-}
-extern "C" {
-void* fn_800AE644(void* parent);
-}
-extern "C" {
-BOOL fn_800AE654();
-}
-extern "C" {
-void fn_800AE688(void* p);
-}
-extern "C" {
-void fn_800AE6C8();
-}
-extern "C" {
-void fn_800AE714();
-}
-extern "C" {
-void fn_800AE754();
-}
-extern "C" {
-void fn_800AE88C(void* p);
-}
-extern "C" {
-void fn_800AE8B8(void* p);
-}
-extern "C" {
-void* fn_800AE8E4(void* parent);
-}
-extern "C" {
-int fn_800AE8F4(void* p, const char* name);
-}
-extern "C" {
-struct Vec {
-    f32 x, y, z;
-};
-}
-extern "C" {
-struct Sub40 {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31[3];
-    Vec m34;
-};
-}
-extern "C" {
-struct PicP {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31[3];
-    f32 m34;
-    void* m38;
-    void* m3c;
-    Sub40* m40;
-    void* m44;
-};
-}
-extern "C" {
-void fn_800AEBD4(PicP* p) {
-    if (p->m3c != NULL) {
-        (fn_80011CBC)(fn_80006EE0, p->m3c);
-        if (p->m38 != NULL) {
-            (fn_80011CBC)(fn_8023F1A8, p->m38);
-        }
-        p->m3c = NULL;
-        p->m38 = NULL;
-        if (p->m40 != NULL) {
-            (fn_80081A90)(p->m40);
-            p->m40 = NULL;
-        }
-    }
-}
-}
-#pragma pop
-} /* namespace tu_f1 */
-
-/* ---- fn_800AEC54 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
-namespace tu_f1 {
-#pragma push
-#pragma auto_inline off
-extern "C" {
-void fn_800AEC54(PicP* p) {
-    Sub40* s = p->m40;
-    p->m30 = 1;
-    if (s != NULL) {
-        s->m30 = 1;
-    }
-}
-}
-#pragma pop
-} /* namespace tu_f1 */
-
-/* ---- fn_800AEC70 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
-namespace tu_f1 {
-#pragma push
-#pragma auto_inline off
-extern "C" {
-void fn_800AEC70(PicP* p) {
-    Sub40* s = p->m40;
-    p->m30 = 0;
-    if (s != NULL) {
-        s->m30 = 0;
-    }
-}
-}
-#pragma pop
-} /* namespace tu_f1 */
-
-/* ---- fn_800AEC8C from src/game/rG_800A3D88/fn_800AAFAC.cpp */
-namespace tu_f2 {
-#pragma push
-extern "C" {
-struct Ch { u8 pad[0x30]; Mdl* mdl; u8 p34[0x78-0x34]; void* data; };
-}
-extern "C" {
-struct Sc { u8 p[0xB]; s8 mB; };
-}
-extern "C" {
-struct Bat {
-    u8 p[0x3C];
-    Ch* e[2];
-    void* m44;
-    u8 p48[7];
-    u8 m4f;
-    u8 p50[0x68-0x50];
-    s8 m68, m69; u8 m6a, m6b;
-    u8 p6c[4];
-    Ch* m70;
-    Ch* m74;
-    s8 m78;
-    u8 m79;
-    s8 m7a;
-    u8 p7b;
-    u16 m7c;
-    s16 m7e;
-    u8 m80, m81, m82, m83, m84, m85;
-    Sc* m88;
-    u8 p8c[8];
-    int m94;
-};
-}
-extern "C" {
-extern char lbl_80365488[];
-}
-extern "C" {
-extern char lbl_803653B8[];
-}
-extern "C" {
-#undef STR
-#define STR(n) (lbl_80365488 + (n))
-}
-extern "C" {
-long long OSGetTime();
-}
-extern "C" {
-void fn_800A947C(Bat*);
-}
-extern "C" {
-Sc* fn_801CE7F4();
-}
-extern "C" {
-void fn_801CE800(Sc*);
-}
-extern "C" {
-void fn_800AB1D0(Bat*);
-}
-extern "C" {
-void fn_800AB310(Bat*);
-}
-extern "C" {
-int fn_800AB41C(Bat*);
-}
-extern "C" {
-void fn_80083DC4(void*, int);
-}
-extern "C" {
-void fn_800A98C0(Bat*);
-}
-extern "C" {
-void fn_800A95F4(Bat*);
-}
-extern "C" {
-f32 fn_800A7370(void*, const char*);
-}
-extern "C" {
-void fn_800B2810(Ch*, int, f32);
-}
-extern "C" {
-void fn_800AB734(Bat*);
-}
-extern "C" {
-void fn_800AB988(Bat*);
-}
-extern "C" {
-int fn_800BD280(Ch*);
-}
-extern "C" {
-void* fn_800B1728(Ch*);
-}
-extern "C" {
-int fn_800B591C(Ch*);
-}
-extern "C" {
-void fn_800A6DE4(void*, int);
-}
-extern "C" {
-void fn_800EE77C();
-}
-extern "C" {
-/* IsR: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* At: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* Upd: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* Loop: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800ADA7C(Bat* b);
-}
-extern "C" {
-int fn_801D0214(Sc*, int);
-}
-extern "C" {
-Ch* fn_800A93B8(Bat*, int);
-}
-extern "C" {
-int fn_801CFDEC(Sc*, int);
-}
-extern "C" {
-int fn_801CFA90(Sc*);
-}
-extern "C" {
-void fn_800A9E64(Bat*, int, int);
-}
-extern "C" {
-void fn_800A9FC8(Bat*, int, int);
-}
-extern "C" {
-void* fn_800A7D44(const char*);
-}
-extern "C" {
-void* fn_800A7E34(const char*);
-}
-extern "C" {
-const char* fn_801CFF0C(Sc*, int);
-}
-extern "C" {
-struct Fx { u8 p[8]; void* m8; };
-}
-extern "C" {
-void fn_800A6790(Fx*);
-}
-extern "C" {
-struct ExI { u8 p[0xC]; u8 mC; u8 p0d[0x98-0xD]; void* m98; void* m9c; };
-}
-extern "C" {
-struct Ex { u8 p[0x30]; ExI* m30; };
-}
-extern "C" {
-Ex* fn_800E3A10(void*, Bat*);
-}
-extern "C" {
-Ex* fn_800E3810(void*, Bat*);
-}
-extern "C" {
-f32 fn_800A84A4(const char*);
-}
-extern "C" {
-void fn_800AAE94(Ex*);
-}
-extern "C" {
-void fn_800AAF20(Ex*);
-}
-extern "C" {
-void fn_800E4904(Ex*, int, Ch*);
-}
-extern "C" {
-int fn_800A8208(const char*);
-}
-extern "C" {
-int fn_801CFE3C(Sc*, int);
-}
-extern "C" {
-int fn_800B1B48(Ch*, int, int, u16, int);
-}
-extern "C" {
-void fn_800A4B00(void*, Ch*);
-}
-extern "C" {
-void fn_800A5F08(void*, Ch*, int);
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-/* FindFx: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800AAFAC(Bat* b, int k);
-}
-extern "C" {
-void fn_8017EA78(int, int, int, int, int, Bat*);
-}
-extern "C" {
-void fn_8017F194(int, int, int, Bat*);
-}
-extern "C" {
-void fn_800A9E64(Bat* b, int v, int t);
-}
-extern "C" {
-#undef SG
-#define SG SceneGlobalY
-}
-extern "C" {
-struct SG { u8 p[0x3F0]; void* m3f0; u8 p3f4[0x890-0x3F4]; void* m890; u8 p894[0x15EC-0x894]; u32 flags; };
-}
-extern "C" {
-extern SG lbl_803C8E80;
-}
-extern "C" {
-void fn_8002BCC4(SG*);
-}
-extern "C" {
-u8* fn_8002C590(SG*);
-}
-extern "C" {
-int fn_8011F428(u16*);
-}
-extern "C" {
-void fn_8010301C(void*, void*, int, int, int);
-}
-extern "C" {
-u8* fn_8002C738(SG*);
-}
-extern "C" {
-void* fn_80134E30();
-}
-extern "C" {
-void fn_801868E8(void*, void*);
-}
-extern "C" {
-void fn_80081A90(void*);
-}
-extern "C" {
-#pragma use_lmw_stmw off
-}
-extern "C" {
-void fn_800AE774(void* p);
-}
-extern "C" {
-struct Pc { u8 p[0x3C]; u8* m3c; };
-}
-extern "C" {
-extern char lbl_803656F8[];
-}
-extern "C" {
-extern const f32 lbl_804CD3A0, lbl_804CD3A4, lbl_804CD3A8;
-}
-extern "C" {
-int fn_80007630(u8*, const char*);
-}
-extern "C" {
-void* fn_80010C18();
-}
-extern "C" {
-f32* fn_80010DA4(void*, int);
-}
-extern "C" {
-void fn_80312344(void*, void*);
-}
-extern "C" {
-void fn_80312318(void*);
-}
-extern "C" {
-Vec fn_800076E8(u8*, int);
-}
-extern "C" {
-void fn_803134C4(Vec*, Vec*);
-}
-extern "C" {
-void fn_8031356C(Vec*, Vec*, Vec*);
-}
-extern "C" {
-f32 fn_8031354C(Vec*, Vec*);
-}
-extern "C" {
-f64 fn_80295A90(f64);
-}
-extern "C" {
-void fn_80312830(void*, Vec*, f32);
-}
-extern "C" {
-u8* fn_800080B8(u8*);
-}
-extern "C" {
-void fn_80007EE4(u8*);
-}
-extern "C" {
-void fn_8001E694(void*, void*);
-}
-extern "C" {
-void fn_8001E6D0(void*, void*);
-}
-extern "C" {
-void fn_80312378(void*, void*, void*);
-}
-extern "C" {
-void fn_800AEC8C(Pc* p) {
-    u8* t; int n = (fn_80007630)(p->m3c, lbl_803656F8 + 0x31);
-    if (n < 0) return;
-    f32* cam = (fn_80010DA4)((fn_80010C18)(), 1);
-    if (cam == NULL) return;
-    u8 m0[0x30]; u8 m1[0x30]; u8 m2[0x30]; u8 m3[0x30];
-    (fn_80312344)(p->m3c + 0x10, m0);
-    (fn_80312318)(p->m3c + 0x10);
-    Vec e;
-    e = (fn_800076E8)(p->m3c, n);
-    (fn_803134C4)(&e, &e);
-    Vec f;
-    f.x = -cam[2];
-    f.y = -cam[3];
-    f.z = -cam[4];
-    (fn_803134C4)(&f, &f);
-    Vec ax;
-    (fn_8031356C)(&e, &f, &ax);
-    f32 d = (fn_8031354C)(&e, &f);
-    if (d >= lbl_804CD3A0) {
-        (fn_80312318)(m1);
-    } else if (d <= lbl_804CD3A4) {
-        (fn_80312830)(m1, &ax, lbl_804CD3A8);
-    } else {
-        (fn_80312830)(m1, &ax, (fn_80295A90)(d));
-    }
-    t = (fn_800080B8)(p->m3c);
-    (fn_80007EE4)(p->m3c);
-    t = t + n * 0x30;
-    (fn_80312344)(t, m3);
-    (fn_8001E694)(m3, m2);
-    (fn_8001E6D0)(m3, m3);
-    (fn_80312378)(m1, m2, m2);
-    (fn_8001E694)(m2, m2);
-    (fn_80312378)(m2, m3, t);
-    (fn_80312344)(m0, p->m3c + 0x10);
-}
-}
-#pragma pop
-} /* namespace tu_f2 */
-
-/* ---- fn_800AEE68 from src/game/rG_800A3D88/fn_800AEE68.cpp */
-namespace tu_f3 {
-#pragma push
-#undef STR
-#undef SG
-#pragma auto_inline off
-extern "C" {
-extern char lbl_803656F8[];
-}
-extern "C" {
-extern const f32 lbl_804CD3B0;
-}
 extern "C" {
 struct Vec {
     f32 x, y, z;
@@ -848,22 +214,58 @@ extern "C" {
 Vec fn_800076E8(void*, int);
 }
 extern "C" {
-void fn_800AFDFC(void*);
+void fn_80006EE0(void*);
 }
 extern "C" {
-void fn_80021FE8(int);
+void fn_8023F1A8(void*);
 }
 extern "C" {
-void fn_800E2170(void*, void*);
+void fn_80011CBC(void (*)(void*), void*);
 }
 extern "C" {
-void fn_80078E24(void*);
+void fn_80081A90(void*);
 }
 extern "C" {
-int fn_80008E5C(void*, int, int);
+void* fn_80081050(void*, void*);
 }
 extern "C" {
-int fn_80008E88(void*, int, int);
+void* fn_80083B84(void*);
+}
+extern "C" {
+void* fn_80010C18();
+}
+extern "C" {
+f32* fn_80010DA4(void*, int);
+}
+extern "C" {
+void fn_80312318(void*);
+}
+extern "C" {
+void fn_803134C4(Vec*, Vec*);
+}
+extern "C" {
+void fn_8031356C(Vec*, Vec*, Vec*);
+}
+extern "C" {
+f32 fn_8031354C(Vec*, Vec*);
+}
+extern "C" {
+f64 fn_80295A90(f64);
+}
+extern "C" {
+void fn_80312830(void*, Vec*, f32);
+}
+extern "C" {
+u8* fn_800080B8(u8*);
+}
+extern "C" {
+void fn_80007EE4(u8*);
+}
+extern "C" {
+void fn_8001E694(void*, void*);
+}
+extern "C" {
+void fn_8001E6D0(void*, void*);
 }
 extern "C" {
 struct Sub40 {
@@ -874,19 +276,144 @@ struct Sub40 {
 };
 }
 extern "C" {
+/* The process. */
 struct PicP {
     u8 pad[0x30];
-    u8 m30;
+    u8 m30;       /* the sky is drawn */
     u8 pad31[3];
-    f32 m34;
-    void* m38;
-    u8* m3c;
-    Sub40* m40;
+    f32 m34;      /* scale */
+    void* m38;    /* its files */
+    u8* m3c;      /* its model, NULL if there is no sky */
+    Sub40* m40;   /* its lens flare (process E_BLensActor) */
     void* m44;
 };
 }
 extern "C" {
-void fn_800AEC8C(PicP*);
+void fn_800AEBD4(PicP* p) {
+    if (p->m3c != NULL) {
+        (fn_80011CBC)(fn_80006EE0, p->m3c);
+        if (p->m38 != NULL) {
+            (fn_80011CBC)(fn_8023F1A8, p->m38);
+        }
+        p->m3c = NULL;
+        p->m38 = NULL;
+        if (p->m40 != NULL) {
+            (fn_80081A90)(p->m40);
+            p->m40 = NULL;
+        }
+    }
+}
+}
+#pragma pop
+} /* namespace tu_f1 */
+
+/* ---- fn_800AEC54 from src/game/rG_800A3D88/fn_800AEE68.cpp */
+namespace tu_f1 {
+#pragma push
+#pragma auto_inline off
+extern "C" {
+void fn_800AEC54(PicP* p) {
+    Sub40* s = p->m40;
+    p->m30 = 1;
+    if (s != NULL) {
+        s->m30 = 1;
+    }
+}
+}
+#pragma pop
+} /* namespace tu_f1 */
+
+/* ---- fn_800AEC70 from src/game/rG_800A3D88/fn_800AEE68.cpp */
+namespace tu_f1 {
+#pragma push
+#pragma auto_inline off
+extern "C" {
+void fn_800AEC70(PicP* p) {
+    Sub40* s = p->m40;
+    p->m30 = 0;
+    if (s != NULL) {
+        s->m30 = 0;
+    }
+}
+}
+#pragma pop
+} /* namespace tu_f1 */
+
+/* ---- fn_800AEC8C from src/game/rG_800A3D88/fn_800AEE68.cpp */
+namespace tu_f1 {
+#pragma push
+#pragma auto_inline off
+extern "C" {
+/* Turns the node of the sun to the camera. */
+void fn_800AEC8C(PicP* p) {
+    u8* t; int n = (fn_80007630)(p->m3c, "sun");
+    if (n < 0) return;
+    f32* cam = (fn_80010DA4)((fn_80010C18)(), 1);
+    if (cam == NULL) return;
+    u8 m0[0x30]; u8 m1[0x30]; u8 m2[0x30]; u8 m3[0x30];
+    (fn_80312344)(p->m3c + 0x10, m0);
+    (fn_80312318)(p->m3c + 0x10);
+    Vec e;
+    e = (fn_800076E8)(p->m3c, n);
+    (fn_803134C4)(&e, &e);
+    Vec f;
+    f.x = -cam[2];
+    f.y = -cam[3];
+    f.z = -cam[4];
+    (fn_803134C4)(&f, &f);
+    Vec ax;
+    (fn_8031356C)(&e, &f, &ax);
+    f32 d = (fn_8031354C)(&e, &f);
+    if (d >= 0.99f) {
+        (fn_80312318)(m1);
+    } else if (d <= -0.99f) {
+        (fn_80312830)(m1, &ax, 3.1415927f);
+    } else {
+        (fn_80312830)(m1, &ax, (fn_80295A90)(d));
+    }
+    t = (fn_800080B8)(p->m3c);
+    (fn_80007EE4)(p->m3c);
+    t = t + n * 0x30;
+    (fn_80312344)(t, m3);
+    (fn_8001E694)(m3, m2);
+    (fn_8001E6D0)(m3, m3);
+    (fn_80312378)(m1, m2, m2);
+    (fn_8001E694)(m2, m2);
+    (fn_80312378)(m2, m3, t);
+    (fn_80312344)(m0, p->m3c + 0x10);
+}
+}
+#pragma pop
+} /* namespace tu_f1 */
+
+/* ---- fn_800AEE68 from src/game/rG_800A3D88/fn_800AEE68.cpp */
+namespace tu_f1 {
+#pragma push
+#pragma auto_inline off
+extern "C" {
+/* No sky. The compiler inlines it into fn_800AF054, so the link drops the function itself; it stands here, because its
+ * constant 1.5 comes before the 0.0 of fn_800AEEFC. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+#pragma auto_inline on
+}
+extern "C" {
+static void Sky_Init(PicP* p) {
+    p->m30 = 1;
+    p->m38 = NULL;
+    p->m3c = NULL;
+    p->m40 = NULL;
+    p->m34 = 1.5f;
+}
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 BOOL fn_800AEE68(void* p, const char* name) {
@@ -898,7 +425,7 @@ BOOL fn_800AEE68(void* p, const char* name) {
     if (r->name == NULL) {
         return 0;
     }
-    (fn_80290DDC)(buf, lbl_803656F8 + 0x35, r->name, r->name);
+    (fn_80290DDC)(buf, "sky/%s/%s.cmp", r->name, r->name);
     if ((fn_8023F9F4)(buf) == 0x40000) {
         return 0;
     }
@@ -907,16 +434,20 @@ BOOL fn_800AEE68(void* p, const char* name) {
 }
 }
 #pragma pop
-} /* namespace tu_f3 */
+} /* namespace tu_f1 */
 
 /* ---- fn_800AEEFC from src/game/rG_800A3D88/fn_800AEE68.cpp */
-namespace tu_f3 {
+namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
 extern "C" {
 static inline int FindNode(u8* m) {
     if (m != NULL) {
-        int i = (fn_80007630)(m, lbl_803656F8 + 0x31);
+        int i = (fn_80007630)(m, "sun");
         if (i >= 0) {
             return i;
         }
@@ -935,7 +466,7 @@ void fn_800AEEFC(PicP* p) {
     if (p->m3c != NULL && p->m30 != 0) {
         Cam* c = (fn_8000F470)();
         (fn_8031292C)(m2, p->m34, p->m34, p->m34);
-        (fn_803128AC)(m3, c->d4, lbl_804CD3B0, c->dc);
+        (fn_803128AC)(m3, c->d4, 0.0f, c->dc);
         (fn_80312378)(m3, m2, m1);
         (fn_80312344)(m1, p->m3c + 0x10);
         (fn_800081D4)(p->m3c);
@@ -955,31 +486,32 @@ void fn_800AEEFC(PicP* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f3 */
+} /* namespace tu_f1 */
 
-/* ---- fn_800AF054 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AF054 from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
 extern "C" {
 void fn_800AF054(PicP* p) {
-    p->m30 = 1;
-    p->m38 = NULL;
-    p->m3c = NULL;
-    p->m40 = NULL;
-    p->m34 = lbl_804CD3AC;
+    Sky_Init(p);
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800AF078 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AF078 from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
-extern "C" {
-void fn_800AEEFC(PicP* p);
-}
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
 extern "C" {
 void fn_800AF078(PicP* p) {
     (fn_800AEEFC)(p);
@@ -988,10 +520,14 @@ void fn_800AF078(PicP* p) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800AF07C from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AF07C from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
 extern "C" {
 void fn_800AF07C(PicP* p) {
     p->m30 = 0;
@@ -1012,10 +548,34 @@ void fn_800AF07C(PicP* p) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800AF104 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AF104 from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the name of the process is an object of its own */
+}
+extern "C" {
+/* The script of the process. Command words: rJ_800799AC/NOTES.md, "Script format". */
+void* lbl_803824E0[10] = {
+    (void*)0x2003, (void*)"E_BSkyActor",
+    (void*)0x641002,                   /* layer 100: the end of the battle ends all its processes (fn_800A99C4) */
+    (void*)0x200F, (void*)fn_800AF054, /* no sky yet */
+    (void*)0x2004, (void*)fn_800AF07C, /* when it ends: frees the sky */
+    (void*)0x201A, (void*)fn_800AF078, /* every frame: draws it */
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void* fn_800AF104(void* parent) {
     return (fn_80081050)(lbl_803824E0, parent);
@@ -1024,10 +584,17 @@ void* fn_800AF104(void* parent) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800AF114 from src/game/rG_800A3D88/fn_800AE4AC.cpp */
+/* ---- fn_800AF114 from src/game/rG_800A3D88/fn_800AEE68.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma push
+#pragma force_active off
+#pragma auto_inline on
+#pragma pop
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+#pragma pop
 extern "C" {
 void* fn_800AF114() {
     return (fn_80083B84)(lbl_803824E0);

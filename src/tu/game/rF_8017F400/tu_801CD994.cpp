@@ -77,6 +77,8 @@ extern "C" {
 /* #line 1 "fn_801CAE88.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 typedef struct RGBA { u8 r, g, b, a; } RGBA;
 }
@@ -176,9 +178,6 @@ extern "C" {
 typedef struct PV { u8 pad[0x30]; struct { u8 pad[0xA4]; void* xA4; }* x30; } PV;
 }
 extern "C" {
-extern char lbl_8036EA00[];
-}
-extern "C" {
 extern BOOL fn_800B41C0(void*, const char*, Pt*, int, int);
 }
 extern "C" {
@@ -187,7 +186,7 @@ extern void fn_800E48C8(void*, Pt*);
 extern "C" {
 void fn_801CD994(PV* p) {
 Pt v;
-if ((fn_800B41C0)(p->x30->xA4, lbl_8036EA00, &v, -1, 0)) {
+if ((fn_800B41C0)(p->x30->xA4, "r_hand", &v, -1, 0)) {
 Pt t = v;
 (fn_800E48C8)(p, &t);
 }
@@ -199,18 +198,24 @@ Pt t = v;
 /* ---- fn_801CDA08 from src/game/auto/801C0000/fn_801CDA08.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 #pragma use_lmw_stmw on
 s8 * fn_800E3810();
 M2C_UNK fn_800E4904();
 M2C_UNK fn_800E4AF0();
 extern u8 fn_801CD994[0x74];
-extern u8 lbl_8036EA00[0x40];
+/* Scaffolding, not game code: the pool offset of the string of fn_801CD994, which comes first. */
+#pragma push
+#pragma force_active off
+/* StringPool_801CDA08: pool-order helper, not needed in the TU */
+#pragma pop
 void fn_801CDA08(s32 arg0) {
     s8 *temp_r3;
     s8 *temp_r5;
     s8 *temp_r6;
 
-    temp_r3 = fn_800E3810(lbl_8036EA00 + 7, arg0, lbl_8036EA00);
+    temp_r3 = fn_800E3810("EID_HANDPOWDER", arg0, "r_hand");
     if (temp_r3 != NULL) {
         fn_800E4904(temp_r3, 0, arg0);
         M2C_FIELD(M2C_FIELD(temp_r3, s8 **, 0x30), M2C_UNK **, 0x9C) = fn_801CD994;
@@ -237,9 +242,15 @@ void fn_801CDA9C(void){ s8 *r = fn_800E45B0(3); if (r != NULL) { fn_800E4B20(r, 
 /* ---- fn_801CDAE8 from src/game/auto/801C0000/fn_801CDAE8.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 M2C_UNK fn_800E24F8();
+#pragma push
+#pragma force_active off
+/* StringPool_801CDAE8: pool-order helper, not needed in the TU */
+#pragma pop
 void fn_801CDAE8(void) {
-    fn_800E24F8(lbl_8036EA00 + 7);
+    fn_800E24F8("EID_HANDPOWDER");
 }
 #pragma pop
 #pragma cplusplus on
@@ -248,14 +259,28 @@ void fn_801CDAE8(void) {
 namespace tu_f4 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994 and fn_801CDA08, which come first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CDAF8: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 }
 extern "C" {
 typedef struct Pt { f32 x, y, z; } Pt;
-}
-extern "C" {
-extern char lbl_8036EA00[];
 }
 extern "C" {
 extern void* fn_800B5784(void*, int);
@@ -302,8 +327,8 @@ void fn_801CDAF8(UA* u) {
             if (b) {
                 MA* m = (fn_800E3810)(b, u);
                 if (m) {
-                    f32 h = (fn_800A7370)(u->x78, lbl_8036EA00 + 0x16);
-                    f32 o = (fn_800A84A4)(lbl_8036EA00 + 0x1B);
+                    f32 h = (fn_800A7370)(u->x78, "\x8D\x82\x82\xB3" /* takasa: height */);
+                    f32 o = (fn_800A84A4)("\x94\xAD\x93\xAE\x8D\x82\x93\x78" /* hatsudo kodo: height of the effect */);
                     Pt p = (fn_800B377C)(u, -1);
                     if (m->n->xC4->x8 & 0x80) {
                         o = 0.0f;
@@ -324,6 +349,11 @@ void fn_801CDAF8(UA* u) {
 namespace tu_f4 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 extern void* fn_80011F0C(void);
 }
@@ -407,14 +437,29 @@ void fn_801CDC14(NH* n) {
 namespace tu_f5 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994, fn_801CDA08 and fn_801CDAF8, which come
+ * first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CDD5C: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 }
 extern "C" {
 struct Lab { u8 p0[0x40]; char x40[0x20]; void* x60; };
-}
-extern "C" {
-extern char lbl_8036EA00[];
 }
 extern "C" {
 extern int fn_800CA3DC(const char*, int, f32);
@@ -537,7 +582,7 @@ void fn_801CDD5C(Lab* p) {
     (fn_8001F4D8)(0, 0, 0x80, 0x20, 0x80, 0x20, tex, 6, 1);
     (fn_800104DC)(0);
     (fn_80011838)(-1);
-    strcpy(p->x40, lbl_8036EA00 + 0x24);
+    strcpy(p->x40, "");
 }
 }
 #pragma pop
@@ -566,6 +611,20 @@ namespace tu_f0 {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CE068: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 extern u32 fn_8030585C(int, int, int, int, int);
 }
@@ -598,11 +657,11 @@ void fn_801CE068(PW* p) {
 u32 sz;
 NN* n = *p->x30;
 sz = (fn_8030585C)(0x80, 0x20, 6, 0, 0);
-p->x60 = (fn_80078D9C)(sz, lbl_8036EA00 + 0x24, 0);
+p->x60 = (fn_80078D9C)(sz, "", 0);
 memset(p->x60, 0, sz);
 DCFlushRange(p->x60, sz);
 n->x88 = p;
-(fn_80014E24)((fn_80007F3C)(n), lbl_8036EA00 + 0x25, (void*)fn_801CDC14, 2);
+(fn_80014E24)((fn_80007F3C)(n), "font", (void*)fn_801CDC14, 2);
 if (p->x3F) n->x5C = 2.0f;
 }
 }
@@ -631,11 +690,12 @@ void fn_801CE130(s8 *arg0) {
 /* fn_801CE174: exact. Matched with decompdecomp agents. */
 typedef struct { float x, y, z; } FE10Vec801C83C4;
 void fn_800E48C8(void *, void *);
-extern const FE10Vec801C83C4 lbl_8036E9E8, lbl_8036E9F4;
-extern const float lbl_804CF76C;
 void fn_800106AC(int, void (*)(void *), void *);
 void fn_801CDD5C(void *);
 void fn_801CDD5C(void *obj);
+/* Scale of the panel (.rodata lbl_8036E9E8, lbl_8036E9F4): on the right of the screen it is mirrored. */
+static const FE10Vec801C83C4 scale_right = {-1.0f, 1.0f, 1.0f};
+static const FE10Vec801C83C4 scale_left = {1.0f, 1.0f, 1.0f};
 void fn_801CE174(void *obj)
 {
   char *p = obj;
@@ -647,7 +707,7 @@ void fn_801CE174(void *obj)
   if ((*((short *) (p + 0x3a))) > 0x130)
   {
     FE10Vec801C83C4 *dst;
-    a = lbl_8036E9E8;
+    a = scale_right;
     dst = (FE10Vec801C83C4 *) ((*((char **) (p + 0x30))) + 0x4c);
     if (dst)
     {
@@ -659,7 +719,7 @@ void fn_801CE174(void *obj)
   else
   {
     FE10Vec801C83C4 *dst;
-    b = lbl_8036E9F4;
+    b = scale_left;
     dst = (FE10Vec801C83C4 *) ((*((char **) (p + 0x30))) + 0x4c);
     dst->x = b.x;
     dst->y = b.y;
@@ -673,11 +733,11 @@ void fn_801CE174(void *obj)
   c = *((FE10Vec801C83C4 *) ((*((char **) (p + 0x30))) + 0x1c));
   if (c.y < ((float) limit))
   {
-    c.y += lbl_804CF76C;
+    c.y += 6.0f;
   }
   if (c.y > ((float) limit))
   {
-    c.y -= lbl_804CF76C;
+    c.y -= 6.0f;
   }
   d = c;
   fn_800E48C8(p, &d);
@@ -689,6 +749,8 @@ void fn_801CE174(void *obj)
 namespace tu_f9 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 extern "C" {
 typedef struct Pt { f32 x, y, z; } Pt;
 }
@@ -711,7 +773,19 @@ typedef struct PS {
 } PS;
 }
 extern "C" {
-extern char lbl_8036EA00[];
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994 .. fn_801CE068, which come first. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801CE2F4: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 extern void* fn_800E4278(const char*, void*);
@@ -759,7 +833,7 @@ void fn_801CE2F4(const char* s, u32 f, void* parent) {
     if (f & 8) y = 0x50;
     if (f & 4) { y = 0x190; z = 1; }
     if (f) {
-        p = (PS*)(fn_800E4278)(lbl_8036EA00 + 0x2A, parent);
+        p = (PS*)(fn_800E4278)("EID_SKILLPANEL", parent);
         p->x60 = 0;
         p->x30->x98 = (void*)fn_801CE068;
         p->x30->x9C = (void*)fn_801CE174;

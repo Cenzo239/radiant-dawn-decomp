@@ -52,9 +52,10 @@
 #pragma force_active off
 #include "game/rB_8002E1C4/types.h"
 #include "game/rE_800E5DE4/types.h"
+#include "game/rB_8002E1C4/statefn_str.h"
 #include "game/rB_8002E1C4/statefn.h"
 #include "game/rB_8002E1C4/statefn_bss.h"
-#define Item Item__tu_alt5
+#define Item Item__tu_alt6
 #include "game/rT_80026898/types.h"
 #undef Item
 #undef NULL
@@ -195,6 +196,15 @@ u32 flags;
 }
 extern "C" {
 /* #line 3 "statefn.h" */	/* stack depth 1 */
+/* #line 1 "statefn_str.h" */	/* stack depth 2 */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
+/* #line 4 "statefn.h" */	/* stack depth 1 */
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -238,7 +248,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -260,6 +301,24 @@ void* desc;
 int x8;
 Effect* xc;
 } BigStateObj;
+}
+extern "C" {
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+}
+extern "C" {
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
 }
 extern "C" {
 extern u8 lbl_StateBaseVt[];
@@ -296,15 +355,10 @@ extern "C" {
 extern StateObj lbl_804CB1A0;
 }
 extern "C" {
-extern u8 lbl_80379DA0[];
+extern RangeStateVt lbl_80379DA0;
 }
 extern "C" {
-#undef fn_8003CA20
-#define fn_8003CA20 fn_8003CA20__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CA20(void* a) { (fn_80039F2C)(lbl_803CA870.unit, 1); if (! lbl_804CB198) do { ((& lbl_804CB1A0)->desc = lbl_StateBaseVt, (& lbl_804CB1A0)->desc = ( lbl_80379DA0)); lbl_804CB198 = 1; } while (0); (fn_800D042C)(& lbl_804CB1A0, a); }
-#pragma pop
+void fn_8003CA20(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1A8;
@@ -313,15 +367,10 @@ extern "C" {
 extern StateObj lbl_804CB1B0;
 }
 extern "C" {
-extern u8 lbl_80379DA0[];
+extern RangeStateVt lbl_80379DA0;
 }
 extern "C" {
-#undef fn_8003CA88
-#define fn_8003CA88 fn_8003CA88__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CA88(void* a) { (fn_80039F2C)(lbl_803CA870.unit, 2); if (! lbl_804CB1A8) do { ((& lbl_804CB1B0)->desc = lbl_StateBaseVt, (& lbl_804CB1B0)->desc = ( lbl_80379DA0)); lbl_804CB1A8 = 1; } while (0); (fn_800D042C)(& lbl_804CB1B0, a); }
-#pragma pop
+void fn_8003CA88(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1B8;
@@ -330,15 +379,10 @@ extern "C" {
 extern StateObj lbl_804CB1C0;
 }
 extern "C" {
-extern u8 lbl_80379D6C[];
+extern RangeStateVt lbl_80379D6C;
 }
 extern "C" {
-#undef fn_8003CAF0
-#define fn_8003CAF0 fn_8003CAF0__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CAF0(void* a) { (fn_8003A03C)(lbl_803CA870.unit); if (! lbl_804CB1B8) do { ((& lbl_804CB1C0)->desc = lbl_StateBaseVt, (& lbl_804CB1C0)->desc = ( lbl_80379D6C)); lbl_804CB1B8 = 1; } while (0); (fn_800D042C)(& lbl_804CB1C0, a); }
-#pragma pop
+void fn_8003CAF0(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1C8;
@@ -347,15 +391,10 @@ extern "C" {
 extern StateObj lbl_804CB1D0;
 }
 extern "C" {
-extern u8 lbl_80379D38[];
+extern RangeStateVt lbl_80379D38;
 }
 extern "C" {
-#undef fn_8003CB54
-#define fn_8003CB54 fn_8003CB54__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CB54(void* a) { (fn_8003A250)(lbl_803CA870.unit); if (! lbl_804CB1C8) do { ((& lbl_804CB1D0)->desc = lbl_StateBaseVt, (& lbl_804CB1D0)->desc = ( lbl_80379D38)); lbl_804CB1C8 = 1; } while (0); (fn_800D042C)(& lbl_804CB1D0, a); }
-#pragma pop
+void fn_8003CB54(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1D8;
@@ -364,15 +403,10 @@ extern "C" {
 extern StateObj lbl_804CB1E0;
 }
 extern "C" {
-extern u8 lbl_80379D04[];
+extern RangeStateVt lbl_80379D04;
 }
 extern "C" {
-#undef fn_8003CBB8
-#define fn_8003CBB8 fn_8003CBB8__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CBB8(void* a) { (fn_8003A1FC)(lbl_803CA870.unit); if (! lbl_804CB1D8) do { ((& lbl_804CB1E0)->desc = lbl_StateBaseVt, (& lbl_804CB1E0)->desc = ( lbl_80379D04)); lbl_804CB1D8 = 1; } while (0); (fn_800D042C)(& lbl_804CB1E0, a); }
-#pragma pop
+void fn_8003CBB8(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1E8;
@@ -381,15 +415,10 @@ extern "C" {
 extern StateObj lbl_804CB1F0;
 }
 extern "C" {
-extern u8 lbl_80379CD0[];
+extern RangeStateVt lbl_80379CD0;
 }
 extern "C" {
-#undef fn_8003CC1C
-#define fn_8003CC1C fn_8003CC1C__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CC1C(void* a) { (fn_8003A0C4)(lbl_803CA870.unit); if (! lbl_804CB1E8) do { ((& lbl_804CB1F0)->desc = lbl_StateBaseVt, (& lbl_804CB1F0)->desc = ( lbl_80379CD0)); lbl_804CB1E8 = 1; } while (0); (fn_800D042C)(& lbl_804CB1F0, a); }
-#pragma pop
+void fn_8003CC1C(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB1F8;
@@ -398,15 +427,10 @@ extern "C" {
 extern StateObj lbl_804CB200;
 }
 extern "C" {
-extern u8 lbl_80379C9C[];
+extern RangeStateVt lbl_80379C9C;
 }
 extern "C" {
-#undef fn_8003CC80
-#define fn_8003CC80 fn_8003CC80__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CC80(void* a) { (fn_80039FB4)(lbl_803CA870.unit); if (! lbl_804CB1F8) do { ((& lbl_804CB200)->desc = lbl_StateBaseVt, (& lbl_804CB200)->desc = ( lbl_80379C9C)); lbl_804CB1F8 = 1; } while (0); (fn_800D042C)(& lbl_804CB200, a); }
-#pragma pop
+void fn_8003CC80(void* a);
 }
 extern "C" {
 extern s8 lbl_804CB208;
@@ -415,15 +439,10 @@ extern "C" {
 extern StateObj lbl_804CB210;
 }
 extern "C" {
-extern u8 lbl_80379C68[];
+extern RangeStateVt lbl_80379C68;
 }
 extern "C" {
-#undef fn_8003CCE4
-#define fn_8003CCE4 fn_8003CCE4__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8003CCE4(void* a) { (fn_800399B0)(lbl_803CA870.unit, lbl_803CA870.xe); if (! lbl_804CB208) do { ((& lbl_804CB210)->desc = lbl_StateBaseVt, (& lbl_804CB210)->desc = ( lbl_80379C68)); lbl_804CB208 = 1; } while (0); (fn_800D042C)(& lbl_804CB210, a); }
-#pragma pop
+void fn_8003CCE4(void* a);
 }
 extern "C" {
 /* #line 1 "statefn_bss.h" */	/* stack depth 1 */
@@ -482,10 +501,10 @@ extern "C" {
 extern s8 lbl_804CB218;
 }
 extern "C" {
-extern u8 lbl_80379C34[];
+extern RangeStateVt lbl_80379C34;
 }
 extern "C" {
-void fn_8003CD54(void* a) { (fn_8003A3BC)(lbl_803CA870.unit, *(fn_80044FD0)(&lbl_803CA870)); if (! lbl_804CB218) { bigCtor(& sState_8003CD54, lbl_80379C34); lbl_804CB218 = 1; } sState_8003CD54.x8 = (fn_801C8858)(*(fn_80044FD0)(&lbl_803CA870)); sState_8003CD54.x8 += (fn_80123998)(lbl_803CA870.unit); sState_8003CD54.xc = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003CD54, a)); sState_8003CD54.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003CD54.xc, 0.03f); sState_8003CD54.xc->x30->x8 = 0x14; }
+void fn_8003CD54(void* a) { (fn_8003A3BC)(lbl_803CA870.unit, *(fn_80044FD0)(&lbl_803CA870)); if (! lbl_804CB218) { bigCtor(& sState_8003CD54, & lbl_80379C34); lbl_804CB218 = 1; } sState_8003CD54.x8 = (fn_801C8858)(*(fn_80044FD0)(&lbl_803CA870)); sState_8003CD54.x8 += (fn_80123998)(lbl_803CA870.unit); sState_8003CD54.xc = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003CD54, a)); sState_8003CD54.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003CD54.xc, 0.03f); sState_8003CD54.xc->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f0 */
@@ -496,14 +515,16 @@ namespace tu_f0 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB219;
 }
 extern "C" {
-extern u8 lbl_80379C00[];
+extern RangeStateVt lbl_80379C00;
 }
 extern "C" {
-void fn_8003CE54(void* a) { (fn_8003A510)(lbl_803CA870.unit, *(fn_80044FD0)(&lbl_803CA870)); if (! lbl_804CB219) { bigCtor(& sState_8003CE54, lbl_80379C00); lbl_804CB219 = 1; } sState_8003CE54.x8 = (fn_801C8858)(*(fn_80044FD0)(&lbl_803CA870)); sState_8003CE54.x8 += (fn_80123998)(lbl_803CA870.unit); sState_8003CE54.xc = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003CE54, a)); sState_8003CE54.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003CE54.xc, 0.03f); sState_8003CE54.xc->x30->x8 = 0x14; }
+void fn_8003CE54(void* a) { (fn_8003A510)(lbl_803CA870.unit, *(fn_80044FD0)(&lbl_803CA870)); if (! lbl_804CB219) { bigCtor(& sState_8003CE54, & lbl_80379C00); lbl_804CB219 = 1; } sState_8003CE54.x8 = (fn_801C8858)(*(fn_80044FD0)(&lbl_803CA870)); sState_8003CE54.x8 += (fn_80123998)(lbl_803CA870.unit); sState_8003CE54.xc = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003CE54, a)); sState_8003CE54.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003CE54.xc, 0.03f); sState_8003CE54.xc->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f0 */
@@ -511,14 +532,6 @@ void fn_8003CE54(void* a) { (fn_8003A510)(lbl_803CA870.unit, *(fn_80044FD0)(&lbl
 /* ---- fn_8003CF54 from src/game/rB_8002E1C4/fn_8003CF54.c */
 namespace tu_f1 {
 #pragma push
-#undef fn_8003CA20
-#undef fn_8003CA88
-#undef fn_8003CAF0
-#undef fn_8003CB54
-#undef fn_8003CBB8
-#undef fn_8003CC1C
-#undef fn_8003CC80
-#undef fn_8003CCE4
 extern "C" {
 typedef struct MapUnit MapUnit;
 }
@@ -694,6 +707,15 @@ u32 flags;
 }
 extern "C" {
 /* #line 3 "statefn.h" */	/* stack depth 2 */
+/* #line 1 "statefn_str.h" */	/* stack depth 3 */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
+/* #line 4 "statefn.h" */	/* stack depth 2 */
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -737,7 +759,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -759,6 +812,24 @@ void* desc;
 int x8;
 Effect* xc;
 } BigStateObj;
+}
+extern "C" {
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+}
+extern "C" {
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
 }
 extern "C" {
 extern u8 lbl_StateBaseVt[];
@@ -829,10 +900,10 @@ extern "C" {
 extern s8 lbl_804CB21A;
 }
 extern "C" {
-extern u8 lbl_80379BCC[];
+extern RangeStateVt lbl_80379BCC;
 }
 extern "C" {
-void fn_8003CFD4(void* a) { (fn_8003A664)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB21A) do { ((& sState_8003CFD4)->desc = lbl_StateBaseVt, (& sState_8003CFD4)->desc = ( lbl_80379BCC)); lbl_804CB21A = 1; } while (0); sState_8003CFD4.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003CFD4, a)); sState_8003CFD4.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003CFD4.x8, 0.03f); sState_8003CFD4.x8->x30->x8 = 0x14; }
+void fn_8003CFD4(void* a) { (fn_8003A664)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB21A) do { ((& sState_8003CFD4)->desc = lbl_StateBaseVt, (& sState_8003CFD4)->desc = &( lbl_80379BCC)); lbl_804CB21A = 1; } while (0); sState_8003CFD4.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003CFD4, a)); sState_8003CFD4.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003CFD4.x8, 0.03f); sState_8003CFD4.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -843,14 +914,16 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB21B;
 }
 extern "C" {
-extern u8 lbl_80379B98[];
+extern RangeStateVt lbl_80379B98;
 }
 extern "C" {
-void fn_8003D09C(void* a) { (fn_8003AFF8)(lbl_803CA870.unit); if (! lbl_804CB21B) do { ((& sState_8003D09C)->desc = lbl_StateBaseVt, (& sState_8003D09C)->desc = ( lbl_80379B98)); lbl_804CB21B = 1; } while (0); sState_8003D09C.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003D09C, a)); sState_8003D09C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D09C.x8, 0.03f); sState_8003D09C.x8->x30->x8 = 0x14; }
+void fn_8003D09C(void* a) { (fn_8003AFF8)(lbl_803CA870.unit); if (! lbl_804CB21B) do { ((& sState_8003D09C)->desc = lbl_StateBaseVt, (& sState_8003D09C)->desc = &( lbl_80379B98)); lbl_804CB21B = 1; } while (0); sState_8003D09C.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003D09C, a)); sState_8003D09C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D09C.x8, 0.03f); sState_8003D09C.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -861,6 +934,8 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB21C;
 }
@@ -868,10 +943,10 @@ extern "C" {
 extern StateObj lbl_804CB220;
 }
 extern "C" {
-extern u8 lbl_80379B64[];
+extern RangeStateVt lbl_80379B64;
 }
 extern "C" {
-void fn_8003D154(void* a) { (fn_8003A7B8)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB21C) do { ((& lbl_804CB220)->desc = lbl_StateBaseVt, (& lbl_804CB220)->desc = ( lbl_80379B64)); lbl_804CB21C = 1; } while (0); (fn_800D042C)(& lbl_804CB220, a); }
+void fn_8003D154(void* a) { (fn_8003A7B8)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB21C) do { ((& lbl_804CB220)->desc = lbl_StateBaseVt, (& lbl_804CB220)->desc = &( lbl_80379B64)); lbl_804CB21C = 1; } while (0); (fn_800D042C)(& lbl_804CB220, a); }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -882,6 +957,8 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB228;
 }
@@ -889,10 +966,10 @@ extern "C" {
 extern StateObj lbl_804CB230;
 }
 extern "C" {
-extern u8 lbl_80379B30[];
+extern RangeStateVt lbl_80379B30;
 }
 extern "C" {
-void fn_8003D1D0(void* a) { (fn_8003A368)(lbl_803CA870.unit); if (! lbl_804CB228) do { ((& lbl_804CB230)->desc = lbl_StateBaseVt, (& lbl_804CB230)->desc = ( lbl_80379B30)); lbl_804CB228 = 1; } while (0); (fn_800D042C)(& lbl_804CB230, a); }
+void fn_8003D1D0(void* a) { (fn_8003A368)(lbl_803CA870.unit); if (! lbl_804CB228) do { ((& lbl_804CB230)->desc = lbl_StateBaseVt, (& lbl_804CB230)->desc = &( lbl_80379B30)); lbl_804CB228 = 1; } while (0); (fn_800D042C)(& lbl_804CB230, a); }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -903,6 +980,8 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB238;
 }
@@ -910,10 +989,10 @@ extern "C" {
 extern StateObj lbl_804CB240;
 }
 extern "C" {
-extern u8 lbl_80379AFC[];
+extern RangeStateVt lbl_80379AFC;
 }
 extern "C" {
-void fn_8003D234(void* a) { u8 b = lbl_803CA870.x17; (fn_8003AA60)(lbl_803CA870.unit, &b); if (! lbl_804CB238) do { ((& lbl_804CB240)->desc = lbl_StateBaseVt, (& lbl_804CB240)->desc = ( lbl_80379AFC)); lbl_804CB238 = 1; } while (0); (fn_800D042C)(& lbl_804CB240, a); }
+void fn_8003D234(void* a) { u8 b = lbl_803CA870.x17; (fn_8003AA60)(lbl_803CA870.unit, &b); if (! lbl_804CB238) do { ((& lbl_804CB240)->desc = lbl_StateBaseVt, (& lbl_804CB240)->desc = &( lbl_80379AFC)); lbl_804CB238 = 1; } while (0); (fn_800D042C)(& lbl_804CB240, a); }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -924,6 +1003,8 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB248;
 }
@@ -931,10 +1012,10 @@ extern "C" {
 extern StateObj lbl_804CB250;
 }
 extern "C" {
-extern u8 lbl_80379AFC[];
+extern RangeStateVt lbl_80379AFC;
 }
 extern "C" {
-void fn_8003D2A8(void* a) { (fn_8003ACB8)(lbl_803CA870.unit); if (! lbl_804CB248) do { ((& lbl_804CB250)->desc = lbl_StateBaseVt, (& lbl_804CB250)->desc = ( lbl_80379AFC)); lbl_804CB248 = 1; } while (0); (fn_800D042C)(& lbl_804CB250, a); }
+void fn_8003D2A8(void* a) { (fn_8003ACB8)(lbl_803CA870.unit); if (! lbl_804CB248) do { ((& lbl_804CB250)->desc = lbl_StateBaseVt, (& lbl_804CB250)->desc = &( lbl_80379AFC)); lbl_804CB248 = 1; } while (0); (fn_800D042C)(& lbl_804CB250, a); }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -945,6 +1026,8 @@ namespace tu_f2 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB258;
 }
@@ -952,10 +1035,10 @@ extern "C" {
 extern StateObj lbl_804CB260;
 }
 extern "C" {
-extern u8 lbl_80379AFC[];
+extern RangeStateVt lbl_80379AFC;
 }
 extern "C" {
-void fn_8003D30C(void* a) { (fn_8003AB90)(lbl_803CA870.unit); if (! lbl_804CB258) do { ((& lbl_804CB260)->desc = lbl_StateBaseVt, (& lbl_804CB260)->desc = ( lbl_80379AFC)); lbl_804CB258 = 1; } while (0); (fn_800D042C)(& lbl_804CB260, a); }
+void fn_8003D30C(void* a) { (fn_8003AB90)(lbl_803CA870.unit); if (! lbl_804CB258) do { ((& lbl_804CB260)->desc = lbl_StateBaseVt, (& lbl_804CB260)->desc = &( lbl_80379AFC)); lbl_804CB258 = 1; } while (0); (fn_800D042C)(& lbl_804CB260, a); }
 }
 #pragma pop
 } /* namespace tu_f2 */
@@ -1140,6 +1223,19 @@ u32 flags;
 } BattleState;
 }
 extern "C" {
+/* #line 3 "statefn.h" */	/* stack depth 1 */
+/* #line 1 "statefn_str.h" */	/* stack depth 2 */
+}
+extern "C" {
+#pragma pool_strings on
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -1183,7 +1279,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -1207,6 +1334,24 @@ Effect* xc;
 } BigStateObj;
 }
 extern "C" {
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+}
+extern "C" {
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
+}
+extern "C" {
 extern u8 lbl_StateBaseVt[];
 }
 extern "C" {
@@ -1223,10 +1368,10 @@ extern "C" {
 extern StateObj lbl_804CB270;
 }
 extern "C" {
-extern u8 lbl_80379AC8[];
+extern RangeStateVt lbl_80379AC8;
 }
 extern "C" {
-void fn_8003D408(void* a) { (fn_8003B04C)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB268) do { ((& lbl_804CB270)->desc = lbl_StateBaseVt, (& lbl_804CB270)->desc = ( lbl_80379AC8)); lbl_804CB268 = 1; } while (0); (fn_800D042C)(& lbl_804CB270, a); }
+void fn_8003D408(void* a) { (fn_8003B04C)(lbl_803CA870.unit, (*(fn_80044FD0)(&lbl_803CA870))); if (! lbl_804CB268) do { ((& lbl_804CB270)->desc = lbl_StateBaseVt, (& lbl_804CB270)->desc = &( lbl_80379AC8)); lbl_804CB268 = 1; } while (0); (fn_800D042C)(& lbl_804CB270, a); }
 }
 #pragma pop
 } /* namespace tu_f4 */
@@ -1237,6 +1382,8 @@ namespace tu_f4 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 class Pad {
 public:
 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -1283,7 +1430,7 @@ void fn_8003D484(void* a)
 {
 u32 k = lbl_804CB5B8->buttons();
 if ((k & 0x400) && tileAt(lbl_803CAB38.x934, lbl_803CAB38.x938) >= 0) {
-(fn_80253EE4)(lbl_803615A8 + 0xb, 0.0f);
+(fn_80253EE4)("SFX_SYS_SELECT4", 0.0f);
 lbl_804CB728 = 5;
 (fn_80083DC4)(a, 0x63);
 } else if (k & 0x800) {
@@ -1301,6 +1448,8 @@ namespace tu_f4 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8013F204(RangeState* s);
 }
@@ -1529,6 +1678,15 @@ u32 flags;
 }
 extern "C" {
 /* #line 3 "statefn.h" */	/* stack depth 2 */
+/* #line 1 "statefn_str.h" */	/* stack depth 3 */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
+/* #line 4 "statefn.h" */	/* stack depth 2 */
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -1572,7 +1730,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -1594,6 +1783,24 @@ void* desc;
 int x8;
 Effect* xc;
 } BigStateObj;
+}
+extern "C" {
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+}
+extern "C" {
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
 }
 extern "C" {
 extern u8 lbl_StateBaseVt[];
@@ -1661,10 +1868,10 @@ extern "C" {
 extern StateObj lbl_804CB280;
 }
 extern "C" {
-extern u8 lbl_80379A94[];
+extern RangeStateVt lbl_80379A94;
 }
 extern "C" {
-void fn_8003D6D4(void* a) { (fn_8003B0F4)(lbl_803CA870.unit); if (! lbl_804CB278) do { ((& lbl_804CB280)->desc = lbl_StateBaseVt, (& lbl_804CB280)->desc = ( lbl_80379A94)); lbl_804CB278 = 1; } while (0); (fn_800D042C)(& lbl_804CB280, a); }
+void fn_8003D6D4(void* a) { (fn_8003B0F4)(lbl_803CA870.unit); if (! lbl_804CB278) do { ((& lbl_804CB280)->desc = lbl_StateBaseVt, (& lbl_804CB280)->desc = &( lbl_80379A94)); lbl_804CB278 = 1; } while (0); (fn_800D042C)(& lbl_804CB280, a); }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1675,6 +1882,8 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB288;
 }
@@ -1682,10 +1891,10 @@ extern "C" {
 extern StateObj lbl_804CB290;
 }
 extern "C" {
-extern u8 lbl_80379A60[];
+extern RangeStateVt lbl_80379A60;
 }
 extern "C" {
-void fn_8003D738(void* a) { (fn_8003B0F4)(lbl_803CA870.unit); if (! lbl_804CB288) do { ((& lbl_804CB290)->desc = lbl_StateBaseVt, (& lbl_804CB290)->desc = ( lbl_80379A60)); lbl_804CB288 = 1; } while (0); (fn_800D042C)(& lbl_804CB290, a); }
+void fn_8003D738(void* a) { (fn_8003B0F4)(lbl_803CA870.unit); if (! lbl_804CB288) do { ((& lbl_804CB290)->desc = lbl_StateBaseVt, (& lbl_804CB290)->desc = &( lbl_80379A60)); lbl_804CB288 = 1; } while (0); (fn_800D042C)(& lbl_804CB290, a); }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1696,14 +1905,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB298;
 }
 extern "C" {
-extern u8 lbl_80379A2C[];
+extern RangeStateVt lbl_80379A2C;
 }
 extern "C" {
-void fn_8003D79C(void* a) { (fn_8003B148)(lbl_803CA870.unit); if (! lbl_804CB298) do { ((& sState_8003D79C)->desc = lbl_StateBaseVt, (& sState_8003D79C)->desc = ( lbl_80379A2C)); lbl_804CB298 = 1; } while (0); sState_8003D79C.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003D79C, a)); sState_8003D79C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D79C.x8, 0.03f); sState_8003D79C.x8->x30->x8 = 0x14; }
+void fn_8003D79C(void* a) { (fn_8003B148)(lbl_803CA870.unit); if (! lbl_804CB298) do { ((& sState_8003D79C)->desc = lbl_StateBaseVt, (& sState_8003D79C)->desc = &( lbl_80379A2C)); lbl_804CB298 = 1; } while (0); sState_8003D79C.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003D79C, a)); sState_8003D79C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D79C.x8, 0.03f); sState_8003D79C.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1714,14 +1925,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB299;
 }
 extern "C" {
-extern u8 lbl_803799F8[];
+extern RangeStateVt lbl_803799F8;
 }
 extern "C" {
-void fn_8003D854(void* a) { (fn_8003B148)(lbl_803CA870.unit); if (! lbl_804CB299) do { lbl_804CB299 = 1; ((& sState_8003D854)->desc = lbl_StateBaseVt, (& sState_8003D854)->desc = ( lbl_803799F8)); } while (0); sState_8003D854.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003D854, a)); sState_8003D854.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D854.x8, 0.03f); sState_8003D854.x8->x30->x8 = 0x14; }
+void fn_8003D854(void* a) { (fn_8003B148)(lbl_803CA870.unit); if (! lbl_804CB299) do { lbl_804CB299 = 1; ((& sState_8003D854)->desc = lbl_StateBaseVt, (& sState_8003D854)->desc = &( lbl_803799F8)); } while (0); sState_8003D854.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003D854, a)); sState_8003D854.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D854.x8, 0.03f); sState_8003D854.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1732,14 +1945,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29A;
 }
 extern "C" {
-extern u8 lbl_803799C4[];
+extern RangeStateVt lbl_803799C4;
 }
 extern "C" {
-void fn_8003D90C(void* a) { (fn_8003B19C)(lbl_803CA870.unit); if (! lbl_804CB29A) do { ((& sState_8003D90C)->desc = lbl_StateBaseVt, (& sState_8003D90C)->desc = ( lbl_803799C4)); lbl_804CB29A = 1; } while (0); sState_8003D90C.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003D90C, a)); sState_8003D90C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D90C.x8, 0.03f); sState_8003D90C.x8->x30->x8 = 0x14; }
+void fn_8003D90C(void* a) { (fn_8003B19C)(lbl_803CA870.unit); if (! lbl_804CB29A) do { ((& sState_8003D90C)->desc = lbl_StateBaseVt, (& sState_8003D90C)->desc = &( lbl_803799C4)); lbl_804CB29A = 1; } while (0); sState_8003D90C.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003D90C, a)); sState_8003D90C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D90C.x8, 0.03f); sState_8003D90C.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1750,14 +1965,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29B;
 }
 extern "C" {
-extern u8 lbl_80379990[];
+extern RangeStateVt lbl_80379990;
 }
 extern "C" {
-void fn_8003D9C4(void* a) { (fn_8003B19C)(lbl_803CA870.unit); if (! lbl_804CB29B) do { lbl_804CB29B = 1; ((& sState_8003D9C4)->desc = lbl_StateBaseVt, (& sState_8003D9C4)->desc = ( lbl_80379990)); } while (0); sState_8003D9C4.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003D9C4, a)); sState_8003D9C4.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D9C4.x8, 0.03f); sState_8003D9C4.x8->x30->x8 = 0x14; }
+void fn_8003D9C4(void* a) { (fn_8003B19C)(lbl_803CA870.unit); if (! lbl_804CB29B) do { lbl_804CB29B = 1; ((& sState_8003D9C4)->desc = lbl_StateBaseVt, (& sState_8003D9C4)->desc = &( lbl_80379990)); } while (0); sState_8003D9C4.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003D9C4, a)); sState_8003D9C4.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003D9C4.x8, 0.03f); sState_8003D9C4.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1768,14 +1985,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29C;
 }
 extern "C" {
-extern u8 lbl_8037995C[];
+extern RangeStateVt lbl_8037995C;
 }
 extern "C" {
-void fn_8003DA7C(void* a) { (fn_8003B1F0)(lbl_803CA870.unit); if (! lbl_804CB29C) do { ((& sState_8003DA7C)->desc = lbl_StateBaseVt, (& sState_8003DA7C)->desc = ( lbl_8037995C)); lbl_804CB29C = 1; } while (0); sState_8003DA7C.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003DA7C, a)); sState_8003DA7C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003DA7C.x8, 0.03f); sState_8003DA7C.x8->x30->x8 = 0x14; }
+void fn_8003DA7C(void* a) { (fn_8003B1F0)(lbl_803CA870.unit); if (! lbl_804CB29C) do { ((& sState_8003DA7C)->desc = lbl_StateBaseVt, (& sState_8003DA7C)->desc = &( lbl_8037995C)); lbl_804CB29C = 1; } while (0); sState_8003DA7C.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003DA7C, a)); sState_8003DA7C.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003DA7C.x8, 0.03f); sState_8003DA7C.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1786,14 +2005,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29D;
 }
 extern "C" {
-extern u8 lbl_80379928[];
+extern RangeStateVt lbl_80379928;
 }
 extern "C" {
-void fn_8003DB34(void* a) { (fn_8003B1F0)(lbl_803CA870.unit); if (! lbl_804CB29D) do { lbl_804CB29D = 1; ((& sState_8003DB34)->desc = lbl_StateBaseVt, (& sState_8003DB34)->desc = ( lbl_80379928)); } while (0); sState_8003DB34.x8 = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003DB34, a)); sState_8003DB34.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003DB34.x8, 0.03f); sState_8003DB34.x8->x30->x8 = 0x14; }
+void fn_8003DB34(void* a) { (fn_8003B1F0)(lbl_803CA870.unit); if (! lbl_804CB29D) do { lbl_804CB29D = 1; ((& sState_8003DB34)->desc = lbl_StateBaseVt, (& sState_8003DB34)->desc = &( lbl_80379928)); } while (0); sState_8003DB34.x8 = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003DB34, a)); sState_8003DB34.x8->x30->flags |= 4; (fn_800E4AD4)( sState_8003DB34.x8, 0.03f); sState_8003DB34.x8->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1804,14 +2025,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29E;
 }
 extern "C" {
-extern u8 lbl_803798F4[];
+extern RangeStateVt lbl_803798F4;
 }
 extern "C" {
-void fn_8003DBEC(void* a) { (fn_8003B244)(lbl_803CA870.unit); if (! lbl_804CB29E) do { ((& sState_8003DBEC)->desc = lbl_StateBaseVt, (& sState_8003DBEC)->desc = ( lbl_803798F4)); lbl_804CB29E = 1; } while (0); sState_8003DBEC.x8 = 0x78; sState_8003DBEC.xc = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003DBEC, a)); sState_8003DBEC.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003DBEC.xc, 0.03f); sState_8003DBEC.xc->x30->x8 = 0x14; }
+void fn_8003DBEC(void* a) { (fn_8003B244)(lbl_803CA870.unit); if (! lbl_804CB29E) do { ((& sState_8003DBEC)->desc = lbl_StateBaseVt, (& sState_8003DBEC)->desc = &( lbl_803798F4)); lbl_804CB29E = 1; } while (0); sState_8003DBEC.x8 = 0x78; sState_8003DBEC.xc = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003DBEC, a)); sState_8003DBEC.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003DBEC.xc, 0.03f); sState_8003DBEC.xc->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -1822,14 +2045,16 @@ namespace tu_f6 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB29F;
 }
 extern "C" {
-extern u8 lbl_803798C0[];
+extern RangeStateVt lbl_803798C0;
 }
 extern "C" {
-void fn_8003DCAC(void* a) { (fn_8003B244)(lbl_803CA870.unit); if (! lbl_804CB29F) do { lbl_804CB29F = 1; ((& sState_8003DCAC)->desc = lbl_StateBaseVt, (& sState_8003DCAC)->desc = ( lbl_803798C0)); } while (0); sState_8003DCAC.x8 = 0x78; sState_8003DCAC.xc = (fn_800E3C04)(lbl_803615A8, (fn_800D042C)(& sState_8003DCAC, a)); sState_8003DCAC.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003DCAC.xc, 0.03f); sState_8003DCAC.xc->x30->x8 = 0x14; }
+void fn_8003DCAC(void* a) { (fn_8003B244)(lbl_803CA870.unit); if (! lbl_804CB29F) do { lbl_804CB29F = 1; ((& sState_8003DCAC)->desc = lbl_StateBaseVt, (& sState_8003DCAC)->desc = &( lbl_803798C0)); } while (0); sState_8003DCAC.x8 = 0x78; sState_8003DCAC.xc = (fn_800E3C04)("EID_ARROW4", (fn_800D042C)(& sState_8003DCAC, a)); sState_8003DCAC.xc->x30->flags |= 4; (fn_800E4AD4)( sState_8003DCAC.xc, 0.03f); sState_8003DCAC.xc->x30->x8 = 0x14; }
 }
 #pragma pop
 } /* namespace tu_f6 */
@@ -2005,29 +2230,24 @@ extern "C" {
 #define PRS(x, y, a, s) (fn_800CB3A8)(1.0f, 0.0f, x, y, 1, a, 0, s)
 }
 extern "C" {
-/* The strings are in the unit's pool lbl_803615A8, which the other files of the unit also address
-   as label + offset; literals here would give the merged unit a second pool. */
-extern char lbl_803615A8[];
-}
-extern "C" {
 #undef S_FILE
-#define S_FILE (lbl_803615A8 + 0x2f) /* "window/btl_mae/btl_mae" */
+#define S_FILE "window/btl_mae/btl_mae"
 }
 extern "C" {
 #undef S_EXT
-#define S_EXT (lbl_803615A8 + 0x46)  /* ".cms" */
+#define S_EXT ".cms"
 }
 extern "C" {
 #undef S_NUM
-#define S_NUM (lbl_803615A8 + 0x4b)  /* "%3d" */
+#define S_NUM "%3d"
 }
 extern "C" {
 #undef S_UNK
-#define S_UNK (lbl_803615A8 + 0x4f)  /* " ??" */
+#define S_UNK " ??"
 }
 extern "C" {
 #undef S_NONE
-#define S_NONE (lbl_803615A8 + 0x53) /* "\x81|\x81|" */
+#define S_NONE "\x81|\x81|" /* "--" */
 }
 extern "C" {
 static inline void Name(BU* u, int y1, int y2, f32 c) {
@@ -2552,6 +2772,19 @@ u32 flags;
 } BattleState;
 }
 extern "C" {
+/* #line 3 "statefn.h" */	/* stack depth 1 */
+/* #line 1 "statefn_str.h" */	/* stack depth 2 */
+}
+extern "C" {
+#pragma pool_strings on
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -2595,7 +2828,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -2617,6 +2881,24 @@ void* desc;
 int x8;
 Effect* xc;
 } BigStateObj;
+}
+extern "C" {
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
+}
+extern "C" {
+typedef struct HealStateObj {
+u32 x0;
+void* desc;
+int x8;
+Effect* xc;
+Effect* x10;
+u8 pad[4];
+} HealStateObj;
 }
 extern "C" {
 extern u8 lbl_StateBaseVt[];
@@ -2690,11 +2972,11 @@ void fn_8003F7A0(void* a)
 {
 u32 k = lbl_804CB5B8->buttons();
 if ((k & 0x400) && tileD18E(lbl_803CAB38.x934, lbl_803CAB38.x938) != 0) {
-(fn_80253EE4)(lbl_803615A8 + 0xb, 0.0f);
+(fn_80253EE4)("SFX_SYS_SELECT4", 0.0f);
 lbl_804CB728 = 5;
 (fn_80083DC4)(a, 0x63);
 } else if (k & 0x800) {
-(fn_80253EE4)(lbl_803615A8 + 0x58, 0.0f);
+(fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
 lbl_804CB728 = 9;
 (fn_80083DC4)(a, 0x63);
 }
@@ -2709,6 +2991,8 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_80039D6C(MapUnit* u, int n);
 }
@@ -2738,7 +3022,7 @@ u8 buf[0x68];
 if (lbl_803E7320[0] == 0) return;
 void* c = (fn_800CFD18)(lbl_803E7320, 0);
 (fn_8006214C)(&lbl_803CAB38, (fn_800CFB0C)(c));
-(fn_801C6EAC)(lbl_803615A8 + 0x2f, lbl_803615A8 + 0x46, buf);
+(fn_801C6EAC)("window/btl_mae/btl_mae", ".cms", buf);
 (fn_8023F1A0)(buf, 0);
 }
 }
@@ -2751,6 +3035,8 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 static inline u8* GetUnit(u8 id)
 {
@@ -2810,7 +3096,7 @@ if ((u8)(fn_8010E314)(((u8*)*(void**)(u + 0xf4))[8], lbl_803CAB38.x11) != 1) ret
 {
 ItemTmp it;
 (fn_80111B34)(&it);
-(fn_80110BFC)(&it, lbl_803615A8 + 0x68);
+(fn_80110BFC)(&it, "IID_ONAGER");
 (fn_80026C44)(&lbl_803C8E80, lbl_803CA870.unit, u);
 (fn_80026E64)(&lbl_803C8E80, &it);
 (fn_8002742C)(&lbl_803C8E80, 0xf);
@@ -2832,6 +3118,8 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8013F1C4(void);
 }
@@ -2839,19 +3127,16 @@ extern "C" {
 void fn_80081194(void* a, void* b);
 }
 extern "C" {
-extern u8 lbl_80379760[];
+extern void* lbl_80379760[];
 }
 extern "C" {
 extern s8 lbl_804CB2A0;
 }
 extern "C" {
-typedef struct StateObj18 { u32 x0; void* desc; u8 pad[0x10]; } StateObj18;
+extern AttackStateObj lbl_803CA828;
 }
 extern "C" {
-extern StateObj18 lbl_803CA828;
-}
-extern "C" {
-extern u8 lbl_80379850[];
+extern RangeAttackVt lbl_80379850;
 }
 extern "C" {
 void fn_8003FA9C(void* a)
@@ -2861,7 +3146,7 @@ if (((u8*)&lbl_803CA870)[0xc] == 0x32) {
 (fn_80081194)(lbl_80379760, a);
 } else {
 (fn_80039D6C)(lbl_803CA870.unit, 0);
-if (!lbl_804CB2A0) do { lbl_804CB2A0 = 1; ((& lbl_803CA828)->desc = lbl_StateBaseVt, (& lbl_803CA828)->desc = ( lbl_80379850)); } while (0) ;
+if (!lbl_804CB2A0) do { lbl_804CB2A0 = 1; ((& lbl_803CA828)->desc = lbl_StateBaseVt, (& lbl_803CA828)->desc = &( lbl_80379850)); } while (0) ;
 (fn_800D042C)(&lbl_803CA828, a);
 }
 }
@@ -2875,6 +3160,8 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void* fn_8010B228(const char* name);
 }
@@ -2885,17 +3172,17 @@ extern "C" {
 extern s8 lbl_804CB2A1;
 }
 extern "C" {
-extern StateObj18 lbl_803CA840;
+extern AttackStateObj lbl_803CA840;
 }
 extern "C" {
-extern u8 lbl_80379818[];
+extern RangeAttackVt lbl_80379818;
 }
 extern "C" {
 void fn_8003FB34(void* a)
 {
 MapUnit* u = lbl_803CA870.unit;
-(fn_80039AE4)(u, (fn_8010B228)(lbl_803615A8 + 0x73));
-if (!lbl_804CB2A1) do { lbl_804CB2A1 = 1; ((& lbl_803CA840)->desc = lbl_StateBaseVt, (& lbl_803CA840)->desc = ( lbl_80379818)); } while (0) ;
+(fn_80039AE4)(u, (fn_8010B228)("IID_FLUTTER"));
+if (!lbl_804CB2A1) do { lbl_804CB2A1 = 1; ((& lbl_803CA840)->desc = lbl_StateBaseVt, (& lbl_803CA840)->desc = &( lbl_80379818)); } while (0) ;
 (fn_800D042C)(&lbl_803CA840, a);
 }
 }
@@ -2908,11 +3195,13 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8003B3DC(MapUnit* u, int n);
 }
 extern "C" {
-extern u8 lbl_80383AF0[];
+extern RangeStateVt lbl_80383AF0;
 }
 extern "C" {
 extern s8 lbl_804CB2A2;
@@ -2921,7 +3210,7 @@ extern "C" {
 extern StateObj lbl_804CB2A8;
 }
 extern "C" {
-void fn_8003FBC0(void* a) { (fn_8003B3DC)(lbl_803CA870.unit, 0xc); if (! lbl_804CB2A2) { lbl_804CB2A8.desc = lbl_80383AF0; lbl_804CB2A2 = 1; } (fn_800D042C)(& lbl_804CB2A8, a); }
+void fn_8003FBC0(void* a) { (fn_8003B3DC)(lbl_803CA870.unit, 0xc); if (! lbl_804CB2A2) { lbl_804CB2A8.desc = &lbl_80383AF0; lbl_804CB2A2 = 1; } (fn_800D042C)(& lbl_804CB2A8, a); }
 }
 #pragma pop
 } /* namespace tu_f10 */
@@ -2932,6 +3221,8 @@ namespace tu_f10 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 extern s8 lbl_804CB2B0;
 }
@@ -2939,7 +3230,7 @@ extern "C" {
 extern StateObj lbl_804CB2B8;
 }
 extern "C" {
-void fn_8003FC28(void* a) { (fn_8003B3DC)(lbl_803CA870.unit, 0xd); if (! lbl_804CB2B0) { lbl_804CB2B8.desc = lbl_80383AF0; lbl_804CB2B0 = 1; } (fn_800D042C)(& lbl_804CB2B8, a); }
+void fn_8003FC28(void* a) { (fn_8003B3DC)(lbl_803CA870.unit, 0xd); if (! lbl_804CB2B0) { lbl_804CB2B8.desc = &lbl_80383AF0; lbl_804CB2B0 = 1; } (fn_800D042C)(& lbl_804CB2B8, a); }
 }
 #pragma pop
 } /* namespace tu_f10 */
@@ -3073,6 +3364,15 @@ u32 flags;
 }
 extern "C" {
 /* #line 3 "statefn.h" */	/* stack depth 1 */
+/* #line 1 "statefn_str.h" */	/* stack depth 2 */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+/* RangeStrPool: pool-order helper, not needed in the TU */
+}
+extern "C" {
+/* #line 4 "statefn.h" */	/* stack depth 1 */
 typedef struct MapUnit MapUnit;
 }
 extern "C" {
@@ -3116,7 +3416,38 @@ extern "C" {
 void fn_800E4AD4(Effect* e, f32 v);
 }
 extern "C" {
-extern char lbl_803615A8[];
+typedef void (*StateFn)(void);
+}
+extern "C" {
+typedef struct RangeStateVt {
+void* rtti;
+int offset;
+StateFn v08;
+StateFn v0C;
+StateFn v10;
+StateFn v14;
+StateFn v18;
+StateFn v1C;
+StateFn v20;
+StateFn v24;
+StateFn v28;
+StateFn v2C;
+StateFn v30;
+} RangeStateVt;
+}
+extern "C" {
+typedef struct RangeAttackVt {
+RangeStateVt state;
+StateFn v34;
+} RangeAttackVt;
+}
+extern "C" {
+typedef struct RangeFilterVt {
+void* rtti;
+int offset;
+StateFn visitUnit;
+StateFn visitTile;
+} RangeFilterVt;
 }
 extern "C" {
 typedef struct StateObj {
@@ -3140,11 +3471,12 @@ Effect* xc;
 } BigStateObj;
 }
 extern "C" {
-extern u8 lbl_StateBaseVt[];
-}
-extern "C" {
-/* #line 1 "fn_8003FC90.c" */	/* stack depth 0 */
-extern RangeState lbl_803CA870;
+typedef struct AttackStateObj {
+u32 x0;
+void* desc;
+Effect* x8[2];
+Effect* x10[2];
+} AttackStateObj;
 }
 extern "C" {
 typedef struct HealStateObj {
@@ -3155,6 +3487,13 @@ Effect* xc;
 Effect* x10;
 u8 pad[4];
 } HealStateObj;
+}
+extern "C" {
+extern u8 lbl_StateBaseVt[];
+}
+extern "C" {
+/* #line 1 "fn_8003FC90.c" */	/* stack depth 0 */
+extern RangeState lbl_803CA870;
 }
 extern "C" {
 typedef struct HpUnit { u8 pad[0x114]; s8 hp; } HpUnit;
@@ -3169,21 +3508,21 @@ extern "C" {
 extern HealStateObj lbl_803CA858;
 }
 extern "C" {
-extern u8 lbl_803797E0[];
+extern RangeStateVt lbl_803797E0;
 }
 extern "C" {
 void fn_8003FC90(void* a)
 {
 void* p;
 (fn_8003B514)(lbl_803CA870.unit);
-if (!lbl_804CB2C0) do { ((& lbl_803CA858)->desc = lbl_StateBaseVt, (& lbl_803CA858)->desc = ( lbl_803797E0)); lbl_804CB2C0 = 1; } while (0) ;
+if (!lbl_804CB2C0) do { ((& lbl_803CA858)->desc = lbl_StateBaseVt, (& lbl_803CA858)->desc = &( lbl_803797E0)); lbl_804CB2C0 = 1; } while (0) ;
 lbl_803CA858.x8 = ((HpUnit*)lbl_803CA870.unit)->hp - 1;
 p = (fn_800D042C)(&lbl_803CA858, a);
-lbl_803CA858.xc = (fn_800E3C04)(lbl_803615A8, p);
+lbl_803CA858.xc = (fn_800E3C04)("EID_ARROW4", p);
 lbl_803CA858.xc->x30->flags |= 4;
 (fn_800E4AD4)(lbl_803CA858.xc, 0.03f);
 lbl_803CA858.xc->x30->x8 = 0x14;
-lbl_803CA858.x10 = (fn_800E3C04)(lbl_803615A8, p);
+lbl_803CA858.x10 = (fn_800E3C04)("EID_ARROW4", p);
 lbl_803CA858.x10->x30->flags |= 4;
 (fn_800E4AD4)(lbl_803CA858.x10, 0.03f);
 lbl_803CA858.x10->x30->x8 = 0x14;
@@ -3198,6 +3537,8 @@ namespace tu_f11 {
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8003B574(MapUnit* u);
 }
@@ -3208,10 +3549,10 @@ extern "C" {
 extern StateObj lbl_804CB2C8;
 }
 extern "C" {
-extern u8 lbl_803797AC[];
+extern RangeStateVt lbl_803797AC;
 }
 extern "C" {
-void fn_8003FDAC(void* a) { (fn_8003B574)(lbl_803CA870.unit); if (! lbl_804CB2C1) do { lbl_804CB2C1 = 1; ((& lbl_804CB2C8)->desc = lbl_StateBaseVt, (& lbl_804CB2C8)->desc = ( lbl_803797AC)); } while (0); (fn_800D042C)(& lbl_804CB2C8, a); }
+void fn_8003FDAC(void* a) { (fn_8003B574)(lbl_803CA870.unit); if (! lbl_804CB2C1) do { lbl_804CB2C1 = 1; ((& lbl_804CB2C8)->desc = lbl_StateBaseVt, (& lbl_804CB2C8)->desc = &( lbl_803797AC)); } while (0); (fn_800D042C)(& lbl_804CB2C8, a); }
 }
 #pragma pop
 } /* namespace tu_f11 */
@@ -5795,11 +6136,17 @@ extern "C" {
    A's constructor, storing lbl_80379E44, before its own store).
    The 0xa0 bytes in front of sObjA are the state objects of fn_8003CD54 ..
    fn_8003DCAC, defined once for the unit in statefn_bss.h. Port caveat: sChain
-   is the compiler's destructor-chain record. Use real static objects. */
+   is the compiler's destructor-chain record. Use real static objects.
+
+   This file also holds the other data of the original source, whose functions lie
+   at 0x800399B0..0x80042AE8: the class tables, the process scripts, the strings
+   and the variables, each section in address order. The functions before this one
+   and those of other link units (0x800399B0..0x8003CD54, 0x80042AC4, 0x80042AD0)
+   declare them extern. The comments call a range by the menu command that starts
+   it (MMM_, in the process lbl_8037A1E8) or by its item (fn_801C864C.cpp,
+   fn_801C9E98.cpp). */
 }
-struct VP { void* p; void* vt; };
-struct Obj18 { void* x0; void* vt; u32 x8[4]; };
-struct SItem { u8 b[0x28]; };
+struct SChain { void* next; void* dtor; void* obj; };
 extern "C" {
 void __register_global_object(void* o, void* dtor, void* chain);
 }
@@ -5810,63 +6157,1030 @@ extern "C" {
 void fn_80111C24(void*, int);
 }
 extern "C" {
-extern u8 lbl_80379E44[];
+/* Named as in symbols.txt: other files of the unit use them */
+
+/* .rodata: names of the two processes below. The string pool (statefn_str.h) follows them. */
+extern const char lbl_80361590[] = "E_WarpDest";
 }
 extern "C" {
-extern u8 lbl_80379E10[];
+extern const char lbl_8036159C[] = "E_StoneDest";
 }
 extern "C" {
-extern u8 lbl_80379888[];
+/* ---- .data 0x80379518..0x80379F58 */
+
+/* Filters: visitUnit, visitTile. The comments name the function that runs the filter. */
+void fn_80039A34(void);
 }
 extern "C" {
-extern u8 lbl_80379DD8[];
+void fn_8003B6D0(void);
 }
 extern "C" {
-extern VP lbl_804CB188;
+void fn_8003B744(void);
 }
 extern "C" {
-extern VP lbl_804CB190;
+void fn_8003B7E0(void);
 }
 extern "C" {
-/* Named as in symbols.txt: fn_8003F6BC, fn_8003F918 and fn_800405A4 use lbl_803CA7C0,
-   fn_8003F744 lbl_803CA7D8, fn_8004068C and fn_800406D0 lbl_803CA800. */
-Obj18 lbl_803CA7C0;
+void fn_8003B8B0(void);
 }
 extern "C" {
-/* sObjA, +0xa0 (after statefn_bss.h's objects) */
-Obj18 lbl_803CA7D8;
+void fn_8003B8EC(void);
+}
+extern "C" {
+void fn_8003B988(void);
+}
+extern "C" {
+void fn_8003BA04(void);
+}
+extern "C" {
+void fn_8003BA94(void);
+}
+extern "C" {
+void fn_8003BAFC(void);
+}
+extern "C" {
+void fn_8003BB6C(void);
+}
+extern "C" {
+void fn_8003BBFC(void);
+}
+extern "C" {
+void fn_8003BCB4(void);
+}
+extern "C" {
+void fn_8003BD1C(void);
+}
+extern "C" {
+void fn_8003BDDC(void);
+}
+extern "C" {
+void fn_8003BE9C(void);
+}
+extern "C" {
+void fn_8003BF5C(void);
+}
+extern "C" {
+void fn_8003BFF0(void);
+}
+extern "C" {
+void fn_8003C078(void);
+}
+extern "C" {
+void fn_8003C0F0(void);
+}
+extern "C" {
+void fn_8003C1A8(void);
+}
+extern "C" {
+void fn_8003C234(void);
+}
+extern "C" {
+void fn_8003C320(void);
+}
+extern "C" {
+void fn_8003C3F0(void);
+}
+extern "C" {
+void fn_8003C468(void);
+}
+extern "C" {
+void fn_8003C4F0(void);
+}
+extern "C" {
+void fn_8003C584(void);
+}
+extern "C" {
+void fn_8003C668(void);
+}
+extern "C" {
+void fn_8003C6FC(void);
+}
+extern "C" {
+void fn_8003C7A0(void);
+}
+extern "C" {
+void fn_8003C924(void);
+}
+extern "C" {
+void fn_8003C9A8(void);
+}
+extern "C" {
+void fn_8003CA18(void);
+}
+extern "C" {
+void fn_8003CA1C(void);
+}
+extern "C" {
+/* both empty */
+
+/* fn_8003B574: MMM_EVILEYE */
+__declspec(weak) RangeFilterVt lbl_80379518 = { 0, 0, fn_8003B6D0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B514: MMM_HEALHAND */
+__declspec(weak) RangeFilterVt lbl_80379528 = { 0, 0, fn_8003B744, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B3DC: free tiles beside the unit, for an item that is put down */
+__declspec(weak) RangeFilterVt lbl_80379538 = { 0, 0, fn_8003CA18, fn_8003B7E0 };
+}
+extern "C" {
+/* fn_8003B298: units beside a tile */
+__declspec(weak) RangeFilterVt lbl_80379548 = { 0, 0, fn_8003CA18, fn_8003B8B0 };
+}
+extern "C" {
+/* fn_8003B244: MMM_FULLRECOVER */
+__declspec(weak) RangeFilterVt lbl_80379558 = { 0, 0, fn_8003B8EC, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B1F0: MMM_VALIANT */
+__declspec(weak) RangeFilterVt lbl_80379568 = { 0, 0, fn_8003B988, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B19C: MMM_SORROW */
+__declspec(weak) RangeFilterVt lbl_80379578 = { 0, 0, fn_8003BA04, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B148: MMM_BLISS */
+__declspec(weak) RangeFilterVt lbl_80379588 = { 0, 0, fn_8003BA94, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B0F4: MMM_CHANT */
+__declspec(weak) RangeFilterVt lbl_80379598 = { 0, 0, fn_8003BAFC, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B0A0: roar */
+__declspec(weak) RangeFilterVt lbl_803795A8 = { 0, 0, fn_8003BB6C, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003B04C: Hammerne */
+__declspec(weak) RangeFilterVt lbl_803795B8 = { 0, 0, fn_8003BBFC, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003AFF8: MShield, Warp */
+__declspec(weak) RangeFilterVt lbl_803795C8 = { 0, 0, fn_8003BCB4, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003AEEC, fn_8003ADE0: the tiles beside the unit with the map actions 0x3B and 0x37 */
+__declspec(weak) RangeFilterVt lbl_803795D8 = { 0, 0, fn_8003CA18, fn_8003BD1C };
+}
+extern "C" {
+__declspec(weak) RangeFilterVt lbl_803795E8 = { 0, 0, fn_8003CA18, fn_8003BDDC };
+}
+extern "C" {
+/* fn_8003AA60, fn_8003AB90, fn_8003ACB8: doors and chests */
+__declspec(weak) RangeFilterVt lbl_803795F8 = { 0, 0, fn_8003CA18, fn_8003BE9C };
+}
+extern "C" {
+/* fn_8003A90C: Rescue */
+__declspec(weak) RangeFilterVt lbl_80379608 = { 0, 0, fn_8003BF5C, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A7B8: Sleep, Silence, Berserk */
+__declspec(weak) RangeFilterVt lbl_80379618 = { 0, 0, fn_8003BFF0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A664: Rest */
+__declspec(weak) RangeFilterVt lbl_80379628 = { 0, 0, fn_8003C078, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A510: Matrona */
+__declspec(weak) RangeFilterVt lbl_80379638 = { 0, 0, fn_8003C0F0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A3BC: Heal */
+__declspec(weak) RangeFilterVt lbl_80379648 = { 0, 0, fn_8003C1A8, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A368: MMM_STEAL */
+__declspec(weak) RangeFilterVt lbl_80379658 = { 0, 0, fn_8003C234, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A30C: MMM_GREET */
+__declspec(weak) RangeFilterVt lbl_80379668 = { 0, 0, fn_8003C320, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A2A4: MMM_TALK */
+__declspec(weak) RangeFilterVt lbl_80379678 = { 0, 0, fn_8003C3F0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A250: MMM_CRECV */
+__declspec(weak) RangeFilterVt lbl_80379688 = { 0, 0, fn_8003C468, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A1FC: MMM_CSEND */
+__declspec(weak) RangeFilterVt lbl_80379698 = { 0, 0, fn_8003C4F0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_8003A0C4: MMM_DROPOFF */
+__declspec(weak) RangeFilterVt lbl_803796A8 = { 0, 0, fn_8003CA18, fn_8003C584 };
+}
+extern "C" {
+/* fn_8003A03C: MMM_RESCUE */
+__declspec(weak) RangeFilterVt lbl_803796B8 = { 0, 0, fn_8003C668, fn_8003CA1C };
+}
+extern "C" {
+/* fn_80039FB4: MMM_CATCH */
+__declspec(weak) RangeFilterVt lbl_803796C8 = { 0, 0, fn_8003C6FC, fn_8003CA1C };
+}
+extern "C" {
+/* fn_80039F2C: MMM_TACKLE1, MMM_TACKLE2 */
+__declspec(weak) RangeFilterVt lbl_803796D8 = { 0, 0, fn_8003C7A0, fn_8003CA1C };
+}
+extern "C" {
+/* fn_80039D6C: MMM_SH */
+__declspec(weak) RangeFilterVt lbl_803796E8 = { 0, 0, fn_8003C924, fn_8003CA1C };
+}
+extern "C" {
+/* fn_80039C40: MMM_FRAGT (objects of the map that break) */
+__declspec(weak) RangeFilterVt lbl_803796F8 = { 0, 0, fn_8003C924, fn_8003C9A8 };
+}
+extern "C" {
+/* fn_80039AE4: MMM_ATTACK, MMM_FLUTTER, Card */
+__declspec(weak) RangeFilterVt lbl_80379708 = { 0, 0, fn_8003C924, fn_8003CA1C };
+}
+extern "C" {
+/* fn_800399B0: MMM_ITRADE */
+__declspec(weak) RangeFilterVt lbl_80379718 = { 0, 0, fn_80039A34, fn_8003CA1C };
+}
+extern "C" {
+/* Processes in which the player picks any tile of a range */
+void fn_8003D484(void);
+}
+extern "C" {
+void fn_8003D564(void);
+}
+extern "C" {
+void fn_8003F7A0(void);
+}
+extern "C" {
+void fn_8003F898(void);
+}
+extern "C" {
+void fn_8003F918(void);
+}
+extern "C" {
+void fn_800527F8(void);
+}
+extern "C" {
+/* where Warp and Rewarp put the unit (fn_8003D5D8, fn_8003D638) */
+void* lbl_80379728[] = {
+    (void*)0x2003, (void*)lbl_80361590,
+    (void*)0x1001,                     /* label 0 */
+    (void*)0x100A,                     /* next frame */
+    (void*)0x200F, (void*)fn_8003D484, /* A or B button: goes to label 0x63 */
+    (void*)0x200F, (void*)fn_800527F8, /* moves the cursor */
+    (void*)0x100C,                     /* goto label 0 */
+    (void*)0x631001,                   /* label 0x63 */
+    (void*)0x200F, (void*)fn_8003D564, /* takes the tile */
+    (void*)0x1206,                     /* waits for the camera */
+    0,
+};
+}
+extern "C" {
+/* where an onager shoots (fn_8003FA9C) */
+void* lbl_80379760[] = {
+    (void*)0x2003, (void*)lbl_8036159C,
+    (void*)0x200F, (void*)fn_8003F898, /* shows the range */
+    (void*)0x1206,                     /* waits for the camera */
+    (void*)0x1001,                     /* label 0 */
+    (void*)0x100A,                     /* next frame */
+    (void*)0x200F, (void*)fn_8003F7A0, /* A or B button: goes to label 0x63 */
+    (void*)0x200F, (void*)fn_800527F8, /* moves the cursor */
+    (void*)0x200F, (void*)fn_8003F918, /* preview of the battle with the unit on the tile */
+    (void*)0x100C,                     /* goto label 0 */
+    (void*)0x631001,                   /* label 0x63 */
+    (void*)0x200F, (void*)fn_8003D564, /* takes the tile */
+    (void*)0x1206,                     /* waits for the camera */
+    0,
+};
+}
+extern "C" {
+/* Ranges in which the player picks a target. The base class (its table is lbl_80383AF0, in the file of
+ * fn_800D042C) does the common part and most classes only draw a window (v2C). The comments name the
+ * function that starts the range. */
+void fn_800CFD80(void);
+}
+extern "C" {
+void fn_800CFE3C(void);
+}
+extern "C" {
+void fn_800CFE40(void);
+}
+extern "C" {
+void fn_800CFEA8(void);
+}
+extern "C" {
+void fn_800CFEC0(void);
+}
+extern "C" {
+void fn_800D0258(void);
+}
+extern "C" {
+void fn_800D0788(void);
+}
+extern "C" {
+void fn_80042AD0(void);
+}
+extern "C" {
+void fn_80042ADC(void);
+}
+extern "C" {
+void fn_80042AE0(void);
+}
+extern "C" {
+void fn_80042AE4(void);
+}
+extern "C" {
+void fn_8003FE10(void);
+}
+extern "C" {
+void fn_8003FF08(void);
+}
+extern "C" {
+void fn_800401B0(void);
+}
+extern "C" {
+void fn_800402C0(void);
+}
+extern "C" {
+void fn_800403C4(void);
+}
+extern "C" {
+void fn_8004046C(void);
+}
+extern "C" {
+void fn_80040598(void);
+}
+extern "C" {
+void fn_800405A4(void);
+}
+extern "C" {
+void fn_8004068C(void);
+}
+extern "C" {
+void fn_800406D0(void);
+}
+extern "C" {
+void fn_80040738(void);
+}
+extern "C" {
+void fn_8004087C(void);
+}
+extern "C" {
+void fn_800409E8(void);
+}
+extern "C" {
+void fn_80040AA0(void);
+}
+extern "C" {
+void fn_80040BE0(void);
+}
+extern "C" {
+void fn_80040D4C(void);
+}
+extern "C" {
+void fn_80040E04(void);
+}
+extern "C" {
+void fn_80040F44(void);
+}
+extern "C" {
+void fn_800410B0(void);
+}
+extern "C" {
+void fn_80041168(void);
+}
+extern "C" {
+void fn_800412A8(void);
+}
+extern "C" {
+void fn_80041414(void);
+}
+extern "C" {
+void fn_800414CC(void);
+}
+extern "C" {
+void fn_80041598(void);
+}
+extern "C" {
+void fn_80041704(void);
+}
+extern "C" {
+void fn_800417BC(void);
+}
+extern "C" {
+void fn_800417C8(void);
+}
+extern "C" {
+void fn_80041894(void);
+}
+extern "C" {
+void fn_800418C8(void);
+}
+extern "C" {
+void fn_800418D4(void);
+}
+extern "C" {
+void fn_800419A8(void);
+}
+extern "C" {
+void fn_80041AA0(void);
+}
+extern "C" {
+void fn_80041C04(void);
+}
+extern "C" {
+void fn_80041D44(void);
+}
+extern "C" {
+void fn_80041E88(void);
+}
+extern "C" {
+void fn_80041FCC(void);
+}
+extern "C" {
+void fn_80042098(void);
+}
+extern "C" {
+void fn_80042190(void);
+}
+extern "C" {
+void fn_8004225C(void);
+}
+extern "C" {
+void fn_800423F0(void);
+}
+extern "C" {
+void fn_80042584(void);
+}
+extern "C" {
+void fn_8004270C(void);
+}
+extern "C" {
+void fn_80042914(void);
+}
+extern "C" {
+void fn_800429EC(void);
+}
+extern "C" {
+void fn_800429F8(void);
+}
+extern "C" {
+void fn_80042AC4(void);
+}
+extern "C" {
+/* fn_8003FDAC: MMM_EVILEYE */
+__declspec(weak) RangeStateVt lbl_803797AC = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_8003FE10, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003FC90: MMM_HEALHAND */
+__declspec(weak) RangeStateVt lbl_803797E0 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_8003FF08, fn_80042AD0,
+};
+}
+extern "C" {
+/* Attacks. They show the preview of the battle (v0C .. v1C, v2C). */
+/* fn_8003FB34: MMM_FLUTTER */
+__declspec(weak) RangeAttackVt lbl_80379818 = {
+    { 0, 0, fn_800D0788, fn_800402C0, fn_800401B0, fn_800403C4, fn_800CFEA8, fn_8004046C,
+      fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800405A4, fn_80042AD0 },
+    fn_8004068C,
+};
+}
+extern "C" {
+/* fn_8003FA9C: MMM_SH */
+__declspec(weak) RangeAttackVt lbl_80379850 = {
+    { 0, 0, fn_800D0788, fn_800402C0, fn_800401B0, fn_800403C4, fn_800CFEA8, fn_8004046C,
+      fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800405A4, fn_80042AD0 },
+    fn_800406D0,
+};
+}
+extern "C" {
+/* lbl_803CA7C0: MMM_ATTACK, MMM_FRAGT */
+__declspec(weak) RangeAttackVt lbl_80379888 = {
+    { 0, 0, fn_800D0788, fn_800402C0, fn_800401B0, fn_800403C4, fn_800CFEA8, fn_8004046C,
+      fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800405A4, fn_80042AD0 },
+    fn_80040598,
+};
+}
+extern "C" {
+/* Songs. Each one has two ranges: for one target (the second table), and for the target and the unit
+ * on the opposite side, whose tiles it marks (v0C, v1C). */
+/* fn_8003DCAC, fn_8003DBEC: MMM_FULLRECOVER */
+__declspec(weak) RangeStateVt lbl_803798C0 = {
+    0, 0, fn_800D0788, fn_800409E8, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_8004087C,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040738, fn_80042AD0,
+};
+}
+extern "C" {
+__declspec(weak) RangeStateVt lbl_803798F4 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040738, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003DB34, fn_8003DA7C: MMM_VALIANT */
+__declspec(weak) RangeStateVt lbl_80379928 = {
+    0, 0, fn_800D0788, fn_80040D4C, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80040BE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040AA0, fn_80042AD0,
+};
+}
+extern "C" {
+__declspec(weak) RangeStateVt lbl_8037995C = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040AA0, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D9C4, fn_8003D90C: MMM_SORROW */
+__declspec(weak) RangeStateVt lbl_80379990 = {
+    0, 0, fn_800D0788, fn_800410B0, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80040F44,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040E04, fn_80042AD0,
+};
+}
+extern "C" {
+__declspec(weak) RangeStateVt lbl_803799C4 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80040E04, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D854, fn_8003D79C: MMM_BLISS */
+__declspec(weak) RangeStateVt lbl_803799F8 = {
+    0, 0, fn_800D0788, fn_80041414, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_800412A8,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041168, fn_80042AD0,
+};
+}
+extern "C" {
+__declspec(weak) RangeStateVt lbl_80379A2C = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041168, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D738, fn_8003D6D4: MMM_CHANT */
+__declspec(weak) RangeStateVt lbl_80379A60 = {
+    0, 0, fn_800D0788, fn_80041704, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80041598,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800414CC, fn_80042AD0,
+};
+}
+extern "C" {
+__declspec(weak) RangeStateVt lbl_80379A94 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800414CC, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D408: Hammerne */
+__declspec(weak) RangeStateVt lbl_80379AC8 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800417C8, fn_800417BC,
+};
+}
+extern "C" {
+/* fn_8003D234, fn_8003D2A8, fn_8003D30C: Unlock and the keys, MMM_TBOX, MMM_DOOR (a tile, no window) */
+__declspec(weak) RangeStateVt lbl_80379AFC = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_80041894, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80042AE4, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D1D0: MMM_STEAL */
+__declspec(weak) RangeStateVt lbl_80379B30 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800418D4, fn_800418C8,
+};
+}
+extern "C" {
+/* fn_8003D154: Sleep, Silence, Berserk */
+__declspec(weak) RangeStateVt lbl_80379B64 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800419A8, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003D09C: MShield */
+__declspec(weak) RangeStateVt lbl_80379B98 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041AA0, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CFD4: Rest */
+__declspec(weak) RangeStateVt lbl_80379BCC = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041C04, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CE54: Matrona */
+__declspec(weak) RangeStateVt lbl_80379C00 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041D44, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CD54: Heal */
+__declspec(weak) RangeStateVt lbl_80379C34 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041E88, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CCE4: MMM_ITRADE */
+__declspec(weak) RangeStateVt lbl_80379C68 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80041FCC, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CC80: MMM_CATCH */
+__declspec(weak) RangeStateVt lbl_80379C9C = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80042098, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CC1C: MMM_DROPOFF */
+__declspec(weak) RangeStateVt lbl_80379CD0 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80042190, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CBB8: MMM_CSEND */
+__declspec(weak) RangeStateVt lbl_80379D04 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_8004225C, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CB54: MMM_CRECV */
+__declspec(weak) RangeStateVt lbl_80379D38 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800423F0, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CAF0: MMM_RESCUE */
+__declspec(weak) RangeStateVt lbl_80379D6C = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80042584, fn_80042AD0,
+};
+}
+extern "C" {
+/* fn_8003CA20, fn_8003CA88: MMM_TACKLE1, MMM_TACKLE2 */
+__declspec(weak) RangeStateVt lbl_80379DA0 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_8004270C, fn_80042AD0,
+};
+}
+extern "C" {
+/* lbl_803CA7D8: attack with a Card */
+__declspec(weak) RangeAttackVt lbl_80379DD8 = {
+    { 0, 0, fn_800D0788, fn_800402C0, fn_800401B0, fn_800403C4, fn_800CFEA8, fn_80042914,
+      fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800405A4, fn_80042AD0 },
+    fn_800429EC,
+};
+}
+extern "C" {
+/* lbl_804CB190: the unit that Warp moves; it derives from the class of the next table */
+__declspec(weak) RangeStateVt lbl_80379E10 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800429F8, fn_80042AC4,
+};
+}
+extern "C" {
+/* lbl_804CB188: MMM_TALK, MMM_GREET, Rescue, roar */
+__declspec(weak) RangeStateVt lbl_80379E44 = {
+    0, 0, fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_800429F8, fn_80042AD0,
+};
+}
+extern "C" {
+/* Strings of the virtual functions. The compiler does not pool the strings of an inline function: each
+ * one is a writable object of its own, the last one of a function first. */
+char lbl_80379E78[] = "IID_FLUTTER";
+}
+extern "C" {
+/* fn_8004068C */
+char lbl_80379E84[] = "EID_4TIMES";
+}
+extern "C" {
+/* fn_800402C0 */
+char lbl_80379E90[] = "EID_2TIMES";
+}
+extern "C" {
+char lbl_80379E9C[] = "window/btl_mae/btl_mae";
+}
+extern "C" {
+char lbl_80379EB4[] = "window/btl_mae/btl_mae";
+}
+extern "C" {
+/* fn_800401B0 */
+char lbl_80379ECC[] = "window/btl_mae/btl_mae";
+}
+extern "C" {
+/* fn_80040288 */
+char lbl_80379EE8[] = "SFX_SYS_SELECT1";
+}
+extern "C" {
+/* fn_800417BC */
+char lbl_80379EF8[] = "SFX_SYS_SELECT1";
+}
+extern "C" {
+/* fn_800418C8 */
+char lbl_80379F08[] = "MD_AFTER_SEND";
+}
+extern "C" {
+/* fn_8004225C */
+char lbl_80379F18[] = "MD_AFTER_SEND";
+}
+extern "C" {
+/* fn_800423F0 */
+char lbl_80379F28[] = "MD_AFTER_RESCUE";
+}
+extern "C" {
+/* fn_80042584 */
+char lbl_80379F38[] = "SFX_SYS_SELECT1";
+}
+extern "C" {
+/* fn_80042AC4 */
+char lbl_80379F48[] = "SFX_SYS_SELECT4";
+}
+extern "C" {
+/* fn_80042AD0 */
+
+/* .sdata 0x804CA088..0x804CA0A0: the short ones */
+char lbl_804CA088[] = ".cms";
+}
+extern "C" {
+/* fn_800402C0 */
+char lbl_804CA090[] = ".cms";
+}
+extern "C" {
+/* fn_800401B0 */
+char lbl_804CA098[] = ".cms";
+}
+extern "C" {
+/* fn_80040288 */
+
+/* ---- .sbss 0x804CB188..0x804CB2D0: the two objects of the initialiser, then the static object of each
+ * function behind its guard. Where the guard stands alone, the object is larger and lies in .bss. */
+StateObj lbl_804CB188;
+}
+extern "C" {
+StateObj lbl_804CB190;
+}
+extern "C" {
+s8 lbl_804CB198;
+}
+extern "C" {
+/* fn_8003CA20 */
+StateObj lbl_804CB1A0;
+}
+extern "C" {
+s8 lbl_804CB1A8;
+}
+extern "C" {
+/* fn_8003CA88 */
+StateObj lbl_804CB1B0;
+}
+extern "C" {
+s8 lbl_804CB1B8;
+}
+extern "C" {
+/* fn_8003CAF0 */
+StateObj lbl_804CB1C0;
+}
+extern "C" {
+s8 lbl_804CB1C8;
+}
+extern "C" {
+/* fn_8003CB54 */
+StateObj lbl_804CB1D0;
+}
+extern "C" {
+s8 lbl_804CB1D8;
+}
+extern "C" {
+/* fn_8003CBB8 */
+StateObj lbl_804CB1E0;
+}
+extern "C" {
+s8 lbl_804CB1E8;
+}
+extern "C" {
+/* fn_8003CC1C */
+StateObj lbl_804CB1F0;
+}
+extern "C" {
+s8 lbl_804CB1F8;
+}
+extern "C" {
+/* fn_8003CC80 */
+StateObj lbl_804CB200;
+}
+extern "C" {
+s8 lbl_804CB208;
+}
+extern "C" {
+/* fn_8003CCE4 */
+StateObj lbl_804CB210;
+}
+extern "C" {
+s8 lbl_804CB218;
+}
+extern "C" {
+/* fn_8003CD54 */
+s8 lbl_804CB219;
+}
+extern "C" {
+/* fn_8003CE54 */
+s8 lbl_804CB21A;
+}
+extern "C" {
+/* fn_8003CFD4 */
+s8 lbl_804CB21B;
+}
+extern "C" {
+/* fn_8003D09C */
+s8 lbl_804CB21C;
+}
+extern "C" {
+/* fn_8003D154 */
+StateObj lbl_804CB220;
+}
+extern "C" {
+s8 lbl_804CB228;
+}
+extern "C" {
+/* fn_8003D1D0 */
+StateObj lbl_804CB230;
+}
+extern "C" {
+s8 lbl_804CB238;
+}
+extern "C" {
+/* fn_8003D234 */
+StateObj lbl_804CB240;
+}
+extern "C" {
+s8 lbl_804CB248;
+}
+extern "C" {
+/* fn_8003D2A8 */
+StateObj lbl_804CB250;
+}
+extern "C" {
+s8 lbl_804CB258;
+}
+extern "C" {
+/* fn_8003D30C */
+StateObj lbl_804CB260;
+}
+extern "C" {
+s8 lbl_804CB268;
+}
+extern "C" {
+/* fn_8003D408 */
+StateObj lbl_804CB270;
+}
+extern "C" {
+s8 lbl_804CB278;
+}
+extern "C" {
+/* fn_8003D6D4 */
+StateObj lbl_804CB280;
+}
+extern "C" {
+s8 lbl_804CB288;
+}
+extern "C" {
+/* fn_8003D738 */
+StateObj lbl_804CB290;
+}
+extern "C" {
+s8 lbl_804CB298;
+}
+extern "C" {
+/* fn_8003D79C */
+s8 lbl_804CB299;
+}
+extern "C" {
+/* fn_8003D854 */
+s8 lbl_804CB29A;
+}
+extern "C" {
+/* fn_8003D90C */
+s8 lbl_804CB29B;
+}
+extern "C" {
+/* fn_8003D9C4 */
+s8 lbl_804CB29C;
+}
+extern "C" {
+/* fn_8003DA7C */
+s8 lbl_804CB29D;
+}
+extern "C" {
+/* fn_8003DB34 */
+s8 lbl_804CB29E;
+}
+extern "C" {
+/* fn_8003DBEC */
+s8 lbl_804CB29F;
+}
+extern "C" {
+/* fn_8003DCAC */
+s8 lbl_804CB2A0;
+}
+extern "C" {
+/* fn_8003FA9C */
+s8 lbl_804CB2A1;
+}
+extern "C" {
+/* fn_8003FB34 */
+s8 lbl_804CB2A2;
+}
+extern "C" {
+/* fn_8003FBC0 */
+StateObj lbl_804CB2A8;
+}
+extern "C" {
+s8 lbl_804CB2B0;
+}
+extern "C" {
+/* fn_8003FC28 */
+StateObj lbl_804CB2B8;
+}
+extern "C" {
+s8 lbl_804CB2C0;
+}
+extern "C" {
+/* fn_8003FC90 */
+s8 lbl_804CB2C1;
+}
+extern "C" {
+/* fn_8003FDAC */
+StateObj lbl_804CB2C8;
+}
+extern "C" {
+/* ---- .bss 0x803CA7C0..0x803CA870, after the objects of statefn_bss.h */
+AttackStateObj lbl_803CA7C0;
+}
+extern "C" {
+/* sObjA, +0xa0 */
+AttackStateObj lbl_803CA7D8;
 }
 extern "C" {
 /* sObjB, +0xb8 */
-static u32 sChain[4];
+static SChain sChain;
 }
 extern "C" {
 /* +0xd0 */
-SItem lbl_803CA800;
+Item lbl_803CA800;
 }
 extern "C" {
-/* sItem, +0xe0 */
+/* sItem, +0xe0: the item that MMM_FLUTTER and MMM_SH attack with */
+AttackStateObj lbl_803CA828;
+}
+extern "C" {
+/* fn_8003FA9C */
+AttackStateObj lbl_803CA840;
+}
+extern "C" {
+/* fn_8003FB34 */
+HealStateObj lbl_803CA858;
+}
+extern "C" {
+/* fn_8003FC90 */
 
 /* base constructor: its vtable store dies at once (see fn_8013157C) */
-static inline void* Base(void* o){ ((VP*)o)->vt = 0; return o; }
+static inline void* Base(void* o){ ((StateObj*)o)->desc = 0; return o; }
 }
 extern "C" {
-static inline VP* Ctor188(VP* p){ Base(p); p->vt = lbl_80379E44; return p; }
+static inline StateObj* Ctor188(StateObj* p){ Base(p); p->desc = &lbl_80379E44; return p; }
 }
 extern "C" {
-static inline VP* Ctor190(VP* p){ Ctor188(p); p->vt = lbl_80379E10; return p; }
+static inline StateObj* Ctor190(StateObj* p){ Ctor188(p); p->desc = &lbl_80379E10; return p; }
 }
 extern "C" {
-static inline Obj18* CtorObj(Obj18* p, void* v){ Base(p); p->vt = v; return p; }
+static inline AttackStateObj* CtorObj(AttackStateObj* p, void* v){ Base(p); p->desc = v; return p; }
 }
 extern "C" {
 void fn_8004288C(void) {
     Ctor188(&lbl_804CB188);
     Ctor190(&lbl_804CB190);
-    CtorObj(&lbl_803CA7C0, lbl_80379888);
-    CtorObj(&lbl_803CA7D8, lbl_80379DD8);
+    CtorObj(&lbl_803CA7C0, &lbl_80379888);
+    CtorObj(&lbl_803CA7D8, &lbl_80379DD8);
     (fn_80111B34)(&lbl_803CA800);
-    __register_global_object(&lbl_803CA800, fn_80111C24, sChain);
+    __register_global_object(&lbl_803CA800, fn_80111C24, &sChain);
 }
 }
 __declspec(section ".ctors") static void (* const tu_ctor_fn_8004288C)(void) = (void (*)(void))fn_8004288C;
@@ -5887,19 +7201,7 @@ extern "C" {
 extern u8 lbl_803CB770[];
 }
 extern "C" {
-extern u8* lbl_804CB810;
-}
-extern "C" {
-extern Unit** lbl_804CB814;
-}
-extern "C" {
-extern int lbl_804CA0A0;
-}
-extern "C" {
 extern void* lbl_804CA500;
-}
-extern "C" {
-extern void* lbl_804CA58C;
 }
 extern "C" {
 extern char lbl_8037AE18[];
@@ -5924,9 +7226,6 @@ extern char* lbl_8037AB10[];
 }
 extern "C" {
 extern u8 lbl_803E9000[];
-}
-extern "C" {
-void* memset(void*, int, int);
 }
 extern "C" {
 char* strcpy(char*, const char*);
@@ -6005,27 +7304,6 @@ void fn_8002C53C(void*, int);
 }
 extern "C" {
 void fn_8002742C(void*, int);
-}
-extern "C" {
-int fn_80060914(void*);
-}
-extern "C" {
-void fn_8010E770(Unit**);
-}
-extern "C" {
-void fn_800610A4(void*);
-}
-extern "C" {
-void fn_8011B430(void*, void*);
-}
-extern "C" {
-void fn_8011A36C(void*);
-}
-extern "C" {
-void fn_8012D620(void);
-}
-extern "C" {
-void fn_80068A58(void);
 }
 extern "C" {
 void fn_8010E41C(char*, int);
@@ -6121,48 +7399,10 @@ extern "C" {
 void fn_80250A08(f32, f32);
 }
 extern "C" {
-#undef fn_80046F80
-#define fn_80046F80 fn_80046F80__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80046F80(void) {
-    (fn_800F39DC)(lbl_803CA870.unit2);
-    lbl_803CA870.action = 1;
-    if ((s8)lbl_803CA870.f16 == 0) {
-        lbl_803CA870.fd = 1;
-    }
-    (fn_80108A20)(lbl_803CA870.unit2->x110, lbl_803CA870.unit2, 1);
-}
-#pragma pop
+void fn_80046F80(void);
 }
 extern "C" {
-#undef fn_80046FE4
-#define fn_80046FE4 fn_80046FE4__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80046FE4(Act* q, void* proc, int n) {
-    s8 x, y;
-    u8* s;
-    q->f18 = n;
-    if ((fn_8011B77C)(q->u2->x12c, lbl_804CA500) == 0) {
-        if (n >= 1) {
-            (fn_8011EED4)(q->u1, q->u2, 1, &x, &y);
-            if ((fn_80066130)(lbl_803CB770, x, (s8)*(u8*)&y, 9)) goto found;
-        }
-        if (n >= 2) {
-            (fn_8011EED4)(q->u1, q->u2, 2, &x, &y);
-            if ((fn_80066130)(lbl_803CB770, x, (s8)*(u8*)&y, 9)) goto found;
-        }
-    }
-    (fn_8011EED4)(q->u1, q->u2, n, &x, &y);
-    (fn_8010354C)(q->u1, q->u2, x, y, proc);
-    return;
-found:
-    s = (u8*)(fn_80081194)(lbl_8037AE18, proc);
-    *(f32*)(s + 0x30) = x;
-    *(f32*)(s + 0x34) = y;
-}
-#pragma pop
+void fn_80046FE4(Act* q, void* proc, int n);
 }
 extern "C" {
 struct Yell {
@@ -6197,8 +7437,6 @@ void fn_80042914(void* unused, u8* p) {
 /* ---- fn_800429EC from src/game/auto/80040000/fn_800429EC.c */
 namespace tu_f32 {
 #pragma push
-#undef fn_80046F80
-#undef fn_80046FE4
 extern "C" {
 u8* fn_80044FD0(void*);
 }
@@ -6217,167 +7455,21 @@ void fn_800429EC(void) {
 /* ---- fn_800429F8 from src/game/rT_80026898/fn_80042914.cpp */
 namespace tu_f31 {
 #pragma push
-#undef fn_80046F80
-#define fn_80046F80 fn_80046F80__tu_inl
-#undef fn_80046FE4
-#define fn_80046FE4 fn_80046FE4__tu_inl
 #pragma use_lmw_stmw on
 extern "C" {
-static inline Unit* unitAt(u8 id) {
-    return id ? (Unit*)(lbl_804CB810 + (id - 1) * 0x3f0) : 0;
-}
-}
-extern "C" {
-static inline void markAll(u8* m, u8* q) {
-    u8 c;
-    while ((c = *q) != 0xff) {
-        m[c] = 1;
-        q++;
-    }
-}
-}
-extern "C" {
-#undef fn_80042AE8
-#define fn_80042AE8 fn_80042AE8__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80042AE8(void) {
-    u8 m[0x10];
-    int i;
-    Unit* u;
-    if ((fn_80060914)(&lbl_803CAB38) == 0) (fn_8010E770)(lbl_804CB814);
-    (fn_800610A4)(&lbl_803CAB38);
-    u8 t[8] = {0, 5, 6, 7, 8, 9, 0xa, 0xff};
-    memset(m, (u8)lbl_804CA0A0, 0xb);
-    markAll(m, t);
-    for (i = 1; i <= 0xfe; i++) {
-        u = unitAt(i);
-        if (u->ec && m[u->f4[8]]) {
-            FLAGS(u) &= ~0x4400ULL;
-            if ((fn_8011B77C)(u->x12c, lbl_804CA58C)) {
-                (fn_8011B430)(u->x12c, lbl_804CA58C);
-                (fn_8011A36C)(u->x12c);
-            }
-        }
-    }
-    {
-        Unit* n;
-        Unit* v;
-        for (v = *lbl_804CB814; v;) {
-            n = v->next;
-            v->f38f++;
-            v->f10c |= 0x400;
-            v = n;
-        }
-    }
-    (fn_8012D620)();
-    (fn_80068A58)();
-}
-#pragma pop
-}
-extern "C" {
-#undef fn_80043048
-#define fn_80043048 fn_80043048__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80043048(void* a) {
-    if (lbl_803CAB38.sideOn[lbl_803CAB38.side] == 1) {
-        (fn_80081194)(lbl_8037DB60, a);
-    }
-}
-#pragma pop
+void fn_80043048(void* a);
 }
 extern "C" {
 struct Group { Unit* head; u8 pad[8]; };
 }
 extern "C" {
-#undef fn_800434A0
-#define fn_800434A0 fn_800434A0__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800434A0(void) {
-    int total = 0;
-    s64 sum = 0;
-    int n = (fn_8006041C)(lbl_803CAB38.x554);
-    int i;
-    struct { u8 a[2]; u16 b; u32 c; } e;
-    u16 v;
-    void* s;
-    u8* g;
-    u8* f;
-    for (i = 0; i < n; i++) {
-        (fn_80060528)(lbl_803CAB38.x554, i, e.a, &e.b, &e.c);
-        total += e.b;
-        sum += e.c;
-    }
-    s = (fn_80287358)();
-    v = s ? *(u16*)((u8*)s + 0x1c) : 0;
-    g = (fn_8024BC94)();
-    f = (fn_8024BCA0)();
-    (fn_80245614)(g, f, *(u32*)(f + 0x10), *(u32*)(f + 0x14), (s8)f[0x35], f[0x34], v, total, sum);
-}
-#pragma pop
+void fn_800434A0(void);
 }
 extern "C" {
-#undef fn_8004361C
-#define fn_8004361C fn_8004361C__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8004361C(void) {
-    u8 m[0x10];
-    int i;
-    Unit* u;
-    lbl_803CAB38.fb4 = 0;
-    lbl_803CAB38.fb0 = 0;
-    lbl_803CAB38.fb8 = 0;
-    lbl_803CAB38.fba = 0;
-    lbl_803CAB38.fbc = 0;
-    u8 t[8] = {0, 5, 6, 7, 8, 9, 0xa, 0xff};
-    memset(m, (u8)lbl_804CA0A0, 0xb);
-    markAll(m, t);
-    for (i = 1; i <= 0xfe; i++) {
-        u = unitAt(i);
-        if (u->ec && m[u->f4[8]]) {
-            FLAGS(u) &= ~0x88000ULL;
-            u->f386 = 0;
-        }
-    }
-}
-#pragma pop
+void fn_80043D6C(void);
 }
 extern "C" {
-#undef fn_80043D6C
-#define fn_80043D6C fn_80043D6C__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80043D6C(void) {
-    (fn_802512C4)(500.0f);
-    (fn_80250D64)(0, 1.0f, 500.0f);
-    (fn_80250E38)(0, 1.0f, 500.0f);
-    (fn_8025095C)(0.0f, 500.0f);
-    (fn_80250A08)(0.0f, 500.0f);
-    (fn_80250D64)(6, 1.0f, 250.0f);
-    (fn_80250E38)(6, 1.0f, 250.0f);
-}
-#pragma pop
-}
-extern "C" {
-#undef fn_8004357C
-#define fn_8004357C fn_8004357C__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_8004357C(void) {
-    if ((fn_801059B0)() && (fn_80105158)(lbl_803E9000) > 0) {
-        int o;
-        int i;
-        for (i = 0, o = 0; i < (fn_80105158)(lbl_803E9000); i++) {
-            (fn_801053EC)((fn_801059B0)(), *(u8**)(lbl_803E9000 + 4) + o);
-            o += 0x28;
-        }
-    }
-    (fn_80105704)(lbl_803E9000);
-}
-#pragma pop
+void fn_8004357C(void);
 }
 extern "C" {
 static inline u8* section(int i) {
@@ -6390,23 +7482,7 @@ static inline u8* section(int i) {
 }
 }
 extern "C" {
-#undef fn_80044ED8
-#define fn_80044ED8 fn_80044ED8__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80044ED8(void* p) {
-    int i;
-    for (i = 0; i < 2; i++) {
-        Unit* u = ((Unit*)section(i))->u3f0;
-        if (u) (lbl_803EC898 + (u->x102 + ((s8)*(u8*)&u->y103 << 6)))[0xd] = u->fc;
-    }
-    if (*(u32*)(lbl_803C8E80 + 0x15ec) & 0x20000000) {
-        (fn_80083DC4)(p, 1);
-    } else {
-        (fn_80083DC4)(p, 0);
-    }
-}
-#pragma pop
+void fn_80044ED8(void* p);
 }
 extern "C" {
 struct ObjBase { int x; };

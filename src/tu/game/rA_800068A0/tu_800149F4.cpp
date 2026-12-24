@@ -12,6 +12,8 @@
 /* ---- fn_800149F4 from src/game/rA_800068A0/fn_800149F4.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool of fn_8001528C is .rodata (lbl_80360DF8), see u_8001528C.h */
 extern "C" {
 extern void fn_80078E24(void* p);
 }

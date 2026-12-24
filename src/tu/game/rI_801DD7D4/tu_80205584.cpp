@@ -35,7 +35,7 @@ extern "C" {
 extern volatile u32 lbl_804CB700;
 }
 /* inputBlocked: pool-order helper, not needed in the TU */
-/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 4 "fn_80200E50.cpp" */	/* stack depth 0 */
 /* #line 1 "vobj.h" */	/* stack depth 1 */
 class VO4 {
 public:
@@ -299,12 +299,9 @@ fn_80079210(node);
 /* listInsert: pool-order helper, not needed in the TU */
 /* listPushBack: pool-order helper, not needed in the TU */
 extern "C" {
-/* #line 3 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 6 "fn_80200E50.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
-extern "C" {
-extern char lbl_8036FBC0[];
-}
 extern "C" {
 extern char lbl_803CAB38[];
 }
@@ -312,16 +309,7 @@ extern "C" {
 extern u32 lbl_803CA870[];
 }
 extern "C" {
-extern VO0N* lbl_804CB5B8;
-}
-extern "C" {
-extern char lbl_8041EB20[];
-}
-extern "C" {
 extern char lbl_8038FA38[];
-}
-extern "C" {
-extern char lbl_8038E1D0[];
 }
 extern "C" {
 extern char lbl_8038C294[];
@@ -372,25 +360,7 @@ extern "C" {
 void fn_801E459C(void*, void*, void*, int);
 }
 extern "C" {
-void fn_801E495C(void*, void*, void*, int);
-}
-extern "C" {
-int fn_801A2224(void*);
-}
-extern "C" {
-void fn_8020291C(void*);
-}
-extern "C" {
 void fn_80083DC4(void*, int);
-}
-extern "C" {
-void fn_80083B78(void*);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-void fn_8014C2AC(int);
 }
 extern "C" {
 void fn_801E40B0(void*, int);
@@ -433,15 +403,6 @@ int fn_80105158(void*);
 }
 extern "C" {
 int fn_8012BDFC(void*);
-}
-extern "C" {
-typedef struct K { u8 pad[8]; s16 x8, xa; u8 pad_c[0x24 - 0xc]; u8 x24; } K;
-}
-extern "C" {
-K* fn_801E041C(const char*, const char*);
-}
-extern "C" {
-void fn_800D5448(void*, void*, int);
 }
 extern "C" {
 typedef struct Pt { s16 x, y; } Pt;
@@ -525,9 +486,6 @@ extern "C" {
 void fn_80201DD0(WD* o);
 }
 extern "C" {
-void fn_80203838(Sc* o);
-}
-extern "C" {
 typedef struct LW { void* vt; int rc; s16 x8; s16 xa, xc; u8 pad[0x28 - 0xe]; s16 x28; u8 pad2a[0x70 - 0x2a]; int x70; } LW;
 }
 extern "C" {
@@ -543,12 +501,6 @@ void fn_80203DD8(Sc* o);
 }
 extern "C" {
 void fn_80203EC4(Sc* o);
-}
-extern "C" {
-void fn_80203F80(Sc* o);
-}
-extern "C" {
-void fn_80204064(Sc* o);
 }
 extern "C" {
 class RO {

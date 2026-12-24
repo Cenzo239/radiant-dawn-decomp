@@ -18,6 +18,8 @@
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361B38); the sounds of fn_80052264 follow in it */
 class CmdV {
 public:
     VPAD(0) VPAD(1) VPAD(2) VPAD(3) VPAD(4) VPAD(5) VPAD(6) VPAD(7)
@@ -33,9 +35,6 @@ typedef struct MCEntry {
 } MCEntry;
 extern "C" {
 extern "C" MCEntry* fn_80085EF8(u8 id);
-}
-extern "C" {
-extern char lbl_80361B38[];
 }
 extern "C" {
 extern u8 lbl_804CB3F8;
@@ -62,9 +61,9 @@ extern "C" void fn_80051FF4(void* parent) {
     FlagTable* t;
     lbl_804CB3F8 = lbl_803CA870.b0c;
     if (lbl_804CB3F8 == 0x33) {
-        (fn_800310E4)((void*)(fn_800D0864)(lbl_80361B38), 0, 0x28, 0);
+        (fn_800310E4)((void*)(fn_800D0864)("MMM_ORDER"), 0, 0x28, 0);
     } else {
-        (fn_800310E4)((void*)(fn_800D0864)(lbl_80361B38 + 0xa), 0, 0x28, 0);
+        (fn_800310E4)((void*)(fn_800D0864)("MMM_DEMAND"), 0, 0x28, 0);
     }
     p = (u8*)(fn_800D5448)(lbl_804CB410, parent, 0);
     if (p) {
@@ -128,6 +127,16 @@ extern "C" {
 /* fn_80052264 (round 16). */
 }
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361B38) */
+extern "C" {
+/* Scaffolding, not game code: the strings of fn_80051FF4 come first in the pool, so they give the two of this file their
+ * offsets. It is not force_active, so the linker strips it. */
+}
+#pragma push
+#pragma force_active off
+/* StringPool_80052264: pool-order helper, not needed in the TU */
+#pragma pop
 class Pad {
 public:
     VPAD(0) VPAD(1) VPAD(2) VPAD(3) VPAD(4) VPAD(5) VPAD(6) VPAD(7)
@@ -147,9 +156,6 @@ extern MapG lbl_803EC898;
 }
 extern "C" {
 extern u8 lbl_804CB728;
-}
-extern "C" {
-extern char lbl_80361B38[];
 }
 extern "C" {
 void* fn_800677E4(void);
@@ -189,7 +195,7 @@ extern "C" void fn_80052264(MenuProc* p) {
             lbl_803CA870.pos13.x = x;
             lbl_803CA870.pos13.y = y;
             (fn_80083DC4)(p, 0x63);
-            (fn_80253EE4)(lbl_80361B38 + 0x15, 0.0f);
+            (fn_80253EE4)("SFX_SYS_SELECT4", 0.0f);
         }
     } else if (t & 0x800) {
         lbl_804CB728 = 9;
@@ -197,7 +203,7 @@ extern "C" void fn_80052264(MenuProc* p) {
         (fn_800312E8)();
         *p->cursor = p->saved;
         (fn_80083DC4)(p, 0x63);
-        (fn_80253EE4)(lbl_80361B38 + 0x25, 0.0f);
+        (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
     }
 }
 #pragma pop

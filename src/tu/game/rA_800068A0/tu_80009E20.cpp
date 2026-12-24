@@ -22,11 +22,13 @@
  *   src/game/rA_800068A0/fn_8000DB10.c
  *   src/game/rA_800068A0/fn_8000DD0C.cpp
  */
+#define GAnimStrPool GAnimStrPool__tu_fn_80009E20
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
 #pragma cplusplus off
 #include "game/rA_800068A0/ganim.h"
 #pragma cplusplus on
+#include "game/rA_800068A0/u_80009E20.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
@@ -54,9 +56,9 @@ typedef struct GKeyTable {
     u16* offsets;       /* 0x04: byte offsets from the table, 0xFFFF = none */
 } GKeyTable;
 /* GChunk, GAnim (chunks at 0x00): shared with fn_8000BD3C.c in one link unit */
-extern char lbl_80360B08[];
-/* "GAnim.c" + messages */
 extern void fn_8001E008(const char* file, int line, const char* msg);
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 static inline void* GAnim_FindChunk(GAnim* an, u32 type) {
     GChunk* c;
     if (an != NULL) {
@@ -86,7 +88,9 @@ s32 fn_80009E20(GAnim* an, GKeySet** out) {
         return 0;
     }
     if (t->count > 0x40) {
-        fn_8001E008(lbl_80360B08, 0x60, lbl_80360B08 + 8);
+        /* "...: more flags than fit" */
+        fn_8001E008("GAnim.c", 0x60,
+                    "GAnimGetFlagListByAll():\x93\x6F\x98\x5E\x83\x74\x83\x89\x83\x4F\x82\xAA\x83\x49\x81\x5B\x83\x6F\x81\x5B");
     }
     for (i = 0; i < t->count; i++) {
         *out++ = GKeyTable_Get(t, i);
@@ -99,6 +103,8 @@ s32 fn_80009E20(GAnim* an, GKeySet** out) {
 /* ---- fn_80009EF8 from src/game/rA_800068A0/fn_80009CD0.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
  
 s32 fn_8000A0A8(GAnim* an, u32 id);
 s32 fn_80009EF8(GAnim* an, s32 limit, u32 id) {
@@ -137,6 +143,8 @@ s32 fn_80009EF8(GAnim* an, s32 limit, u32 id) {
 /* ---- fn_80009FD0 from src/game/rA_800068A0/fn_80009CD0.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 s32 fn_80009FD0(GAnim* an, s32 limit, u32 id) {
     s32 n;
     s32 best;
@@ -173,6 +181,8 @@ s32 fn_80009FD0(GAnim* an, s32 limit, u32 id) {
 /* ---- fn_8000A0A8 from src/game/rA_800068A0/fn_80009CD0.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 /* GAnim_CountKeys */
 s32 fn_8000A0A8(GAnim* an, u32 id) {
     GKeyTable* t;
@@ -200,6 +210,8 @@ s32 fn_8000A0A8(GAnim* an, u32 id) {
 /* ---- fn_8000A168 from src/game/rA_800068A0/fn_80009CD0.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 s32 fn_8000A168(GAnim* an, u16 id, u16* out) {
 
     GKeyTable* t;
@@ -303,9 +315,6 @@ extern "C" {
 typedef struct GKey { u16 id; s16 val; } GKey;
 }
 extern "C" {
-extern char lbl_80360B08[];
-}
-extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
@@ -326,7 +335,7 @@ int fn_8000A460(GKey* a, GKey* b, GKey* out) {
         }
     }
     if (n > 4) {
-        (fn_8001E008)(lbl_80360B08, 0x10A, lbl_80360B08 + 0x35);
+        (fn_8001E008)("GAnim.c", 0x10A, STR_COMB_OVER);
     }
     for (i = 0; i < n; i++) {
         out[i].id = t[i].id;
@@ -752,7 +761,7 @@ s32 fn_8000BEA8(s32 n, GLayer* layers, GEvent** out);
 void fn_8000BC20(GAnim* an) {
     GChunk* c;
     if (an->flags & 8) {
-        fn_8001E008(lbl_80360B08, 0x287, lbl_80360B08 + 0x5E);
+        fn_8001E008("GAnim.c", 0x287, STR_NO_DIRECT);
     }
     RELOC(an, x4);
     RELOC(an, events);
@@ -1483,9 +1492,6 @@ extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
-extern char lbl_80360B08[];
-}
-extern "C" {
 extern void fn_8000DA14(f32 t, int i, NXf* a, NXf* b);
 }
 extern "C" {
@@ -1603,7 +1609,7 @@ void fn_8000C920(NActor* a) {
         } else {
             cnt = (fn_8000BE24)(a, lay);
             if (cnt > 4) {
-                (fn_8001E008)(lbl_80360B08, 0x7D5, lbl_80360B08 + 0x80);
+                (fn_8001E008)("GAnim.c", 0x7D5, STR_BLEND_OVER);
             }
             for (;;) {
                 int id = (fn_8000BEA8)(cnt, lay, ev);

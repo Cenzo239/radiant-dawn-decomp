@@ -163,7 +163,144 @@ static inline int cen5(WV* V) { s16 a = V->v30(); return (a - (fn_800CB0FC)(-1, 
 /* cen3: pool-order helper, not needed in the TU */
 /* cs: pool-order helper, not needed in the TU */
 static inline u8 clsOf(TT* t) { u8 v = t->x118; if ((s8)v == -1) return t->xec->xe1; return v; }
+extern "C" {
+void fn_801D5884(void);
+}
+extern "C" {
+void fn_801D588C(void);
+}
+extern "C" {
+void fn_801E159C(void);
+}
+extern "C" {
+void fn_801E1600(void);
+}
+extern "C" {
+void fn_801E163C(void);
+}
+extern "C" {
+void fn_801E1B58(void);
+}
+extern "C" {
+void fn_801E1B60(void);
+}
+extern "C" {
+void fn_801E1B68(void);
+}
+extern "C" {
+void fn_801E1B78(void);
+}
+extern "C" {
+void fn_801E1B80(void);
+}
+extern "C" {
+void fn_801E2424(void);
+}
+extern "C" {
+void fn_801E2924(void);
+}
+extern "C" {
+void fn_801E2DF4(void);
+}
+extern "C" {
+void fn_801E2DF8(void);
+}
+extern "C" {
+void fn_801E2DFC(void);
+}
+extern "C" {
+void fn_802124D8(void);
+}
+extern "C" {
+void fn_80212558(void);
+}
+extern "C" {
+void fn_802132B4(void);
+}
+extern "C" {
+void fn_80213310(void);
+}
+extern "C" {
+void fn_80213390(void);
+}
+extern "C" {
+void fn_802133F8(void);
+}
+extern "C" {
+void fn_802135E0(void);
+}
+extern "C" {
+void fn_8021363C(void);
+}
+extern "C" {
+void fn_8021376C(void);
+}
+extern "C" {
+void fn_802137B8(void);
+}
+extern "C" {
+void fn_8021395C(void);
+}
+extern "C" {
+void fn_802139D8(void);
+}
+extern "C" {
+void fn_80213A58(void);
+}
+extern "C" {
+void fn_80213A98(void);
+}
+extern "C" {
+void fn_80213AD8(void);
+}
+extern "C" {
+void fn_80213AE0(void);
+}
+extern "C" {
+void fn_80213B10(void);
+}
+extern "C" {
+void fn_802125CC(WO* o);
+}
+extern "C" {
+/* virtual tables of the support screen's widgets (fn_80213F8C, fn_80214C00 and fn_80215490 build them; the names are
+   guesses). lbl_8038F4C0: the box that shows the chosen unit and its support partner; lbl_8038F4F8: the one-line label
+   (lbl_8038C9C8) that also counts the partners the unit can go up with (fn_8021363C); lbl_8038F588: the panel with
+   the partner and the bonuses (fn_802125CC draws them); lbl_8038F548: the same with the unit's name and sprite on
+   top (fn_802133F8), derived from lbl_8038F588, whose last slot is pure virtual */
+void* lbl_8038F4C0[13] = {
+    0, 0, (void*)fn_80213A98, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802137B8, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213AE0,
+    (void*)fn_8021376C,
+};
+}
+extern "C" {
+void* lbl_8038F4F8[20] = {
+    0, 0, (void*)fn_80213A58, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8021363C, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213B10,
+    (void*)fn_801E1B80, (void*)fn_801E1B68, (void*)fn_801E1B78, (void*)fn_801E1B58, (void*)fn_801E159C,
+    (void*)fn_801E1B60, (void*)fn_801E1600, (void*)fn_801E163C,
+};
+}
+extern "C" {
+void* lbl_8038F548[16] = {
+    0, 0, (void*)fn_802139D8, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802135E0, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213310,
+    (void*)fn_80213AD8, (void*)fn_80213390, (void*)fn_802125CC, (void*)fn_802133F8,
+};
+}
+extern "C" {
+void* lbl_8038F588[16] = {
+    0, 0, (void*)fn_8021395C, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802132B4, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_802124D8,
+    (void*)fn_80213AD8, (void*)fn_80212558, (void*)fn_802125CC, 0,
+};
+}
 #pragma inline_max_size(4000)
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_802125CC(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.0f; tu_f = -1.100000023841858f; tu_f = 1.7999999523162842f; tu_f = -1.7999999523162842f; tu_f = 0.0f; } }
+#pragma pop
 extern "C" {
 void fn_802125CC(WO* o) {
     /*P*/
@@ -275,233 +412,6 @@ namespace tu_f1 {
 #undef VAL
 #undef ROWV
 #undef ROWE2
-extern "C" {
-/* #line 1 "fn_80211320.cpp" */	/* stack depth 0 */
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "(command-line defines)" */	/* stack depth 2 */
-}
-#pragma cats off
-#pragma warn_notinlined off
-#pragma multibyteaware on
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "fn_80211320.cpp" */	/* stack depth 0 */
-/* #line 1 "types.h" */	/* stack depth 1 */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned long long u64;
-typedef signed long long s64;
-typedef float f32;
-typedef double f64;
-typedef int BOOL;
-extern "C" {
-extern volatile u32 lbl_804CB700;
-}
-/* inputBlocked: pool-order helper, not needed in the TU */
-/* #line 1 "fn_80211320.cpp" */	/* stack depth 0 */
-/* #line 1 "vobj.h" */	/* stack depth 1 */
-class VO4 {
-public:
-u32 x0;
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual f32 v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-virtual int v80();
-virtual int v84();
-virtual int v88();
-virtual int v8C();
-virtual int v90(int);
-virtual int v94();
-virtual int v98();
-virtual int v9C();
-virtual int vA0(void*);
-virtual int vA4();
-virtual int vA8();
-virtual int vAC();
-virtual int vB0();
-virtual int vB4();
-virtual int vB8();
-virtual int vBC();
-virtual int vC0();
-virtual int vC4();
-virtual int vC8();
-virtual int vCC();
-virtual int vD0();
-virtual int vD4();
-virtual int vD8();
-virtual int vDC();
-virtual int vE0();
-virtual int vE4();
-virtual int vE8();
-virtual int vEC();
-virtual int vF0();
-virtual int vF4();
-virtual int vF8();
-virtual int vFC();
-virtual int v100();
-virtual int v104();
-virtual int v108();
-virtual int v10C();
-virtual int v110();
-virtual int v114();
-virtual int v118();
-virtual int v11C();
-virtual int v120();
-virtual int v124();
-virtual int v128();
-virtual int v12C();
-virtual int v130();
-virtual int v134();
-virtual int v138();
-virtual int v13C();
-virtual int v140();
-virtual int v144();
-virtual int v148();
-virtual int v14C();
-virtual int v150();
-virtual int v154();
-virtual int v158();
-virtual int v15C();
-virtual int v160();
-virtual int v164();
-virtual int v168();
-virtual int v16C();
-virtual int v170();
-virtual int v174();
-virtual int v178();
-virtual int v17C();
-virtual int v180();
-virtual int v184();
-virtual int v188();
-virtual int v18C();
-virtual int v190();
-virtual int v194();
-virtual int v198();
-virtual int v19C();
-virtual int v1A0();
-virtual int v1A4();
-virtual int v1A8();
-virtual int v1AC();
-virtual int v1B0();
-virtual int v1B4();
-virtual int v1B8();
-virtual int v1BC();
-virtual int v1C0();
-virtual int v1C4();
-virtual int v1C8();
-virtual int v1CC();
-virtual int v1D0();
-virtual int v1D4();
-virtual int v1D8();
-virtual int v1DC();
-virtual int v1E0();
-virtual int v1E4();
-virtual int v1E8();
-virtual int v1EC();
-virtual int v1F0();
-virtual int v1F4();
-virtual int v1F8();
-virtual int v1FC();
-};
-class VO0 {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual f32 v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34(int);
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48(int);
-virtual int v4C(int);
-virtual int v50();
-virtual int v54();
-virtual int v58(int);
-virtual int v5C();
-virtual int v60(int);
-virtual int v64();
-virtual int v68(int);
-virtual int v6C();
-virtual int v70(int);
-virtual int v74(void*);
-virtual int v78();
-virtual int v7C();
-};
-class VO0N {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual int v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-};
-extern "C" {
-/* #line 2 "fn_80211320.cpp" */	/* stack depth 0 */
-}
 #pragma auto_inline off
 extern "C" {
 void fn_80079210(void*);
@@ -673,9 +583,6 @@ void fn_80213310(s16* o) {
 /* ---- fn_80213390 from src/game/rI_801DD7D4/fn_80211320.cpp */
 namespace tu_f1 {
 #pragma push
-#pragma cats off
-#pragma warn_notinlined off
-#pragma multibyteaware on
 #pragma auto_inline off
 extern "C" {
 void fn_80213390(Grid* o) {
@@ -818,233 +725,6 @@ void fn_802133F8(MV* o, void* a) {
 namespace tu_f4 {
 #pragma push
 #undef FONT
-extern "C" {
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "(command-line defines)" */	/* stack depth 2 */
-}
-#pragma cats off
-#pragma warn_notinlined off
-#pragma multibyteaware on
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
-/* #line 1 "types.h" */	/* stack depth 1 */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned long long u64;
-typedef signed long long s64;
-typedef float f32;
-typedef double f64;
-typedef int BOOL;
-extern "C" {
-extern volatile u32 lbl_804CB700;
-}
-/* inputBlocked: pool-order helper, not needed in the TU */
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
-/* #line 1 "vobj.h" */	/* stack depth 1 */
-class VO4 {
-public:
-u32 x0;
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual f32 v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-virtual int v80();
-virtual int v84();
-virtual int v88();
-virtual int v8C();
-virtual int v90(int);
-virtual int v94();
-virtual int v98();
-virtual int v9C();
-virtual int vA0(void*);
-virtual int vA4();
-virtual int vA8();
-virtual int vAC();
-virtual int vB0();
-virtual int vB4();
-virtual int vB8();
-virtual int vBC();
-virtual int vC0();
-virtual int vC4();
-virtual int vC8();
-virtual int vCC();
-virtual int vD0();
-virtual int vD4();
-virtual int vD8();
-virtual int vDC();
-virtual int vE0();
-virtual int vE4();
-virtual int vE8();
-virtual int vEC();
-virtual int vF0();
-virtual int vF4();
-virtual int vF8();
-virtual int vFC();
-virtual int v100();
-virtual int v104();
-virtual int v108();
-virtual int v10C();
-virtual int v110();
-virtual int v114();
-virtual int v118();
-virtual int v11C();
-virtual int v120();
-virtual int v124();
-virtual int v128();
-virtual int v12C();
-virtual int v130();
-virtual int v134();
-virtual int v138();
-virtual int v13C();
-virtual int v140();
-virtual int v144();
-virtual int v148();
-virtual int v14C();
-virtual int v150();
-virtual int v154();
-virtual int v158();
-virtual int v15C();
-virtual int v160();
-virtual int v164();
-virtual int v168();
-virtual int v16C();
-virtual int v170();
-virtual int v174();
-virtual int v178();
-virtual int v17C();
-virtual int v180();
-virtual int v184();
-virtual int v188();
-virtual int v18C();
-virtual int v190();
-virtual int v194();
-virtual int v198();
-virtual int v19C();
-virtual int v1A0();
-virtual int v1A4();
-virtual int v1A8();
-virtual int v1AC();
-virtual int v1B0();
-virtual int v1B4();
-virtual int v1B8();
-virtual int v1BC();
-virtual int v1C0();
-virtual int v1C4();
-virtual int v1C8();
-virtual int v1CC();
-virtual int v1D0();
-virtual int v1D4();
-virtual int v1D8();
-virtual int v1DC();
-virtual int v1E0();
-virtual int v1E4();
-virtual int v1E8();
-virtual int v1EC();
-virtual int v1F0();
-virtual int v1F4();
-virtual int v1F8();
-virtual int v1FC();
-};
-class VO0 {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual f32 v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34(int);
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48(int);
-virtual int v4C(int);
-virtual int v50();
-virtual int v54();
-virtual int v58(int);
-virtual int v5C();
-virtual int v60(int);
-virtual int v64();
-virtual int v68(int);
-virtual int v6C();
-virtual int v70(int);
-virtual int v74(void*);
-virtual int v78();
-virtual int v7C();
-};
-class VO0N {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual int v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-};
-extern "C" {
-/* #line 2 "fn_802135E0.cpp" */	/* stack depth 0 */
-}
 #pragma auto_inline off
 extern "C" {
 void fn_80079210(void*);
@@ -1068,9 +748,6 @@ o->v3C(a);
 /* ---- fn_8021363C from src/game/rI_801DD7D4/fn_802135E0.cpp */
 namespace tu_f4 {
 #pragma push
-#pragma cats off
-#pragma warn_notinlined off
-#pragma multibyteaware on
 #pragma auto_inline off
 extern "C" {
 void fn_801E17FC(void*, void*);

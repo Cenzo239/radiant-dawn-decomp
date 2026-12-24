@@ -13,6 +13,7 @@
  */
 #pragma force_active off
 #include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/dead_count.h"
 #include "game/rN_8025EEF0/calls.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
@@ -25,14 +26,6 @@ namespace tu_f0 {
 #pragma push
 extern "C" {
 /* Screen bars: two-digit number at a position, alpha from the bar state */
-}
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-    u8 pad1E[2];
-    void* m20;
-};
-extern "C" {
-extern Bars* lbl_804CC0A8;
 }
 extern "C" {
 void fn_800804D4(int r, int g, int b, int a);
@@ -315,13 +308,13 @@ void fn_80280060(void) {
 #undef D1
 #pragma cplusplus off
 extern u8 lbl_803CAB38[0x988];
-extern s8 *lbl_804CC0A8;
+/* Dead count screen: while it stands still, take over the number of the save data and start the change to it */
 void fn_80280990(void) {
-    if (((s16) M2C_FIELD(lbl_804CC0A8, s16 *, 0x12) == 8) && ((s16) M2C_FIELD(lbl_804CC0A8, s16 *, 0x16) == 0)) {
-        M2C_FIELD(lbl_804CC0A8, s16 *, 0) = (s16) M2C_FIELD(lbl_804CC0A8, s16 *, 2);
-        M2C_FIELD(lbl_804CC0A8, s16 *, 2) = (s16) (M2C_FIELD(lbl_803CAB38, s16 *, 0xC4) + M2C_FIELD(lbl_803CAB38, s16 *, 0xC6) + (M2C_FIELD(lbl_803CAB38, s16 *, 0xC0) + M2C_FIELD(lbl_803CAB38, s16 *, 0xC2)));
-        if ((s16) M2C_FIELD(lbl_804CC0A8, s16 *, 0) != (s16) M2C_FIELD(lbl_804CC0A8, s16 *, 2)) {
-            M2C_FIELD(lbl_804CC0A8, s16 *, 0x16) = 0x20;
+    if ((lbl_804CC0A8->m12 == 8) && (lbl_804CC0A8->m16 == 0)) {
+        lbl_804CC0A8->m0 = lbl_804CC0A8->m2;
+        lbl_804CC0A8->m2 = (s16) (M2C_FIELD(lbl_803CAB38, s16 *, 0xC4) + M2C_FIELD(lbl_803CAB38, s16 *, 0xC6) + (M2C_FIELD(lbl_803CAB38, s16 *, 0xC0) + M2C_FIELD(lbl_803CAB38, s16 *, 0xC2)));
+        if (lbl_804CC0A8->m0 != lbl_804CC0A8->m2) {
+            lbl_804CC0A8->m16 = 0x20;
         }
     }
 }
@@ -332,7 +325,7 @@ void fn_80280990(void) {
 namespace tu_f3 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
 }
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
@@ -358,46 +351,10 @@ extern "C" {
 extern char lbl_803738BC[];
 }
 extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
 extern const char* lbl_80392C58[][2];
 }
 extern "C" {
 extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
 }
 extern "C" {
 void fn_80283B5C(void* p);
@@ -425,39 +382,6 @@ void fn_8028A3F8(u8* p);
 }
 extern "C" {
 void fn_8028A45C(u8* p);
-}
-extern "C" {
-void fn_800A8660(void);
-}
-extern "C" {
-void fn_800BEC84(void* p);
-}
-extern "C" {
-void* fn_800A75E8(int a, int b);
-}
-extern "C" {
-void fn_800B1120(void* p);
-}
-extern "C" {
-void fn_800B1628(void* p, int a);
-}
-extern "C" {
-void fn_800B5344(void* p, int a);
-}
-extern "C" {
-void fn_800B4574(void* p, int a, int b);
-}
-extern "C" {
-void fn_800B54DC(void* p, int a);
-}
-extern "C" {
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-}
-extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
-void fn_8027D948(u8* p);
 }
 extern "C" {
 void fn_8027F728(u8* p);
@@ -489,90 +413,6 @@ extern "C" {
 void fn_8028A4C0(void* parent);
 }
 extern "C" {
-extern u8 lbl_80430920[];
-}
-extern "C" {
-extern u8 lbl_80430D00[];
-}
-extern "C" {
-extern u8 lbl_80430D2C[];
-}
-extern "C" {
-extern u8 lbl_80430CE0[];
-}
-extern "C" {
-extern char lbl_803932EC[], lbl_803932FC[];
-}
-extern "C" {
-extern void* lbl_804CC0F0;
-}
-extern "C" {
-int fn_80348D78(void);
-}
-extern "C" {
-void fn_8008A068(int a);
-}
-extern "C" {
-void fn_8024E3AC(f32 v);
-}
-extern "C" {
-void fn_80256BF8(void* p);
-}
-extern "C" {
-void fn_80256D70(void* p);
-}
-extern "C" {
-void* fn_8029C7D8(void);
-}
-extern "C" {
-void fn_8029D3E8(void* a, int b, int c);
-}
-extern "C" {
-void fn_8030D66C(int i);
-}
-extern "C" {
-void fn_8030D688(int i);
-}
-extern "C" {
-void fn_800893AC(void* proc);
-}
-extern "C" {
-void fn_8008939C(void* proc);
-}
-extern "C" {
-void fn_8028A7C8(void);
-}
-extern "C" {
-void fn_8024DEF0(f32 v);
-}
-extern "C" {
-void fn_80256EE8(void* p);
-}
-extern "C" {
-void fn_8025704C(f32 v);
-}
-extern "C" {
-void fn_80256FA4(void* p);
-}
-extern "C" {
-void fn_802570D0(f32 v);
-}
-extern "C" {
-u32 fn_8030585C(int w, int h, int a, int b, int c);
-}
-extern "C" {
-void* fn_80079958(u32 size, int align);
-}
-extern "C" {
-void DCInvalidateRange(void* p, u32 n);
-}
-extern "C" {
-void fn_80305A40(void* o, void* p, int w, int h, int a, int b, int c, int d);
-}
-extern "C" {
-void fn_80305C94(void* o, int a, int b, int c, int d, int e, f32 x, f32 y, f32 z);
-}
-extern "C" {
 extern u8 lbl_80392ED8[];
 }
 extern "C" {
@@ -596,9 +436,6 @@ extern "C" {
 }
 extern "C" {
 PadV* fn_8028BACC(void);
-}
-extern "C" {
-void fn_80283A58(void);
 }
 #pragma push
 #pragma force_active off
@@ -646,92 +483,6 @@ extern "C" {
 /* Conversation room, and assorted small procs in the back half of the region. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
 extern "C" {
 extern char lbl_804CAB10[8];
 }
@@ -860,17 +611,6 @@ extern "C" {
 }
 extern "C" {
 void* memset(void* p, int v, unsigned n);
-}
-extern "C" {
-extern u8* lbl_804CC0AC;
-}
-extern "C" {
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-};
-}
-extern "C" {
-extern Bars* lbl_804CC0A8;
 }
 extern "C" {
 #pragma pool_strings on

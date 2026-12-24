@@ -14,12 +14,17 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-extern char lbl_80360D24[];
+/* GMaterial.c: allocators for the GX TEV stage / tex map / tex coord / tex mtx
+ * / channel / indirect resources used by one material, and texture binding. */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
+/* The number of allocated resources of each kind; defined in fn_800125A8.cpp, because this file feeds several link
+ * units */
 extern u8 lbl_804CB098;
 }
 extern "C" {
@@ -153,6 +158,8 @@ extern "C" {
 extern GTexCache lbl_803B7850;
 }
 extern "C" {
+ 
+
  
 void fn_800122F0(void);
 }

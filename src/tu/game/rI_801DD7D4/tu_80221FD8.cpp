@@ -500,19 +500,10 @@ extern "C" {
 extern u8 lbl_803CA870[0x130];
 }
 extern "C" {
-extern char lbl_80371CCC[];
-}
-extern "C" {
 struct Sc2 { u8 p[0x40]; u8 a40; u8 p41[3]; int a44; void* a48; void* a4c; void* a50; void* a54; struct { u8 p[0x40]; void* a40; f32 a44; int a48; }* a58; };
 }
 extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
-}
-extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80220DA4(Sc2* s);
 }
 extern "C" {
 void fn_80220E5C(Sc2* s);
@@ -1124,28 +1115,14 @@ t->a38 = k;
 namespace tu_f4 {
 #pragma push
 extern "C" {
-void fn_8007E154(void);
-}
-extern "C" {
-void fn_8007E164(void);
-}
-extern "C" {
-void fn_8007E720(f32);
+/* fn_80222AD0: starts the animation that takes a skill off the unit's skill list (script lbl_8038FDC8, label 3), at the row
+   of the skill. Class, field and local names are guesses. */
 }
 extern "C" {
 void fn_80083DC4(void*, int);
 }
 extern "C" {
 void* fn_80081194(void*, void*);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-extern u8 lbl_8038FDC8[];
-}
-extern "C" {
-extern char lbl_80371DCC[];
 }
 extern "C" {
 struct It { u8 p[0x1c]; u8 x1c; u8 p2[2]; u8 x1f; u8 x20; };
@@ -1158,6 +1135,63 @@ struct T2 { u8 p[0x5c]; u8* x5c; u8 p2[8]; s16 x68; };
 }
 extern "C" {
 struct C3 { u8 p[0x30]; T2* x30; u8 p2[4]; It* x38; };
+}
+extern "C" {
+void fn_80221FD8(void), fn_80222064(void), fn_802220C4(void), fn_80222114(void), fn_802221EC(void), fn_80222210(void);
+}
+extern "C" {
+void fn_8022227C(void), fn_80222308(void), fn_80222368(void), fn_80222440(void), fn_802224D0(void);
+}
+extern "C" {
+/* Process script that animates the skill list when the unit learns a skill (label 0, fn_80222A58) or drops one (label 3,
+ * this file). A command word holds the opcode in bits 0-11, the length in words in bits 12-15 and an argument in the
+ * upper half (format: rJ_800799AC/NOTES.md). Used here:
+ *   0x2003 name                      0x1008 ends another process of this script
+ *   0x2004 callback at the end       0x100A sleep
+ *   0x1001 label                     0x200F call
+ *   0x100C go to a label             0x201A call every frame until fn_80083B78 stops it
+ *   0x2011 go to a label if the call returns zero */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+void* lbl_8038FDC8[38] = {
+    (void*)0x2003, (void*)"BaseUnitSkillListAnimProc",
+    (void*)0x1008,
+    (void*)0x100A,
+    (void*)0x1001, /* learns a skill */
+    (void*)0x2004, (void*)fn_802224D0, /* if the process ends before that, the unit still gets it */
+    (void*)0x200F, (void*)fn_80222440,
+    (void*)0x12011, (void*)fn_802220C4, /* the new row is the last one */
+    (void*)0x21001,
+    (void*)0x201A, (void*)fn_80222368, /* the rows below make room */
+    (void*)0x11001,
+    (void*)0x200F, (void*)fn_80222308,
+    (void*)0x201A, (void*)fn_8022227C, /* the new row appears */
+    (void*)0x6100C,
+    (void*)0x31001, /* drops a skill */
+    (void*)0x2004, (void*)fn_80222210,
+    (void*)0x200F, (void*)fn_802221EC,
+    (void*)0x41001,
+    (void*)0x201A, (void*)fn_80222114, /* the row disappears */
+    (void*)0x62011, (void*)fn_802220C4,
+    (void*)0x51001,
+    (void*)0x200F, (void*)fn_80222064,
+    (void*)0x201A, (void*)fn_80221FD8, /* the rows below move up */
+    (void*)0x6100C,
+    (void*)0x61001,
+    0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void fn_80222AD0(T2* o, It* t, void* p2) {
@@ -1486,6 +1520,62 @@ class Inv { public:
     f32 sx, sy, sz; u32 flags; void* parent; u8 p40[0xe]; u8 a4e; u8 p4f[9]; s16 a58; u8 p5a[2]; Unit* a5c; u8 a60; u8 p61[3];
     int mode; s16 cur; u8 p6a[2]; f32 t; s16 a70, a72, a74, a76;
 };
+extern "C" {
+void fn_801E2424(void);
+}
+extern "C" {
+void fn_801E2924(void);
+}
+extern "C" {
+void fn_801E30C8(void);
+}
+extern "C" {
+void fn_801E31D4(void);
+}
+extern "C" {
+void fn_8022253C(void);
+}
+extern "C" {
+void fn_80222594(void);
+}
+extern "C" {
+void fn_802228B8(void);
+}
+extern "C" {
+void fn_80222A10(void);
+}
+extern "C" {
+void fn_80222C18(void);
+}
+extern "C" {
+void fn_80222C68(void);
+}
+extern "C" {
+void fn_80222E08(void);
+}
+extern "C" {
+void fn_8022333C(void);
+}
+extern "C" {
+void fn_80223580(void);
+}
+extern "C" {
+void fn_802236C8(void);
+}
+extern "C" {
+void fn_80222E34(Inv* o, void* c);
+}
+extern "C" {
+/* virtual table of the unit's skill list (class Inv here; fn_80225650 builds one): destructor, contains and find (rlist.h) of
+   a widget that holds others, two functions of the widget base class, then its own: draw (this function), draw of the
+   cursor (fn_8022333C), input (fn_80223580), layout, place of the cursor, choice of the unit, test and draw of a row
+   (fn_80222C18, fn_80222C68) and the bar behind the selected row */
+void* lbl_8038FE60[17] = {
+    0, 0, (void*)fn_8022253C, (void*)fn_801E30C8, (void*)fn_801E31D4, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_80222E34, (void*)fn_8022333C, (void*)fn_80223580, (void*)fn_802236C8, (void*)fn_80222594,
+    (void*)fn_802228B8, (void*)fn_80222A10, (void*)fn_80222C18, (void*)fn_80222C68, (void*)fn_80222E08,
+};
+}
 static inline void setR(Inv* o, s16 a, s16 b, s16 c, s16 d) { o->a70 = a; o->a72 = b; o->a74 = c; o->a76 = d; }
 static inline int lti(s16 a, s16 b) { return a < b; }
 static inline void setFlip(Spr* p, s16 v) { p->x48 &= ~1; p->x48 |= v; }
@@ -1691,14 +1781,13 @@ extern "C" {
    m26: all locals declared at the top C89-style, declaration order from a hill (held, cur, nw0, trig, nw, n, m). */
 }
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the unit's one pooled string is lbl_80371DCC, in .rodata */
 extern "C" {
 void fn_80253EE4(const char*, f32);
 }
 extern "C" {
 int fn_8011AB30(void*);
-}
-extern "C" {
-extern char lbl_80371DCC[];
 }
 class Pad { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual int v3C(); virtual void v40(); virtual void v44(); virtual int v48(); };
 extern "C" {
@@ -1736,7 +1825,7 @@ extern "C" void fn_80223580(Lst* o) {
         }
         if ((s16)cur != (s16)nw) {
             o->cur = nw;
-            (fn_80253EE4)(lbl_80371DCC, 0.0f);
+            (fn_80253EE4)("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     }
 }

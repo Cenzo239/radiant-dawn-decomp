@@ -4,7 +4,7 @@
  * game code 0x80107AE0..0x80108830 (13 functions)
  * Sources:
  *   src/game/rP_80105B04/fn_80107AE0.cpp
- *   src/game/rP_80105B04/fn_80107864.cpp
+ *   src/game/rP_80105B04/fn_80107C80.cpp
  *   src/game/rP_80105B04/fn_80107DC4.cpp
  *   src/game/rP_80105B04/fn_80107F24.cpp
  *   src/game/rP_80105B04/fn_801080CC.cpp
@@ -12,8 +12,10 @@
  *   src/game/auto/80100000/fn_80108618.c
  *   src/game/rP_80105B04/fn_80108678.cpp
  */
+#define fe10_pool_order_80107AE0 fe10_pool_order_80107AE0__tu_fn_80107AE0
 #pragma force_active off
 #include "game/rP_80105B04/slot.h"
+#include "game/rP_80105B04/u_80107AE0.h"
 #include "game/rP_80105B04/rp.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
@@ -23,14 +25,6 @@
 /* ---- fn_80107AE0 from src/game/rP_80105B04/fn_80107AE0.cpp */
 namespace tu_f0 {
 #pragma push
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
-extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
-extern char lbl_80367F40[];
-}
 extern "C" {
 extern void* lbl_804CA6CC;
 }
@@ -72,9 +66,6 @@ int fn_80111094(Slot* s);
 }
 extern "C" {
 char* strcpy(char* a, const char* b);
-}
-extern "C" {
-/* Tab: pool-order helper, not needed in the TU */
 }
 extern "C" {
 #pragma use_lmw_stmw on
@@ -111,10 +102,10 @@ void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums) {
     (fn_8007E154)();
     (fn_8007E174)(0, 0x13);
     (fn_8007E164)();
-    (fn_800CB278)(x + 0x18, y, c, lbl_80367F40, (fn_80110F08)(s));
+    (fn_800CB278)(x + 0x18, y, c, "#E%s", (fn_80110F08)(s));
     if ((*(fn_801116B8)(s) & 0x0001000000000040ULL) == 0 && !s->f10 && nums) {
-        (fn_800CB278)(x + 0xA8, y, hl, (nums = lbl_80367F40) + 5, s->uses);
-        (fn_800CB278)(x + 0xCB, y, c2, nums + 0xC, s->item ? s->item->maxUses : 0);
+        (fn_800CB278)(x + 0xA8, y, hl, "#E%2d/", s->uses);
+        (fn_800CB278)(x + 0xCB, y, c2, "#E%2d", s->item ? s->item->maxUses : 0);
     }
     if (icon) {
         ICONS->v4(x, y, (u8)(s->item ? s->item->icon : 0) + 0x81);
@@ -124,64 +115,12 @@ void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_80107C80 from src/game/rP_80105B04/fn_80107864.cpp */
+/* ---- fn_80107C80 from src/game/rP_80105B04/fn_80107C80.cpp */
 namespace tu_f1 {
 #pragma push
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
 extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
-extern char lbl_80367F40[];
-}
-extern "C" {
-extern void* lbl_804CA6CC;
-}
-extern "C" {
-extern void* lbl_804CA6D0;
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-void* fn_80077064(const char* name);
-}
-extern "C" {
-int fn_8011B77C(void* skills, void* id);
-}
-extern "C" {
-void fn_8007E154();
-}
-extern "C" {
-void fn_8007E174(int a, int b);
-}
-extern "C" {
-void fn_8007E164();
-}
-extern "C" {
-void fn_800CB278(s16 x, s16 y, u8 c, const char* fmt, ...);
-}
-extern "C" {
-int fn_80290DDC(char* buf, const char* fmt, ...);
-}
-extern "C" {
-int fn_800CA3DC(const char* s, int n, f32 k);
-}
-extern "C" {
-int fn_800626E0(void* game);
-}
-extern "C" {
-int fn_80111094(Slot* s);
-}
-extern "C" {
-char* strcpy(char* a, const char* b);
-}
-extern "C" {
-/* Tab: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80107864(Out7* o, void* u, f32 x);
+/* Item list rows, 80107C80 and 80108048..801080CC: three calls of fn_80107AE0 with fixed options, and a row that is only the
+   icon of the item (split from fn_80107864.cpp: other TU). */
 }
 extern "C" {
 #pragma use_lmw_stmw on
@@ -231,9 +170,6 @@ extern "C" {
 const SlotColor lbl_804CDC08 = { 0x80, 0x80, 0x80, 0xFF };
 }
 extern "C" {
-extern char lbl_80367F40[];
-}
-extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
@@ -280,7 +216,7 @@ void fn_80107DC4(Slot* s, int a, int x, int y, f32 k) {
     (fn_8007E154)();
     (fn_8007E174)(0, 0x13);
     (fn_8007E164)();
-    (fn_80290DDC)(buf, lbl_80367F40 + 0x12, (int)(k * (f32)(fn_80111074)(s)));
+    (fn_80290DDC)(buf, "#E%d", (int)(k * (f32)(fn_80111074)(s)));
     w = (fn_800CA3DC)(buf, -1, 1.0f);
     c = 0;
     if (a) c = 0x20;
@@ -299,14 +235,6 @@ extern "C" {
 /* Shop list row with a price column: the price, or the "--" text when the
    item cannot be sold (names guessed). Round 21, exact: the x and y arguments
    go through two s16 locals before the colour is chosen. */
-}
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
-extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
-extern char lbl_80367F40[];
 }
 extern "C" {
 extern void* lbl_804CA6CC;
@@ -349,9 +277,6 @@ int fn_80111094(Slot* s);
 }
 extern "C" {
 char* strcpy(char* a, const char* b);
-}
-extern "C" {
-/* Tab: pool-order helper, not needed in the TU */
 }
 extern "C" {
 #pragma use_lmw_stmw on
@@ -391,9 +316,9 @@ void fn_80107F24(Slot* s, int a, int x, int y) {
     r = 1;
     if ((*(fn_801116B8)(s) & 0x0002000000000000ULL) == 0 && s->f10 == 0) r = 0;
     if (r) {
-        strcpy(buf, lbl_80367F40 + 0x17);
+        strcpy(buf, "#E\x81\x7C\x81\x7C\x81\x7C");
     } else {
-        (fn_80290DDC)(buf, lbl_80367F40 + 0x12, (fn_80111094)(s));
+        (fn_80290DDC)(buf, "#E%d", (fn_80111094)(s));
     }
     {
     s16 px = x + (0x12C - (s16)(fn_800CA3DC)(buf, -1, 1.0f));
@@ -408,7 +333,7 @@ void fn_80107F24(Slot* s, int a, int x, int y) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_80108048 from src/game/rP_80105B04/fn_80107864.cpp */
+/* ---- fn_80108048 from src/game/rP_80105B04/fn_80107C80.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
@@ -423,7 +348,7 @@ void fn_80108048(Slot* s, int a, int x, int y) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80108064 from src/game/rP_80105B04/fn_80107864.cpp */
+/* ---- fn_80108064 from src/game/rP_80105B04/fn_80107C80.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
@@ -436,7 +361,7 @@ void fn_80108064(Slot* s, int a, int x, int y) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80108080 from src/game/rP_80105B04/fn_80107864.cpp */
+/* ---- fn_80108080 from src/game/rP_80105B04/fn_80107C80.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma use_lmw_stmw on
@@ -461,14 +386,6 @@ extern "C" {
    capacity test written as the original has it: `a = lv <= have;` inside the
    `if (a)` and `hl = a != 0;` after it (the draft set hl inside the if, which
    needed a narrowing at the call). Also holds the matched fn_80107AE0. */
-}
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
-extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
-extern char lbl_80367F40[];
 }
 extern "C" {
 extern void* lbl_804CA6CC;
@@ -511,9 +428,6 @@ int fn_80111094(Slot* s);
 }
 extern "C" {
 char* strcpy(char* a, const char* b);
-}
-extern "C" {
-/* Tab: pool-order helper, not needed in the TU */
 }
 extern "C" {
 #pragma use_lmw_stmw on
@@ -565,9 +479,9 @@ void fn_801080CC(Slot* s, int a, int x, int y, UU* u) {
     (fn_8007E154)();
     (fn_8007E174)(0, 0x13);
     (fn_8007E164)();
-    (fn_800CB278)(x + 0x23, y + 2, hl, lbl_80367F40, (fn_8011A054)(s->item));
+    (fn_800CB278)(x + 0x23, y + 2, hl, "#E%s", (fn_8011A054)(s->item));
     if (Lv(s) && u == 0) {
-        (fn_800CB278)(x + 0xB6, y + 2, hl, lbl_80367F40 + 0xC, Lv(s));
+        (fn_800CB278)(x + 0xB6, y + 2, hl, "#E%2d", Lv(s));
     }
     k = ((FD*)s->item)->x1f;
     if (k) ICONS2->v4(x, y, k);
@@ -583,7 +497,7 @@ void fn_801080CC(Slot* s, int a, int x, int y, UU* u) {
         (fn_8007E154)();
         (fn_8007E174)(0, 0x13);
         (fn_8007E164)();
-        (fn_800CB278)(x + 0xB6, y + 2, hl, lbl_80367F40 + 0xC, Lv2(s));
+        (fn_800CB278)(x + 0xB6, y + 2, hl, "#E%2d", Lv2(s));
     }
 }
 }
@@ -728,13 +642,12 @@ void fn_8010830C(GObj* o, void* a, Mat* m, void* d) {
 M2C_UNK fn_80007F3C(void *);
 M2C_UNK fn_80014E24();
 extern u8 fn_8010830C[0x30c];
-extern u8 lbl_80367F40[0x28];
 void fn_80108618(
 s8 *arg0, s32 arg1
 ) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s32 *, 0x88) = arg1;
-        fn_80014E24(fn_80007F3C(arg0), lbl_80367F40 + 0x20, fn_8010830C, 1);
+        fn_80014E24(fn_80007F3C(arg0), "cc0", fn_8010830C, 1);
     }
 }
 #pragma pop

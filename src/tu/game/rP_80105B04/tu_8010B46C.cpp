@@ -5,7 +5,7 @@
  * Sources:
  *   src/game/auto/80100000/fn_8010B46C.c
  *   src/game/auto/80100000/fn_8010B478.c
- *   src/game/rP_80105B04/fn_8010B094.cpp
+ *   src/game/rP_80105B04/fn_8010B528.cpp
  *   src/game/auto/80100000/fn_8010B678.c
  *   src/game/rP_80105B04/fn_8010B964.cpp
  *   src/game/rP_80105B04/fn_8010C8EC.cpp
@@ -20,19 +20,20 @@
  *   src/game/auto/80100000/fn_8010E914.c
  *   src/game/auto/80100000/fn_8010E9A4.c
  */
+#define fe10_pool_order_8010B46C fe10_pool_order_8010B46C__tu_fn_8010B46C
 #pragma force_active off
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
+#include "game/rP_80105B04/u_8010B46C.h"
 #include "game/rP_80105B04/rp.h"
 #pragma force_active on
 
 /* ---- fn_8010B46C from src/game/auto/80100000/fn_8010B46C.c */
 #pragma push
 #pragma cplusplus off
-extern u8 lbl_803EC1D0[0x108];
-M2C_UNK *fn_8010B46C(void) {
-    return lbl_803EC1D0;
+Roster* fn_8010B46C(void) {
+    return &lbl_803EC1D0;
 }
 #pragma pop
 #pragma cplusplus on
@@ -87,61 +88,33 @@ void fn_8010B478(s8 *arg0) {
 #pragma pop
 #pragma cplusplus on
 
-/* ---- fn_8010B528 from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010B528 from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
-/* Item table: lbl_804CB7D4, count lbl_804CB7D0, 0xB4 bytes each. */
-struct ItemRec {
-    char* name;  /* 0 */
-    u8 pad4[0x10];
-    char* a[3];  /* 0x14 */
-    u8 pad20[0x10];
-    char* b[3];  /* 0x30 */
-    u8 pad3C[0x84 - 0x3C];
-    u8 id;       /* 0x84 */
-    u8 pad85[0xB4 - 0x85];
+/* The deployment record: the names and flags of its items and skills, the test of a start position, the reader. */
+struct DisposRec {
+    u16 a0, a2;
+    void* pid, *jid;  /* 0x04 */
+    u8 xc, xd, xe, xf, x10, x11;
+    u8 pad12[2];
+    void* items[7];   /* 0x14: names with their flags behind them ("IID_.../D") */
+    void* skills[5];  /* 0x30: the same */
+    void* p44, *p48, *p4c, *p50, *p54;
+    u8 x58[8];
+    u8 x60, x61, x62, x63, x64, x65, x66, x67;
 };
-extern "C" {
-extern int lbl_804CB7D0;
-}
-extern "C" {
-extern ItemRec* lbl_804CB7D4;
-}
-extern "C" {
-extern char lbl_80367F68[];
-}
-extern "C" {
-extern char lbl_803EC2D8[];
-}
-extern "C" {
-extern char lbl_803EC2F8[];
-}
-extern "C" {
-int fn_80291188(const char* a, const char* b);
-}
-extern "C" {
-int fn_802912A4(const char* a, const char* b, int n);
-}
 extern "C" {
 char* strcpy(char* a, const char* b);
 }
 extern "C" {
-ItemRec* fn_8010B094(int id);
+/* The name of the last item asked for, without its flags. */
+char lbl_803EC2D8[0x20];
 }
 extern "C" {
-ItemRec* fn_8010B100(const char* name);
-}
-extern "C" {
-int fn_8010B260(u8* s);
-}
-extern "C" {
-char* fn_8010B384(int a, int b);
-}
-extern "C" {
-char* fn_8010B528(ItemRec* r, int i) {
+char* fn_8010B528(DisposRec* r, int i) {
     char* p;
-    if (r->a[i]) {
-        strcpy(lbl_803EC2D8, r->a[i]);
+    if (r->items[i]) {
+        strcpy(lbl_803EC2D8, (const char*)r->items[i]);
         p = lbl_803EC2D8;
         while (*p) {
             if (*p == '/') {
@@ -158,16 +131,16 @@ char* fn_8010B528(ItemRec* r, int i) {
 #pragma pop
 } /* namespace tu_f2 */
 
-/* ---- fn_8010B5AC from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010B5AC from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
 extern "C" {
-u8 fn_8010B5AC(ItemRec* r, int i) {
+u8 fn_8010B5AC(DisposRec* r, int i) {
     u8 f = 0;
     char buf[0x20];
     char* p;
-    if (r->a[i]) {
-    strcpy(buf, r->a[i]);
+    if (r->items[i]) {
+    strcpy(buf, (const char*)r->items[i]);
     p = buf;
     while (*p) {
         if (*p == '/') {
@@ -208,14 +181,18 @@ loop_1:
 #pragma pop
 #pragma cplusplus on
 
-/* ---- fn_8010B6D8 from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010B6D8 from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
 extern "C" {
-char* fn_8010B6D8(ItemRec* r, int i) {
+/* The name of the last skill asked for, without its flags. */
+char lbl_803EC2F8[0x20];
+}
+extern "C" {
+char* fn_8010B6D8(DisposRec* r, int i) {
     char* p;
-    if (r->b[i]) {
-        strcpy(lbl_803EC2F8, r->b[i]);
+    if (r->skills[i]) {
+        strcpy(lbl_803EC2F8, (const char*)r->skills[i]);
         p = lbl_803EC2F8;
         while (*p) {
             if (*p == '/') {
@@ -232,16 +209,16 @@ char* fn_8010B6D8(ItemRec* r, int i) {
 #pragma pop
 } /* namespace tu_f2 */
 
-/* ---- fn_8010B75C from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010B75C from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
 extern "C" {
-u8 fn_8010B75C(ItemRec* r, int i) {
+u8 fn_8010B75C(DisposRec* r, int i) {
     u8 f = 0;
     char buf[0x20];
     char* p;
-    if (r->b[i]) {
-    strcpy(buf, r->b[i]);
+    if (r->skills[i]) {
+    strcpy(buf, (const char*)r->skills[i]);
     p = buf;
     while (*p) {
         if (*p == '/') {
@@ -259,7 +236,7 @@ u8 fn_8010B75C(ItemRec* r, int i) {
 #pragma pop
 } /* namespace tu_f2 */
 
-/* ---- fn_8010B7F8 from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010B7F8 from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
 extern "C" {
@@ -381,13 +358,7 @@ extern "C" {
 struct SideL { USlot* head; USlot* tail; u8 idx; };
 }
 extern "C" {
-struct Roster { u8 lock; u8 pad; u16 n; u16 ids[0x100]; };
-}
-extern "C" {
 extern SideL* lbl_804CB814;
-}
-extern "C" {
-extern Roster lbl_803EC1D0;
 }
 extern "C" {
 void fn_8012D588();
@@ -593,9 +564,6 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-extern char lbl_80368054[];
-}
-extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
@@ -663,9 +631,6 @@ extern "C" {
 int fn_80291480(const char*, const char*);
 }
 extern "C" {
-extern char lbl_8036807C[];
-}
-extern "C" {
 extern s8 lbl_803EC89C_[];
 }
 extern "C" {
@@ -717,7 +682,50 @@ extern "C" {
 void fn_8010D770(DProc* p);
 }
 extern "C" {
-extern u8 lbl_803857A8[];
+void fn_8010D3BC(DProc2* p);
+}
+extern "C" {
+void fn_8010D568(DProc* p);
+}
+extern "C" {
+void fn_8010D574(DProc* p);
+}
+extern "C" {
+void fn_8010D608(DProc* p);
+}
+extern "C" {
+int fn_8014852C(void);
+}
+extern "C" {
+/* Script of the deployment process: makes the list of the deployment file, places one unit per frame and asks for its model
+   files, waits for them, sets the models up and starts the walks. fn_8010D770 frees the list at the end. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_803857A8[23] = {
+    (void*)0x2003, (void*)"E_Dispos",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_8010D770,
+    (void*)0x200F, (void*)fn_8010D3BC,
+    (void*)0x100A,
+    (void*)0x2014, (void*)fn_8014852C,
+    (void*)0x201A, (void*)fn_8010D4E8,
+    (void*)0x200F, (void*)fn_8010D568,
+    (void*)0x201A, (void*)fn_8010D574,
+    (void*)0x200F, (void*)fn_8010D608,
+    (void*)0x200F, (void*)fn_8010D684,
+    (void*)0x100A,
+    (void*)0x631001, /* label 0x63: fn_8010D3BC goes here when the list is empty */
+    0
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 extern u32 lbl_804CB700;
@@ -840,7 +848,7 @@ void* fn_8010B964(UFA* u, s8* px, u8* py, void* a, void* b) {
 #pragma pop
 } /* namespace tu_f4 */
 
-/* ---- fn_8010BCBC from src/game/rP_80105B04/fn_8010B094.cpp */
+/* ---- fn_8010BCBC from src/game/rP_80105B04/fn_8010B528.cpp */
 namespace tu_f2 {
 #pragma push
 #pragma use_lmw_stmw on
@@ -851,22 +859,6 @@ extern "C" {
 extern "C" {
 #undef R32
 #define R32() (fn_80109A88)(s)
-}
-extern "C" {
-struct ItemFull {
-    u16 a0, a2;
-    void* p4, *p8;
-    u8 xc, xd, xe, xf, x10, x11;
-    u8 pad12[2];
-    void* w14[7];
-    void* w30[5];
-    void* p44, *p48, *p4c, *p50, *p54;
-    u8 x58[8];
-    u8 x60, x61, x62, x63, x64, x65, x66, x67;
-};
-}
-extern "C" {
-extern char lbl_80368054[];
 }
 extern "C" {
 u16 fn_80109A2C(u8** s);
@@ -881,14 +873,14 @@ extern "C" {
 u8 fn_801194FC(void* s);
 }
 extern "C" {
-void fn_8010BCBC(u8** s, ItemFull* r, u8 id, int kind) {
+void fn_8010BCBC(u8** s, DisposRec* r, u8 id, int kind) {
     int i;
     switch (kind) {
     case 7:
         r->a0 = (fn_80109A2C)(s);
         r->a2 = (fn_80109A2C)(s);
-        r->p4 = R32();
-        r->p8 = R32();
+        r->pid = R32();
+        r->jid = R32();
         r->xe = R8();
         r->xf = R8();
         r->x10 = R8();
@@ -910,15 +902,15 @@ void fn_8010BCBC(u8** s, ItemFull* r, u8 id, int kind) {
         r->x66 = R8();
         R8();
         r->x64 = (fn_801194FC)(R32());
-        for (i = 0; i < 7; i++) r->w14[i] = R32();
-        for (i = 0; i < 5; i++) r->w30[i] = R32();
+        for (i = 0; i < 7; i++) r->items[i] = R32();
+        for (i = 0; i < 5; i++) r->skills[i] = R32();
         r->p44 = R32();
         r->p48 = R32();
         r->p4c = R32();
         r->p50 = R32();
         r->x61 = 0;
         r->p54 = R32();
-        if (r->p54 == 0) r->p54 = lbl_80368054 + 0x19;
+        if (r->p54 == 0) r->p54 = (void*)"SEQ_SAFETYMOVE";
         break;
     default:
         break;
@@ -963,7 +955,7 @@ int fn_8010BED8(const char* name, int mode, DE** list) {
     cur = s;
     n = 0;
     fl = 0;
-    if ((fn_80291480)(name, lbl_80368054 + 0x28)) fl |= 1;
+    if ((fn_80291480)(name, "_mikata_")) fl |= 1;
     switch (x) {
     case 1: fl |= 2; break;
     case 2: fl |= 4; break;
@@ -1092,13 +1084,7 @@ extern "C" {
 struct SideL { USlot* head; USlot* tail; u8 idx; };
 }
 extern "C" {
-struct Roster { u8 lock; u8 pad; u16 n; u16 ids[0x100]; };
-}
-extern "C" {
 extern SideL* lbl_804CB814;
-}
-extern "C" {
-extern Roster lbl_803EC1D0;
 }
 extern "C" {
 void fn_8012D588();
@@ -1527,6 +1513,9 @@ namespace tu_f4 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void* fn_8012D000x(void);
 }
@@ -1592,6 +1581,9 @@ namespace tu_f4 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 int fn_8010D018(const char* name) {
     Rec r;
@@ -1688,9 +1680,6 @@ extern "C" {
 #pragma use_lmw_stmw off
 }
 extern "C" {
-extern char lbl_80368054[];
-}
-extern "C" {
 extern u8 lbl_803CAB38[];
 }
 extern "C" {
@@ -1720,10 +1709,10 @@ void fn_8010D3BC(DProc2* p) {
     int i;
     void** l;
     void** q;
-    l = (void**)(fn_80078D9C)(-0x200, lbl_80368054 + 0x31, 0);
+    l = (void**)(fn_80078D9C)(-0x200, "", 0);
     q = l;
     for (i = 0; i < 0x80; i++) {
-        *q = (fn_80078D9C)(-0x94, lbl_80368054 + 0x31, 0);
+        *q = (fn_80078D9C)(-0x94, "", 0);
         q++;
     }
     p->list = l;
@@ -1906,6 +1895,9 @@ namespace tu_f4 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8010D8B4(const char* name, int mode, void* proc) {
     int k;
@@ -1930,10 +1922,10 @@ void fn_8010D8B4(const char* name, int mode, void* proc) {
     if (lbl_804CB700 & 0x8001) proc = 0;
     if (proc == 0) {
         fade = (fn_800D8F4C)();
-        l = (void**)(fn_80078D9C)(-0x200, lbl_80368054 + 0x31, 0);
+        l = (void**)(fn_80078D9C)(-0x200, "", 0);
         q = l;
         for (i = 0; i < 0x80; i++) {
-            *q = (fn_80078D9C)(-0x94, lbl_80368054 + 0x31, 0);
+            *q = (fn_80078D9C)(-0x94, "", 0);
             q++;
         }
         n = (fn_8010BED8)(name, mode, (DE**)l);
@@ -1987,7 +1979,6 @@ void fn_8010D8B4(const char* name, int mode, void* proc) {
 #pragma cplusplus off
 s32 fn_80076F54(s32);
 s8 * fn_80291480();
-extern u8 lbl_80368054[0x84];
 s32 fn_8010DAC4(
 s32 arg0, s32 arg1
 ) {
@@ -1996,7 +1987,7 @@ s32 arg0, s32 arg1
     if (fn_80076F54(arg0) == 0) {
         return 0;
     }
-    temp_r3 = fn_80291480(arg0, lbl_80368054 + 0x39);
+    temp_r3 = fn_80291480(arg0, "_engn");
     if (temp_r3 == NULL) {
         return 0;
     }
@@ -2023,22 +2014,10 @@ struct LUnit {
 struct SideL { LUnit* head; LUnit* tail; u8 idx; };
 struct Mode { u32 w; };
 extern "C" {
-extern char lbl_80368054[];
-}
-extern "C" {
-extern char lbl_803EC318[];
-}
-extern "C" {
 extern LUnit* lbl_804CB810;
 }
 extern "C" {
 extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern int lbl_804CA4C0;
-}
-extern "C" {
-extern int lbl_804CA4C4;
 }
 extern "C" {
 void* fn_8017F37C(const char* a, void* b, const char* c);
@@ -2071,23 +2050,22 @@ extern "C" {
 void* memset(void* p, int v, u32 n);
 }
 extern "C" {
-static inline void Load1(void* a, const char* c) {
-    void* p = (fn_8017F37C)(lbl_80368054 + 0x3F, a, c);
+/* Load and free one file of the map's folder, if it exists. */
+static inline void Load1(void* p) {
     if ((fn_8023F9F4)(p) != 0x40000) (fn_80075FB4)(p, 0x40);
 }
 }
 extern "C" {
-static inline void Free1(void* a, const char* c) {
-    void* p = (fn_8017F37C)(lbl_80368054 + 0x3F, a, c);
+static inline void Free1(void* p) {
     if ((fn_8023F9F4)(p) != 0x40000) (fn_800763E0)(p);
 }
 }
 extern "C" {
 void fn_8010DB48(void* a) {
-    Load1(a, lbl_80368054 + 0x45);
-    Load1(a, lbl_80368054 + 0x51);
-    Load1(a, lbl_80368054 + 0x5F);
-    Load1(a, lbl_80368054 + 0x6D);
+    Load1((fn_8017F37C)("zmap/", a, "/dispos.cmp"));
+    Load1((fn_8017F37C)("zmap/", a, "/dispos_c.bin"));
+    Load1((fn_8017F37C)("zmap/", a, "/dispos_n.bin"));
+    Load1((fn_8017F37C)("zmap/", a, "/dispos_h.bin"));
 }
 }
 #pragma pop
@@ -2098,10 +2076,10 @@ namespace tu_f8 {
 #pragma push
 extern "C" {
 void fn_8010DC58(void* a) {
-    Free1(a, lbl_80368054 + 0x6D);
-    Free1(a, lbl_80368054 + 0x5F);
-    Free1(a, lbl_80368054 + 0x51);
-    Free1(a, lbl_80368054 + 0x45);
+    Free1((fn_8017F37C)("zmap/", a, "/dispos_h.bin"));
+    Free1((fn_8017F37C)("zmap/", a, "/dispos_n.bin"));
+    Free1((fn_8017F37C)("zmap/", a, "/dispos_c.bin"));
+    Free1((fn_8017F37C)("zmap/", a, "/dispos.cmp"));
 }
 }
 #pragma pop
@@ -2113,12 +2091,12 @@ namespace tu_f8 {
 extern "C" {
 void* fn_8010DD58(void* a, int k) {
     switch (k) {
-    case 3: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x5F);
-    case 0: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x5F);
-    case 1: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x6D);
-    case 2: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x6D);
-    case 4: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x51);
-    default: return (fn_8017F37C)(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x45);
+    case 3: return (fn_8017F37C)("zmap/", a, "/dispos_n.bin");
+    case 0: return (fn_8017F37C)("zmap/", a, "/dispos_n.bin");
+    case 1: return (fn_8017F37C)("zmap/", a, "/dispos_h.bin");
+    case 2: return (fn_8017F37C)("zmap/", a, "/dispos_h.bin");
+    case 4: return (fn_8017F37C)("zmap/", a, "/dispos_c.bin");
+    default: return (fn_8017F37C)("zmap/", a, "/dispos.cmp");
     }
 }
 }
@@ -2129,14 +2107,18 @@ void* fn_8010DD58(void* a, int k) {
 namespace tu_f8 {
 #pragma push
 extern "C" {
+/* The last name fn_8010DE10 made. */
+char lbl_803EC318[0x40];
+}
+extern "C" {
 char* fn_8010DE10(const char* a, int k) {
     strcpy(lbl_803EC318, a);
     switch (k) {
-    case 3: (fn_80291110)(lbl_803EC318, lbl_80368054 + 0x7B); break;
-    case 0: (fn_80291110)(lbl_803EC318, lbl_80368054 + 0x7B); break;
-    case 1: (fn_80291110)(lbl_803EC318, lbl_80368054 + 0x7E); break;
-    case 2: (fn_80291110)(lbl_803EC318, lbl_80368054 + 0x7E); break;
-    case 4: (fn_80291110)(lbl_803EC318, lbl_80368054 + 0x81); break;
+    case 3: (fn_80291110)(lbl_803EC318, "_n"); break;
+    case 0: (fn_80291110)(lbl_803EC318, "_n"); break;
+    case 1: (fn_80291110)(lbl_803EC318, "_h"); break;
+    case 2: (fn_80291110)(lbl_803EC318, "_h"); break;
+    case 4: (fn_80291110)(lbl_803EC318, "_c"); break;
     }
     if ((fn_80076F54)(lbl_803EC318) == 0) lbl_803EC318[0] = 0;
     return lbl_803EC318;
@@ -2179,6 +2161,11 @@ static inline u8 Rel(u32 a, u32 b) {
 }
 extern "C" {
 u8 fn_8010E314(u32 a, u32 b);
+}
+extern "C" {
+/* std::fill_n: the value goes by reference, so the compiler makes an object of the 0 and of the 1 that the calls pass
+   (lbl_804CA4C0 and lbl_804CA4C4, .sdata). */
+static inline void fillBytes(u8* first, int n, const int& value) { memset(first, (u8)value, n); }
 }
 extern "C" {
 void fn_8010E41C(u8* t, int mode);
@@ -2375,7 +2362,7 @@ namespace tu_f8 {
 extern "C" {
 void fn_8010E41C(u8* t, int mode) {
     u8 side;
-    memset(t, (u8)lbl_804CA4C0, 0xB);
+    fillBytes(t, 0xB, 0);
     side = lbl_803CAB38[0x11];
     switch (mode) {
     case 0:
@@ -2404,7 +2391,7 @@ void fn_8010E41C(u8* t, int mode) {
         t[5] = 1;
         break;
     case 5:
-        memset(t, (u8)lbl_804CA4C4, 0xB);
+        fillBytes(t, 0xB, 1);
         break;
     }
 }

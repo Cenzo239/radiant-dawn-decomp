@@ -30,7 +30,7 @@ namespace tu_f0 {
 extern "C" {
 /* fn_80236218: THPPlayerInit(audioSystem) of the DolphinSDK THPPlayer sample: clears the player, sets
    up the audio DMA callback and starts the silent sound buffers. All the .bss it touches is reached
-   through one pooled base (thp_player.h). */
+   through one pooled base (thp_player.h, which also has the sample's names for the variables). */
 }
 extern "C" {
 void* memset(void*, int, u32);
@@ -53,7 +53,10 @@ int fn_8032D5A8(void);
 }
 extern "C" {
 /* THPInit */
-void* fn_802BCD60(void*);
+typedef void (*AIDCallback)(void);
+}
+extern "C" {
+AIDCallback fn_802BCD60(AIDCallback);
 }
 extern "C" {
 /* AIRegisterDMACallback */
@@ -69,30 +72,6 @@ void fn_80237428(void);
 }
 extern "C" {
 /* AudioMixCallback */
-extern int lbl_804CBF50;
-}
-extern "C" {
-/* Initialized */
-extern int lbl_804CBF5C;
-}
-extern "C" {
-/* SoundBufferIndex */
-extern void* lbl_804CBF60;
-}
-extern "C" {
-/* OldAIDMACallback */
-extern int lbl_804CBF64;
-}
-extern "C" {
-/* LastAudioBuffer */
-extern int lbl_804CBF68;
-}
-extern "C" {
-/* CurAudioBuffer */
-extern int lbl_804CBF6C;
-}
-extern "C" {
-/* AudioSystem */
 
 int fn_80236218(int audioSystem) {
     int irq;
@@ -100,24 +79,24 @@ int fn_80236218(int audioSystem) {
     (fn_8031D224)(&UsedTextureSetQueue, thpplayer::UsedTextureSetMessage, 3);
     if ((fn_8032D5A8)() == 0) return 0;
     irq = OSDisableInterrupts();
-    lbl_804CBF5C = 0;
-    lbl_804CBF64 = 0;
-    lbl_804CBF68 = 0;
-    lbl_804CBF6C = audioSystem;
-    lbl_804CBF60 = (fn_802BCD60)(fn_80237428);
-    if (lbl_804CBF60 == 0 && lbl_804CBF6C != 0) {
+    SoundBufferIndex = 0;
+    LastAudioBuffer = 0;
+    CurAudioBuffer = 0;
+    AudioSystem = audioSystem;
+    OldAIDMACallback = (fn_802BCD60)(fn_80237428);
+    if (OldAIDMACallback == 0 && AudioSystem != 0) {
         (fn_802BCD60)(0);
         OSRestoreInterrupts(irq);
         return 0;
     }
     OSRestoreInterrupts(irq);
-    if (lbl_804CBF6C == 0) {
+    if (AudioSystem == 0) {
         memset(SoundBuffer, 0, sizeof(SoundBuffer));
         DCFlushRange(SoundBuffer, sizeof(SoundBuffer));
-        (fn_802BCDA4)(SoundBuffer[lbl_804CBF5C], sizeof(SoundBuffer[0]));
+        (fn_802BCDA4)(SoundBuffer[SoundBufferIndex], sizeof(SoundBuffer[0]));
         (fn_802BCE20)();
     }
-    lbl_804CBF50 = 1;
+    Initialized = 1;
     return 1;
 }
 }
@@ -169,6 +148,8 @@ extern "C" {
    The flag at the end is a switch because `extra ? 0 : 1` and if/else compile to cntlzw/srwi,
    while the original branches; the original spelling is unknown. */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool, only "THP", is .rodata (lbl_80372750) */
 extern "C" {
 void* memcpy(void*, const void*, u32);
 }
@@ -192,14 +173,6 @@ int fn_80291188(const char*, const char*);
 }
 extern "C" {
 /* strcmp */
-extern int lbl_804CBF50;
-}
-extern "C" {
-/* Initialized */
-extern const char lbl_80372750[];
-}
-extern "C" {
-/* "THP" */
 }
 extern "C" {
 #undef DVDRead
@@ -211,7 +184,7 @@ BOOL fn_80236384(const char* fileName, BOOL onMemory, int extra) {
     u32 i;
     s32 flag;
 
-    if (!lbl_804CBF50) {
+    if (!Initialized) {
         return FALSE;
     }
     if (ActivePlayer.open) {
@@ -230,7 +203,7 @@ BOOL fn_80236384(const char* fileName, BOOL onMemory, int extra) {
     }
     memcpy(&ActivePlayer.header, WorkBuffer, sizeof(ActivePlayer.header));
 
-    if ((fn_80291188)(ActivePlayer.header.magic, lbl_80372750) != 0) {
+    if ((fn_80291188)(ActivePlayer.header.magic, "THP") != 0) {
         (fn_802F69C4)(&ActivePlayer.fileInfo);
         return FALSE;
     }
@@ -357,7 +330,26 @@ extern "C" {
 void fn_802359A8(THPAudioBuf*);
 }
 extern "C" {
-extern u16 lbl_80390B58[];
+/* VolumeTable of the sample: the gain of the volumes 0..127, a square curve up to 1.0 = 0x8000 (i * i * 0x8000 / 127^2,
+   rounded down). */
+u16 lbl_80390B58[128] = {
+        0,     2,     8,    18,    32,    50,    73,    99,
+      130,   164,   203,   245,   292,   343,   398,   457,
+      520,   587,   658,   733,   812,   895,   983,  1074,
+     1170,  1269,  1373,  1481,  1592,  1708,  1828,  1952,
+     2080,  2212,  2348,  2488,  2632,  2781,  2933,  3090,
+     3250,  3415,  3583,  3756,  3933,  4114,  4298,  4487,
+     4680,  4877,  5079,  5284,  5493,  5706,  5924,  6145,
+     6371,  6600,  6834,  7072,  7313,  7559,  7809,  8063,
+     8321,  8583,  8849,  9119,  9394,  9672,  9954, 10241,
+    10531, 10826, 11125, 11427, 11734, 12045, 12360, 12679,
+    13002, 13329, 13660, 13995, 14335, 14678, 15025, 15377,
+    15732, 16092, 16456, 16823, 17195, 17571, 17951, 18335,
+    18723, 19115, 19511, 19911, 20316, 20724, 21136, 21553,
+    21974, 22398, 22827, 23260, 23696, 24137, 24582, 25031,
+    25484, 25941, 26402, 26868, 27337, 27810, 28288, 28769,
+    29255, 29744, 30238, 30736, 31238, 31744, 32254, 32768,
+};
 }
 extern "C" {
  
@@ -942,15 +934,6 @@ extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 }
 extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-void fn_8022860C(void* s);
-}
-extern "C" {
 struct Sc3 { u8 p[0x40]; u8 a40; };
 }
 extern "C" {
@@ -991,12 +974,6 @@ extern char lbl_80390198[];
 }
 extern "C" {
 void* fn_8022919C(void);
-}
-extern "C" {
-extern char lbl_80371F70[];
-}
-extern "C" {
-char* fn_8022A7C0(void);
 }
 extern "C" {
 void fn_8022B5A0(VO0N* o);
@@ -1075,24 +1052,6 @@ void fn_8022DDB4(u8* o);
 }
 extern "C" {
 int fn_8022DFD8(void);
-}
-extern "C" {
-extern char lbl_803902B0[];
-}
-extern "C" {
-struct Tb { const char* p[1]; };
-}
-extern "C" {
-/* tblOf: pool-order helper, not needed in the TU */
-}
-extern "C" {
-int fn_8022B6A0(int k);
-}
-extern "C" {
-int fn_8022B620(int k);
-}
-extern "C" {
-extern char lbl_80371F98[];
 }
 extern "C" {
 const char* fn_8022B6DC(int k, int x, int y);
@@ -1185,18 +1144,6 @@ extern "C" {
 void fn_8022F5F8(void* s);
 }
 extern "C" {
-extern char lbl_80372600[];
-}
-extern "C" {
-void fn_80230524(void* s);
-}
-extern "C" {
-void fn_80232508(void* s);
-}
-extern "C" {
-void fn_80234640(void* s);
-}
-extern "C" {
 struct S3C { u8 p[0x38]; u8* a38; u8* a3c; };
 }
 extern "C" {
@@ -1216,20 +1163,6 @@ void fn_8023285C(void* s);
 }
 extern "C" {
 void fn_80234454(u8* s);
-}
-extern "C" {
-extern int lbl_804CBF28;
-}
-extern "C" {
-extern int lbl_804CBF38;
-}
-extern "C" {
-int
-fn_802356AC(void);
-}
-extern "C" {
-int
-fn_802356B4(void);
 }
 extern "C" {
 void fn_8031D284(void*, void*, int);
@@ -1312,10 +1245,6 @@ VIRetraceCallback fn_8032F774(VIRetraceCallback);
 }
 extern "C" {
 /* VISetPostRetraceCallback */
-extern VIRetraceCallback lbl_804CBF58;
-}
-extern "C" {
-/* OldVIPostCallback */
 }
 extern "C" {
 #undef DVDRead
@@ -1416,7 +1345,7 @@ BOOL fn_80236A5C(s32 frameNum, s32 playFlag, s32 audioTrack) {
         ActivePlayer.internalState = 0;
         ActivePlayer.dispTextureSet = NULL;
         ActivePlayer.playAudioBuffer = NULL;
-        lbl_804CBF58 = (fn_8032F774)(fn_80236E18);
+        OldVIPostCallback = (fn_8032F774)(fn_80236E18);
         return TRUE;
     }
     return FALSE;
@@ -1775,15 +1704,6 @@ extern void* lbl_804CBF30, *lbl_804CBF34, *lbl_804CBF38;
 struct RB { void* ptr; int frame; };
 struct AB { void* a0; void* a4; u32 a8; };
 extern "C" {
-void fn_802355D4(void);
-}
-extern "C" {
-/* popAB: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_802358B8(RB* rb);
-}
-extern "C" {
 #pragma push
 }
 extern "C" {
@@ -2061,8 +1981,7 @@ void fn_80237590(s16* dst, s16* src, u32 n) {
                         s += 2;
                         cur += 2;
                         if (mono) {
-                            /* volatile only stops the load being hoisted out of the loop; not likely original */
-                            vol = *(volatile u16*)&lbl_80390B58[100];
+                            vol = lbl_80390B58[100];
                             mix = (vol * (d[-1] + d[-2])) >> 15;
                             if (mix < -0x8000) mix = -0x8000;
                             if (mix > 0x7fff) mix = 0x7fff;

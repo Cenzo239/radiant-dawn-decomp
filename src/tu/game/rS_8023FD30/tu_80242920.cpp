@@ -929,48 +929,6 @@ static void fn_802414B4(VCall* v) {
 #pragma pop
 }
 extern "C" {
-#undef fn_80241ED0
-#define fn_80241ED0 fn_80241ED0__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80241ED0(VData* d) {
-    d->destroy(-1);
-}
-#pragma pop
-}
-extern "C" {
-#undef fn_802420CC
-#define fn_802420CC fn_802420CC__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_802420CC(void* p) {
-    u8* o = (u8*)(fn_801E5640)(p, 0x80, 0);
-    *(const char**)(o + 0x40) = lbl_803728A8;
-    const char* s = lbl_803728A8 + 0x14;
-    u8* q = (u8*)(fn_801E5640)(p, -0x1000, 0);
-    if (q != 0) {
-        *(const char**)(q + 0x64) = s;
-    }
-}
-#pragma pop
-}
-extern "C" {
-#undef fn_80242514
-#define fn_80242514 fn_80242514__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_80242514(void* p) {
-    switch (lbl_803CA870[0xC]) {
-    case 0x80:
-        break;
-    case 0x81:
-        (fn_80083DC4)(p, 6);
-        break;
-    }
-}
-#pragma pop
-}
-extern "C" {
 BOOL fn_802450BC(Hdr* h) {
     BOOL ok = 0;
     if (h->magic == 0x4645313041535953ULL && h->date == 0x20061002) {
@@ -987,9 +945,6 @@ namespace tu_f8 {
 #pragma push
 #undef ZERO_SYS
 #undef fn_802414B4
-#undef fn_80241ED0
-#undef fn_802420CC
-#undef fn_80242514
 #pragma use_lmw_stmw on
 /* Bit sets kept in the save data. */
 static inline void bitSet(u32* w, u32 n) {
@@ -1453,12 +1408,6 @@ namespace tu_f7 {
     (s)->v40 = 0;
 #undef fn_802414B4
 #define fn_802414B4 fn_802414B4__tu_inl
-#undef fn_80241ED0
-#define fn_80241ED0 fn_80241ED0__tu_inl
-#undef fn_802420CC
-#define fn_802420CC fn_802420CC__tu_inl
-#undef fn_80242514
-#define fn_80242514 fn_80242514__tu_inl
 extern "C" {
 Sys2* fn_80245C88(Sys2* s) {
     s->vt3C = lbl_80391150;
@@ -1542,9 +1491,6 @@ namespace tu_f10 {
 #pragma push
 #undef ZERO_SYS
 #undef fn_802414B4
-#undef fn_80241ED0
-#undef fn_802420CC
-#undef fn_80242514
 extern "C" {
 void fn_80245E44(SaveSys* s, void* st) {
     (fn_8008A628)(st, s->magic);

@@ -56,10 +56,18 @@ struct SlFn { SlMF f; SlFn() {} SlFn(SlMF x) : f(x) {} };
 #pragma pop
 }
 extern "C" {
-extern u32 lbl_80385CE0[3];
+extern void fn_8011BD20(void**);
 }
 extern "C" {
-/* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
+/* Sl::clear */
+/* The constant &Sl::clear as the compiler stores a pointer to member function: a virtual one has its vtable offset,
+   any other -1 and the function. */
+struct MemFn { int delta; int vtOffset; void* fn; };
+}
+extern "C" {
+MemFn lbl_80385CE0 = { 0, -1, (void*)fn_8011BD20 };
+}
+extern "C" {
 static inline SlFn SlEach(Sl* a, Sl* e, SlFn f) {
     while (a != e) {
         (a->*f.f)();
@@ -309,13 +317,6 @@ struct GP { void* p; GP() : p(0) {} ~GP() { fn_80079210(p); }
 extern "C" {
 struct PF { u8 pad[0x32]; s16 w[12]; };
 }
-/* lbl_80385CE0: named by the C code, defined at its first user */
-extern "C" { __declspec(section ".data") u32 lbl_80385CE0[3] = {0, 4294967295, 2148646176}; }
-
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_8011D580(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 6.0f; tu_d = tu_i; } }
-#pragma pop
 extern "C" {
 void fn_8011D580(Unit* u, UDef* d) {
     int i1;
@@ -350,7 +351,7 @@ void fn_8011D580(Unit* u, UDef* d) {
     (fn_80109078)(u->skills110);
     u->actor = 0;
     {
-        SlFn sg(*(SlMF*)lbl_80385CE0);
+        SlFn sg(*(SlMF*)&lbl_80385CE0);
         sp = (Sl*)u->skills;
         se = sp + 18;
         SlEach(sp, se, sg);
@@ -2878,15 +2879,9 @@ extern "C" {
 extern void* lbl_804CA4E8;
 }
 extern "C" {
-extern const int lbl_804CA708;
-}
-extern "C" {
+/* The parameters are references, so the 100 of the call is an object of its own (.sdata, lbl_804CA708). */
 static inline const int& Min(const int& a, const int& b) { return b < a ? b : a; }
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_80120524(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = 1.5f; tu_f = 1.0f; tu_f = 0.3333333432674408f; tu_f = 0.5f; tu_d = tu_u; } }
-#pragma pop
 extern "C" {
 f32 fn_80120524(Unit* u, int x) {
     /*P*/
@@ -2927,7 +2922,7 @@ f32 fn_80120524(Unit* u, int x) {
         r = t * (d * ((f32)g * m - 1.0f)) + t;
         x -= 100 - (fn_80126B0C)(u);
         for (g++; x > 0; g++, x -= 100) {
-            f32 t2 = Min(x, lbl_804CA708);
+            f32 t2 = Min(x, 100);
             r += t2 * (d * ((f32)g * m - 1.0f)) + t2;
         }
     }
@@ -3035,6 +3030,160 @@ u8 fn_80120928(Unit* a, Unit* b) {
 /* ---- fn_801209D0 from src/game/rH_80112B48/fn_801209D0.cpp */
 namespace tu_f16 {
 #pragma push
+extern "C" {
+/* #line 1 "fn_801209D0.cpp" */	/* stack depth 0 */
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "(command-line defines)" */	/* stack depth 2 */
+}
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "fn_801209D0.cpp" */	/* stack depth 0 */
+/* #line 1 "unit.h" */	/* stack depth 1 */
+/* #line 1 "types.h" */	/* stack depth 2 */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned long long u64;
+typedef signed long long s64;
+typedef float f32;
+typedef double f64;
+typedef int BOOL;
+typedef struct Vec {
+f32 x, y, z;
+} Vec;
+/* #line 3 "unit.h" */	/* stack depth 1 */
+struct Person {
+char* name;
+u8 pad4[0x1C - 4];
+u16 id;
+u8 pad1E;
+u8 level1F;
+u8 pad20[2];
+s8 base[8];
+u8 pad2A[0xE2 - 0x2A];
+u8 e2;
+u8 padE3[0xE8 - 0xE3];
+s8 e8;
+s8 e9;
+s8 ea;
+s8 eb;
+};
+struct Job {
+char* name;
+u8 pad4[0x14 - 4];
+void* p14;
+void* promoted;
+u8 pad1C[0xF0 - 0x1C];
+u8 levelF0;
+u8 padF1;
+u8 f2;
+u8 padF3;
+u8 f4;
+u8 f5;
+u8 padF6;
+u8 f7;
+u8 padF8[3];
+u8 fb;
+s8 base[8];
+s8 max[8];
+};
+struct Inv {
+u8* item;
+u8 uses;
+u8 equipped : 1;
+u8 bit40 : 1;
+u8 bit20 : 1;
+u8 bit10 : 1;
+u8 bits2 : 1;
+u8 bit4 : 1;
+u8 bits0 : 2;
+u8 pad6[0x28 - 6];
+};
+struct Unit {
+u8 pad0[0xC7];
+s8 sC7;
+u8 padC8[0xE4 - 0xC8];
+Unit* prev;
+Unit* next;
+Person* person;
+Job* job;
+u8* team;
+u8* actor;
+u8 padFC;
+u8 fd;
+s8 gauge;
+u8 ff;
+u8 u100;
+u8 pad101;
+s8 x;
+s8 y;
+u8 pad104[4];
+union {
+u64 flags;
+struct {
+u32 flags108;
+u32 flags10C;
+};
+};
+union {
+u8 skills110[4];
+struct {
+u16 wtpad : 9;
+u16 wt : 3;
+};
+};
+s8 hp;
+u8 exp115;
+s8 u116;
+u8 u117;
+u8 u118;
+s8 stat[8];
+u8 pad121[0x12C - 0x121];
+u8 skills[0x1BC - 0x12C];
+Inv inv[7];
+s16 s2D4[0x10];
+u8 pad2F4[0x300 - 0x2F4];
+u8 sup[0x48];
+u8 pad348[0x37E - 0x348];
+u16 h37E;
+s8 b380;
+u8 pad381[0x390 - 0x381];
+u8 u390[4];
+void* ptr[4];
+void* p3A4;
+u8 b3A8;
+void* p3AC;
+u8 cnt[4];
+u32 w3B4;
+u16 h3B8;
+u8 b3BA;
+u8 b3BB;
+u8 b3BC;
+u8 pad3BD[7];
+u32 w3C4;
+u8 b3C8;
+u8 pad3C9[7];
+u8 b3D0;
+u8 pad3D1[0x3F0 - 0x3D1];
+};
+extern "C" {
+extern Unit* lbl_804CB810;
+}
+static inline Unit* UnitGet(int id) {
+id = (u8)id;
+if (id) {
+return &lbl_804CB810[id - 1];
+}
+return 0;
+}
+extern "C" {
+/* #line 2 "fn_801209D0.cpp" */	/* stack depth 0 */
+}
 #pragma auto_inline off
 extern "C" {
 struct Bon7 {
@@ -3076,6 +3225,9 @@ u8 fn_801209D0(Unit* a, Unit* b) { int v; if (NoHit(b)) { return 0; } v = (fn_80
 /* ---- fn_80120AC0 from src/game/rH_80112B48/fn_801209D0.cpp */
 namespace tu_f16 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 extern "C" {
 u8 fn_80120AC0(Unit* a, Unit* b) { int v; if (NoHit(b)) { return 0; } v = (fn_80123AC4)(a); f32 bio = (fn_80127868)(a); { Bon7 t = (fn_801278B8)(a, bio); int r = v / 2 + t.v[5]; if (r > 100) { r = 100; } if (r < 0) { r = 0; } return r; } }
@@ -3086,6 +3238,9 @@ u8 fn_80120AC0(Unit* a, Unit* b) { int v; if (NoHit(b)) { return 0; } v = (fn_80
 /* ---- fn_80120BB0 from src/game/rH_80112B48/fn_801209D0.cpp */
 namespace tu_f16 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 extern "C" {
 u8 fn_80120BB0(Unit* a, Unit* b) { int v; if (NoHit(b)) { return 0; } v = (fn_80123AC4)(a); f32 bio = (fn_80127868)(a); { Bon7 t = (fn_801278B8)(a, bio); int r = v / 2 + t.v[5]; if (r > 100) { r = 100; } if (r < 0) { r = 0; } return r; } }

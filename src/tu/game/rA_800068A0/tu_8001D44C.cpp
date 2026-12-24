@@ -1190,7 +1190,6 @@ extern void fn_800186C8(MatX*);
 extern void fn_800167B0(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_8001762C(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_80018684(GAct*, int);
-extern Vec lbl_80360DEC;
 typedef void tu_T_fn_80017B08_14(GAct* a);
 #define fn_80017B08 (*(tu_T_fn_80017B08_14*)&fn_80017B08)
 /* fpow: pool-order helper, not needed in the TU */
@@ -2897,7 +2896,9 @@ extern "C" {
 /* Sine table, 0x4000 steps per turn; then the keys of GXSetTevOrder, GXSetTevOp, GXSetTevColorOp,
  * GXSetTevAlphaOp, GXSetTevColorIn, GXSetTevAlphaIn (one per stage), GXSetTexCoordGen2 (one per
  * coord), GXSetTevKColorSel, GXSetTevKAlphaSel, GXSetTevSwapMode (one per stage) and a copy of each
- * loaded texture object (GXLoadTexObj). */
+ * loaded texture object (GXLoadTexObj).
+ * The .sbss of the translation unit (0x804CB0A8-0x804CB0F0) follows: the scratch buffer of
+ * fn_80020E7C, the copy clear color and the keys of the settings that are not per stage. */
 s16 lbl_803B7878[0x4000];
 }
 extern "C" {
@@ -2934,6 +2935,95 @@ extern "C" {
 GXBlock lbl_803BFAD8[8];
 }
 extern "C" {
+void* lbl_804CB0A8;
+}
+extern "C" {
+/* scratch buffer, 0x40-aligned: fn_80020E7C grows it, fn_80020E34 frees it */
+s32 lbl_804CB0AC;
+}
+extern "C" {
+/* its users: the last one that leaves frees it */
+s32 lbl_804CB0B0;
+}
+extern "C" {
+/* its size */
+GXColor8 lbl_804CB0B4;
+}
+extern "C" {
+/* set by fn_80021754; main gives it to GXSetCopyClear every frame */
+u32 lbl_804CB0B8;
+}
+extern "C" {
+/* GXSetCurrentMtx */
+u32 lbl_804CB0BC;
+}
+extern "C" {
+/* GXSetZCompLoc */
+u32 lbl_804CB0C0;
+}
+extern "C" {
+/* GXSetAlphaCompare */
+u32 lbl_804CB0C4;
+}
+extern "C" {
+/* GXSetZMode */
+u32 lbl_804CB0C8;
+}
+extern "C" {
+/* GXSetChanAmbColor, the color itself */
+u32 lbl_804CB0CC;
+}
+extern "C" {
+/* GXSetChanMatColor, the same */
+u32 lbl_804CB0D0;
+}
+extern "C" {
+/* GXSetChanCtrl for GX_COLOR0 */
+u32 lbl_804CB0D4;
+}
+extern "C" {
+/* GXSetChanCtrl for GX_ALPHA0 */
+u8 lbl_804CB0D8;
+}
+extern "C" {
+/* GXSetNumChans */
+u32 lbl_804CB0DC;
+}
+extern "C" {
+/* GXSetCullMode */
+u32 lbl_804CB0E0;
+}
+extern "C" {
+/* GXSetBlendMode */
+u8 lbl_804CB0E4;
+}
+extern "C" {
+/* GXSetNumTevStages */
+u8 lbl_804CB0E5;
+}
+extern "C" {
+/* GXSetNumTexGens */
+u8 lbl_804CB0E6;
+}
+extern "C" {
+/* GXSetNumIndStages */
+u8 lbl_804CB0E7;
+}
+extern "C" {
+/* probably GXSetAlphaUpdate; only the reset writes it, nothing reads it */
+u8 lbl_804CB0E8;
+}
+extern "C" {
+/* probably GXSetColorUpdate; the same */
+u8 lbl_804CB0E9;
+}
+extern "C" {
+/* set while a konst selection may be active: fn_800220B0 has work to do */
+u8 lbl_804CB0EA;
+}
+extern "C" {
+/* set while a swap mode may be active: fn_800221BC has work to do */
+
 extern "C" void fn_80306C18(int stage, u32 mode);
 }
 /* setTevOp: GXSetTevOp through the cache. It rewrites the stage's color/alpha
@@ -3130,61 +3220,6 @@ void fn_80022254(const void* obj, int n) {
 namespace tu_f35 {
 #pragma push
 #undef CHANKEY
-extern "C" {
-extern u32 lbl_804CB0B8;
-}
-extern "C" {
-extern u32 lbl_804CB0BC;
-}
-extern "C" {
-extern u32 lbl_804CB0C0;
-}
-extern "C" {
-extern u32 lbl_804CB0C4;
-}
-extern "C" {
-extern u32 lbl_804CB0C8;
-}
-extern "C" {
-extern u32 lbl_804CB0CC;
-}
-extern "C" {
-extern u32 lbl_804CB0D0;
-}
-extern "C" {
-extern u32 lbl_804CB0D4;
-}
-extern "C" {
-extern u8 lbl_804CB0D8;
-}
-extern "C" {
-extern u32 lbl_804CB0DC;
-}
-extern "C" {
-extern u32 lbl_804CB0E0;
-}
-extern "C" {
-extern u8 lbl_804CB0E4;
-}
-extern "C" {
-extern u8 lbl_804CB0E5;
-}
-extern "C" {
-extern u8 lbl_804CB0E6;
-}
-extern "C" {
-extern u8 lbl_804CB0E7;
-}
-extern "C" {
-extern u8 lbl_804CB0E8;
-}
-extern "C" {
-/* set while a konst selection (E9) or a swap mode (EA) may be active */
-extern u8 lbl_804CB0E9;
-}
-extern "C" {
-extern u8 lbl_804CB0EA;
-}
 extern "C" {
 extern void fn_803055E4(int ch, GXColor8 c);
 }

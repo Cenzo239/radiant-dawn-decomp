@@ -13,26 +13,11 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Skill slot lists and terrain name hashes, 8011B32C..8011D39C. */
+/* Skill slot lists, 8011B32C..8011C2FC. */
 }
 #pragma auto_inline off
 extern "C" {
 extern u8* fn_8010B23C(void*);
-}
-extern "C" {
-extern u8* fn_8010B240(int);
-}
-extern "C" {
-extern u32 lbl_80413098[];
-}
-extern "C" {
-extern char* fn_800D0864(void*);
-}
-extern "C" {
-extern void fn_8008A5AC(void*, int);
-}
-extern "C" {
-extern void fn_8008A5C0(void*, int);
 }
 extern "C" {
 struct Slot {

@@ -68,10 +68,11 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/u_801F17C4.h"
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/auto/m2c_prelude.h"
 #include "game/rI_801DD7D4/stock_list.h"
-#define __nw__FUl __nw__FUl__tu_alt7
+#define __nw__FUl __nw__FUl__tu_alt8
 #include "game/rI_801DD7D4/rlist.h"
 #undef __nw__FUl
 #include "game/rI_801DD7D4/hb_widget.h"
@@ -385,9 +386,6 @@ extern "C" {
 extern char lbl_8036F03C[];
 }
 extern "C" {
-extern const f32 lbl_804CFA08;
-}
-extern "C" {
 struct Ps { s16 x, y; };
 }
 extern "C" {
@@ -673,25 +671,10 @@ void fn_801F2228(SC* o) {
 namespace tu_f4 {
 #pragma push
 extern "C" {
+/* fn_801F243C: opens the menu of the chosen unit and shows its help text. */
+}
+extern "C" {
 extern char lbl_8036F03C[];
-}
-extern "C" {
-extern u8 lbl_8038D9B0[], lbl_8038D958[], lbl_8038D900[], lbl_8038D8A8[], lbl_8038D850[], lbl_8038D7F8[], lbl_8038D7A0[], lbl_8038D748[];
-}
-extern "C" {
-extern u8 lbl_8038D20C[], lbl_8038D230[], lbl_8038C8A8[], lbl_8038DA08[];
-}
-extern "C" {
-extern s8 lbl_804CBE68, lbl_804CBE70, lbl_804CBE78, lbl_804CBE80, lbl_804CBE90, lbl_804CBE98, lbl_804CBEA0, lbl_804CBEA8;
-}
-extern "C" {
-extern s8 lbl_804CBEB0, lbl_804CBEB8, lbl_804CBEC0, lbl_804CBEC8, lbl_804CBED8, lbl_804CBEE0, lbl_804CBEE8, lbl_804CBEF0;
-}
-extern "C" {
-extern void* lbl_804CBE6C, *lbl_804CBE74, *lbl_804CBE7C, *lbl_804CBE88, *lbl_804CBE94, *lbl_804CBE9C, *lbl_804CBEA4, *lbl_804CBEAC;
-}
-extern "C" {
-extern void* lbl_804CBEB4, *lbl_804CBEBC, *lbl_804CBEC4, *lbl_804CBED0, *lbl_804CBEDC, *lbl_804CBEE4, *lbl_804CBEEC, *lbl_804CBEF4;
 }
 extern "C" {
 struct W;
@@ -706,9 +689,6 @@ extern "C" {
 f32 fn_801E3468(W*);
 }
 extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
 int fn_80058718(void);
 }
 extern "C" {
@@ -719,35 +699,11 @@ void* fn_800D5448(void*, void*, int);
 }
 struct W { u8 p[0x34]; f32 x34; u8 p38[4]; W* x3c; u8 p40[0xe]; u8 x4e; u8 p4f[0x15]; const char* x64; u8 x68; };
 struct Sc { u8 p[0x40]; W* x40; u8 p44[8]; W* x4c; u8 p50[0xc]; void* x5c; };
-struct Eff { void* vt; void* vt2; s16 x8, xa, xc, xe, x10, x12, x14, x16; f32 x18; s16 x1c, x1e, x20; };
-#undef LZ
-#define LZ(g, o, v) if (!g) { g = 1; o = v; }
 #undef CHAIN
 #define CHAIN(res, W0, FN, F) {     W* w1 = (W0);     v1 = w1->F;     if (w1->x3c) {         W* w2 = w1->x3c;         v2 = w2->F;         if (w2->x3c) {             W* w3 = w2->x3c;             v3 = w3->F;             if (w3->x3c) {                 W* w4 = w3->x3c;                 v4 = w4->F;                 if (w4->x3c) v4 *= FN(w4->x3c);                 v3 *= v4;             }             v2 *= v3;         }         v1 *= v2;     }     res = v1; }
 static inline void help(void* o, const char* const& s) {
     W* h = (fn_801E5640)(o, -0x1000, 0);
     if (h) h->x64 = s;
-}
-static inline Eff* mk(u8* vt) {
-    Eff* e = (Eff*)(fn_80079150)(0x24);
-    if (e) {
-        e->vt = vt;
-        e->vt2 = lbl_8038C8A8;
-        e->x8 = 0;
-        e->xa = 0;
-        e->xc = 0x80;
-        e->xe = 0;
-        e->x10 = 2;
-        e->x12 = 0xc;
-        e->x14 = 0x10;
-        e->x16 = 0;
-        e->x18 = 0.0f;
-        e->x1c = 0x20;
-        e->x1e = 4;
-        e->x20 = 2;
-        e->vt2 = lbl_8038DA08;
-    }
-    return e;
 }
 extern "C" void fn_801F243C(Sc* o) {
 /*P*/
@@ -756,7 +712,7 @@ extern "C" void fn_801F243C(Sc* o) {
     f32 v3;
     f32 v2;
     f32 v1;
-    Eff* e;
+    outfit::Menu* m;
 /*E*/
     CHAIN(k, o->x40, fn_801E3468, x34);
     {
@@ -768,34 +724,18 @@ extern "C" void fn_801F243C(Sc* o) {
     o->x4c->x68 = t;
     o->x4c->x4e = 0;
     }
-    if ((fn_80058718)() || (fn_8002460C)()) {
-        LZ(lbl_804CBE68, lbl_804CBE6C, lbl_8038D9B0);
-        LZ(lbl_804CBE70, lbl_804CBE74, lbl_8038D958);
-        LZ(lbl_804CBE78, lbl_804CBE7C, lbl_8038D900);
-        LZ(lbl_804CBE80, lbl_804CBE88, lbl_8038D8A8);
-        LZ(lbl_804CBE90, lbl_804CBE94, lbl_8038D850);
-        LZ(lbl_804CBE98, lbl_804CBE9C, lbl_8038D7F8);
-        LZ(lbl_804CBEA0, lbl_804CBEA4, lbl_8038D7A0);
-        LZ(lbl_804CBEA8, lbl_804CBEAC, lbl_8038D748);
-        e = mk(lbl_8038D20C);
+    if ((fn_80058718)() || (fn_8002460C)()) { /* one of the two battle preparations processes runs */
+        m = outfit::newSallyItemMenu();
     } else {
-        LZ(lbl_804CBEB0, lbl_804CBEB4, lbl_8038D9B0);
-        LZ(lbl_804CBEB8, lbl_804CBEBC, lbl_8038D958);
-        LZ(lbl_804CBEC0, lbl_804CBEC4, lbl_8038D900);
-        LZ(lbl_804CBEC8, lbl_804CBED0, lbl_8038D8A8);
-        LZ(lbl_804CBED8, lbl_804CBEDC, lbl_8038D850);
-        LZ(lbl_804CBEE0, lbl_804CBEE4, lbl_8038D7F8);
-        LZ(lbl_804CBEE8, lbl_804CBEEC, lbl_8038D7A0);
-        LZ(lbl_804CBEF0, lbl_804CBEF4, lbl_8038D748);
-        e = mk(lbl_8038D230);
+        m = outfit::newBaseItemMenu();
     }
-    e->x8 = 0x148;
-    e->xa = 0xd8;
-    e->xc = 0xc8;
-    e->x14 = 0;
-    e->x18 = 200.0f;
-    e->x1e = 4;
-    o->x5c = (fn_800D5448)(e, o, 0);
+    m->x = 0x148;
+    m->y = 0xd8;
+    m->w = 0xc8;
+    m->x14 = 0;
+    m->x18 = 200.0f;
+    m->x1e = 4;
+    o->x5c = (fn_800D5448)(m, o, 0);
     help(o, lbl_8036F03C + 0x4b);
 }
 #pragma pop
@@ -804,7 +744,6 @@ extern "C" void fn_801F243C(Sc* o) {
 /* ---- fn_801F28C0 from src/game/rI_801DD7D4/fn_801F28C0.cpp */
 namespace tu_f5 {
 #pragma push
-#undef LZ
 #undef CHAIN
 extern "C" {
 #pragma auto_inline off
@@ -4927,19 +4866,10 @@ void fn_801F9030(Sc* o) {
 namespace tu_f25 {
 #pragma push
 extern "C" {
+/* fn_801F977C: opens the menu of the convoy (store, check) and shows its help text. */
+}
+extern "C" {
 extern char lbl_8036F03C[];
-}
-extern "C" {
-extern u8 lbl_8038DBB8[], lbl_8038DB60[];
-}
-extern "C" {
-extern u8 lbl_8038D200[], lbl_8038C8A8[], lbl_8038DAB0[];
-}
-extern "C" {
-extern s8 lbl_804CBE48, lbl_804CBE58;
-}
-extern "C" {
-extern void* lbl_804CBE50, *lbl_804CBE60;
 }
 extern "C" {
 struct W;
@@ -4948,47 +4878,18 @@ extern "C" {
 W* fn_801E5640(void*, int, int);
 }
 extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
 void* fn_800D5448(void*, void*, int);
 }
 struct W { u8 p[0x64]; const char* x64; };
 struct Sc { u8 p[0x5c]; void* x5c; };
-struct Eff { void* vt; void* vt2; s16 x8, xa, xc, xe, x10, x12, x14, x16; f32 x18; s16 x1c, x1e; };
-#undef LZ
-#define LZ(g, o, v) if (!g) { g = 1; o = v; }
 static inline void help(void* o, const char* const& s) {
     W* h = (fn_801E5640)(o, -0x1000, 0);
     if (h) h->x64 = s;
 }
-static inline Eff* mk() {
-    Eff* e = (Eff*)(fn_80079150)(0x20);
-    if (e) {
-        e->vt = lbl_8038D200;
-        e->vt2 = lbl_8038C8A8;
-        e->x8 = 0x31;
-        e->xa = 0x13;
-        e->xc = 0xf4;
-        e->xe = 0x20;
-        e->x10 = 0;
-        e->x12 = 4;
-        e->x14 = 0;
-        e->x16 = 0;
-        e->x18 = 10.0f;
-        e->x1c = 0x20;
-        e->x1e = 4;
-        e->vt2 = lbl_8038DAB0;
-    }
-    return e;
-}
 extern "C" void fn_801F977C(Sc* o) {
-    Eff* e;
-    LZ(lbl_804CBE48, lbl_804CBE50, lbl_8038DBB8);
-    LZ(lbl_804CBE58, lbl_804CBE60, lbl_8038DB60);
-    e = mk();
-    e->x1e = 0;
-    o->x5c = (fn_800D5448)(e, o, 0);
+    outfit::Menu* m = outfit::newConvoyMenu();
+    m->x1e = 0;
+    o->x5c = (fn_800D5448)(m, o, 0);
     help(o, lbl_8036F03C + 0x1bb);
 }
 #pragma pop
@@ -4997,7 +4898,6 @@ extern "C" void fn_801F977C(Sc* o) {
 /* ---- fn_801F98A0 from src/game/rI_801DD7D4/fn_801F7110.cpp */
 namespace tu_f19 {
 #pragma push
-#undef LZ
 #undef REL
 #define REL(fld) { RObj* r = (RObj*)o->fld; if (r) { if (--r->rc == 0 && r) r->destroy(1); o->fld = 0; } }
 #pragma auto_inline off
@@ -8905,7 +8805,7 @@ extern "C" {
 extern char lbl_8038DF88[];
 }
 extern "C" {
-extern void* lbl_804CBEF8;
+extern int lbl_804CBEF8;
 }
 extern "C" {
 void fn_801FD3FC(void) {
@@ -9227,7 +9127,7 @@ b = 1 ;
 }
 return b;
 }
-/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 4 "fn_80200E50.cpp" */	/* stack depth 0 */
 /* #line 1 "vobj.h" */	/* stack depth 1 */
 class VO4 {
 public:
@@ -9491,12 +9391,9 @@ fn_80079210(node);
 /* listInsert: pool-order helper, not needed in the TU */
 /* listPushBack: pool-order helper, not needed in the TU */
 extern "C" {
-/* #line 3 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 6 "fn_80200E50.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
-extern "C" {
-extern char lbl_8036FBC0[];
-}
 extern "C" {
 extern char lbl_803CAB38[];
 }
@@ -9504,16 +9401,7 @@ extern "C" {
 extern u32 lbl_803CA870[];
 }
 extern "C" {
-extern VO0N* lbl_804CB5B8;
-}
-extern "C" {
-extern char lbl_8041EB20[];
-}
-extern "C" {
 extern char lbl_8038FA38[];
-}
-extern "C" {
-extern char lbl_8038E1D0[];
 }
 extern "C" {
 extern char lbl_8038C294[];
@@ -9564,25 +9452,7 @@ extern "C" {
 void fn_801E459C(void*, void*, void*, int);
 }
 extern "C" {
-void fn_801E495C(void*, void*, void*, int);
-}
-extern "C" {
-int fn_801A2224(void*);
-}
-extern "C" {
-void fn_8020291C(void*);
-}
-extern "C" {
 void fn_80083DC4(void*, int);
-}
-extern "C" {
-void fn_80083B78(void*);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-void fn_8014C2AC(int);
 }
 extern "C" {
 void fn_801E40B0(void*, int);
@@ -9625,15 +9495,6 @@ int fn_80105158(void*);
 }
 extern "C" {
 int fn_8012BDFC(void*);
-}
-extern "C" {
-typedef struct K { u8 pad[8]; s16 x8, xa; u8 pad_c[0x24 - 0xc]; u8 x24; } K;
-}
-extern "C" {
-K* fn_801E041C(const char*, const char*);
-}
-extern "C" {
-void fn_800D5448(void*, void*, int);
 }
 extern "C" {
 typedef struct Pt { s16 x, y; } Pt;
@@ -10162,7 +10023,7 @@ namespace tu_f26 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
-void fn_801FE5D4(Win2* o) { o->v30(lbl_804CBEF8); }
+void fn_801FE5D4(Win2* o) { o->v30((void*)lbl_804CBEF8); }
 }
 #pragma pop
 } /* namespace tu_f26 */
@@ -10172,8 +10033,8 @@ namespace tu_f26 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
-void fn_801FE5E8(u8* o, void* v) {
-    *(void**)(*(u8**)(o + 0x138) + 0x40) = v;
+void fn_801FE5E8(u8* o, int v) {
+    *(int*)(*(u8**)(o + 0x138) + 0x40) = v;
     lbl_804CBEF8 = v;
 }
 }
@@ -13148,9 +13009,6 @@ extern "C" {
 void fn_801FFC14(void);
 }
 extern "C" {
-void fn_801FFE80(void);
-}
-extern "C" {
 void fn_801FFE90(void);
 }
 extern "C" {
@@ -13175,11 +13033,9 @@ extern "C" {
 void fn_801FFCBC(OW* o, KB2* c);
 }
 extern "C" {
-extern char lbl_8036F020[];
+void fn_801FFE80(OW* o, KB2* c);
 }
 extern "C" {
-/* name of the process class */
-
 /* a pointer to member function: a virtual one has its vtable offset, any other -1 and the function */
 struct MemFn { int delta; int vtOffset; void* fn; };
 }
@@ -13366,12 +13222,74 @@ MemFn lbl_8038DDB0 = { 0, 0x28, 0 };
 extern "C" {
 /* fn_801FFC14 */
 
-/* class of the process fn_801FE520 starts */
+/* script of the process fn_801FE520 starts */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on /* the name is an object of its own in .rodata */
+}
+extern "C" {
 void* lbl_8038DDC0[14] = {
-    (void*)0x2003, (void*)lbl_8036F020, (void*)0x2004, (void*)fn_80200018, (void*)0x100a, (void*)0x200f,
+    (void*)0x2003, (void*)"BaseItemListPageFlipProc", (void*)0x2004, (void*)fn_80200018, (void*)0x100a, (void*)0x200f,
     (void*)fn_80200058, (void*)0x201a, (void*)fn_80200064, (void*)0x200f, (void*)fn_8020029C, (void*)0x201a,
     (void*)fn_80200570, 0,
 };
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+/* .rodata 0x8036F03C-0x8036F328: the strings of the unit's functions, which the original compiler pooled into one
+   object. All the functions name it by its label and an offset, because some of them are instances of a macro whose
+   other instances have the same string in the pool of another unit, at another offset (fn_801FF064, fn_801FF9F0 and
+   fn_801FFE90). */
+extern const char lbl_8036F03C[] =
+    "\0"                            /* 0x000 */
+    "MESS_OUTFIT_SELECTUNIT\0"      /* 0x001 */
+    "MESS_OUTFIT_HELP00\0"          /* 0x018 */
+    "SFX_SYS_SELECT1\0"             /* 0x02B */
+    "SFX_SYS_CANCEL1\0"             /* 0x03B */
+    "MESS_OUTFIT_HELP01\0"          /* 0x04B */
+    "MESS_OUTFIT_ITRADE_HELP00\0"   /* 0x05E */
+    "MH_ITRADE_F01\0"               /* 0x078 */
+    "MH_ITRADE_F02\0"               /* 0x086 */
+    "SFX_SYS_INFO_WINDOW_SELECT1\0" /* 0x094 */
+    "MESS_OUTFIT_ITRADE_HELP01\0"   /* 0x0B0 */
+    "MESS_OUTFIT_ITRADE_HELP01N\0"  /* 0x0CA */
+    "MH_LTRADE_F01\0"               /* 0x0E5 */
+    "SFX_SYS_MISS1\0"               /* 0x0F3 */
+    "MESS_OUTFIT_IEQUIP_HELP00\0"   /* 0x101 */
+    "SFX_SYS_EQUIP_ON1\0"           /* 0x11B */
+    "MESS_OUTFIT_IDEQUIP_HELP00\0"  /* 0x12D */
+    "SFX_SYS_EQUIP_OFF1\0"          /* 0x148 */
+    "MESS_OUTFIT_IUSE_HELP00\0"     /* 0x15B */
+    "MH_IUSE_F01\0"                 /* 0x173 */
+    "%s%s#P%03X\0"                  /* 0x17F */
+    "#P%03X%s\0"                    /* 0x18A */
+    "MESS_CONFIRM_ITEMUSE\0"        /* 0x193 */
+    "MESS_COMMON_HELP00\0"          /* 0x1A8 */
+    "MESS_OUTFIT_YUSO_HELP00\0"     /* 0x1BB */
+    "MESS_OUTFIT_YUSO_HELP01\0"     /* 0x1D3 */
+    "MESS_OUTFIT_YUSO_HELP01N\0"    /* 0x1EB */
+    "MH_YUSO_CHECK_F02\0"           /* 0x204 */
+    "MESS_OUTFIT_YUSO_HELP02\0"     /* 0x216 */
+    "MH_YUSO_STORE_F02\0"           /* 0x22E */
+    "MH_YUSO_STORE_F01\0"           /* 0x240 */
+    "MESS_OUTFIT_IDROP_HELP00\0"    /* 0x252 */
+    "MH_IDROP_F01\0"                /* 0x26B */
+    "MESS_CONFIRM_ITEMDROP\0"       /* 0x278 */
+    "vector length error\0"         /* 0x28E */
+    "MESS_NOTHING\0"                /* 0x2A2 */
+    "SFX_SYS_CURSOR_WINDOW_MOVE1\0" /* 0x2AF */
+    "SFX_SYS_CURSOR_WINDOW_MOVE2";
+}
+extern "C" {
+/* 0x2CB */
 }
 extern "C" void fn_801FFCBC(OW* o, KB2* c) {
     /*P*/
@@ -13412,20 +13330,210 @@ extern "C" void fn_801FFCBC(OW* o, KB2* c) {
 #pragma pop
 } /* namespace tu_f55 */
 
-/* ---- fn_801FFE80 from src/game/rI_801DD7D4/fn_801F9938.cpp */
-namespace tu_f26 {
+/* ---- fn_801FFE80 from src/game/rI_801DD7D4/fn_801FFCBC.cpp */
+namespace tu_f55 {
 #pragma push
-#undef FONT
-#pragma auto_inline off
-extern "C" {
-void fn_801FFE80(Win2* o) { o->v18(); }
-}
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the name is an object of its own in .rodata */
 #pragma pop
-} /* namespace tu_f26 */
+extern "C" {
+char lbl_8038DE28[] = "Memory allocation failure";
+}
+extern "C" {
+/* fn_801FE938 */
+/* item menu: trade */
+char lbl_8038DE44[] = "MMM_ITRADE";
+}
+extern "C" {
+/* fn_801FC9F8 */
+char lbl_8038DE50[] = "MH_BITRADE";
+}
+extern "C" {
+/* fn_801FC9EC */
+char lbl_8038DE5C[] = "MH_ITRADE_F00";
+}
+extern "C" {
+/* fn_801FC94C */
+/* item list */
+char lbl_8038DE6C[] = "MMM_LIST";
+}
+extern "C" {
+/* fn_801FC940 */
+char lbl_8038DE78[] = "MH_BLTRADE";
+}
+extern "C" {
+/* fn_801FC934 */
+char lbl_8038DE84[] = "MH_LTRADE_F00";
+}
+extern "C" {
+/* fn_801FC824 */
+/* convoy */
+char lbl_8038DE94[] = "MMM_YUSO";
+}
+extern "C" {
+/* fn_801FC818 */
+char lbl_804CA968[] = "MH_BYUT";
+}
+extern "C" {
+/* fn_801FC810 */
+char lbl_8038DEA0[] = "MH_IWAREHOUSE_F00";
+}
+extern "C" {
+/* fn_801FC73C */
+/* store all: the convoy is full, nothing to store, no convoy */
+char lbl_8038DEB4[] = "MMM_STORE_ALL";
+}
+extern "C" {
+/* fn_801FC730 */
+char lbl_8038DEC4[] = "MH_BSTORE_ALL";
+}
+extern "C" {
+/* fn_801FC724 */
+char lbl_8038DED4[] = "MH_YUSO_STORE_F01";
+}
+extern "C" {
+/* fn_801FC570 */
+char lbl_8038DEE8[] = "MH_YUSO_STORE_F00";
+}
+extern "C" {
+/* fn_801FC570 */
+char lbl_8038DEFC[] = "MH_IWAREHOUSE_F00";
+}
+extern "C" {
+/* fn_801FC570 */
+/* equip */
+char lbl_8038DF10[] = "MMM_IEQUIP";
+}
+extern "C" {
+/* fn_801FC564 */
+char lbl_804CA970[] = "MH_BEQ";
+}
+extern "C" {
+/* fn_801FC55C */
+char lbl_8038DF1C[] = "MH_IEQUIP_F00";
+}
+extern "C" {
+/* fn_801FC3E4 */
+/* unequip */
+char lbl_8038DF2C[] = "MMM_IDEQUIP";
+}
+extern "C" {
+/* fn_801FC3D8 */
+char lbl_804CA978[] = "MH_BDEQ";
+}
+extern "C" {
+/* fn_801FC3D0 */
+char lbl_8038DF38[] = "MH_IDEQUIP_F00";
+}
+extern "C" {
+/* fn_801FC274 */
+/* use */
+char lbl_8038DF48[] = "MMM_IUSE";
+}
+extern "C" {
+/* fn_801FC268 */
+char lbl_804CA980[] = "MH_BUSE";
+}
+extern "C" {
+/* fn_801FC260 */
+char lbl_8038DF54[] = "MH_IUSE_F00";
+}
+extern "C" {
+/* fn_801FC12C */
+/* drop */
+char lbl_8038DF60[] = "MMM_IDROP";
+}
+extern "C" {
+/* fn_801FC120 */
+char lbl_8038DF6C[] = "MH_BDROP";
+}
+extern "C" {
+/* fn_801FC114 */
+char lbl_8038DF78[] = "MH_IDROP_F00";
+}
+extern "C" {
+/* fn_801FC014 */
+/* convoy menu: store */
+char lbl_8038DF88[] = "MMM_STORE";
+}
+extern "C" {
+/* fn_801FD70C */
+char lbl_8038DF94[] = "MH_BSTORE";
+}
+extern "C" {
+/* fn_801FD700 */
+char lbl_8038DFA0[] = "MH_YUSO_STORE_F01";
+}
+extern "C" {
+/* fn_801FD5AC */
+char lbl_8038DFB4[] = "MH_YUSO_STORE_F00";
+}
+extern "C" {
+/* fn_801FD5AC */
+/* check */
+char lbl_8038DFC8[] = "MMM_CHECK";
+}
+extern "C" {
+/* fn_801FD5A0 */
+char lbl_8038DFD4[] = "MH_BCHECK";
+}
+extern "C" {
+/* fn_801FD594 */
+char lbl_8038DFE0[] = "MH_YUSO_CHECK_F02";
+}
+extern "C" {
+/* fn_801FD434 */
+char lbl_8038DFF4[] = "MH_YUSO_CHECK_F00";
+}
+extern "C" {
+/* fn_801FD434 */
+/* the convoy menu itself */
+char lbl_8038E008[] = "SFX_SYS_CURSOR_WINDOW_MOVE2";
+}
+extern "C" {
+/* fn_801FCAA0 */
+/* Animation a unit goes back to, in Shift-JIS ("wait"): of the other unit (fn_801F4148) and of the selected one. */
+char lbl_804CA988[] = "\x91\xD2\x8B\x40";
+}
+extern "C" {
+char lbl_804CA990[] = "\x91\xD2\x8B\x40";
+}
+extern "C" {
+/* title strip (fn_801FD718): how many items the convoy has, and how many it can have */
+char lbl_8038E028[] = "MESS_OUTFIT_NUM";
+}
+extern "C" {
+char lbl_804CA998[] = "%3d";
+}
+extern "C" {
+char lbl_804CA99C[] = "000 / ";
+}
+extern "C" {
+char lbl_804CA9A4[] = "%3d / ";
+}
+extern "C" {
+char lbl_8038E038[] = "MESS_OUTFIT_CAPACITY";
+}
+extern "C" {
+/* item box (fn_801FD894): the owner of the item, in Shift-JIS three full-width dashes when there is no item */
+char lbl_8038E050[] = "MMM_YUSO";
+}
+extern "C" {
+char lbl_804CA9AC[] = "\x81\x7C\x81\x7C\x81\x7C";
+}
+extern "C" {
+char lbl_8038E05C[] = "MESS_OUTFIT_OWNER";
+}
+/* slot 0x20 of the header's class does the same as slot 0x18 */
+extern "C" void fn_801FFE80(OW* o, KB2* c) { o->v18(c); }
+#pragma pop
+} /* namespace tu_f55 */
 
 /* ---- fn_801FFE90 from src/game/rI_801DD7D4/fn_801FE5F8.cpp */
 namespace tu_f48 {
 #pragma push
+#undef FONT
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
@@ -13444,12 +13552,6 @@ int x40;
 }
 extern "C" {
 extern VO0N* lbl_804CB5B8;
-}
-extern "C" {
-extern char lbl_8036FBC0[];
-}
-extern "C" {
-extern char lbl_803711E8[];
 }
 extern "C" {
 class T;

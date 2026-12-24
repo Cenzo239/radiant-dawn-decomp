@@ -8,34 +8,19 @@
  *   src/game/rN_8025EEF0/fn_8026D73C.cpp
  *   src/game/rN_8025EEF0/fn_8026E9DC.cpp
  *   src/game/rN_8025EEF0/fn_8026F630.cpp
- *   src/game/rN_8025EEF0/fn_8026FB6C.cpp
  */
+#define SoundRoomStrPool SoundRoomStrPool__tu_fn_8026D470
 #pragma force_active off
+#include "game/rN_8025EEF0/soundroom.h"
 #include "game/rN_8025EEF0/calls.h"
 #include "game/rN_8025EEF0/prim2d.h"
-#include "game/rN_8025EEF0/types.h"
 #pragma force_active on
 
 /* ---- fn_8026D470 from src/game/rN_8025EEF0/fn_8026D470.cpp */
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Random-order list (lbl_804CC044): switch the shown model */
-}
-struct ListItem { const char* name; s16 x; s16 y; s16 s; };
-struct ListSt {
-    u8 pad0[0xC];
-    int n;
-    u8 pad10[4];
-    u8* items;
-    u8 pad18[4];
-    int cur;
-    u8 pad20[0x18];
-    const char* m38;
-    const char* m3C;
-};
-extern "C" {
-extern ListSt* lbl_804CC044;
+/* Sound room: change to the picture lbl_804CC044->m1C */
 }
 extern "C" {
 u8* fn_800D4228(const char* s);
@@ -55,11 +40,15 @@ void fn_800D3990(u8* p);
 extern "C" {
 void fn_800D433C(const char* s);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8026D470(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = -700.0f; tu_f = 100.0f; tu_d = tu_i; } }
+#pragma pop
 extern "C" {
 void fn_8026D470(void) {
     int off;
     f32 y;
-    ListItem* e;
+    RoomPicture* e;
     f32 x;
 f32 sc;
     u8* o;
@@ -69,12 +58,12 @@ f32 sc;
         (fn_80081A90)((fn_800D4228)(lbl_804CC044->m3C));
     }
     lbl_804CC044->m3C = lbl_804CC044->m38;
-    off = lbl_804CC044->cur * 0xC;
-    lbl_804CC044->m38 = *(const char**)(lbl_804CC044->items + off);
+    off = lbl_804CC044->m1C * 0xC;
+    lbl_804CC044->m38 = *(const char**)((u8*)lbl_804CC044->items + off);
     o = (fn_800D4228)(lbl_804CC044->m3C);
     (fn_800D3C90)(o, 0x40);
     *(f32*)(o + 0x48) = 0.0f;
-    e = (ListItem*)(lbl_804CC044->items + off);
+    e = (RoomPicture*)((u8*)lbl_804CC044->items + off);
     (fn_800D3BCC)((fn_800D4188)(lbl_804CC044->m38, 0), 0x40);
     (fn_800D3990)((fn_800D4228)(lbl_804CC044->m38));
     x = e->y;
@@ -87,16 +76,16 @@ f32 sc;
     o = (fn_800D4228)(lbl_804CC044->m38);
     *(f32*)(o + 0x54) = sc;
     *(f32*)(o + 0x58) = sc;
-    a = lbl_804CC044->cur - 1;
-    b = lbl_804CC044->cur + 1;
+    a = lbl_804CC044->m1C - 1;
+    b = lbl_804CC044->m1C + 1;
     if (a < 0) {
         a = lbl_804CC044->n - 1;
     }
     if (b > lbl_804CC044->n - 1) {
         b = 0;
     }
-    (fn_800D433C)(*(const char**)(lbl_804CC044->items + a * 0xC));
-    (fn_800D433C)(*(const char**)(lbl_804CC044->items + b * 0xC));
+    (fn_800D433C)(*(const char**)((u8*)lbl_804CC044->items + a * 0xC));
+    (fn_800D433C)(*(const char**)((u8*)lbl_804CC044->items + b * 0xC));
 }
 }
 #pragma pop
@@ -109,72 +98,6 @@ extern "C" {
 /* Base-menu loaders, the bonus-exp reader, misc procs. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-int fn_800E272C(const char* s);
-}
-extern "C" {
-void fn_800E24F8(const char* s);
-}
-extern "C" {
-extern char lbl_803921F0[], lbl_803921E4[], lbl_803921D8[], lbl_803921C4[], lbl_803921B0[], lbl_8039219C[], lbl_8039218C[];
-}
-extern "C" {
-extern char lbl_80392160[], lbl_80392154[], lbl_80392148[], lbl_80392134[], lbl_80392120[], lbl_8039210C[], lbl_803920FC[];
-}
-extern "C" {
-extern const char* lbl_80391FA0[][2];
-}
-extern "C" {
-extern char lbl_8039216C[], lbl_803920DC[];
-}
-extern "C" {
-void fn_8026BE70(void* p);
-}
-extern "C" {
-void fn_8026BF7C(void);
-}
-extern "C" {
-int fn_800CD4DC(void);
-}
-extern "C" {
-void fn_80252418(const char* s, f32 v);
-}
-extern "C" {
-void fn_80250D64(int a, f32 b, f32 c);
-}
-extern "C" {
-extern char lbl_803922D8[];
-}
-extern "C" {
-extern u8 lbl_804CAB08;
-}
-extern "C" {
-void fn_8026C034(u8* p);
-}
-extern "C" {
-int fn_800D2150(void);
-}
-extern "C" {
-void fn_8026C0B0(void* p);
-}
-extern "C" {
-void fn_800D1D14(const char* s, int a, int b);
-}
-extern "C" {
-extern char lbl_803920B8[], lbl_803920CC[];
-}
-extern "C" {
-void fn_8026C118(void);
-}
-extern "C" {
-extern u8 lbl_80391FD8[];
-}
-extern "C" {
-struct Proc54 { u8 pad[0x4C]; int m4C; int m50; u8 m54; };
-}
-extern "C" {
-void fn_8026C17C(void* parent);
-}
 extern "C" {
 /* Byte stream over a file, with an owned buffer. Stack object. */
 struct Reader { u8* buf; u8* cur; int size; u8 own; void* vt; };
@@ -250,53 +173,11 @@ void fn_8026D63C(void) {
 namespace tu_f2 {
 #pragma push
 extern "C" {
-/* Random-order list (lbl_804CC044): draw */
+/* Sound room: draw */
 }
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
 struct GXC { u8 r, g, b, a; };
-struct ListSt {
-    void* tex;
-    void* tex2;
-    u8 pad8[8];
-    int n;
-    u8 pad14[4];
-    u8* items;
-    u8 pad1C[0xC];
-    int cur;
-    u8 pad2C[0x14];
-    s16 alpha;
-    u8 pad42[2];
-    void* bar;
-    char txt1[0x80];
-    char txt2[0x80];
-    f32 m148;
-    u8 pad14C[8];
-    s16 cx, cy;
-    u8 pad158[0xA];
-    s16 x, y, w, h;
-    s16 tx, ty;
-    s16 m16E;
-};
-struct Rect16 { s16 x, y, w, h; };
-extern "C" {
-extern ListSt* lbl_804CC044;
-}
-extern "C" {
-extern s8 lbl_804CC048;
-}
-extern "C" {
-extern s8 lbl_804CC058;
-}
-extern "C" {
-extern Rect16 lbl_804CC050;
-}
-extern "C" {
-extern Rect16 lbl_804CC060;
-}
-extern "C" {
-extern char lbl_8037340C[];
-}
 extern "C" {
 void fn_8026D458(void* p, void* arg);
 }
@@ -581,7 +462,7 @@ void fn_8026D73C(void) {
     }
     (fn_8007E154)();
     (fn_8007E4E4)(0.0f, 0.0f, 100.0f, 1.0f);
-    (fn_8007E7DC)((u8)lbl_804CC044->alpha);
+    (fn_8007E7DC)((u8)lbl_804CC044->m40);
     (fn_8007E7E8)(0x80);
     (fn_8007E164)();
     (fn_8007E154)();
@@ -603,7 +484,7 @@ void fn_8026D73C(void) {
     sprA(2, 0.0f, 62.0f);
     (fn_801BCA5C)(-1.0f);
     {
-        m0 = (fn_800D0864)(lbl_8037340C);
+        m0 = (fn_800D0864)("MSR_NAVI_SELECT");
         (fn_801BCA94)();
         (fn_800CB3A8)((s16)(0x130 - (fn_800CA3DC)(m0, -1, 0.8f) / 2), 0x43, 0x3E, 0, 0, 0.8f, 0.0f, m0);
     }
@@ -611,23 +492,23 @@ void fn_8026D73C(void) {
     (fn_801BCA5C)(2.0f);
     (fn_801BCA5C)(-2.0f);
     (fn_8007E154)();
-    (fn_8007E7DC)((u8)(lbl_804CC044->alpha * lbl_804CC044->m16E / 0xFF));
+    (fn_8007E7DC)((u8)(lbl_804CC044->m40 * lbl_804CC044->m16E / 0xFF));
     (fn_8007E164)();
-    rset(&lbl_804CC050, lbl_804CC044->tx, lbl_804CC044->ty, 0x170, lbl_804CC044->y - lbl_804CC044->ty);
+    rset(&lbl_804CC050, lbl_804CC044->m16A, lbl_804CC044->m16C, 0x170, lbl_804CC044->m164 - lbl_804CC044->m16C);
     (fn_8007E154)();
     (fn_8007E74C)(fn_8026D458, &lbl_804CC050);
     (fn_8007E164)();
-    sprA(3, lbl_804CC044->tx, lbl_804CC044->ty);
-    if (lbl_804CC044->cur != -1) {
+    sprA(3, lbl_804CC044->m16A, lbl_804CC044->m16C);
+    if (lbl_804CC044->m28 != -1) {
         s16 x;
         s16 y;
         (fn_801BCA5C)(-1.0f);
-        strcpy(buf, lbl_8037340C + 0x10);
-        (fn_80291110)(buf, *(const char**)(lbl_804CC044->items + lbl_804CC044->cur * 8));
+        strcpy(buf, "MSR_");
+        (fn_80291110)(buf, *(const char**)((u8*)lbl_804CC044->e2 + lbl_804CC044->m28 * 8));
         (fn_801BCA94)();
-        x = lbl_804CC044->tx + 0x16;
-        y = lbl_804CC044->ty + 4;
-        (fn_800CB3A8)(x, y, 1, 1, 0, 1.0f, 0.0f, lbl_8037340C + 0x15, lbl_804CC044->cur + 1);
+        x = lbl_804CC044->m16A + 0x16;
+        y = lbl_804CC044->m16C + 4;
+        (fn_800CB3A8)(x, y, 1, 1, 0, 1.0f, 0.0f, "%02d", lbl_804CC044->m28 + 1);
         (fn_800CB3A8)((s16)(x + 0x24), y, 1, 1, 0, 1.0f, 0.0f, (fn_800D0864)(buf));
         (fn_801BCA5C)(1.0f);
     }
@@ -636,33 +517,33 @@ void fn_8026D73C(void) {
     (fn_8007E164)();
     (fn_801BCA5C)(2.0f);
     (fn_8007E154)();
-    (fn_8007E7DC)((u8)lbl_804CC044->alpha);
+    (fn_8007E7DC)((u8)lbl_804CC044->m40);
     (fn_8007E164)();
-    sprW(4, lbl_804CC044->x + 3, lbl_804CC044->y + 3, lbl_804CC044->w - 6, lbl_804CC044->h - 6);
+    sprW(4, lbl_804CC044->m162 + 3, lbl_804CC044->m164 + 3, lbl_804CC044->m166 - 6, lbl_804CC044->m168 - 6);
     (fn_801BCA5C)(-1.0f);
-    (fn_80070688)(lbl_804CC044->x, lbl_804CC044->y, lbl_804CC044->w, lbl_804CC044->h);
+    (fn_80070688)(lbl_804CC044->m162, lbl_804CC044->m164, lbl_804CC044->m166, lbl_804CC044->m168);
     (fn_801BCA5C)(-1.0f);
-    rset(&lbl_804CC060, lbl_804CC044->x + 8, lbl_804CC044->y + 0xE, lbl_804CC044->w - 0x28, lbl_804CC044->h - 0x1C);
+    rset(&lbl_804CC060, lbl_804CC044->m162 + 8, lbl_804CC044->m164 + 0xE, lbl_804CC044->m166 - 0x28, lbl_804CC044->m168 - 0x1C);
     (fn_8007E154)();
     (fn_8007E74C)(fn_8026D458, &lbl_804CC060);
     (fn_8007E164)();
     (fn_801BCA94)();
     for (i = 0; i < 9; i++) {
         idx = i + (int)lbl_804CC044->m148 - 1;
-        if (idx >= 0 && idx < lbl_804CC044->n) {
+        if (idx >= 0 && idx < lbl_804CC044->m10) {
             f32 fr = lbl_804CC044->m148 - (f32)(int)lbl_804CC044->m148;
             q = idx * 8;
-            if ((fn_802454C8)(save, (fn_8024F3C8)(*(const char**)(lbl_804CC044->items + q)))) {
+            if ((fn_802454C8)(save, (fn_8024F3C8)(*(const char**)((u8*)lbl_804CC044->e2 + q)))) {
                 fl = 1;
-                strcpy(buf, lbl_8037340C + 0x10);
-                (fn_80291110)(buf, *(const char**)(lbl_804CC044->items + q));
+                strcpy(buf, "MSR_");
+                (fn_80291110)(buf, *(const char**)((u8*)lbl_804CC044->e2 + q));
             } else {
                 fl = 0;
-                strcpy(buf, lbl_8037340C + 0x1A);
+                strcpy(buf, "MSR_???");
             }
-            bx = (s16)(lbl_804CC044->x + 0x1C);
-            yy = (int)(28.0f * ((f32)i - fr) + (f32)(lbl_804CC044->y - 0xE));
-            (fn_800CB3A8)(bx, (s16)yy, fl, 1, 0, 1.0f, 0.0f, lbl_8037340C + 0x15, idx + 1);
+            bx = (s16)(lbl_804CC044->m162 + 0x1C);
+            yy = (int)(28.0f * ((f32)i - fr) + (f32)(lbl_804CC044->m164 - 0xE));
+            (fn_800CB3A8)(bx, (s16)yy, fl, 1, 0, 1.0f, 0.0f, "%02d", idx + 1);
             (fn_800CB3A8)((s16)(bx + 0x24), (s16)yy, fl, 1, 0, 1.0f, 0.0f, (fn_800D0864)(buf));
             (fn_801BCA5C)(1.0f);
             sprI(5, bx - 8, (s16)yy + 0x14);
@@ -676,24 +557,24 @@ void fn_8026D73C(void) {
     (fn_8007E164)();
     (fn_801BCA5C)(2.0f);
     (fn_801BCA5C)(-1.0f);
-    (fn_80072ACC)(lbl_804CC044->cx + 0xA8, lbl_804CC044->cy + 0xC, 0x164, 0x17, 0x19, 100, 1);
+    (fn_80072ACC)(lbl_804CC044->m154 + 0xA8, lbl_804CC044->m156 + 0xC, 0x164, 0x17, 0x19, 100, 1);
     (fn_801BCA5C)(-4.0f);
-    (fn_800712E8)(lbl_804CC044->cx, lbl_804CC044->cy, 1);
+    (fn_800712E8)(lbl_804CC044->m154, lbl_804CC044->m156, 1);
     (fn_801BCA5C)(5.0f);
-    (fn_80290DDC)(lbl_804CC044->txt1, lbl_8037340C + 0x22, (fn_800CF53C)(), (fn_800D0864)(lbl_8037340C + 0x3B), (fn_800CEC24)(),
-        (fn_800D0864)(lbl_8037340C + 0x46), (fn_800CEB4C)(), (fn_800D0864)(lbl_8037340C + 0x4E), (fn_800CF05C)(),
-        (fn_800D0864)(lbl_8037340C + 0x57), (fn_800CECFC)(), (fn_800D0864)(lbl_8037340C + 0x5F));
-    (fn_80290DDC)(lbl_804CC044->txt2, lbl_8037340C + 0x22, (fn_800CF53C)(), (fn_800D0864)(lbl_8037340C + 0x3B), (fn_800CEC24)(),
-        (fn_800D0864)(lbl_8037340C + 0x68), (fn_800CEB4C)(), (fn_800D0864)(lbl_8037340C + 0x4E), (fn_800CF05C)(),
-        (fn_800D0864)(lbl_8037340C + 0x57), (fn_800CECFC)(), (fn_800D0864)(lbl_8037340C + 0x5F));
-    if (lbl_804CC044->cur == -1) {
-        (fn_801C6D9C)(lbl_804CC044->txt1, 0xFF, 0, 0);
+    (fn_80290DDC)(lbl_804CC044->txt[0], "%s%s %s%s %s%s %s%s %s%s", (fn_800CF53C)(), (fn_800D0864)("MSR_SELECT"), (fn_800CEC24)(),
+        (fn_800D0864)("MSR_END"), (fn_800CEB4C)(), (fn_800D0864)("MSR_PLAY"), (fn_800CF05C)(),
+        (fn_800D0864)("MSR_RND"), (fn_800CECFC)(), (fn_800D0864)("MSR_BACK"));
+    (fn_80290DDC)(lbl_804CC044->txt[1], "%s%s %s%s %s%s %s%s %s%s", (fn_800CF53C)(), (fn_800D0864)("MSR_SELECT"), (fn_800CEC24)(),
+        (fn_800D0864)("MSR_STOP"), (fn_800CEB4C)(), (fn_800D0864)("MSR_PLAY"), (fn_800CF05C)(),
+        (fn_800D0864)("MSR_RND"), (fn_800CECFC)(), (fn_800D0864)("MSR_BACK"));
+    if (lbl_804CC044->m28 == -1) {
+        (fn_801C6D9C)(lbl_804CC044->txt[0], 0xFF, 0, 0);
     } else {
-        (fn_801C6D9C)(lbl_804CC044->txt2, 0xFF, 0, 0);
+        (fn_801C6D9C)(lbl_804CC044->txt[1], 0xFF, 0, 0);
     }
-    (fn_8017980C)(lbl_804CC044->bar, lbl_804CC044->x + lbl_804CC044->w - 0x1E, lbl_804CC044->y + 0xC, lbl_804CC044->h - 0x18);
+    (fn_8017980C)(lbl_804CC044->bar, lbl_804CC044->m162 + lbl_804CC044->m166 - 0x1E, lbl_804CC044->m164 + 0xC, lbl_804CC044->m168 - 0x18);
     (fn_80179888)(lbl_804CC044->bar, 28.0f * lbl_804CC044->m148);
-    (fn_80179A7C)(lbl_804CC044->bar, lbl_804CC044->alpha);
+    (fn_80179A7C)(lbl_804CC044->bar, lbl_804CC044->m40);
     (fn_80179A84)(lbl_804CC044->bar);
     (fn_8007E154)();
     (fn_8007E7DC)(0xFF);
@@ -707,34 +588,8 @@ void fn_8026D73C(void) {
 namespace tu_f3 {
 #pragma push
 extern "C" {
-/* Random-order list (soundroom): per-frame input, scrolling and playback */
+/* Sound room: per-frame input, scrolling and playback */
 }
-struct ListItem { const char* name; s16 x; s16 y; s16 s; };
-struct ListE2 { const char* name; const char* b; };
-struct ListSt {
-    void* tex;
-    void* tex2;
-    int* file;
-    int n;
-    int m10;
-    ListItem* items;
-    ListE2* e2;
-    int m1C;
-    int m20;
-    int m24;
-    int m28;
-    int m2C;
-    int m30;
-    u8* m34;
-    const char* m38;
-    const char* m3C;
-    s16 m40, m42;
-    void* bar;
-    char txt[0x100];
-    f32 m148;
-    s16 m14C, m14E, m150, m152;
-    s16 m154, m156, m158, m15A, m15C, m15E, m160, m162, m164, m166, m168, m16A, m16C, m16E;
-};
 class Bgm {
 public:
     virtual void v08(); virtual void v0C();
@@ -742,15 +597,6 @@ public:
     virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
     virtual void v24(int t);
 };
-extern "C" {
-extern ListSt* lbl_804CC044;
-}
-extern "C" {
-extern void* lbl_804CC040;
-}
-extern "C" {
-extern char lbl_8037340C[];
-}
 extern "C" {
 s16 fn_8024F3C8(const char* s);
 }
@@ -898,7 +744,7 @@ void fn_8026E9DC(void) {
                 lbl_804CC044->m28 = -1;
                 (fn_8026D63C)();
             } else {
-                (fn_80253EE4)(lbl_8037340C + 0x71, 0.0f);
+                (fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
                 (fn_80083B78)(lbl_804CC040);
             }
         } else if (pr & 0x1000) {
@@ -966,51 +812,19 @@ void fn_8026E9DC(void) {
 namespace tu_f4 {
 #pragma push
 extern "C" {
-/* Random-order list (soundroom.bin): setup */
+/* Sound room: the process script, the setup of the state and the creation of the process */
 }
-struct ListItem { const char* name; s16 x; s16 y; s16 s; };
-struct ListE2 { const char* name; const char* b; };
-struct ListSt {
-    void* tex;
-    void* tex2;
-    int* file;
-    int n;
-    int m10;
-    ListItem* items;
-    ListE2* e2;
-    int m1C;
-    int m20;
-    int m24;
-    int m28;
-    u8 pad2C[4];
-    int m30;
-    void* m34;
-    const char* m38;
-    const char* m3C;
-    s16 m40, m42;
-    void* bar;
-    char txt[0x100];
-    f32 m148;
-    s16 m14C, m14E, m150;
-    s16 pad152;
-    s16 m154, m156, m158, m15A, m15C, m15E, m160, m162, m164, m166, m168, m16A, m16C, m16E;
+/* The scroll bar (constructor of the base class: fn_80179660). Its class table: two zero words (no RTTI), then the
+   virtual functions, the same as in the base class (lbl_80387C60). */
+struct BarVt {
+    void* rtti;
+    int offset;
+    int (*capTile)(void);   /* picture of the ends of the thumb */
+    int (*bodyTile)(void);  /* picture of its middle */
+    int (*v10)(void);
+    void* (*destroy)(void* bar, int del);
 };
-struct Bar { u8 pad[0x28]; void* vt; };
-extern "C" {
-extern ListSt* lbl_804CC044;
-}
-extern "C" {
-extern void* lbl_804CC040;
-}
-extern "C" {
-extern char lbl_8037340C[];
-}
-extern "C" {
-extern char lbl_804CAB10[8];
-}
-extern "C" {
-extern char lbl_80392578[];
-}
+struct Bar { u8 pad[0x28]; const BarVt* vt; };
 extern "C" {
 u8* fn_800D4228(const char* s);
 }
@@ -1051,13 +865,78 @@ extern "C" {
 void fn_8026D63C(void);
 }
 extern "C" {
+void fn_8026D73C(void);
+}
+extern "C" {
+void fn_8026E9DC(void);
+}
+extern "C" {
+void fn_8026F630(void);
+}
+extern "C" {
+void fn_8026FA9C(void);
+}
+extern "C" {
+void* fn_8026FBC8(void* p, int del);
+}
+extern "C" {
+int fn_8026FC20(void);
+}
+extern "C" {
+int fn_8026FC28(void);
+}
+extern "C" {
+int fn_8026FC30(void);
+}
+extern "C" {
+/* Script of the process. Commands: the opcode in the low 12 bits (0x003 name, 0x004 function at the end, 0x005 idle
+   function, 0x00A yield, 0x00F call, 0x01A loop function, 0x102 fade and 0x104 wait for it), the length in words in bits
+   12-15, the argument in the high half. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the name stands alone in front of the string pool (0x80373400) */
+}
+extern "C" {
+void* lbl_80392520[21] = {
+    (void*)0x2003, (void*)"E_SoundRoom", (void*)0x2004, (void*)fn_8026FA9C, (void*)0x100A,
+    (void*)0x32102, (void*)0x64, (void*)0x1104, (void*)0x200F, (void*)fn_8026F630, (void*)0x2005, (void*)fn_8026D73C,
+    (void*)0x22102, (void*)0xFA, (void*)0x201A, (void*)fn_8026E9DC, (void*)0x1104,
+    (void*)0x32102, (void*)0xFA, (void*)0x1104, 0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+/* fn_8027D790, the constructor as a function of its own, uses it too. */
+BarVt lbl_80392578 = {0, 0, fn_8026FC30, fn_8026FC28, fn_8026FC20, fn_8026FBC8};
+}
+extern "C" {
+/* The empty name that the class's operator new (fn_8027D784) gives to the allocator. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma explicit_zero_data on
+}
+extern "C" {
+char lbl_804CAB10[] = "";
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 void fn_8026F630(void) {
     char buf[0x60];
 /*P*/
     int i;
     int off;
     Bar* b;
-    ListItem* e;
+    RoomPicture* e;
     void* sv;
 /*E*/
     int z = 0;
@@ -1079,18 +958,18 @@ void fn_8026F630(void) {
     lbl_804CC044->m166 = 400;
     lbl_804CC044->m168 = 0xE0;
     lbl_804CC044->m16E = z;
-    lbl_804CC044->file = (int*)(fn_80075D78)(lbl_8037340C + 0x81);
+    lbl_804CC044->file = (int*)(fn_80075D78)("soundroom.bin");
     {
         int* fp = lbl_804CC044->file;
-        ListItem* it;
+        RoomPicture* it;
         int j;
         lbl_804CC044->n = *fp++;
-        lbl_804CC044->items = (ListItem*)fp;
-        it = (ListItem*)fp;
+        lbl_804CC044->items = (RoomPicture*)fp;
+        it = (RoomPicture*)fp;
         for (j = 0; j < lbl_804CC044->n; j++, it++) {
         }
         lbl_804CC044->m10 = *(int*)it;
-        lbl_804CC044->e2 = (ListE2*)((int*)it + 1);
+        lbl_804CC044->e2 = (RoomSong*)((int*)it + 1);
     }
     lbl_804CC044->m1C = 0;
     {
@@ -1118,18 +997,18 @@ void fn_8026F630(void) {
         b = (Bar*)(fn_80078CCC)(0x2C, lbl_804CAB10, 0);
         if (b != 0) {
             (fn_80179660)(b);
-            b->vt = lbl_80392578;
+            b->vt = &lbl_80392578;
         }
         lbl_804CC044->bar = b;
     }
     (fn_8017985C)(lbl_804CC044->bar, lbl_804CC044->m10 * 0x1C);
     (fn_80179864)(lbl_804CC044->bar, 0xC4);
     (fn_801798A8)(lbl_804CC044->bar, 1);
-    (fn_801C6EAC)(lbl_8037340C + 0x8F, lbl_8037340C + 0xAA, buf);
+    (fn_801C6EAC)("window/soundroom/soundroom", ".cms", buf);
     (fn_800068A0)(lbl_804CC044, buf);
     lbl_804CC044->tex2 = 0;
     if ((fn_801D09F0)() != 0) {
-        (fn_800068EC)(&lbl_804CC044->tex2, lbl_8037340C + 0xAF, 0x80);
+        (fn_800068EC)(&lbl_804CC044->tex2, "/window/fence.tpl", 0x80);
     }
     lbl_804CC044->m158 = 4;
     lbl_804CC044->m15A = lbl_804CC044->m154;
@@ -1146,7 +1025,7 @@ void fn_8026F630(void) {
         }
     }
     if (lbl_804CC044->m30 != 0) {
-        lbl_804CC044->m34 = (fn_80078CCC)(lbl_804CC044->m30, lbl_8037340C + 0xC1, 0);
+        lbl_804CC044->m34 = (u8*)(fn_80078CCC)(lbl_804CC044->m30, "", 0);
     } else {
         lbl_804CC044->m34 = 0;
     }
@@ -1194,132 +1073,23 @@ void fn_8026FA9C(void) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_8026FB6C from src/game/rN_8025EEF0/fn_8026FB6C.cpp */
-namespace tu_f5 {
+/* ---- fn_8026FB6C from src/game/rN_8025EEF0/fn_8026F630.cpp */
+namespace tu_f4 {
 #pragma push
-extern "C" {
-/* Base-conversation menus and small destructor helpers. */
-}
-#pragma use_lmw_stmw on
-extern "C" {
-void* fn_80081194(void* cls, void* parent);
-}
-extern "C" {
-void* fn_80078CCC(int size, const char* name, int a);
-}
-extern "C" {
-void fn_80078E24(void* p);
-}
-extern "C" {
-void fn_80079210(void* p);
-}
-extern "C" {
-void fn_80179710(void* p, int a);
-}
-extern "C" {
-int fn_803080DC(int x, int y, int w, int h);
-}
-extern "C" {
-void fn_802525A0(int a, f32 v);
-}
-extern "C" {
-void fn_80251838(int a, const char* s, f32 v);
-}
-extern "C" {
-void* fn_80077064(const char* s);
-}
-extern "C" {
-int fn_8012CE54(int a);
-}
-extern "C" {
-int fn_8010B1D8(int a);
-}
-extern "C" {
-void fn_800A1BC8(void* a, void* b);
-}
-extern "C" {
-int fn_800A1CB8(void* a);
-}
-extern "C" {
-void* fn_80075D78(const char* s);
-}
-extern "C" {
-u8* fn_8024BC94(void);
-}
-extern "C" {
-void fn_800068A0(void* p, const char* s);
-}
-extern "C" {
-int fn_8023F880(const char* s);
-}
-extern "C" {
-void fn_8023F1A0(const char* s, int a);
-}
-extern "C" {
-void fn_80083B78(void* p);
-}
-extern "C" {
-void* fn_8024F484(void* p);
-}
-extern "C" {
-void fn_8009E554(void* a, void* b);
-}
-extern "C" {
-extern u8 lbl_80392520[];
-}
-extern "C" {
-extern char lbl_8037340C[];
-}
-extern "C" {
-extern u8* lbl_804CC040;
-}
-extern "C" {
-extern u8* lbl_804CC044;
-}
-extern "C" {
-extern char lbl_8039280C[];
-}
-extern "C" {
-extern char lbl_803927E8[];
-}
-extern "C" {
-extern char lbl_803927D4[];
-}
-extern "C" {
-extern char lbl_803927C0[];
-}
-extern "C" {
-extern char lbl_803927AC[];
-}
-extern "C" {
-extern char lbl_80392798[];
-}
-extern "C" {
-extern char lbl_80392784[];
-}
-extern "C" {
-extern char lbl_80392774[];
-}
-extern "C" {
-extern const char* lbl_80392590[];
-}
-extern "C" {
-extern u8 lbl_80392648[];
-}
-extern "C" {
-extern u8 lbl_8039282C[];
-}
-extern "C" {
-extern u8 lbl_8039281C[];
-}
+#pragma push
+#pragma pool_strings off /* the name stands alone in front of the string pool (0x80373400) */
+#pragma pop
+#pragma push
+#pragma explicit_zero_data on
+#pragma pop
 extern "C" {
 void fn_8026FB6C(void* parent) {
-    lbl_804CC040 = (u8*)(fn_80081194)(lbl_80392520, parent);
-    *(void**)(lbl_804CC040 + 0x30) = (fn_80078CCC)(0x170, lbl_8037340C + 0xC1, 0);
-    lbl_804CC044 = *(u8**)(lbl_804CC040 + 0x30);
+    lbl_804CC040 = (SoundRoomProc*)(fn_80081194)(lbl_80392520, parent);
+    lbl_804CC040->m30 = (SoundRoom*)(fn_80078CCC)(0x170, "", 0);
+    lbl_804CC044 = lbl_804CC040->m30;
 }
 }
 #pragma pop
-} /* namespace tu_f5 */
+} /* namespace tu_f4 */
 
 #pragma force_active off

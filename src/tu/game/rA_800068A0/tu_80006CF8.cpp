@@ -9,8 +9,12 @@
  *   src/game/rA_800068A0/fn_80009454.c
  *   src/game/rA_800068A0/fn_80009A2C.c
  */
+#define GActorStrPool GActorStrPool__tu_fn_80006CF8
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
+#pragma cplusplus off
+#include "game/rA_800068A0/u_80006CF8.h"
+#pragma cplusplus on
 #pragma force_active on
 
 /* ---- fn_80006CF8 from src/game/rA_800068A0/fn_80006CF8.c */
@@ -116,8 +120,9 @@ struct GActor {
     u32 x88;
     GKey keys[4];       /* 0x8C */
 };
-extern f32 lbl_804CA040;
-extern char lbl_80360AAC[];
+f32 lbl_804CA040 = 1.0f;
+/* speed of every animation: factor on GActor.scale (fn_80006D08, fn_800081D4) */
+
 extern void fn_8001E008(const char* file, int line, const char* msg);
 extern void fn_8001E540(void* p, int n);
 extern void fn_80312318(void* p);
@@ -168,8 +173,6 @@ extern s32 fn_80291188(const char* a, const char* b);
 /* strcmp */
 extern void fn_80009454(GActor* a, s32 n, u8 mode);
 /* GActor_CreateTrail, see wip/ */
-extern const Vec lbl_80360AA0;
-/* {1, 1, 1} */
 
 static inline void GActor_FreeBuf(GActor* a, void** pp) {
     if (*pp != NULL) {
@@ -211,10 +214,14 @@ f32 fn_80006D08(GActor* a) {
 /* ---- fn_80006D18 from src/game/rA_800068A0/fn_80006CF8.c */
 #pragma push
 #pragma cplusplus off
+#pragma push
+#pragma force_active off
+void tu_ord_fn_80006D18(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = 1.0f; }
+#pragma pop
 /* GActor_Init */
 GActor* fn_80006D18(GActor* a) {
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x2B, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x2B, STR_ARG_NULL);
     }
     a->flags = 0;
     a->parent = NULL;
@@ -262,9 +269,9 @@ GActor* fn_80006D18(GActor* a) {
 #pragma cplusplus off
 /* GActor_New */
 GActor* fn_80006E1C(void) {
-    GActor* a = (GActor*)fn_80078CCC(0x9C, lbl_80360AAC + 0x24, 0);
+    GActor* a = (GActor*)fn_80078CCC(0x9C, "", 0);
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x5D, lbl_80360AAC + 0x25);
+        fn_8001E008("GActor.c", 0x5D, STR_NO_MEMORY);
     }
     fn_80006D18(a);
     a->flags |= 1;
@@ -278,7 +285,7 @@ GActor* fn_80006E1C(void) {
 #pragma cplusplus off
 void fn_80006E94(GActor* a) {
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x67, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x67, STR_ARG_NULL);
     }
     fn_80006D18(a);
 }
@@ -303,11 +310,11 @@ void fn_80006EE0(GActor* a) {
 #pragma cplusplus off
 static inline void* GActor_Alloc(GActor* a, u32 size) {
     if (a->flags & 0x40000) {
-        return fn_80078D9C(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078D9C(size, "", 0);
     } else if (a->flags & 0x80000) {
         return fn_80079940(size, 0x40);
     } else {
-        return fn_80078CCC(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078CCC(size, "", 0);
     }
 }
 static inline GModel* GActor_FindModel(GActor* a) {
@@ -352,7 +359,7 @@ void fn_80006F20(GActor* a) {
     GNode* node;
 
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x91, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x91, STR_ARG_NULL);
     }
     GActor_FreeBuf(a, (void**)&a->x60);
     GActor_FreeBuf(a, &a->x64);
@@ -419,7 +426,7 @@ static inline void GActor_FreeChildren(GActor* a) {
 #pragma use_lmw_stmw on
 void fn_80007374(GActor* a) {
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0xD8, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0xD8, STR_ARG_NULL);
     }
     if (a->parent != NULL && a->parent->child == a) {
         a->parent->child = NULL;
@@ -515,7 +522,7 @@ Vec fn_800076E8(GActor* a, s32 idx) {
     Mtx m;
 
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x130, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x130, STR_ARG_NULL);
     }
     {
     Vec v = {0};
@@ -576,15 +583,16 @@ GNode* fn_800078E4(GActor* a, s32 idx) {
 /* GActor_GetNodeScale */
 f32 fn_8000793C(GActor* a, s32 idx) {
     Mtx30* buf = GActor_FindMtxBuf(a);
-    Vec v;
     Mtx m;
     fn_8001D44C(a->xC, m);
     fn_80312378(m, (void*)&buf[idx], m);
     fn_8001E6D0(m, m);
-    v = lbl_80360AA0;
-    fn_803134C4(&v, &v);
-    fn_80312DB4(m, &v, &v);
-    return fn_80313508(&v);
+    {
+        Vec v = {1.0f, 1.0f, 1.0f};
+        fn_803134C4(&v, &v);
+        fn_80312DB4(m, &v, &v);
+        return fn_80313508(&v);
+    }
 }
 #pragma pop
 #pragma cplusplus on
@@ -694,7 +702,7 @@ void fn_80007C58(GActor* a) {
     Mtx30* mtx;
     void* buf64;
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x1D2, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x1D2, STR_ARG_NULL);
     }
     if (a->x60 != NULL) {
         model = GActor_FindModel(a);
@@ -733,7 +741,7 @@ void fn_80007DE8(GActor* a) {
     void* save48;
     u32 save54;
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x1F7, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x1F7, STR_ARG_NULL);
     }
     r48 = GActor_Find48(a);
     save48 = r48->x48;
@@ -758,7 +766,7 @@ void fn_80007DE8(GActor* a) {
 #pragma use_lmw_stmw off
 void fn_80007E90(GActor* a) {
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x20C, lbl_80360AAC + 9);
+        fn_8001E008("GActor.c", 0x20C, STR_ARG_NULL);
     }
     fn_80007C58(a);
     fn_800180F0(a);
@@ -1374,7 +1382,7 @@ void fn_800088B0(GActor* a, GRes44* anim) {
     GActor* prev;
     GActor* last;
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x3D6, lbl_80360AAC + 0x42);
+        fn_8001E008("GActor.c", 0x3D6, STR_GIVEN_NULL);
     }
     n = 1;
     for (c = a; (c = c->child) != NULL;) {
@@ -1544,7 +1552,7 @@ BOOL fn_80008B50(GActor* a) {
     GActor* c3;
     GActor* c4;
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x3FC, lbl_80360AAC + 0x42);
+        fn_8001E008("GActor.c", 0x3FC, STR_GIVEN_NULL);
     }
     if (a->child == NULL) {
         return 0;
@@ -2145,11 +2153,11 @@ void fn_80009454(GActor* a, s32 n, u8 mode) {
         r48->x48 = NULL;
     }
     save44 = a->x44;
-    a->children = (GChildList*)fn_80078CCC(0xC, lbl_80360AAC + 0x24, 0);
+    a->children = (GChildList*)fn_80078CCC(0xC, "", 0);
     a->children->mode = mode;
     a->children->count = n;
     a->children->x2 = 0;
-    a->children->items = (GActor**)fn_80078CCC(n * 4, lbl_80360AAC + 0x24, 0);
+    a->children->items = (GActor**)fn_80078CCC(n * 4, "", 0);
     for (i = 0; i < n; i++) {
         c = fn_80006E1C();
         a->children->items[i] = c;

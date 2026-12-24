@@ -3803,8 +3803,7 @@ extern "C" {
 /* fn_801C3AB4: draws the circular gauge "cur / max" (tile 0x17 as background, two numbers, then a ring of quads
  * from 0 to `v` in steps of max/18, drawn 9 times: once dark and 8 times offset by a pulsing glow). Names guessed.
  *   - lbl_804CB9E8 (pulse, .sbss) and lbl_804CA8F8 (step, .sdata, initially 0.02f) are almost certainly
- *     function-local statics; the first is a global here, the second an extern. The two offset tables are
- *     lbl_8036E0D0 / lbl_8036E0F4.
+ *     function-local statics; here they are globals. The two offset tables are lbl_8036E0D0 / lbl_8036E0F4.
  *   - `ratio` is unused: the original's int-to-float scratch slots alternate as if one more conversion of `max`
  *     followed the clamp, so a value like this was computed there and dropped.
  *   - Register colouring follows the declaration order; sc, dt and t come last (many neighbours, coloured first),
@@ -3829,14 +3828,13 @@ extern "C" {
 extern void fn_80080558(f32, f32, f32, f32);
 }
 extern "C" {
-/* pulse value (function-local static in the original, most likely) */
+/* pulse value and pulse step (function-local statics in the original, most likely) */
 f32 lbl_804CB9E8;
 }
 extern "C" {
-extern f32 lbl_804CA8F8;
+f32 lbl_804CA8F8 = 0.02f;
 }
 extern "C" {
-/* pulse step, starts at 0.02f */
 void fn_801C3AB4(int max, f32 x, f32 y, f32 v);
 }
 static inline f32 Ang(f32 t, int max, f32 pi) { return 0.5f * pi + pi * (2.0f * (t / max)); }
@@ -7079,7 +7077,106 @@ namespace tu_f21 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
-extern u8 lbl_8038A8A8[];
+extern void* lbl_8038A8A8[];
+}
+extern "C" {
+extern void fn_801BCAC4(void);
+}
+extern "C" {
+extern void fn_801C6034(void*);
+}
+extern "C" {
+extern void fn_80068C58(void);
+}
+extern "C" {
+extern void fn_801930DC(void);
+}
+extern "C" {
+extern void fn_801BE2A4(void*);
+}
+extern "C" {
+extern void fn_801BCB08(void*);
+}
+extern "C" {
+extern void fn_801BCD90(void*);
+}
+extern "C" {
+extern void fn_801BD070(void*);
+}
+extern "C" {
+extern void fn_801C6554(void*);
+}
+extern "C" {
+extern void fn_801C6564(void*);
+}
+extern "C" {
+extern void fn_801C6690(void*);
+}
+extern "C" {
+extern void fn_801C66F4(void*);
+}
+extern "C" {
+extern void fn_801C6820(void*);
+}
+extern "C" {
+extern void fn_801C692C(void*);
+}
+extern "C" {
+extern void fn_801C6C30(void*);
+}
+extern "C" {
+extern void fn_80068C08(void);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+void* lbl_8038A8A8[57] = {
+(void*)0x2003, (void*)"E_Xinfo",
+(void*)0x200F, (void*)fn_801BCAC4,
+(void*)0x1110,
+(void*)0x72102, (void*)200,
+(void*)0x100A,
+(void*)0x2004, (void*)fn_801C6034,
+(void*)0x200F, (void*)fn_80068C58,
+(void*)0x200F, (void*)fn_801930DC,
+(void*)0x2005, (void*)fn_801BE2A4,
+(void*)0x200F, (void*)fn_801BCB08,
+(void*)0x100A,
+(void*)0x1001,
+(void*)0x201A, (void*)fn_801BCD90,
+(void*)0x11001,
+(void*)0x201A, (void*)fn_801BD070,
+(void*)0x21001,
+(void*)0x200F, (void*)fn_801C6554,
+(void*)0x201A, (void*)fn_801C6564,
+(void*)0x200F, (void*)fn_801C6690,
+(void*)0x201A, (void*)fn_801C66F4,
+(void*)0x100C,
+(void*)0x31001,
+(void*)0x32102, (void*)116,
+(void*)0x200F, (void*)fn_801C6820,
+(void*)0x201A, (void*)fn_801C6830,
+(void*)0x1104,
+(void*)0x22102, (void*)116,
+(void*)0x200F, (void*)fn_801C692C,
+(void*)0x201A, (void*)fn_801C6C30,
+(void*)0x100C,
+(void*)0x41001,
+(void*)0x1104,
+(void*)0x72102, (void*)200,
+(void*)0x200F, (void*)fn_80068C08,
+0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 typedef struct PA { u8 pad[0x34]; int x34, x38, x3C, x40; } PA;
@@ -7144,6 +7241,10 @@ namespace tu_f21 {
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 typedef struct GXC { u8 r, g, b, a; } GXC;
 }
@@ -7198,7 +7299,9 @@ s32 arg0, s8 arg1, s8 arg2, s8 arg3, s8 arg4, s32 arg5, f32 arg6, f32 arg7
 #pragma push
 #pragma cplusplus off
 s32 fn_80083B84();
-extern u8 lbl_8038A8A8[0xe8];
+extern void *lbl_8038A8A8[];
+/* process script of the unit info screen, defined in fn_801C6830.cpp */
+
 s32 fn_801C6E78(void) {
     return fn_80083B84(lbl_8038A8A8) != 0;
 }
@@ -7220,6 +7323,10 @@ namespace tu_f21 {
 #pragma use_lmw_stmw off
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 extern char* strcpy(char*, const char*);
 }

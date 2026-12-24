@@ -31,9 +31,9 @@ typedef struct GKeyTable {
     u16* offsets;       /* 0x04: byte offsets from the table, 0xFFFF = none */
 } GKeyTable;
 /* GChunk, GAnim (chunks at 0x00): shared with fn_8000BD3C.c in one link unit */
-extern char lbl_80360B08[];
-/* "GAnim.c" + messages */
 extern void fn_8001E008(const char* file, int line, const char* msg);
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 static inline void* GAnim_FindChunk(GAnim* an, u32 type) {
     GChunk* c;
     if (an != NULL) {

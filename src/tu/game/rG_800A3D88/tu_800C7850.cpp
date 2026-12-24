@@ -16,52 +16,16 @@ namespace tu_f0 {
 #pragma push
 extern "C" {
 /* Round 20, exact (check_func.py --strict-references --symbol-map fn_800C7850.symbols.json: MATCH): fn_800C7850, fn_800C78FC, fn_800C79A0.
-   Self-contained: fn_800C725C.cpp with its exported bodies removed plus the three functions.
-   Key fact: the face cache at lbl_803E7200 is four pooled file statics (facecache.h), not one struct;
-   the FaceCache struct used by the other files of this region describes the same memory. */
+   Key fact: the face cache at lbl_803E7200 is four pooled file statics (facecache.h), not one struct. */
 }
 extern "C" {
-// Face fade processes and the shared face resource cache (lbl_803E7200).
+// The face resource cache (facecache.h) and the process that frees what nobody uses any more.
 }
 #pragma auto_inline off
-extern "C" {
-extern u8 lbl_803828B0[];
-}
-extern "C" {
-extern u8 lbl_803828D0[];
-}
-extern "C" {
-extern u8 lbl_803828F8[];
-}
-extern "C" {
-extern u8 lbl_80382918[];
-}
-extern "C" {
-extern void* lbl_803E50D0[8];
-}
-extern "C" {
-extern u32 lbl_804CB700;
-}
-extern "C" {
-extern const f32 lbl_804CD560;
-}
-extern "C" {
-extern const f32 lbl_804CD588;
-}
-extern "C" {
-f32 fn_8017F68C(int, f32, f32, f32, f32);
-}
-extern "C" {
-void fn_80083B78(void*);
-}
+#pragma readonly_strings on /* the name of the process is .rodata */
+#pragma use_lmw_stmw off
 extern "C" {
 void* fn_80081050(void*, void*);
-}
-extern "C" {
-void* fn_80081194(void*, void*);
-}
-extern "C" {
-void fn_80081A90(void*);
 }
 extern "C" {
 void fn_800C3E70(void*, char*);
@@ -76,115 +40,18 @@ extern "C" {
 void fn_800068EC(void*, char*, int);
 }
 extern "C" {
-void fn_800C3EE0(void*, u16);
+void fn_800C78FC();
 }
 extern "C" {
-void fn_800C3F64(void*);
-}
-extern "C" {
-struct FaceX {
-    u8 pad[0x40];
-    u8 id;
-    u8 m41;
-    u8 m42;
+/* Process script, run by rJ_800799AC/fn_8008580C.cpp: 0x2003 name, 0x1001 label (its argument, the upper half, is also
+   the mark of the process), 0x201A call every frame, 0 end */
+void* lbl_80382918[6] = {
+    (void*)0x2003, (void*)"FaceResMan",
+    (void*)0x54911001,
+    (void*)0x201A, (void*)fn_800C78FC,
+    0,
 };
 }
-extern "C" {
-struct FadeP {
-    u8 pad[0x60];
-    int idx;
-    int n;
-    int t;
-    int from;
-};
-}
-extern "C" {
-void fn_800C725C(FadeP* p);
-}
-extern "C" {
-FadeP* fn_800C7324(int idx, int n, void* parent);
-}
-extern "C" {
-void fn_800C73D0(FadeP* p);
-}
-extern "C" {
-void fn_800C7400(FadeP* p);
-}
-extern "C" {
-/* FaceFree: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800C74F0(FadeP* p);
-}
-extern "C" {
-FadeP* fn_800C755C(int idx, int n, void* parent);
-}
-extern "C" {
-struct DimP {
-    u8 pad[0x30];
-    int idx;
-    int t;
-    int n;
-    int from;
-    int to;
-    int mode;
-};
-}
-extern "C" {
-void fn_800C7680(DimP* p);
-}
-extern "C" {
-DimP* fn_800C777C(int idx, int to, int n, void* parent);
-}
-extern "C" {
-#pragma push
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-#pragma pop
-}
-extern "C" {
-void fn_800C7B14();
-}
-extern "C" {
-void fn_800C7B18(void* name, int f);
-}
-extern "C" {
-void fn_800C7B50(void* name);
-}
-extern "C" {
-/* lbl_804CB6D4: pad/input state object */
-struct PadS {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31;
-    u16 m32;
-};
-}
-extern "C" {
-extern PadS* lbl_804CB6D4;
-}
-extern "C" {
-u32 fn_800C7F90();
-}
-extern "C" {
-BOOL fn_800C7FA0();
-}
-extern "C" {
-BOOL fn_800C7FC4();
-}
-extern "C" {
-u16 fn_800C7FE8();
-}
-extern "C" {
-u8 fn_800C7FF4();
-}
-extern "C" {
-// extern "C"
-}
-#pragma use_lmw_stmw off
 extern "C" {
 void* fn_800C7850() {
     for (int i = 0; i < 8; i++) {
@@ -203,9 +70,7 @@ void* fn_800C7850() {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
-#pragma push
-#pragma use_lmw_stmw on
-#pragma pop
+#pragma readonly_strings on /* the name of the process is .rodata */
 #pragma use_lmw_stmw off
 extern "C" {
 #pragma push
@@ -234,9 +99,7 @@ void fn_800C78FC() {
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
-#pragma push
-#pragma use_lmw_stmw on
-#pragma pop
+#pragma readonly_strings on /* the name of the process is .rodata */
 #pragma use_lmw_stmw off
 #pragma push
 #pragma use_lmw_stmw on
@@ -273,176 +136,17 @@ namespace tu_f1 {
 extern "C" {
 /* Round 23 (r23b), exact: fn_800C7A98. From equiv/fn_800C7A98.cpp with the `sDel[i] = 2;` store moved one statement
    later (found by a statement-move search). Check with --symbol-map fn_800C7A98.symbols.json (copy of fn_800C7850's). */
-/* Round 20, functionally equal (check_regs.py: regs): fn_800C7A98. Self-contained: fn_800C725C.cpp with its exported bodies removed plus the function.
-   Uses the four pooled file statics of facecache.h (same translation unit as fn_800C7850 in the original; base ...bss.0 = lbl_803E7200,
+/* Uses the four pooled file statics of facecache.h (same translation unit as fn_800C7850 in the original; base ...bss.0 = lbl_803E7200,
    check_regs.py cannot verify that one reference, check_func.py --symbol-map ../fn_800C7850.symbols.json does). */
-/* symcheck: (a) block 3: temporaries in other volatile registers, both sthx stores equal; leftover r3 at blr of a void function (clean with --ret=none). */
 }
 extern "C" {
-// Face fade processes and the shared face resource cache (lbl_803E7200).
+// The face resource cache (facecache.h): one user less of a face.
 }
 #pragma auto_inline off
-extern "C" {
-extern u8 lbl_803828B0[];
-}
-extern "C" {
-extern u8 lbl_803828D0[];
-}
-extern "C" {
-extern u8 lbl_803828F8[];
-}
-extern "C" {
-extern u8 lbl_80382918[];
-}
-extern "C" {
-extern void* lbl_803E50D0[8];
-}
-extern "C" {
-extern u32 lbl_804CB700;
-}
-extern "C" {
-extern const f32 lbl_804CD560;
-}
-extern "C" {
-extern const f32 lbl_804CD588;
-}
-extern "C" {
-f32 fn_8017F68C(int, f32, f32, f32, f32);
-}
-extern "C" {
-void fn_80083B78(void*);
-}
-extern "C" {
-void* fn_80081050(void*, void*);
-}
-extern "C" {
-void* fn_80081194(void*, void*);
-}
-extern "C" {
-void fn_80081A90(void*);
-}
-extern "C" {
-void fn_800C3E70(void*, char*);
-}
-extern "C" {
-void fn_80006A2C(void*);
-}
+#pragma use_lmw_stmw off
 extern "C" {
 void* fn_800C3FD0(void*);
 }
-extern "C" {
-void fn_800068EC(void*, char*, int);
-}
-extern "C" {
-void fn_800C3EE0(void*, u16);
-}
-extern "C" {
-void fn_800C3F64(void*);
-}
-extern "C" {
-struct FaceX {
-    u8 pad[0x40];
-    u8 id;
-    u8 m41;
-    u8 m42;
-};
-}
-extern "C" {
-struct FadeP {
-    u8 pad[0x60];
-    int idx;
-    int n;
-    int t;
-    int from;
-};
-}
-extern "C" {
-void fn_800C725C(FadeP* p);
-}
-extern "C" {
-FadeP* fn_800C7324(int idx, int n, void* parent);
-}
-extern "C" {
-void fn_800C73D0(FadeP* p);
-}
-extern "C" {
-void fn_800C7400(FadeP* p);
-}
-extern "C" {
-/* FaceFree: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_800C74F0(FadeP* p);
-}
-extern "C" {
-FadeP* fn_800C755C(int idx, int n, void* parent);
-}
-extern "C" {
-struct DimP {
-    u8 pad[0x30];
-    int idx;
-    int t;
-    int n;
-    int from;
-    int to;
-    int mode;
-};
-}
-extern "C" {
-void fn_800C7680(DimP* p);
-}
-extern "C" {
-DimP* fn_800C777C(int idx, int to, int n, void* parent);
-}
-extern "C" {
-#pragma push
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-#pragma pop
-}
-extern "C" {
-void fn_800C7B14();
-}
-extern "C" {
-void fn_800C7B18(void* name, int f);
-}
-extern "C" {
-void fn_800C7B50(void* name);
-}
-extern "C" {
-/* lbl_804CB6D4: pad/input state object */
-struct PadS {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31;
-    u16 m32;
-};
-}
-extern "C" {
-extern PadS* lbl_804CB6D4;
-}
-extern "C" {
-u32 fn_800C7F90();
-}
-extern "C" {
-BOOL fn_800C7FA0();
-}
-extern "C" {
-BOOL fn_800C7FC4();
-}
-extern "C" {
-u16 fn_800C7FE8();
-}
-extern "C" {
-u8 fn_800C7FF4();
-}
-extern "C" {
-// extern "C"
-}
-#pragma use_lmw_stmw off
 extern "C" {
 void fn_800C7A98(void* name) {
     void* k = (fn_800C3FD0)(name);

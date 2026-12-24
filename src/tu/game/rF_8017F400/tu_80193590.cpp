@@ -428,6 +428,10 @@ void* lbl_803886A0[14] = {
     (void*)0x200F, (void*)fn_80194288, (void*)0x100A, 0,
 };
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80193590(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 100.0f; tu_f = 1.0f; tu_f = 81.0f; tu_f = 35.0f; tu_f = 0.0f; tu_f = 16.0f; tu_f = 288.0f; tu_f = 80.0f; tu_d = tu_i; } }
+#pragma pop
 extern "C" {
 void fn_80193590(void* tex, int x, int y, int max, int cur)
 {
@@ -502,6 +506,10 @@ extern u8* fn_800CD204(int);
 extern "C" {
 extern void fn_80176B54(int a, int b, int c, void* d, int e, int f, int g, int h, int i, int j);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80193774(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 48.0f; tu_f = 56.0f; tu_f = 127.0f; tu_f = 68.0f; tu_f = 23.0f; tu_f = 264.0f; } }
+#pragma pop
 extern "C" {
 void fn_80193774(void* tex, int x, int y, int c, f32 den, f32 num) {
     int w;
@@ -663,6 +671,10 @@ void fn_80193E24(ExpProc* p)
 namespace tu_f0 {
 #pragma push
 #pragma readonly_strings on /* the strings are .rodata (0x8036C3D8..0x8036C478) */
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80193ED0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 255.0f; tu_f = 8.0f; tu_d = tu_u; } }
+#pragma pop
 extern "C" {
 void fn_80193ED0(ExpProc* p)
 {

@@ -170,6 +170,10 @@ static inline int isSJ(const char* const& s) {
 extern "C" {
 void fn_8022B758(TE* o, const char* s);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8022B880(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.0f; tu_f = 64.0f; tu_d = tu_i; } }
+#pragma pop
 extern "C" {
 void fn_8022B880(TE* o, char* buf) {
     Ch* q = o->ch;
@@ -361,6 +365,10 @@ static inline s16 gx(MV* o) { return o->tx; }
 extern "C" {
 static inline s16 gy(MV* o) { return o->ty; }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8022BCA0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = -0.10000000149011612f; tu_f = 2.0f; } }
+#pragma pop
 extern "C" {
 void fn_8022BCA0(MV* o, int a) {
 /*P*/
@@ -460,6 +468,10 @@ class MV { public:
     virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(void*); virtual int v18(void*);
     int rc; s16 id; s16 x0, y0, x1, y1; s16 ix0, iy0, ix1, iy1; s16 a1a, a1c, tx, ty; u8 c[4]; s16 a26, a28; u8 p2a[2]; f32 sx, sy, sz; u32 flags; void* parent; u8 p40[0x34]; s16 a74, a76, a78;
 };
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8022BE9C(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = -0.20000000298023224f; tu_f = 0.10000000149011612f; tu_f = 500.0f; tu_f = 6.2831854820251465f; tu_f = 0.5f; tu_d = 1.4366480062532813e+17; } }
+#pragma pop
 extern "C" void fn_8022BE9C(MV* o, Ctx* c) {
     s16 v78;
     void* parent;
@@ -522,14 +534,43 @@ extern "C" {
    (right) inlined; here they are static inline copies so that this file does not define those functions.
    Levers: the siblings' bodies with `wrap` passed as `held == trig` (21 -> 16 words), and the character count
    as an inline over the array itself (`count(o->ch)`): as a parameter the walking pointer is coloured before
-   the counter (pointer r4, counter r5, extended copy r6). */
+   the counter (pointer r4, counter r5, extended copy r6).
+   The file also has the unit's data: the vtable of the line and the two constants of the cursor functions. */
 }
 extern "C" {
 void fn_80253EE4(const char*, f32);
 }
 extern "C" {
 /* play sound */
-extern s16 lbl_804CAA80, lbl_804CAA82;
+/* The last position of the cursor, for fn_8022B9B8 and for fn_8022BA6C. In the original these are the objects the
+   compiler makes for the literal in `mn(n, 11)`, because `mn` takes references; they have a name here because the copies
+   of the two functions below use the same objects. */
+s16 lbl_804CAA80 = 11;
+}
+extern "C" {
+s16 lbl_804CAA82 = 11;
+}
+extern "C" {
+struct Row;
+}
+extern "C" {
+void fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void), fn_801E2DF8(void);
+}
+extern "C" {
+void fn_8022BCA0(void), fn_8022BE9C(void), fn_8022C080(Row*), fn_8022C244(void), fn_8022C298(void);
+}
+extern "C" {
+/* vtable of the name entry line (0x80 bytes, made by fn_8022C384) */
+void* lbl_80390468[12] = {
+    0, 0,
+    (void*)fn_8022C298, /* 0x08 destructor */
+    (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8022BCA0, /* 0x1C draws the text */
+    (void*)fn_8022BE9C, /* 0x20 draws the cursor */
+    (void*)fn_801E2DF8, /* 0x24 the widgets' default input */
+    (void*)fn_8022C080, /* 0x28 moves the cursor */
+    (void*)fn_8022C244, /* 0x2C layout */
+};
 }
 extern "C" {
 struct Pad { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual u32 v3c(); virtual void v40(); virtual void v44(); virtual u32 v48(); };

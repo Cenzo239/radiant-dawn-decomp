@@ -17,6 +17,8 @@
 #pragma force_active off
 #include "game/rN_8025EEF0/dict.h"
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/divforce.h"
+#include "game/rN_8025EEF0/types.h"
 #include "game/rN_8025EEF0/prim2d.h"
 #pragma force_active on
 
@@ -372,16 +374,6 @@ extern "C" {
 /* Unit slot menu: swap two slots, close the gap in the source group */
 }
 extern "C" {
-#pragma push
-#pragma force_active off
-struct Slot {
-    void* unit; s16 a; s16 b;
-    void clear();
-    Slot& operator=(const Slot& o) { unit = o.unit; a = o.a; b = o.b; return *this; }
-};
-#pragma pop
-}
-extern "C" {
 typedef void (Slot::*SlotMF)();
 }
 extern "C" {
@@ -394,9 +386,8 @@ extern "C" {
 extern SlotMF lbl_80391B24;
 }
 extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
+/* &Slot::clear */
+
 struct SlotAnim { u8 pad[0x30]; u8 m30; u8 m31; u8 pad32[0x16]; f32 m48; f32 m4C; f32 m50; };
 }
 extern "C" {
@@ -500,12 +491,6 @@ extern "C" {
 /* Unit slot menu: move the cursor and handle the buttons */
 }
 extern "C" {
-struct Slot { void* unit; s16 a; s16 b; };
-}
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
 #pragma push
 #pragma force_active off
 struct Pt { s16 x, y; Pt() {} Pt(const Pt& o) { *(u16*)&x = *(u16*)&o.x; *(u16*)&y = *(u16*)&o.y; } };
@@ -515,40 +500,35 @@ extern "C" {
 static inline BOOL ne(const Pt& a, const Pt& b) { BOOL r = 0; if (a.x != b.x || a.y != b.y) r = 1; return r; }
 }
 extern "C" {
-struct Tag { void* vt; const void* name; u8 pad[8]; };
+/* strings, defined in fn_8026700C.cpp */
+extern char lbl_80391D5C[];
 }
 extern "C" {
-extern s8 lbl_804CC020;
+/* "SFX_SYS_CURSOR_WINDOW_MOVE1" */
+extern char lbl_80391DC8[];
 }
 extern "C" {
-extern void* lbl_804CC024;
+/* "SFX_SYS_CANCEL1" */
+extern char lbl_80391DD8[];
 }
 extern "C" {
-extern s8 lbl_804CC028;
+/* "SFX_SYS_UNIT_CHANGE1" */
+extern char lbl_80391DF0[];
 }
 extern "C" {
-extern void* lbl_804CC02C;
+/* "MH_DIVF_SAMEUNIT" */
+extern char lbl_80391E04[];
 }
 extern "C" {
-extern s8 lbl_804CC030;
+/* "MH_DIVF_FORCED" */
+extern char lbl_80391E14[];
 }
 extern "C" {
-extern char lbl_80383F28[], lbl_80391C70[], lbl_80391C18[], lbl_80391A98[], lbl_80391CC8[];
-}
-extern "C" {
-extern Tag lbl_80430730;
-}
-extern "C" {
-extern char lbl_80391E14[], lbl_80391D5C[], lbl_80391E04[], lbl_80391DF0[], lbl_80391DD8[], lbl_80391DC8[];
-}
-extern "C" {
+/* "MESS_LIST_DIV2" */
 void fn_8017A968(void* p, void* q);
 }
 extern "C" {
 void fn_80253EE4(void* p, f32 v);
-}
-extern "C" {
-void fn_800D5448(void* a, void* b, int c);
 }
 extern "C" {
 void fn_801E6B64(f32 x, f32 y, void* s, void* p);
@@ -792,122 +772,10 @@ namespace tu_f3 {
 #pragma push
 #undef NXT
 extern "C" {
-/* EXACT (round 23a): fn_8026806C, from equiv/fn_8026806C.cpp; a const SlotMenu* parameter moves the first lha above the stwu */
-/* (older header, kept for history)  r19: self-contained (helpers of fn_80266E3C.cpp + wip fragment); `sched` level. */
-/* Menus around the dictionary: creation, slot tables at lbl_80430740. */
+/* Army split screen: screen position of the slot under the cursor.
+   A `const SlotMenu*` parameter moves the first lha above the stwu. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-void* fn_80081194(void* script, void* parent);
-}
-extern "C" {
-void* fn_80078CCC(int size, const char* name, int a);
-}
-extern "C" {
-void* memset(void* p, int v, unsigned n);
-}
-extern "C" {
-f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d);
-}
-extern "C" {
-void fn_80083B78(void* p);
-}
-extern "C" {
-void fn_80083DC4(void* p, int label);
-}
-extern "C" {
-int fn_801D09F0(void);
-}
-extern "C" {
-void fn_800068A0(void* p, void* q);
-}
-extern "C" {
-void fn_80006A2C(void* p);
-}
-extern "C" {
-void fn_800C4A58(void* p);
-}
-extern "C" {
-void fn_800C4AA8(void* p);
-}
-extern "C" {
-void fn_80253EE4(void* p, f32 v);
-}
-extern "C" {
-void* fn_80060728(void* p);
-}
-extern "C" {
-void fn_8011FE74(void* unit, int a);
-}
-extern "C" {
-extern u8 lbl_80391970[];
-}
-extern "C" {
-extern void* lbl_80391A10[][2];
-}
-extern "C" {
-extern u8 lbl_80391E28[];
-}
-extern "C" {
-extern u8 lbl_80391E38[];
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern u8 lbl_803CA870[];
-}
-extern "C" {
-extern u8 lbl_80391AA8[];
-}
-extern "C" {
-extern u8 lbl_80391AD8[];
-}
-extern "C" {
-struct Slot { void* unit; s16 a; s16 b; };
-}
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
-/* dictCreate: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80266E3C(void* parent);
-}
-extern "C" {
-void fn_80266F24(void* parent);
-}
-extern "C" {
-struct FadeProc {
-    u8 pad[0x30];
-    s8 t;      /* 0x30 */
-    u8 pad31[0x48 - 0x31];
-    f32 a;     /* 0x48 */
-    f32 b;     /* 0x4C */
-};
-}
-extern "C" {
-void fn_8026700C(FadeProc* p);
-}
-extern "C" {
-void fn_802670D0(FadeProc* p);
-}
-extern "C" {
-struct SndProc { u8 pad[0x34]; u8 a[4]; u8 b[4]; };
-}
-extern "C" {
-void fn_80267194(SndProc* p);
-}
-extern "C" {
-void fn_802671FC(SndProc* p);
-}
-extern "C" {
-void fn_8026724C(void);
-}
-extern "C" {
-void fn_8026725C(u8* p);
-}
 extern "C" {
 struct SlotMenu {
     u8 pad[0x40];
@@ -916,33 +784,9 @@ struct SlotMenu {
     u8 pad48[0x4C - 0x48];
     s16 grp;  /* 0x4C */
     s16 idx;  /* 0x4E */
-    s16 grp2; /* 0x50 */
-    s16 idx2; /* 0x52 */
-    s16 m54;  /* 0x54 */
-    s16 m56;  /* 0x56 */
-    int m58;  /* 0x58 */
 };
 }
 extern "C" {
-void fn_80267268(SlotMenu* m);
-}
-extern "C" {
-void fn_80267470(SlotMenu* m);
-}
-extern "C" {
-void fn_80267360(SlotMenu* m);
-}
-extern "C" {
-void fn_80267568(SlotMenu* m);
-}
-extern "C" {
-void fn_80267678(u8* p);
-}
-extern "C" {
-void fn_802678AC(void* v);
-}
-extern "C" {
-/* fn_8026806C: lha scheduled above stwu in the original */
 u32 fn_8026806C(const SlotMenu* m) {
     int x;
     int y;
@@ -967,12 +811,6 @@ extern "C" {
 /* Unit slot menu: move the cursor and handle the buttons */
 }
 extern "C" {
-struct Slot { void* unit; s16 a; s16 b; };
-}
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
 #pragma push
 #pragma force_active off
 struct Pt { s16 x, y; Pt() {} Pt(const Pt& o) { *(u16*)&x = *(u16*)&o.x; *(u16*)&y = *(u16*)&o.y; } };
@@ -982,33 +820,35 @@ extern "C" {
 static inline BOOL ne(const Pt& a, const Pt& b) { BOOL r = 0; if (a.x != b.x || a.y != b.y) r = 1; return r; }
 }
 extern "C" {
-struct Tag { void* vt; const void* name; u8 pad[8]; };
+/* the confirm menu, defined in fn_8026700C.cpp: its item list and the virtual tables of the items and of the menu */
+extern char lbl_80391A98[], lbl_80391C18[], lbl_80391C70[], lbl_80391CC8[];
 }
 extern "C" {
-extern s8 lbl_804CC020;
+extern char lbl_80383F28[];
 }
 extern "C" {
-extern void* lbl_804CC024;
+/* virtual table of the menu's base class */
+/* strings, defined in fn_8026700C.cpp */
+extern char lbl_80391D5C[];
 }
 extern "C" {
-extern s8 lbl_804CC028;
+/* "SFX_SYS_CURSOR_WINDOW_MOVE1" */
+extern char lbl_80391D88[];
 }
 extern "C" {
-extern void* lbl_804CC02C;
+/* "MESS_LIST_DIV3" */
+extern char lbl_80391D98[];
 }
 extern "C" {
-extern s8 lbl_804CC030;
+/* "SFX_SYS_SELECT1" */
+extern char lbl_80391DA8[];
 }
 extern "C" {
-extern char lbl_80383F28[], lbl_80391C70[], lbl_80391C18[], lbl_80391A98[], lbl_80391CC8[];
+/* "MH_DIVF_FORCED" */
+extern char lbl_80391DB8[];
 }
 extern "C" {
-extern Tag lbl_80430730;
-}
-extern "C" {
-extern char lbl_80391DB8[], lbl_80391D5C[], lbl_80391DA8[], lbl_80391D98[], lbl_80391D88[];
-}
-extern "C" {
+/* "MESS_LIST_DIV1" */
 void fn_8017A968(void* p, void* q);
 }
 extern "C" {
@@ -1224,9 +1064,9 @@ void fn_802680FC(SlotMenu* m) {
             if (!lbl_804CC020) { lbl_804CC024 = lbl_80391C70; lbl_804CC020 = 1; }
             if (!lbl_804CC028) { lbl_804CC02C = lbl_80391C18; lbl_804CC028 = 1; }
             if (!lbl_804CC030) {
-                lbl_80430730.name = lbl_80383F28;
-                lbl_80430730.vt = lbl_80391A98;
-                lbl_80430730.name = lbl_80391CC8;
+                lbl_80430730.vt = lbl_80383F28;
+                lbl_80430730.items = lbl_80391A98;
+                lbl_80430730.vt = lbl_80391CC8;
                 lbl_804CC030 = 1;
             }
             (fn_800D5448)(&lbl_80430730, m, 0);
@@ -1248,15 +1088,6 @@ extern "C" {
 }
 #pragma inline_max_size(4000)
 struct GXC { u8 r, g, b, a; };
-extern "C" {
-struct Slot { void* unit; s16 a; s16 b; };
-}
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
-extern s8 lbl_804CC031;
-}
 extern "C" {
 struct SlotDraw {
     u8 pad[0x34];
@@ -1551,28 +1382,26 @@ extern "C" {
 /* Unit slot menu: start of the menu proc, fills the three groups */
 }
 extern "C" {
-struct Slot { void* unit; s16 a; s16 b; };
-}
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
-extern "C" {
 extern u8* lbl_804CB814;
 }
 extern "C" {
-extern void* lbl_80391A10[][2];
+/* defined in fn_8026700C.cpp */
+extern const char* lbl_80391A10[][2];
 }
 extern "C" {
-extern u8 lbl_80391A48[];
+/* sprites by language */
+extern void* lbl_80391A48[];
 }
 extern "C" {
-extern u8 lbl_80391D78[];
+/* class UnitInfoProc */
+extern char lbl_80391D78[];
 }
 extern "C" {
+/* "MESS_LIST_DIV1" */
 extern char lbl_804CA380[8];
 }
 extern "C" {
-void fn_800068A0(void* p, void* q);
+void fn_800068A0(void* p, const char* q);
 }
 extern "C" {
 void fn_800C4A58(void* p);
@@ -1694,10 +1523,6 @@ namespace tu_f7 {
 extern "C" {
 /* 6 words: third slot loop wants i r31, s r30; declaration orders that fix it break the first two loops. */
 }
-struct Slot { void* u; s16 a, b; };
-extern "C" {
-extern Slot lbl_80430740[3][20];
-}
 extern "C" {
 void fn_800C4AA8(void* p);
 }
@@ -1723,22 +1548,22 @@ void fn_8026961C(u8* p) {
     {
         Slot* s0 = lbl_80430740[0];
         int i0;
-        for (i0 = 0; i0 < 0x14 && s0->u != 0; s0++, i0++) {
-            (fn_8011FE74)(s0->u, 8);
+        for (i0 = 0; i0 < 0x14 && s0->unit != 0; s0++, i0++) {
+            (fn_8011FE74)(s0->unit, 8);
         }
     }
     {
         s = lbl_80430740[1];
-        for (i = 0; i < 0x14 && s->u != 0; s++, i++) {
-            (fn_8011FE74)(s->u, 9);
+        for (i = 0; i < 0x14 && s->unit != 0; s++, i++) {
+            (fn_8011FE74)(s->unit, 9);
         }
     }
     {
         Slot* s2;
         int i2;
         s2 = lbl_80430740[2];
-        for (i2 = 0; i2 < 0x14 && s2->u != 0; s2++, i2++) {
-            (fn_8011FE74)(s2->u, 10);
+        for (i2 = 0; i2 < 0x14 && s2->unit != 0; s2++, i2++) {
+            (fn_8011FE74)(s2->unit, 10);
         }
     }
 }
@@ -1770,12 +1595,27 @@ void fn_8007E7DC(u8 alpha);
 }
 struct GXC { u8 r, g, b, a; };
 extern "C" {
-extern s8 lbl_804CC031;
+/* strings, defined in fn_8026700C.cpp */
+extern char lbl_804CAAE8[5];
 }
 extern "C" {
-extern char lbl_804CAB00[8], lbl_804CAAFC[4], lbl_804CAAF4[8], lbl_804CAAF0[4], lbl_804CAAE8[8];
+/* "/%3d" */
+extern char lbl_804CAAF0[4];
 }
 extern "C" {
+/* "%3d" */
+extern char lbl_804CAAF4[6];
+}
+extern "C" {
+/* "MP_HP" */
+extern char lbl_804CAAFC[4];
+}
+extern "C" {
+/* "%2d" */
+extern char lbl_804CAB00[6];
+}
+extern "C" {
+/* "MP_LV" */
 extern u8 lbl_803E7290[];
 }
 extern "C" {

@@ -4,8 +4,6 @@
  * game code 0x800A64AC..0x800A8B80 (44 functions)
  * Sources:
  *   src/game/rG_800A3D88/fn_800A7528.cpp
- *   src/game/rG_800A3D88/fn_800A471C.cpp
- *   src/game/rG_800A3D88/fn_800A59A4.cpp
  *   src/game/rG_800A3D88/fn_800A6978.c
  *   src/game/rG_800A3D88/fn_800A6DE4.cpp
  *   src/game/rG_800A3D88/fn_800A6F98.cpp
@@ -17,42 +15,12 @@
  */
 #pragma force_active off
 #include "game/rG_800A3D88/types.h"
-#include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800A64AC.h"
 #pragma force_active on
 
 /* ---- fn_800A64AC from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
-extern "C" {
-extern u8* lbl_804CB650;
-}
-extern "C" {
-extern u8* lbl_804CB658;
-}
-extern "C" {
-extern u8* lbl_804CB668;
-}
-extern "C" {
-extern u8* lbl_804CB66C;
-}
-extern "C" {
-extern u8* lbl_804CB670;
-}
-extern "C" {
-extern u8* lbl_804CB674;
-}
-extern "C" {
-extern u8* lbl_804CB678;
-}
-extern "C" {
-extern u8* lbl_804CB67C;
-}
-extern "C" {
-extern u8* lbl_804CB680;
-}
-extern "C" {
-extern u8* lbl_804CB688;
-}
 extern "C" {
 int fn_80109A2C(u8**);
 }
@@ -261,26 +229,8 @@ struct Params {
     u8 pad[0x10];
     u32 flags;
     u8 pad14[4];
-    s16 v[1];
+    s16 v[1]; /* 8 fraction bits */
 };
-}
-extern "C" {
-extern u8* lbl_804CB694;
-}
-extern "C" {
-extern u8* lbl_804CB698;
-}
-extern "C" {
-extern u8* lbl_804CB69C;
-}
-extern "C" {
-extern const f32 lbl_804CD2C8;
-}
-extern "C" {
-extern const f32 lbl_804CD2CC;
-}
-extern "C" {
-extern const f32 lbl_804CD2D8;
 }
 extern "C" {
 static inline int Index98(const char* name) {
@@ -348,12 +298,6 @@ extern "C" {
 BOOL fn_800A7324(BitOwner* self, int i, int b);
 }
 extern "C" {
-extern u8* lbl_804CB65C;
-}
-extern "C" {
-extern u8* lbl_804CB660;
-}
-extern "C" {
 struct Entry14b {
     u8 pad[4];
     u16 v[8];
@@ -361,18 +305,6 @@ struct Entry14b {
 }
 extern "C" {
 u8* fn_800A85CC(int a, int b);
-}
-extern "C" {
-extern u8* lbl_804CB664;
-}
-extern "C" {
-extern u8* lbl_804CB684;
-}
-extern "C" {
-extern u8* lbl_804CB68C;
-}
-extern "C" {
-extern char lbl_803651B0[];
 }
 extern "C" {
 void fn_80290DDC(char*, const char*, ...);
@@ -401,19 +333,19 @@ void fn_80320978(unsigned long long);
 extern "C" {
 int fn_800A64AC(const char* s) {
     if (s != NULL) {
-        if ((fn_80291188)(s, lbl_803651B0) == 0) {
+        if ((fn_80291188)(s, STR_DIST_NEAR) == 0) {
             return 0;
         }
-        if ((fn_80291188)(s, lbl_803651B0 + 7) == 0) {
+        if ((fn_80291188)(s, STR_DIST_FAR) == 0) {
             return 1;
         }
-        if ((fn_80291188)(s, lbl_803651B0 + 0xE) == 0) {
+        if ((fn_80291188)(s, STR_DIST_AIR_NEAR) == 0) {
             return 2;
         }
-        if ((fn_80291188)(s, lbl_803651B0 + 0x15) == 0) {
+        if ((fn_80291188)(s, STR_DIST_AIR_FAR) == 0) {
             return 3;
         }
-        if ((fn_80291188)(s, lbl_803651B0 + 0x1C) == 0) {
+        if ((fn_80291188)(s, STR_DIST_WALL) == 0) {
             return 4;
         }
     }
@@ -423,140 +355,12 @@ int fn_800A64AC(const char* s) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800A6578 from src/game/rG_800A3D88/fn_800A471C.cpp */
-namespace tu_f1 {
+/* ---- fn_800A6578 from src/game/rG_800A3D88/fn_800A7528.cpp */
+namespace tu_f0 {
 #pragma push
-#undef TBL_COUNT
-#undef TBL_DATA
-extern "C" {
-extern const f32 lbl_804CD298;
-}
-extern "C" {
-extern u8 lbl_80382138[];
-}
-extern "C" {
-void* fn_80081050(void*, void*);
-}
-extern "C" {
-void* fn_80083B84(void*);
-}
-extern "C" {
-void fn_80081A90(void*);
-}
-extern "C" {
-void fn_80006EE0(void*);
-}
-extern "C" {
-u32 fn_80089ED0();
-}
-extern "C" {
-void fn_8027E4B8(void*);
-}
-extern "C" {
-void* fn_800A8208(void*);
-}
-extern "C" {
-void fn_800A5F08(void*, void*, void*);
-}
-extern "C" {
-void fn_800A5B84(void*, void*, void*);
-}
-extern "C" {
-void fn_802573EC(void*);
-}
-extern "C" {
-struct Vec3 {
-    f32 x, y, z;
-};
-}
-extern "C" {
-struct Sub44 {
-    u8 pad[0x18];
-    s32 v18;
-};
-}
-extern "C" {
-struct Sub78 {
-    u32 flags;
-    u8 pad4[0x44 - 4];
-    Sub44* m44;
-    u8 pad48[0x58 - 0x48];
-    f32 m58;
-};
-}
-extern "C" {
-struct Sub80 {
-    u8 pad[0x30];
-    u8 m30;
-};
-}
-extern "C" {
-struct Next {
-    u8 pad[0x80];
-    void* next;
-};
-}
-extern "C" {
-struct Body {
-    u8 pad[0x3C];
-    Vec3 pos;
-    u8 pad48[0x72 - 0x48];
-    u16 m72;
-    u8 pad74[0x78 - 0x74];
-    Sub78* m78;
-    void* m7c;
-    Sub80* m80;
-    u8 pad84[0x88 - 0x84];
-    s16 m88, m8a, m8c, m8e;
-    f32 m90;
-    void* m94;
-    Next* m98;
-    u8 pad9c[0xA0 - 0x9C];
-    void* mA0[1];
-};
-}
-extern "C" {
-void* fn_800A471C(Body* b);
-}
-extern "C" {
-void fn_800A4AE4(Body* b, const Vec3* v);
-}
-extern "C" {
-void fn_800A4B00(Body* b, Next* n);
-}
-extern "C" {
-void fn_800A4B18(Body* b);
-}
-extern "C" {
-void fn_800A4B30(Body* b, s32 i, void* v);
-}
-extern "C" {
-void fn_800A4B40(Body* b, s16 a, s16 c, f32 f);
-}
-extern "C" {
-void fn_800A4BBC(Body* b);
-}
-extern "C" {
-void fn_800A5D34(Body* b, s32 on);
-}
-extern "C" {
-void fn_800A5D68(Body* b, u32 v, s32 c);
-}
-extern "C" {
-void fn_800A6100(void* a, void* b, void* c);
-}
-extern "C" {
-void fn_800A633C(void* a, void* b, void* c);
-}
-extern "C" {
-void fn_800A6440(Body* b);
-}
-extern "C" {
-void* fn_800A6490(void* parent);
-}
-extern "C" {
-void* fn_800A64A0();
-}
+#pragma push
+#pragma use_lmw_stmw on
+#pragma pop
 extern "C" {
 struct Arr4 {
     void* m0;
@@ -569,15 +373,11 @@ void* fn_800A6578(Arr4* a, s32 i) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f0 */
 
 /* ---- fn_800A6588 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
-#undef TBL_COUNT
-#define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
-#undef TBL_DATA
-#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -666,12 +466,15 @@ void fn_800A6618(Slot4* s) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800A66B0 from src/game/rG_800A3D88/fn_800A471C.cpp */
-namespace tu_f1 {
+/* ---- fn_800A66B0 from src/game/rG_800A3D88/fn_800A7528.cpp */
+namespace tu_f0 {
 #pragma push
-#undef TBL_COUNT
-#undef TBL_DATA
-#undef OS_BUS_CLOCK
+#pragma push
+#pragma use_lmw_stmw on
+#pragma pop
+extern "C" {
+void fn_802573EC(void*);
+}
 extern "C" {
 void fn_800A66B0(Arr4* a) {
     if (a->m4[0] != NULL) {
@@ -680,17 +483,11 @@ void fn_800A66B0(Arr4* a) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f0 */
 
 /* ---- fn_800A66C4 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
-#undef TBL_COUNT
-#define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
-#undef TBL_DATA
-#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
-#undef OS_BUS_CLOCK
-#define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -752,14 +549,17 @@ u32 fn_800A67EC(u8* p) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_800A6844 from src/game/rG_800A3D88/fn_800A59A4.cpp */
-namespace tu_f2 {
+/* ---- fn_800A6844 from src/game/rG_800A3D88/fn_800A7528.cpp */
+namespace tu_f0 {
 #pragma push
-#undef TBL_COUNT
-#undef TBL_DATA
-#undef OS_BUS_CLOCK
+#pragma push
+#pragma use_lmw_stmw on
+#pragma pop
 extern "C" {
-struct K20 { u8 p[0x20]; u8 m20; };
+struct K20 {
+    u8 p[0x20];
+    u8 m20;
+};
 }
 extern "C" {
 u8 fn_800A6844(K20* k, int a) {
@@ -795,10 +595,13 @@ u8 fn_800A6844(K20* k, int a) {
 }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f0 */
 
 /* ---- fn_800A6978 from src/game/rG_800A3D88/fn_800A6978.c */
 #pragma push
+#undef TBL_COUNT
+#undef TBL_DATA
+#undef OS_BUS_CLOCK
 #pragma cplusplus off
 /* fn_800A6978: exact. Matched with decompdecomp agents. */
 extern void fn_80109A2C(void *);
@@ -807,16 +610,12 @@ extern int fn_80290DDC(char *, const char *, ...);
 extern unsigned int fn_8023F9F4(const char *);
 void fn_800A6978(void *, int);
 extern void fn_8023F1A0(void *, int);
-extern const char lbl_803651B0[];
-extern unsigned long lbl_804CB650, lbl_804CB68C, lbl_804CB684;
 extern void fn_800E24F8(void *);
-extern unsigned long lbl_804CB688;
-extern unsigned long lbl_804CB680;
 unsigned char fn_800A6844(unsigned char *obj, int kind);
 static inline char *FindEntryByName_804CB608(const char *name)
 {
-    unsigned long v;
-    unsigned long w;
+    u8 *v;
+    u8 *w;
     char *e;
     int i;
     int count;
@@ -836,15 +635,15 @@ static inline char *FindEntryByName_804CB608(const char *name)
 }
 static inline unsigned char *GetData_804CB604(void)
 {
-    unsigned long t = lbl_804CB684;
+    u8 *t = lbl_804CB684;
 
     fn_80109A2C(&t);
     fn_80109A2C(&t);
-    return (unsigned char *)t;
+    return t;
 }
 static inline const char **GetEntry_804CB600(int m)
 {
-    unsigned long s;
+    u8 *s;
 
     if (m < 0) return 0;
     s = lbl_804CB680;
@@ -891,7 +690,7 @@ void fn_800A6978(void *self, int index)
                 m = (*(unsigned char **)(p + 0xc))[k];
                 q = GetEntry_804CB600(m);
                 if (q) {
-                    fn_80290DDC(buffer, lbl_803651B0 + 0x1f, q[1]);
+                    fn_80290DDC(buffer, "xcam/%s.ga", q[1]);
                     if (fn_8023F9F4(buffer) == 0x40000U) r = 0;
                     else r = buffer;
                     if (r) fn_8023F1A0(buffer, 0x40);
@@ -935,17 +734,8 @@ struct Named4 {
 };
 }
 extern "C" {
-static inline char* MakePath(Named4* e, char* buf) {
-    (fn_80290DDC)(buf, lbl_803651B0 + 0x1F, e->name);
-    if ((fn_8023F9F4)(buf) == 0x40000) {
-        return NULL;
-    }
-    return buf;
-}
-}
-extern "C" {
 char* fn_800A6BD4(Named4* e, char* buf) {
-    (fn_80290DDC)(buf, lbl_803651B0 + 0x1F, e->name);
+    (fn_80290DDC)(buf, "xcam/%s.ga", e->name);
     if ((fn_8023F9F4)(buf) == 0x40000) {
         return NULL;
     }
@@ -1045,54 +835,26 @@ u8* fn_800A6D7C(Lookups2* l, int i, int j) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A6DE4 from src/game/rG_800A3D88/fn_800A6DE4.cpp */
-namespace tu_f4 {
+namespace tu_f2 {
 #pragma push
+#undef TBL_DATA
+#undef OS_BUS_CLOCK
 extern "C" {
-/* fn_800A6DE4: exact (round m3). From build/tmp/m2/m2-b/de4_a.cpp; the table index read goes through its own inline Id684 with a named local, which puts id in the original's register. Helpers from fn_800A7528.cpp (exported bodies removed). */
-}
-extern "C" {
-extern u8* lbl_804CB650;
-}
-extern "C" {
-extern u8* lbl_804CB658;
-}
-extern "C" {
-extern u8* lbl_804CB668;
-}
-extern "C" {
-extern u8* lbl_804CB66C;
-}
-extern "C" {
-extern u8* lbl_804CB670;
-}
-extern "C" {
-extern u8* lbl_804CB674;
-}
-extern "C" {
-extern u8* lbl_804CB678;
-}
-extern "C" {
-extern u8* lbl_804CB67C;
-}
-extern "C" {
-extern u8* lbl_804CB680;
-}
-extern "C" {
-extern u8* lbl_804CB688;
+/* fn_800A6DE4: exact (round m3). The table index read goes through its own inline Id684 with a named local, which puts id in the original's register. */
 }
 extern "C" {
 int fn_80109A2C(u8**);
 }
 extern "C" {
-int fn_80291188(const char*, const char*);
+/* reads one number of a table header; the first is the entry count */
+void fn_80290DDC(char*, const char*, ...);
 }
 extern "C" {
-static inline u16 Count(u8* tbl) {
-    u8* r = tbl;
-    u16 n = (fn_80109A2C)(&r);
-    (fn_80109A2C)(&r);
-    return n;
+/* sprintf */
+u32 fn_8023F9F4(char*);
 }
+extern "C" {
+void fn_8023F1A0(char*, s32);
 }
 extern "C" {
 static inline u8* Data(u8* tbl) {
@@ -1109,383 +871,6 @@ extern "C" {
 #define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
 }
 extern "C" {
-#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
-}
-extern "C" {
-struct Entry154 {
-    const char* name;
-    u8 pad[0x150];
-};
-}
-extern "C" {
-Entry154* fn_800A7528(const char* name);
-}
-extern "C" {
-u8* fn_800A7948(int i);
-}
-extern "C" {
-struct Entry8 {
-    const char* name;
-    s32 v;
-};
-}
-extern "C" {
-struct Entry10 {
-    const char* name;
-    u8 pad[0xC];
-};
-}
-extern "C" {
-static inline int Index10(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry10* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB668);
-    TBL_DATA(e, Entry10, lbl_804CB668);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry10* At10(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry10*)Data(lbl_804CB668) + i;
-}
-}
-extern "C" {
-Entry10* fn_800A7B38(const char* name);
-}
-extern "C" {
-int fn_800A7C28(const char* name);
-}
-extern "C" {
-Entry8* fn_800A7CE8(int i);
-}
-extern "C" {
-struct Entry14 {
-    const char* name;
-    const char* name2;
-    u8 pad[0xC];
-};
-}
-extern "C" {
-static inline int Index14(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry14* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB670);
-    TBL_DATA(e, Entry14, lbl_804CB670);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry14* At14(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry14*)Data(lbl_804CB670) + i;
-}
-}
-extern "C" {
-Entry14* fn_800A7D44(const char* name);
-}
-extern "C" {
-Entry14* fn_800A7E34(const char** name);
-}
-extern "C" {
-struct Entry24 {
-    const char* name;
-    const char* name2;
-    u8 pad[0x1C];
-};
-}
-extern "C" {
-int fn_800A7EEC(const char* name);
-}
-extern "C" {
-Entry24* fn_800A7FAC(int i);
-}
-extern "C" {
-static inline int Index24(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry24* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB674);
-    TBL_DATA(e, Entry24, lbl_804CB674);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry24* At24(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry24*)Data(lbl_804CB674) + i;
-}
-}
-extern "C" {
-Entry24* fn_800A8008(const char* name);
-}
-extern "C" {
-Entry24* fn_800A80F8(u8** p);
-}
-extern "C" {
-Entry8* fn_800A81AC(int i);
-}
-extern "C" {
-struct EntryC {
-    const char* name;
-    u8 pad[8];
-};
-}
-extern "C" {
-int fn_800A8208(const char* name);
-}
-extern "C" {
-EntryC* fn_800A82C8(int i);
-}
-extern "C" {
-EntryC* fn_800A8324(const char* name);
-}
-extern "C" {
-Entry10* fn_800A83E4(const char* name);
-}
-extern "C" {
-u32 fn_800A67EC(u8* p);
-}
-extern "C" {
-u32 fn_800A6B7C(u8* p);
-}
-extern "C" {
-struct Params {
-    u8 pad[0x10];
-    u32 flags;
-    u8 pad14[4];
-    s16 v[1];
-};
-}
-extern "C" {
-extern u8* lbl_804CB694;
-}
-extern "C" {
-extern u8* lbl_804CB698;
-}
-extern "C" {
-extern u8* lbl_804CB69C;
-}
-extern "C" {
-extern const f32 lbl_804CD2C8;
-}
-extern "C" {
-extern const f32 lbl_804CD2CC;
-}
-extern "C" {
-extern const f32 lbl_804CD2D8;
-}
-extern "C" {
-static inline int Index98(const char* name) {
-    if (name == NULL) {
-        return 0;
-    }
-    int n;
-    const char** e;
-    int i;
-    TBL_COUNT(n, lbl_804CB698);
-    TBL_DATA(e, const char*, lbl_804CB698);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, *e) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-f32 fn_800A7370(Params* self, const char* name);
-}
-extern "C" {
-static inline int Index94(const char* name) {
-    if (name == NULL) {
-        return 0;
-    }
-    int n;
-    const char** e;
-    int i;
-    TBL_COUNT(n, lbl_804CB694);
-    TBL_DATA(e, const char*, lbl_804CB694);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, *e) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-#pragma push
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-u32 fn_800A7460(Params* self, const char* name);
-}
-extern "C" {
-#pragma pop
-}
-extern "C" {
-struct BitRow {
-    u32 w[4];
-};
-}
-extern "C" {
-struct BitOwner {
-    u8 pad[0x40];
-    BitRow rows[1];
-};
-}
-extern "C" {
-BOOL fn_800A7324(BitOwner* self, int i, int b);
-}
-extern "C" {
-extern u8* lbl_804CB65C;
-}
-extern "C" {
-extern u8* lbl_804CB660;
-}
-extern "C" {
-struct Entry14b {
-    u8 pad[4];
-    u16 v[8];
-};
-}
-extern "C" {
-u8* fn_800A85CC(int a, int b);
-}
-extern "C" {
-extern u8* lbl_804CB664;
-}
-extern "C" {
-extern u8* lbl_804CB684;
-}
-extern "C" {
-extern u8* lbl_804CB68C;
-}
-extern "C" {
-extern char lbl_803651B0[];
-}
-extern "C" {
-void fn_80290DDC(char*, const char*, ...);
-}
-extern "C" {
-u32 fn_8023F9F4(char*);
-}
-extern "C" {
-void fn_8023F1A0(char*, s32);
-}
-extern "C" {
-u32 fn_80089ED0();
-}
-extern "C" {
-void fn_800E24F8(void*);
-}
-extern "C" {
-void fn_80257340(void*, s32);
-}
-extern "C" {
-s32 fn_80257740();
-}
-extern "C" {
-void fn_80320978(unsigned long long);
-}
-extern "C" {
-int fn_800A64AC(const char* s);
-}
-extern "C" {
-struct CharAnim {
-    u8 pad[0x4];
-    s16 h[5];
-};
-}
-extern "C" {
-static inline int AnimId(int v) {
-    int r = -1;
-    if (v >= 0) {
-        r = v;
-    }
-    return r;
-}
-}
-extern "C" {
-u8* fn_800A66C4(CharAnim* a, int i);
-}
-extern "C" {
-static inline u8* At658(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return Data(lbl_804CB658) + i * 0x18;
-}
-}
-extern "C" {
-struct Ent18 {
-    u8 pad[4];
-    void* s[5];
-};
-}
-extern "C" {
-struct Ctl {
-    u8 pad[0xC];
-    u8 idx;
-};
-}
-extern "C" {
-void fn_800A6588(Ctl* c);
-}
-extern "C" {
-#define OS_BUS_CLOCK (*(u32*)0x800000F8)
-}
-extern "C" {
-struct Slot4 {
-    u8 pad[4];
-    void* h;
-    void* s8;
-    void* sc;
-    void* s10;
-};
-}
-extern "C" {
-void fn_800A6618(Slot4* s);
-}
-extern "C" {
-void fn_800A6790(Slot4* s);
-}
-extern "C" {
 struct Named4 {
     u8 pad[4];
     const char* name;
@@ -1493,15 +878,12 @@ struct Named4 {
 }
 extern "C" {
 static inline char* MakePath(Named4* e, char* buf) {
-    (fn_80290DDC)(buf, lbl_803651B0 + 0x1F, e->name);
+    (fn_80290DDC)(buf, "xcam/%s.ga", e->name);
     if ((fn_8023F9F4)(buf) == 0x40000) {
         return NULL;
     }
     return buf;
 }
-}
-extern "C" {
-char* fn_800A6BD4(Named4* e, char* buf);
 }
 extern "C" {
 struct RandSet {
@@ -1512,43 +894,12 @@ struct RandSet {
 };
 }
 extern "C" {
-u8* fn_800A6C38(RandSet* s);
-}
-extern "C" {
-struct Lookups {
-    u8 pad[4];
-    s16 h[1];
-};
-}
-extern "C" {
-u8* fn_800A6D08(Lookups* l, int i);
-}
-extern "C" {
 struct Lookups2 {
     u8 pad[8];
     s8* t[1];
 };
 }
 extern "C" {
-u8* fn_800A6D7C(Lookups2* l, int i, int j);
-}
-extern "C" {
-struct Lookups3 {
-    u8 pad[0x140];
-    s16 h[1];
-};
-}
-extern "C" {
-u8* fn_800A6F34(Lookups3* l, int i);
-}
-extern "C" {
-extern void fn_800763E0(const char*);
-}
-extern "C" {
-void fn_800A8B70();
-}
-extern "C" {
-// fn_800A6DE4: 13/84 words differ (buf at 0x18 not 0x14, colours). fn_800A75E8: 77/98, colours in the two Find154 inlines.
 static inline int Id684(s8** t, int j) {
     int id = (*t)[j];
     return id;
@@ -1605,11 +956,15 @@ void fn_800A6DE4(Lookups2* l, int i) {
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f2 */
 
 /* ---- fn_800A6F34 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
+#undef TBL_DATA
+#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
+#undef OS_BUS_CLOCK
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1632,7 +987,7 @@ u8* fn_800A6F34(Lookups3* l, int i) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A6F98 from src/game/rG_800A3D88/fn_800A6F98.cpp */
-namespace tu_f5 {
+namespace tu_f3 {
 #pragma push
 #undef TBL_COUNT
 #undef TBL_DATA
@@ -1645,13 +1000,6 @@ struct E154 { u8 p[0x14D]; u8 n; u8 p14e[2]; AnimE* anims; };
 }
 extern "C" {
 struct UnitA { u8 p[0xF4]; struct { u8 p[8]; u8 m8; }* f4; };
-}
-extern "C" {
-extern char lbl_803651B0[];
-}
-extern "C" {
-#undef S
-#define S(a) (lbl_803651B0 + ((a) - 0x803651B0))
 }
 extern "C" {
 int fn_80291188(const char*, const char*);
@@ -1693,23 +1041,22 @@ int fn_800A6F98(E154* e, UnitA* u) {
         k = FindN(e, (fn_801283DC)(u));
         if (k >= 0) return k;
         switch (u->f4->m8) {
-        case 0: return FindN(e, S(0x803651E1));
-        case 1: return FindN(e, S(0x803651E6));
-        case 2: return FindN(e, S(0x803651EB));
-        case 3: return FindN(e, S(0x803651F0));
-        default: return FindN(e, S(0x803651E1));
+        case 0: return FindN(e, STR_ARMY_PLAYER);
+        case 1: return FindN(e, STR_ARMY_ENEMY);
+        case 2: return FindN(e, STR_ARMY_NEUTRAL);
+        case 3: return FindN(e, STR_ARMY_ALLY);
+        default: return FindN(e, STR_ARMY_PLAYER);
         }
     }
     return -1;
 }
 }
 #pragma pop
-} /* namespace tu_f5 */
+} /* namespace tu_f3 */
 
 /* ---- fn_800A7324 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
-#undef S
 #undef TBL_COUNT
 #define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
 #undef TBL_DATA
@@ -1734,9 +1081,9 @@ extern "C" {
 f32 fn_800A7370(Params* self, const char* name) {
     int i = Index98(name);
     if (i < 0) {
-        return lbl_804CD2C8;
+        return 0.0f;
     }
-    return lbl_804CD2CC * self->v[i];
+    return 0.00390625f * self->v[i];
 }
 }
 #pragma pop
@@ -1782,7 +1129,7 @@ Entry154* fn_800A7528(const char* name) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A75E8 from src/game/rG_800A3D88/fn_800A75E8.cpp */
-namespace tu_f6 {
+namespace tu_f4 {
 #pragma push
 #undef OS_BUS_CLOCK
 extern "C" {
@@ -1794,18 +1141,6 @@ extern "C" {
      before the first call are r5/r4 only after such a function (r6/r5 else).
    - Saved registers: the lookup's locals in the order e, i, n with a u16 count,
      the rule lookup one inline deeper than that, the name an own local. */
-}
-extern "C" {
-extern u8* lbl_804CB650;
-}
-extern "C" {
-extern u8* lbl_804CB698;
-}
-extern "C" {
-extern const f32 lbl_804CD2C8;
-}
-extern "C" {
-extern const f32 lbl_804CD2CC;
 }
 extern "C" {
 int fn_80109A2C(u8**);
@@ -1927,18 +1262,15 @@ Entry154* fn_800A75E8(UnitChr* u, int second) {
 }
 }
 #pragma pop
-} /* namespace tu_f6 */
+} /* namespace tu_f4 */
 
 /* ---- fn_800A7770 from src/game/rG_800A3D88/fn_800A7770.cpp */
-namespace tu_f7 {
+namespace tu_f5 {
 #pragma push
 #undef TBL_COUNT
 #undef TBL_DATA
 extern "C" {
 struct Rec { const char* m0; const char* m4; const char* m8; u8 pc[8]; };
-}
-extern "C" {
-extern u8* lbl_804CB654;
 }
 extern "C" {
 u32 fn_80109A2C(u8**);
@@ -1997,7 +1329,7 @@ const char* s;
 }
 }
 #pragma pop
-} /* namespace tu_f7 */
+} /* namespace tu_f5 */
 
 /* ---- fn_800A7948 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
@@ -2020,15 +1352,9 @@ u8* fn_800A7948(int i) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A79A4 from src/game/rG_800A3D88/fn_800A79A4.cpp */
-namespace tu_f8 {
+namespace tu_f6 {
 #pragma push
 #undef OS_BUS_CLOCK
-extern "C" {
-extern u8* lbl_804CB664;
-}
-extern "C" {
-extern u8* lbl_804CB668;
-}
 extern "C" {
 int fn_80109A2C(u8**);
 }
@@ -2120,7 +1446,7 @@ return At18(v);
 }
 }
 #pragma pop
-} /* namespace tu_f8 */
+} /* namespace tu_f6 */
 
 /* ---- fn_800A7B38 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
@@ -2358,48 +1684,24 @@ Entry10* fn_800A83E4(const char* name) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A84A4 from src/game/rG_800A3D88/fn_800A84A4.cpp */
-namespace tu_f9 {
+namespace tu_f7 {
 #pragma push
+#undef TBL_COUNT
+#undef TBL_DATA
+#undef OS_BUS_CLOCK
 extern "C" {
-/* fn_800A84A4: exact (round m34). Helpers from fn_800A7528.cpp (exported bodies removed); Find69C_w is a wrapper that only sets the stack slot order. */
-}
-extern "C" {
-extern u8* lbl_804CB650;
-}
-extern "C" {
-extern u8* lbl_804CB658;
-}
-extern "C" {
-extern u8* lbl_804CB668;
-}
-extern "C" {
-extern u8* lbl_804CB66C;
-}
-extern "C" {
-extern u8* lbl_804CB670;
-}
-extern "C" {
-extern u8* lbl_804CB674;
-}
-extern "C" {
-extern u8* lbl_804CB678;
-}
-extern "C" {
-extern u8* lbl_804CB67C;
-}
-extern "C" {
-extern u8* lbl_804CB680;
-}
-extern "C" {
-extern u8* lbl_804CB688;
+/* fn_800A84A4: exact (round m34). Find69C_w is a wrapper that only sets the stack slot order. */
 }
 extern "C" {
 int fn_80109A2C(u8**);
 }
 extern "C" {
+/* reads one number of a table header; the first is the entry count */
 int fn_80291188(const char*, const char*);
 }
 extern "C" {
+/* strcmp */
+
 static inline u16 Count(u8* tbl) {
     u8* r = tbl;
     u16 n = (fn_80109A2C)(&r);
@@ -2416,452 +1718,12 @@ static inline u8* Data(u8* tbl) {
 }
 }
 extern "C" {
-/* Inside an inline, the same reads only colour correctly as bare blocks. */
-}
-extern "C" {
-#define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
-}
-extern "C" {
-#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
-}
-extern "C" {
-struct Entry154 {
-    const char* name;
-    u8 pad[0x150];
-};
-}
-extern "C" {
-Entry154* fn_800A7528(const char* name);
-}
-extern "C" {
-u8* fn_800A7948(int i);
-}
-extern "C" {
 struct Entry8 {
     const char* name;
-    s32 v;
+    s32 v; /* 16 fraction bits */
 };
 }
 extern "C" {
-struct Entry10 {
-    const char* name;
-    u8 pad[0xC];
-};
-}
-extern "C" {
-static inline int Index10(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry10* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB668);
-    TBL_DATA(e, Entry10, lbl_804CB668);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry10* At10(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry10*)Data(lbl_804CB668) + i;
-}
-}
-extern "C" {
-Entry10* fn_800A7B38(const char* name);
-}
-extern "C" {
-int fn_800A7C28(const char* name);
-}
-extern "C" {
-Entry8* fn_800A7CE8(int i);
-}
-extern "C" {
-struct Entry14 {
-    const char* name;
-    const char* name2;
-    u8 pad[0xC];
-};
-}
-extern "C" {
-static inline int Index14(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry14* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB670);
-    TBL_DATA(e, Entry14, lbl_804CB670);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry14* At14(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry14*)Data(lbl_804CB670) + i;
-}
-}
-extern "C" {
-Entry14* fn_800A7D44(const char* name);
-}
-extern "C" {
-Entry14* fn_800A7E34(const char** name);
-}
-extern "C" {
-struct Entry24 {
-    const char* name;
-    const char* name2;
-    u8 pad[0x1C];
-};
-}
-extern "C" {
-int fn_800A7EEC(const char* name);
-}
-extern "C" {
-Entry24* fn_800A7FAC(int i);
-}
-extern "C" {
-static inline int Index24(const char* name) {
-    if (name == NULL) {
-        return -1;
-    }
-    int n;
-    Entry24* e;
-    int i;
-    TBL_COUNT(n, lbl_804CB674);
-    TBL_DATA(e, Entry24, lbl_804CB674);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-static inline Entry24* At24(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return (Entry24*)Data(lbl_804CB674) + i;
-}
-}
-extern "C" {
-Entry24* fn_800A8008(const char* name);
-}
-extern "C" {
-Entry24* fn_800A80F8(u8** p);
-}
-extern "C" {
-Entry8* fn_800A81AC(int i);
-}
-extern "C" {
-struct EntryC {
-    const char* name;
-    u8 pad[8];
-};
-}
-extern "C" {
-int fn_800A8208(const char* name);
-}
-extern "C" {
-EntryC* fn_800A82C8(int i);
-}
-extern "C" {
-EntryC* fn_800A8324(const char* name);
-}
-extern "C" {
-Entry10* fn_800A83E4(const char* name);
-}
-extern "C" {
-u32 fn_800A67EC(u8* p);
-}
-extern "C" {
-u32 fn_800A6B7C(u8* p);
-}
-extern "C" {
-struct Params {
-    u8 pad[0x10];
-    u32 flags;
-    u8 pad14[4];
-    s16 v[1];
-};
-}
-extern "C" {
-extern u8* lbl_804CB694;
-}
-extern "C" {
-extern u8* lbl_804CB698;
-}
-extern "C" {
-extern u8* lbl_804CB69C;
-}
-extern "C" {
-extern const f32 lbl_804CD2C8;
-}
-extern "C" {
-extern const f32 lbl_804CD2CC;
-}
-extern "C" {
-extern const f32 lbl_804CD2D8;
-}
-extern "C" {
-static inline int Index98(const char* name) {
-    if (name == NULL) {
-        return 0;
-    }
-    int n;
-    const char** e;
-    int i;
-    TBL_COUNT(n, lbl_804CB698);
-    TBL_DATA(e, const char*, lbl_804CB698);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, *e) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-f32 fn_800A7370(Params* self, const char* name);
-}
-extern "C" {
-static inline int Index94(const char* name) {
-    if (name == NULL) {
-        return 0;
-    }
-    int n;
-    const char** e;
-    int i;
-    TBL_COUNT(n, lbl_804CB694);
-    TBL_DATA(e, const char*, lbl_804CB694);
-    for (i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, *e) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-#pragma push
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-u32 fn_800A7460(Params* self, const char* name);
-}
-extern "C" {
-#pragma pop
-}
-extern "C" {
-struct BitRow {
-    u32 w[4];
-};
-}
-extern "C" {
-struct BitOwner {
-    u8 pad[0x40];
-    BitRow rows[1];
-};
-}
-extern "C" {
-BOOL fn_800A7324(BitOwner* self, int i, int b);
-}
-extern "C" {
-extern u8* lbl_804CB65C;
-}
-extern "C" {
-extern u8* lbl_804CB660;
-}
-extern "C" {
-struct Entry14b {
-    u8 pad[4];
-    u16 v[8];
-};
-}
-extern "C" {
-u8* fn_800A85CC(int a, int b);
-}
-extern "C" {
-extern u8* lbl_804CB664;
-}
-extern "C" {
-extern u8* lbl_804CB684;
-}
-extern "C" {
-extern u8* lbl_804CB68C;
-}
-extern "C" {
-extern char lbl_803651B0[];
-}
-extern "C" {
-void fn_80290DDC(char*, const char*, ...);
-}
-extern "C" {
-u32 fn_8023F9F4(char*);
-}
-extern "C" {
-void fn_8023F1A0(char*, s32);
-}
-extern "C" {
-u32 fn_80089ED0();
-}
-extern "C" {
-void fn_800E24F8(void*);
-}
-extern "C" {
-void fn_80257340(void*, s32);
-}
-extern "C" {
-s32 fn_80257740();
-}
-extern "C" {
-void fn_80320978(unsigned long long);
-}
-extern "C" {
-int fn_800A64AC(const char* s);
-}
-extern "C" {
-struct CharAnim {
-    u8 pad[0x4];
-    s16 h[5];
-};
-}
-extern "C" {
-static inline int AnimId(int v) {
-    int r = -1;
-    if (v >= 0) {
-        r = v;
-    }
-    return r;
-}
-}
-extern "C" {
-u8* fn_800A66C4(CharAnim* a, int i);
-}
-extern "C" {
-static inline u8* At658(int i) {
-    if (i < 0) {
-        return NULL;
-    }
-    return Data(lbl_804CB658) + i * 0x18;
-}
-}
-extern "C" {
-struct Ent18 {
-    u8 pad[4];
-    void* s[5];
-};
-}
-extern "C" {
-struct Ctl {
-    u8 pad[0xC];
-    u8 idx;
-};
-}
-extern "C" {
-void fn_800A6588(Ctl* c);
-}
-extern "C" {
-#define OS_BUS_CLOCK (*(u32*)0x800000F8)
-}
-extern "C" {
-struct Slot4 {
-    u8 pad[4];
-    void* h;
-    void* s8;
-    void* sc;
-    void* s10;
-};
-}
-extern "C" {
-void fn_800A6618(Slot4* s);
-}
-extern "C" {
-void fn_800A6790(Slot4* s);
-}
-extern "C" {
-struct Named4 {
-    u8 pad[4];
-    const char* name;
-};
-}
-extern "C" {
-static inline char* MakePath(Named4* e, char* buf) {
-    (fn_80290DDC)(buf, lbl_803651B0 + 0x1F, e->name);
-    if ((fn_8023F9F4)(buf) == 0x40000) {
-        return NULL;
-    }
-    return buf;
-}
-}
-extern "C" {
-char* fn_800A6BD4(Named4* e, char* buf);
-}
-extern "C" {
-struct RandSet {
-    u8 pad[0xB];
-    u8 n;
-    u8* ids;
-    u8* weights;
-};
-}
-extern "C" {
-u8* fn_800A6C38(RandSet* s);
-}
-extern "C" {
-struct Lookups {
-    u8 pad[4];
-    s16 h[1];
-};
-}
-extern "C" {
-u8* fn_800A6D08(Lookups* l, int i);
-}
-extern "C" {
-struct Lookups2 {
-    u8 pad[8];
-    s8* t[1];
-};
-}
-extern "C" {
-u8* fn_800A6D7C(Lookups2* l, int i, int j);
-}
-extern "C" {
-struct Lookups3 {
-    u8 pad[0x140];
-    s16 h[1];
-};
-}
-extern "C" {
-u8* fn_800A6F34(Lookups3* l, int i);
-}
-extern "C" {
-extern void fn_800763E0(const char*);
-}
-extern "C" {
-void fn_800A8B70();
-}
-extern "C" {
-// near miss: 15/74 words, n/e/i register colours and stack slots differ
 static inline Entry8* At69C(int i) {
     if (i < 0) {
         return NULL;
@@ -2870,23 +1732,8 @@ static inline Entry8* At69C(int i) {
 }
 }
 extern "C" {
-static inline int Index69C(const char* name) {
-    if (name == NULL) {
-        return 0;
-    }
-    int n = Count(lbl_804CB69C);
-    Entry8* e = (Entry8*)Data(lbl_804CB69C);
-    for (int i = 0; i < n; i++, e++) {
-        if ((fn_80291188)(name, e->name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-}
-extern "C" {
-/* Index69C with the result in the caller's own local: an own local is coloured after the inline locals
-   (walker, count); the int-returning form gives a result defined by constants, which is coloured first. */
+/* The index by name, with the result in the caller's own local: an own local is coloured after the inline locals
+   (walker, count); an int-returning form gives a result defined by constants, which is coloured first. */
 static inline void Find69C(const char* name, int& i) {
     if (name == NULL) {
         i = 0;
@@ -2913,17 +1760,23 @@ f32 fn_800A84A4(const char* name) {
     Find69C_w(name, i);
     Entry8* p = At69C(i);
     if (p != NULL) {
-        return p->v / lbl_804CD2D8;
+        return p->v / 65536.0f;
     }
-    return lbl_804CD2C8;
+    return 0.0f;
 }
 }
 #pragma pop
-} /* namespace tu_f9 */
+} /* namespace tu_f7 */
 
 /* ---- fn_800A85CC from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
+#undef TBL_COUNT
+#define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
+#undef TBL_DATA
+#define TBL_DATA(e, T, tbl) { u8* r_ = tbl; (fn_80109A2C)(&r_); (fn_80109A2C)(&r_); e = (T*)r_; }
+#undef OS_BUS_CLOCK
+#define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -2942,7 +1795,7 @@ u8* fn_800A85CC(int a, int b) {
 } /* namespace tu_f0 */
 
 /* ---- fn_800A8660 from src/game/rG_800A3D88/fn_800A8660.cpp */
-namespace tu_f10 {
+namespace tu_f8 {
 #pragma push
 #undef TBL_COUNT
 #undef TBL_DATA
@@ -2957,80 +1810,14 @@ extern "C" {
 struct ListT { u8 p[8]; u8* m[16]; };
 }
 extern "C" {
-extern u8* lbl_804CB650;
-}
-extern "C" {
-extern u8* lbl_804CB654;
-}
-extern "C" {
-extern u8* lbl_804CB658;
-}
-extern "C" {
-extern u8* lbl_804CB65C;
-}
-extern "C" {
-extern u8* lbl_804CB660;
-}
-extern "C" {
-extern u8* lbl_804CB664;
-}
-extern "C" {
-extern u8* lbl_804CB668;
-}
-extern "C" {
-extern u8* lbl_804CB66C;
-}
-extern "C" {
-extern u8* lbl_804CB670;
-}
-extern "C" {
-extern u8* lbl_804CB674;
-}
-extern "C" {
-extern u8* lbl_804CB678;
-}
-extern "C" {
-extern u8* lbl_804CB67C;
-}
-extern "C" {
-extern u8* lbl_804CB680;
-}
-extern "C" {
-extern u8* lbl_804CB684;
-}
-extern "C" {
-extern u8* lbl_804CB688;
-}
-extern "C" {
-extern u8* lbl_804CB68C;
-}
-extern "C" {
-extern u8* lbl_804CB690;
-}
-extern "C" {
-extern u8* lbl_804CB694;
-}
-extern "C" {
-extern u8* lbl_804CB698;
-}
-extern "C" {
-extern u8* lbl_804CB69C;
-}
-extern "C" {
 void fn_80075FB4(const char*, int);
 }
 extern "C" {
 u8* fn_80077064(const char*);
 }
 extern "C" {
+/* the data that a loaded file has under a name */
 u32 fn_80109A2C(u8**);
-}
-extern "C" {
-extern char lbl_803651B0[];
-}
-extern "C" {
-#undef S
-#define S(a) (lbl_803651B0 + ((a) - 0x803651B0))
 }
 extern "C" {
 static inline u16 Cnt(u8* t) {
@@ -3053,36 +1840,36 @@ extern "C" {
 }
 extern "C" {
 void fn_800A8660() {
-    (fn_80075FB4)(S(0x803651F5), 0x80);
-    lbl_804CB650 = (fn_80077064)(S(0x80365204));
-    lbl_804CB654 = (fn_80077064)(S(0x8036520E));
-    lbl_804CB658 = (fn_80077064)(S(0x8036521C));
-    lbl_804CB65C = (fn_80077064)(S(0x8036522C));
-    lbl_804CB660 = (fn_80077064)(S(0x80365239));
-    lbl_804CB664 = (fn_80077064)(S(0x80365246));
-    lbl_804CB668 = (fn_80077064)(S(0x80365254));
-    lbl_804CB66C = (fn_80077064)(S(0x80365261));
-    lbl_804CB670 = (fn_80077064)(S(0x8036526A));
-    lbl_804CB674 = (fn_80077064)(S(0x80365275));
-    lbl_804CB678 = (fn_80077064)(S(0x80365281));
-    lbl_804CB67C = (fn_80077064)(S(0x80365291));
-    lbl_804CB680 = (fn_80077064)(S(0x8036529D));
-    lbl_804CB684 = (fn_80077064)(S(0x803652AA));
-    lbl_804CB688 = (fn_80077064)(S(0x803652B8));
-    lbl_804CB68C = (fn_80077064)(S(0x803652C7));
-    lbl_804CB690 = (fn_80077064)(S(0x803652D4));
-    lbl_804CB694 = (fn_80077064)(S(0x803652E1));
-    lbl_804CB698 = (fn_80077064)(S(0x803652EC));
-    lbl_804CB69C = (fn_80077064)(S(0x803652F7));
-    u8* tex = Dat((fn_80077064)(S(0x80365302)));
+    (fn_80075FB4)("FE10Battle.cms", 0x80);
+    lbl_804CB650 = (fn_80077064)("FE10BUnit");
+    lbl_804CB654 = (fn_80077064)("FE10BAnimData");
+    lbl_804CB658 = (fn_80077064)("FE10BFootEffect");
+    lbl_804CB65C = (fn_80077064)("FE10BSFXList");
+    lbl_804CB660 = (fn_80077064)("FE10BSFXData");
+    lbl_804CB664 = (fn_80077064)("FE10BMapModel");
+    lbl_804CB668 = (fn_80077064)("FE10BMapData");
+    lbl_804CB66C = (fn_80077064)("FE10BSky");
+    lbl_804CB670 = (fn_80077064)("FE10BSkill");
+    lbl_804CB674 = (fn_80077064)("FE10BWeapon");
+    lbl_804CB678 = (fn_80077064)("FE10BWeaponType");
+    lbl_804CB67C = (fn_80077064)("FE10BMotion");
+    lbl_804CB680 = (fn_80077064)("FE10BCamFile");
+    lbl_804CB684 = (fn_80077064)("FE10BCamGroup");
+    lbl_804CB688 = (fn_80077064)("FE10BCamEffect");
+    lbl_804CB68C = (fn_80077064)("FE10BCamList");
+    lbl_804CB690 = (fn_80077064)("FE10BCamType");
+    lbl_804CB694 = (fn_80077064)("FE10BFlags");
+    lbl_804CB698 = (fn_80077064)("FE10BParam");
+    lbl_804CB69C = (fn_80077064)("FE10BSetup");
+    u8* tex = Dat((fn_80077064)("FE10BTex"));
     int n = Cnt(lbl_804CB650);
     UnitT* u = (UnitT*)Dat(lbl_804CB650);
     for (int i = 0; i < n; i++, u++) {
         u->tex = tex;
         tex += u->n * 8;
     }
-    u8* idx = (fn_80077064)(S(0x8036530B));
-    u8* rate = (fn_80077064)(S(0x8036531D));
+    u8* idx = (fn_80077064)("FE10BCamFileIndex");
+    u8* rate = (fn_80077064)("FE10BCamFileRate");
     n = Cnt(lbl_804CB684);
     GroupT* g = (GroupT*)Dat(lbl_804CB684);
     for (int i = 0; i < n; i++, g++) {
@@ -3092,7 +1879,7 @@ void fn_800A8660() {
         rate += g->n;
     }
     int cnt = Cnt(lbl_804CB67C);
-    u8* q = (fn_80077064)(S(0x8036532E));
+    u8* q = (fn_80077064)("FE10BCamGroupIndex");
     n = Cnt(lbl_804CB68C);
     ListT* l = (ListT*)Dat(lbl_804CB68C);
     for (int i = 0; i < n; i++, l++) {
@@ -3104,12 +1891,11 @@ void fn_800A8660() {
 }
 }
 #pragma pop
-} /* namespace tu_f10 */
+} /* namespace tu_f8 */
 
 /* ---- fn_800A8B70 from src/game/rG_800A3D88/fn_800A7528.cpp */
 namespace tu_f0 {
 #pragma push
-#undef S
 #undef TBL_COUNT
 #define TBL_COUNT(n, tbl) { u8* r_ = tbl; n = (u16)(fn_80109A2C)(&r_); (fn_80109A2C)(&r_); }
 #undef TBL_DATA
@@ -3124,7 +1910,7 @@ extern void fn_800763E0(const char*);
 }
 extern "C" {
 void fn_800A8B70() {
-    (fn_800763E0)(lbl_803651B0 + 0x45);
+    (fn_800763E0)("FE10Battle.cms");
 }
 }
 #pragma pop

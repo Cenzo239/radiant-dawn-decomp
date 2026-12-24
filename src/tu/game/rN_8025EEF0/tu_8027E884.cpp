@@ -15,6 +15,7 @@
 #pragma force_active off
 #include "game/rN_8025EEF0/prim2d.h"
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/war_record.h"
 #pragma force_active on
 
 /* ---- fn_8027E884 from src/game/rN_8025EEF0/fn_8027E884.cpp */
@@ -359,6 +360,10 @@ static inline void rows(Rows*& p, int& off) {
     }
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_8027ECA4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 400.0f; tu_f = 0.0f; tu_f = 440.0f; tu_f = 56.0f; tu_f = 168.0f; tu_f = 6.0f; tu_f = 10.0f; tu_f = 19.0f; tu_f = 283.0f; tu_f = 37.0f; tu_f = 48.0f; tu_f = 13.0f; tu_f = 407.0f; tu_f = 40.0f; tu_f = 350.0f; tu_d = tu_u; } }
+#pragma pop
 extern "C" {
 void fn_8027ECA4(Rows* a) {
     Rows* p = self(a);
@@ -507,92 +512,6 @@ extern "C" {
 }
 #pragma use_lmw_stmw on
 extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
-extern "C" {
 extern char lbl_804CAB10[8];
 }
 extern "C" {
@@ -694,25 +613,10 @@ extern "C" {
 /* Text-run list setup: merges runs of equal attribute into a vector of 8-byte items */
 }
 extern "C" {
-extern char __files[];
-}
-extern "C" {
-extern char lbl_80392A48[];
-}
-extern "C" {
 extern const char* lbl_803929B0[][2];
 }
 extern "C" {
 extern u8 lbl_803CAB38[];
-}
-extern "C" {
-int fn_80290B48(void*, const char*, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
-}
-extern "C" {
-void* fn_80079150(u32);
 }
 extern "C" {
 void fn_80079210(void*);
@@ -823,11 +727,7 @@ static inline void push_back(PVec* v, T const& x) {
         if (cc > 0x1FFFFFFF) {
             lengthError();
         }
-        mem = (T*)(fn_80079150)(cc * sizeof(T));
-        if (mem == 0) {
-            (fn_80290B48)(__files + 0xa0, lbl_80392A48);
-            (fn_80291BD0)();
-        }
+        mem = (T*)warRecordAlloc(cc);
         buf.first = mem;
         buf.cap = cc;
         buf.start = v->size;
@@ -923,7 +823,7 @@ void fn_8027F368(RunObj* o) {
 namespace tu_f5 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
 }
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
@@ -949,46 +849,10 @@ extern "C" {
 extern char lbl_803738BC[];
 }
 extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
 extern const char* lbl_80392C58[][2];
 }
 extern "C" {
 extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
 }
 extern "C" {
 void fn_80283B5C(void* p);
@@ -1016,39 +880,6 @@ void fn_8028A3F8(u8* p);
 }
 extern "C" {
 void fn_8028A45C(u8* p);
-}
-extern "C" {
-void fn_800A8660(void);
-}
-extern "C" {
-void fn_800BEC84(void* p);
-}
-extern "C" {
-void* fn_800A75E8(int a, int b);
-}
-extern "C" {
-void fn_800B1120(void* p);
-}
-extern "C" {
-void fn_800B1628(void* p, int a);
-}
-extern "C" {
-void fn_800B5344(void* p, int a);
-}
-extern "C" {
-void fn_800B4574(void* p, int a, int b);
-}
-extern "C" {
-void fn_800B54DC(void* p, int a);
-}
-extern "C" {
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-}
-extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
-void fn_8027D948(u8* p);
 }
 extern "C" {
 void fn_8027F728(u8* p) {
@@ -1165,28 +996,7 @@ struct Item8 { int a; int b; };
 struct W2a { int w[2]; };
 struct VecI { Item8* data; int size; u32 cap; };
 extern "C" {
-extern u8 __files[];
-}
-extern "C" {
 extern char lbl_803929E8[];
-}
-extern "C" {
-extern char lbl_80392A48[];
-}
-extern "C" {
-extern char lbl_80392C90[];
-}
-extern "C" {
-extern char lbl_80392D00[];
-}
-extern "C" {
-void* fn_80079150(int n);
-}
-extern "C" {
-void fn_80290B48(void* f, const char* s, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
 }
 extern "C" {
 static inline void vecClear(VecI* v) { int n = ((u8*)v->data + v->size) - (u8*)v->data; v->size -= n; }
@@ -1203,7 +1013,7 @@ extern "C" {
 static inline void swapI(int& a, int& b) { int t = a; a = b; b = t; }
 }
 extern "C" {
-static inline void reserve(VecI* v, const char* msg) {
+static inline void reserve(VecI* v) {
     if (v->cap < 0x50) {
         /*P*/
         VecI t;
@@ -1215,11 +1025,7 @@ static inline void reserve(VecI* v, const char* msg) {
         t.data = 0;
         t.size = 0;
         t.cap = 0;
-        m = (Item8*)(fn_80079150)(0x280);
-        if (m == 0) {
-            (fn_80290B48)(__files + 0xA0, msg);
-            (fn_80291BD0)();
-        }
+        m = (Item8*)warRecordAlloc(0x50);
         t.data = m;
         t.cap = 0x50;
         e = v->data + v->size;
@@ -1249,7 +1055,7 @@ void fn_8027F84C(void* parent) {
         p->v.data = 0;
         p->v.size = 0;
         p->v.cap = 0;
-        reserve(&p->v, lbl_80392A48);
+        reserve(&p->v);
     }
     p->m38 = 0;
 }

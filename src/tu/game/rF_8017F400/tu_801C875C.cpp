@@ -26,38 +26,40 @@
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/item_ufx.h"
 #pragma force_active on
 
 /* ---- fn_801C875C from src/game/auto/801C0000/fn_801C875C.c */
 #pragma push
 #pragma cplusplus off
 u32 fn_8010B228();
-extern u8 lbl_8036E6D8[0x258];
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E6D8) */
 s32 fn_801C875C(u32 arg0) {
     u32 temp_r3;
 
-    if (arg0 == fn_8010B228(lbl_8036E6D8)) {
+    if (arg0 == fn_8010B228("IID_LIVE")) {
         return 5;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 9)) {
+    if (arg0 == fn_8010B228("IID_RELIVE")) {
         return 0xF;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x14)) {
+    if (arg0 == fn_8010B228("IID_RECOVER")) {
         return 0x19;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x20)) {
+    if (arg0 == fn_8010B228("IID_REBLOW")) {
         return 0x14;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x2B)) {
+    if (arg0 == fn_8010B228("IID_RESERVE")) {
         return 0x1E;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x37)) {
+    if (arg0 == fn_8010B228("IID_GODDESSROD")) {
         return 0x1E;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x46)) {
+    if (arg0 == fn_8010B228("IID_REWARP")) {
         return 0x14;
     }
-    temp_r3 = fn_8010B228(lbl_8036E6D8 + 0x51);
+    temp_r3 = fn_8010B228("IID_MATRONA");
     return ((s32) ~((arg0 - temp_r3) | (temp_r3 - arg0)) >> 0x1F) & 0x14;
 }
 #pragma pop
@@ -66,45 +68,52 @@ s32 fn_801C875C(u32 arg0) {
 /* ---- fn_801C8858 from src/game/auto/801C0000/fn_801C8858.c */
 #pragma push
 #pragma cplusplus off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E6D8) */
+/* Scaffolding, not game code: the strings of fn_801C875C, which come first in the pool. */
+#pragma push
+#pragma force_active off
+/* StringPool_801C8858: pool-order helper, not needed in the TU */
+#pragma pop
 s32 fn_801C8858(
 u32 arg0
 ) {
     u32 temp_r3;
 
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x5D)) {
+    if (arg0 == fn_8010B228("IID_HERB")) {
         return 0xA;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x66)) {
+    if (arg0 == fn_8010B228("IID_VULNERARY")) {
         return 0x14;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x74)) {
+    if (arg0 == fn_8010B228("IID_CONCOCTION")) {
         return 0x28;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x83)) {
+    if (arg0 == fn_8010B228("IID_ELIXIR")) {
         return 0x78;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8)) {
+    if (arg0 == fn_8010B228("IID_LIVE")) {
         return 0xA;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 9)) {
+    if (arg0 == fn_8010B228("IID_RELIVE")) {
         return 0x14;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x14)) {
+    if (arg0 == fn_8010B228("IID_RECOVER")) {
         return 0x78;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x20)) {
+    if (arg0 == fn_8010B228("IID_REBLOW")) {
         return 0xA;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x2B)) {
+    if (arg0 == fn_8010B228("IID_RESERVE")) {
         return 0xA;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x37)) {
+    if (arg0 == fn_8010B228("IID_GODDESSROD")) {
         return 0x78;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x51)) {
+    if (arg0 == fn_8010B228("IID_MATRONA")) {
         return 0x78;
     }
-    temp_r3 = fn_8010B228(lbl_8036E6D8 + 0x8E);
+    temp_r3 = fn_8010B228("IID_OLIVI");
     return ((s32) ~((arg0 - temp_r3) | (temp_r3 - arg0)) >> 0x1F) & 0xF;
 }
 #pragma pop
@@ -131,86 +140,92 @@ M2C_UNK fn_800E79B8();
 M2C_UNK fn_800E7A00();
 M2C_UNK fn_800E7A48();
 M2C_UNK fn_800E7A90();
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E6D8) */
+#pragma push
+#pragma force_active off
+/* StringPool_801C89B4: pool-order helper, not needed in the TU */
+#pragma pop
 void fn_801C89B4(
 u32 arg0, s32 arg1, s32 arg2
 ) {
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x66)) {
+    if (arg0 == fn_8010B228("IID_VULNERARY")) {
         fn_800E709C(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x98)) {
+    if (arg0 == fn_8010B228("IID_DETOXDRUG")) {
         fn_800E6F7C(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xA6)) {
+    if (arg0 == fn_8010B228("IID_HOLYWATER")) {
         fn_800E700C(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x83)) {
+    if (arg0 == fn_8010B228("IID_ELIXIR")) {
         fn_800E712C(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xB4)) {
+    if (arg0 == fn_8010B228("IID_JACKLIGHT")) {
         fn_800E73B0(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8)) {
+    if (arg0 == fn_8010B228("IID_LIVE")) {
         fn_800E7670(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 9)) {
+    if (arg0 == fn_8010B228("IID_RELIVE")) {
         fn_800E76B8(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x14)) {
+    if (arg0 == fn_8010B228("IID_RECOVER")) {
         fn_800E7700(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x20)) {
+    if (arg0 == fn_8010B228("IID_REBLOW")) {
         fn_800E7748(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x2B)) {
+    if (arg0 == fn_8010B228("IID_RESERVE")) {
         fn_800E7898(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xC2)) {
+    if (arg0 == fn_8010B228("IID_REST")) {
         fn_800E78E0(arg1, arg2);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xCB)) {
+    if (arg0 == fn_8010B228("IID_SILENCE")) {
         fn_800E7928(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xD7)) {
+    if (arg0 == fn_8010B228("IID_ELSILENCE")) {
         fn_800E7970(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xE5)) {
+    if (arg0 == fn_8010B228("IID_SLEEP")) {
         fn_800E79B8(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xEF)) {
+    if (arg0 == fn_8010B228("IID_ELSLEEP")) {
         fn_800E7A00(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0xFB)) {
+    if (arg0 == fn_8010B228("IID_HAMMERNE")) {
         fn_800E7A48(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x108)) {
+    if (arg0 == fn_8010B228("IID_MSHIELD")) {
         fn_800E7A90(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x114)) {
+    if (arg0 == fn_8010B228("IID_TORCH")) {
         fn_800E73F8(arg1, 0);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x37)) {
+    if (arg0 == fn_8010B228("IID_GODDESSROD")) {
         fn_800E7898(arg1, arg2);
         return;
     }
-    if (arg0 == fn_8010B228(lbl_8036E6D8 + 0x51)) {
+    if (arg0 == fn_8010B228("IID_MATRONA")) {
         fn_800E7748(arg1, 0);
     }
 }
@@ -716,7 +731,6 @@ BOOL fn_801C936C(void* a, void* b) { (fn_8003A90C)(a, b); return (lbl_803E7320.n
 /* ---- fn_801C93A0 from src/game/rF_8017F400/fn_801C93A0.c */
 #pragma push
 #pragma cplusplus off
-/* fn_801C93A0: exact. A decompdecomp agent's draft with #pragma use_lmw_stmw on, found by a pragma sweep. */
 #pragma use_lmw_stmw on
 void fn_80126EB0(void *, s8, s8);
 void fn_80114D00(void *);
@@ -1226,237 +1240,251 @@ s32 fn_801C9E0C(s32 arg0) {
 namespace tu_f16 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E6D8) */
 extern "C" {
 /* registers the use effects of the staves ("IID_..._UFX") by name */
 extern void fn_80076D48(const char* name, void* cls);
 }
 extern "C" {
-extern char lbl_8036E6D8[];
+/* Scaffolding, not game code: the strings of fn_801C875C, fn_801C8858 and fn_801C89B4, which come first in the pool. */
 }
 extern "C" {
-extern const char lbl_8036E6C0[];
+#pragma push
 }
 extern "C" {
-/* "E_WarpSeq" */
-extern const char lbl_8036E6CC[];
+#pragma force_active off
 }
 extern "C" {
-/* "E_HamSeq" */
-
-extern void fn_8003D370(void);
+/* StringPool_801C9E98: pool-order helper, not needed in the TU */
 }
 extern "C" {
-extern void fn_8003D5D8(void);
+#pragma pop
 }
 extern "C" {
-extern void fn_8003D408(void);
+/* the functions of the staves, declared as the records call them: some take less */
+extern BOOL fn_801C8C80(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_8004AB2C(void);
+extern void fn_8003CD54(void* proc);
 }
 extern "C" {
-extern void fn_801C8C80(void);
+extern int fn_801C8CB4(void* proc);
 }
 extern "C" {
-extern void fn_8003CD54(void);
+extern int fn_801C8D70(void* proc);
 }
 extern "C" {
-extern void fn_801C8CB4(void);
+extern BOOL fn_801C8E9C(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C8D70(void);
+extern void fn_8003CFD4(void* proc);
 }
 extern "C" {
-extern void fn_801C8E9C(void);
+extern int fn_801C8F10(void* proc);
 }
 extern "C" {
-extern void fn_8003CFD4(void);
+extern BOOL fn_801C9484(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C8F10(void);
+extern void fn_8003D09C(void* proc);
 }
 extern "C" {
-extern void fn_801C9484(void);
+extern int fn_801C92D0(void* proc);
 }
 extern "C" {
-extern void fn_8003D09C(void);
+extern BOOL fn_801C8FB4(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C92D0(void);
+extern void fn_8003D154(void* proc);
 }
 extern "C" {
-extern void fn_801C8FB4(void);
+extern int fn_801C8FE8(void* proc);
 }
 extern "C" {
-extern void fn_8003D154(void);
+extern int fn_801C90E0(void* proc);
 }
 extern "C" {
-extern void fn_801C8FE8(void);
+extern int fn_801C91D8(void* proc);
 }
 extern "C" {
-extern void fn_801C90E0(void);
+extern void fn_801C94B8(void* proc);
 }
 extern "C" {
-extern void fn_801C91D8(void);
+extern int fn_801C94C8(void* proc);
 }
 extern "C" {
-extern void fn_801C94B8(void);
+extern BOOL fn_801C957C(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C94C8(void);
+extern void fn_801C9718(void* proc);
 }
 extern "C" {
-extern void fn_801C957C(void);
+extern int fn_801C971C(void* proc);
 }
 extern "C" {
-extern void fn_801C9718(void);
+extern BOOL fn_801C936C(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C971C(void);
+extern void fn_8003D3B0(void* proc);
 }
 extern "C" {
-extern void fn_801C936C(void);
+extern int fn_801C93A0(void* proc);
 }
 extern "C" {
-extern void fn_8003D3B0(void);
+extern BOOL fn_801C9B18(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C93A0(void);
+extern void fn_801C9B80(void* proc);
 }
 extern "C" {
-extern void fn_801C9B18(void);
+extern int fn_801C9BC8(void* proc);
 }
 extern "C" {
-extern void fn_801C9B80(void);
+extern int fn_801C9C50(void* proc);
 }
 extern "C" {
-extern void fn_801C9BC8(void);
+extern BOOL fn_801C9CCC(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C9C50(void);
+extern void fn_801C9D00(void* proc);
 }
 extern "C" {
-extern void fn_801C9CCC(void);
+extern int fn_801C9D10(void* proc);
 }
 extern "C" {
-extern void fn_801C9D00(void);
+extern BOOL fn_801C9DCC(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C9D10(void);
+extern int fn_801C9E0C(void* proc);
 }
 extern "C" {
-extern void fn_801C9DCC(void);
+extern BOOL fn_801C97D0(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C9E0C(void);
+extern int fn_801C9980(void* proc);
 }
 extern "C" {
-extern void fn_801C97D0(void);
+extern BOOL fn_801C9A0C(u8* unit, u8* item);
 }
 extern "C" {
-extern void fn_801C9980(void);
+extern void fn_8003CE54(void* proc);
 }
 extern "C" {
-extern void fn_801C9A0C(void);
+extern int fn_801C9A40(void* proc);
 }
 extern "C" {
-extern void fn_8003CE54(void);
+/* Process scripts of the target choice of Warp (started by fn_801C94B8) and Hammerne (fn_801C9D00): two choices, the
+ * second only if the first was not cancelled. Commands: 0x2003 name, 0x200F call, 0x100A wait, 0x1201 goto if the choice
+ * was cancelled, 0x1001 label (99: the end), 0 end. */
+extern void fn_8003D370(void* proc);
 }
 extern "C" {
-extern void fn_801C9A40(void);
+extern void fn_8003D5D8(void* proc);
 }
 extern "C" {
-/* one use effect: whether the unit can use the item, the target choice, the effect itself */
-typedef struct ItemUfx {
-    void* usable; /* 0x00 */
-    u8 x4;
-    u8 x5;
-    void* select; /* 0x08 */
-    void* apply;  /* 0x0C */
-    void* x10;
-} ItemUfx;
+extern void fn_8003D408(void* proc);
 }
 extern "C" {
-/* process scripts of the target choice of Warp (fn_801C94B8) and Hammerne (fn_801C9D00) */
+extern void fn_8004AB2C(void* proc);
+}
+extern "C" {
+#pragma pool_strings off /* the names are objects of their own, in front of the functions' pool */
+}
+extern "C" {
 void* lbl_8038AB70[11] = {
-    (void*)0x2003, (void*)lbl_8036E6C0, (void*)0x200F, (void*)fn_8003D370, (void*)0x100A,
-    (void*)0x631201, (void*)0x200F, (void*)fn_8003D5D8, (void*)0x100A, (void*)0x631001, 0,
+    (void*)0x2003, (void*)"E_WarpSeq",
+    (void*)0x200F, (void*)fn_8003D370,
+    (void*)0x100A,
+    (void*)0x631201,
+    (void*)0x200F, (void*)fn_8003D5D8,
+    (void*)0x100A,
+    (void*)0x631001,
+    0,
 };
 }
 extern "C" {
 void* lbl_8038AB9C[11] = {
-    (void*)0x2003, (void*)lbl_8036E6CC, (void*)0x200F, (void*)fn_8003D408, (void*)0x100A,
-    (void*)0x631201, (void*)0x200F, (void*)fn_8004AB2C, (void*)0x100A, (void*)0x631001, 0,
+    (void*)0x2003, (void*)"E_HamSeq",
+    (void*)0x200F, (void*)fn_8003D408,
+    (void*)0x100A,
+    (void*)0x631201,
+    (void*)0x200F, (void*)fn_8004AB2C,
+    (void*)0x100A,
+    (void*)0x631001,
+    0,
 };
 }
 extern "C" {
-static ItemUfx sHeal = { (void*)fn_801C8C80, 1, 0, (void*)fn_8003CD54, (void*)fn_801C8CB4, 0 };
+#pragma pool_strings on
 }
 extern "C" {
-static ItemUfx sReserve = { (void*)fn_801C8C80, 1, 0, 0, (void*)fn_801C8D70, 0 };
+static ItemUfx sHeal = { fn_801C8C80, 1, 0, fn_8003CD54, fn_801C8CB4, NULL };
 }
 extern "C" {
-static ItemUfx sRest = { (void*)fn_801C8E9C, 1, 0, (void*)fn_8003CFD4, (void*)fn_801C8F10, 0 };
+static ItemUfx sReserve = { fn_801C8C80, 1, 0, NULL, fn_801C8D70, NULL };
 }
 extern "C" {
-static ItemUfx sMShield = { (void*)fn_801C9484, 1, 0, (void*)fn_8003D09C, (void*)fn_801C92D0, 0 };
+static ItemUfx sRest = { fn_801C8E9C, 1, 0, fn_8003CFD4, fn_801C8F10, NULL };
 }
 extern "C" {
-static ItemUfx sSleep = { (void*)fn_801C8FB4, 1, 0, (void*)fn_8003D154, (void*)fn_801C8FE8, 0 };
+static ItemUfx sMShield = { fn_801C9484, 1, 0, fn_8003D09C, fn_801C92D0, NULL };
 }
 extern "C" {
-static ItemUfx sSilence = { (void*)fn_801C8FB4, 1, 0, (void*)fn_8003D154, (void*)fn_801C90E0, 0 };
+static ItemUfx sSleep = { fn_801C8FB4, 1, 0, fn_8003D154, fn_801C8FE8, NULL };
 }
 extern "C" {
-static ItemUfx sBerserk = { (void*)fn_801C8FB4, 1, 0, (void*)fn_8003D154, (void*)fn_801C91D8, 0 };
+static ItemUfx sSilence = { fn_801C8FB4, 1, 0, fn_8003D154, fn_801C90E0, NULL };
 }
 extern "C" {
-static ItemUfx sWarp = { (void*)fn_801C9484, 1, 0, (void*)fn_801C94B8, (void*)fn_801C94C8, 0 };
+static ItemUfx sBerserk = { fn_801C8FB4, 1, 0, fn_8003D154, fn_801C91D8, NULL };
 }
 extern "C" {
-static ItemUfx sRewarp = { (void*)fn_801C957C, 1, 0, (void*)fn_801C9718, (void*)fn_801C971C, 0 };
+static ItemUfx sWarp = { fn_801C9484, 1, 0, fn_801C94B8, fn_801C94C8, NULL };
 }
 extern "C" {
-static ItemUfx sRescue = { (void*)fn_801C936C, 1, 0, (void*)fn_8003D3B0, (void*)fn_801C93A0, 0 };
+static ItemUfx sRewarp = { fn_801C957C, 1, 0, fn_801C9718, fn_801C971C, NULL };
 }
 extern "C" {
-static ItemUfx sUnlock = { (void*)fn_801C9B18, 1, 0, (void*)fn_801C9B80, (void*)fn_801C9BC8, (void*)fn_801C9C50 };
+static ItemUfx sRescue = { fn_801C936C, 1, 0, fn_8003D3B0, fn_801C93A0, NULL };
 }
 extern "C" {
-static ItemUfx sHammerne = { (void*)fn_801C9CCC, 1, 0, (void*)fn_801C9D00, (void*)fn_801C9D10, 0 };
+static ItemUfx sUnlock = { fn_801C9B18, 1, 0, fn_801C9B80, fn_801C9BC8, fn_801C9C50 };
 }
 extern "C" {
-static ItemUfx sTorch = { (void*)fn_801C9DCC, 1, 0, 0, (void*)fn_801C9E0C, 0 };
+static ItemUfx sHammerne = { fn_801C9CCC, 1, 0, fn_801C9D00, fn_801C9D10, NULL };
 }
 extern "C" {
-static ItemUfx sGoddessRod = { (void*)fn_801C97D0, 1, 0, 0, (void*)fn_801C9980, 0 };
+static ItemUfx sTorch = { fn_801C9DCC, 1, 0, NULL, fn_801C9E0C, NULL };
 }
 extern "C" {
-static ItemUfx sMatrona = { (void*)fn_801C9A0C, 1, 0, (void*)fn_8003CE54, (void*)fn_801C9A40, 0 };
+static ItemUfx sGoddessRod = { fn_801C97D0, 1, 0, NULL, fn_801C9980, NULL };
+}
+extern "C" {
+static ItemUfx sMatrona = { fn_801C9A0C, 1, 0, fn_8003CE54, fn_801C9A40, NULL };
 }
 extern "C" {
 void fn_801C9E98(void) {
-    const char* s = lbl_8036E6D8;
-    (fn_80076D48)(s + 0x11E, &sHeal);        /* IID_LIVE */
-    (fn_80076D48)(s + 0x12B, &sHeal);        /* IID_REBLOW */
-    (fn_80076D48)(s + 0x13A, &sHeal);        /* IID_RELIVE */
-    (fn_80076D48)(s + 0x149, &sHeal);        /* IID_RECOVER */
-    (fn_80076D48)(s + 0x159, &sReserve);
-    (fn_80076D48)(s + 0x169, &sRest);
-    (fn_80076D48)(s + 0x176, &sMShield);
-    (fn_80076D48)(s + 0x186, &sSleep);
-    (fn_80076D48)(s + 0x194, &sSleep);       /* IID_ELSLEEP */
-    (fn_80076D48)(s + 0x1A4, &sSilence);
-    (fn_80076D48)(s + 0x1B4, &sSilence);     /* IID_ELSILENCE */
-    (fn_80076D48)(s + 0x1C6, &sBerserk);
-    (fn_80076D48)(s + 0x1D6, &sWarp);
-    (fn_80076D48)(s + 0x1E3, &sRewarp);
-    (fn_80076D48)(s + 0x1F2, &sRescue);
-    (fn_80076D48)(s + 0x201, &sUnlock);
-    (fn_80076D48)(s + 0x210, &sHammerne);
-    (fn_80076D48)(s + 0x221, &sTorch);
-    (fn_80076D48)(s + 0x22F, &sGoddessRod);
-    (fn_80076D48)(s + 0x242, &sMatrona);
+    (fn_80076D48)("IID_LIVE_UFX", &sHeal);
+    (fn_80076D48)("IID_REBLOW_UFX", &sHeal);
+    (fn_80076D48)("IID_RELIVE_UFX", &sHeal);
+    (fn_80076D48)("IID_RECOVER_UFX", &sHeal);
+    (fn_80076D48)("IID_RESERVE_UFX", &sReserve);
+    (fn_80076D48)("IID_REST_UFX", &sRest);
+    (fn_80076D48)("IID_MSHIELD_UFX", &sMShield);
+    (fn_80076D48)("IID_SLEEP_UFX", &sSleep);
+    (fn_80076D48)("IID_ELSLEEP_UFX", &sSleep);
+    (fn_80076D48)("IID_SILENCE_UFX", &sSilence);
+    (fn_80076D48)("IID_ELSILENCE_UFX", &sSilence);
+    (fn_80076D48)("IID_BERSERK_UFX", &sBerserk);
+    (fn_80076D48)("IID_WARP_UFX", &sWarp);
+    (fn_80076D48)("IID_REWARP_UFX", &sRewarp);
+    (fn_80076D48)("IID_RESCUE_UFX", &sRescue);
+    (fn_80076D48)("IID_UNLOCK_UFX", &sUnlock);
+    (fn_80076D48)("IID_HAMMERNE_UFX", &sHammerne);
+    (fn_80076D48)("IID_TORCH_UFX", &sTorch);
+    (fn_80076D48)("IID_GODDESSROD_UFX", &sGoddessRod);
+    (fn_80076D48)("IID_MATRONA_UFX", &sMatrona);
 }
 }
 #pragma pop

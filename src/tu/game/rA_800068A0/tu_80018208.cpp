@@ -29,11 +29,13 @@
  *   src/game/rA_800068A0/fn_8001BB84.cpp
  *   src/game/rA_800068A0/fn_8001BD34.cpp
  */
+#define GShapeStrPool GShapeStrPool__tu_fn_80018208
 #pragma force_active off
 #include "game/rA_800068A0/types.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
+#include "game/rA_800068A0/u_80018208.h"
 #pragma force_active on
 
 /* ---- fn_80018208 from src/game/rA_800068A0/fn_80018208.c */
@@ -369,9 +371,6 @@ extern "C" {
 typedef struct GNd { u8 x0[8]; void* x8; u32 xC; } GNd;
 }
 extern "C" {
-extern char lbl_80360EEC[];
-}
-extern "C" {
 extern GMdl* fn_80007F3C(u32* a);
 }
 extern "C" {
@@ -450,12 +449,15 @@ extern "C" {
 extern void fn_80012268(void);
 }
 extern "C" {
-extern u32* lbl_804CB0A0;
+/* .sbss 0x804CB0A0-0x804CB0A8: what fn_80018888 is drawing; fn_80019D9C computes the matrix of it for GMaterial.c */
+u32* lbl_804CB0A0;
 }
 extern "C" {
-extern GPrim* lbl_804CB0A4;
+/* the actor */
+GPrim* lbl_804CB0A4;
 }
 extern "C" {
+/* and the primitive of its model */
 static inline void FastCast(void) {
     asm {
         li r3, 4
@@ -535,7 +537,7 @@ void fn_80018888(u32* a, int k) {
         p = md->x44;
         break;
     default:
-        (fn_8001E008)(lbl_80360EEC, 0x1E5, lbl_80360EEC + 9);
+        (fn_8001E008)("GShape.c", 0x1E5, STR_BAD_GROUP);
         break;
     }
     {
@@ -706,13 +708,13 @@ extern "C" {
 typedef struct GMd { u8 x0[8]; int count; } GMd;
 }
 extern "C" {
-extern char lbl_80360EEC[];
-}
-extern "C" {
 extern Vec lbl_80360E30;
 }
 extern "C" {
-extern s16 lbl_803788A8[];
+/* .data 0x803788A8-0x803788C0: ids of the ten position matrices of the GX, in the order in which the bones of a
+ * primitive (here) or the nodes of a list of primitives (fn_80019504) take them. An id is the first of the three rows
+ * of its matrix. */
+s16 lbl_803788A8[10] = {0, 3, 6, 9, 12, 15, 18, 21, 24, 27};
 }
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
@@ -830,13 +832,13 @@ void fn_80018F74(u32* a, GPrim* p, GMd* md, const Mtx view, const Mtx* bones) {
     n = pal[1];
     pal += 2;
     if (tag != 0x10) {
-        (fn_8001E008)(lbl_80360EEC, 0x393, lbl_80360EEC + 0x3F);
+        (fn_8001E008)("GShape.c", 0x393, STR_STITCH_FORMAT);
     }
     if (n > 10) {
-        (fn_8001E008)(lbl_80360EEC, 0x394, lbl_80360EEC + 0x5F);
+        (fn_8001E008)("GShape.c", 0x394, STR_STITCH_USED);
     }
     if (md->count >= 0x100) {
-        (fn_8001E008)(lbl_80360EEC, 0x395, lbl_80360EEC + 0x85);
+        (fn_8001E008)("GShape.c", 0x395, STR_STITCH_BONES);
     }
     id = lbl_803788A8;
     for (i = 0; i < n; id++, i++) {
@@ -955,9 +957,6 @@ typedef struct GPrim { u8 x0[4]; struct GPrim* next; u16 x8; s16 x0A; s16 node; 
 }
 extern "C" {
 typedef struct GMd { u8 x0[8]; int count; } GMd;
-}
-extern "C" {
-extern char lbl_80360EEC[];
 }
 extern "C" {
 extern Vec lbl_80360E30;
@@ -1339,13 +1338,7 @@ extern "C" {
 typedef struct GMd { u8 x0[8]; int count; } GMd;
 }
 extern "C" {
-extern char lbl_80360EEC[];
-}
-extern "C" {
 extern Vec lbl_80360E30;
-}
-extern "C" {
-extern s16 lbl_803788A8[];
 }
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
@@ -2428,9 +2421,6 @@ extern "C" {
 typedef struct GMd { u8 x0[8]; int count; } GMd;
 }
 extern "C" {
-extern char lbl_80360EEC[];
-}
-extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
 }
 extern "C" {
@@ -2869,9 +2859,6 @@ typedef struct GPrim { u8 x0[0x10]; u32 x10; u8 x14[0x1C - 0x14]; u8* pal; } GPr
 }
 extern "C" {
 typedef struct GMd { u8 x0[8]; int count; } GMd;
-}
-extern "C" {
-extern char lbl_80360EEC[];
 }
 extern "C" {
 extern void fn_8001E008(const char* file, int line, const char* msg);
@@ -3314,7 +3301,7 @@ void fn_8001BD34(f32 ang, GNd* nd, const void* mtx, Vec* ipos, f32* isz, u8* ial
     sign = 1.0f;
     cnt = (fn_8001BB84)(ipos, isz, ial, pos, size, alpha, icnt, mode);
     if (cnt >= 0x81) {
-        (fn_8001E008)(lbl_80360EEC, 0x827, lbl_80360EEC + 0xAC);
+        (fn_8001E008)("GShape.c", 0x827, STR_LASER_OVER);
     }
     base = pos;
     ps = size;

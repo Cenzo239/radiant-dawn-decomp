@@ -30,9 +30,6 @@ extern "C" {
 void fn_80237B78(void*);
 }
 extern "C" {
-extern int lbl_804CBF70;
-}
-extern "C" {
 int fn_802F6C90(void*, void*, int, int, int);
 }
 extern "C" {
@@ -76,7 +73,6 @@ void fn_80237B20(void) {
 #pragma push
 #pragma cplusplus off
 M2C_UNK fn_8031FF98();
-extern s32 lbl_804CBF70;
 void fn_80237B3C(void) {
     if ((s32) lbl_804CBF70 != 0) {
         fn_8031FF98(lbl_80420A98);

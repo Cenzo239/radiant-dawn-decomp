@@ -480,19 +480,10 @@ extern "C" {
 extern u8 lbl_803CA870[0x130];
 }
 extern "C" {
-extern char lbl_80371CCC[];
-}
-extern "C" {
 struct Sc2 { u8 p[0x40]; u8 a40; u8 p41[3]; int a44; void* a48; void* a4c; void* a50; void* a54; struct { u8 p[0x40]; void* a40; f32 a44; int a48; }* a58; };
 }
 extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
-}
-extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80220DA4(Sc2* s);
 }
 extern "C" {
 void fn_80220E5C(Sc2* s);

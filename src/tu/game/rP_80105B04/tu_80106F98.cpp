@@ -14,6 +14,11 @@
 /* ---- fn_80106F98 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+extern "C" {
+/* The names of the two tables are one read-only object (lbl_80367F28). */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 /* Biorhythm. "BioParam" holds the band limits, "BioData" one row per
    curve {amp, scale, freq, base}. Unit +0x378 curve id, +0x37A phase, +0x37C time. */
 struct BioRow { f32 a, b, c, d; };
@@ -41,9 +46,6 @@ static inline f32 BioSign2(f32 m) {
     return s;
 }
 extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
 void* fn_80077064(const char* name);
 }
 extern "C" {
@@ -60,7 +62,7 @@ f32 fn_80127868(BioUnit* u);
 }
 extern "C" {
 void fn_80106F98(f32* out, f32 k) {
-    BioParam* p = (BioParam*)(fn_80077064)(lbl_80367F28);
+    BioParam* p = (BioParam*)(fn_80077064)("BioParam");
     out[0] = p[0].v * k;
     out[1] = p[1].v * k;
     out[2] = p[2].v * k;
@@ -74,12 +76,14 @@ void fn_80106F98(f32* out, f32 k) {
 /* ---- fn_8010701C from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 void fn_8010701C(BioUnit* u, f32* a, f32* b, f32* c, f32* d) {
     s8 curve = u->curve;
     BioRow* r;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     *a = r[(u8)curve].a;
     *b = r[(u8)curve].b;
     *c = r[(u8)curve].c;
@@ -92,6 +96,8 @@ void fn_8010701C(BioUnit* u, f32* a, f32* b, f32* c, f32* d) {
 /* ---- fn_801070A4 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 f32 fn_801070A4(BioUnit* u) {
     s16 t = u->time;
@@ -100,7 +106,7 @@ f32 fn_801070A4(BioUnit* u) {
     f32 d, b, c, a, s, p, q;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -118,6 +124,8 @@ f32 fn_801070A4(BioUnit* u) {
 /* ---- fn_801071C4 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 f32 fn_801071C4(BioUnit* u, int t) {
     s8 curve = u->curve;
@@ -125,7 +133,7 @@ f32 fn_801071C4(BioUnit* u, int t) {
     f32 a, b, d, c, p, q;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -143,6 +151,8 @@ f32 fn_801071C4(BioUnit* u, int t) {
 /* ---- fn_801072E4 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 f32 fn_801072E4(BioUnit* u) {
     s8 curve = u->curve;
@@ -150,7 +160,7 @@ f32 fn_801072E4(BioUnit* u) {
     f32 a, b, c, p, s;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -170,6 +180,8 @@ f32 fn_801072E4(BioUnit* u) {
 /* ---- fn_80107444 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 f32 fn_80107444(BioUnit* u) {
     s8 curve = u->curve;
@@ -177,7 +189,7 @@ f32 fn_80107444(BioUnit* u) {
     f32 a, b, c, p, s;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -197,6 +209,8 @@ f32 fn_80107444(BioUnit* u) {
 /* ---- fn_801075A4 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 static inline int BioBand(f32 x) {
     f32 t[5];
@@ -220,7 +234,7 @@ f32 fn_801075A4(BioUnit* u, s8 id) {
     BioRow* r;
     f32 a, b, v;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)(fn_80077064)(lbl_80367F28 + 9);
+    r = (BioRow*)(fn_80077064)("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     switch (id) {
@@ -244,6 +258,8 @@ f32 fn_801075A4(BioUnit* u, s8 id) {
 /* ---- fn_801076D0 from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 int fn_801076D0(BioUnit* u) {
     return BioBand((fn_80127868)(u));
@@ -255,6 +271,8 @@ int fn_801076D0(BioUnit* u) {
 /* ---- fn_8010779C from src/game/rP_80105B04/fn_80106F98.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 int fn_8010779C(BioUnit* u, f32 x) {
     return BioBand(x);
@@ -266,22 +284,18 @@ int fn_8010779C(BioUnit* u, f32 x) {
 /* ---- fn_80107864 from src/game/rP_80105B04/fn_80107864.cpp */
 namespace tu_f1 {
 #pragma push
+extern "C" {
+/* "BioParam" is in the string pool of the file, with the "BioData" of fn_80106F98.cpp. */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
 struct BioParam { f32 v; u8 b[8]; };
 struct Out7 { s8 v[7]; };
-extern "C" {
-extern char lbl_80367F28[];
-}
-extern "C" {
-extern char lbl_80367F40[];
-}
 extern "C" {
 extern void* lbl_804CA6CC;
 }
 extern "C" {
 extern void* lbl_804CA6D0;
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
 }
 extern "C" {
 void* fn_80077064(const char* name);
@@ -290,35 +304,8 @@ extern "C" {
 int fn_8011B77C(void* skills, void* id);
 }
 extern "C" {
-void fn_8007E154();
-}
-extern "C" {
-void fn_8007E174(int a, int b);
-}
-extern "C" {
-void fn_8007E164();
-}
-extern "C" {
-void fn_800CB278(s16 x, s16 y, u8 c, const char* fmt, ...);
-}
-extern "C" {
-int fn_80290DDC(char* buf, const char* fmt, ...);
-}
-extern "C" {
-int fn_800CA3DC(const char* s, int n, f32 k);
-}
-extern "C" {
-int fn_800626E0(void* game);
-}
-extern "C" {
-int fn_80111094(Slot* s);
-}
-extern "C" {
-char* strcpy(char* a, const char* b);
-}
-extern "C" {
 static inline void Tab(f32* out, f32 k) {
-    BioParam* p = (BioParam*)(fn_80077064)(lbl_80367F28);
+    BioParam* p = (BioParam*)(fn_80077064)("BioParam");
     out[0] = p[0].v * k;
     out[1] = p[1].v * k;
     out[2] = p[2].v * k;
@@ -337,7 +324,7 @@ void fn_80107864(Out7* o, void* u, f32 x) {
     o->v[0] = 0;
     o->v[6] = 0;
     o->v[5] = 0;
-    p = (BioParam*)(fn_80077064)(lbl_80367F28);
+    p = (BioParam*)(fn_80077064)("BioParam");
     Tab(t, 1.0f);
     if (x < t[0]) p++;
     if (x < t[1]) p++;

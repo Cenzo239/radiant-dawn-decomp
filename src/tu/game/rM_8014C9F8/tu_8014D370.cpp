@@ -11,9 +11,11 @@
  *   src/game/rM_8014C9F8/fn_8014EABC.cpp
  *   src/game/rM_8014C9F8/fn_8014EAC4.cpp
  */
+#define SnowStringPool SnowStringPool__tu_fn_8014D370
 #pragma force_active off
 #include "game/rM_8014C9F8/u_8014D370.h"
 #include "game/rM_8014C9F8/types.h"
+#include "game/rM_8014C9F8/u_8014EE28.h"
 #pragma force_active on
 
 /* ---- fn_8014D370 from src/game/rM_8014C9F8/fn_8014D370.cpp */
@@ -22,9 +24,8 @@ namespace tu_f0 {
 extern "C" {
 /* Snow particles: three flakes per process, 8014D370..8014DC50. */
 }
-extern "C" {
-extern char lbl_80369C30[];
-}
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
 extern void fn_8007E154(void);
 }
@@ -53,7 +54,7 @@ extern "C" {
 extern void fn_80080308(void);
 }
 extern "C" {
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*);
 }
 extern "C" {
 extern void fn_80006A2C(void*);
@@ -121,8 +122,10 @@ void fn_8014D370(FlakeProc* p) {
 /* ---- fn_8014D7F0 from src/game/rM_8014C9F8/fn_8014D370.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
-void fn_8014D7F0(void) { (fn_800068A0)(&lbl_804CB888, lbl_80369C30); }
+void fn_8014D7F0(void) { (fn_800068A0)(&lbl_804CB888, "zmap/common.tpl"); }
 }
 #pragma pop
 } /* namespace tu_f0 */
@@ -130,6 +133,8 @@ void fn_8014D7F0(void) { (fn_800068A0)(&lbl_804CB888, lbl_80369C30); }
 /* ---- fn_8014D800 from src/game/rM_8014C9F8/fn_8014D370.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
 void fn_8014D800(void) { (fn_80006A2C)(&lbl_804CB888); }
 }
@@ -250,8 +255,10 @@ void fn_8014D9FC(void* parent, u8* tint) {
 /* ---- fn_8014DC08 from src/game/rM_8014C9F8/fn_8014D370.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
-void fn_8014DC08(void) { (fn_800068A0)(&lbl_804CB888, lbl_80369C30); }
+void fn_8014DC08(void) { (fn_800068A0)(&lbl_804CB888, "zmap/common.tpl"); }
 }
 #pragma pop
 } /* namespace tu_f0 */
@@ -259,6 +266,8 @@ void fn_8014DC08(void) { (fn_800068A0)(&lbl_804CB888, lbl_80369C30); }
 /* ---- fn_8014DC18 from src/game/rM_8014C9F8/fn_8014D370.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
 void fn_8014DC18(Proc* p) {
     (fn_80006A2C)(&lbl_804CB888);
@@ -726,30 +735,6 @@ namespace tu_f5 {
 extern "C" {
 /* End of the fog layer process and message-log text ring, 8014EABC..80150990. */
 }
-struct Color {
-    u8 r, g, b, a;
-};
-struct Msg {
-    char names[0x10][0x20]; /* 0x0000 */
-    char lines[0x100][0x40]; /* 0x0200 */
-    int who;        /* 0x4200 */
-    int last;       /* 0x4204 */
-    char cur[0x18]; /* 0x4208 */
-    u8 pad4220[0xC];
-    int cnt;        /* 0x422C */
-    int line;       /* 0x4230 */
-    int col;        /* 0x4234 */
-    u8 fresh;       /* 0x4238 */
-    u8 pad4239;
-    s16 h423A;      /* 0x423A */
-    s16 scroll;     /* 0x423C */
-    s8 dir;         /* 0x423E */
-    s8 speed;       /* 0x423F */
-    s16 alpha;      /* 0x4240 */
-    s16 dalpha;     /* 0x4242 */
-    void* obj;      /* 0x4244 */
-    u8 b4248;       /* 0x4248 */
-};
 extern "C" {
 class Pad5B8 {
 public:
@@ -778,12 +763,6 @@ public:
 }
 extern "C" {
 extern Msg lbl_80413F10;
-}
-extern "C" {
-extern u8 lbl_80386DB8[];
-}
-extern "C" {
-extern char lbl_804CA798[8];
 }
 extern "C" {
 extern void fn_803080DC(int, int, int, int);
@@ -870,9 +849,6 @@ extern "C" {
 extern int fn_8009283C(void*);
 }
 extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
 extern void fn_8014FF44(Msg*);
 }
 extern "C" {
@@ -880,9 +856,6 @@ extern u32 lbl_804CB700;
 }
 extern "C" {
 extern u8* lbl_804CB888;
-}
-extern "C" {
-extern char lbl_80369FE8[];
 }
 extern "C" {
 extern void fn_8007E154(void);
@@ -915,9 +888,10 @@ extern "C" {
 extern void fn_80080940(Color, Color, Color, Color);
 }
 extern "C" {
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*);
 }
 extern "C" {
+/* load a file */
 extern void fn_80006A2C(void*);
 }
 extern "C" {
@@ -950,6 +924,8 @@ extern "C" {
  * In fn_8014EAC4 the loop walks a Fog* that steps by sizeof(Layer) and reads l->l[0] (the original's
  * strength-reduced pointer starts as a copy of p, offsets 0x30..), which puts the counter's li before the copy. */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 struct Color {
     u8 r, g, b, a;
 };
@@ -967,9 +943,6 @@ struct Fog : Proc {
 };
 extern "C" {
 extern u8* lbl_804CB888;
-}
-extern "C" {
-extern char lbl_80369C30[];
 }
 extern "C" {
 extern void fn_8007E154(void);
@@ -1002,7 +975,7 @@ extern "C" {
 extern void fn_80080940(Color, Color, Color, Color);
 }
 extern "C" {
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*);
 }
 extern "C" {
 #undef WHITE
@@ -1035,6 +1008,8 @@ void fn_8014EAC4(Fog* p) {
 /* ---- fn_8014ECD4 from src/game/rM_8014C9F8/fn_8014EAC4.cpp */
 namespace tu_f6 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 extern "C" {
 void fn_8014EABC(void);
 }
@@ -1046,7 +1021,7 @@ extern "C" {
 #pragma push
 }
 extern "C" {
-#pragma readonly_strings on
+#pragma pool_strings off
 }
 extern "C" {
 void* lbl_80386D20[] = {(void*)0x2003, (void*)"E_Sand", (void*)0x1007, (void*)0x2004, (void*)fn_8014EABC,
@@ -1073,7 +1048,7 @@ void fn_8014ECD4(f32 z, void* parent) {
     p->l[1].vy = 0;
     p->l[1].a0 = 0x20;
     p->l[1].a1 = 0x60;
-    (fn_800068A0)(&lbl_804CB888, lbl_80369C30);
+    (fn_800068A0)(&lbl_804CB888, "zmap/common.tpl");
 }
 }
 #pragma pop
@@ -1082,8 +1057,10 @@ void fn_8014ECD4(f32 z, void* parent) {
 /* ---- fn_8014ED80 from src/game/rM_8014C9F8/fn_8014EAC4.cpp */
 namespace tu_f6 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 #pragma push
-#pragma readonly_strings on
+#pragma pool_strings off
 #pragma pop
 extern "C" {
 void fn_8014ED80(f32 z, void* parent) {
@@ -1103,7 +1080,7 @@ void fn_8014ED80(f32 z, void* parent) {
     p->l[1].vy = 0;
     p->l[1].a0 = 0;
     p->l[1].a1 = 0x80;
-    (fn_800068A0)(&lbl_804CB888, lbl_80369C30);
+    (fn_800068A0)(&lbl_804CB888, "zmap/common.tpl");
 }
 }
 #pragma pop

@@ -13,14 +13,12 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Base-conversation menus and small destructor helpers. */
+/* The small functions that follow the code of the sound room (0x8026FBC8..0x8026FC38) and of the epilogue
+   (0x802723C4..0x8027247C). */
 }
 #pragma use_lmw_stmw on
 extern "C" {
 void* fn_80081194(void* cls, void* parent);
-}
-extern "C" {
-void* fn_80078CCC(int size, const char* name, int a);
 }
 extern "C" {
 void fn_80078E24(void* p);
@@ -32,103 +30,7 @@ extern "C" {
 void fn_80179710(void* p, int a);
 }
 extern "C" {
-int fn_803080DC(int x, int y, int w, int h);
-}
-extern "C" {
-void fn_802525A0(int a, f32 v);
-}
-extern "C" {
-void fn_80251838(int a, const char* s, f32 v);
-}
-extern "C" {
-void* fn_80077064(const char* s);
-}
-extern "C" {
-int fn_8012CE54(int a);
-}
-extern "C" {
-int fn_8010B1D8(int a);
-}
-extern "C" {
-void fn_800A1BC8(void* a, void* b);
-}
-extern "C" {
-int fn_800A1CB8(void* a);
-}
-extern "C" {
-void* fn_80075D78(const char* s);
-}
-extern "C" {
-u8* fn_8024BC94(void);
-}
-extern "C" {
-void fn_800068A0(void* p, const char* s);
-}
-extern "C" {
-int fn_8023F880(const char* s);
-}
-extern "C" {
-void fn_8023F1A0(const char* s, int a);
-}
-extern "C" {
-void fn_80083B78(void* p);
-}
-extern "C" {
-void* fn_8024F484(void* p);
-}
-extern "C" {
-void fn_8009E554(void* a, void* b);
-}
-extern "C" {
-extern u8 lbl_80392520[];
-}
-extern "C" {
-extern char lbl_8037340C[];
-}
-extern "C" {
-extern u8* lbl_804CC040;
-}
-extern "C" {
-extern u8* lbl_804CC044;
-}
-extern "C" {
-extern char lbl_8039280C[];
-}
-extern "C" {
-extern char lbl_803927E8[];
-}
-extern "C" {
-extern char lbl_803927D4[];
-}
-extern "C" {
-extern char lbl_803927C0[];
-}
-extern "C" {
-extern char lbl_803927AC[];
-}
-extern "C" {
-extern char lbl_80392798[];
-}
-extern "C" {
-extern char lbl_80392784[];
-}
-extern "C" {
-extern char lbl_80392774[];
-}
-extern "C" {
-extern const char* lbl_80392590[];
-}
-extern "C" {
 extern u8 lbl_80392648[];
-}
-extern "C" {
-extern u8 lbl_8039282C[];
-}
-extern "C" {
-extern u8 lbl_8039281C[];
-}
-extern "C" {
-void fn_8026FB6C(void* parent);
 }
 extern "C" {
 void* fn_8026FBC8(void* p, int del) {

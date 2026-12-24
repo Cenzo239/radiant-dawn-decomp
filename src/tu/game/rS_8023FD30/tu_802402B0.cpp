@@ -8,7 +8,6 @@
  *   src/game/auto/80240000/fn_80240444.c
  *   src/game/rS_8023FD30/fn_8024044C.cpp
  *   src/game/rS_8023FD30/fn_8024076C.cpp
- *   src/game/auto/80240000/fn_80240804.c
  *   src/game/rS_8023FD30/fn_80240814.cpp
  *   src/game/rS_8023FD30/fn_80240868.cpp
  *   src/game/rS_8023FD30/fn_802409E4.cpp
@@ -18,12 +17,16 @@
  *   src/game/rS_8023FD30/fn_802414B4.cpp
  *   src/game/rS_8023FD30/fn_802414C4.cpp
  */
+#define TalkListStrPool TalkListStrPool__tu_fn_802402B0
 #pragma force_active off
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_list.h"
 #include "game/auto/m2c_prelude.h"
+#include "game/rS_8023FD30/talk_list.h" /* TalkItem, ConvItem */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/hb_widget.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rS_8023FD30/talk_list.h" /* Strip40 */
 #pragma force_active on
 
 /* ---- fn_802402B0 from src/game/rS_8023FD30/fn_802402B0.cpp */
@@ -83,9 +86,6 @@ void fn_80080C24(const char*);
 extern "C" {
 void fn_80080308(void);
 }
-extern "C" {
-extern char lbl_80372780[];
-}
 static inline void setCol(Col4 c) { (fn_80080508)(&c); }
 static inline void pos(int x, int y) { (fn_80080330)(x, y); }
 extern "C" {
@@ -106,11 +106,11 @@ void fn_802402B0(DrawW* w, void* a) {
     x = w->x; y = w->y;
     (fn_800800D4)(5); yy = y + 1;
     pos(x, yy); *(u32*)&t1 = *(u32*)&c; (fn_80080508)(&t1);
-    (fn_80080ABC)(2.0f, 1); (fn_80080A94)(0.75f); s = lbl_80372780; (fn_80080C24)((fn_800D0864)(s)); (fn_80080308)();
+    (fn_80080ABC)(2.0f, 1); (fn_80080A94)(0.75f); s = "MESS_CONVERS_CONTENT"; (fn_80080C24)((fn_800D0864)(s)); (fn_80080308)();
     (fn_800800D4)(5);
     pos(x + 0x108, yy);
     *(u32*)&t2 = *(u32*)&c; (fn_80080508)(&t2);
-    (fn_80080ABC)(2.0f, 1); (fn_80080A94)(0.75f); (fn_80080C24)((fn_800D0864)(lbl_80372780 + 0x15)); (fn_80080308)();
+    (fn_80080ABC)(2.0f, 1); (fn_80080A94)(0.75f); (fn_80080C24)((fn_800D0864)("MESS_CONVERS_IMPORTANCE")); (fn_80080308)();
 }
 }
 #pragma pop
@@ -163,36 +163,10 @@ struct String {
 #pragma force_active off
 struct FwdTag { FwdTag() {} char c; };
 #pragma pop
-#pragma push
-#pragma force_active off
 /* std::forward_iterator_tag */
 
-/* A row of the list. */
-class Item {
-public:
-    virtual ~Item();
-    virtual const char* name();
-    virtual int v10();
-    virtual int v14();
-    virtual int v18();
-    virtual int v1C();
-    virtual int v20();
-    int kind;
-    Item(int k) : kind(k) {}
-};
-#pragma pop
-#pragma push
-#pragma force_active off
-class ConvItem : public Item {
-public:
-    virtual ~ConvItem();
-    int index;
-    void* info;
-    ConvItem(int i, void* p) : Item(1), index(i), info(p) {}
-};
-#pragma pop
-/* std::list<Item*>: size, then the end node. */
-struct ListNode { ListNode* prev; ListNode* next; Item* val; };
+/* std::list<TalkItem*>: size, then the end node. */
+struct ListNode { ListNode* prev; ListNode* next; TalkItem* val; };
 struct ItemList { s32 size; ListNode* prev; ListNode* next; };
 struct ListWin {
     u8 pad00[0x56];
@@ -202,10 +176,6 @@ struct ListWin {
 };
 struct NamedThing { const char* name; };
 extern "C" {
-extern char lbl_80372780[];
-}
-extern "C" {
-/* strings: +0x2D "CONV_INFO_DATA_", +0x3D "_" */
 extern char lbl_803CAB38[];
 }
 extern "C" {
@@ -307,8 +277,8 @@ static inline ListNode* nodeAlloc(void) {
 }
 static inline ListNode* listTail(ItemList* l) { return (ListNode*)&l->prev; }
 static inline ListNode* listEnd(ItemList* l) { return listTail(l); }
-static inline void construct(Item** p, Item* const& x) { if (p != NULL) *p = x; }
-static inline void listPushBack(ItemList* l, Item* const& x) {
+static inline void construct(TalkItem** p, TalkItem* const& x) { if (p != NULL) *p = x; }
+static inline void listPushBack(ItemList* l, TalkItem* const& x) {
     ListNode* end = listEnd(l);
     ListNode* n = nodeAlloc();
     NodeGuard<ListNode*, ListNode> guard;
@@ -330,7 +300,7 @@ static inline void listPopBack(ItemList* l) {
     l->size--;
 }
 static inline const char* nameOf(NamedThing* t) { return t->name; }
-static inline Item* newItem(int i, void* info) { return new ConvItem(i, info); }
+static inline TalkItem* newItem(int i, void* info) { return new ConvItem(i, info); }
 #pragma use_lmw_stmw on
 extern "C" void fn_8024044C(ListWin* w) {
     s16 cur = w->cursor;
@@ -344,11 +314,11 @@ extern "C" void fn_8024044C(ListWin* w) {
             NamedThing* chapter = (fn_8006074C)(lbl_803CAB38);
             const char* entry = (fn_800A074C)(i);
             String s;
-            strInit(&s, lbl_80372780 + 0x2D);
+            strInit(&s, "CONV_INFO_DATA_");
             strAdd(&s, nameOf(chapter));
-            strAdd(&s, lbl_80372780 + 0x3D);
+            strAdd(&s, "_");
             strAdd(&s, entry);
-            Item* item = newItem(i, (fn_80076F54)(strData(&s)));
+            TalkItem* item = newItem(i, (fn_80076F54)(strData(&s)));
             listPushBack(&w->items, item);
             if (s.l.isLong) (fn_80079210)(s.l.data);
         }
@@ -382,63 +352,8 @@ struct ListWin {
     u8 pad5E[0x6C - 0x5E];
     u32 count;
 };
-struct Pt16 { s16 x, y; };
-class UObj {
-public:
-    virtual void v08();
-    virtual const char* v0C();
-};
-struct UProc {
-    u8 pad00[0x40];
-    const char* v40;
-    u32 v44;
-    u8 pad48[0x64 - 0x48];
-    const char* v64;
-};
-struct UWin {
-    u8 pad00[8];
-    s16 x;
-    s16 y;
-    u8 pad0C[0x24 - 0xC];
-    u8 v24;
-};
 extern "C" {
-extern char lbl_803728A8[];
-}
-extern "C" {
-extern char lbl_80390F88[];
-}
-extern "C" {
-extern char lbl_803910B8[];
-}
-extern "C" {
-u32* fn_801E2204(ListWin*, void*, Pt16*);
-}
-extern "C" {
-UProc* fn_801E5640(void*, s32, s32);
-}
-extern "C" {
-UObj* fn_80240868(UProc*);
-}
-extern "C" {
-void* fn_800D0864(const char* s);
-}
-extern "C" {
-void fn_800D0B38(s32, void*);
-}
-extern "C" {
-UWin* fn_801E041C(s32, s32);
-}
-extern "C" {
-void fn_800D5448(UWin*, void*, s32);
-}
-extern "C" {
-UProc* fn_80081194(void*, void*);
-}
-extern "C" {
-void fn_801E4094(UProc* p);
-}
-extern "C" {
+/* Puts the cursor on row i and scrolls so that it is one of the seven rows in view. */
 void fn_8024076C(ListWin* w, u32 i) {
     u32 n = w->count;
     if (i > n - 1) {
@@ -474,18 +389,20 @@ void fn_8024076C(ListWin* w, u32 i) {
 #pragma pop
 } /* namespace tu_f4 */
 
-/* ---- fn_80240804 from src/game/auto/80240000/fn_80240804.c */
+/* ---- fn_80240804 from src/game/rS_8023FD30/fn_8024076C.cpp */
+namespace tu_f4 {
 #pragma push
-#pragma cplusplus off
-extern u8 lbl_80372780[0x110];
-s8 *fn_80240804(void) {
-    return lbl_80372780 + 0x3F;
+extern "C" {
+/* Id of the text for the help window */
+const char* fn_80240804(void) {
+    return "MH_INFO_SELUNIT";
+}
 }
 #pragma pop
-#pragma cplusplus on
+} /* namespace tu_f4 */
 
 /* ---- fn_80240814 from src/game/rS_8023FD30/fn_80240814.cpp */
-namespace tu_f6 {
+namespace tu_f5 {
 #pragma push
 extern "C" {
 /* EXACT (round 23a): fn_80240814, from equiv/fn_80240814.cpp; const ListWin* parameter (load order), fields read into locals v20, top, cursor, the row offset in an int local (operand order of the add) */
@@ -569,10 +486,10 @@ u32 fn_80240814(const ListWin* wc) {
 }
 }
 #pragma pop
-} /* namespace tu_f6 */
+} /* namespace tu_f5 */
 
 /* ---- fn_80240868 from src/game/rS_8023FD30/fn_80240868.cpp */
-namespace tu_f7 {
+namespace tu_f6 {
 #pragma push
 /* List window: cursor item, list walk, row draw. */
 struct Pt16 { s16 x, y; };
@@ -622,24 +539,13 @@ void* fn_80240868(ListWin* w) {
 }
 }
 #pragma pop
-} /* namespace tu_f7 */
+} /* namespace tu_f6 */
 
 /* ---- fn_802409E4 from src/game/rS_8023FD30/fn_802409E4.cpp */
-namespace tu_f8 {
+namespace tu_f7 {
 #pragma push
 #pragma auto_inline off
 struct Col4 { u8 r, g, b, a; };
-class Item {
-public:
-    virtual void v08();
-    virtual const char* v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual int v18();
-    virtual void v1C();
-    virtual int v20();
-    int kind;
-};
 struct LW {
     void* vt;
     u8 pad04[0x12 - 4];
@@ -650,9 +556,6 @@ struct LW {
     u8 pad1A[0x38 - 0x1A];
     u32 flags;
 };
-extern "C" {
-extern char lbl_80372780[];
-}
 extern "C" {
 void fn_8007E154(void);
 }
@@ -701,11 +604,11 @@ void fn_801D8ADC(int, s16, s16, int);
 static inline void setCol(Col4 c) { (fn_80080508)(&c); }
 static inline void pos(int x, int y) { (fn_80080330)(x, y); }
 extern "C" {
-void fn_802409E4(LW* w, int x, int y, Item* it) {
+void fn_802409E4(LW* w, int x, int y, TalkItem* it) {
     (fn_8007E154)();
     (fn_8007E174)(0, (u16)(w->flags | 3));
     (fn_8007E164)();
-int d = (0x1E - (fn_800CB0FC)(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy = y + d; (fn_800CB278)(x, yy, off, (fn_800D0864)(it->v0C()));
+int d = (0x1E - (fn_800CB0FC)(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy = y + d; (fn_800CB278)(x, yy, off, (fn_800D0864)(it->name()));
     Col4 c = {0xFF, 0xBC, 0x75, 0xFF};
     switch (it->kind) {
     case 0:
@@ -713,7 +616,7 @@ int d = (0x1E - (fn_800CB0FC)(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy
         pos(x + 0x12A, yy);
         setCol(c);
         (fn_80080ABC)(2.0f, 1);
-        (fn_80080C24)((fn_800D0864)(lbl_80372780 + 0x4F));
+        (fn_80080C24)((fn_800D0864)("MESS_CONVERS_YELL"));
         (fn_80080308)();
         break;
     case 1:
@@ -723,13 +626,13 @@ int d = (0x1E - (fn_800CB0FC)(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy
         (fn_80080ABC)(2.0f, 1);
         switch (it->v18()) {
         case 1:
-            (fn_80080C24)((fn_800D0864)(lbl_80372780 + 0x61));
+            (fn_80080C24)((fn_800D0864)("MESS_CONVERS_STAR1"));
             break;
         case 2:
-            (fn_80080C24)((fn_800D0864)(lbl_80372780 + 0x74));
+            (fn_80080C24)((fn_800D0864)("MESS_CONVERS_STAR2"));
             break;
         case 3:
-            (fn_80080C24)((fn_800D0864)(lbl_80372780 + 0x87));
+            (fn_80080C24)((fn_800D0864)("MESS_CONVERS_STAR3"));
             break;
         }
         (fn_80080308)();
@@ -745,10 +648,10 @@ int d = (0x1E - (fn_800CB0FC)(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy
 }
 }
 #pragma pop
-} /* namespace tu_f8 */
+} /* namespace tu_f7 */
 
 /* ---- fn_80240C70 from src/game/auto/80240000/fn_80240C70.cpp */
-namespace tu_f9 {
+namespace tu_f8 {
 #pragma push
 #pragma use_lmw_stmw on
 class VObj {
@@ -768,17 +671,17 @@ void fn_80240C70(s8 *arg0) {
 }
 }
 #pragma pop
-} /* namespace tu_f9 */
+} /* namespace tu_f8 */
 
 /* ---- fn_80240CD8 from src/game/rS_8023FD30/fn_80240CD8.cpp */
-namespace tu_f10 {
+namespace tu_f9 {
 #pragma push
 extern "C" {
 /* fn_80240CD8 (0x3E8): draw of the talk list window (slot +0x1C of its vtable lbl_80390EF4). Clips to the window's
  * inner rectangle, eases the scroll offset back to 0 by 7.5 per frame, walks the item list to the first visible row,
  * draws 7 rows (one more while scrolling: the row above the first for a positive offset, the row below the last for a
- * negative one), updates the scroll bar and forwards the draw to every child widget (lbl_80390EE8 is the pointer to
- * member "virtual slot +0x1C").
+ * negative one), updates the scroll bar and forwards the draw to every child widget (a pointer to its virtual
+ * function at slot +0x1C, the constant lbl_80390EE8).
  * Exact, from wip/fn_80240CD8.cpp (4 instructions short). Levers:
  *  - the first row index is a copy of the loaded `top`, not the same variable: the compiler does not look through the
  *    copy, so every use of the s16 in the unrolled advance loops is sign-extended again (`extsh r4,r29`);
@@ -856,9 +759,6 @@ struct BoundFn {
     ChildFn fn;
     void* arg;
 };
-extern "C" {
-extern ChildFn lbl_80390EE8;
-}
 extern "C" {
 void fn_801E2204(ListWin*, void*, void*);
 }
@@ -960,16 +860,16 @@ extern "C" void fn_80240CD8(ListWin* w, void* ctx) {
 
     setBar(w->bar, w->count * 0x1E, 0xD2, w->top * 0x1E - off);
     BoundFn f;
-    f.fn = lbl_80390EE8;
+    f.fn = &Child::draw;
     f.arg = ctx;
     end = (ChildNode*)&w->childPrev;
     forEach(w->childNext, end, f);
 }
 #pragma pop
-} /* namespace tu_f10 */
+} /* namespace tu_f9 */
 
 /* ---- fn_802410C0 from src/game/rS_8023FD30/fn_802410C0.cpp */
-namespace tu_f11 {
+namespace tu_f10 {
 #pragma push
 /* List window update: smoothed cursor box and input. */
 struct Input { u8 pad[0x2D]; u8 a; u8 b; u8 pad2[5]; int has; struct { u8 pad[8]; void* obj; }* cur; };
@@ -1011,9 +911,6 @@ extern u32 lbl_804CB700;
 }
 extern "C" {
 extern Pad* lbl_804CB5B8;
-}
-extern "C" {
-extern char lbl_80372780[];
 }
 extern "C" {
 int fn_8028DB44(int);
@@ -1096,10 +993,10 @@ void fn_802410C0(LW* w, Input* in) {
 }
 }
 #pragma pop
-} /* namespace tu_f11 */
+} /* namespace tu_f10 */
 
 /* ---- fn_802412A8 from src/game/rS_8023FD30/fn_802410C0.cpp */
-namespace tu_f11 {
+namespace tu_f10 {
 #pragma push
 extern "C" {
 /* smin: pool-order helper, not needed in the TU */
@@ -1173,17 +1070,17 @@ void fn_802412A8(LW* w) {
             }
         }
         if (old != w->cursor) {
-            (fn_80253EE4)(lbl_80372780 + 0x9A, 0.0f);
+            (fn_80253EE4)("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     }
     (fn_801E1CC0)(w->scr, w->top * 0x1E - (int)w->scroll);
 }
 }
 #pragma pop
-} /* namespace tu_f11 */
+} /* namespace tu_f10 */
 
 /* ---- fn_802414B4 from src/game/rS_8023FD30/fn_802414B4.cpp */
-namespace tu_f12 {
+namespace tu_f11 {
 #pragma push
 extern "C" {
 void fn_8017F44C(void*, s32, u32);
@@ -1304,10 +1201,10 @@ void fn_802414B4(VCall* v) {
 }
 }
 #pragma pop
-} /* namespace tu_f12 */
+} /* namespace tu_f11 */
 
 /* ---- fn_802414C4 from src/game/rS_8023FD30/fn_802414C4.cpp */
-namespace tu_f13 {
+namespace tu_f12 {
 #pragma push
 #undef ZERO_SYS
 extern "C" {
@@ -1321,15 +1218,6 @@ extern "C" {
 }
 #pragma auto_inline off
 #pragma inline_max_size(20000)
-#pragma push
-#pragma force_active off
-/* Title strip above the list (0x40 bytes, no fields of its own). */
-class Strip40 : public HbWidget {
-public:
-    virtual void v0();
-    Strip40(s16 z) : HbWidget(0x1a, -0xf, 0x170, 0x18, z - 5, 0x10) { ((VO0N*)this)->v2C(); }
-};
-#pragma pop
 /* The talk list window. */
 class TalkList : public HbWidget {
 public:
@@ -1338,6 +1226,70 @@ public:
 };
 extern "C" {
 extern "C" void fn_801E2F40(void*, void*);
+}
+extern "C" {
+/* list */
+void fn_801E2424(void), fn_801E2924(void), fn_801E30C8(void), fn_801E31D4(void), fn_80240814(void), fn_802409E4(void);
+}
+extern "C" {
+void fn_80240C70(void), fn_80240CD8(void), fn_802410C0(void), fn_802412A8(void), fn_802414B4(void), fn_80241A00(void);
+}
+extern "C" {
+/* row */
+void fn_8024043C(void), fn_80240444(void), fn_80241B38(void), fn_80241B44(void), fn_80241B50(void), fn_80241B5C(void);
+}
+extern "C" {
+void fn_80241BA8(void);
+}
+extern "C" {
+/* strip */
+void fn_801D5884(void), fn_801D588C(void), fn_801E2DF4(void), fn_801E2DF8(void), fn_801E2DFC(void), fn_80240258(void);
+}
+extern "C" {
+void fn_802402B0(void), fn_802419AC(void), fn_80241B68(void);
+}
+extern "C" {
+void fn_802414C4(TalkList* s);
+}
+extern "C" {
+/* The class tables of this file: two zero words, then the virtual functions, with the offset of their slot */
+void* lbl_80390EF4[15] = { /* the list; fn_80241F3C builds it */
+    0, 0,
+    (void*)fn_80241A00, /* 0x08 destructor */
+    (void*)fn_801E30C8, /* 0x0C removes a child */
+    (void*)fn_801E31D4, /* 0x10 finds a child by its id */
+    (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_80240CD8, /* 0x1C draw */
+    (void*)fn_802410C0, /* 0x20 draw the cursor */
+    (void*)fn_802412A8, /* 0x24 input */
+    (void*)fn_802414B4, /* 0x28 the same as 0x24 */
+    (void*)fn_802414C4, /* 0x2C layout */
+    (void*)fn_80240814, /* 0x30 position of the cursor */
+    (void*)fn_802409E4, /* 0x34 draw a row */
+    (void*)fn_80240C70, /* 0x38 draw the frame */
+};
+}
+extern "C" {
+void* lbl_80390F30[9] = { /* ConvItem, a row; the functions read its info record */
+    0, 0,
+    (void*)fn_80241BA8, /* 0x08 destructor */
+    (void*)fn_80241B5C, /* 0x0C message id of the name */
+    (void*)fn_80241B50, (void*)fn_80241B44,
+    (void*)fn_80241B38, /* 0x18 importance, one to three stars */
+    (void*)fn_8024043C, /* 0x1C its condition holds */
+    (void*)fn_80240444, /* 0x20 it has taken place */
+};
+}
+extern "C" {
+void* lbl_80390F54[13] = { /* Strip40, the headings */
+    0, 0,
+    (void*)fn_80241B68, /* 0x08 destructor */
+    (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802402B0, /* 0x1C draw */
+    (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC,
+    (void*)fn_802419AC, /* 0x2C layout */
+    (void*)fn_80240258, /* 0x30 draw the frame */
+};
 }
 extern "C" void fn_802414C4(TalkList* s) {
     s->setI(6, 3, s->ow() - 6, s->oh() - 3);
@@ -1353,6 +1305,6 @@ extern "C" void fn_802414C4(TalkList* s) {
     (fn_801E2F40)(s, s->a50);
 }
 #pragma pop
-} /* namespace tu_f13 */
+} /* namespace tu_f12 */
 
 #pragma force_active off

@@ -156,24 +156,6 @@ extern "C" {
 void fn_8026A340(void);
 }
 extern "C" {
-extern u8 lbl_80391E80[];
-}
-extern "C" {
-extern u8 lbl_80392068[];
-}
-extern "C" {
-void* fn_8026B958(void* parent);
-}
-extern "C" {
-void fn_8026B968(void);
-}
-extern "C" {
-void fn_8026C178(void);
-}
-extern "C" {
-void* fn_8026C1B8(void* parent);
-}
-extern "C" {
 void fn_8026D01C(void** p, u8* a);
 }
 extern "C" {

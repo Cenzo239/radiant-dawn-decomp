@@ -11,74 +11,126 @@
 
 /* ---- fn_800CD204 from src/game/auto/800C0000/fn_800CD204.c */
 #pragma push
-s32 fn_8017F990();
-f64 fn_80295940();
-extern u8 lbl_80383158[0x118];
-extern f32 lbl_804CD688;
-extern f32 lbl_804CD68C;
-extern f32 lbl_804CD690;
-extern f32 lbl_804CD694;
-extern f32 lbl_804CD698;
-extern f32 lbl_804CD69C;
-extern f32 lbl_804CD6A0;
-extern f32 lbl_804CD6A4;
-extern f32 lbl_804CD6A8;
-extern f32 lbl_804CD6AC;
-extern f32 lbl_804CD6B0;
-extern f32 lbl_804CD6B4;
-extern f32 lbl_804CD6B8;
-extern f32 lbl_804CD6BC;
-extern f32 lbl_804CD6C0;
-s8 *fn_800CD204(s32 arg0) {
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f3;
-    f32 temp_f3_2;
-    f32 temp_f4;
-    f32 temp_f5;
-    s8 *temp_r31;
+/* The colours of the game's text and gauges by number (the escapes #Cnn of a string give them in hex). Five of them pulse:
+ * they are written again on every request. */
+typedef struct Rgba {
+    u8 r, g, b, a;
+} Rgba;
+s32 fn_8017F990(s32 from, s32 to);
+/* the time in ms, running from `from` to `to` again and again */
 
-    temp_r31 = lbl_80383158 + ((arg0 * 4) & 0x3FC);
-    switch (arg0) {                                 /* irregular */
+Rgba lbl_80383158[] = {
+    /* 0x00 */ {0x80, 0x80, 0x80, 0xFF}, /* grey: not available */
+    /* 0x01 */ {0xFF, 0xFF, 0xFF, 0xFF}, /* white: normal text */
+    /* 0x02 */ {0x00, 0x00, 0x00, 0xFF},
+    /* 0x03 */ {0xFF, 0x80, 0x80, 0xFF},
+    /* 0x04 */ {0x00, 0xFF, 0x00, 0xFF},
+    /* 0x05 */ {0x00, 0x00, 0xFF, 0xFF},
+    /* 0x06 */ {0xFF, 0xFF, 0x64, 0xFF},
+    /* 0x07 */ {0x00, 0xFF, 0xFF, 0xFF},
+    /* 0x08 */ {0x32, 0x1D, 0x09, 0xFF},
+    /* 0x09 */ {0xC3, 0xB9, 0x69, 0xFF},
+    /* 0x0A */ {0x04, 0xA4, 0x04, 0xFF},
+    /* 0x0B */ {0xFF, 0x80, 0x80, 0xFF},
+    /* 0x0C */ {0x00, 0x82, 0x00, 0xFF},
+    /* 0x0D */ {0xFF, 0xFF, 0x64, 0xFF},
+    /* 0x0E */ {0xFF, 0xFF, 0x64, 0xFF},
+    /* 0x0F */ {0x49, 0x38, 0x07, 0xFF},
+    /* 0x10 */ {0xFF, 0xC0, 0x10, 0xFF},
+    /* 0x11 */ {0xFF, 0x80, 0x80, 0xFF},
+    /* 0x12 */ {0xFF, 0xC0, 0x10, 0xFF},
+    /* 0x13 */ {0x04, 0xA4, 0x04, 0xFF}, /* pulses: green */
+    /* 0x14 */ {0x04, 0xA4, 0x04, 0xFF}, /* pulses: a darker green */
+    /* 0x15 */ {0x5F, 0xFF, 0xD4, 0xFF},
+    /* 0x16 */ {0x0B, 0x94, 0x6F, 0xFF},
+    /* 0x17 */ {0xFF, 0xB5, 0x91, 0xFF},
+    /* 0x18 */ {0x5B, 0xFF, 0xE2, 0xFF},
+    /* 0x19 */ {0xFF, 0xC5, 0x23, 0xFF},
+    /* 0x1A */ {0xF5, 0xC8, 0x28, 0xFF},
+    /* 0x1B */ {0x00, 0xFF, 0x00, 0xFF},
+    /* 0x1C */ {0xF0, 0x4B, 0x28, 0xFF},
+    /* 0x1D */ {0xED, 0xE4, 0xAB, 0xFF},
+    /* 0x1E */ {0x3D, 0x31, 0x18, 0xFF},
+    /* 0x1F */ {0x32, 0x1D, 0x09, 0xFF},
+    /* 0x20 */ {0xED, 0xE4, 0xAB, 0xFF},
+    /* 0x21 */ {0x7A, 0x64, 0x14, 0xFF},
+    /* 0x22 */ {0x00, 0x80, 0x00, 0xFF},
+    /* 0x23 */ {0x78, 0x26, 0x14, 0xFF},
+    /* 0x24 */ {0x46, 0x32, 0x1E, 0xFF},
+    /* 0x25 */ {0x81, 0x81, 0x81, 0xFF},
+    /* 0x26 */ {0x6D, 0xCF, 0xF6, 0xFF},
+    /* 0x27 */ {0x00, 0x82, 0x00, 0xFF}, /* pulses: as 0x13 */
+    /* 0x28 */ {0x00, 0x82, 0x00, 0xFF},
+    /* 0x29 */ {0xFF, 0xFF, 0xFF, 0xC0},
+    /* 0x2A */ {0xC0, 0xC0, 0xC0, 0xC0}, /* shadow of most texts */
+    /* 0x2B */ {0xA0, 0xA0, 0xA0, 0xA0},
+    /* 0x2C */ {0x7E, 0x6D, 0x54, 0xFF},
+    /* 0x2D */ {0xFF, 0xFB, 0xDE, 0xFF},
+    /* 0x2E */ {0x4B, 0xC7, 0x5B, 0xFF},
+    /* 0x2F */ {0x58, 0xC7, 0xDC, 0xFF},
+    /* 0x30 */ {0xD5, 0x6B, 0x5A, 0xFF},
+    /* 0x31 */ {0x32, 0x1D, 0x09, 0xFF},
+    /* 0x32 */ {0x00, 0x80, 0x00, 0xFF},
+    /* 0x33 */ {0x32, 0x1E, 0x0A, 0xFF},
+    /* 0x34 */ {0xFF, 0xBC, 0x75, 0xFF},
+    /* 0x35 */ {0xB5, 0x9C, 0x67, 0xFF},
+    /* 0x36 */ {0x72, 0xC4, 0x9B, 0xFF}, /* pulses: green to light blue */
+    /* 0x37 */ {0xD9, 0xC5, 0x93, 0xFF},
+    /* 0x38 */ {0xE2, 0xB8, 0x82, 0xFF},
+    /* 0x39 */ {0x38, 0x26, 0x16, 0xFF},
+    /* 0x3A */ {0x9E, 0xA1, 0x8C, 0xFF},
+    /* 0x3B */ {0x19, 0x1E, 0x28, 0xFF},
+    /* 0x3C */ {0x21, 0x17, 0x0D, 0xFF},
+    /* 0x3D */ {0x00, 0xAA, 0xFF, 0x80},
+    /* 0x3E */ {0xE2, 0xB8, 0x82, 0xFF},
+    /* 0x3F */ {0x3C, 0xA0, 0x88, 0xFF},
+    /* 0x40 */ {0x00, 0xFF, 0xFF, 0xFF}, /* pulses: cyan */
+    /* 0x41 */ {0x00, 0x08, 0x5D, 0xFF},
+    /* 0x42 */ {0x5A, 0x09, 0x03, 0xFF},
+    /* 0x43 */ {0x11, 0x57, 0x04, 0xFF},
+    /* 0x44 */ {0x7E, 0x6F, 0x00, 0xFF},
+};
+f64 fn_80295940(f64);
+/* sin */
+
+/* 0 to 1 and back in 1.5 s */
+static inline f32 Pulse(void) {
+    f32 t = (f32)fn_8017F990(0, 1500) / 1500.0f;
+    f32 s = fn_80295940(6.2831855f * t);
+    return 0.5f * s + 0.5f;
+}
+Rgba* fn_800CD204(s32 n) {
+    Rgba* c = &lbl_80383158[(u8)n];
+    f32 k;
+
+    switch (n) {
     case 0x27:
     case 0x13:
-        temp_f2 = (f32) fn_8017F990(0, 0x5DC);
-        temp_f3 = (lbl_804CD690 * (f32) fn_80295940(lbl_804CD68C * (temp_f2 / lbl_804CD688), temp_f2)) + lbl_804CD690;
-        temp_f1 = (lbl_804CD698 * temp_f3) + lbl_804CD694;
-        M2C_FIELD(temp_r31, s8 *, 0) = (s8) temp_f1;
-        M2C_FIELD(temp_r31, s8 *, 1) = (s8) ((lbl_804CD698 * temp_f3) + lbl_804CD69C);
-        M2C_FIELD(temp_r31, s8 *, 2) = (s8) temp_f1;
+        k = Pulse();
+        c->r = 32.0f + 52.0f * k;
+        c->g = 160.0f + 52.0f * k;
+        c->b = 32.0f + 52.0f * k;
         break;
     case 0x14:
-        temp_f2_2 = (f32) fn_8017F990(0, 0x5DC);
-        temp_f3_2 = (lbl_804CD690 * (f32) fn_80295940(lbl_804CD68C * (temp_f2_2 / lbl_804CD688), temp_f2_2)) + lbl_804CD690;
-        temp_f1_2 = (lbl_804CD6A0 * temp_f3_2) + lbl_804CD694;
-        M2C_FIELD(temp_r31, s8 *, 0) = (s8) temp_f1_2;
-        M2C_FIELD(temp_r31, s8 *, 1) = (s8) ((lbl_804CD6A0 * temp_f3_2) + lbl_804CD6A4);
-        M2C_FIELD(temp_r31, s8 *, 2) = (s8) temp_f1_2;
+        k = Pulse();
+        c->r = 32.0f + 92.0f * k;
+        c->g = 120.0f + 92.0f * k;
+        c->b = 32.0f + 92.0f * k;
         break;
     case 0x36:
-        temp_f2_3 = (f32) fn_8017F990(0, 0x5DC);
-        temp_f5 = (lbl_804CD690 * (f32) fn_80295940(lbl_804CD68C * (temp_f2_3 / lbl_804CD688), temp_f2_3)) + lbl_804CD690;
-        M2C_FIELD(temp_r31, s8 *, 0) = (s8) ((lbl_804CD6AC * temp_f5) + lbl_804CD6A8);
-        M2C_FIELD(temp_r31, s8 *, 1) = (s8) ((lbl_804CD6B4 * temp_f5) + lbl_804CD6B0);
-        M2C_FIELD(temp_r31, s8 *, 2) = (s8) ((lbl_804CD6BC * temp_f5) + lbl_804CD6B8);
+        k = Pulse();
+        c->r = 114.0f + 26.0f * k;
+        c->g = 196.0f + 44.0f * k;
+        c->b = 155.0f + 100.0f * k;
         break;
     case 0x40:
-        temp_f2_4 = (f32) fn_8017F990(0, 0x5DC);
-        temp_f4 = (lbl_804CD690 * (f32) fn_80295940(lbl_804CD68C * (temp_f2_4 / lbl_804CD688), temp_f2_4)) + lbl_804CD690;
-        temp_f2_5 = (lbl_804CD6A4 * temp_f4) + lbl_804CD6C0;
-        M2C_FIELD(temp_r31, s8 *, 0) = 0;
-        M2C_FIELD(temp_r31, s8 *, 1) = (s8) temp_f2_5;
-        M2C_FIELD(temp_r31, s8 *, 2) = (s8) ((lbl_804CD6BC * temp_f4) + lbl_804CD6B8);
+        k = Pulse();
+        c->r = 0;
+        c->g = 135.0f + 120.0f * k;
+        c->b = 155.0f + 100.0f * k;
         break;
     }
-    return temp_r31;
+    return c;
 }
 #pragma pop
 

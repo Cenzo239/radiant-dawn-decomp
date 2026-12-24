@@ -304,15 +304,36 @@ extern "C" {
 void fn_80031078(Tween* w);
 }
 extern "C" {
-/* stack of on-screen popup messages (Tween objects with a text at 0x5c) */
-extern Tween* lbl_803CA6E0[16];
+void fn_80030F28(Tween* w);
 }
 extern "C" {
-extern int lbl_804CB180;
+/* The command plates: texts that slide in at a side of the map screen. Their data is defined here because
+   fn_800300B4.c, which holds the other functions of the plates, also feeds the units before this one. */
+Tween* lbl_803CA6E0[16];
 }
 extern "C" {
-extern u8 lbl_80379448[];
+/* plates on the screen, the oldest first (fn_80031490 clears 8 of them) */
+int lbl_804CB180;
 }
+extern "C" {
+/* number of plates */
+}
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the names of the processes stand in .rodata, before the pool lbl_80361390 */
+extern "C" {
+/* Process of a plate, started by fn_800310E4. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x101B sets after how many frames the next loop ends. */
+void* lbl_80379448[] = {
+    (void*)0x2003, (void*)"E_CmdPlate",
+    (void*)0x201A, (void*)fn_80030F28, /* slides in and stays, until fn_80083B78 or the frames set by fn_80031344 */
+    (void*)0x200F, (void*)fn_80031078, /* from here back to the side */
+    (void*)0x0008101B,
+    (void*)0x201A, (void*)fn_80030F28, /* slides out */
+    0,
+};
+}
+#pragma pop
 extern "C" {
 int fn_80291188(const char* a, const char* b);
 }
@@ -667,16 +688,17 @@ namespace tu_f1 {
 #pragma use_lmw_stmw on
 #pragma use_lmw_stmw reset
 extern "C" {
-/* stack of on-screen popup messages (Tween objects with a text at 0x5c) */
+/* stack of on-screen popup messages (Tween objects with a text at 0x5c); defined in fn_80030F28.c */
 extern Tween* lbl_803CA6E0[16];
 }
 extern "C" {
 extern int lbl_804CB180;
 }
 extern "C" {
-extern u8 lbl_80379448[];
+extern void* lbl_80379448[];
 }
 extern "C" {
+/* script of their process */
 int fn_80291188(const char* a, const char* b);
 }
 extern "C" {
@@ -2873,7 +2895,7 @@ namespace tu_f13 {
     WIN_HP(p, 0, 0x34) \
     WIN_ITEMS(p, 0x34)
 extern "C" {
-/* Gradient palette process (lbl_80379470) and the on-screen notice (lbl_803794D0). */
+/* Notice frame: a rectangle with a moving colour gradient (process lbl_80379470; event command CreateNoticeFrame). */
 extern const char lbl_80361390[0x200];
 }
 #pragma push
@@ -2889,9 +2911,6 @@ struct PalProc {
     Col* tbl;
     int x38, x3c, x40, x44;
 };
-extern "C" {
-extern u8 lbl_80379470[];
-}
 extern "C" {
 Col* fn_80078D9C(int n, const char* s, int k);
 }
@@ -3263,6 +3282,38 @@ static inline void setup(PalProc* p, int a, int b, int c, int d, int m) {
 }
 }
 extern "C" {
+void fn_800355C0(PalProc* p);
+}
+extern "C" {
+void fn_80035604(PalProc* p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on /* the name stands in .rodata, before the pool lbl_80361390 */
+}
+extern "C" {
+/* Process of the frame, started by the two functions below. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x1008 ends another process of the same script. */
+void* lbl_80379470[] = {
+    (void*)0x2003, (void*)"E_NoticeFrame",
+    (void*)0x1008,
+    (void*)0x2004, (void*)fn_800355C0, /* frees the palette */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80035364, /* makes the palette */
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_80035604, /* draws the frame */
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
@@ -3285,6 +3336,10 @@ int fn_80036398(int a, int b, int c, int d) {
 /* ---- fn_80036654 from src/game/rB_8002E1C4/fn_80035364.cpp */
 namespace tu_f13 {
 #pragma push
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the name stands in .rodata, before the pool lbl_80361390 */
+#pragma pop
 #pragma use_lmw_stmw on
 extern "C" {
 int fn_80036654(int a, int b, int c, int d) {
@@ -3869,7 +3924,7 @@ namespace tu_f17 {
 #undef GD
 #pragma push
 #pragma force_active off
-/* Second gradient palette process (lbl_803794A0). */
+/* Notice frame with a step in its outline (process lbl_803794A0; event command CreateNoticeLFrame). */
 struct Col {
     u8 r, g, b, a;
     Col& operator=(const Col& o) { r = o.r; g = o.g; b = o.b; a = o.a; return *this; }
@@ -3882,9 +3937,6 @@ struct PalProc {
     int x38, x3c, x40, x44, x48, x4c;
     bool x50;
 };
-extern "C" {
-extern u8 lbl_803794A0[];
-}
 extern "C" {
 PalProc* fn_80083B84(void* cls);
 }
@@ -3926,6 +3978,40 @@ static inline void setup(PalProc* p, int a, int b, int c, int d, int e, int f, v
     p->x50 = g != 0;
     p->mode = m;
 }
+}
+extern "C" {
+void fn_80035364(PalProc* p);
+}
+extern "C" {
+void fn_800355C0(PalProc* p);
+}
+extern "C" {
+void fn_80036914(PalProc* p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on /* the name is the string that lbl_80379470 has too */
+}
+extern "C" {
+/* Process of the frame: as lbl_80379470 (fn_80035364.cpp), with another draw function */
+void* lbl_803794A0[] = {
+    (void*)0x2003, (void*)"E_NoticeFrame",
+    (void*)0x1008,
+    (void*)0x2004, (void*)fn_800355C0, /* frees the palette */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80035364, /* makes the palette */
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_80036914, /* draws the frame */
+    0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 #pragma use_lmw_stmw on
@@ -3970,7 +4056,7 @@ int fn_80039030(void)
 /* ---- fn_80039060 from src/game/rB_8002E1C4/fn_80039060.cpp */
 namespace tu_f19 {
 #pragma push
-/* On-screen notice frame (class lbl_803794D0). */
+/* Popup notice: a line of text that slides in from below, up to four at a time (process lbl_803794D0). */
 struct Notice {
     u8 pad[0x30];
     f32 x30;
@@ -3983,12 +4069,11 @@ struct Notice {
     u8 pad6e;
 };
 extern "C" {
-extern u8 lbl_803794D0[];
+u8 lbl_804CB184[4];
 }
 extern "C" {
-extern u8 lbl_804CB184[4];
-}
-extern "C" {
+/* 1: the place on the screen with that number (Notice.slot) is taken */
+
 Notice* fn_80081050(void* cls, int k);
 }
 extern "C" {
@@ -4065,10 +4150,10 @@ typedef struct Notice {
 } Notice;
 }
 extern "C" {
-extern u8 lbl_804CB184[8];
+extern u8 lbl_804CB184[4];
 }
 extern "C" {
-/* slot-in-use flags */
+/* slot-in-use flags (fn_80039060.cpp) */
 void fn_80083B78(Notice* n);
 }
 extern "C" {
@@ -4129,12 +4214,44 @@ void fn_800391B0(Notice* n)
 namespace tu_f19 {
 #pragma push
 extern "C" {
-/* Class name of the notice (in lbl_803794D0); the TU emits it here in .sdata2,
- * after fn_80039060's literals and before fn_800391E0's. */
-extern const char lbl_804CCD50[8];
+void fn_80039160(Notice* n);
 }
 extern "C" {
-__declspec(section ".sdata2") const char lbl_804CCD50[8] = "E_Popup";
+void fn_80039178(Notice* n);
+}
+extern "C" {
+void fn_80039194(Notice* n);
+}
+extern "C" {
+void fn_800391B0(Notice* n);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on /* 8 bytes: the name is in .sdata2, between the literals of fn_80039060 and fn_800391E0 */
+}
+extern "C" {
+/* Process of a notice, started by fn_800391E0. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x101B sets how many frames the 0x100B after it waits. */
+void* lbl_803794D0[] = {
+    (void*)0x2003, (void*)"E_Popup",
+    (void*)0x2004, (void*)fn_80039160, /* gives its place back */
+    (void*)0x2005, (void*)fn_80039060, /* draws */
+    (void*)0x200F, (void*)fn_80039178, /* slides in */
+    (void*)0x201A, (void*)fn_800391B0,
+    (void*)0x0078101B,                 /* stays for two seconds */
+    (void*)0x100B,
+    (void*)0x200F, (void*)fn_80039194, /* slides out */
+    (void*)0x201A, (void*)fn_800391B0,
+    0,
+};
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 void fn_800391E0(const char* key) {

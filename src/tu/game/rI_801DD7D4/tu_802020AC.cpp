@@ -7,11 +7,11 @@
  *   src/game/rI_801DD7D4/fn_80202344.cpp
  *   src/game/rI_801DD7D4/fn_8020291C.cpp
  *   src/game/rI_801DD7D4/fn_80202FF4.cpp
- *   src/game/rI_801DD7D4/fn_80200E50.cpp
+ *   src/game/rI_801DD7D4/fn_80203838.cpp
  *   src/game/rI_801DD7D4/fn_802038BC.cpp
  *   src/game/auto/80200000/fn_80203DD4.c
+ *   src/game/rI_801DD7D4/fn_80200E50.cpp
  *   src/game/auto/80200000/fn_8020411C.c
- *   src/game/rI_801DD7D4/fn_801F2228.cpp
  *   src/game/auto/80200000/fn_80204280.c
  *   src/game/auto/80200000/fn_80204334.c
  *   src/game/auto/80200000/fn_80204344.c
@@ -25,7 +25,6 @@
  *   src/game/rI_801DD7D4/fn_80204A08.cpp
  *   src/game/rI_801DD7D4/fn_80204EB4.cpp
  *   src/game/rI_801DD7D4/fn_80205258.cpp
- *   src/game/rI_801DD7D4/fn_801FE5F8.cpp
  */
 #define wgEach wgEach__tu_fn_802020AC
 #define wgEach1 wgEach1__tu_fn_802020AC
@@ -444,11 +443,11 @@ extern "C" void fn_80202FF4(Sc* o) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_80203838 from src/game/rI_801DD7D4/fn_80200E50.cpp */
+/* ---- fn_80203838 from src/game/rI_801DD7D4/fn_80203838.cpp */
 namespace tu_f4 {
 #pragma push
 extern "C" {
-/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 1 "fn_80203838.cpp" */	/* stack depth 0 */
 /* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
 /* #line 1 "(command-line defines)" */	/* stack depth 2 */
 }
@@ -456,7 +455,7 @@ extern "C" {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 /* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 1 "fn_80203838.cpp" */	/* stack depth 0 */
 /* #line 1 "types.h" */	/* stack depth 1 */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -481,7 +480,7 @@ b = 1 ;
 }
 return b;
 }
-/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 2 "fn_80203838.cpp" */	/* stack depth 0 */
 /* #line 1 "vobj.h" */	/* stack depth 1 */
 class VO4 {
 public:
@@ -745,17 +744,11 @@ fn_80079210(node);
 /* listInsert: pool-order helper, not needed in the TU */
 /* listPushBack: pool-order helper, not needed in the TU */
 extern "C" {
-/* #line 3 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 4 "fn_80203838.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
 extern "C" {
 extern char lbl_8036FBC0[];
-}
-extern "C" {
-extern char lbl_803CAB38[];
-}
-extern "C" {
-extern u32 lbl_803CA870[];
 }
 extern "C" {
 extern VO0N* lbl_804CB5B8;
@@ -764,61 +757,13 @@ extern "C" {
 extern char lbl_8041EB20[];
 }
 extern "C" {
-extern char lbl_8038FA38[];
-}
-extern "C" {
-extern char lbl_8038E1D0[];
-}
-extern "C" {
-extern char lbl_8038C294[];
-}
-extern "C" {
-extern u32 lbl_804CB878;
-}
-extern "C" {
-extern u32 lbl_804CA4EC;
-}
-extern "C" {
-int fn_800CB0FC(int, f32);
-}
-extern "C" {
-int fn_800CA3DC(const char*, f32, int);
-}
-extern "C" {
-void fn_8007E154(void);
-}
-extern "C" {
-void fn_8007E164(void);
-}
-extern "C" {
-void fn_8007E720(f32);
-}
-extern "C" {
-void fn_8007E174(int, int);
-}
-extern "C" {
-void fn_801E6DA0(int, int, int, const char*, ...);
-}
-extern "C" {
-void* fn_80079150(int);
-}
-extern "C" {
-void fn_802167C8(void*, int, int, int, int, int, int);
-}
-extern "C" {
-void fn_801E5448(void*, void*);
-}
-extern "C" {
-void* fn_801E5640(void*, int, int);
+void fn_801E495C(void*, void*, void*, int);
 }
 extern "C" {
 void fn_801E5734(void*, void*);
 }
 extern "C" {
-void fn_801E459C(void*, void*, void*, int);
-}
-extern "C" {
-void fn_801E495C(void*, void*, void*, int);
+void* fn_801E5640(void*, int, int);
 }
 extern "C" {
 int fn_801A2224(void*);
@@ -837,48 +782,6 @@ void fn_80253EE4(const char*, f32);
 }
 extern "C" {
 void fn_8014C2AC(int);
-}
-extern "C" {
-void fn_801E40B0(void*, int);
-}
-extern "C" {
-int fn_8011B77C(void*, u32);
-}
-extern "C" {
-int fn_8012CA88(void*);
-}
-extern "C" {
-void fn_80128460(void*);
-}
-extern "C" {
-void fn_801038D0(void*, void*);
-}
-extern "C" {
-void* fn_80081194(void*, void*);
-}
-extern "C" {
-void* fn_80081050(void*, void*);
-}
-extern "C" {
-void fn_801E4094(void*);
-}
-extern "C" {
-u8 fn_801E7164(void);
-}
-extern "C" {
-void fn_801E7218(void* p);
-}
-extern "C" {
-int fn_80060754(void*);
-}
-extern "C" {
-int* fn_801059B0(void);
-}
-extern "C" {
-int fn_80105158(void*);
-}
-extern "C" {
-int fn_8012BDFC(void*);
 }
 extern "C" {
 typedef struct K { u8 pad[8]; s16 x8, xa; u8 pad_c[0x24 - 0xc]; u8 x24; } K;
@@ -900,75 +803,6 @@ typedef struct Msg { u8 pad[0x18]; int x18; u8 pad1c[0x2c - 0x1c]; const char* x
 }
 extern "C" {
 typedef struct Sc { u8 pad[0x40]; void* x40; u8 pad44[4]; Msg* x48; } Sc;
-}
-extern "C" {
-typedef struct WL { u8 pad[0x1e]; s16 x1e, x20; u8 pad22[0x38 - 0x22]; u32 x38; u8 pad3c[4]; const char* x40; const char* x44; } WL;
-}
-extern "C" {
-void fn_80201B64(WL* o);
-}
-extern "C" {
-/* listFree2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void* fn_801FDAF8(RList* l, int del);
-}
-extern "C" {
-void fn_801FDBB0(RList* l);
-}
-extern "C" {
-void fn_8020446C(RList* l);
-}
-extern "C" {
-typedef struct WH { u8 pad[0xa]; s16 xa, xc, xe, x10, x12, x14, x16, x18; u8 pad1a[4]; s16 x1e, x20; u8 pad22[0x54 - 0x22]; s16 x54, x56; } WH;
-}
-extern "C" {
-static inline s16 wW(WH* w) { return w->xe - w->xa; }
-}
-extern "C" {
-static inline s16 wH(WH* w) { return w->x10 - w->xc; }
-}
-extern "C" {
-static inline void setI(WH* w, s16 a, s16 b, s16 c, s16 d) { w->x12 = a; w->x14 = b; w->x16 = c; w->x18 = d; }
-}
-extern "C" {
-/* setI3: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80201F38(WH* o);
-}
-extern "C" {
-void fn_802049A0(WH* o);
-}
-extern "C" {
-/* setI2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80201CE0(WH* o);
-}
-extern "C" {
-void fn_80201D58(WH* o);
-}
-extern "C" {
-void fn_80201FBC(WH* o);
-}
-extern "C" {
-void fn_80202034(WH* o);
-}
-extern "C" {
-void fn_801E1BB0(WH* o);
-}
-extern "C" {
-void fn_801E1BEC(WH* o);
-}
-extern "C" {
-typedef struct WH2 { WH w; u8 p58[0x50 - 0x58 + 8]; } WH2;
-}
-extern "C" {
-typedef struct WD { u8 pad[0xa]; s16 xa, xc, xe, x10, x12, x14, x16, x18; u8 pad1a[4]; s16 x1e, x20; u8 pad22[0x50 - 0x22]; VO0N* x50vt; u8 p54[0x5e - 0x54]; s16 x5e, x60, x62; u8 p64[0x86 - 0x64]; s16 x86, x88, x8a; } WD;
-}
-extern "C" {
-void fn_80201DD0(WD* o);
 }
 extern "C" {
 void fn_80203838(Sc* o) {
@@ -1242,12 +1076,492 @@ void fn_80203DD4(void) {
 #pragma cplusplus on
 
 /* ---- fn_80203DD8 from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
+extern "C" {
+/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "(command-line defines)" */	/* stack depth 2 */
+}
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
+/* #line 1 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 1 "types.h" */	/* stack depth 1 */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef unsigned long long u64;
+typedef signed long long s64;
+typedef float f32;
+typedef double f64;
+typedef int BOOL;
+extern "C" {
+extern volatile u32 lbl_804CB700;
+}
+static inline BOOL inputBlocked(void) {
+u32 f1 = lbl_804CB700;
+u32 f2 = lbl_804CB700;
+BOOL b = 0 ;
+if ((f1 & 0x10) && !(f2 & 0x20)) {
+b = 1 ;
+}
+return b;
+}
+/* #line 4 "fn_80200E50.cpp" */	/* stack depth 0 */
+/* #line 1 "vobj.h" */	/* stack depth 1 */
+class VO4 {
+public:
+u32 x0;
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual int v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34();
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48();
+virtual int v4C();
+virtual int v50();
+virtual int v54();
+virtual int v58();
+virtual int v5C();
+virtual int v60();
+virtual int v64();
+virtual int v68();
+virtual int v6C();
+virtual f32 v70();
+virtual int v74();
+virtual int v78();
+virtual int v7C();
+virtual int v80();
+virtual int v84();
+virtual int v88();
+virtual int v8C();
+virtual int v90(int);
+virtual int v94();
+virtual int v98();
+virtual int v9C();
+virtual int vA0(void*);
+virtual int vA4();
+virtual int vA8();
+virtual int vAC();
+virtual int vB0();
+virtual int vB4();
+virtual int vB8();
+virtual int vBC();
+virtual int vC0();
+virtual int vC4();
+virtual int vC8();
+virtual int vCC();
+virtual int vD0();
+virtual int vD4();
+virtual int vD8();
+virtual int vDC();
+virtual int vE0();
+virtual int vE4();
+virtual int vE8();
+virtual int vEC();
+virtual int vF0();
+virtual int vF4();
+virtual int vF8();
+virtual int vFC();
+virtual int v100();
+virtual int v104();
+virtual int v108();
+virtual int v10C();
+virtual int v110();
+virtual int v114();
+virtual int v118();
+virtual int v11C();
+virtual int v120();
+virtual int v124();
+virtual int v128();
+virtual int v12C();
+virtual int v130();
+virtual int v134();
+virtual int v138();
+virtual int v13C();
+virtual int v140();
+virtual int v144();
+virtual int v148();
+virtual int v14C();
+virtual int v150();
+virtual int v154();
+virtual int v158();
+virtual int v15C();
+virtual int v160();
+virtual int v164();
+virtual int v168();
+virtual int v16C();
+virtual int v170();
+virtual int v174();
+virtual int v178();
+virtual int v17C();
+virtual int v180();
+virtual int v184();
+virtual int v188();
+virtual int v18C();
+virtual int v190();
+virtual int v194();
+virtual int v198();
+virtual int v19C();
+virtual int v1A0();
+virtual int v1A4();
+virtual int v1A8();
+virtual int v1AC();
+virtual int v1B0();
+virtual int v1B4();
+virtual int v1B8();
+virtual int v1BC();
+virtual int v1C0();
+virtual int v1C4();
+virtual int v1C8();
+virtual int v1CC();
+virtual int v1D0();
+virtual int v1D4();
+virtual int v1D8();
+virtual int v1DC();
+virtual int v1E0();
+virtual int v1E4();
+virtual int v1E8();
+virtual int v1EC();
+virtual int v1F0();
+virtual int v1F4();
+virtual int v1F8();
+virtual int v1FC();
+};
+class VO0 {
+public:
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual f32 v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34(int);
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48(int);
+virtual int v4C(int);
+virtual int v50();
+virtual int v54();
+virtual int v58(int);
+virtual int v5C();
+virtual int v60(int);
+virtual int v64();
+virtual int v68(int);
+virtual int v6C();
+virtual int v70(int);
+virtual int v74(void*);
+virtual int v78();
+virtual int v7C();
+};
+class VO0N {
+public:
+virtual int v08();
+virtual int v0C();
+virtual int v10();
+virtual int v14();
+virtual int v18();
+virtual int v1C();
+virtual int v20();
+virtual int v24();
+virtual int v28();
+virtual int v2C();
+virtual int v30();
+virtual int v34();
+virtual int v38();
+virtual int v3C();
+virtual int v40();
+virtual int v44();
+virtual int v48();
+virtual int v4C();
+virtual int v50();
+virtual int v54();
+virtual int v58();
+virtual int v5C();
+virtual int v60();
+virtual int v64();
+virtual int v68();
+virtual int v6C();
+virtual int v70();
+virtual int v74();
+virtual int v78();
+virtual int v7C();
+};
+extern "C" {
+void fn_80079210(void*);
+}
+extern "C" {
+void* fn_80079150(int);
+}
+extern "C" {
+extern char lbl_80389464[];
+}
+extern "C" {
+extern char __files[];
+}
+extern "C" {
+int fn_80290B48(void*, const char*, ...);
+}
+extern "C" {
+void fn_80291BD0(void);
+}
+class RObj {
+public:
+virtual void destroy(int);
+virtual int contains(RObj*, int);
+virtual RObj* find(int, int);
+int rc;
+};
+typedef struct LNode {
+struct LNode* prev;
+struct LNode* next;
+RObj* val;
+} LNode;
+typedef struct RList {
+int size;
+LNode* prev;
+LNode* next;
+} RList;
+typedef struct NodeHolder {
+RList* list;
+LNode* node;
+} NodeHolder;
+/* rRelease: pool-order helper, not needed in the TU */
+/* listPopBack: pool-order helper, not needed in the TU */
+/* listClear: pool-order helper, not needed in the TU */
+/* listFreeAll: pool-order helper, not needed in the TU */
+/* listFind: pool-order helper, not needed in the TU */
+#pragma push
+#pragma force_active off
+class NodeGuard {
+public:
+RList* list;
+LNode* node;
+NodeGuard(RList* l, LNode* n) {
+list = l;
+node = n;
+}
+~NodeGuard() {
+if (node != 0 ) {
+fn_80079210(node);
+}
+}
+};
+#pragma pop
+/* nodeAlloc: pool-order helper, not needed in the TU */
+/* listInsertN: pool-order helper, not needed in the TU */
+/* listInsert: pool-order helper, not needed in the TU */
+/* listPushBack: pool-order helper, not needed in the TU */
+extern "C" {
+/* #line 6 "fn_80200E50.cpp" */	/* stack depth 0 */
+}
 #pragma auto_inline off
+extern "C" {
+extern char lbl_803CAB38[];
+}
+extern "C" {
+extern u32 lbl_803CA870[];
+}
+extern "C" {
+extern char lbl_8038FA38[];
+}
+extern "C" {
+extern char lbl_8038C294[];
+}
+extern "C" {
+extern u32 lbl_804CB878;
+}
+extern "C" {
+extern u32 lbl_804CA4EC;
+}
+extern "C" {
+int fn_800CB0FC(int, f32);
+}
+extern "C" {
+int fn_800CA3DC(const char*, f32, int);
+}
+extern "C" {
+void fn_8007E154(void);
+}
+extern "C" {
+void fn_8007E164(void);
+}
+extern "C" {
+void fn_8007E720(f32);
+}
+extern "C" {
+void fn_8007E174(int, int);
+}
+extern "C" {
+void fn_801E6DA0(int, int, int, const char*, ...);
+}
+extern "C" {
+void* fn_80079150(int);
+}
+extern "C" {
+void fn_802167C8(void*, int, int, int, int, int, int);
+}
+extern "C" {
+void fn_801E5448(void*, void*);
+}
+extern "C" {
+void* fn_801E5640(void*, int, int);
+}
+extern "C" {
+void fn_801E5734(void*, void*);
+}
+extern "C" {
+void fn_801E459C(void*, void*, void*, int);
+}
+extern "C" {
+void fn_80083DC4(void*, int);
+}
+extern "C" {
+void fn_801E40B0(void*, int);
+}
+extern "C" {
+int fn_8011B77C(void*, u32);
+}
+extern "C" {
+int fn_8012CA88(void*);
+}
+extern "C" {
+void fn_80128460(void*);
+}
+extern "C" {
+void fn_801038D0(void*, void*);
+}
+extern "C" {
+void* fn_80081194(void*, void*);
+}
+extern "C" {
+void* fn_80081050(void*, void*);
+}
+extern "C" {
+void fn_801E4094(void*);
+}
+extern "C" {
+u8 fn_801E7164(void);
+}
+extern "C" {
+void fn_801E7218(void* p);
+}
+extern "C" {
+int fn_80060754(void*);
+}
+extern "C" {
+int* fn_801059B0(void);
+}
+extern "C" {
+int fn_80105158(void*);
+}
+extern "C" {
+int fn_8012BDFC(void*);
+}
+extern "C" {
+typedef struct Pt { s16 x, y; } Pt;
+}
+extern "C" {
+typedef struct LMH { u8 pad[0x64]; const char* x64; } LMH;
+}
+extern "C" {
+typedef struct Msg { u8 pad[0x18]; int x18; u8 pad1c[0x2c - 0x1c]; const char* x2c; u8 pad30[0x3c - 0x30]; const char* x3c; } Msg;
+}
+extern "C" {
+typedef struct Sc { u8 pad[0x40]; void* x40; u8 pad44[4]; Msg* x48; } Sc;
+}
+extern "C" {
+typedef struct WL { u8 pad[0x1e]; s16 x1e, x20; u8 pad22[0x38 - 0x22]; u32 x38; u8 pad3c[4]; const char* x40; const char* x44; } WL;
+}
+extern "C" {
+void fn_80201B64(WL* o);
+}
+extern "C" {
+/* listFree2: pool-order helper, not needed in the TU */
+}
+extern "C" {
+void* fn_801FDAF8(RList* l, int del);
+}
+extern "C" {
+void fn_801FDBB0(RList* l);
+}
+extern "C" {
+void fn_8020446C(RList* l);
+}
+extern "C" {
+typedef struct WH { u8 pad[0xa]; s16 xa, xc, xe, x10, x12, x14, x16, x18; u8 pad1a[4]; s16 x1e, x20; u8 pad22[0x54 - 0x22]; s16 x54, x56; } WH;
+}
+extern "C" {
+static inline s16 wW(WH* w) { return w->xe - w->xa; }
+}
+extern "C" {
+static inline s16 wH(WH* w) { return w->x10 - w->xc; }
+}
+extern "C" {
+static inline void setI(WH* w, s16 a, s16 b, s16 c, s16 d) { w->x12 = a; w->x14 = b; w->x16 = c; w->x18 = d; }
+}
+extern "C" {
+/* setI3: pool-order helper, not needed in the TU */
+}
+extern "C" {
+void fn_80201F38(WH* o);
+}
+extern "C" {
+void fn_802049A0(WH* o);
+}
+extern "C" {
+/* setI2: pool-order helper, not needed in the TU */
+}
+extern "C" {
+void fn_80201CE0(WH* o);
+}
+extern "C" {
+void fn_80201D58(WH* o);
+}
+extern "C" {
+void fn_80201FBC(WH* o);
+}
+extern "C" {
+void fn_80202034(WH* o);
+}
+extern "C" {
+void fn_801E1BB0(WH* o);
+}
+extern "C" {
+void fn_801E1BEC(WH* o);
+}
+extern "C" {
+typedef struct WH2 { WH w; u8 p58[0x50 - 0x58 + 8]; } WH2;
+}
+extern "C" {
+typedef struct WD { u8 pad[0xa]; s16 xa, xc, xe, x10, x12, x14, x16, x18; u8 pad1a[4]; s16 x1e, x20; u8 pad22[0x50 - 0x22]; VO0N* x50vt; u8 p54[0x5e - 0x54]; s16 x5e, x60, x62; u8 p64[0x86 - 0x64]; s16 x86, x88, x8a; } WD;
+}
+extern "C" {
+void fn_80201DD0(WD* o);
+}
 extern "C" {
 typedef struct LW { void* vt; int rc; s16 x8; s16 xa, xc; u8 pad[0x28 - 0xe]; s16 x28; u8 pad2a[0x70 - 0x2a]; int x70; } LW;
 }
@@ -1277,10 +1591,10 @@ w->x70 = 1;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_80203EC4 from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -1303,15 +1617,18 @@ p.y = y;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
-/* ---- fn_80203F80 from src/game/rI_801DD7D4/fn_80200E50.cpp */
+/* ---- fn_80203F80 from src/game/rI_801DD7D4/fn_80203838.cpp */
 namespace tu_f4 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
 #pragma auto_inline off
+extern "C" {
+typedef struct LW { void* vt; int rc; s16 x8; s16 xa, xc; u8 pad[0x28 - 0xe]; s16 x28; u8 pad2a[0x70 - 0x2a]; int x70; } LW;
+}
 extern "C" {
 void fn_80203F80(Sc* o) {
 LW* w = (LW*)(fn_801E5640)(o, 1, 0);
@@ -1333,7 +1650,7 @@ p.y = y;
 #pragma pop
 } /* namespace tu_f4 */
 
-/* ---- fn_80204064 from src/game/rI_801DD7D4/fn_80200E50.cpp */
+/* ---- fn_80204064 from src/game/rI_801DD7D4/fn_80203838.cpp */
 namespace tu_f4 {
 #pragma push
 #pragma cats off
@@ -1380,140 +1697,26 @@ void fn_8020411C(s8 *arg0) {
 #pragma pop
 #pragma cplusplus on
 
-/* ---- fn_80204174 from src/game/rI_801DD7D4/fn_801F2228.cpp */
-namespace tu_f8 {
+/* ---- fn_80204174 from src/game/rI_801DD7D4/fn_80203838.cpp */
+namespace tu_f4 {
 #pragma push
+#pragma cats off
+#pragma warn_notinlined off
+#pragma multibyteaware on
 #pragma auto_inline off
 extern "C" {
-extern char lbl_8036F03C[];
-}
-extern "C" {
-extern u8 lbl_803CA870[];
-}
-extern "C" {
-extern u8 lbl_803C8E80[];
-}
-extern "C" {
-class VS { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(int); virtual int v38(); virtual int v3C(); virtual int v40(); virtual int v44(); virtual int v48(); };
-}
-extern "C" {
-extern VS* lbl_804CB5B8;
-}
-extern "C" {
-typedef struct Pt { s16 x, y; } Pt;
-}
-extern "C" {
-typedef struct IM { u8 pad[0xa]; s16 xa, xc; u8 pe[0x4c - 0xe]; u8 x4c, x4d, x4e; u8 p4f; s16 x50; u8 p52[0x64 - 0x52]; const char* x64; u8 x68; u8 p69[0x74 - 0x69]; void* x74; int x78; } IM;
-}
-extern "C" {
-typedef struct SC { u8 pad[0x40]; IM* x40; IM* x44; IM* x48; IM* x4c; u8 p50[0x6c - 0x50]; u8 x6c; } SC;
-}
-extern "C" {
-IM* fn_801E5640(void*, int, int);
-}
-extern "C" {
-void fn_801E5734(void*, void*);
-}
-extern "C" {
-void fn_801E459C(void*, void*, void*, int);
-}
-extern "C" {
-void fn_801E495C(void*, void*, void*, int);
-}
-extern "C" {
-void fn_801E518C(void*, void*, int, f32);
-}
-extern "C" {
-int fn_801E999C(void*, int);
-}
-extern "C" {
-int fn_801E9914(void*, int);
-}
-extern "C" {
-int fn_801E9B28(void*);
-}
-extern "C" {
-int fn_801E7A28(void*);
-}
-extern "C" {
-void fn_801E5954(void*);
-}
-extern "C" {
-void fn_801EA538(void*, int);
-}
-extern "C" {
-void fn_801E6C44(int, void*, int);
-}
-extern "C" {
-void fn_801E6D50(int, void*);
-}
-extern "C" {
-void fn_80083DC4(void*, int);
-}
-extern "C" {
-void fn_800453B4(void*, int);
-}
-extern "C" {
-void fn_8004564C(void*, void*);
-}
-extern "C" {
-void fn_800466B4(void*, void*);
-}
-extern "C" {
-void fn_800451D4(void*, int);
-}
-extern "C" {
-int fn_801237EC(int);
-}
-extern "C" {
-void fn_80126D9C(int, s16);
-}
-extern "C" {
-void fn_800F39DC(int);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-void fn_801F7F28(void* p, void* arg);
-}
-extern "C" {
-/* setCB: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_801F7F70(SC* o);
-}
-extern "C" {
-void fn_801F84E4(SC* o);
-}
-extern "C" {
-void fn_801F85C0(SC* o);
-}
-extern "C" {
-void fn_801F86B8(SC* o);
-}
-extern "C" {
-void fn_801F2228(SC* o);
-}
-extern "C" {
-extern char lbl_8036FBC0[];
-}
-extern "C" {
-void fn_80083B78(void*);
-}
-extern "C" {
 void fn_80204174(void* o) {
-    if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xc00)) {
-        (fn_80253EE4)(lbl_8036FBC0 + 0x58, 0.0f);
-        (fn_80083B78)(o);
-    }
+if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xc00)) {
+(fn_80253EE4)(lbl_8036FBC0 + 0x58, 0.0f);
+(fn_80083B78)(o);
+}
 }
 }
 #pragma pop
-} /* namespace tu_f8 */
+} /* namespace tu_f4 */
 
 /* ---- fn_802041FC from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -1547,7 +1750,7 @@ o->x40 = 0 ;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_80204280 from src/game/auto/80200000/fn_80204280.c */
 #pragma push
@@ -1560,7 +1763,7 @@ void fn_80204280(s32 arg0) {
 #pragma cplusplus on
 
 /* ---- fn_80204284 from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -1590,7 +1793,7 @@ break;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_80204334 from src/game/auto/80200000/fn_80204334.c */
 #pragma push
@@ -1691,11 +1894,11 @@ extern "C" {
 u8 fn_801E7164(void);
 }
 extern "C" {
-/* The .data of this translation unit (0x8038E1D0..0x8038E6C0; the jump tables of fn_80204EB4 and fn_80205258
-   follow it). fn_80204348 addresses its tables from the start of the section, so they have to be defined here and
-   not declared, and with them everything up to the jump tables. The other functions name what they use of it by its
-   label. This block has to stay after the functions of other link units in this file: the TU generator copies
-   whatever precedes a function into that function's unit. */
+/* The .data of this translation unit (0x8038E1D0..0x8038E6C0). What follows it are the jump tables of fn_80204EB4 and
+   fn_80205258 and two strings (fn_80203838.cpp). fn_80204348 addresses its tables from the start of the section, so they
+   have to be defined here and not declared, and with them everything up to the jump tables. The other functions name
+   what they use of it by its label. This block has to stay after the functions of other link units in this file: the TU
+   generator copies whatever precedes a function into that function's unit. */
 void fn_8002460C(void), fn_80058718(void), fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void);
 }
 extern "C" {
@@ -1723,40 +1926,33 @@ extern "C" {
 void fn_802053FC(void), fn_8020540C(void), fn_80205584(void);
 }
 extern "C" {
-extern const char lbl_8036F3D0[];
+/* The message names of a shopkeeper; the screen keeps the table at +0x48. The lines of the help bar are the same for all
+   six. */
 }
 extern "C" {
-/* "BaseSecondhandShopProc" */
-extern const char lbl_8036FBB0[];
+#undef SSHOP_MESSAGES
+#define SSHOP_MESSAGES(who) { \
+    "MESS_SSHOP_" who "_WELCOME", "MESS_SSHOP_" who "_ASK_WHICH", \
+    "MESS_SSHOP_" who "_ASK_OTHER_YES", "MESS_SSHOP_" who "_ASK_OTHER_NO", \
+    "MESS_SSHOP_" who "_ASK_CONFIRM", \
+    "MESS_SSHOP_" who "_REJECT_VALUABLE", "MESS_SSHOP_" who "_REJECT_VALUABLE_NEXT", \
+    "MESS_SSHOP_" who "_VIEW_POINT", "MESS_SSHOP_" who "_THANKS", "MESS_SSHOP_" who "_EXIT", \
+    "MESS_SSHOP_HELP00", "MESS_SSHOP_HELP01", "MESS_SSHOP_HELP02", "MESS_SSHOP_HELP03", "MESS_SSHOP_HELP04", \
+    "MESS_SSHOP_HELP05", 0 }
 }
 extern "C" {
-/* "AmulMetamorDesc" */
-/* message names: MESS_SSHOP_<shopkeeper>_WELCOME, ASK_WHICH, ASK_OTHER_YES, ASK_OTHER_NO, ASK_CONFIRM, REJECT_VALUABLE,
-   REJECT_VALUABLE_NEXT, VIEW_POINT, THANKS, EXIT, and MESS_SSHOP_HELP00..HELP05 for all of them */
-extern const char lbl_8036F3E8[], lbl_8036F404[], lbl_8036F420[], lbl_8036F440[], lbl_8036F460[], lbl_8036F480[], lbl_8036F4A4[], lbl_8036F4CC[], lbl_8036F4EC[], lbl_8036F508[];
+#pragma push
 }
 extern "C" {
-extern const char lbl_8036F598[], lbl_8036F5B4[], lbl_8036F5D4[], lbl_8036F5F8[], lbl_8036F618[], lbl_8036F638[], lbl_8036F660[], lbl_8036F688[], lbl_8036F6A8[], lbl_8036F6C8[];
+#pragma readonly_strings on
 }
 extern "C" {
-extern const char lbl_8036F6E0[], lbl_8036F6FC[], lbl_8036F718[], lbl_8036F738[], lbl_8036F758[], lbl_8036F778[], lbl_8036F79C[], lbl_8036F7C4[], lbl_8036F7E0[], lbl_8036F7F8[];
-}
-extern "C" {
-extern const char lbl_8036F810[], lbl_8036F82C[], lbl_8036F848[], lbl_8036F868[], lbl_8036F888[], lbl_8036F8A8[], lbl_8036F8CC[], lbl_8036F8F4[], lbl_8036F914[], lbl_8036F930[];
-}
-extern "C" {
-extern const char lbl_8036F948[], lbl_8036F964[], lbl_8036F980[], lbl_8036F9A0[], lbl_8036F9C0[], lbl_8036F9E0[], lbl_8036FA04[], lbl_8036FA2C[], lbl_8036FA48[], lbl_8036FA60[];
-}
-extern "C" {
-extern const char lbl_8036FA78[], lbl_8036FA94[], lbl_8036FAB0[], lbl_8036FAD0[], lbl_8036FAF0[], lbl_8036FB10[], lbl_8036FB34[], lbl_8036FB5C[], lbl_8036FB7C[], lbl_8036FB98[];
-}
-extern "C" {
-extern const char lbl_8036F520[], lbl_8036F534[], lbl_8036F548[], lbl_8036F55C[], lbl_8036F570[], lbl_8036F584[];
+#pragma pool_strings off /* these strings are objects of their own, not part of the pool of sshop_str.h */
 }
 extern "C" {
 /* process script of the scene: an opcode in the low half of each command, some followed by an operand */
 void* lbl_8038E1D0[79] = {
-    (void*)0x2003, (void*)lbl_8036F3D0, (void*)0x54911001, (void*)0x2004, (void*)fn_802041FC, (void*)0x100A,
+    (void*)0x2003, (void*)"BaseSecondhandShopProc", (void*)0x54911001, (void*)0x2004, (void*)fn_802041FC, (void*)0x100A,
     (void*)0x1110, (void*)0x2005, (void*)fn_80204280,
     (void*)0x22010, (void*)fn_80058718, (void*)0x22010, (void*)fn_8002460C,
     (void*)0x11001, (void*)0x22103, (void*)0x12C, (void*)0x100C,
@@ -1778,40 +1974,22 @@ void* lbl_8038E1D0[79] = {
 }
 extern "C" {
 /* the shopkeepers' messages, picked by fn_801E7164 (1..6) */
-static const char* sMuston[17] = {
-    lbl_8036F3E8, lbl_8036F404, lbl_8036F420, lbl_8036F440, lbl_8036F460, lbl_8036F480, lbl_8036F4A4, lbl_8036F4CC, lbl_8036F4EC, lbl_8036F508,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sMuston[17] = SSHOP_MESSAGES("MUSTON");
 }
 extern "C" {
-static const char* sLarabel[17] = {
-    lbl_8036F598, lbl_8036F5B4, lbl_8036F5D4, lbl_8036F5F8, lbl_8036F618, lbl_8036F638, lbl_8036F660, lbl_8036F688, lbl_8036F6A8, lbl_8036F6C8,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sLarabel[17] = SSHOP_MESSAGES("LARABEL");
 }
 extern "C" {
-static const char* sJorge[17] = {
-    lbl_8036F6E0, lbl_8036F6FC, lbl_8036F718, lbl_8036F738, lbl_8036F758, lbl_8036F778, lbl_8036F79C, lbl_8036F7C4, lbl_8036F7E0, lbl_8036F7F8,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sJorge[17] = SSHOP_MESSAGES("JORGE");
 }
 extern "C" {
-static const char* sDaniel[17] = {
-    lbl_8036F810, lbl_8036F82C, lbl_8036F848, lbl_8036F868, lbl_8036F888, lbl_8036F8A8, lbl_8036F8CC, lbl_8036F8F4, lbl_8036F914, lbl_8036F930,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sDaniel[17] = SSHOP_MESSAGES("DANIEL");
 }
 extern "C" {
-static const char* sDayne[17] = {
-    lbl_8036F948, lbl_8036F964, lbl_8036F980, lbl_8036F9A0, lbl_8036F9C0, lbl_8036F9E0, lbl_8036FA04, lbl_8036FA2C, lbl_8036FA48, lbl_8036FA60,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sDayne[17] = SSHOP_MESSAGES("DAYNE");
 }
 extern "C" {
-static const char* sCrimea[17] = {
-    lbl_8036FA78, lbl_8036FA94, lbl_8036FAB0, lbl_8036FAD0, lbl_8036FAF0, lbl_8036FB10, lbl_8036FB34, lbl_8036FB5C, lbl_8036FB7C, lbl_8036FB98,
-    lbl_8036F520, lbl_8036F534, lbl_8036F548, lbl_8036F55C, lbl_8036F570, lbl_8036F584, 0,
-};
+static const char* sCrimea[17] = SSHOP_MESSAGES("CRIMEA");
 }
 extern "C" {
 /* pointers to member functions fn_80202344 uses: fn_8020446C, which empties a list, and the virtual function at +0x60 */
@@ -1823,7 +2001,7 @@ void* lbl_8038E4B0[3] = { 0, (void*)0x60, 0 };
 extern "C" {
 /* the process script fn_802038BC starts */
 void* lbl_8038E4C0[10] = {
-    (void*)0x2003, (void*)lbl_8036FBB0, (void*)0x200F, (void*)fn_80204284, (void*)0x200F, (void*)fn_80204334,
+    (void*)0x2003, (void*)"AmulMetamorDesc", (void*)0x200F, (void*)fn_80204284, (void*)0x200F, (void*)fn_80204334,
     (void*)0x200F, (void*)fn_80204344, (void*)0xB1001, 0,
 };
 }
@@ -1867,6 +2045,9 @@ extern "C" {
 #undef CASE
 }
 extern "C" {
+#pragma pop
+}
+extern "C" {
 struct O4 { u8 p[0x40]; int x40; u8 x44; int x48; int x4c; };
 }
 extern "C" {
@@ -1896,8 +2077,9 @@ O4* fn_80204348(void* p) {
 } /* namespace tu_f12 */
 
 /* ---- fn_80204454 from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
+#undef SSHOP_MESSAGES
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
@@ -1911,10 +2093,10 @@ l->prev = e;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_8020446C from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -1938,7 +2120,7 @@ l->size--;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_802044F4 from src/game/rI_801DD7D4/fn_801FDC38.cpp */
 namespace tu_f13 {
@@ -2263,7 +2445,7 @@ s32 fn_80204960(s32 arg0, s32 arg1) {
 #pragma cplusplus on
 
 /* ---- fn_802049A0 from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -2279,7 +2461,7 @@ o->x56 = 6;
 }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
 /* ---- fn_80204A00 from src/game/auto/80200000/fn_80204A00.c */
 #pragma push
@@ -2772,7 +2954,7 @@ void fn_80205258(T5* o, Ctx* a) {
 } /* namespace tu_f21 */
 
 /* ---- fn_802053FC from src/game/rI_801DD7D4/fn_80200E50.cpp */
-namespace tu_f4 {
+namespace tu_f7 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
@@ -2789,425 +2971,15 @@ extern "C" {
 int fn_802053FC(V18* o, void* a) { return o->v18(a); }
 }
 #pragma pop
-} /* namespace tu_f4 */
+} /* namespace tu_f7 */
 
-/* ---- fn_8020540C from src/game/rI_801DD7D4/fn_801FE5F8.cpp */
-namespace tu_f22 {
+/* ---- fn_8020540C from src/game/rI_801DD7D4/fn_80203838.cpp */
+namespace tu_f4 {
 #pragma push
-extern "C" {
-/* #line 1 "fn_801FE5F8.cpp" */	/* stack depth 0 */
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "(command-line defines)" */	/* stack depth 2 */
-}
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
-/* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "fn_801FE5F8.cpp" */	/* stack depth 0 */
-/* #line 1 "types.h" */	/* stack depth 1 */
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef signed short s16;
-typedef unsigned int u32;
-typedef signed int s32;
-typedef unsigned long long u64;
-typedef signed long long s64;
-typedef float f32;
-typedef double f64;
-typedef int BOOL;
-extern "C" {
-extern volatile u32 lbl_804CB700;
-}
-static inline BOOL inputBlocked(void) {
-u32 f1 = lbl_804CB700;
-u32 f2 = lbl_804CB700;
-BOOL b = 0 ;
-if ((f1 & 0x10) && !(f2 & 0x20)) {
-b = 1 ;
-}
-return b;
-}
-/* #line 1 "fn_801FE5F8.cpp" */	/* stack depth 0 */
-/* #line 1 "vobj.h" */	/* stack depth 1 */
-class VO4 {
-public:
-u32 x0;
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual f32 v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-virtual int v80();
-virtual int v84();
-virtual int v88();
-virtual int v8C();
-virtual int v90(int);
-virtual int v94();
-virtual int v98();
-virtual int v9C();
-virtual int vA0(void*);
-virtual int vA4();
-virtual int vA8();
-virtual int vAC();
-virtual int vB0();
-virtual int vB4();
-virtual int vB8();
-virtual int vBC();
-virtual int vC0();
-virtual int vC4();
-virtual int vC8();
-virtual int vCC();
-virtual int vD0();
-virtual int vD4();
-virtual int vD8();
-virtual int vDC();
-virtual int vE0();
-virtual int vE4();
-virtual int vE8();
-virtual int vEC();
-virtual int vF0();
-virtual int vF4();
-virtual int vF8();
-virtual int vFC();
-virtual int v100();
-virtual int v104();
-virtual int v108();
-virtual int v10C();
-virtual int v110();
-virtual int v114();
-virtual int v118();
-virtual int v11C();
-virtual int v120();
-virtual int v124();
-virtual int v128();
-virtual int v12C();
-virtual int v130();
-virtual int v134();
-virtual int v138();
-virtual int v13C();
-virtual int v140();
-virtual int v144();
-virtual int v148();
-virtual int v14C();
-virtual int v150();
-virtual int v154();
-virtual int v158();
-virtual int v15C();
-virtual int v160();
-virtual int v164();
-virtual int v168();
-virtual int v16C();
-virtual int v170();
-virtual int v174();
-virtual int v178();
-virtual int v17C();
-virtual int v180();
-virtual int v184();
-virtual int v188();
-virtual int v18C();
-virtual int v190();
-virtual int v194();
-virtual int v198();
-virtual int v19C();
-virtual int v1A0();
-virtual int v1A4();
-virtual int v1A8();
-virtual int v1AC();
-virtual int v1B0();
-virtual int v1B4();
-virtual int v1B8();
-virtual int v1BC();
-virtual int v1C0();
-virtual int v1C4();
-virtual int v1C8();
-virtual int v1CC();
-virtual int v1D0();
-virtual int v1D4();
-virtual int v1D8();
-virtual int v1DC();
-virtual int v1E0();
-virtual int v1E4();
-virtual int v1E8();
-virtual int v1EC();
-virtual int v1F0();
-virtual int v1F4();
-virtual int v1F8();
-virtual int v1FC();
-};
-class VO0 {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual f32 v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34(int);
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48(int);
-virtual int v4C(int);
-virtual int v50();
-virtual int v54();
-virtual int v58(int);
-virtual int v5C();
-virtual int v60(int);
-virtual int v64();
-virtual int v68(int);
-virtual int v6C();
-virtual int v70(int);
-virtual int v74(void*);
-virtual int v78();
-virtual int v7C();
-};
-class VO0N {
-public:
-virtual int v08();
-virtual int v0C();
-virtual int v10();
-virtual int v14();
-virtual int v18();
-virtual int v1C();
-virtual int v20();
-virtual int v24();
-virtual int v28();
-virtual int v2C();
-virtual int v30();
-virtual int v34();
-virtual int v38();
-virtual int v3C();
-virtual int v40();
-virtual int v44();
-virtual int v48();
-virtual int v4C();
-virtual int v50();
-virtual int v54();
-virtual int v58();
-virtual int v5C();
-virtual int v60();
-virtual int v64();
-virtual int v68();
-virtual int v6C();
-virtual int v70();
-virtual int v74();
-virtual int v78();
-virtual int v7C();
-};
-extern "C" {
-void fn_80079210(void*);
-}
-extern "C" {
-void* fn_80079150(int);
-}
-extern "C" {
-extern char lbl_80389464[];
-}
-extern "C" {
-extern char __files[];
-}
-extern "C" {
-int fn_80290B48(void*, const char*, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
-}
-class RObj {
-public:
-virtual void destroy(int);
-virtual int contains(RObj*, int);
-virtual RObj* find(int, int);
-int rc;
-};
-typedef struct LNode {
-struct LNode* prev;
-struct LNode* next;
-RObj* val;
-} LNode;
-typedef struct RList {
-int size;
-LNode* prev;
-LNode* next;
-} RList;
-typedef struct NodeHolder {
-RList* list;
-LNode* node;
-} NodeHolder;
-/* rRelease: pool-order helper, not needed in the TU */
-/* listPopBack: pool-order helper, not needed in the TU */
-/* listClear: pool-order helper, not needed in the TU */
-/* listFreeAll: pool-order helper, not needed in the TU */
-/* listFind: pool-order helper, not needed in the TU */
-#pragma push
-#pragma force_active off
-class NodeGuard {
-public:
-RList* list;
-LNode* node;
-NodeGuard(RList* l, LNode* n) {
-list = l;
-node = n;
-}
-~NodeGuard() {
-if (node != 0 ) {
-fn_80079210(node);
-}
-}
-};
-#pragma pop
-/* nodeAlloc: pool-order helper, not needed in the TU */
-/* listInsertN: pool-order helper, not needed in the TU */
-/* listInsert: pool-order helper, not needed in the TU */
-/* listPushBack: pool-order helper, not needed in the TU */
-extern "C" {
-/* #line 3 "fn_801FE5F8.cpp" */	/* stack depth 0 */
-}
 #pragma auto_inline off
-extern "C" {
-extern u32 lbl_803CA870[];
-}
-extern "C" {
-extern char lbl_8036F03C[];
-}
-extern "C" {
-void fn_8028C0D0(void*, void*, int, int);
-}
-extern "C" {
-void fn_801E2E00(void*, int);
-}
-extern "C" {
-void* fn_801FDAF8(RList*, int);
-}
-extern "C" {
-u32* fn_801E2204(void*, void*, void*);
-}
-extern "C" {
-void fn_80107C80(u32, int, int, int);
-}
-extern "C" {
-void fn_8007E154(void);
-}
-extern "C" {
-void fn_8007E164(void);
-}
-extern "C" {
-void fn_8007E720(f32);
-}
-extern "C" {
-void fn_801D8ADC(int, int, int, int);
-}
-extern "C" {
-void fn_801D820C(int, int, int, int, int, int);
-}
-extern "C" {
-void fn_80253EE4(const char*, f32);
-}
-extern "C" {
-int fn_8028C148(void*);
-}
-extern "C" {
-typedef struct IT { u8 pad[0x12]; u8 x12; } IT;
-}
-extern "C" {
-typedef struct IE { IT* x0; } IE;
-}
-extern "C" {
-int fn_801FE5F8(void* o, IE* e);
-}
-extern "C" {
-void* fn_801FE698(void* o, int del);
-}
-extern "C" {
-typedef struct L3 { u32 size; u32 a, b; } L3;
-}
-extern "C" {
-class LW {
-public:
-virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34();
-virtual int v38(); virtual int v3C(); virtual int v40(); virtual int v44();
-u8 pad4[0x1a];
-s16 x1e, x20;
-u8 pad22[0x8e - 0x22];
-s16 x8e;
-u8 pad90[8];
-L3 l[1];
-};
-}
-extern "C" {
-typedef struct C2 { u8 pad[0x58]; s16 x58; u8 pad5a[0x70 - 0x5a]; s16 x70; } C2;
-}
-extern "C" {
-void fn_801FE76C(LW* o, s16 t);
-}
-extern "C" {
-void fn_80205594(LW* o, s16 t);
-}
-extern "C" {
-void fn_802121F8(LW* o, s16 t);
-}
-extern "C" {
-void fn_80212348(LW* o, s16 t);
-}
-extern "C" {
-typedef struct LWA { u8 pad[0x1e]; s16 x1e, x20; u8 pad22[0x58 - 0x22]; s16 x58[12]; s16 x70[12]; } LWA;
-}
-extern "C" {
-void fn_801FEF10(LW* o, s16 x, s16 y, void* p3, u32* it, int a);
-}
-extern "C" {
-typedef struct KB { u8 pad[0x2d]; u8 x2d; u8 x2e; u8 pad2f[5]; RList l; } KB;
-}
-extern "C" {
-class Bt {
-public:
-virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18();
-u8 pad4[0x38];
-u32 x3c;
-int x40;
-};
-}
-extern "C" {
-extern VO0N* lbl_804CB5B8;
-}
-extern "C" {
-extern char lbl_8036FBC0[];
-}
-extern "C" {
-extern char lbl_803711E8[];
-}
 extern "C" {
 class T;
 }
@@ -3218,12 +2990,9 @@ extern "C" {
 typedef struct Bp { u8 pad[0x3c]; T* x3c; int x40; PFn x44; } Bp;
 }
 extern "C" {
-void fn_801FFE90(Bp* o, void* a);
-}
-extern "C" {
 void fn_8020540C(Bp* o, void* a) { u32 k; int cur; int n; if (inputBlocked()) { return; } k = lbl_804CB5B8->v3C(); lbl_804CB5B8->v48(); cur = o->x40; if (k & 0x100001) { n = cur - 1; if (cur == 0) { n = 7; } if (cur != n) { if (o->x3c != 0 && o->x44 != 0) { (o->x3c->*o->x44)(a, n, 1); } (fn_80253EE4)( lbl_8036FBC0 + 0xa5, 0.0f); } } else if (k & 0x200002) { n = cur + 1; if (cur == 7) { n = 0; } if (cur != n) { if (o->x3c != 0 && o->x44 != 0) { (o->x3c->*o->x44)(a, n, 2); } (fn_80253EE4)( lbl_8036FBC0 + 0xa5, 0.0f); } } }
 }
 #pragma pop
-} /* namespace tu_f22 */
+} /* namespace tu_f4 */
 
 #pragma force_active off

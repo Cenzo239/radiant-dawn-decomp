@@ -14,12 +14,11 @@
  *   src/game/rG_800A3D88/fn_800A53DC.cpp
  *   src/game/rG_800A3D88/fn_800A59A4.cpp
  *   src/game/rG_800A3D88/fn_800A5B84.cpp
- *   src/game/rG_800A3D88/fn_800A5DE8.cpp
  *   src/game/rG_800A3D88/fn_800A5F08.cpp
- *   src/game/rG_800A3D88/fn_800AADBC.cpp
  */
 #pragma force_active off
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 #include "game/rG_800A3D88/chr.h"
 #pragma force_active on
 
@@ -53,9 +52,6 @@ struct Body {
     u8 p88[0xA0 - 0x88];
     void* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 int fn_800A6BD4(Cam*, char*);
@@ -113,7 +109,7 @@ int i;
         return 0;
     }
     if (!(fn_800A6BD4)(c, buf)) return 0;
-    if (t < 0) t = (int)(fn_800A84A4)(lbl_80365064);
+    if (t < 0) t = (int)(fn_800A84A4)(STR_CAM_SPEED);
     if (b->m78->m44 != NULL && t > 0) {
         b->m84 = t;
         b->m86 = 0;
@@ -164,12 +160,6 @@ int i;
 namespace tu_f1 {
 #pragma push
 extern "C" {
-extern const f32 lbl_804CD298;
-}
-extern "C" {
-extern u8 lbl_80382138[];
-}
-extern "C" {
 void* fn_80081050(void*, void*);
 }
 extern "C" {
@@ -197,9 +187,6 @@ extern "C" {
 void fn_800A5B84(void*, void*, void*);
 }
 extern "C" {
-void fn_802573EC(void*);
-}
-extern "C" {
 struct Vec3 {
     f32 x, y, z;
 };
@@ -217,6 +204,8 @@ struct Sub78 {
     Sub44* m44;
     u8 pad48[0x58 - 0x48];
     f32 m58;
+    u8 pad5c[0x78 - 0x5C];
+    f32 m78;
 };
 }
 extern "C" {
@@ -235,13 +224,15 @@ extern "C" {
 struct Body {
     u8 pad[0x3C];
     Vec3 pos;
-    u8 pad48[0x72 - 0x48];
+    u8 pad48[0x6C - 0x48];
+    u8 m6c;
+    u8 pad6d[0x72 - 0x6D];
     u16 m72;
     u8 pad74[0x78 - 0x74];
     Sub78* m78;
     void* m7c;
     Sub80* m80;
-    u8 pad84[0x88 - 0x84];
+    s16 m84, m86;
     s16 m88, m8a, m8c, m8e;
     f32 m90;
     void* m94;
@@ -301,9 +292,6 @@ struct Body {
     Tgt* m9c;
     Tgt* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 void* fn_800A7460(void*, const char*);
@@ -380,7 +368,7 @@ void fn_800A47AC(Body* b, int mode) {
     t = Target(b);
     if (t != NULL) {
         if (t->m54 == 1) side = 1;
-        if (t->m78 != NULL && (fn_800A7460)(t->m78, lbl_80365064 + 0xF) != NULL) {
+        if (t->m78 != NULL && (fn_800A7460)(t->m78, STR_CAM_FLIP) != NULL) {
             side = side == 0;
         }
     }
@@ -422,12 +410,6 @@ namespace tu_f3 {
 #pragma push
 extern "C" {
 /* fn_800A4A98: exact (round m2, m2-b): written as if (m == NULL || (s = m->m44) == NULL) return; (gives the bne-over-b). */
-}
-extern "C" {
-extern const f32 lbl_804CD298;
-}
-extern "C" {
-extern u8 lbl_80382138[];
 }
 extern "C" {
 void* fn_80081050(void*, void*);
@@ -658,7 +640,7 @@ void fn_800A4BBC(Body* b) {
     b->m88 = 0;
     b->m8a = 0;
     b->m8c = 0;
-    b->m90 = (0.0f);
+    b->m90 = 0.0f;
     b->m8e = 0;
 }
 }
@@ -691,9 +673,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 f32 fn_800A84A4(const char*);
@@ -769,28 +748,24 @@ extern "C" {
 extern "C" {
 // Battle body: start a screen shake and a rumble for hit types 0x6D..0x6F.
 void fn_800A4BDC(Body* b, int k) {
-    const char* s;
     int r = 0;
     int a = 0;
     f32 v = 0.0f;
     switch (k) {
     case 0x6E:
-        s = lbl_80365064;
-        a = (int)(fn_800A84A4)(s + 0x1A);
-        v = (fn_800A84A4)(s + 0x27);
-        r = (int)(fn_800A84A4)(s + 0x36);
+        a = (int)(fn_800A84A4)(STR_HIT_TIME);
+        v = (fn_800A84A4)(STR_HIT_SIZE);
+        r = (int)(fn_800A84A4)(STR_HIT_PAD);
         break;
     case 0x6F:
-        s = lbl_80365064;
-        a = (int)(fn_800A84A4)(s + 0x45);
-        v = (fn_800A84A4)(s + 0x52);
-        r = (int)(fn_800A84A4)(s + 0x61);
+        a = (int)(fn_800A84A4)(STR_CRITICAL_TIME);
+        v = (fn_800A84A4)(STR_CRITICAL_SIZE);
+        r = (int)(fn_800A84A4)(STR_CRITICAL_PAD);
         break;
     case 0x6D:
-        s = lbl_80365064;
-        a = (int)(fn_800A84A4)(s + 0x70);
-        v = (fn_800A84A4)(s + 0x7D);
-        r = (int)(fn_800A84A4)(s + 0x8C);
+        a = (int)(fn_800A84A4)(STR_GUARD_TIME);
+        v = (fn_800A84A4)(STR_GUARD_SIZE);
+        r = (int)(fn_800A84A4)(STR_GUARD_PAD);
         break;
     }
     if (a != 0 && b->m88 >= 0) {
@@ -831,9 +806,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 int fn_800BD280(Tgt*);
@@ -911,7 +883,7 @@ Vec fn_800A4D88(Body* b) {
             r[n++] = (fn_800B3A1C)(t, (b->m72 >> 10) & 1, -1);
         }
         if (n == 2) {
-            f32 w = (fn_800A84A4)(lbl_80365064 + 0x9B);
+            f32 w = (fn_800A84A4)(STR_CAM_LEAN);
             sum.x = (fn_8001EF30)(r[1].x, r[0].x, 1.0f, w);
             sum.y = (fn_8001EF30)(r[1].y, r[0].y, 1.0f, w);
             sum.z = 0.0f;
@@ -950,9 +922,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 f32 fn_800A84A4(const char*);
@@ -1035,10 +1004,9 @@ f32 fn_800A5120(Body* b) {
     int n;
     int i;
     if ((b->m72 & 0xE000U) == 0x6000) {
-        const char* s = lbl_80365064;
         f32 k = 40.0f;
-        f32 lo = (fn_800A84A4)(s + 0xAA);
-        f32 hi = (fn_800A84A4)(s + 0xB7);
+        f32 lo = (fn_800A84A4)(STR_CAM_NEAR);
+        f32 hi = (fn_800A84A4)(STR_CAM_FAR);
         q = b;
         p = v;
         n = 0;
@@ -1088,9 +1056,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-}
-extern "C" {
-extern char lbl_80365064[];
 }
 extern "C" {
 f32 fn_800A84A4(const char*);
@@ -1187,16 +1152,15 @@ f32 fn_800A526C(Body* b) {
     if (!(b->m72 & 0x200)) return m;
     if (b->m7c != NULL && (b->m7c->m8 & 0x100)) {
         Tgt* t = Target(b);
-        if (t != NULL) return (fn_800A7370)(t->m78, lbl_80365064 + 0xC4);
+        if (t != NULL) return (fn_800A7370)(t->m78, STR_CAM_SCALE);
     }
-    const char* s = lbl_80365064;
     Tgt* c;
     Body* q;
     int i;
     for (q = b, i = 0; i < 2; i++, ADV(q)) {
         c = q->mA0[0];
         if ((fn_800BD280)(c)) {
-            f32 v = (fn_800A7370)(c->m78, s + 0xC4);
+            f32 v = (fn_800A7370)(c->m78, STR_CAM_SCALE);
             if (m < v) m = v;
         }
     }
@@ -1241,12 +1205,6 @@ struct Body {
     Tgt* m94;
     Tgt* m98;
 };
-}
-extern "C" {
-extern Vec lbl_80365040;
-}
-extern "C" {
-extern Vec lbl_8036504C;
 }
 extern "C" {
 u16* fn_8000F470();
@@ -1369,7 +1327,7 @@ void fn_800A53DC(Body* b) {
         (fn_80312378)(&b->m78->m10, &scale, &b->m78->m10);
     }
     if (b->m88 != 0) {
-        Vec v = lbl_80365040;
+        Vec v = {1.0f, 0.25f, 0.125f}; /* shake at full strength, before the turn around the view axis */
         b->m8c++;
         f32 a = (fn_80295940)((fn_8001EF30)(0.0f, 6.2831855f, b->m8a, b->m8c));
         a = (fn_8001EF30)(a, 0.0f, b->m8a, b->m8c);
@@ -1402,7 +1360,7 @@ void fn_800A53DC(Body* b) {
         b->m3c.z = 0.0f;
     }
     if ((b->m72 & 2) || (b->m72 & 4)) {
-        Vec s = lbl_8036504C;
+        Vec s = {1.0f, 1.0f, 1.0f};
         if (b->m72 & 2) s.x = -1.0f;
         if (b->m72 & 4) s.z = -1.0f;
         (fn_8031292C)(&sc, s.x, s.y, s.z);
@@ -1417,16 +1375,7 @@ void fn_800A53DC(Body* b) {
 namespace tu_f9 {
 #pragma push
 extern "C" {
-struct K20 { u8 p[0x20]; u8 m20; };
-}
-extern "C" {
-u8 fn_800A6844(K20* k, int a);
-}
-extern "C" {
 struct Cam { u8 p[0xD4]; Vec eye; Vec at; u8 pec[0x14C-0xEC]; f32 m14c; };
-}
-extern "C" {
-struct Bo { u8 p[0x64]; f32 m64; u8 p68[0xA]; u16 m72; u8 p74[0x70-0x74+0x10]; };
 }
 extern "C" {
 struct BO { u8 p[0x64]; f32 m64; u8 p68[8]; u8 m70; u8 p71; u16 m72; u8 p74[4]; u8* m78; };
@@ -1471,24 +1420,6 @@ extern "C" {
 void fn_8000FA98(Cam*);
 }
 extern "C" {
-extern const f32 lbl_804CD298;
-}
-extern "C" {
-extern const f32 lbl_804CD29C;
-}
-extern "C" {
-extern const f32 lbl_804CD2BC;
-}
-extern "C" {
-extern const f32 lbl_804CD2C0;
-}
-extern "C" {
-extern const f32 lbl_804CD2C4;
-}
-extern "C" {
-extern char lbl_80365064[];
-}
-extern "C" {
 void fn_800A59A4(BO* b) {
     Cam* c = (fn_8000F470)();
     if (b->m70) {
@@ -1503,28 +1434,28 @@ void fn_800A59A4(BO* b) {
         (fn_8001E6AC)(b->m78 + 0x10, m0);
         (fn_80312DB4)(m0, &c->eye, &e);
         (fn_80312DB4)(m0, &c->at, &a);
-        e.y = (0.0f);
-        a.y = (0.0f);
+        e.y = 0.0f;
+        a.y = 0.0f;
         (fn_80313484)(&a, &e, &f);
-        if ((0.0f) == (fn_80313508)(&f)) return;
+        if (0.0f == (fn_80313508)(&f)) return;
         (fn_803134C4)(&f, &f);
-        (fn_80312654)(m1, 0x79, (1.5707963705062866f));
+        (fn_80312654)(m1, 0x79, 1.5707964f);
         (fn_80312DB4)(m1, &f, &q);
         *(u32*)&w.x = 0; *(u32*)&w.y = 0; *(u32*)&w.z = 0;
         (fn_80175FF4)(&w, &q, &e, &a, &l);
-        (fn_803128AC)(m0, (2.0f) * -l.x, (2.0f) * -l.y, (2.0f) * -l.z);
+        (fn_803128AC)(m0, 2.0f * -l.x, 2.0f * -l.y, 2.0f * -l.z);
         (fn_80312DB4)(m0, &c->at, &c->at);
         (fn_80312DB4)(m0, &c->eye, &c->eye);
     }
     f32 g = b->m64;
     c->m14c = c->m14c * g;
-    if (c->m14c < (1.0f)) c->m14c = (1.0f);
-    if (c->m14c > (120.0f)) c->m14c = (120.0f);
+    if (c->m14c < 1.0f) c->m14c = 1.0f;
+    if (c->m14c > 120.0f) c->m14c = 120.0f;
     if (b->m72 & 0x20) {
         Vec v;
         (fn_800A4D88)(&v, b);
         c->at = v;
-        c->at.y += (fn_800A84A4)(lbl_80365064 + 0xCF);
+        c->at.y += (fn_800A84A4)(STR_CAM_HEIGHT);
     }
     (fn_8000F954)(c, 0, 1);
     (fn_8000FA98)(c);
@@ -1563,9 +1494,6 @@ struct Body {
 };
 }
 extern "C" {
-extern char lbl_80365064[];
-}
-extern "C" {
 int fn_80290DDC(char*, const char*, ...);
 }
 extern "C" {
@@ -1597,11 +1525,10 @@ extern "C" {
 void fn_800A5B84(Body* b) {
     char buf[0x40];
     Vec v0, v1, v2, v3;
-    const char* s = lbl_80365064;
-    (fn_80290DDC)(buf, s + 0xDE);
+    (fn_80290DDC)(buf, "xcam/cam");
     b->m78 = (fn_80006E1C)();
-    (fn_80009030)(b->m78, (fn_8017F37C)(buf, s + 0xE7, 0));
-    (fn_80009090)(b->m78, (fn_8017F37C)(buf, s + 0xEB, 0));
+    (fn_80009030)(b->m78, (fn_8017F37C)(buf, ".gs", 0));
+    (fn_80009090)(b->m78, (fn_8017F37C)(buf, ".g", 0));
     (fn_80006F20)(b->m78);
     (fn_80007A00)(b->m78, 0x8000000);
     b->m80 = (fn_8027E824)(4);
@@ -1683,46 +1610,8 @@ void fn_800A5D68(Body* b, u32 v, s32 c) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800A5DE8 from src/game/rG_800A3D88/fn_800A5DE8.cpp */
+/* ---- fn_800A5DE8 from src/game/rG_800A3D88/fn_800A5F08.cpp */
 namespace tu_f11 {
-#pragma push
-extern "C" {
-char* strcpy(char*, const char*);
-}
-extern "C" {
-void fn_80291110(char*, const char*);
-}
-extern "C" {
-void fn_800A8324(char*);
-}
-extern "C" {
-extern char lbl_80365064[];
-}
-extern "C" {
-struct A5 { u8 p[0x6D]; u8 m6d; u8 m6e; u8 p6f[7]; s8 m76; };
-}
-extern "C" {
-void
-fn_800A5DE8(A5* a) {
-    char buf[0x40];
-    buf[0] = 0;
-    switch (a->m76) {
-    case 0: strcpy(buf, lbl_80365064 + 0xEE); break;
-    case 1: strcpy(buf, lbl_80365064 + 0xFF); break;
-    case 2: strcpy(buf, lbl_80365064 + 0x110); break;
-    case 3: strcpy(buf, lbl_80365064 + 0x11F); break;
-    case 4: strcpy(buf, lbl_80365064 + 0x12E); break;
-    }
-    if (a->m6d) (fn_80291110)(buf, lbl_80365064 + 0x13B);
-    if (a->m6e) (fn_80291110)(buf, lbl_80365064 + 0x140);
-    (fn_800A8324)(buf);
-}
-}
-#pragma pop
-} /* namespace tu_f11 */
-
-/* ---- fn_800A5F08 from src/game/rG_800A3D88/fn_800A5F08.cpp */
-namespace tu_f12 {
 #pragma push
 extern "C" {
 struct Cam { u8 p[8]; u16 m8; u8 pA; u8 mB; };
@@ -1738,7 +1627,10 @@ struct Tgt { u8 p[0x80]; void* m80; };
 }
 extern "C" {
 struct Body {
-    u8 p[0x72];
+    u8 p[0x6D];
+    u8 m6d;
+    u8 m6e;
+    u8 p6f[3];
     u16 m72;
     u8 p74;
     u8 m75;
@@ -1756,7 +1648,14 @@ extern "C" {
 Cam* fn_800A6C38(void*);
 }
 extern "C" {
-Cam* fn_800A5DE8(Body*);
+char* strcpy(char*, const char*);
+}
+extern "C" {
+void fn_80291110(char*, const char*);
+}
+extern "C" {
+/* strcat */
+Cam* fn_800A8324(const char*);
 }
 extern "C" {
 void* fn_800B175C(void*, int);
@@ -1810,6 +1709,29 @@ static inline int Start(Body* b, Cam* c, BOOL adj) {
 }
 }
 extern "C" {
+/* The camera that keeps both in view, by how far they stand from each other (m76) and by the size of the unit. */
+Cam* fn_800A5DE8(Body* b) {
+    char buf[0x40];
+    buf[0] = 0;
+    switch (b->m76) {
+    case 0: strcpy(buf, STR_FOCUS_NEAR); break;
+    case 1: strcpy(buf, STR_FOCUS_FAR); break;
+    case 2: strcpy(buf, STR_FOCUS_AIR_NEAR); break;
+    case 3: strcpy(buf, STR_FOCUS_AIR_FAR); break;
+    case 4: strcpy(buf, STR_FOCUS_WALL); break;
+    }
+    if (b->m6d) (fn_80291110)(buf, STR_MIDDLE);
+    if (b->m6e) (fn_80291110)(buf, STR_LARGE);
+    return (fn_800A8324)(buf);
+}
+}
+#pragma pop
+} /* namespace tu_f11 */
+
+/* ---- fn_800A5F08 from src/game/rG_800A3D88/fn_800A5F08.cpp */
+namespace tu_f11 {
+#pragma push
+extern "C" {
 int fn_800A5F08(Body* b, void* e, int k) {
     BOOL adj = 0;
     if (e == NULL) return 0;
@@ -1826,7 +1748,7 @@ int fn_800A5F08(Body* b, void* e, int k) {
 }
 }
 #pragma pop
-} /* namespace tu_f12 */
+} /* namespace tu_f11 */
 
 /* ---- fn_800A6100 from src/game/rG_800A3D88/fn_800A471C.cpp */
 namespace tu_f1 {
@@ -1840,7 +1762,7 @@ void fn_800A6100(void* a, void* b, void* c) {
 } /* namespace tu_f1 */
 
 /* ---- fn_800A614C from src/game/rG_800A3D88/fn_800A5F08.cpp */
-namespace tu_f12 {
+namespace tu_f11 {
 #pragma push
 extern "C" {
 int fn_800A614C(Body* b, int k) {
@@ -1859,7 +1781,7 @@ int fn_800A614C(Body* b, int k) {
 }
 }
 #pragma pop
-} /* namespace tu_f12 */
+} /* namespace tu_f11 */
 
 /* ---- fn_800A633C from src/game/rG_800A3D88/fn_800A471C.cpp */
 namespace tu_f1 {
@@ -1872,306 +1794,58 @@ void fn_800A633C(void* a, void* b, void* c) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_800A6340 from src/game/rG_800A3D88/fn_800AADBC.cpp */
-namespace tu_f13 {
+/* ---- fn_800A6340 from src/game/rG_800A3D88/fn_800A471C.cpp */
+namespace tu_f1 {
 #pragma push
 extern "C" {
-struct SA { u8 pad[0x88]; void* m88; };
+void fn_800081D4(Sub78*);
 }
 extern "C" {
-struct R54 { u8 pad[0x54]; s8 m54; };
-}
-extern "C" {
-struct R88 { u8 pad[0xB]; s8 mB; };
-}
-extern "C" {
-void* fn_801D0214(void*, int);
-}
-extern "C" {
-R54* fn_800A93B8(SA*, void*);
-}
-extern "C" {
-int fn_801CFDEC(void*, int);
-}
-extern "C" {
-int fn_801D012C(void*, int);
-}
-extern "C" {
-void* fn_801D009C(void*, int);
-}
-extern "C" {
-void fn_801CE2F4(void*, int, SA*);
-}
-extern "C" {
-#undef SceneGlobal
-#define SceneGlobal SceneGlobalX
-}
-extern "C" {
-struct SceneGlobal { u8 p[0x15EC]; u32 flags; };
-}
-extern "C" {
-extern SceneGlobal lbl_803C8E80;
-}
-extern "C" {
-#undef fn_800AADBC
-#define fn_800AADBC fn_800AADBC__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800AADBC(SA* p, int k) {
-    int c = (fn_800A93B8)(p, (fn_801D0214)(p->m88, k))->m54;
-    if (((fn_801CFDEC)(p->m88, k) == 0 || ((R88*)p->m88)->mB == 1) && (fn_801D012C)(p->m88, k) != 0) {
-        void* q = (fn_801D009C)(p->m88, k);
-        int v = 0;
-        if (c == 0) v = 5;
-        if (c == 1) {
-            v = 6;
-            if (lbl_803C8E80.flags & 0xC00000) v = 10;
-        }
-        (fn_801CE2F4)(q, v, p);
-    }
-}
-#pragma pop
-}
-extern "C" {
-struct Hh { u16 pad0[4]; u16 m8; };
-}
-extern "C" {
-struct In { u8 pad[0x18]; u32 m18; f32 m1c, m20, m24; u8 p28[0x9C-0x28]; u32 m9c; u8 pa0[4]; Chr* a4; u8 pa8[8]; void* mb0; u8 pb4[0xC4-0xB4]; Hh* c4; };
-}
-extern "C" {
-struct PA { u8 pad[0x30]; In* m30; };
-}
-extern "C" {
-Vec fn_800B3824(Chr*, int);
-}
-extern "C" {
-Vec fn_800B377C(Chr*, int);
-}
-extern "C" {
-void fn_800E48C8(PA*, Vec*);
-}
-extern "C" {
-f32 fn_8001E064(s16);
-}
-extern "C" {
-void fn_800E49AC(PA*, f32);
-}
-extern "C" {
-#undef fn_800AAE94
-#define fn_800AAE94 fn_800AAE94__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800AAE94(PA* p) {
-    Chr* c = p->m30->a4;
-    if (p->m30->c4->m8 & 0x80) {
-        Vec w = (fn_800B3824)(c, -1);
-        (fn_800E48C8)(p, &w);
-        (fn_800E49AC)(p, (fn_8001E064)(c->m58));
-    }
-}
-#pragma pop
-}
-extern "C" {
-#undef fn_800AAF20
-#define fn_800AAF20 fn_800AAF20__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800AAF20(PA* p) {
-    Chr* c = p->m30->a4;
-    if (!(p->m30->c4->m8 & 0x80)) {
-        Vec w = (fn_800B377C)(c, -1);
-        (fn_800E48C8)(p, &w);
-        (fn_800E49AC)(p, (fn_8001E064)(c->m58));
-    }
-}
-#pragma pop
-}
-extern "C" {
-void fn_800E4904(PA*, int, AnimState*);
-}
-extern "C" {
-int fn_80007630(Mdl*, const char*);
-}
-extern "C" {
-int fn_800B4000(Chr*, int, Vec*, int, int);
-}
-extern "C" {
-void fn_800E48AC(PA*, f32, f32, f32);
-}
-extern "C" {
-extern char lbl_803657E8[];
-}
-extern "C" {
-/* NodeIdx: pool-order helper, not needed in the TU */
-}
-extern "C" {
-static inline Vec GetNode(Chr* c, const char* nm) {
-    Vec b;
-    *(u32*)&b.x = 0; *(u32*)&b.y = 0; *(u32*)&b.z = 0;
-    int k; if (c->mdl == NULL) k = -1; else { int t = (fn_80007630)(c->mdl, nm); k = t; } (fn_800B4000)(c, k, &b, -1, 0);
-    return b;
-}
-}
-extern "C" {
-#undef fn_800BA1C0
-#define fn_800BA1C0 fn_800BA1C0__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800BA1C0(PA* p) {
-    In* n = p->m30;
-    Chr* c = n->a4;
-    if (c == NULL) return;
-    AnimState* st = c->m7c;
-    if (n->m18 & 0x80000000) {
-        (fn_800E4904)(p, 3, st);
-    } else if (st != n->mb0) {
-        n->m9c = 0;
-        return;
-    }
-    Vec a = *(Vec*)&p->m30->m1c;
-    const char* nm = lbl_803657E8 + 0x26;
-    Vec d = GetNode(c, nm);
-    (fn_800E48AC)(p, d.x, a.y, d.z);
-}
-#pragma pop
-}
-extern "C" {
-struct FE { u8 p[0x3C]; int m3c, m40, m44; };
-}
-extern "C" {
-int fn_8001CD78(Mdl*);
-}
-extern "C" {
-void fn_8001B254(Mdl*);
-}
-extern "C" {
-FE* fn_80007F3C(Mdl*);
-}
-extern "C" {
-void fn_80008F54(Mdl*, int);
-}
-extern "C" {
-void fn_800180F0(Mdl*);
-}
-extern "C" {
-#pragma use_lmw_stmw on
-}
-extern "C" {
-#undef fn_800BE940
-#define fn_800BE940 fn_800BE940__tu_inl
-#pragma push
-#pragma force_active off
-static void fn_800BE940(Chr* c) {
-    if (c->mdl == NULL) return;
-    if (c->flags & 1) return;
-    FE* f = (fn_80007F3C)(c->mdl);
-    u8 v = ((u8*)c->mdl)[0x82];
-    (fn_8001CD78)(c->mdl);
-    (fn_8001B254)(c->mdl);
-    int a = f->m3c;
-    int b = f->m40;
-    int d = f->m44;
-    (fn_80008F54)(c->mdl, 0x87);
-    f->m3c = a;
-    f->m40 = b;
-    f->m44 = 0;
-    (fn_800180F0)(c->mdl);
-    if (d != 0) {
-        (fn_80008F54)(c->mdl, 0x8D);
-        f->m3c = 0;
-        f->m40 = 0;
-        f->m44 = d;
-        (fn_800180F0)(c->mdl);
-    }
-    f->m3c = a;
-    f->m40 = b;
-    f->m44 = d;
-    (fn_80008F54)(c->mdl, v);
-}
-#pragma pop
-}
-extern "C" {
-#pragma use_lmw_stmw off
-}
-extern "C" {
-struct FW { u8 p[0x34]; struct { u8 p[0x20]; u16 m20; }* m34; u8 p38[0x48-0x38]; u32 m48; };
-}
-extern "C" {
-extern const f32 lbl_804CD560;
-}
-extern "C" {
-void fn_800C4EDC(f32, FW*, int, int, int, int);
-}
-extern "C" {
-void fn_800C57B0(f32, FW*, int, int, int, int, int);
-}
-extern "C" {
-void fn_800C5A34(f32, FW*, int, int, int, int, int, int);
-}
-extern "C" {
-struct BB { u8 p[0x6C]; u8 m6c; u8 p6d[0xB]; Mdl* m78; u8 p7c[8]; s16 m84; s16 m86; };
-}
-extern "C" {
-void fn_800081D4(Mdl*);
-}
-extern "C" {
-void fn_800F199C(Mdl*, BB*);
+void fn_800F199C(Sub78*, Body*);
 }
 extern "C" {
 f32 fn_8001EBC8(f32, f32, f32, f32, int);
 }
 extern "C" {
-void fn_80008B50(Mdl*);
+void fn_80008B50(Sub78*);
 }
 extern "C" {
-void fn_800A53DC(BB*);
+void fn_800A53DC(Body*);
 }
 extern "C" {
-void fn_80007C58(Mdl*);
+void fn_80007C58(Sub78*);
 }
 extern "C" {
-int fn_8000BF68(Mdl*, int);
+int fn_8000BF68(Sub78*, int);
 }
 extern "C" {
-void fn_800A59A4(BB*);
+void fn_800A59A4(Body*);
 }
 extern "C" {
-extern const f32 lbl_804CD298;
-}
-extern "C" {
-extern const f32 lbl_804CD29C;
-}
-extern "C" {
-void fn_800A6340(BB* p) {
-    if (p->m6c == 0) return;
-    if (p->m78 == NULL) return;
-    (fn_800081D4)(p->m78);
-    (fn_800F199C)(p->m78, p);
-    if (p->m84 > 0) {
-        p->m86++;
-        *(f32*)((u8*)p->m78 + 0x78) = (fn_8001EBC8)((0.0f), (1.0f), p->m84, p->m86, 2);
-        if (p->m86 >= p->m84) {
-            (fn_80008B50)(p->m78);
-            p->m84 = 0;
+void fn_800A6340(Body* b) {
+    if (b->m6c == 0) return;
+    if (b->m78 == NULL) return;
+    (fn_800081D4)(b->m78);
+    (fn_800F199C)(b->m78, b);
+    if (b->m84 > 0) {
+        b->m86++;
+        b->m78->m78 = (fn_8001EBC8)(0.0f, 1.0f, b->m84, b->m86, 2);
+        if (b->m86 >= b->m84) {
+            (fn_80008B50)(b->m78);
+            b->m84 = 0;
         }
     }
-    (fn_800A53DC)(p);
-    (fn_80007C58)(p->m78);
-    if ((fn_8000BF68)(p->m78, 0)) (fn_800A59A4)(p);
+    (fn_800A53DC)(b);
+    (fn_80007C58)(b->m78);
+    if ((fn_8000BF68)(b->m78, 0)) (fn_800A59A4)(b);
 }
 }
 #pragma pop
-} /* namespace tu_f13 */
+} /* namespace tu_f1 */
 
 /* ---- fn_800A6440 from src/game/rG_800A3D88/fn_800A471C.cpp */
 namespace tu_f1 {
 #pragma push
-#undef SceneGlobal
-#undef fn_800AADBC
-#undef fn_800AAE94
-#undef fn_800AAF20
-#undef fn_800BA1C0
-#undef fn_800BE940
 extern "C" {
 void fn_800A6440(Body* b) {
     (fn_80081A90)(b->m80);
@@ -2188,6 +1862,29 @@ void fn_800A6440(Body* b) {
 namespace tu_f1 {
 #pragma push
 extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the name of the process is an object of its own */
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+/* Script of the process that the battle camera (Body) is. Command words: rJ_800799AC/NOTES.md, "Script format". */
+void* lbl_80382138[10] = {
+    (void*)0x2003, (void*)"E_BCamActor",
+    (void*)0x641002,                   /* layer 100: the end of the battle ends all its processes (fn_800A99C4) */
+    (void*)0x200F, (void*)fn_800A633C, /* loads the camera model */
+    (void*)0x2004, (void*)fn_800A6440, /* when it ends */
+    (void*)0x201A, (void*)fn_800A6340, /* every frame */
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 void* fn_800A6490(void* parent) {
     return (fn_80081050)(lbl_80382138, parent);
 }
@@ -2198,6 +1895,10 @@ void* fn_800A6490(void* parent) {
 /* ---- fn_800A64A0 from src/game/rG_800A3D88/fn_800A471C.cpp */
 namespace tu_f1 {
 #pragma push
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+#pragma readonly_strings on
+#pragma pop
 extern "C" {
 void* fn_800A64A0() {
     return (fn_80083B84)(lbl_80382138);

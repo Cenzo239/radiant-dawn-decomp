@@ -10,14 +10,12 @@
  *   src/game/rL_80133EB4/fn_80141650.c
  *   src/game/rL_80133EB4/fn_80141DCC.c
  *   src/game/rL_80133EB4/fn_801420B0.c
- *   src/game/rL_80133EB4/fn_80146BAC.cpp
+ *   src/game/rL_80133EB4/fn_80142C44.cpp
  *   src/game/rL_80133EB4/fn_80143374.cpp
  *   src/game/rL_80133EB4/fn_8014348C.cpp
  *   src/game/rL_80133EB4/fn_small.cpp
- *   src/game/rL_80133EB4/fn_801435E4.cpp
- *   src/game/rL_80133EB4/fn_8013B74C.cpp
+ *   src/game/rL_80133EB4/fn_801435E0.cpp
  *   src/game/rL_80133EB4/fn_80143908.cpp
- *   src/game/rL_80133EB4/fn_80143D88.cpp
  */
 #pragma force_active off
 #include "game/rL_80133EB4/map3d.h"
@@ -33,82 +31,10 @@ namespace tu_f0 {
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
-struct Cl4 { u8 r, g, b, a; };
-}
-extern "C" {
-extern u8 lbl_803EC898[];
-}
-extern "C" {
 extern MapModel* fn_8013B9A8(void);
 }
 extern "C" {
-extern void fn_803031CC(void);
-}
-extern "C" {
-extern void fn_80302B80(int, int);
-}
-extern "C" {
-extern void fn_80303200(int, int, int, int, int);
-}
-extern "C" {
-extern void fn_80021B2C(int);
-}
-extern "C" {
-extern void fn_80021A08(int, int, int, int, int, int, int);
-}
-extern "C" {
-extern void fn_80021958(int, Cl4);
-}
-extern "C" {
-extern void fn_800218A8(int, Cl4);
-}
-extern "C" {
-extern void fn_80021BF4(int);
-}
-extern "C" {
-extern void fn_80021EF8(int, int);
-}
-extern "C" {
-extern void fn_80021CB4(int, int, int, int);
-}
-extern "C" {
-extern void fn_80021C34(int);
-}
-extern "C" {
-extern void fn_80021F7C(int, int, int, int);
-}
-extern "C" {
 extern void fn_803128AC(void*, f32, f32, f32);
-}
-extern "C" {
-extern void* fn_8000FB88(void);
-}
-extern "C" {
-extern void fn_80312378(void*, void*, void*);
-}
-extern "C" {
-extern void fn_80307E48(void*, int);
-}
-extern "C" {
-extern void fn_80021784(int);
-}
-extern "C" {
-extern void fn_80021BA4(int, int, int, int);
-}
-extern "C" {
-extern void fn_80022158(int, int, int);
-}
-extern "C" {
-extern void fn_80306FD8(int, int, int, int, int);
-}
-extern "C" {
-void fn_8013F238(void);
-}
-extern "C" {
-struct Path { s8 x[0x40]; s8 y[0x40]; s8 cost[0x40]; s8 shape[0x40]; s8 n; };
-}
-extern "C" {
-void fn_8013FC20(Path* p, s8 c);
 }
 extern "C" {
 extern u8* fn_8000F470(void);
@@ -134,6 +60,10 @@ extern f32 fn_80313508(Vec*);
 extern "C" {
 extern f32 fn_8031354C(Vec*, Vec*);
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80140BA4(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.0f; tu_f = 1.0f; } }
+#pragma pop
 extern "C" {
 f32 fn_80140BA4(void) {
     u8 m[0x30];
@@ -177,8 +107,6 @@ struct MM {
     u8 xe4[0x30];
 };
 struct Lit { u8 pad[0xD4]; Vec a; Vec b; };
-struct Fx { u8 pad[0x30]; u8* x30; };
-struct PosT { u8 pad[4]; u8 x4; u8 pad5; s8 x6, x7; };
 extern "C" {
 extern MM* fn_8013B9A8(void);
 }
@@ -202,42 +130,6 @@ extern void fn_80312378(void*, void*, void*);
 }
 extern "C" {
 extern void fn_80312A50(void*, Vec*, Vec*);
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern u8 lbl_803EC898[];
-}
-extern "C" {
-extern u8* lbl_804CB814;
-}
-extern "C" {
-extern Fx* lbl_804CB868;
-}
-extern "C" {
-extern Fx* lbl_804CB86C;
-}
-extern "C" {
-extern int fn_80060780(void*);
-}
-extern "C" {
-extern PosT* fn_80062A9C(void*, int);
-}
-extern "C" {
-extern int fn_8010E2F4(void*);
-}
-extern "C" {
-extern f32 fn_80113F00(void*, f32, f32);
-}
-extern "C" {
-extern void fn_800E48AC(void*, f32, f32, f32);
-}
-extern "C" {
-/* Place: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80140954(void);
 }
 extern "C" {
 int fn_80140C8C(Lit* l, Mtx* out, f32 h) {
@@ -297,6 +189,12 @@ struct MM {
     u8 pade0[4];
     u8 xe4[0x30];
 };
+/* A camera (GCamera of rA_800068A0/fn_8000F48C.cpp); only its view matrix is used here. */
+struct Camera {
+    u8 pad0[0xA4];
+    Mtx view; /* 0xA4 */
+    u8 padD4[0x150 - 0xD4];
+};
 #undef FIFO
 #define FIFO (*(volatile f32*)0xCC008000)
 extern "C" {
@@ -306,7 +204,11 @@ extern "C" {
 static const Color sC2 = {0, 0xFF, 0, 0xFF};
 }
 extern "C" {
-extern u8 lbl_80413D50[];
+extern Camera lbl_80413D50;
+}
+extern "C" {
+/* the current camera mirrored on the water */
+Camera lbl_80413D50;
 }
 extern "C" {
 extern MM* fn_8013B9A8(void);
@@ -469,14 +371,14 @@ void fn_80140E68(void) {
     f32 h = mm->x5c * (5.0f * mm->scale);
     h += v.y;
     void* cam = (fn_8000F470)();
-    u8* q = lbl_80413D50;
+    Camera* q = &lbl_80413D50;
     (fn_80140C8C)(cam, &md, h);
     (fn_8000F7F4)(cam, q);
     (fn_8000F468)(q);
     (fn_8000F9C8)(q, 0, 0, 0x130, 0x1C0);
     (fn_8000F9E8)(q, 0.0f, 0.0f, 304.0f, 448.0f);
     (fn_800100C8)(0);
-    (fn_80312378)(q + 0xA4, &md, q + 0xA4);
+    (fn_80312378)(&q->view, &md, &q->view);
     (fn_8000FA30)(q);
     (fn_80011274)();
     u32* p = (fn_8013B260)(mm, 0);
@@ -624,6 +526,10 @@ static inline void ProjectFromAbove(MapView* map, Mtx out, Mtx model, f32 x, f32
     fn_80312378(look, model, look);
     fn_80312378(light, look, out);
 }
+#pragma push
+#pragma force_active off
+void tu_ord_fn_80141334(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 0.5f; tu_f = -1.0f; tu_d = tu_u; }
+#pragma pop
 int fn_80141334(int tev) {
     MapView* map = fn_8013B9A8();
     if (map == NULL) return 0;
@@ -685,6 +591,10 @@ static inline void SetBlendInputs(int* blend, int layerReg) {
     in[0] = fn_8001212C(blend[0]);
     in[1] = fn_8001212C(layerReg);
 }
+#pragma push
+#pragma force_active off
+void tu_ord_fn_80141650(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 255.0f; tu_f = 128.0f; tu_d = tu_i; }
+#pragma pop
 void fn_80141650(Model* a, void* cam, Material* mat, void* res) {
     Mtx mtx;
     Mtx model;
@@ -852,6 +762,10 @@ extern f32 fn_80140BA4(void);
 extern int fn_80141334(int stage);
 /* pool_9910: pool-order helper, not needed in the TU */
 /* pool_9928: pool-order helper, not needed in the TU */
+#pragma push
+#pragma force_active off
+void tu_ord_fn_801420B0(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 3.200000047683716f; tu_f = 2.0f; tu_f = 3.0f; tu_f = 0.800000011920929f; }
+#pragma pop
 void fn_801420B0(Model* a, void* cam, Material* mat, void* res) {
     Mtx mtx;
     Mtx model;
@@ -987,9 +901,13 @@ void fn_801420B0(Model* a, void* cam, Material* mat, void* res) {
 #pragma pop
 #pragma cplusplus on
 
-/* ---- fn_80142C44 from src/game/rL_80133EB4/fn_80146BAC.cpp */
+/* ---- fn_80142C44 from src/game/rL_80133EB4/fn_80142C44.cpp */
 namespace tu_f7 {
 #pragma push
+extern "C" {
+/* Functions of the map's materials (names guessed): fn_80142C44 for those named map_trans, fn_80143054 for kbwater, the
+ * water of the backgrounds, and fn_80143180 for the picture that the water mirrors. fn_801435E0.cpp puts them there. */
+}
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -1167,7 +1085,7 @@ void fn_80142D90(Model* a, void* cam, Material* mat, void* res) {
 #pragma pop
 #pragma cplusplus on
 
-/* ---- fn_80143054 from src/game/rL_80133EB4/fn_80146BAC.cpp */
+/* ---- fn_80143054 from src/game/rL_80133EB4/fn_80142C44.cpp */
 namespace tu_f7 {
 #pragma push
 #pragma auto_inline off
@@ -1202,7 +1120,7 @@ void fn_80143054(void* a, void* b, int c, int d) {
 #pragma pop
 } /* namespace tu_f7 */
 
-/* ---- fn_80143180 from src/game/rL_80133EB4/fn_80146BAC.cpp */
+/* ---- fn_80143180 from src/game/rL_80133EB4/fn_80142C44.cpp */
 namespace tu_f7 {
 #pragma push
 #pragma auto_inline off
@@ -1295,36 +1213,6 @@ extern "C" {
 extern u8 lbl_80386490[];
 }
 extern "C" {
-extern u8 lbl_80386540[];
-}
-extern "C" {
-extern u8 lbl_80369AF8[];
-}
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern u8 lbl_80413EA0[];
-}
-extern "C" {
-extern void* lbl_80413F00[3];
-}
-extern "C" {
-extern u8 lbl_804CB870;
-}
-extern "C" {
-extern u8 lbl_804CB871;
-}
-extern "C" {
-extern u16 lbl_804CB872;
-}
-extern "C" {
-extern u16 lbl_804CB874;
-}
-extern "C" {
-extern char lbl_80369BA8[];
-}
-extern "C" {
 extern MapModel* fn_8013B9A8(void);
 }
 extern "C" {
@@ -1388,40 +1276,10 @@ extern "C" {
 extern void fn_80021F7C(void*, int, int, void*);
 }
 extern "C" {
-extern void fn_80312D2C(void*, f32, f32, f32, f32, f32, f32, f32, f32);
-}
-extern "C" {
-extern void fn_803128AC(void*, f32, f32, f32);
-}
-extern "C" {
-extern void fn_80312318(void*);
-}
-extern "C" {
-extern void* fn_80078CCC(int, const char*, int);
-}
-extern "C" {
-extern void fn_80305A40(void*, void*, int, int, int, int, int, int);
-}
-extern "C" {
-extern void fn_80305C94(void*, int, int, int, int, int, f32, f32, f32);
-}
-extern "C" {
-extern void DCFlushRange(void*, u32);
-}
-extern "C" {
-extern void fn_801476E8(void);
-}
-extern "C" {
 void fn_8014348C(void);
 }
 extern "C" {
 void fn_801444B8(void);
-}
-extern "C" {
-void fn_801475F4(void);
-}
-extern "C" {
-void fn_80147D78(void);
 }
 extern "C" {
 extern u8* fn_80010BB0(int);
@@ -1443,9 +1301,6 @@ extern void fn_80011280(u8*);
 }
 extern "C" {
 extern void fn_800218A8(int, void*);
-}
-extern "C" {
-extern void* fn_8001D3B4(void*);
 }
 extern "C" {
 void fn_80143390(void) {
@@ -1478,55 +1333,11 @@ extern "C" {
 }
 #pragma auto_inline off
 extern "C" {
-struct Color { u8 r, g, b, a; };
-}
-extern "C" {
-extern u8 lbl_804CB830;
-}
-extern "C" {
-extern u8 lbl_804CB839;
-}
-extern "C" {
-extern u8 lbl_804CB83A;
-}
-extern "C" {
-extern u8 lbl_804CB83B;
-}
-extern "C" {
-extern Color lbl_804CB83C;
-}
-extern "C" {
-extern u8 lbl_804CB834;
-}
-extern "C" {
-extern u32 lbl_804CB700;
-}
-extern "C" {
 struct Sc;
 }
 extern "C" {
-extern Sc* lbl_804CB860;
-}
-extern "C" {
-extern void fn_80135C44(void*, int, int, int);
-}
-extern "C" {
-extern void fn_8013A054(Sc*);
-}
-extern "C" {
-extern void fn_80078E24(void*);
-}
-extern "C" {
-extern void fn_8013CE9C(void*);
-}
-extern "C" {
-extern void fn_8013D404(void*);
-}
-extern "C" {
-extern void fn_8013D7B4(void*);
-}
-extern "C" {
-extern void fn_80143D88(void*);
+/* the map model */
+extern Sc* fn_8013B9A8(void);
 }
 extern "C" {
 extern void fn_80144938(void*);
@@ -1541,64 +1352,7 @@ extern "C" {
 extern void fn_80082230(void*);
 }
 extern "C" {
-extern void fn_8012D908(void);
-}
-extern "C" {
-extern void fn_8013BEE4(void*);
-}
-extern "C" {
 extern void fn_80081A90(void*);
-}
-extern "C" {
-extern void* fn_80081050(void*, int);
-}
-extern "C" {
-extern void fn_800846BC(void*);
-}
-extern "C" {
-extern void fn_80083DC4(void*, int);
-}
-extern "C" {
-extern void* fn_800811E4(void*, void*);
-}
-extern "C" {
-extern void fn_800E24F8(void*);
-}
-extern "C" {
-extern void fn_801379F8(Sc*, int);
-}
-extern "C" {
-extern void fn_80146BAC(void*, int);
-}
-extern "C" {
-extern void fn_80146B40(void*);
-}
-extern "C" {
-extern void fn_8013BC74(void*, void*);
-}
-extern "C" {
-extern void fn_801CA4FC(void*, int);
-}
-extern "C" {
-extern void fn_801CA568(void*, int);
-}
-extern "C" {
-extern void fn_80010788(int, int, void*, void*);
-}
-extern "C" {
-extern void fn_8013F3D8(void);
-}
-extern "C" {
-extern void fn_801402B8(void*);
-}
-extern "C" {
-extern void fn_8013FCE8(void*, int, int);
-}
-extern "C" {
-extern void fn_8014021C(void*, int);
-}
-extern "C" {
-extern void fn_8013FC20(void*, int);
 }
 extern "C" {
 extern void fn_80011274(void);
@@ -1622,12 +1376,6 @@ extern "C" {
 extern void fn_801444B8(void);
 }
 extern "C" {
-extern void fn_80147EF4(int);
-}
-extern "C" {
-extern void* fn_80083B84(void*);
-}
-extern "C" {
 extern void fn_800068EC(void*, void*, int);
 }
 extern "C" {
@@ -1640,243 +1388,16 @@ extern "C" {
 extern void fn_800C835C(u8, int);
 }
 extern "C" {
-extern u8 lbl_80386158[];
-}
-extern "C" {
-extern u8 lbl_80386174[];
-}
-extern "C" {
-extern u8 lbl_803861A0[];
-}
-extern "C" {
-extern u8 lbl_803697B4[];
-}
-extern "C" {
-extern u8 lbl_80386320[];
-}
-extern "C" {
-extern u8 lbl_8038634C[];
-}
-extern "C" {
-extern u8 lbl_80386378[];
-}
-extern "C" {
-extern u8 lbl_803863E8[];
-}
-extern "C" {
-extern u8 lbl_80386468[];
-}
-extern "C" {
-extern u8 lbl_80386698[];
-}
-extern "C" {
-extern u8 lbl_803866C0[];
-}
-extern "C" {
 extern u8 lbl_80369BBC[];
-}
-extern "C" {
-extern void* lbl_804CB868;
-}
-extern "C" {
-extern void* lbl_804CB86C;
 }
 extern "C" {
 extern void* lbl_804CB880;
 }
 extern "C" {
-extern f32 lbl_804CB854;
-}
-extern "C" {
-extern f32 lbl_804CB858;
-}
-extern "C" {
-struct Cam { u8 pad0[8]; f32 x8; u8 padC[4]; f32 x10; };
-}
-extern "C" {
-extern Cam* lbl_804CB85C;
-}
-extern "C" {
-void fn_80134E90(u8 x);
-}
-extern "C" {
-void fn_80134E98(
-u8 a, u8 b, u8 c, const Color& d
-);
-}
-extern "C" {
-struct T50 { u8 pad0[8]; struct N50* n; u8 padC[0x50 - 0xC]; s16 cnt; s16 cnt52; };
-}
-extern "C" {
-struct N50 { u8 pad0[0xB8]; u32 flags; u8 padBC[4]; };
-}
-extern "C" {
-u8 fn_8013554C(u8* p);
-}
-extern "C" {
-int fn_801357C8(T50* p, u32 m);
-}
-extern "C" {
-void fn_80135F88(void* a, int b, int c);
-}
-extern "C" {
-f32 fn_80138698(void);
-}
-extern "C" {
-struct E18 { u8 pad0[0x14]; void* key; };
-}
-extern "C" {
-struct T114 { u8 pad0[0x114]; E18 e[16]; };
-}
-extern "C" {
-E18* fn_8013A890(T114* t, void* key);
-}
-extern "C" {
-struct T1C { u8 pad0[0x1C]; void* tbl[8]; u32 w[4]; };
-}
-extern "C" {
-void fn_8013B1F4(T1C* t);
-}
-extern "C" {
-void fn_8013B21C(T1C* t, void* x);
-}
-extern "C" {
-void* fn_8013B260(T1C* t, int i);
-}
-extern "C" {
-void fn_8013B270(T1C* t);
-}
-extern "C" {
-struct M0D { u8 pad0[0x14]; u32 flags; u8 pad18[0xD0 - 0x18]; };
-}
-extern "C" {
-struct T0D { u8 pad0[0xC]; M0D* m; u8 pad10[0x52 - 0x10]; s16 n; };
-}
-extern "C" {
-void fn_8013B288(T0D* t, u32 x);
-}
-extern "C" {
-struct O31 { u8 pad0[0x31]; u8 x31; };
-}
-extern "C" {
-struct H18 { u8 pad0[0x18]; O31* o; };
-}
-extern "C" {
-/* O31Draw: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_8013B974(void);
-}
-extern "C" {
-Sc* fn_8013B9A8(void);
-}
-extern "C" {
-struct Sc { u8 pad0[0x10]; u32 x10; u8 pad14[0x60 - 0x14]; u8 x60; u8 pad61[0xB4 - 0x61]; u32 pad_b0_bit31 : 1; u32 bit30 : 1; };
-}
-extern "C" {
-u32 fn_8013B9B0(void);
-}
-extern "C" {
-u32 fn_8013B9CC(void);
-}
-extern "C" {
-void fn_8013BE60(void);
-}
-extern "C" {
-void fn_8013BE90(void* x, int parent);
-}
-extern "C" {
-void fn_8013BED8(void);
-}
-extern "C" {
-void fn_8013C148(void* p);
-}
-extern "C" {
-void fn_8013C200(void);
-}
-extern "C" {
-struct P18 { u8 pad0[0x18]; void* x18; };
-}
-extern "C" {
-void fn_8013C20C(P18* p);
-}
-extern "C" {
-void fn_8013C224(int parent);
-}
-extern "C" {
-void fn_8013C9CC(void);
-}
-extern "C" {
-int fn_8013CC7C(void* p);
-}
-extern "C" {
-void fn_8013DA14(void* p);
-}
-extern "C" {
-void fn_8013DA18(void* p);
-}
-extern "C" {
-void fn_8013DA1C(void* p);
-}
-extern "C" {
-struct W70 { u8 pad0[0x30]; u8* w[16]; int n; u32 x74; };
-}
-extern "C" {
-void fn_8013DD44(W70* p);
+struct Sc { u8 pad0[0x60]; u8 x60; };
 }
 extern "C" {
 struct P30 { u8 pad0[0x30]; void* x30; };
-}
-extern "C" {
-void fn_8013E014(P30* p);
-}
-extern "C" {
-void fn_8013E054(void* x, void* parent);
-}
-extern "C" {
-void fn_8013E158(P30* p);
-}
-extern "C" {
-void fn_8013E198(void* x, void* parent);
-}
-extern "C" {
-void fn_8013E1D0(void);
-}
-extern "C" {
-void fn_8013E314(void* x, void* parent);
-}
-extern "C" {
-void fn_8013F138(void);
-}
-extern "C" {
-void fn_8013F1C4(void);
-}
-extern "C" {
-void fn_8013F204(void);
-}
-extern "C" {
-void fn_8013F808(void);
-}
-extern "C" {
-extern u8 lbl_80413C48[];
-}
-extern "C" {
-void fn_8014083C(u8 a, u8 b, u8 c);
-}
-extern "C" {
-void fn_80140864(s8 a, s8 b);
-}
-extern "C" {
-void fn_80140880(void);
-}
-extern "C" {
-void fn_8014089C(int a);
-}
-extern "C" {
-void fn_801408AC(s8 a);
-}
-extern "C" {
-void fn_80140B58(void);
 }
 extern "C" {
 struct P14 { u8 pad0[0x14]; u8* x14; };
@@ -1932,337 +1453,225 @@ void fn_801435A4(void) {
 #pragma pop
 } /* namespace tu_f10 */
 
-/* ---- fn_801435E0 from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f10 {
-#pragma push
-#pragma auto_inline off
-extern "C" {
-void fn_801435E0(void* p) { (fn_80143D88)(p); }
-}
-#pragma pop
-} /* namespace tu_f10 */
-
-/* ---- fn_801435E4 from src/game/rL_80133EB4/fn_801435E4.cpp */
+/* ---- fn_801435E0 from src/game/rL_80133EB4/fn_801435E0.cpp */
 namespace tu_f11 {
 #pragma push
 extern "C" {
-/* Mostly process callbacks for map screens: phase banner, fades, weather, screen capture. */
+/* E_MapShader, the process behind the moving materials of the map (names guessed): its script and callbacks, its start
+ * and the memory of the water's ripples, which fn_80143908.cpp moves. Feeds only link unit 80140BA4-801442E0: the script
+ * is defined here. */
 }
 #pragma auto_inline off
 #pragma use_lmw_stmw on
-extern "C" {
-extern u8 lbl_803CAB38[];
-}
-extern "C" {
-extern u8 lbl_80386540[];
-}
-extern "C" {
-extern u8 lbl_803865F0[];
-}
-extern "C" {
-extern u8 lbl_80386618[];
-}
-extern "C" {
-extern u8 lbl_80386670[];
-}
-extern "C" {
-extern u8 lbl_80386698[];
-}
-extern "C" {
-extern u8 lbl_803866C0[];
-}
-extern "C" {
-extern u8 lbl_80369AF8[];
-}
-extern "C" {
-extern char lbl_80369B30[];
-}
-extern "C" {
-extern u8 lbl_804CB830;
-}
-extern "C" {
-extern u8 lbl_804CB870;
-}
-extern "C" {
-extern u8 lbl_804CB871;
-}
-extern "C" {
-extern u16 lbl_804CB872;
-}
-extern "C" {
-extern u16 lbl_804CB874;
-}
-extern "C" {
-extern void* lbl_80413F00[3];
-}
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
+/* The process (MapEffect of u_80140BA4.h). */
+struct MapShader {
+    u8 pad0[0x30];
+    u32 time;         /* 0x30: of the pulsing tint (fn_80141650) */
+    f32 scroll;       /* 0x34: of the water (fn_801420B0) */
+    void* mirrorWork; /* 0x38: memory of the picture that the water mirrors, */
+    void* mirror;     /* 0x3C: the picture, which fn_80140E68 draws */
+    void* x40;
+    u8* work;         /* 0x44: memory of the ripples */
+    u8* tex;          /* 0x48: 32x32 IA8 texture being drawn */
+    u8* back;         /* 0x4C: texture being written */
+    f32* s;           /* 0x50: heights, 32x32 */
+    f32* t;           /* 0x54 */
+    f32* vs;          /* 0x58: speeds */
+    f32* vt;          /* 0x5C */
+};
 extern "C" {
 extern MapModel* fn_8013B9A8(void);
 }
 extern "C" {
-extern u32 fn_8013B9CC(void);
+extern void fn_8013602C(MapModel*, void* material, void* func);
 }
 extern "C" {
-extern void fn_8013602C(MapModel*, void*, void*);
+/* takes a function off the map's materials */
+extern void fn_80010788(int layer, int priority, void* draw, void* arg);
 }
 extern "C" {
-extern void fn_80135F90(MapModel*, int, void*, int, int, int);
+/* queue a draw function */
+extern void* fn_80081050(void* script, void* parent);
+}
+extern "C" {
+/* start a process */
+extern u8* fn_80078D9C(u32 size, const char* name, int);
 }
 extern "C" {
 extern void fn_80078E24(void*);
 }
 extern "C" {
-extern void fn_80010788(int, int, void*, void*);
+/* free */
+extern void fn_8017F464(void*, int value, u32 size);
 }
 extern "C" {
-extern void fn_80143908(void*);
-}
-extern "C" {
-extern void fn_80140E68(void);
-}
-extern "C" {
-extern void* fn_80083B84(void*);
-}
-extern "C" {
-extern void fn_80083B78(void*);
-}
-extern "C" {
-extern void* fn_80081050(void*, void*);
-}
-extern "C" {
-extern void* fn_80081194(void*, void*);
-}
-extern "C" {
-extern void* fn_800811E4(void*, void*);
-}
-extern "C" {
-extern void fn_800846BC(void*);
-}
-extern "C" {
-extern void fn_8001D424(void*);
-}
-extern "C" {
-extern void* fn_8001D3B4(void*);
-}
-extern "C" {
-extern u8 fn_8001F04C(int, int, int, int);
-}
-extern "C" {
-extern f32 fn_8001EF30(f32, f32, f32, f32);
-}
-extern "C" {
-extern f32 fn_8001EBC8(f32, f32, f32, f32, int);
-}
-extern "C" {
-extern void fn_80043DE8(int);
-}
-extern "C" {
-extern void fn_80053A7C(void);
-}
-extern "C" {
-extern void fn_800E24F8(const char*);
-}
-extern "C" {
-extern int fn_800E272C(const char*);
-}
-extern "C" {
-extern u8* fn_80060728(void*);
-}
-extern "C" {
-extern void fn_8017F4A0(void*, void*, u32);
-}
-extern "C" {
+/* fill with words */
 extern void DCFlushRange(void*, u32);
 }
 extern "C" {
-extern void fn_801476E8(void);
+extern int fn_8030585C(int w, int h, int fmt, int mip, int maxLod);
 }
 extern "C" {
-extern void fn_80147EF4(int);
+/* GXGetTexBufferSize */
+extern u32 fn_80089ED0(void);
 }
 extern "C" {
-extern void fn_80147B58(void);
+/* random number */
+extern void fn_80140E68(void);
 }
 extern "C" {
-struct SndV {
-    virtual void v08();
-    virtual void v0C();
-    virtual int v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24(int);
-};
+extern void fn_80143908(MapShader*);
 }
 extern "C" {
-extern SndV* fn_8024F484(s8);
+extern void fn_80143D88(MapShader*);
 }
 extern "C" {
-struct PA { u8 pad0[0x30]; u8 x30; s8 x31; u8 pad32[6]; void* x38; void* x3c; void* x40; void* x44; void* x48; void* x4c; void* x50; void* x54; void* x58; void* x5c; };
-}
-extern "C" {
-void fn_801435E4(PA* p) {
-    MapModel* mm = (fn_8013B9A8)();
-    if (mm) (fn_8013602C)(mm, 0, 0);
-    p->x3c = 0;
-    p->x40 = 0;
-    p->x50 = 0;
-    p->x54 = 0;
-    p->x58 = 0;
-    p->x5c = 0;
-    (fn_80078E24)(p->x38);
-    p->x38 = 0;
-    (fn_80078E24)(p->x44);
-    p->x44 = 0;
-}
+/* The start: puts the draw functions on the materials. */
+void fn_801435E0(MapShader* p) { (fn_80143D88)(p); }
 }
 #pragma pop
 } /* namespace tu_f11 */
 
-/* ---- fn_80143660 from src/game/rL_80133EB4/fn_801435E4.cpp */
+/* ---- fn_801435E4 from src/game/rL_80133EB4/fn_801435E0.cpp */
 namespace tu_f11 {
 #pragma push
 #pragma auto_inline off
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
 extern "C" {
-struct PB { u8 pad0[0x30]; u32 t; f32 x34; u8 pad38[4]; void* x3c; };
+/* The end: takes them off and frees the textures. */
+void fn_801435E4(MapShader* p) {
+    MapModel* mm = (fn_8013B9A8)();
+    if (mm) (fn_8013602C)(mm, 0, 0);
+    p->mirror = 0;
+    p->x40 = 0;
+    p->s = 0;
+    p->t = 0;
+    p->vs = 0;
+    p->vt = 0;
+    (fn_80078E24)(p->mirrorWork);
+    p->mirrorWork = 0;
+    (fn_80078E24)(p->work);
+    p->work = 0;
 }
+}
+#pragma pop
+} /* namespace tu_f11 */
+
+/* ---- fn_80143660 from src/game/rL_80133EB4/fn_801435E0.cpp */
+namespace tu_f11 {
+#pragma push
+#pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
 extern "C" {
-void fn_80143660(PB* p) {
+/* Every frame */
+void fn_80143660(MapShader* p) {
     MapModel* mm;
     (fn_80143908)(p);
-    if (p->x3c) (fn_80010788)(0, 0x42, fn_80140E68, 0);
+    if (p->mirror) (fn_80010788)(0, 0x42, fn_80140E68, 0);
     mm = (fn_8013B9A8)();
     if (mm) {
-        p->x34 += 0.01f;
-        p->t += ((u8*)mm)[0x65];
+        p->scroll += 0.01f;
+        p->time += ((u8*)mm)[0x65];
     }
 }
 }
 #pragma pop
 } /* namespace tu_f11 */
 
-/* ---- fn_801436DC from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f10 {
+/* ---- fn_801436DC from src/game/rL_80133EB4/fn_801435E0.cpp */
+namespace tu_f11 {
 #pragma push
 #pragma auto_inline off
+#pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
 extern "C" {
-void
-fn_801436DC(
-int parent
-) {
-(fn_80081050)(lbl_80386468, parent);
+extern void* lbl_80386468[10];
 }
+extern "C" {
+/* 0x2003 name, 0x100A go on in the next frame, 0x2004 end callback, 0x200F call, 0x201A call every frame, 0 end */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off /* the name is an object of its own, in front of the pool of the functions */
+}
+extern "C" {
+void* lbl_80386468[10] = {
+    (void*)0x2003, (void*)"E_MapShader",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_801435E4,
+    (void*)0x200F, (void*)fn_801435E0,
+    (void*)0x201A, (void*)fn_80143660,
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+void* fn_801436DC(void* parent) { return (fn_80081050)(lbl_80386468, parent); }
 }
 #pragma pop
-} /* namespace tu_f10 */
+} /* namespace tu_f11 */
 
-/* ---- fn_801436EC from src/game/rL_80133EB4/fn_8013B74C.cpp */
-namespace tu_f12 {
+/* ---- fn_801436EC from src/game/rL_80133EB4/fn_801435E0.cpp */
+namespace tu_f11 {
 #pragma push
+#pragma auto_inline off
 #pragma use_lmw_stmw on
-struct N { s16 v[4]; void* x8; };
-struct Mp { u8 p[0x20000]; };
-struct Rain { u8 pad[0x44]; u8* x44; u8* x48; u8* x4c; f32* x50; f32* x54; f32* x58; f32* x5c; };
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, in front of the pool of the functions */
+#pragma pop
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_801436EC(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 50.0f; tu_f = 200.0f; } }
+#pragma pop
 extern "C" {
-extern const char lbl_803694D4[];
-}
-extern "C" {
-extern Mp lbl_803EC898;
-}
-extern "C" {
-extern u8 lbl_803699B0[];
-}
-extern "C" {
-extern void fn_80290DDC(char*, const char*, ...);
-}
-extern "C" {
-extern int fn_80076F54(char*);
-}
-extern "C" {
-extern void* fn_80077064(char*);
-}
-extern "C" {
-extern u8 fn_8011D1E4(void*);
-}
-extern "C" {
-extern Mesh* fn_80135934(MapModel*, int, u32, u32);
-}
-extern "C" {
-extern void fn_801CA33C(Mesh*, int, int);
-}
-extern "C" {
-extern void fn_80272624(void*, f32);
-}
-extern "C" {
-extern int fn_8030585C(int, int, int, int, int);
-}
-extern "C" {
-extern u8* fn_80078D9C(u32, void*, int);
-}
-extern "C" {
-extern void DCFlushRange(void*, u32);
-}
-extern "C" {
-extern void fn_8017F464(void*, int, u32);
-}
-extern "C" {
-extern u32 fn_80089ED0(void);
-}
-extern "C" {
-#undef H
-#define H(q) (*(s16*)((u8*)(q) + 0x15422))
-}
-extern "C" {
-#undef L
-#define L(q) (*(s16*)((u8*)(q) + 0x1D42C))
-}
-extern "C" {
-#pragma use_lmw_stmw off
-}
-extern "C" {
-/* FindE: pool-order helper, not needed in the TU */
-}
-extern "C" {
-int fn_8013B74C(MapModel* mm, int pct);
-}
-extern "C" {
-u32 fn_801436EC(Rain* r) {
-    if (r->x48) return 0;
-    int a = (fn_8030585C)(0x20, 0x20, 3, 0, 0);
-    int b = a * 2;
-    u32 sz = b + 0x4000;
-    r->x44 = (fn_80078D9C)(sz, lbl_803699B0, 0);
-    DCFlushRange(r->x44, sz);
-    r->x48 = r->x44;
-    r->x4c = r->x44 + a;
-    (fn_8017F464)(r->x44, 0x80808080, b);
-    u8* q = r->x44 + b;
-    r->x50 = (f32*)q;
-    r->x54 = (f32*)(q + 0x1000);
-    r->x58 = (f32*)(q + 0x2000);
-    r->x5c = (f32*)(q + 0x3000);
+/* Makes the ripples: two textures and two fields of random heights and speeds. Returns the size of their memory. */
+u32 fn_801436EC(MapShader* p) {
+    if (p->tex) return 0;
+    int texSize = (fn_8030585C)(0x20, 0x20, 3, 0, 0);
+    int texs = texSize * 2;
+    u32 size = texs + 0x4000;
+    p->work = (fn_80078D9C)(size, "", 0);
+    DCFlushRange(p->work, size);
+    p->tex = p->work;
+    p->back = p->work + texSize;
+    (fn_8017F464)(p->work, 0x80808080, texs);
+    u8* q = p->work + texs;
+    p->s = (f32*)q;
+    p->t = (f32*)(q + 0x1000);
+    p->vs = (f32*)(q + 0x2000);
+    p->vt = (f32*)(q + 0x3000);
     (fn_8017F464)(q, 0, 0x4000);
     for (int y = 0; y < 0x20; y++) {
         for (int x = 0; x < 0x20; x++) {
             int i = x + y * 0x20;
-            r->x50[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
-            r->x54[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
-            r->x58[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
-            r->x5c[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
+            p->s[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
+            p->t[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
+            p->vs[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
+            p->vt[i] = ((f32)((fn_80089ED0)() % 100) - 50.0f) / 200.0f;
         }
     }
-    return sz;
+    return size;
 }
 }
 #pragma pop
-} /* namespace tu_f12 */
+} /* namespace tu_f11 */
 
 /* ---- fn_80143908 from src/game/rL_80133EB4/fn_80143908.cpp */
-namespace tu_f13 {
+namespace tu_f12 {
 #pragma push
-#undef H
-#undef L
 extern "C" {
 /* fn_80143908 (0x480): update of the map's water ripple texture (proposed name: WaterRipple::Update).
  * Steps a 32x32 wave simulation of two height fields (neighbours wrap around, two opposite edges of each are held
@@ -2299,6 +1708,10 @@ static inline int TexelIndex(int x, int y, int w) {
     return bx * 16 + ox + oy * 4 + by * bw * 16;
 }
 }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80143908(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 4.0f; tu_d = 527765581332480.0; } }
+#pragma pop
 extern "C" {
 void fn_80143908(Ripple* r) {
     MapModel* mm;
@@ -2369,63 +1782,78 @@ void fn_80143908(Ripple* r) {
 }
 }
 #pragma pop
-} /* namespace tu_f13 */
+} /* namespace tu_f12 */
 
-/* ---- fn_80143D88 from src/game/rL_80133EB4/fn_80143D88.cpp */
-namespace tu_f14 {
+/* ---- fn_80143D88 from src/game/rL_80133EB4/fn_801435E0.cpp */
+namespace tu_f11 {
 #pragma push
 #pragma auto_inline off
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803699B0) */
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, in front of the pool of the functions */
+#pragma pop
 extern "C" {
-extern char lbl_803699B0[];
+/* Bytes of the map model that map3d.h does not name (MapView of u_80140BA4.h) */
+}
+extern "C" {
+#undef MIRROR
+#define MIRROR(mm) (((u8*)(mm))[0x56]) /* the water mirrors the map */
+}
+extern "C" {
+#undef WARP
+#define WARP(mm) (((u8*)(mm))[0x60])   /* bit 0: the ripples warp the water, bit 1: and the mirrored picture */
+}
+extern "C" {
+#undef TINT
+#define TINT(mm) (((u8*)(mm))[0x64])   /* 1 pulsing (fn_80141650), 2 constant */
 }
 extern "C" {
 extern u8 lbl_804CB84C;
 }
 extern "C" {
-extern MapModel* fn_8013B9A8(void);
+/* wrapped scrolling on */
+/* Puts a function on the materials of a name, 0 = on all of them, in the groups that have all the flags `need` and none
+ * of `reject`. Returns the last one of these groups. */
+extern MapGroup* fn_80135F90(MapModel*, const char* material, void* func, u32 need, u32 reject, int when);
 }
 extern "C" {
-extern MapGroup* fn_80135F90(MapModel*, const char*, void*, u32, u32, int);
+extern int fn_801CA138(MapGroup*, const char* material, void* func, int when);
 }
 extern "C" {
-extern int fn_801CA138(MapGroup*, const char*, void*, int);
+/* in one group */
+extern int fn_801357C8(MapModel*, u32 flags);
 }
 extern "C" {
-extern int fn_801357C8(MapModel*, u32);
-}
-extern "C" {
-extern u32 fn_8030585C(int, int, int, int, int);
-}
-extern "C" {
-extern void* fn_80078D9C(u32, const char*, int);
-}
-extern "C" {
-extern void DCFlushRange(void*, u32);
+/* has a group one of these flags? */
+
+/* the functions of the materials */
+extern void fn_8014348C(void);
 }
 extern "C" {
 extern void fn_80141650(void*, void*, void*, void*);
 }
 extern "C" {
-extern void fn_80143374(void*, void*, void*);
-}
-extern "C" {
 extern void fn_80141DCC(void*, void*, void*, void*);
-}
-extern "C" {
-extern void fn_80142C44(void);
 }
 extern "C" {
 extern void fn_801420B0(void*, void*, void*, void*);
 }
 extern "C" {
-extern void fn_80143180(void*);
+extern void fn_80142C44(void);
 }
 extern "C" {
 extern void fn_80142D90(void*, void*, void*, void*);
 }
 extern "C" {
 extern void fn_80143054(void*, void*, void*, void*);
+}
+extern "C" {
+extern void fn_80143180(void*);
+}
+extern "C" {
+extern void fn_80143374(void*, void*, void*);
 }
 extern "C" {
 extern void fn_80143390(void);
@@ -2437,71 +1865,59 @@ extern "C" {
 extern void fn_801435A4(void);
 }
 extern "C" {
-extern void fn_8014348C(void);
-}
-extern "C" {
-struct FxP { u8 pad[0x30]; void* x30; f32 x34; void* x38; void* x3c; void* x40; void* x44; void* x48; void* x4c; void* x50; void* x54; void* x58; void* x5c; };
-}
-extern "C" {
-extern void fn_801436EC(FxP*);
-}
-extern "C" {
-#undef MB
-#define MB(mm, o) (((u8*)(mm))[o])
-}
-extern "C" {
-static inline void Capture(FxP* p) {
-    u32 sz = (fn_8030585C)(0x130, 0x1C0, 4, 0, 0);
-    p->x38 = (fn_80078D9C)(sz, lbl_803699B0, 0);
-    DCFlushRange(p->x38, sz);
+/* The picture that the water mirrors, half as wide as the screen (RGB565) */
+static inline void MakeMirror(MapShader* p) {
+    u32 size = (fn_8030585C)(0x130, 0x1C0, 4, 0, 0);
+    p->mirrorWork = (fn_80078D9C)(size, "", 0);
+    DCFlushRange(p->mirrorWork, size);
     {
-        void* q = p->x38;
+        void* q = p->mirrorWork;
         p->x40 = 0;
-        p->x3c = q;
+        p->mirror = q;
     }
 }
 }
 extern "C" {
-void fn_80143D88(FxP* p) {
+void fn_80143D88(MapShader* p) {
     MapModel* mm;
     MapGroup* g2;
     int off;
     const char* s;
     int i;
-    p->x30 = 0;
-    p->x34 = 0.0f;
-    p->x38 = 0;
-    p->x3c = 0;
+    p->time = 0;
+    p->scroll = 0.0f;
+    p->mirrorWork = 0;
+    p->mirror = 0;
     p->x40 = 0;
-    p->x44 = 0;
-    p->x48 = 0;
-    p->x4c = 0;
-    p->x50 = 0;
-    p->x54 = 0;
-    p->x58 = 0;
-    p->x5c = 0;
+    p->work = 0;
+    p->tex = 0;
+    p->back = 0;
+    p->s = 0;
+    p->t = 0;
+    p->vs = 0;
+    p->vt = 0;
     mm = (fn_8013B9A8)();
     if (mm == 0) return;
     switch (mm->xb1) {
     case 0:
-        (fn_80135F90)(mm, lbl_803699B0 + 1, (void*)fn_80141650, 0, 0, 1);
-        (fn_80135F90)(mm, lbl_803699B0 + 0xA, (void*)fn_80141650, 0, 0, 1);
-        if (lbl_804CB84C) (fn_80135F90)(mm, lbl_803699B0 + 0x13, (void*)fn_80143374, 0, 0, 2);
+        (fn_80135F90)(mm, "map_base", (void*)fn_80141650, 0, 0, 1);
+        (fn_80135F90)(mm, "map_wall", (void*)fn_80141650, 0, 0, 1);
+        if (lbl_804CB84C) (fn_80135F90)(mm, "map_move", (void*)fn_80143374, 0, 0, 2);
         if (mm->flags & 4) (fn_80135F90)(mm, 0, (void*)fn_80141DCC, 0x110, 0, 2);
         if (mm->flags & 0x10) {
             for (i = 0, off = 0; i < mm->nGroup; off += 0xC0, i++) {
                 g2 = (MapGroup*)((u8*)mm->group + off);
-                if ((g2->flags & 0x2000) && (fn_801CA138)(g2, lbl_803699B0 + 0x1C, (void*)fn_80142C44, 2) == 0) {
+                if ((g2->flags & 0x2000) && (fn_801CA138)(g2, "map_trans", (void*)fn_80142C44, 2) == 0) {
                     (fn_801CA138)(g2, 0, (void*)fn_80142C44, 2);
                 }
             }
         }
-        if ((mm->flags & 0x20) && (fn_80135F90)(mm, lbl_803699B0 + 0x26, (void*)fn_801420B0, 0, 0, 1)) {
-            if (MB(mm, 0x56) && (fn_801357C8)(mm, 0x8000000)) {
-                (fn_80135F90)(mm, lbl_803699B0 + 0x26, (void*)fn_80143180, 0, 0, 1);
-                Capture(p);
+        if ((mm->flags & 0x20) && (fn_80135F90)(mm, "map_water", (void*)fn_801420B0, 0, 0, 1)) {
+            if (MIRROR(mm) && (fn_801357C8)(mm, 0x8000000)) {
+                (fn_80135F90)(mm, "map_water", (void*)fn_80143180, 0, 0, 1);
+                MakeMirror(p);
             }
-            if (MB(mm, 0x60)) (fn_801436EC)(p);
+            if (WARP(mm)) (fn_801436EC)(p);
         }
         break;
     case 1:
@@ -2509,33 +1925,33 @@ void fn_80143D88(FxP* p) {
     case 3:
     {
         MapGroup* g;
-        (fn_80135F90)(mm, lbl_803699B0 + 1, (void*)fn_80141650, 0, 0, 1);
-        (fn_80135F90)(mm, lbl_803699B0 + 0xA, (void*)fn_80141650, 0, 0, 1);
-        if ((mm->flags & 4) && (fn_80135F90)(mm, lbl_803699B0 + 0x30, (void*)fn_80142D90, 0x110, 0, 2) == 0) {
+        (fn_80135F90)(mm, "map_base", (void*)fn_80141650, 0, 0, 1);
+        (fn_80135F90)(mm, "map_wall", (void*)fn_80141650, 0, 0, 1);
+        if ((mm->flags & 4) && (fn_80135F90)(mm, "kbground", (void*)fn_80142D90, 0x110, 0, 2) == 0) {
             (fn_80135F90)(mm, 0, (void*)fn_80142D90, 0x110, 0, 2);
         }
-        s = lbl_803699B0 + 0x39;
+        s = "kbwater";
         g = (fn_80135F90)(mm, s, (void*)fn_80143054, 0, 0, 1);
         if (g == 0) {
-            s = lbl_803699B0 + 0x26;
+            s = "map_water";
             g = (fn_80135F90)(mm, s, (void*)fn_801420B0, 0, 0, 1);
         }
         if (g) {
-            if (MB(mm, 0x56) && (fn_801357C8)(mm, 0x8000000)) {
+            if (MIRROR(mm) && (fn_801357C8)(mm, 0x8000000)) {
                 (fn_80135F90)(mm, s, (void*)fn_80143180, 0, 0, 1);
-                Capture(p);
+                MakeMirror(p);
             }
-            if (MB(mm, 0x60)) (fn_801436EC)(p);
-        } else if (MB(mm, 0x56) && (fn_801357C8)(mm, 0x8000000) && (fn_80135F90)(mm, lbl_803699B0 + 0x41, (void*)fn_80143180, 0, 0, 2)) {
-            Capture(p);
+            if (WARP(mm)) (fn_801436EC)(p);
+        } else if (MIRROR(mm) && (fn_801357C8)(mm, 0x8000000) && (fn_80135F90)(mm, "kbref", (void*)fn_80143180, 0, 0, 2)) {
+            MakeMirror(p);
         }
         break;
     }
     }
-    (fn_80135F90)(mm, lbl_803699B0 + 0x47, (void*)fn_80143390, 0, 0, 2);
-    (fn_80135F90)(mm, lbl_803699B0 + 0x47, (void*)fn_80143464, 0, 0, 4);
-    if (MB(mm, 0x60) && (fn_80135F90)(mm, lbl_803699B0 + 0x51, (void*)fn_801435A4, 0, 0, 2)) (fn_801436EC)(p);
-    switch (MB(mm, 0x64)) {
+    (fn_80135F90)(mm, "lightband", (void*)fn_80143390, 0, 0, 2);
+    (fn_80135F90)(mm, "lightband", (void*)fn_80143464, 0, 0, 4);
+    if (WARP(mm) && (fn_80135F90)(mm, "kbwave", (void*)fn_801435A4, 0, 0, 2)) (fn_801436EC)(p);
+    switch (TINT(mm)) {
     case 2:
         (fn_80135F90)(mm, 0, (void*)fn_8014348C, 0, 0x80000, 2);
         break;
@@ -2545,6 +1961,6 @@ void fn_80143D88(FxP* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f14 */
+} /* namespace tu_f11 */
 
 #pragma force_active off

@@ -4,7 +4,7 @@
  * game code 0x80213B4C..0x802167C8 (21 functions)
  * Sources:
  *   src/game/rI_801DD7D4/fn_80213B4C.cpp
- *   src/game/rI_801DD7D4/fn_802135E0.cpp
+ *   src/game/rI_801DD7D4/fn_80213E24.cpp
  *   src/game/rI_801DD7D4/fn_80213F8C.cpp
  *   src/game/rI_801DD7D4/fn_80214C00.c
  *   src/game/rI_801DD7D4/fn_80215490.cpp
@@ -13,6 +13,7 @@
 #pragma force_active off
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/support_str.h"
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma force_active on
@@ -21,16 +22,13 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* fn_80213B4C: builds the title box (0x50 widget, id 0x80) and the help bar (0x68 widget, id -0x1000) of a
-   menu screen, enables the help bar's second line in the special modes and sets its text.
+/* fn_80213B4C: builds the title box (0x50 widget, id 0x80) and the help bar (0x68 widget, id -0x1000) of the
+   support screen, enables the help bar's second line in the special modes and sets its text.
    Exact (check_func.py --symbol-map fn_80213B4C.symbols.json --strict-references). */
 }
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_8038CA50[], lbl_8038CA18[];
-}
-extern "C" {
-extern char lbl_803712F8[];
 }
 extern "C" {
 void* fn_801E5640(void*, int, int);
@@ -41,8 +39,110 @@ int fn_80058718(void);
 extern "C" {
 int fn_8002460C(void);
 }
-struct WA { WF w; void* a40; s16 a44; u8 a46; };
-static inline void setHelp(void* s, char* const& str) {
+extern "C" {
+void fn_80213B4C(void* s);
+}
+extern "C" {
+void fn_801E58A0(void), fn_80213E24(void), fn_80213F8C(void), fn_80214704(void), fn_8021491C(void), fn_80214C00(void);
+}
+extern "C" {
+void fn_80215024(void), fn_80215148(void), fn_80215490(void), fn_80215688(void), fn_80215828(void), fn_80215984(void);
+}
+extern "C" {
+void fn_80215B44(void), fn_80215D04(void), fn_802160C0(void), fn_802161FC(void), fn_80216478(void), fn_802165B4(void);
+}
+extern "C" {
+void fn_8021667C(void);
+}
+extern "C" {
+/* Process script of the support screen, started by fn_80216744. A command word holds the opcode in bits 0-11, the length
+ * in words in bits 12-15 and an argument in the upper half (format: rJ_800799AC/NOTES.md). Used here:
+ *   0x2003 name                      0x100A sleep
+ *   0x2004 callback at the end       0x100C go to a label
+ *   0x2005 callback of every frame   0x200F call
+ *   0x1001 label                     0x201A call every frame until fn_80083B78 stops it
+ *   0x2010 go to a label if the call returns nonzero, 0x2011 if it returns zero
+ *   0x2102, 0x2103 screen fade (operand: its time), 0x1104 wait for it, 0x1023 the parent goes on
+ * The steps go to other labels with fn_80083DC4. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8038F5C8[94] = {
+    (void*)0x2003, (void*)"BaseSupportProc",
+    (void*)0x2004, (void*)fn_80213E24,
+    (void*)0x100A,
+    (void*)0x2005, (void*)fn_801E58A0,
+    (void*)0x22010, (void*)fn_80058718,
+    (void*)0x22010, (void*)fn_8002460C,
+    (void*)0x11001,
+    (void*)0x22103, (void*)300,
+    (void*)0x100C,
+    (void*)0x21001,
+    (void*)0x72102, (void*)300,
+    (void*)0x100C,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_80213B4C, /* caption and help bar */
+    (void*)0x41001,
+    (void*)0x200F, (void*)fn_80213F8C, /* builds the list of units and the panels next to it */
+    (void*)0x51001, /* choose a unit */
+    (void*)0x200F, (void*)fn_80214704,
+    (void*)0x61001,
+    (void*)0x201A, (void*)fn_8021491C,
+    (void*)0x71001, /* its panel and the list of possible partners */
+    (void*)0x200F, (void*)fn_80214C00,
+    (void*)0x81001, /* choose the partner */
+    (void*)0x200F, (void*)fn_80215024,
+    (void*)0x91001,
+    (void*)0x201A, (void*)fn_80215148,
+    (void*)0xA1001, /* the partner's panel */
+    (void*)0x200F, (void*)fn_80215490,
+    (void*)0xB1001, /* question: support, or raise or end the one they have */
+    (void*)0x200F, (void*)fn_80215688,
+    (void*)0x200F, (void*)fn_80215828,
+    (void*)0xC1001, /* second question, when a support has to end */
+    (void*)0x200F, (void*)fn_80215984,
+    (void*)0x200F, (void*)fn_80215B44,
+    (void*)0xD1001, /* starts or raises the support */
+    (void*)0x200F, (void*)fn_80215D04,
+    (void*)0x201A, (void*)fn_802160C0,
+    (void*)0x8100C,
+    (void*)0xE1001, /* ends it */
+    (void*)0x200F, (void*)fn_802161FC,
+    (void*)0x201A, (void*)fn_80216478,
+    (void*)0x8100C,
+    (void*)0xF1001, /* back from the unit's info page (fn_801E6C44): selects the unit it showed last */
+    (void*)0x200F, (void*)fn_802165B4,
+    (void*)0x1104,
+    (void*)0xF100C,
+    (void*)0x101001, /* back from the list of units (fn_801E6D50) */
+    (void*)0x200F, (void*)fn_8021667C,
+    (void*)0x10100C,
+    (void*)0x111001, /* leave */
+    (void*)0x1104,
+    (void*)0x122010, (void*)fn_80058718,
+    (void*)0x122010, (void*)fn_8002460C,
+    (void*)0x32103, (void*)300,
+    (void*)0x1104,
+    (void*)0x121001,
+    (void*)0x132011, (void*)fn_80058718,
+    (void*)0x132011, (void*)fn_8002460C,
+    (void*)0x72103, (void*)300,
+    (void*)0x1023,
+    (void*)0x100A,
+    (void*)0x131001,
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+struct WA { WF w; const char* a40; s16 a44; u8 a46; };
+static inline void setHelp(void* s, const char* const& str) {
     HbHelpBar* h = (HbHelpBar*)(fn_801E5640)(s, -0x1000, 0);
     if (h != NULL) h->a64 = str;
 }
@@ -59,13 +159,13 @@ extern "C" void fn_80213B4C(void* s) {
         ((VO0N*)a)->v2C();
     }
     a->w.id = 0x80;
-    a->a40 = lbl_803712F8;
+    a->a40 = "MESS_SUPPORT_ASK_SELUNIT";
     (fn_801E5448)(s, a);
     HbHelpBar* b = new HbHelpBar;
     int one = 1;
     b->id = -0x1000;
     b->s.w[3] = one;
-    b->a64 = lbl_803712F8 + 0x19;
+    b->a64 = "";
     b->flags |= 0x10;
     b->a60 = 0;
     b->a28 = 8;
@@ -74,16 +174,16 @@ extern "C" void fn_80213B4C(void* s) {
         HbHelpBar* h = (HbHelpBar*)(fn_801E5640)(s, -0x1000, 0);
         if (h != NULL) h->a60 = one;
     }
-    setHelp(s, lbl_803712F8 + 0x1a);
+    setHelp(s, "MESS_SUPPORT_HELP00");
 }
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_80213E24 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80213E24 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
+/* #line 1 "fn_80213E24.cpp" */	/* stack depth 0 */
 /* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
 /* #line 1 "(command-line defines)" */	/* stack depth 2 */
 }
@@ -91,7 +191,7 @@ extern "C" {
 #pragma warn_notinlined off
 #pragma multibyteaware on
 /* #line 1 "(C-C++ Preprocessor Panel)" */	/* stack depth 1 */
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
+/* #line 1 "fn_80213E24.cpp" */	/* stack depth 0 */
 /* #line 1 "types.h" */	/* stack depth 1 */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -116,7 +216,7 @@ b = 1 ;
 }
 return b;
 }
-/* #line 1 "fn_802135E0.cpp" */	/* stack depth 0 */
+/* #line 4 "fn_80213E24.cpp" */	/* stack depth 0 */
 /* #line 1 "vobj.h" */	/* stack depth 1 */
 class VO4 {
 public:
@@ -315,28 +415,20 @@ virtual int v78();
 virtual int v7C();
 };
 extern "C" {
-/* #line 2 "fn_802135E0.cpp" */	/* stack depth 0 */
+/* #line 5 "fn_80213E24.cpp" */	/* stack depth 0 */
+/* #line 1 "support_str.h" */	/* stack depth 1 */
+}
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+/* SupportStrPool: pool-order helper, not needed in the TU */
+#pragma pop
+extern "C" {
+/* #line 6 "fn_80213E24.cpp" */	/* stack depth 0 */
 }
 #pragma auto_inline off
-extern "C" {
-void fn_80079210(void*);
-}
-extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
-class V3x { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); virtual int v3C(int); };
-}
-extern "C" {
-void fn_802135E0(V3x* o, int a);
-}
-extern "C" {
-void fn_801E17FC(void*, void*);
-}
-extern "C" {
-int fn_8012EA2C(void*, int);
-}
+#pragma use_lmw_stmw off
 extern "C" {
 u8 fn_8012E830(void*);
 }
@@ -347,31 +439,7 @@ extern "C" {
 void* fn_8012E3A4(void*);
 }
 extern "C" {
-void fn_8007E154(void);
-}
-extern "C" {
-void fn_8007E720(f32);
-}
-extern "C" {
-void fn_8007E174(int, u32);
-}
-extern "C" {
-void fn_8007E164(void);
-}
-extern "C" {
-int fn_800CB0FC(f32, int);
-}
-extern "C" {
-void fn_800800D4(int);
-}
-extern "C" {
-void fn_80176F7C(int, int, int, int, int);
-}
-extern "C" {
-void fn_80080308(void);
-}
-extern "C" {
-void fn_801D9064(int, int, int);
+int fn_8012EA2C(void*, int);
 }
 extern "C" {
 void fn_801E40B0(void*, int);
@@ -390,83 +458,6 @@ void fn_801E459C(void*, void*, void*, int);
 }
 extern "C" {
 void* fn_801E7A28(void*);
-}
-extern "C" {
-int fn_80058718(void);
-}
-extern "C" {
-int fn_8002460C(void);
-}
-extern "C" {
-extern void* lbl_8038C294[];
-}
-extern "C" {
-extern char lbl_803712F8[];
-}
-extern "C" {
-struct W {
-void* vt;
-int rc;
-s16 id;
-s16 x0, y0, x1, y1;
-s16 ix0, iy0, ix1, iy1;
-u8 pad1a[4];
-s16 tx, ty;
-u8 c[4];
-u8 pad26[0x12];
-u32 flags;
-};
-}
-extern "C" {
-#pragma use_lmw_stmw off
-}
-extern "C" {
-class V18 { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(void*); };
-}
-extern "C" {
-void fn_8021363C(V18* o, void* a);
-}
-extern "C" {
-void fn_8021376C(VO0* o);
-}
-extern "C" {
-struct P44 { u8 pad[0x44]; void* vt; };
-}
-extern "C" {
-/* m44dtor: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void* fn_8021395C(void* p, int del);
-}
-extern "C" {
-void* fn_802139D8(void* p, int del);
-}
-extern "C" {
-void* fn_80213A58(void* p, int del);
-}
-extern "C" {
-void* fn_80213A98(void* p, int del);
-}
-extern "C" {
-/* wW: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* wH: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* wH2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* setI: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* setI2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80213AE0(W* w);
-}
-extern "C" {
-void fn_80213B10(W* w);
 }
 extern "C" {
 class RObj2 { public: virtual void destroy(int); int rc; };
@@ -489,6 +480,8 @@ if (o->a != 0) { RObj2* r = o->a; if (--r->rc == 0) { if (r != 0) { r->destroy(1
 namespace tu_f2 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings off
+#pragma readonly_strings off /* the one string here is lbl_8038F740 in .data, not in the unit's pool (support_str.h) */
 extern "C" {
 void* fn_80079150(u32);
 }
@@ -505,7 +498,7 @@ extern "C" {
 extern u8 lbl_8038CB1C[], lbl_8038CAF0[], lbl_8038CD00[], lbl_8038F588[], lbl_8038C294[], lbl_8038C260[];
 }
 extern "C" {
-extern u8 lbl_8038C9C8[], lbl_8038F4F8[], lbl_8038F740[], lbl_8038F4C0[];
+extern u8 lbl_8038C9C8[], lbl_8038F4F8[], lbl_8038F4C0[];
 }
 extern "C" {
 void fn_80214618(void* p);
@@ -611,7 +604,7 @@ static inline L54* new3() {
             o->w.vt = lbl_8038F4F8;
             o->a50 = 0;
             ((Lst*)o)->v2C();
-            ((Lst*)o)->v38(lbl_8038F740);
+            ((Lst*)o)->v38((void*)"MESS_SUPPORT_READY_NUM");
         }
  return o;
 }
@@ -711,16 +704,21 @@ init2(o2);
 #pragma pop
 } /* namespace tu_f2 */
 
-/* ---- fn_80214618 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80214618 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
 extern "C" {
-struct Wi { u8 p[0xa]; s16 x, y; u8 p2[0x32]; void* a40; u8 p3[0xc]; u8 b50; u8 p4[3]; void* a54; u8 p5[0xc]; void* a64; };
+struct Wi { u8 p[0xa]; s16 x, y; u8 p2[0x32]; const void* a40; u8 p3[0xc]; u8 b50; u8 p4[3]; void* a54; u8 p5[0xc]; const char* a64; };
 }
 extern "C" {
 struct Sc { u8 p[0x40]; int a40; Wi* a44, *a48, *a4c, *a50, *a54; };
@@ -732,13 +730,10 @@ extern "C" {
 static inline void mv(Sc* s, Wi* w, s16 x, s16 y, int f) { Pt p; p.x = x; p.y = y; (fn_801E459C)(s, w, &p, f); }
 }
 extern "C" {
-static inline void setHelp(Sc* s, char* const& str) { Wi* h = (Wi*)(fn_801E5640)(s, -0x1000, 0); if (h != 0 ) h->a64 = str; }
+static inline void setHelp(Sc* s, const char* const& str) { Wi* h = (Wi*)(fn_801E5640)(s, -0x1000, 0); if (h != 0 ) h->a64 = str; }
 }
 extern "C" {
 static inline Wi* findOr(Sc* s, int id, Wi*& w0) { Wi* r = (Wi*)(fn_801E5640)(s, id, 0); if (r == 0 ) { r = w0; (fn_801E5448)(s, r); } return r; }
-}
-extern "C" {
-void fn_80214704(Sc* s);
 }
 extern "C" {
 int fn_80214618(void* u) {
@@ -776,12 +771,17 @@ return r;
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80214704 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80214704 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
 extern "C" {
@@ -801,70 +801,28 @@ if (d->x != 0x12c) mv(s, d, 0x12c, d->y, 0);
 d->a40 = (fn_801E7A28)(a);
 {
 Wi* t = (Wi*)(fn_801E5640)(s, 0x80, 0);
-t->a40 = lbl_803712F8;
+t->a40 = "MESS_SUPPORT_ASK_SELUNIT";
 (fn_801E5734)(s, a);
-setHelp(s, lbl_803712F8 + 0x1a);
+setHelp(s, "MESS_SUPPORT_HELP00");
 }
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_8021491C from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_8021491C from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
-extern "C" {
-void fn_80215024(Sc* s);
-}
-extern "C" {
-extern void* lbl_8038CB1C[];
-}
-extern "C" {
-extern void* lbl_8038CA50[];
-}
-extern "C" {
-extern void* lbl_8038CA18[];
-}
-extern "C" {
-extern void* lbl_8038C1C0[];
-}
-extern "C" {
-struct WF {
-void* vt; int rc; s16 id; s16 x0, y0, x1, y1; s16 ix0, iy0, ix1, iy1;
-s16 a1a, a1c, tx, ty; u8 c[4]; s16 a26, a28; f32 sx, sy, sz; u32 flags; void* a3c;
-};
-}
-extern "C" {
-static inline void wfInit(WF* w, s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy1, s16 a26, int fl) {
-w->rc = 0;
-w->vt = lbl_8038CB1C;
-w->id = -1;
-w->x0 = x0; w->y0 = y0; w->x1 = x1; w->y1 = y1;
-w->ix0 = 0; w->iy0 = 0; w->ix1 = ix1; w->iy1 = iy1;
-w->a1a = 0; w->a1c = 0; w->tx = 0; w->ty = 0;
-w->c[0] = 0xff; w->c[1] = 0xff; w->c[2] = 0xff; w->c[3] = 0xff;
-w->a26 = a26; w->a28 = 0;
-w->sx = 1.0f; w->sy = 1.0f; w->sz = 1.0f;
-w->flags = fl; w->a3c = 0;
-}
-}
-extern "C" {
-struct WA { WF w; void* a40; s16 a44; u8 a46; };
-}
-extern "C" {
-struct WB { WF w; int a40, a44, a48, a4c; u8 a50; f32 a54; s16 a58, a5a, a5c, a5e; int a60; void* a64; };
-}
-extern "C" {
-/* wbInit: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80213B4C(Sc* s);
-}
 extern "C" {
 extern VO0N* lbl_804CB5B8;
 }
@@ -912,12 +870,6 @@ extern "C" {
 static inline Pt wpos(WV* a) { u32 r = a->v3C(); Pt p0; p0.x = r >> 16; p0.y = r; return p0; }
 }
 extern "C" {
-static inline void msgAt(const char* m, void* s, s16 x, s16 y) { f32 fx = x; f32 fy = y; (fn_801E6B64)(m, s, fx, fy); }
-}
-extern "C" {
-/* msgAt2: pool-order helper, not needed in the TU */
-}
-extern "C" {
 void fn_8021491C(Sc* s) {
 Wi* a;
 Wi* b;
@@ -942,14 +894,15 @@ u32 btn = lbl_804CB5B8->v48();
 if ((btn & 0x400) && sel != 0 ) {
 if (((WV*)a)->v50(sel) == 0) {
 Pt p1 = wpos((WV*)a);
-msgAt(lbl_803712F8 + 0x2e, s, p1.x, p1.y);
+f32 fx = p1.x; f32 fy = p1.y;
+(fn_801E6B64)("MH_SUPPORT_NOSUPPORT_NG", s, fx, fy);
 } else {
 mv2(s, a, a->x, -0x24, 1);
 mv2(s, b, -0x34, b->y, 0);
 mv2(s, c, 0x180, c->y, 0);
 mv2(s, d, 0x180, d->y, 0);
 (fn_80083B78)(s);
-(fn_80253EE4)(lbl_803712F8 + 0x46, 0.0f);
+(fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
 }
 } else if ((btn & 0x2000) && sel != 0 ) {
 (fn_801E6C44)(sel, s, 1);
@@ -961,7 +914,7 @@ s->a40 = 6;
 (fn_80083DC4)(s, 0x10);
 } else if (btn & 0x800) {
 (fn_80083DC4)(s, 0x11);
-(fn_80253EE4)(lbl_803712F8 + 0x56, 0.0f);
+(fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
 }
 }
 }
@@ -1092,12 +1045,17 @@ extern "C" void (fn_80214C00)(S48* s) {
 #pragma pop
 } /* namespace tu_f3 */
 
-/* ---- fn_80215024 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215024 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
 extern "C" {
@@ -1110,104 +1068,28 @@ if (a->x != 0x138) mv(s, a, 0x138, a->y, 0);
 a->b50 = 0;
 {
 Wi* t = (Wi*)(fn_801E5640)(s, 0x80, 0);
-t->a40 = lbl_803712F8 + 0x66;
+t->a40 = "MESS_SUPPORT_ASK_TGTUNIT";
 (fn_801E5734)(s, a);
-setHelp(s, lbl_803712F8 + 0x7f);
+setHelp(s, "MESS_SUPPORT_HELP01");
 }
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80215148 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215148 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
-extern "C" {
-struct SP { u8 p[0x3c]; struct SP* parent; u8 p40[0]; };
-}
-extern "C" {
-struct N34 { u8 p[0x34]; f32 z; u32 p38; struct N34* parent; };
-}
-extern "C" {
-f32 fn_801E3468(N34*);
-}
-extern "C" {
-static inline f32 z3(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= (fn_801E3468)(o->parent); } return v; }
-}
-extern "C" {
-static inline f32 z2(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z3(o->parent); } return v; }
-}
-extern "C" {
-static inline f32 z1(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z2(o->parent); } return v; }
-}
-extern "C" {
-static inline f32 z0(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z1(o->parent); } return v; }
-}
-extern "C" {
-void fn_801E518C(void*, void*, int, f32);
-}
-extern "C" {
-static inline void animTo(void* s, N34* w, f32 v) { if (v != z0(w)) (fn_801E518C)(s, w, 0, v); }
-}
-extern "C" {
-extern u8 lbl_803CA870[0x130];
-}
-extern "C" {
-void fn_80215B44(Sc* s);
-}
-extern "C" {
-void* fn_801E00D0(const char*);
-}
-extern "C" {
-void* fn_801E041C(const char*, const char*);
-}
-extern "C" {
-void* fn_800D5448(void*, void*, int);
-}
-extern "C" {
-void fn_800D56E8(void*);
-}
-extern "C" {
-s8 fn_8012E9B4(void*, void*);
-}
-extern "C" {
-s8 fn_8012E944(void*, void*);
-}
-extern "C" {
-u8 fn_8012E8BC(void*, int);
-}
-extern "C" {
-void fn_8012ED88(void*, int);
-}
-extern "C" {
-void fn_8012EC10(void*, int);
-}
-extern "C" {
-void* fn_8012E390(void*);
-}
-extern "C" {
-void fn_8012E388(void*, int);
-}
-extern "C" {
-void fn_8012E398(void*, void*);
-}
-extern "C" {
-void* fn_80085EF8(u8);
-}
-extern "C" {
-void* fn_800D0864(const char*);
-}
-extern "C" {
-void fn_801ABBA8(void*, const char*, void*, int);
-}
-extern "C" {
-extern u32 lbl_804CB728;
-}
 extern "C" {
 static inline void mv48(Sc* s) { s16 y2 = s->a48->y; Pt p2; p2.x = 0x18c; p2.y = y2; (fn_801E495C)(s, s->a48, &p2, 0); }
 }
@@ -1229,13 +1111,13 @@ Pt p1 = wpos((WV*)s->a48);
 u8 k;
 f32 fx = p1.x; f32 fy = p1.y;
 if (sel == 0 || ((k = *(u8*)(*(u8**)((u8*)sel + 0xf4) + 8)) != 0 && k != 5)) {
-(fn_801E6B64)(lbl_803712F8 + 0x93, s, fx, fy);
+(fn_801E6B64)("MH_SUPPORT_NOUNIT_NG", s, fx, fy);
 } else if (((WV*)s->a48)->v50(sel) == 0) {
-(fn_801E6B64)(lbl_803712F8 + 0xa8, s, fx, fy);
+(fn_801E6B64)("MH_SUPPORT_NOREL_NG", s, fx, fy);
 } else {
 mv48(s);
 (fn_80083B78)(s);
-(fn_80253EE4)(lbl_803712F8 + 0x46, 0.0f);
+(fn_80253EE4)("SFX_SYS_SELECT1", 0.0f);
 }
 } else if ((btn & 0x2000) && sel != 0 ) {
 (fn_801E6C44)(sel, s, 1);
@@ -1256,7 +1138,7 @@ s->a48 = 0 ;
 }
 }
 (fn_80083DC4)(s, 5);
-(fn_80253EE4)(lbl_803712F8 + 0x56, 0.0f);
+(fn_80253EE4)("SFX_SYS_CANCEL1", 0.0f);
 }
 }
 }
@@ -1303,11 +1185,7 @@ namespace tu_f5 {
 #pragma push
 extern "C" {
 /* fn_80215688: support screen, asks for confirmation. If the partner is already the chosen unit's one it shows the
-   remove/raise menu (and greys the entry that is not possible), otherwise the plain yes/no box; then the help text.
-   The strings are taken through the pool label (lbl_803712F8), as in the rest of the unit: literals here would start
-   a second pool in the merged TU.
-   Lever: the second argument's string as a cast self-copy keeps it a value of its own, so it is computed before the
-   first one and the base stays in r3 (with both as plain addresses the base takes r4, 5 words). */
+   remove/raise menu (and greys the entry that is not possible), otherwise the plain yes/no box; then the help text. */
 }
 #pragma auto_inline off
 #pragma use_lmw_stmw on
@@ -1342,10 +1220,6 @@ extern "C" {
 void fn_800D56E8(void*);
 }
 extern "C" {
-extern char lbl_803712F8[];
-}
-extern "C" {
-/* the unit's strings */
 struct WV { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(int); };
 }
 extern "C" {
@@ -1367,10 +1241,10 @@ void fn_80215688(H1* o) {
     d = (fn_801E7A28)(o->x48);
     t = (u8*)(fn_801E5640)(o, 0x80, 0);
     if ((fn_8012E3A4)(c) == d) {
-        *(const char**)(t + 0x40) = lbl_803712F8 + 0x66; /* MESS_SUPPORT_ASK_TGTUNIT */
-        char* no = lbl_803712F8 + 0xbc; /* MMM_SUP_DEL */
-        no = (char*)(void*)no;
-        u8* b = (fn_801E041C)(lbl_803712F8 + 0xc8 /* MMM_SUP_UP */, no);
+        *(const char**)(t + 0x40) = "MESS_SUPPORT_ASK_TGTUNIT";
+        const char* del = "MMM_SUP_DEL"; /* ends the support */
+        const char* up = "MMM_SUP_UP";   /* raises it */
+        u8* b = (fn_801E041C)(up, del);
         *(s16*)(b + 0xa) = 0x1b;
         b[0x24] = 1;
         *(s16*)(b + 0xc) = 0xe0;
@@ -1383,38 +1257,64 @@ void fn_80215688(H1* o) {
             (fn_800D56E8)(m);
         }
     } else {
-        *(const char**)(t + 0x40) = lbl_803712F8 + 0xd3; /* MESS_SUPPORT_ASK_ON */
+        *(const char**)(t + 0x40) = "MESS_SUPPORT_ASK_ON";
         u8* b = (fn_801E041C)(0, 0);
         *(s16*)(b + 8) = 0x180;
         *(s16*)(b + 0xa) = 0x1b;
         b[0x24] = 1;
         (fn_800D5448)(b, o, 0);
     }
-    setHelp(o, lbl_803712F8 + 0xe7); /* MESS_COMMON_HELP00 */
+    setHelp(o, "MESS_COMMON_HELP00");
 }
 }
 #pragma pop
 } /* namespace tu_f5 */
 
-/* ---- fn_80215828 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215828 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
 extern "C" {
-/* dlg2: pool-order helper, not needed in the TU */
+struct N34 { u8 p[0x34]; f32 z; u32 p38; struct N34* parent; };
 }
 extern "C" {
-#pragma use_lmw_stmw on
+f32 fn_801E3468(N34*);
 }
 extern "C" {
-void fn_80215688(Sc* s);
+static inline f32 z3(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= (fn_801E3468)(o->parent); } return v; }
 }
 extern "C" {
-#pragma use_lmw_stmw off
+static inline f32 z2(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z3(o->parent); } return v; }
+}
+extern "C" {
+static inline f32 z1(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z2(o->parent); } return v; }
+}
+extern "C" {
+static inline f32 z0(N34* o) { f32 v = o->z; if (o->parent != 0 ) { v *= z1(o->parent); } return v; }
+}
+extern "C" {
+void fn_801E518C(void*, void*, int, f32);
+}
+extern "C" {
+static inline void animTo(void* s, N34* w, f32 v) { if (v != z0(w)) (fn_801E518C)(s, w, 0, v); }
+}
+extern "C" {
+extern u8 lbl_803CA870[0x130];
+}
+extern "C" {
+void* fn_8012E390(void*);
+}
+extern "C" {
+extern u32 lbl_804CB728;
 }
 extern "C" {
 void fn_80215828(Sc* s) {
@@ -1447,16 +1347,25 @@ break;
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80215984 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215984 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw off
+extern "C" {
+void* fn_801E00D0(const char*);
+}
+extern "C" {
+void* fn_800D5448(void*, void*, int);
+}
 extern "C" {
 void fn_80215984(Sc* s) {
 N34* a;
@@ -1466,22 +1375,27 @@ b = (N34*)(fn_801E5640)(s, 0x85, 0);
 { f32 v0; f32 v1; f32 v2; f32 v3; N34* p; N34* q; N34* r; N34* o; v0 = a->z; p = a->parent; if (p) { v1 = p->z; q = p->parent; if (q) { v2 = q->z; r = q->parent; if (r) { v3 = r->z; o = r->parent; if (o) { v3 *= (fn_801E3468)(o); } v2 *= v3; } v1 *= v2; } v0 *= v1; } if ( 0.5f != v0) (fn_801E518C)(s, a, 0, 0.5f); } ;
 animTo(s, b, 0.5f);
 {
-u8* m = (u8*)(fn_801E00D0)(lbl_803712F8 + 0xfa);
+u8* m = (u8*)(fn_801E00D0)("MESS_SUPPORT_ASK_CONFIRM");
 m[0x24] = 1;
 (fn_800D5448)(m, s, 0);
 }
-setHelp(s, lbl_803712F8 + 0xe7);
+setHelp(s, "MESS_COMMON_HELP00");
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80215B44 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215B44 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
 extern "C" {
@@ -1504,18 +1418,45 @@ break;
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80215D04 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80215D04 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
 #pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
-#pragma use_lmw_stmw off
 extern "C" {
-/* bl1: pool-order helper, not needed in the TU */
+s8 fn_8012E9B4(void*, void*);
+}
+extern "C" {
+s8 fn_8012E944(void*, void*);
+}
+extern "C" {
+u8 fn_8012E8BC(void*, int);
+}
+extern "C" {
+void fn_8012ED88(void*, int);
+}
+extern "C" {
+void fn_8012EC10(void*, int);
+}
+extern "C" {
+void fn_8012E388(void*, int);
+}
+extern "C" {
+void fn_8012E398(void*, void*);
+}
+extern "C" {
+void* fn_800D0864(const char*);
+}
+extern "C" {
+void fn_801ABBA8(void*, const char*, void*, int);
 }
 extern "C" {
 void fn_80215D04(Sc* s) {
@@ -1539,13 +1480,13 @@ s8 b1 = (fn_8012E9B4)(v, u);
 (fn_8012EC10)(v, b1);
 switch ((fn_8012E8BC)(u, a1)) {
 case 1:
-(fn_801ABBA8)((fn_800D0864)(lbl_803712F8 + 0x113), lbl_803712F8 + 0x125, s, 2);
+(fn_801ABBA8)((fn_800D0864)("MESS_SUPPORT_LV_C"), "SFX_FF_ITEM_GET1", s, 2);
 break;
 case 2:
-(fn_801ABBA8)((fn_800D0864)(lbl_803712F8 + 0x136), lbl_803712F8 + 0x125, s, 2);
+(fn_801ABBA8)((fn_800D0864)("MESS_SUPPORT_LV_B"), "SFX_FF_ITEM_GET1", s, 2);
 break;
 case 3:
-(fn_801ABBA8)((fn_800D0864)(lbl_803712F8 + 0x148), lbl_803712F8 + 0x125, s, 2);
+(fn_801ABBA8)((fn_800D0864)("MESS_SUPPORT_LV_A"), "SFX_FF_ITEM_GET1", s, 2);
 break;
 }
 }
@@ -1554,15 +1495,18 @@ break;
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_802160C0 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_802160C0 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_802160C0(Sc* s) {
@@ -1576,15 +1520,18 @@ mv2(s, b, 0x18c, b->y, 0);
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_802161FC from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_802161FC from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_802161FC(Sc* s) {
@@ -1614,21 +1561,24 @@ if ((fn_8012E390)(v) != e) {
 }
 (fn_8012E388)(u, 0);
 (fn_8012E388)(v, 0);
-(fn_801ABBA8)((fn_800D0864)(lbl_803712F8 + 0x15a), lbl_803712F8 + 0x16c, s, 2);
+(fn_801ABBA8)((fn_800D0864)("MESS_SUPPORT_LV_N"), "SFX_FF_ITEM_LOST1", s, 2);
 }
 }
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80216478 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80216478 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_80216478(Sc* s) {
@@ -1642,15 +1592,18 @@ mv2(s, b, 0x18c, b->y, 0);
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_802165B4 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_802165B4 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 extern char lbl_803CAB38[];
@@ -1667,15 +1620,18 @@ void fn_802165B4(Sc* s) { switch (s->a40) { case 6: { void* w = (fn_801E5640)(s,
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_8021667C from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_8021667C from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 void fn_8021667C(Sc* s) { switch (s->a40) { case 6: { void* w = (fn_801E5640)(s, 0x81, 0); if (w != 0) (fn_801E7938)(w, *(int*)((fn_80060728)(lbl_803CAB38) + 0x28)); break; } case 9: { void* w = (fn_801E5640)(s, 0x82, 0); if (w != 0) (fn_801E7938)(w, *(int*)((fn_80060728)(lbl_803CAB38) + 0x28)); break; } } (fn_80083DC4)(s, (u8)s->a40); }
@@ -1683,15 +1639,18 @@ void fn_8021667C(Sc* s) { switch (s->a40) { case 6: { void* w = (fn_801E5640)(s,
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_80216744 from src/game/rI_801DD7D4/fn_802135E0.cpp */
+/* ---- fn_80216744 from src/game/rI_801DD7D4/fn_80213E24.cpp */
 namespace tu_f1 {
 #pragma push
 #pragma cats off
 #pragma warn_notinlined off
 #pragma multibyteaware on
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma auto_inline off
-#pragma use_lmw_stmw off
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 extern "C" {
 void* fn_80081050(void*, int);

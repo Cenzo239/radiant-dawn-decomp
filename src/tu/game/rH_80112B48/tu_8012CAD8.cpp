@@ -13,7 +13,7 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Unit: weapon rules, inventory queries and the unit table, 8012C5D8..8012CECC (split from fn_8012BA20.cpp: other TU). */
+/* Unit: weapon rules and inventory queries, 8012C5D8..8012CB70 (split from fn_8012BA20.cpp: other TU). */
 }
 #pragma auto_inline off
 extern "C" {
@@ -77,41 +77,7 @@ extern "C" {
 extern int fn_80111488(int);
 }
 extern "C" {
-extern void* fn_80076F54(void*);
-}
-extern "C" {
-extern void* fn_800791B0(u32);
-}
-extern "C" {
-extern void* fn_8028BE18(void*, void*, void*, u32, u32);
-}
-extern "C" {
-extern void fn_8012E264(void* u);
-}
-extern "C" {
-extern void fn_8002E1EC(void* p, int flag);
-}
-extern "C" {
-extern void fn_8010DF10(void*, int);
-}
-extern "C" {
-extern void fn_801221E8(Unit*, int);
-}
-extern "C" {
-extern void fn_8010E168(void*, Unit*);
-}
-extern "C" {
 #define HAS(u, s) (fn_8011B77C)((u)->skills, s)
-}
-extern "C" {
-struct Team {
-    Unit* head;
-    Unit* tail;
-    int n;
-};
-}
-extern "C" {
-extern Team* lbl_804CB814;
 }
 extern "C" {
 extern void* lbl_804CA52C;

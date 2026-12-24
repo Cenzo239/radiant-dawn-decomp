@@ -481,8 +481,25 @@ s32 fn_80245DFC(s8 *);
 M2C_UNK fn_8024BA84();
 s8 * fn_8024BCA0();
 M2C_UNK fn_8028392C();
-extern u8 lbl_80361260[0xa8];
 extern u8 lbl_803CAB38[0x988];
+/* Strings of the original file (0x80025388-0x80025A74): ids of messages (FM_), names of processes (E_) and a script flag.
+   The compiler pools them into one read-only object, in the order of their first use, and the functions reach each one by
+   its offset. _N: where the battle goes on after the save, see fn_80025830. */
+const char lbl_80361260[] =
+    "FM_INTR_SAVING\0"       /* 0x00 saving */
+    "FM_INTR_SAVING_N\0"     /* 0x0F */
+    "FM_ERR_INTR\0"          /* 0x20 */
+    "FM_IB\0"                /* 0x2C hint below an error */
+    "FM_ERR_ECC_CRIT_INTR\0" /* 0x32 */
+    "FM_ERR_CORRUPT\0"       /* 0x47 */
+    "FM_INTR_DONE\0"         /* 0x56 saved */
+    "FM_INTR_DONE_N\0"       /* 0x63 */
+    "FM_IE\0"                /* 0x72 hint below it */
+    "E_BMapBGMCtrl\0"        /* 0x78 */
+    "E_BMapPlph\0"           /* 0x86 process of the player phase */
+    "\x83\x78\x81\x5B\x83\x58\x83\x81\x83\x6A\x83\x85\x81\x5B\x89\x42\x82\xB7";
+/* 0x91 "hide the base menu" */
+
 void fn_8002545C(s32 arg0) {
     s8 *temp_r31;
 
@@ -928,8 +945,11 @@ void fn_80025510(void* p) {
 #undef fn_800249E8
 #undef fn_80024E80
 #pragma cplusplus off
+extern const char lbl_80361260[];
+/* the string pool, see fn_8002545C.c */
+
 void fn_8002563C(s32 arg0) {
-    fn_8028392C(lbl_80361260 + 0x32, 0, 0, 1, arg0, 1);
+    fn_8028392C(lbl_80361260 + 0x32 /* "FM_ERR_ECC_CRIT_INTR" */, 0, 0, 1, arg0, 1);
 }
 #pragma pop
 #pragma cplusplus on
@@ -942,9 +962,10 @@ M2C_UNK fn_80245DC4(M2C_UNK);
 M2C_UNK fn_8024BC94();
 typedef M2C_UNK tu_T_fn_8024BCA0_4();
 #define fn_8024BCA0 (*(tu_T_fn_8024BCA0_4*)&fn_8024BCA0)
+/* the string pool, see fn_8002545C.c */
 extern s32 lbl_804CB700;
 void fn_80025660(s32 arg0) {
-    fn_8028392C(lbl_80361260 + 0x47, 0, 0, 1, arg0, 1);
+    fn_8028392C(lbl_80361260 + 0x47 /* "FM_ERR_CORRUPT" */, 0, 0, 1, arg0, 1);
     lbl_804CB700 = lbl_804CB700 | 0x200000 | 0x100;
     fn_80244D90(fn_8024BC94());
     fn_80245DC4(fn_8024BCA0());
@@ -981,15 +1002,16 @@ extern "C" {
 void fn_80083DC4(s8*,s32);
 }
 extern "C" {
-s32 fn_800D0864(u8*,u8*);
+s32 fn_800D0864(const char*,const char*);
 }
 extern "C" {
 void fn_80283A58();
 }
 extern "C" {
-extern u8 lbl_80361260[0xa8];
+extern const char lbl_80361260[];
 }
 extern "C" {
+/* the string pool, see fn_8002545C.c */
 extern VObj *lbl_804CB5B8;
 }
 extern "C" {
@@ -1349,11 +1371,13 @@ M2C_UNK fn_80084F0C();
 M2C_UNK fn_800CD4A4();
 M2C_UNK fn_800CDE60();
 M2C_UNK fn_80283A58();
+/* the string pool, see fn_8002545C.c */
+
 void fn_800258D4(void) {
     fn_800CDE60();
     fn_800CD4A4(5);
     fn_800444F4(6);
-    fn_80084F0C(lbl_80361260 + 0x86);
+    fn_80084F0C(lbl_80361260 + 0x86 /* "E_BMapPlph" */);
     fn_80283A58();
 }
 #pragma pop
@@ -1385,10 +1409,77 @@ void fn_8002594C(void) {
 M2C_UNK fn_800453B4();
 M2C_UNK fn_8004AAF0();
 extern u8 lbl_803CA870[0x130];
+void fn_80025388();
+typedef void tu_T_fn_80025444_10();
+#define fn_80025444 (*(tu_T_fn_80025444_10*)&fn_80025444)
+typedef void tu_T_fn_8002545C_10();
+#define fn_8002545C (*(tu_T_fn_8002545C_10*)&fn_8002545C)
+void fn_80025510();
+typedef void tu_T_fn_8002563C_10();
+#define fn_8002563C (*(tu_T_fn_8002563C_10*)&fn_8002563C)
+typedef void tu_T_fn_80025660_10();
+#define fn_80025660 (*(tu_T_fn_80025660_10*)&fn_80025660)
+void fn_800256C0();
+void fn_8002573C();
+void fn_800257E4();
+void fn_80025830();
+void fn_80025894();
+typedef void tu_T_fn_800258D4_10();
+#define fn_800258D4 (*(tu_T_fn_800258D4_10*)&fn_800258D4)
+typedef void tu_T_fn_80025918_10();
+#define fn_80025918 (*(tu_T_fn_80025918_10*)&fn_80025918)
+typedef void tu_T_fn_8002594C_10();
+#define fn_8002594C (*(tu_T_fn_8002594C_10*)&fn_8002594C)
+/* Process script that saves and suspends the game, started by fn_80025990. In a command word bits 0-15 are the command and
+   bits 16-31 its argument:
+     0x1001 label    0x100A wait (0: one frame)    0x100C goto    0x2005 call every frame, after the script
+     0x200F call     0x201A call every frame until it ends the loop or goes to a label    0x1104 wait for the end of the fade */
+void* lbl_80378F80[] = {
+    (void*)0x0006100A,
+    (void*)0x2005, (void*)fn_80025388, /* draws the hint for the buttons */
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_80025444,
+    (void*)0x100A,
+    (void*)0x00011001,                 /* 1: writes the file */
+    (void*)0x200F, (void*)fn_8002545C,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80025510, /* goes to a label by the result: 1 again, 2 to 5 below */
+    (void*)0x100A,
+    (void*)0x00021001,                 /* 2: ECC error */
+    (void*)0x200F, (void*)fn_8002563C,
+    (void*)0x201A, (void*)fn_800256C0,
+    (void*)0x00031001,                 /* 3: the file is corrupt */
+    (void*)0x200F, (void*)fn_80025660,
+    (void*)0x201A, (void*)fn_800256C0,
+    (void*)0x00051001,                 /* 5: another error */
+    (void*)0x201A, (void*)fn_800257E4,
+    (void*)0x00061001,                 /* 6: closes the message */
+    (void*)0x200F, (void*)fn_80025918,
+    (void*)0x000A100A,
+    (void*)0x0007100C,
+    (void*)0x00041001,                 /* 4: saved */
+    (void*)0x200F, (void*)fn_8002573C,
+    (void*)0x201A, (void*)fn_800257E4,
+    (void*)0x200F, (void*)fn_80025830, /* goes to 7 where the battle goes on after the save */
+    (void*)0x200F, (void*)fn_80025894,
+    (void*)0x1104,
+    (void*)0x200F, (void*)fn_800258D4,
+    (void*)0x0007100C,
+    (void*)0x00071001,                 /* 7: end */
+    (void*)0x200F, (void*)fn_8002594C,
+    0,
+};
 void fn_80025950(s32 arg0) {
     fn_800453B4(lbl_803CA870, 1);
     fn_8004AAF0(arg0);
 }
+#undef fn_80025444
+#undef fn_8002545C
+#undef fn_8002563C
+#undef fn_80025660
+#undef fn_800258D4
+#undef fn_80025918
+#undef fn_8002594C
 #pragma pop
 #pragma cplusplus on
 
@@ -1458,6 +1549,7 @@ void fn_80025990(void) {
 s32 fn_8004A70C();
 M2C_UNK fn_800D5448();
 extern u8 lbl_804CB160[0x8];
+/* Opens the menu of the map (fn_80025A74.cpp), unless the script flag "hide the base menu" is set. */
 s32 fn_80025A08(s32 arg0) {
     if (fn_8004A70C(lbl_80361260 + 0x91, lbl_80361260) != 0) {
         return 0;

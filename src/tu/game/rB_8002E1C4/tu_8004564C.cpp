@@ -40,10 +40,12 @@
  *   src/game/auto/80040000/fn_8004A278.c
  */
 #pragma force_active off
+#include "game/rB_8002E1C4/battle.h" /* Spec (and types.h of rT_80026898) */
 #include "game/rT_80026898/types.h"
 #pragma cplusplus off
 #include "game/auto/m2c_prelude.h"
 #pragma cplusplus on
+#include "game/rB_8002E1C4/battle.h"
 #pragma force_active on
 
 /* ---- fn_8004564C from src/game/rB_8002E1C4/fn_8004564C.cpp */
@@ -52,18 +54,18 @@ namespace tu_f0 {
 extern "C" {
 /* fn_8004564C: command action start, per-kind setup dispatch (names guessed). Exact.
    What made it exact, from the regs/sched draft in equiv/:
-   - The attack specs of cases 87/88 are initialised by copying their template (`SpecB b = lbl_8037B188;`),
+   - The attack specs of cases 87/88 are initialised by copying their template (`Spec b = lbl_8037B188;`),
      not word by word; the copy's dead words are what kept `o` out of r31.
    - Every case body with locals is a small inline. Saved registers are handed out by inline depth, then call
      order, then reverse declaration order, and each value takes the lowest-numbered one already in use, so
      the depth of a value's owner decides its register. The one-line wrappers below (Enc, Rec, Act27, ...)
      only give that depth; the original layering is unknown.
-   - Stack slots of inline locals follow depth in the same way (SpecA/SpecB in Shoot87/Fire87/...).
+   - Stack slots of inline locals follow depth in the same way (the Specs in Shoot87/Fire87/...).
    - The unit flags at +0x108 are one u64 (`|= 0x2000`): the dead high half takes a register. */
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 struct W3 { u32 a, b, c; };
-struct SpecA { Unit* u; u8 x, y, r, k; void* it; u8 m, m1, m2, m3; };
-struct SpecB { Unit* u; u8 x, y, r, k; Item* it; u8 m, m1, m2, m3; };
 struct Cel { u8 b0, b1, b2, b3; void* w4; };
 struct Mark { Unit* u; u8 b4; u8 b5; u8 b6; u8 b7; };
 struct Map2 { u8 pad[0xD]; u8 occ[0x3000]; u8 flags[0x10000]; };
@@ -77,13 +79,15 @@ extern "C" {
 extern u8 lbl_803CB770[];
 }
 extern "C" {
-extern const SpecB lbl_8037B188, lbl_8037B1F0;
+/* The scripts and the Spec templates are defined behind this function, next to their callbacks (fn_80047B18.cpp and
+   rT_80026898/fn_80047164.cpp, fn_80048260.cpp), so it reaches each of them by name. */
+extern Spec lbl_8037B188, lbl_8037B198, lbl_8037B1F0, lbl_8037B200;
 }
 extern "C" {
-extern const SpecA lbl_8037B198, lbl_8037B200;
+extern void *lbl_8037AE48[], *lbl_8037AE70[], *lbl_8037AE90[], *lbl_8037AED0[], *lbl_8037AF08[];
 }
 extern "C" {
-extern u8 lbl_8037AE48[], lbl_8037AE70[], lbl_8037AE90[], lbl_8037AED0[], lbl_8037AF08[], lbl_8037AF80[], lbl_8037B058[], lbl_8037B118[], lbl_8037B140[], lbl_8037B168[];
+extern void *lbl_8037AF80[], *lbl_8037B058[], *lbl_8037B118[], *lbl_8037B140[], *lbl_8037B168[];
 }
 extern "C" {
 void* fn_800E3A10(const char*, void*);
@@ -328,7 +332,7 @@ extern "C" {
 #pragma push
 }
 extern "C" {
-#pragma readonly_strings on
+#pragma pool_strings off /* the strings of an initialiser are objects of their own */
 }
 extern "C" {
 #pragma explicit_zero_data on /* keeps the "" in .sdata2 */
@@ -341,10 +345,10 @@ extern "C" {
 }
 extern "C" {
 static inline void Enc1(void* p) {
-    void* e = (fn_800E3A10)(lbl_803619D0, p);
+    void* e = (fn_800E3A10)("EID_ENCOUNT", p);
     if (e) {
         Unit* u = lbl_803CA870.unit;
-        (fn_80253EE4)(lbl_803619D0 + 0xC, 0.0f);
+        (fn_80253EE4)("SFX_SYS_BIKKURI_MARK1", 0.0f);
         f32 z = *(f32*)((u8*)u + 0xC);
         f32 y = *(f32*)((u8*)u + 8);
         f32 x = *(f32*)((u8*)u + 4);
@@ -434,7 +438,7 @@ static inline void SetCel(Cel* c, CmdState* o) {
 extern "C" {
 static inline void Pre34(CmdState* o) {
     Unit* u = o->unit;
-    (fn_8003A3BC)(u, (fn_8010B228)(lbl_803619D0 + 0x2B));
+    (fn_8003A3BC)(u, (fn_8010B228)("IID_LIVE"));
 }
 }
 extern "C" {
@@ -491,12 +495,12 @@ extern "C" {
 #define COUNT (*(int*)lbl_803E7320)
 }
 extern "C" {
-static inline void Shoot87(Unit* u1, CmdState* c, Item* it, SpecA& a) {
-    SpecB b = lbl_8037B188;
+static inline void Shoot87(Unit* u1, CmdState* c, Item* it, Spec& a) {
+    Spec b = lbl_8037B188;
     b.u = u1;
     b.x = c->cx;
     b.y = c->cy;
-    b.it = it;
+    b.item = (Slot*)it;
     (fn_800269E4)(B, &b, &a);
 }
 }
@@ -506,12 +510,12 @@ static inline void Fire87x(void* p, Item* it) {
     Unit* u1 = c->unit;
     Unit* u2 = c->unit2;
     (fn_80111B34)(it);
-    (fn_80110BFC)(it, lbl_803619D0 + 0x50);
-    SpecA a = lbl_8037B198;
+    (fn_80110BFC)(it, "IID_SPRT_HEAL");
+    Spec a = lbl_8037B198;
     a.u = u2;
     a.x = u2->x102;
     a.y = u2->y103;
-    a.r = (fn_80127520)(u2);
+    a.idx = (fn_80127520)(u2);
     Shoot87(u1, c, it, a);
     (fn_8002C170)(B);
     (fn_8002BDA0)(B, (fn_80123998)(lbl_803CA870.unit) / 2);
@@ -521,12 +525,12 @@ static inline void Fire87x(void* p, Item* it) {
 }
 }
 extern "C" {
-static inline void Shoot88(Unit* u1, CmdState* c, Item* it, SpecA& a) {
-    SpecB b = lbl_8037B1F0;
+static inline void Shoot88(Unit* u1, CmdState* c, Item* it, Spec& a) {
+    Spec b = lbl_8037B1F0;
     b.u = u1;
     b.x = c->cx;
     b.y = c->cy;
-    b.it = it;
+    b.item = (Slot*)it;
     (fn_800269E4)(B, &b, &a);
 }
 }
@@ -536,12 +540,12 @@ static inline void Fire88x(void* p, Item* it) {
     Unit* u1 = c->unit;
     Unit* u2 = c->unit2;
     (fn_80111B34)(it);
-    (fn_80110BFC)(it, lbl_803619D0 + 0x5E);
-    SpecA a = lbl_8037B200;
+    (fn_80110BFC)(it, "IID_SPRT_HEAL_SP");
+    Spec a = lbl_8037B200;
     a.u = u2;
     a.x = u2->x102;
     a.y = u2->y103;
-    a.r = (fn_80127520)(u2);
+    a.idx = (fn_80127520)(u2);
     Shoot88(u1, c, it, a);
     (fn_8002C170)(B);
     int h = c->unit2->s114;
@@ -604,7 +608,7 @@ static inline void Act33(CmdState* o, void* p) {
 extern "C" {
 static inline void Act35i(CmdState* o, void* p) {
     Unit* u = o->unit;
-    (fn_8003A664)(u, (fn_8010B228)(lbl_803619D0 + 0x22));
+    (fn_8003A664)(u, (fn_8010B228)("IID_REST"));
     if (COUNT) {
         (fn_80026CD8)(B, lbl_803CA870.unit, -1);
         (fn_8002C170)(B);
@@ -794,7 +798,7 @@ int fn_8004564C(CmdState* o, void* p) {
     case 30:
         *(u64*)&o->unit->f108 |= 0x2000;
         (fn_80111B34)(&it30);
-        (fn_80110BFC)(&it30, lbl_803619D0 + 0x34);
+        (fn_80110BFC)(&it30, "IID_FLUTTER");
         (fn_80026C44)(B, o->unit, o->unit2);
         (fn_80026E64)(B, &it30);
         (fn_8002B2AC)(B, 0xF, 0);
@@ -831,7 +835,7 @@ int fn_8004564C(CmdState* o, void* p) {
         }
         if ((s8)lbl_803CA870.item < 0) {
             Unit* u = o->unit;
-            (fn_80111A0C)(u, (fn_8010B228)(lbl_803619D0 + 0x40), p);
+            (fn_80111A0C)(u, (fn_8010B228)("IID_TREASUREKEY"), p);
         } else {
             (fn_80111A0C)(o->unit, o->unit->items[(s8)o->item].data, p);
         }
@@ -943,9 +947,10 @@ struct Act2 {
     int x1C;
 };
 extern "C" {
-extern u8 lbl_8037AF38[], lbl_8037B098[], lbl_8037B1A8[], lbl_8037B210[];
+extern void *lbl_8037AF38[], *lbl_8037B098[], *lbl_8037B1A8[], *lbl_8037B210[];
 }
 extern "C" {
+/* scripts: fn_80048260.cpp */
 extern u8 lbl_803E7320[];
 }
 extern "C" {
@@ -1223,9 +1228,6 @@ extern u8* lbl_804CB810;
 }
 extern "C" {
 extern Unit** lbl_804CB814;
-}
-extern "C" {
-extern int lbl_804CA0A0;
 }
 extern "C" {
 extern void* lbl_804CA500;
@@ -1556,19 +1558,7 @@ extern "C" {
 extern u8 lbl_803CB770[];
 }
 extern "C" {
-extern u8* lbl_804CB810;
-}
-extern "C" {
-extern Unit** lbl_804CB814;
-}
-extern "C" {
-extern int lbl_804CA0A0;
-}
-extern "C" {
 extern void* lbl_804CA500;
-}
-extern "C" {
-extern void* lbl_804CA58C;
 }
 extern "C" {
 extern char lbl_8037AE18[];
@@ -1593,9 +1583,6 @@ extern char* lbl_8037AB10[];
 }
 extern "C" {
 extern u8 lbl_803E9000[];
-}
-extern "C" {
-void* memset(void*, int, int);
 }
 extern "C" {
 char* strcpy(char*, const char*);
@@ -1674,27 +1661,6 @@ void fn_8002C53C(void*, int);
 }
 extern "C" {
 void fn_8002742C(void*, int);
-}
-extern "C" {
-int fn_80060914(void*);
-}
-extern "C" {
-void fn_8010E770(Unit**);
-}
-extern "C" {
-void fn_800610A4(void*);
-}
-extern "C" {
-void fn_8011B430(void*, void*);
-}
-extern "C" {
-void fn_8011A36C(void*);
-}
-extern "C" {
-void fn_8012D620(void);
-}
-extern "C" {
-void fn_80068A58(void);
 }
 extern "C" {
 void fn_8010E41C(char*, int);
@@ -2028,6 +1994,39 @@ struct SeqTbl {
 };
 }
 extern "C" {
+/* The process scripts of this unit stand behind the functions they call, here and in rT_80026898/fn_80047164.cpp,
+   fn_80047B18.cpp and rT_80026898/fn_80048260.cpp. Commands: rJ_800799AC/NOTES.md, "The process system". */
+void fn_80046E9C(u8* p);
+}
+extern "C" {
+void fn_80046F3C(s8* p);
+}
+extern "C" {
+void fn_80046F80(void);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma readonly_strings on /* the names are .rodata */
+}
+extern "C" {
+/* A unit is pushed onto a pit. fn_80046FE4 starts it and leaves the tile at +0x30 / +0x34 of the process. */
+void* lbl_8037AE18[] = {
+    (void*)0x2003, (void*)"E_FallSeq",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046E9C, /* the push */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046F3C, /* the pit opens */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046F80, /* the pushed unit is on the tile; the action becomes 1 */
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 /* Finish a rescue/shove-type action: move the target, drain its counter n times, then clean up. */
 void fn_80047164(Act* q, void* proc) {
     u8 x, y;
@@ -2251,6 +2250,29 @@ namespace tu_f7 {
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" {
+void fn_800472BC(int p);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma readonly_strings on /* the names are .rodata */
+}
+extern "C" {
+/* Action 27 with a pit on the tile, where the unit sets down the one it carries */
+void* lbl_8037AE48[] = {
+    (void*)0x2003, (void*)"E_GetoffPitfall",
+    (void*)0x200F, (void*)fn_800472BC, /* sets it down */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80047348, /* the pit opens */
+    (void*)0x100A,
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 int fn_800473A0(void* a) {
     Unit* s;
     Slot* it;
@@ -2285,7 +2307,25 @@ int fn_800473A0(void* a) {
 /* ---- fn_800474C8 from src/game/rT_80026898/fn_800474C8.cpp */
 namespace tu_f8 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 #pragma use_lmw_stmw on
+extern "C" {
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_800474C8: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_8011EED4(Unit*, Unit*, int, u8*, u8*);
 }
@@ -2487,9 +2527,9 @@ int fn_800474C8(void* proc) {
     if (d) m = *(u16*)(d + 0x16); else m = 0;
     v = (fn_80110F08)(it);
     w = (fn_801110C4)(it, 1);
-    (fn_80290D04)(buf, 0x80, lbl_803619D0 + 0x6f, w, v, (u8)m + 0x80);
+    (fn_80290D04)(buf, 0x80, "%s%s#P%03X", w, v, (u8)m + 0x80);
     (fn_800D0B38)(0, buf);
-    (fn_801ABBA8)((fn_800D08B4)(lbl_803619D0 + 0x7a, (fn_8011B77C)(s->x12c, lbl_804CA4DC)), lbl_803619D0 + 0x85, proc, 1);
+    (fn_801ABBA8)((fn_800D08B4)("MNT_BROKEN", (fn_8011B77C)(s->x12c, lbl_804CA4DC)), "SFX_FF_ITEM_LOST1", proc, 1);
     return 1;
 }
 }
@@ -2612,7 +2652,12 @@ void fn_800478A4(void) {
 /* ---- fn_800478B4 from src/game/rT_80026898/fn_800474C8.cpp */
 namespace tu_f8 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 int fn_800478B4(void* a) {
     Unit* u = (fn_8002C590)(lbl_803C8E80);
@@ -2995,6 +3040,9 @@ void fn_80047974(void* a) {
 namespace tu_f7 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma push
+#pragma readonly_strings on /* the names are .rodata */
+#pragma pop
 extern "C" {
 /* mode1: pool-order helper, not needed in the TU */
 }
@@ -3037,6 +3085,25 @@ void fn_80047A80(s32 arg0) {
 namespace tu_f7 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma push
+#pragma readonly_strings on /* the names are .rodata */
+#pragma pop
+extern "C" {
+void fn_80047974(void* p);
+}
+extern "C" {
+void fn_80047A80(int p);
+}
+extern "C" {
+/* Action 53: the unit takes an item from the other one and uses it. This process has no name. */
+void* lbl_8037AE70[] = {
+    (void*)0x200F, (void*)fn_80047974, /* message MNT_TRDI */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800479FC, /* the item changes hands */
+    (void*)0x200F, (void*)fn_80047A80, /* its use */
+    0,
+};
+}
 extern "C" {
 void fn_80047AA8(u8* p) {
     void* d = lbl_803CA870.unit->items[(s8)lbl_803CA870.item].data;
@@ -3051,6 +3118,9 @@ void fn_80047AA8(u8* p) {
 namespace tu_f7 {
 #pragma push
 #pragma use_lmw_stmw on
+#pragma push
+#pragma readonly_strings on /* the names are .rodata */
+#pragma pop
 extern "C" {
 void fn_80047AD8(u8* p) {
     (fn_80111A98)(lbl_803CA870.unit, *(void**)(p + 0x54), p);
@@ -3063,7 +3133,25 @@ void fn_80047AD8(u8* p) {
 /* ---- fn_80047B18 from src/game/rB_8002E1C4/fn_80047B18.cpp */
 namespace tu_f16 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 #pragma use_lmw_stmw on
+extern "C" {
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_80047B18: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 extern GameState lbl_803CAB38;
 }
@@ -3096,15 +3184,6 @@ extern char lbl_8037DB60[];
 }
 extern "C" {
 extern char lbl_803CA9A0[];
-}
-extern "C" {
-extern char lbl_804CA0B0[8];
-}
-extern "C" {
-extern char lbl_804CA0B8[8];
-}
-extern "C" {
-extern char lbl_804CA0C0[8];
 }
 extern "C" {
 extern char* lbl_8037AB10[];
@@ -3323,6 +3402,72 @@ struct Yell {
 };
 }
 extern "C" {
+void fn_80047AA8(u8* p);
+}
+extern "C" {
+void fn_80047AD8(u8* p);
+}
+extern "C" {
+int fn_800474C8(void* p);
+}
+extern "C" {
+int fn_8004763C(int p);
+}
+extern "C" {
+void fn_80049558(void);
+}
+extern "C" {
+int fn_80049618(int p);
+}
+extern "C" {
+/* The strings of an initialiser are objects of their own, not part of the unit's pool. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+/* Action 16: the unit uses a staff */
+void* lbl_8037AE90[] = {
+    (void*)0x2003, (void*)"E_RodSeq",
+    (void*)0x200F, (void*)fn_80047AA8, /* the effect of the staff */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80049558, /* the units take over the result */
+    (void*)0x2012, (void*)fn_80049618, /* class change */
+    (void*)0x2012, (void*)fn_8004763C, /* message MNT_WL, a weapon level went up */
+    (void*)0x2012, (void*)fn_800474C8, /* message MNT_BROKEN */
+    (void*)0x200F, (void*)fn_80047AD8, /* the closing function of the staff */
+    0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+/* The strings of yellPath: the path of a file of the current language, with and without a folder, and its prefix if
+   there is none (l < 0). Units that build such a path with the prefix table lbl_8037AB10 use lbl_804CA0C0 as well. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma explicit_zero_data on /* keeps the "" in .sdata */
+}
+extern "C" {
+char lbl_804CA0B0[] = "%s/%s%s";
+}
+extern "C" {
+char lbl_804CA0B8[] = "%s%s";
+}
+extern "C" {
+char lbl_804CA0C0[] = "";
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 static inline u8* cellY(Yell* p, s8 row) { int rr = row * 0xc; u8* r = p->base + rr * (p->n + 1); return r; }
 }
 extern "C" {
@@ -3350,7 +3495,7 @@ void fn_80047B18(Yell* p) {
     int* d;
     p->a = 0;
     p->b = 0;
-    d = (fn_80077064)(lbl_803619D0 + 0x97);
+    d = (fn_80077064)("CONVERSATION_MINI_YELL_DATA");
     p->base = (u8*)d;
     p->n = *d;
     p->base = (u8*)(d + 1);
@@ -3378,16 +3523,13 @@ typedef signed char s8;
 struct Unit;
 #pragma use_lmw_stmw on
 extern "C" {
-extern char lbl_803CA9A0[];
-}
-extern "C" {
 extern char lbl_804CA0B0[8];
 }
 extern "C" {
-extern char lbl_804CA0B8[8];
+extern char lbl_804CA0B8[5];
 }
 extern "C" {
-extern char lbl_804CA0C0[8];
+extern char lbl_804CA0C0[1];
 }
 extern "C" {
 extern char* lbl_8037AB10[];
@@ -3431,6 +3573,11 @@ static char sBuf30[0x80];
 }
 extern "C" {
 static char sBufB0[0x80];
+}
+extern "C" {
+/* The file name yellName splits. Weak: the original reaches it by name, not from the pooled base of the three
+   objects above, as it does with a static of an inline function. */
+__declspec(weak) char lbl_803CA9A0[0x80];
 }
 extern "C" {
 struct Yell {
@@ -3582,7 +3729,21 @@ void fn_80048168(SeqTbl* p) {
 /* ---- fn_80048260 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_80048260: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_800761F0(void*);
 }
@@ -3758,7 +3919,94 @@ extern "C" {
 void fn_80081194(void*, void*);
 }
 extern "C" {
-extern char lbl_8037AF80[];
+void fn_80047B18(void* p);
+}
+extern "C" {
+void fn_80047DCC(void* p);
+}
+extern "C" {
+void fn_8004806C(void* p);
+}
+extern "C" {
+void fn_80048168(void* p);
+}
+extern "C" {
+void fn_80044E4C(int p);
+}
+extern "C" {
+void fn_80044E88(int p);
+}
+extern "C" {
+void fn_80044ED8(void* p);
+}
+extern "C" {
+int fn_800473A0(void* p);
+}
+extern "C" {
+int fn_800474C8(void* p);
+}
+extern "C" {
+int fn_8004763C(int p);
+}
+extern "C" {
+int fn_80047750(int p);
+}
+extern "C" {
+void fn_800477E8(void);
+}
+extern "C" {
+int fn_800477F8(int p);
+}
+extern "C" {
+void fn_800478A4(void);
+}
+extern "C" {
+int fn_800478B4(void* p);
+}
+extern "C" {
+void fn_80049558(void);
+}
+extern "C" {
+void fn_800496F8(int p);
+}
+extern "C" {
+void fn_800497D8(int p);
+}
+extern "C" {
+void fn_80049814(s8* p);
+}
+extern "C" {
+void fn_80049830(s8* p);
+}
+extern "C" {
+void fn_80049A0C(s8* p);
+}
+extern "C" {
+void fn_80049AB4(s8* p);
+}
+extern "C" {
+void fn_80049E2C(int p);
+}
+extern "C" {
+void fn_8004A278(int p);
+}
+extern "C" {
+int fn_8009F958(int p);
+}
+extern "C" {
+int fn_8009FB28(int p);
+}
+extern "C" {
+int fn_8009F1A8(void* p);
+}
+extern "C" {
+int fn_8009EEEC(void* p);
+}
+extern "C" {
+int fn_800A1D40(void);
+}
+extern "C" {
+void fn_80053A7C(void);
 }
 extern "C" {
 extern u8 lbl_803CB770[];
@@ -3860,21 +4108,6 @@ extern "C" {
 void fn_8005627C(void*);
 }
 extern "C" {
-void* fn_8024BCA0(void);
-}
-extern "C" {
-u32 fn_8008A1A0(void*);
-}
-extern "C" {
-u32 fn_8008A1DC(void*);
-}
-extern "C" {
-void fn_8008A43C(void*, int, void*);
-}
-extern "C" {
-extern u8* lbl_804CB810;
-}
-extern "C" {
 void fn_80048260(void** p) {
 int r;
 if (p[0xc]) (fn_800761F0)(p[0xc]);
@@ -3901,7 +4134,33 @@ void fn_800482F8(s8 *arg0, u8 *arg1) {
 /* ---- fn_80048304 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037AED0[] = {
+(void*)0x2003, (void*)"E_GreetSeq",
+(void*)0x54911001,
+(void*)0x2004, (void*)fn_80048260,
+(void*)0x200F, (void*)fn_80047B18,
+(void*)0x201A, (void*)fn_80047DCC,
+(void*)0x200F, (void*)fn_8004806C,
+(void*)0x200F, (void*)fn_80048168,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_80048304(u8* p) {
 void* q = *(void**)(p + 0x54);
@@ -3918,7 +4177,15 @@ if (lbl_803CA870.unit->f4[8] != 1) {
 /* ---- fn_80048334 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048334(void* p) {
 (fn_8006CCAC)(lbl_803C8E80, lbl_803CA870.unit, 0xa, p, 1);
@@ -3930,7 +4197,15 @@ void fn_80048334(void* p) {
 /* ---- fn_80048354 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 static inline u8* section(int i) {
 switch (i) {
@@ -3966,7 +4241,36 @@ if ((fn_80030D84)(q) == 0 && *(void**)(q + 0x3f0)) {
 /* ---- fn_8004844C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037AF08[] = {
+(void*)0x2003, (void*)"E_StealSeq",
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80048304,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80048334,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80048354,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_8004844C(void) {
 int i;
@@ -3991,11 +4295,22 @@ void fn_800484AC(int a){ fn_800E8608(a, fn_8004844C); }
 /* ---- fn_800484B8 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800484B8(Unit** p, void* proc) {
 Unit* u = *p;
-(fn_8003A664)(u, (fn_8010B228)(lbl_803619D0 + 0x22));
+(fn_8003A664)(u, (fn_8010B228)("IID_REST"));
 if (*(int*)lbl_803E7320) {
 (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1);
 (fn_8002C170)(lbl_803C8E80);
@@ -4009,7 +4324,18 @@ if (*(int*)lbl_803E7320) {
 /* ---- fn_80048548 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048548(void) {
 int i;
@@ -4035,7 +4361,18 @@ void fn_800485B8(int a) { fn_800E85B8(a, fn_80048548); }
 /* ---- fn_800485C4 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800485C4(Unit** p, void* proc) {
 Unit* u = *p;
@@ -4044,7 +4381,7 @@ u32 d;
 u8 e;
 u8 b;
 int i;
-(fn_8003A3BC)(u, (fn_8010B228)(lbl_803619D0 + 0x2b));
+(fn_8003A3BC)(u, (fn_8010B228)("IID_LIVE"));
 if (*(int*)lbl_803E7320) {
 for (i = 0; i < *(int*)lbl_803E7320; i++) {
 c = (fn_800CFD18)(lbl_803E7320, i);
@@ -4068,7 +4405,18 @@ c->d = d;
 /* ---- fn_8004869C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8004869C(void) {
 Unit* u2 = lbl_803CA870.unit2;
@@ -4082,7 +4430,18 @@ Unit* u2 = lbl_803CA870.unit2;
 /* ---- fn_800486E8 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800486E8(void) {
 int i;
@@ -4098,7 +4457,18 @@ Unit* u = (fn_800CFB0C)((fn_800CFD18)(lbl_803E7320, i));
 /* ---- fn_80048770 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048770(void* proc) {
 (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1);
@@ -4261,7 +4631,18 @@ void fn_800487DC(Act* q, void* proc) {
 /* ---- fn_800489B4 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800489B4(void) {
 int i;
@@ -4277,7 +4658,18 @@ u->f37c = (fn_801072E4)(u);
 /* ---- fn_80048A2C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048A2C(void* proc) {
 (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1);
@@ -4350,7 +4742,18 @@ void fn_80048A98(Act* q, void* proc) {
 /* ---- fn_80048C70 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048C70(void) {
 int i;
@@ -4366,7 +4769,18 @@ u->f37c = (fn_80107444)(u);
 /* ---- fn_80048CE8 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048CE8(void* proc) { (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1); (fn_8002C170)(lbl_803C8E80); (fn_8002C1C4)(lbl_803C8E80, 0xa); (fn_800E84C8)(proc, fn_80048C70); }
 }
@@ -4434,7 +4848,18 @@ void fn_80048D54(Act* q, void* proc) {
 /* ---- fn_80048F2C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048F2C(void) {
 int i;
@@ -4449,7 +4874,18 @@ for (i = 0; i < *(int*)lbl_803E7320; i++) {
 /* ---- fn_80048F8C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80048F8C(void* proc) { (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1); (fn_8002C170)(lbl_803C8E80); (fn_8002C1C4)(lbl_803C8E80, 0xa); (fn_800E8518)(proc, fn_80048F2C); }
 }
@@ -4517,7 +4953,18 @@ void fn_80048FF8(Act* q, void* proc) {
 /* ---- fn_800491D0 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800491D0(void) {
 int i;
@@ -4534,7 +4981,18 @@ Unit* u = (fn_800CFB0C)((fn_800CFD18)(lbl_803E7320, i));
 /* ---- fn_8004924C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8004924C(void* proc) { (fn_80026CD8)(lbl_803C8E80, lbl_803CA870.unit, -1); (fn_8002C170)(lbl_803C8E80); (fn_8002C1C4)(lbl_803C8E80, 0xa); (fn_800E8568)(proc, fn_800491D0); }
 }
@@ -4602,7 +5060,41 @@ void fn_800492B8(Act* q, void* proc) {
 /* ---- fn_80049490 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037AF38[] = {
+(void*)0x2003, (void*)"PostGalldrer",
+(void*)0x2025, (void*)"E_TaikiToken",
+(void*)0x2012, (void*)fn_8009F958,
+(void*)0x2012, (void*)fn_8009FB28,
+(void*)0x2012, (void*)fn_8009F1A8,
+(void*)0x2012, (void*)fn_8009EEEC,
+(void*)0x2012, (void*)fn_800A1D40,
+(void*)0x200F, (void*)fn_80053A7C,
+(void*)0x100A,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_80049490(void) {
 int i;
@@ -4656,7 +5148,21 @@ void fn_80049558(void) {
 /* ---- fn_80049618 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 int fn_80049618(int a) {
 Cell* c = (fn_8002C738)(lbl_803C8E80);
@@ -4671,7 +5177,21 @@ return 1;
 /* ---- fn_8004966C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8004966C(int a) {
 Cell* c = (fn_8002C590)(lbl_803C8E80);
@@ -4706,7 +5226,21 @@ void fn_800496F8(s32 arg0) {
 /* ---- fn_80049734 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_80049734(int a) {
 if ((fn_800D7D74)(a) == 0 && (fn_800A026C)(a)) {
@@ -4759,7 +5293,65 @@ void fn_80049830(s8 *arg0) {
 /* ---- fn_8004984C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037AF80[] = {
+(void*)0x2003, (void*)"E_BattleSeq",
+(void*)0x200F, (void*)fn_80049814,
+(void*)0x2004, (void*)fn_80049830,
+(void*)0x200F, (void*)fn_80049734,
+(void*)0x200F, (void*)fn_80044E4C,
+(void*)0x200F, (void*)fn_80044E88,
+(void*)0x200F, (void*)fn_80044ED8,
+(void*)0x1001,
+(void*)0x200F, (void*)fn_800497D8,
+(void*)0x200F, (void*)fn_8004966C,
+(void*)0x200F, (void*)fn_800496F8,
+(void*)0x200F, (void*)fn_80049558,
+(void*)0x2012, (void*)fn_80049618,
+(void*)0x0002100C,
+(void*)0x00011001,
+(void*)0x200F, (void*)fn_800497D8,
+(void*)0x200F, (void*)fn_8004966C,
+(void*)0x0002100C,
+(void*)0x00021001,
+(void*)0x2012, (void*)fn_8004763C,
+(void*)0x2012, (void*)fn_800474C8,
+(void*)0x2012, (void*)fn_800473A0,
+(void*)0x200F, (void*)fn_80049490,
+(void*)0x000A2011, (void*)fn_80047750,
+(void*)0x200F, (void*)fn_800477E8,
+(void*)0x000A1001,
+(void*)0x00142011, (void*)fn_800477F8,
+(void*)0x200F, (void*)fn_800478A4,
+(void*)0x00141001,
+(void*)0x2012, (void*)fn_800478B4,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_8004984C(void* proc) {
 (fn_80081194)(lbl_8037AF80, proc);
@@ -4771,7 +5363,24 @@ void fn_8004984C(void* proc) {
 /* ---- fn_8004985C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8004985C(Act* q, void* proc) {
 Item it;
@@ -4802,7 +5411,24 @@ if (q->action == 0x32) {
 /* ---- fn_800499D4 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_800499D4(void* a) {
 if ((s8)lbl_803C8E80[0x5b4] == 0) {
@@ -4825,7 +5451,46 @@ void fn_80049A0C(s8 *arg0) {
 /* ---- fn_80049A18 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037B058[] = {
+(void*)0x2003, (void*)"E_FragSeq",
+(void*)0x200F, (void*)fn_80044E4C,
+(void*)0x200F, (void*)fn_80044E88,
+(void*)0x200F, (void*)fn_80049558,
+(void*)0x2012, (void*)fn_8004763C,
+(void*)0x2012, (void*)fn_800474C8,
+(void*)0x200F, (void*)fn_800499D4,
+(void*)0x100A,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_80049A18(u8* p) {
 if (*(int*)(p + 0x30) >= *(int*)lbl_803E7320) {
@@ -4897,7 +5562,59 @@ void fn_80049AB4(s8 *arg0) {
 /* ---- fn_80049C08 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037B098[] = {
+(void*)0x2003, (void*)"E_RocDam",
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80049A0C,
+(void*)0x1001,
+(void*)0x200F, (void*)fn_80049A18,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80049558,
+(void*)0x2012, (void*)fn_800478B4,
+(void*)0x200F, (void*)fn_80049AB4,
+(void*)0x2025, (void*)"E_TaikiToken",
+(void*)0x2012, (void*)fn_8009FB28,
+(void*)0x2012, (void*)fn_8009F1A8,
+(void*)0x2012, (void*)fn_8009EEEC,
+(void*)0x2012, (void*)fn_800A1D40,
+(void*)0x200F, (void*)fn_80053A7C,
+(void*)0x100A,
+(void*)0x100C,
+(void*)0x00631001,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 static inline const int& minRef(const int& a, const int& b) {
 return b < a ? b : a;
@@ -4939,7 +5656,49 @@ void fn_80049CF4(void) {
 /* ---- fn_80049D54 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037B118[] = {
+(void*)0x2003, (void*)"E_HealHandSeq",
+(void*)0x200F, (void*)fn_80049C08,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80049558,
+(void*)0x2012, (void*)fn_80049618,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_80049D54(void* proc) {
 void* r;
@@ -4973,7 +5732,52 @@ void fn_80049E2C(s32 arg0) {
 /* ---- fn_80049E3C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037B140[] = {
+(void*)0x2003, (void*)"E_EvilEyeSeq",
+(void*)0x200F, (void*)fn_80049D54,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80049558,
+(void*)0x2012, (void*)fn_80049618,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_80049E3C(void) {
 (fn_801288D4)(lbl_803CA870.unit);
@@ -5004,7 +5808,7 @@ M2C_UNK fn_8002C53C();
 M2C_UNK fn_8006C440();
 M2C_UNK fn_8006DE18();
 M2C_UNK fn_80081194();
-extern u8 lbl_8037AF80[0xd8];
+extern void *lbl_8037AF80[54];
 #ifndef RT_TYPES_H /* a merged unit has the region header's declaration (CmdState) */
 #endif
 void fn_80049EEC(s32 arg0, s32 arg1) {
@@ -5022,7 +5826,54 @@ void fn_80049EEC(s32 arg0, s32 arg1) {
 /* ---- fn_80049F8C from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+void* lbl_8037B168[] = {
+(void*)0x2003, (void*)"E_MetamorphoseSeq",
+(void*)0x200F, (void*)fn_80049E2C,
+(void*)0x100A,
+(void*)0x200F, (void*)fn_80049E3C,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 static inline u32 itemVal(Item* it, Unit* u) {
 return it->data ? (fn_801107C0)(it->data, u) : 0;
@@ -5034,11 +5885,11 @@ Item it;
 u32 v;
 (fn_80111B34)(&it);
 switch (q->action) {
-case 0x50: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xb3)) ; break;
-case 0x51: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xbe)) ; break;
-case 0x52: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xc9)) ; break;
-case 0x5e: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xd4)) ; break;
-case 0x5f: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xe8)) ; break;
+case 0x50: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_AP")) ; break;
+case 0x51: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_AL")) ; break;
+case 0x52: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_AD")) ; break;
+case 0x5e: (fn_80110BB4)(&it, (fn_8010B228)("IID_DHEGINHANSEA_AP")) ; break;
+case 0x5f: (fn_80110BB4)(&it, (fn_8010B228)("IID_CEPHERAN_AL")) ; break;
 default:
 (fn_80111C24)(&it, -1);
 return;
@@ -5057,16 +5908,48 @@ v = itemVal(&it, q->u1);
 /* ---- fn_8004A110 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
 extern "C" {
 void fn_8004A110(Act* q, void* proc) {
 Item it;
 (fn_80111B34)(&it);
 switch (q->action) {
-case 0x53: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0xf8)) ; break;
-case 0x54: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x103)) ; break;
-case 0x55: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x10e)) ; break;
-case 0x60: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x119)) ; break;
+case 0x53: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_SP")) ; break;
+case 0x54: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_SL")) ; break;
+case 0x55: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_SD")) ; break;
+case 0x60: (fn_80110BB4)(&it, (fn_8010B228)("IID_CEPHERAN_SL")) ; break;
 default:
 (fn_80111C24)(&it, -1);
 return;
@@ -5100,7 +5983,68 @@ void fn_8004A278(s32 arg0) {
 /* ---- fn_8004A288 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+Spec lbl_8037B188 = {0, 0, 0, -1, 0, 0, 1};
+}
+extern "C" {
+Spec lbl_8037B198 = {0, 0, 0, 0, 1, 0, 1};
+}
+extern "C" {
+void* lbl_8037B1A8[] = {
+(void*)0x2003, (void*)"PostSprtHeal",
+(void*)0x2025, (void*)"E_TaikiToken",
+(void*)0x2012, (void*)fn_8009F958,
+(void*)0x2012, (void*)fn_8009FB28,
+(void*)0x2012, (void*)fn_8009F1A8,
+(void*)0x2012, (void*)fn_8009EEEC,
+(void*)0x2012, (void*)fn_800A1D40,
+(void*)0x200F, (void*)fn_80053A7C,
+(void*)0x100A,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_8004A288(void) {
 (fn_80126D9C)(lbl_803CA870.unit, 0);
@@ -5113,15 +6057,81 @@ void fn_8004A288(void) {
 /* ---- fn_8004A2C4 from src/game/rT_80026898/fn_80048260.cpp */
 namespace tu_f19 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma use_lmw_stmw on
+#pragma push
+#pragma force_active off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+#pragma push
+#pragma pool_strings off
+#pragma pop
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+Spec lbl_8037B1F0 = {0, 0, 0, -1, 0, 0, 1};
+}
+extern "C" {
+Spec lbl_8037B200 = {0, 0, 0, 0, 1, 0, 1};
+}
+extern "C" {
+void* lbl_8037B210[] = {
+(void*)0x2003, (void*)"PostSprtHealSp",
+(void*)0x200F, (void*)fn_8004A278,
+(void*)0x200F, (void*)fn_8004A288,
+(void*)0x2025, (void*)"E_TaikiToken",
+(void*)0x2012, (void*)fn_8009F958,
+(void*)0x2012, (void*)fn_8009FB28,
+(void*)0x2012, (void*)fn_8009F1A8,
+(void*)0x2012, (void*)fn_8009EEEC,
+(void*)0x2012, (void*)fn_800A1D40,
+(void*)0x200F, (void*)fn_80053A7C,
+(void*)0x100A,
+0,
+};
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 void fn_8004A2C4(Act* q, void* proc) {
 Item it;
 (fn_80111B34)(&it);
 switch (q->action) {
-case 0x5b: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x129)) ; break;
-case 0x5c: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x136)) ; break;
-case 0x5d: (fn_80110BB4)(&it, (fn_8010B228)(lbl_803619D0 + 0x144)) ; break;
+case 0x5b: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_SLNC")) ; break;
+case 0x5c: (fn_80110BB4)(&it, (fn_8010B228)("IID_JOG_PRLYS")) ; break;
+case 0x5d: (fn_80110BB4)(&it, (fn_8010B228)("IID_LEKAIN_SLNC")) ; break;
 default:
 (fn_80111C24)(&it, -1);
 return;

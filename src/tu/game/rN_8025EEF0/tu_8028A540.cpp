@@ -4,13 +4,14 @@
  * game code 0x8028A540..0x8028BCD4 (17 functions)
  * Sources:
  *   src/game/rN_8025EEF0/fn_8028A540.cpp
- *   src/game/rN_8025EEF0/fn_80280A00.cpp
+ *   src/game/rN_8025EEF0/fn_8028A7C8.cpp
  *   src/game/rN_8025EEF0/fn_8028A88C.cpp
  *   src/game/rN_8025EEF0/fn_8027D46C.cpp
  *   src/game/rN_8025EEF0/fn_8028B154.cpp
  *   src/game/rN_8025EEF0/fn_8028B2E0.cpp
  *   src/game/rN_8025EEF0/fn_8028B720.cpp
  *   src/game/rN_8025EEF0/fn_8028B84C.cpp
+ *   src/game/rN_8025EEF0/fn_80280A00.cpp
  *   src/game/rN_8025EEF0/fn_8027F7DC.cpp
  *   src/game/rN_8025EEF0/fn_8028BC54.c
  */
@@ -25,7 +26,7 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* GX state for the framebuffer capture quad */
+/* HOME Menu: the process scripts; the GX state for the quad with the captured frame */
 }
 extern "C" {
 void fn_80308090(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f);
@@ -115,6 +116,66 @@ extern "C" {
 void fn_80021808(int a, int b, int c, int d, int e);
 }
 extern "C" {
+void fn_8028A7C8(void);
+}
+extern "C" {
+void fn_8028A88C(void);
+}
+extern "C" {
+void fn_8028B120(void);
+}
+extern "C" {
+void fn_8028B154(void);
+}
+extern "C" {
+void fn_8028B27C(void* p);
+}
+extern "C" {
+void fn_8028B2E0(void* p);
+}
+extern "C" {
+void fn_8028B6F4(void);
+}
+extern "C" {
+void fn_8028B708(void);
+}
+extern "C" {
+/* The scripts. lbl_80392ED8 (fn_8028BBD0 starts it): prepare, let the sound fade for 280 ms, capture a frame, the loop of
+   the menu, close. lbl_80392F10 (fn_8028B120 starts it): capture the frame. lbl_80392F30 (fn_8028BBD0 and fn_8028BC24 start
+   it): the icon that says the menu is not available. The commands: 0x2003 name, 0x1001 label (0x5491 is one that no goto
+   uses), 0x200F call, 0x1028 sleep (ms), 0x100A wait a frame, 0x1008 end another process of the same script, 0x2004
+   callback at the end, 0x201A call every frame until fn_80083B78. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+void* lbl_80392ED8[14] = {
+    (void*)0x2003, (void*)"HomeButtonMenuProc", (void*)0x54911001, (void*)0x200F, (void*)fn_8028B154, (void*)0x1181028,
+    (void*)0x200F, (void*)fn_8028B120, (void*)0x100A, (void*)0x200F, (void*)fn_8028A88C, (void*)0x200F, (void*)fn_8028A7C8, 0,
+};
+}
+extern "C" {
+void* lbl_80392F10[7] = {
+    (void*)0x2003, (void*)"HomeButtonMenuShotProc", (void*)0x54911001, (void*)0x100A, (void*)0x200F, (void*)fn_8028B27C, 0,
+};
+}
+extern "C" {
+void* lbl_80392F30[10] = {
+    (void*)0x2003, (void*)"HomeButtonMenuBanProc", (void*)0x1008, (void*)0x2004, (void*)fn_8028B708,
+    (void*)0x200F, (void*)fn_8028B6F4, (void*)0x201A, (void*)fn_8028B2E0, 0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 void fn_8028A540(void* tex) {
     u8 m2[0x40];
     u8 m1[0x30];
@@ -156,188 +217,19 @@ void fn_8028A540(void* tex) {
 #pragma pop
 } /* namespace tu_f0 */
 
-/* ---- fn_8028A7C8 from src/game/rN_8025EEF0/fn_80280A00.cpp */
+/* ---- fn_8028A7C8 from src/game/rN_8025EEF0/fn_8028A7C8.cpp */
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* HOME Menu closing: leave the game as the player chose, or give the sound and the pointers back; the map's music goes on */
 }
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
-#pragma use_lmw_stmw on
-extern "C" {
-f32 fn_8017F68C(f32 a, f32 b, f32 t, f32 d, int mode);
-}
-extern "C" {
-void* memset(void* p, int v, unsigned n);
-}
-extern "C" {
-extern u8* lbl_804CC0AC;
-}
-extern "C" {
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-};
-}
-extern "C" {
-extern Bars* lbl_804CC0A8;
-}
-extern "C" {
-extern char lbl_803738BC[];
-}
-extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
-extern const char* lbl_80392C58[][2];
-}
-extern "C" {
-extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_80283B5C(void* p);
-}
-extern "C" {
-void fn_80288A2C(void* p);
-}
-extern "C" {
-class SndObj {
-public:
-    virtual void v08(); virtual void v0C();
-    virtual int isPlaying();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
-    virtual void stop(int a);
-};
-}
-extern "C" {
-SndObj* fn_8024F3FC(int a);
-}
-extern "C" {
-void fn_80288DE8(u8* p);
-}
-extern "C" {
-void fn_8028A3F8(u8* p);
-}
-extern "C" {
-void fn_8028A45C(u8* p);
-}
-extern "C" {
-void fn_800A8660(void);
-}
-extern "C" {
-void fn_800BEC84(void* p);
-}
-extern "C" {
-void* fn_800A75E8(int a, int b);
-}
-extern "C" {
-void fn_800B1120(void* p);
-}
-extern "C" {
-void fn_800B1628(void* p, int a);
-}
-extern "C" {
-void fn_800B5344(void* p, int a);
-}
-extern "C" {
-void fn_800B4574(void* p, int a, int b);
-}
-extern "C" {
-void fn_800B54DC(void* p, int a);
-}
-extern "C" {
-void fn_800B26B0(void* p, const char* s, int a, u16 b);
-}
-extern "C" {
-extern char lbl_80373720[];
-}
-extern "C" {
-void fn_8027D948(u8* p);
-}
-extern "C" {
-void fn_8027F728(u8* p);
-}
-extern "C" {
-extern u8 lbl_80392E00[];
-}
-extern "C" {
-struct Fade8A {
-    u8 pad[0x32];
-    s16 m32;
-    f32 m34;
-    u8 pad38;
-    u8 m39;
-    u8 pad3A[0x54 - 0x3A];
-    int m54;
-    s16 m58;
-    u8 m5A;
-    f32 m5C;
-    u8 pad60[0x6A - 0x60];
-    u8 m6A;
-    u8 pad6B[0x78 - 0x6B];
-    f32 m78;
-    s16 m7C, m7E, m80, m82;
-    int m84, m88;
-};
-}
-extern "C" {
-void fn_8028A4C0(void* parent);
-}
-extern "C" {
-extern u8 lbl_80430920[];
-}
-extern "C" {
-extern u8 lbl_80430D00[];
-}
-extern "C" {
-extern u8 lbl_80430D2C[];
-}
-extern "C" {
-extern u8 lbl_80430CE0[];
-}
-extern "C" {
-extern char lbl_803932EC[], lbl_803932FC[];
-}
-extern "C" {
-extern void* lbl_804CC0F0;
-}
 extern "C" {
 int fn_80348D78(void);
 }
 extern "C" {
+/* HBMGetSelectBtnNum */
 void fn_8008A068(int a);
 }
 extern "C" {
@@ -359,15 +251,6 @@ extern "C" {
 void fn_8030D66C(int i);
 }
 extern "C" {
-void fn_8030D688(int i);
-}
-extern "C" {
-void fn_800893AC(void* proc);
-}
-extern "C" {
-void fn_8008939C(void* proc);
-}
-extern "C" {
 void fn_8028A7C8(void) {
     switch ((fn_80348D78)()) {
     case 1:
@@ -379,8 +262,8 @@ void fn_8028A7C8(void) {
     default: {
         int i;
         (fn_8024E3AC)(250.0f);
-        (fn_80256BF8)(lbl_80430D00);
-        (fn_80256D70)(lbl_80430D2C);
+        (fn_80256BF8)(&lbl_80430D00);
+        (fn_80256D70)(&lbl_80430D2C);
         (fn_8029D3E8)((fn_8029C7D8)(), 2, 0);
         for (i = 0; i < 4; i++) {
             (fn_8030D66C)(i);
@@ -388,12 +271,7 @@ void fn_8028A7C8(void) {
         break;
     }
     }
-    {
-        int proc = (fn_80085708)(lbl_803932FC);
-        if (proc != 0) {
-            (fn_800893AC)((void*)proc);
-        }
-    }
+    homeMenuResumeMusic();
     lbl_804CB700 &= ~0x100000;
 }
 }
@@ -407,9 +285,6 @@ extern "C" {
 /* HOME Menu loop: classic controller cursor emulation and drawing, until HBMCalc reports a choice */
 }
 #define RN_FLAGS_PLAIN
-extern "C" {
-extern int lbl_804CC108;
-}
 extern "C" {
 class PadObj {
 public:
@@ -428,9 +303,6 @@ public:
 }
 extern "C" {
 PadObj* fn_8007B594(int i);
-}
-extern "C" {
-void fn_80348D9C(int wide);
 }
 extern "C" {
 void fn_80348B98(void);
@@ -675,92 +547,6 @@ extern "C" {
 }
 #pragma use_lmw_stmw on
 extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
-extern "C" {
 extern char lbl_804CAB10[8];
 }
 extern "C" {
@@ -980,12 +766,6 @@ extern "C" {
 /* HOME Menu opening: fade the sound out, keep the effect settings, set up the frame capture texture */
 }
 extern "C" {
-extern char lbl_803932EC[];
-}
-extern "C" {
-extern void* lbl_804CC0F0;
-}
-extern "C" {
 void* fn_8029C7D8(void);
 }
 extern "C" {
@@ -993,9 +773,6 @@ void fn_8029D3E8(void*,int,int);
 }
 extern "C" {
 void fn_8030D688(int);
-}
-extern "C" {
-void fn_8008939C(void* proc);
 }
 extern "C" {
 void fn_8024DEF0(f32 v);
@@ -1037,12 +814,7 @@ void fn_8028B154(void) {
     (fn_80256FA4)(&lbl_80430D2C);
     (fn_802570D0)(250.0f);
     (fn_8029D3E8)((fn_8029C7D8)(), 2, 0xFA);
-    {
-        int proc = (fn_80085708)(lbl_803932EC);
-        if (proc != 0) {
-            (fn_8008939C)((void*)proc);
-        }
-    }
+    homeMenuPauseMusic();
     for (i = 0; i < 4; i++) {
         (fn_8030D688)(i);
     }
@@ -1094,18 +866,6 @@ namespace tu_f5 {
 #pragma push
 extern "C" {
 /* Health and safety screen: fade and draw */
-}
-extern "C" {
-extern u32 lbl_804CC100;
-}
-extern "C" {
-extern int lbl_804CAB78;
-}
-extern "C" {
-extern u8 lbl_804CC104;
-}
-extern "C" {
-extern void* lbl_804CC0FC;
 }
 extern "C" {
 u32 fn_8028C1A0(f32 v);
@@ -1327,36 +1087,9 @@ void fn_8028B708(void) {
 namespace tu_f6 {
 #pragma push
 extern "C" {
-/* HOME Menu: preload the files of the console's language */
+/* HOME Menu: request the files of the console's language ahead of time */
 }
-extern "C" {
-int fn_80325918(void);
-}
-extern "C" {
-extern char lbl_8039310C[], lbl_803930E8[], lbl_803930C4[], lbl_803930A0[], lbl_8039307C[], lbl_80393058[], lbl_80393034[], lbl_80393014[];
-}
-extern "C" {
-extern char lbl_80392FF8[], lbl_80392FD8[], lbl_80392FB8[], lbl_80392F90[];
-}
-extern "C" {
-void fn_8028B720(void) {
-    lbl_80432E90.region = (u8)(fn_80325918)();
-    switch (lbl_80432E90.region) {
-    case 0: (fn_8023F1A0)(lbl_8039310C, 0x880); break;
-    case 1: (fn_8023F1A0)(lbl_803930E8, 0x880); break;
-    case 2: (fn_8023F1A0)(lbl_803930C4, 0x880); break;
-    case 3: (fn_8023F1A0)(lbl_803930A0, 0x880); break;
-    case 4: (fn_8023F1A0)(lbl_8039307C, 0x880); break;
-    case 5: (fn_8023F1A0)(lbl_80393058, 0x880); break;
-    case 6: (fn_8023F1A0)(lbl_80393034, 0x880); break;
-    default: (fn_8023F1A0)(lbl_80393014, 0x880); break;
-    }
-    (fn_8023F1A0)(lbl_80392FF8, 0x880);
-    (fn_8023F1A0)(lbl_80392FD8, 0x880);
-    (fn_8023F1A0)(lbl_80392FB8, 0x880);
-    (fn_8023F1A0)(lbl_80392F90, 0x880);
-}
-}
+extern "C" void fn_8028B720(void) { homeMenuRequestFiles(); }
 #pragma pop
 } /* namespace tu_f6 */
 
@@ -1366,156 +1099,100 @@ namespace tu_f7 {
 extern "C" {
 /* HOME Menu: load the files of the console's language and create the menu (HBMCreate, HBMCreateSound) */
 }
-extern "C" {
-extern void* lbl_804CC0E8;
-}
-extern "C" {
-extern void* lbl_804CC0EC;
-}
-extern "C" {
-extern void* lbl_804CC0F4;
-}
-extern "C" {
-extern void* lbl_804CC0F8;
-}
-extern "C" {
-extern void* lbl_804CC0FC;
-}
-extern "C" {
-int fn_80325918(void);
-}
-extern "C" {
-void* fn_80079940(int size, int align);
-}
-extern "C" {
-void* fn_8030E294(void* p, int size, int a);
-}
-extern "C" {
-void fn_8030E4C0(void* h, int a);
-}
-extern "C" {
-void* fn_8030E344(void* h, int size, int align);
-}
-extern "C" {
-void* fn_8023F1A4(const char* s, int a);
-}
-extern "C" {
-int fn_8023FB24(void* res);
-}
-extern "C" {
-void fn_8032DAD8(void* res);
-}
-extern "C" {
-void fn_80348A48(HBMDataInfo* s);
-}
-extern "C" {
-void fn_80348D9C(void);
-}
-extern "C" {
-void fn_80348DAC(void* a, void* b, int c);
-}
-extern "C" {
-extern char lbl_803932CC[], lbl_803932A8[], lbl_80393284[], lbl_80393260[], lbl_8039323C[], lbl_80393218[], lbl_803931F4[], lbl_803931D4[];
-}
-extern "C" {
-extern char lbl_803931B8[], lbl_80393198[], lbl_80393178[], lbl_80393150[], lbl_8039312C[];
-}
-extern "C" {
-void fn_8028B84C(void) {
-/*P*/
-    int z;
-    HBMDataInfo* st;
-    void* a;
-    int k;
-/*E*/
-    lbl_80432E90.region = (u8)(fn_80325918)();
-    k = 0x9D1A8;
-    lbl_804CC0E8 = (fn_80079940)(k, 0x40);
-    lbl_804CC0EC = (fn_8030E294)(lbl_804CC0E8, k, 0);
-    switch (lbl_80432E90.region) {
-    case 0: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_803932CC, 0x880); break;
-    case 1: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_803932A8, 0x880); break;
-    case 2: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_80393284, 0x880); break;
-    case 3: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_80393260, 0x880); break;
-    case 4: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_8039323C, 0x880); break;
-    case 5: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_80393218, 0x880); break;
-    case 6: lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_803931F4, 0x880); break;
-    default:
-        lbl_80432E90.region = 0;
-        lbl_80432E90.layoutBuf = (fn_8023F1A4)(lbl_803931D4, 0x880);
-        break;
-    }
-    lbl_80432E90.msgBuf = (fn_8023F1A4)(lbl_803931B8, 0x880);
-    {
-        st = &lbl_80432E90;
-        a = (fn_8023F1A4)(lbl_80393198, 0x880);
-        if (&st->configBufSize != 0) {
-            st->configBufSize = (fn_8023FB24)(a);
-        }
-        lbl_80432E90.configBuf = a;
-    }
-    lbl_80432E90.spkSeBuf = (fn_8023F1A4)(lbl_80393178, 0x880);
-    z = 0;
-    lbl_80432E90.sound_callback = z;
-    lbl_80432E90.backFlag = z;
-    lbl_80432E90.cursor = z;
-    lbl_80432E90.adjustX = 1.3092105f;
-    lbl_80432E90.adjustY = 1.0f;
-    lbl_80432E90.frameDelta = 1.0f;
-    lbl_80432E90.messageFlag = z;
-    lbl_804CC0FC = (fn_8023F1A4)(lbl_80393150, 0x880);
-    (fn_8032DAD8)(lbl_804CC0FC);
-    (fn_8030E4C0)(lbl_804CC0EC, 0x20);
-    lbl_80432E90.mem = (fn_8030E344)(lbl_804CC0EC, 0x80000, 0x20);
-    lbl_80432E90.memSize = 0x80000;
-    lbl_80432E90.pAllocator = z;
-    (fn_80348A48)(&lbl_80432E90);
-    (fn_801D09F0)();
-    (fn_80348D9C)();
-    lbl_804CC0F4 = (fn_8023F1A4)(lbl_8039312C, 0x880);
-    (fn_8030E4C0)(lbl_804CC0EC, 0x20);
-    lbl_804CC0F8 = (fn_8030E344)(lbl_804CC0EC, 0x1D128, 0x20);
-    (fn_80348DAC)(lbl_804CC0F4, lbl_804CC0F8, 0x1D128);
-}
-}
+extern "C" void fn_8028B84C(void) { homeMenuCreate(); }
 #pragma pop
 } /* namespace tu_f7 */
 
 /* ---- fn_8028BACC from src/game/rN_8025EEF0/fn_80280A00.cpp */
-namespace tu_f1 {
+namespace tu_f8 {
 #pragma push
+extern "C" {
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
+}
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
 #pragma use_lmw_stmw on
 extern "C" {
-void fn_8024DEF0(f32 v);
+f32 fn_8017F68C(f32 a, f32 b, f32 t, f32 d, int mode);
 }
 extern "C" {
-void fn_80256EE8(void* p);
+void* memset(void* p, int v, unsigned n);
 }
 extern "C" {
-void fn_8025704C(f32 v);
+extern u8* lbl_804CC0AC;
 }
 extern "C" {
-void fn_80256FA4(void* p);
+struct Bars {
+    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
+};
 }
 extern "C" {
-void fn_802570D0(f32 v);
+extern Bars* lbl_804CC0A8;
 }
 extern "C" {
-u32 fn_8030585C(int w, int h, int a, int b, int c);
+extern char lbl_803738BC[];
 }
 extern "C" {
-void* fn_80079958(u32 size, int align);
+extern const char* lbl_80392C58[][2];
 }
 extern "C" {
-void DCInvalidateRange(void* p, u32 n);
+extern const char* lbl_80392DC8[][2];
 }
 extern "C" {
-void fn_80305A40(void* o, void* p, int w, int h, int a, int b, int c, int d);
+void fn_80283B5C(void* p);
 }
 extern "C" {
-void fn_80305C94(void* o, int a, int b, int c, int d, int e, f32 x, f32 y, f32 z);
+void fn_80288A2C(void* p);
+}
+extern "C" {
+class SndObj {
+public:
+    virtual void v08(); virtual void v0C();
+    virtual int isPlaying();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual void stop(int a);
+};
+}
+extern "C" {
+SndObj* fn_8024F3FC(int a);
+}
+extern "C" {
+void fn_80288DE8(u8* p);
+}
+extern "C" {
+void fn_8028A3F8(u8* p);
+}
+extern "C" {
+void fn_8028A45C(u8* p);
+}
+extern "C" {
+void fn_8027F728(u8* p);
+}
+extern "C" {
+extern u8 lbl_80392E00[];
+}
+extern "C" {
+struct Fade8A {
+    u8 pad[0x32];
+    s16 m32;
+    f32 m34;
+    u8 pad38;
+    u8 m39;
+    u8 pad3A[0x54 - 0x3A];
+    int m54;
+    s16 m58;
+    u8 m5A;
+    f32 m5C;
+    u8 pad60[0x6A - 0x60];
+    u8 m6A;
+    u8 pad6B[0x78 - 0x6B];
+    f32 m78;
+    s16 m7C, m7E, m80, m82;
+    int m84, m88;
+};
+}
+extern "C" {
+void fn_8028A4C0(void* parent);
 }
 extern "C" {
 extern u8 lbl_80392ED8[];
@@ -1562,10 +1239,10 @@ PadV* fn_8028BACC(void) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f8 */
 
 /* ---- fn_8028BBD0 from src/game/rN_8025EEF0/fn_8027F7DC.cpp */
-namespace tu_f8 {
+namespace tu_f9 {
 #pragma push
 #undef RN_FLAGS_PLAIN
 extern "C" {
@@ -1682,7 +1359,7 @@ void* fn_8028BBD0(int a, void* b) {
 }
 }
 #pragma pop
-} /* namespace tu_f8 */
+} /* namespace tu_f9 */
 
 /* ---- fn_8028BC24 from src/game/rN_8025EEF0/fn_8027D46C.cpp */
 namespace tu_f3 {
@@ -1718,7 +1395,7 @@ void fn_8028BC44(void) { lbl_804CB700 &= ~0x800000; }
 } /* namespace tu_f3 */
 
 /* ---- fn_8028BC54 from src/game/rN_8025EEF0/fn_8028BC54.c */
-namespace tu_f9 {
+namespace tu_f10 {
 #pragma push
 extern "C" {
 /* The HOME Menu TU's static initialiser (__sinit): the default constructors of the two effect parameter
@@ -1765,6 +1442,6 @@ void fn_8028BC54(void) {
 }
 __declspec(section ".ctors") static void (* const tu_ctor_fn_8028BC54)(void) = (void (*)(void))fn_8028BC54;
 #pragma pop
-} /* namespace tu_f9 */
+} /* namespace tu_f10 */
 
 #pragma force_active off

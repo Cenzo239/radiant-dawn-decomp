@@ -5,8 +5,8 @@
  * Sources:
  *   src/game/rI_801DD7D4/fn_80228DC4.cpp
  *   src/game/rI_801DD7D4/fn_8022B07C.cpp
- *   src/game/rI_801DD7D4/fn_80226BF0.cpp
  *   src/game/rI_801DD7D4/fn_8022A7CC.cpp
+ *   src/game/rI_801DD7D4/fn_80226BF0.cpp
  *   src/game/rI_801DD7D4/fn_8022A8A0.c
  *   src/game/rI_801DD7D4/fn_8022ADF0.cpp
  */
@@ -198,10 +198,12 @@ namespace tu_f1 {
 #undef SL12
 #undef animY
 extern "C" {
-/* the TU's string pool: "MH_BCHAR" (returned by fn_8022A7C0), then "SFX_SYS_NAME_WINDOW_MOVE2" at 9. By label
-   like fn_80226BF0.cpp, the other file of the unit that names it: the pool then has one definition. */
-extern char lbl_80371F70[];
+/* The character grid of the name entry window (made by fn_8022A5F8, drawn by fn_8022A8A0): its layout (fn_8022A6E4),
+ * the id of its help text (fn_8022A7C0), its input (fn_8022B07C) and its vtable. The two strings of the unit are literals
+ * here; the compiler pools them (lbl_80371F70). */
 }
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 const char* fn_8022B6DC(void*, int, int);
 }
@@ -227,9 +229,6 @@ extern "C" {
 int fn_8022B6A0(void*);
 }
 extern "C" {
-extern s16 lbl_804CAA78[4];
-}
-extern "C" {
 struct TW { u8 p[0xa]; s16 x0a, x0c, x0e, x10, x12, x14, x16, x18, x1a, x1c, x1e, x20; u8 p2[0x1e]; void* x40; s16 x44, x46, x48; };
 }
 extern "C" {
@@ -246,12 +245,52 @@ static inline void teSet(TW* o, s16 w, s16 h) {
 }
 }
 extern "C" {
+struct TB;
+}
+extern "C" {
+void fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void);
+}
+extern "C" {
+void fn_8022A6E4(TW*), fn_8022A7CC(void), fn_8022A890(void), fn_8022A8A0(void), fn_8022ADF0(void), fn_8022B07C(TB*);
+}
+extern "C" {
+const char* fn_8022A7C0(void);
+}
+extern "C" {
+void fn_8022B5A0(void), fn_8022B5B0(void), fn_8022B5B8(void), fn_8022B5C0(void), fn_8022B5C8(void), fn_8022B5D0(void);
+}
+extern "C" {
+void fn_8022B5D8(void), fn_8022B5E0(void);
+}
+extern "C" {
+/* vtable of the grid; the slots are named as in fn_8022A8A0.c */
+void* lbl_80390258[21] = {
+    0, 0,
+    (void*)fn_8022B5E0, /* 0x08 destructor */
+    (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8022A8A0, /* 0x1C draw */
+    (void*)fn_8022ADF0, /* 0x20 draw the cursor */
+    (void*)fn_8022B07C, /* 0x24 input */
+    (void*)fn_8022B5A0, /* 0x28 the same as 0x24 */
+    (void*)fn_8022A6E4, /* 0x2C layout */
+    (void*)fn_8022B5B0, /* 0x30 cellW */
+    (void*)fn_8022B5B8, /* 0x34 cellH */
+    (void*)fn_8022B5C0, /* 0x38 firstRow */
+    (void*)fn_8022B5D8, /* 0x3C rowsShown */
+    (void*)fn_8022B5C8, /* 0x40 columns */
+    (void*)fn_8022B5D0, /* 0x44 rows */
+    (void*)fn_8022A7C0, /* 0x48 id of the help text */
+    (void*)fn_8022A7CC, /* 0x4C position of the cursor */
+    (void*)fn_8022A890, /* 0x50 before drawing */
+};
+}
+extern "C" {
 void fn_8022A6E4(TW* o) {
     s16 w;
     s16 n = (fn_8022B620)(o->x40);
     int m = (fn_8022B6A0)(o->x40);
     o->x44 = n;
-    o->x46 = mn(lbl_804CAA78[0], n);
+    o->x46 = mn(7, n); /* the object of the 7 is lbl_804CAA78 */
     o->x48 = m;
     w = o->x48 * ((VT2*)o)->v30();
     teSet(o, w, o->x46 * ((VT2*)o)->v34());
@@ -260,8 +299,56 @@ void fn_8022A6E4(TW* o) {
 #pragma pop
 } /* namespace tu_f1 */
 
-/* ---- fn_8022A7C0 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
+/* ---- fn_8022A7C0 from src/game/rI_801DD7D4/fn_8022B07C.cpp */
+namespace tu_f1 {
+#pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
+extern "C" {
+const char* fn_8022A7C0(void) { return "MH_BCHAR"; }
+}
+#pragma pop
+} /* namespace tu_f1 */
+
+/* ---- fn_8022A7CC from src/game/rI_801DD7D4/fn_8022A7CC.cpp */
 namespace tu_f2 {
+#pragma push
+extern "C" {
+/* EXACT (round 23a): fn_8022A7CC, from equiv/fn_8022A7CC.cpp; const GD* parameter moves the first field load into the prologue */
+/* (older header, kept for history)  fn_8022A7CC: class `sched` (round 19): same instructions per basic block as the original, a few of them
+   (independent loads, constants or stores) in another order; checked with tools/equiv/dd.py. */
+}
+#pragma auto_inline off
+extern "C" {
+struct XY { s16 x, y; };
+}
+extern "C" {
+XY* fn_801E2204(void*, XY*, XY*);
+}
+extern "C" {
+class GW { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
+    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); };
+}
+extern "C" {
+struct GD { void* vt; u8 p4[0x48]; s16 a4c, a4e; };
+}
+extern "C" {
+XY fn_8022A7CC(const GD* o) {
+    s16 x = o->a4c;
+    GW* g = (GW*)o;
+    s16 y = o->a4e - g->v38();
+    int w = g->v30();
+    int h = g->v34();
+    XY out; XY p;
+    p.x = x * w; p.y = y * h;
+    return *(fn_801E2204)(g, &out, &p);
+}
+}
+#pragma pop
+} /* namespace tu_f2 */
+
+/* ---- fn_8022A87C from src/game/rI_801DD7D4/fn_80226BF0.cpp */
+namespace tu_f3 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
@@ -348,15 +435,6 @@ extern "C" {
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 }
 extern "C" {
-/* setHelp: pool-order helper, not needed in the TU */
-}
-extern "C" {
-extern char lbl_80371E1C[];
-}
-extern "C" {
-void fn_8022860C(void* s);
-}
-extern "C" {
 struct Sc3 { u8 p[0x40]; u8 a40; };
 }
 extern "C" {
@@ -398,59 +476,6 @@ extern char lbl_80390198[];
 extern "C" {
 void* fn_8022919C(void);
 }
-extern "C" {
-extern char lbl_80371F70[];
-}
-/* lbl_80371F70: named by the C code, defined at its first user */
-extern "C" { __declspec(section ".rodata") char lbl_80371F70[40] = {77, 72, 95, 66, 67, 72, 65, 82, 0, 83, 70, 88, 95, 83, 89, 83, 95, 78, 65, 77, 69, 95, 87, 73, 78, 68, 79, 87, 95, 77, 79, 86, 69, 50, 0, 0, 0, 0, 0, 0}; }
-
-extern "C" {
-char* fn_8022A7C0(void) { return lbl_80371F70; }
-}
-#pragma pop
-} /* namespace tu_f2 */
-
-/* ---- fn_8022A7CC from src/game/rI_801DD7D4/fn_8022A7CC.cpp */
-namespace tu_f3 {
-#pragma push
-extern "C" {
-/* EXACT (round 23a): fn_8022A7CC, from equiv/fn_8022A7CC.cpp; const GD* parameter moves the first field load into the prologue */
-/* (older header, kept for history)  fn_8022A7CC: class `sched` (round 19): same instructions per basic block as the original, a few of them
-   (independent loads, constants or stores) in another order; checked with tools/equiv/dd.py. */
-}
-#pragma auto_inline off
-extern "C" {
-struct XY { s16 x, y; };
-}
-extern "C" {
-XY* fn_801E2204(void*, XY*, XY*);
-}
-extern "C" {
-class GW { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
-    virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); };
-}
-extern "C" {
-struct GD { void* vt; u8 p4[0x48]; s16 a4c, a4e; };
-}
-extern "C" {
-XY fn_8022A7CC(const GD* o) {
-    s16 x = o->a4c;
-    GW* g = (GW*)o;
-    s16 y = o->a4e - g->v38();
-    int w = g->v30();
-    int h = g->v34();
-    XY out; XY p;
-    p.x = x * w; p.y = y * h;
-    return *(fn_801E2204)(g, &out, &p);
-}
-}
-#pragma pop
-} /* namespace tu_f3 */
-
-/* ---- fn_8022A87C from src/game/rI_801DD7D4/fn_80226BF0.cpp */
-namespace tu_f2 {
-#pragma push
-#pragma auto_inline off
 extern "C" {
 void fn_8022B5A0(VO0N* o);
 }
@@ -530,41 +555,23 @@ extern "C" {
 int fn_8022DFD8(void);
 }
 extern "C" {
-extern char lbl_803902B0[];
-}
-extern "C" {
-struct Tb { const char* p[1]; };
-}
-extern "C" {
-/* tblOf: pool-order helper, not needed in the TU */
-}
-extern "C" {
-int fn_8022B6A0(int k);
-}
-extern "C" {
-int fn_8022B620(int k);
-}
-extern "C" {
-extern char lbl_80371F98[];
-}
-extern "C" {
 const char* fn_8022B6DC(int k, int x, int y);
 }
 extern "C" {
 const char* fn_8022A87C(u8* o) { return (fn_8022B6DC)(*(int*)(o + 0x40), *(s16*)(o + 0x4c), *(s16*)(o + 0x4e)); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_8022A890 from src/game/rI_801DD7D4/fn_80226BF0.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
 void fn_8022A890(VO0N* o) { o->v14(); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_8022A8A0 from src/game/rI_801DD7D4/fn_8022A8A0.c */
 namespace tu_f4 {
@@ -831,6 +838,8 @@ void fn_8022ADF0(MV* o) {
 /* ---- fn_8022B07C from src/game/rI_801DD7D4/fn_8022B07C.cpp */
 namespace tu_f1 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
 struct TB { u8 p[0x40]; void* x40; s16 x44, x46, x48, x4a, x4c, x4e, x50, x52; u8 p2[8]; f32 x5c; };
 }
@@ -955,7 +964,7 @@ void fn_8022B07C(TB* o) {
         }
     }
     if (ox != o->x4c || oy != o->x4e || oz != o->x4a) {
-        (fn_80253EE4)(lbl_80371F70 + 9, 0.0f); /* "SFX_SYS_NAME_WINDOW_MOVE2" */
+        (fn_80253EE4)("SFX_SYS_NAME_WINDOW_MOVE2", 0.0f);
     }
 }
 }

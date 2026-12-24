@@ -23,19 +23,7 @@ extern "C" {
 extern u8 lbl_803CB770[];
 }
 extern "C" {
-extern u8* lbl_804CB810;
-}
-extern "C" {
-extern Unit** lbl_804CB814;
-}
-extern "C" {
-extern int lbl_804CA0A0;
-}
-extern "C" {
 extern void* lbl_804CA500;
-}
-extern "C" {
-extern void* lbl_804CA58C;
 }
 extern "C" {
 extern char lbl_8037AE18[];
@@ -60,9 +48,6 @@ extern char* lbl_8037AB10[];
 }
 extern "C" {
 extern u8 lbl_803E9000[];
-}
-extern "C" {
-void* memset(void*, int, int);
 }
 extern "C" {
 char* strcpy(char*, const char*);
@@ -141,27 +126,6 @@ void fn_8002C53C(void*, int);
 }
 extern "C" {
 void fn_8002742C(void*, int);
-}
-extern "C" {
-int fn_80060914(void*);
-}
-extern "C" {
-void fn_8010E770(Unit**);
-}
-extern "C" {
-void fn_800610A4(void*);
-}
-extern "C" {
-void fn_8011B430(void*, void*);
-}
-extern "C" {
-void fn_8011A36C(void*);
-}
-extern "C" {
-void fn_8012D620(void);
-}
-extern "C" {
-void fn_80068A58(void);
 }
 extern "C" {
 void fn_8010E41C(char*, int);
@@ -278,15 +242,6 @@ extern "C" {
 void fn_80042914(void* unused, u8* p);
 }
 extern "C" {
-/* unitAt: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* markAll: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_80042AE8(void);
-}
-extern "C" {
 void fn_80043048(void* a);
 }
 extern "C" {
@@ -294,9 +249,6 @@ struct Group { Unit* head; u8 pad[8]; };
 }
 extern "C" {
 void fn_800434A0(void);
-}
-extern "C" {
-void fn_8004361C(void);
 }
 extern "C" {
 void fn_80043D6C(void);

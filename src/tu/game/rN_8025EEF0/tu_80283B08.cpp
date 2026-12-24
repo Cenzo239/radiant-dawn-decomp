@@ -17,8 +17,8 @@
  */
 #pragma force_active off
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/unit_ranking.h"
 #include "game/rN_8025EEF0/prim2d.h"
-#include "game/rN_8025EEF0/types.h"
 #pragma force_active on
 
 /* ---- fn_80283B08 from src/game/rN_8025EEF0/fn_8027D46C.cpp */
@@ -28,92 +28,6 @@ extern "C" {
 /* Conversation room, and assorted small procs in the back half of the region. */
 }
 #pragma use_lmw_stmw on
-extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
 extern "C" {
 extern char lbl_804CAB10[8];
 }
@@ -286,7 +200,7 @@ void fn_80283B08(void) {
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* Screen bars (lbl_804CC0A8 state), save-confirm dialog, game reset screen. */
+/* Screen bars (lbl_804CC0A8 state), game reset screen. */
 }
 #undef RN_FLAGS_PLAIN
 #define RN_FLAGS_PLAIN
@@ -312,46 +226,10 @@ extern "C" {
 extern char lbl_803738BC[];
 }
 extern "C" {
-extern u8 lbl_80392C18[];
-}
-extern "C" {
 extern const char* lbl_80392C58[][2];
 }
 extern "C" {
 extern const char* lbl_80392DC8[][2];
-}
-extern "C" {
-extern void* lbl_804CC0B0[2];
-}
-extern "C" {
-extern int lbl_804CC0C4;
-}
-extern "C" {
-extern int lbl_804CC0B8;
-}
-extern "C" {
-extern const char* lbl_804CC0BC;
-}
-extern "C" {
-extern const char* lbl_804CC0C0;
-}
-extern "C" {
-extern u8 lbl_804CC0C8;
-}
-extern "C" {
-extern s16 lbl_804CC0CA;
-}
-extern "C" {
-extern char lbl_80373AD0[];
-}
-extern "C" {
-extern char lbl_80373AA0[];
-}
-extern "C" {
-void fn_8028392C(void* a, int c, int d, u8 g, void* parent, int mode);
-}
-extern "C" {
-void fn_802839C4(void* a, int b, int c, int d, const char* e, const char* f, u8 g, void* parent, int mode);
 }
 extern "C" {
 void fn_80283B5C(void* p) {
@@ -375,40 +253,13 @@ extern "C" {
    the vector code is the push_back of fn_8027F368.cpp with a pointer-pair element. */
 }
 extern "C" {
-extern char __files[];
-}
-extern "C" {
-extern char lbl_80392D00[];
-}
-extern "C" {
-extern void* lbl_80392C58[][2];
-}
-extern "C" {
-extern int lbl_804CAB50;
-}
-extern "C" {
 extern u8* lbl_804CB810;
 }
 extern "C" {
-int fn_80290B48(void*, const char*, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
-}
-extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
-void fn_80079210(void*);
-}
-extern "C" {
-void* fn_8001D3B4(void* p);
+void* fn_8001D3B4(const char* s);
 }
 extern "C" {
 u8* fn_8024BCA0(void);
-}
-extern "C" {
-void* memset(void*, int, u32);
 }
 extern "C" {
 u32* fn_80006E1C(void);
@@ -519,11 +370,7 @@ static inline void push_back(PVec* v, u8* xu, u32* xp) {
         if (cc > 0x1FFFFFFF) {
             lengthError();
         }
-        mem = (T*)(fn_80079150)(cc * sizeof(T));
-        if (mem == 0) {
-            (fn_80290B48)(__files + 0xa0, lbl_80392D00);
-            (fn_80291BD0)();
-        }
+        mem = (T*)unitRankAlloc(cc);
         buf.first = mem;
         buf.cap = cc;
         buf.start = v->size;
@@ -571,6 +418,68 @@ static inline u8* unitAt(u8 id) { return id ? lbl_804CB810 + (id - 1) * 0x3F0 : 
 #undef ID
 #define ID(u) (*(u16*)(*(u8**)((u) + 0xEC) + 0x1C))
 extern "C" {
+void fn_80283B08(void);
+}
+extern "C" {
+void fn_80283B5C(void* p);
+}
+extern "C" {
+void fn_80283BC8(RecObj* o);
+}
+extern "C" {
+void fn_802841E0(void* p);
+}
+extern "C" {
+void fn_80286A3C(void* p);
+}
+extern "C" {
+void fn_80286B44(void* p);
+}
+extern "C" {
+void fn_80068C58(void);
+}
+extern "C" {
+void fn_80068C08(void);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma pool_strings off
+}
+extern "C" {
+#pragma readonly_strings on
+}
+extern "C" {
+/* The archives of the screen by language (save data +0x1BC8); [1] = widescreen */
+const char* lbl_80392C58[7][2] = {
+    {"window/unitranking.cms", "window/unitranking_w_en.cms"},
+    {"window/unitranking_en.cms", "window/unitranking_w_en.cms"},
+    {"window/unitranking_de.cms", "window/unitranking_w_de.cms"},
+    {"window/unitranking_fr.cms", "window/unitranking_w_fr.cms"},
+    {"window/unitranking_es.cms", "window/unitranking_w_es.cms"},
+    {"window/unitranking_it.cms", "window/unitranking_w_it.cms"},
+    {"window/unitranking_en.cms", "window/unitranking_w_en.cms"},
+};
+}
+extern "C" {
+/* The script of the process (fn_80287188 starts it): load the archive and wait for it, set up, fade in, fn_80286B44 every
+   frame until it breaks or a button sends the process to label 0, fade out. The commands: 0x2003 name, 0x2004 callback at
+   the end, 0x100A wait a frame, 0x200F call, 0x201A call every frame until fn_80083B78, 0x2005 callback of every frame (the
+   drawing), 0x2102 fade in (2) or out (3) in the given time (ms), 0x1104 wait for the fade, 0x1001 label. fn_80068C58 and
+   fn_80068C08 turn the sound of the map down and up again. */
+void* lbl_80392C90[28] = {
+    (void*)0x2003, (void*)"E_UnitRanking", (void*)0x2004, (void*)fn_80286A3C, (void*)0x100A,
+    (void*)0x200F, (void*)fn_80283B08, (void*)0x201A, (void*)fn_80283B5C, (void*)0x200F, (void*)fn_80283BC8,
+    (void*)0x2005, (void*)fn_802841E0, (void*)0x200F, (void*)fn_80068C58, (void*)0x1104,
+    (void*)0x22102, (void*)0x190, (void*)0x1104, (void*)0x201A, (void*)fn_80286B44,
+    (void*)0x1001, (void*)0x32102, (void*)0x190, (void*)0x1104, (void*)0x200F, (void*)fn_80068C08, 0,
+};
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
 #pragma use_lmw_stmw on
 }
 extern "C" {
@@ -590,8 +499,7 @@ void fn_80283BC8(RecObj* o) {
     o->x38 = (fn_8001D3B4)(lbl_80392C58[lang][(fn_801D09F0)()]);
     const u8 tbl[8] = {0x00, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0xFF};
     u8 seen[0xB];
-    memset(seen, (u8)lbl_804CAB50, 0xB);
-    { int k; for (k = 0; tbl[k] != 0xFF; k++) seen[tbl[k]] = 1; }
+    unitRankMark(seen, tbl);
     for (i = 1; i <= 0xFE; i++) {
         u8* u = unitAt(i);
         if (*(void**)(u + 0xEC) != 0 && seen[TY(u)] != 0) push_back(&o->v, u, 0);
@@ -775,34 +683,6 @@ extern "C" {
 }
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
-struct C4 { u8 r, g, b, a; };
-extern "C" {
-extern char lbl_80392D1C[];
-}
-extern "C" {
-extern char lbl_80392D28[];
-}
-extern "C" {
-extern char lbl_80392D34[];
-}
-extern "C" {
-extern char lbl_80392D40[];
-}
-extern "C" {
-extern char lbl_804CAB58[8];
-}
-extern "C" {
-extern char lbl_804CAB60[8];
-}
-extern "C" {
-extern char lbl_804CAB68[4];
-}
-extern "C" {
-extern char lbl_804CAB6C[4];
-}
-extern "C" {
-extern char lbl_804CAB70[8];
-}
 extern "C" {
 void fn_802852E0(void*);
 }
@@ -817,9 +697,6 @@ void fn_80080330(f32 x, f32 y);
 }
 extern "C" {
 void fn_80080388(f32 a, f32 b, f32 c, f32 d);
-}
-extern "C" {
-void fn_80080508(C4* c);
 }
 extern "C" {
 void fn_80080940(C4* a, C4* b, C4* c, C4* d);
@@ -856,15 +733,6 @@ C4* fn_800CD204(int i);
 }
 extern "C" {
 int fn_800CA3DC(const char* s, int a, f32 v);
-}
-extern "C" {
-void* fn_8010B094(int a);
-}
-extern "C" {
-const char* fn_80092904(void* p);
-}
-extern "C" {
-const char* fn_8009285C(void* p);
 }
 extern "C" {
 #pragma readonly_strings on
@@ -1011,17 +879,7 @@ void fn_802845C8(Rec* o) {
     Pair* e;
     int j;
     int i;
-    const char* n;
-    void* t0;
-    u8 b;
-    void* t;
-    u8 b2;
-    u8 a;
-    u8 a2;
-    const char* m;
     s8 lang;
-    void* v;
-    void* v2;
     u8* u;
     u16 w2;
     u16 w3;
@@ -1032,10 +890,8 @@ void fn_802845C8(Rec* o) {
     (fn_8007E154)();
     (fn_8007E4E4)(0.0f, 0.0f, 100.0f, 1.0f);
     (fn_8007E164)();
-    a = o->m52; b = o->m50; t0 = o->tex;
-    img(t0, 1, b, a, 0.0f, 24.0f, 608.0f, 80.0f);
-    a2 = o->m52; b2 = o->m50; t = o->tex;
-    img(t, 2, b2, a2, 0.0f, 400.0f, 608.0f, 24.0f);
+    img(o->tex, 1, o->m50, o->m52, 0.0f, 24.0f, 608.0f, 80.0f);
+    img(o->tex, 2, o->m50, o->m52, 0.0f, 400.0f, 608.0f, 24.0f);
     (fn_8007E154)();
     (fn_8007E74C)(fn_802852E0, 0);
     (fn_8007E164)();
@@ -1049,10 +905,8 @@ void fn_802845C8(Rec* o) {
             (fn_8007E154)();
             (fn_8007E4E4)(0.0f, y, 800.0f, 1.0f);
             (fn_8007E164)();
-            t = o->tex;
-            img(t, 3, 0xFF, 0xFF, 96.0f, 8.0f, 160.0f, 22.0f);
-            t = o->tex;
-            img(t, 4, 0xFF, 0xFF, 456.0f, 8.0f, 120.0f, 22.0f);
+            img(o->tex, 3, 0xFF, 0xFF, 96.0f, 8.0f, 160.0f, 22.0f);
+            img(o->tex, 4, 0xFF, 0xFF, 456.0f, 8.0f, 120.0f, 22.0f);
             (fn_8007E154)();
             (fn_8007E174)(0, 0x12);
             (fn_8007E164)();
@@ -1088,28 +942,12 @@ void fn_802845C8(Rec* o) {
                     w3 = (fn_800CA3DC)(buf, -1, 1.0f);
                     txt((s16)(0x1BC - ((u32)w3 >> 1)), 22.0f, 8, 0x2A, buf);
                 } else if (lang == 0) {
-                    v = (fn_8010B094)(u[0x38E]);
-                    if (*(u32*)(u + 0x10C) & 0x20) {
-                        m = (fn_800D0864)(lbl_80392D28);
-                        n = (fn_80092904)(v);
-                        (fn_80290DDC)(buf, lbl_804CAB60, (fn_8009285C)(v), n, m);
-                    } else {
-                        m = (fn_800D0864)(lbl_80392D1C);
-                        n = (fn_80092904)(v);
-                        (fn_80290DDC)(buf, lbl_804CAB58, (fn_8009285C)(v), n, m);
-                    }
+                    unitRankChapterDefeat(buf, u);
                     txt(260.0f, 22.0f, 2, 0x2A, buf);
                 } else {
-                    if (*(u32*)(u + 0x10C) & 0x20) {
-                        (fn_80290DDC)(buf, lbl_804CAB6C, (fn_800D0864)(lbl_80392D40));
-                    } else {
-                        (fn_80290DDC)(buf, lbl_804CAB68, (fn_800D0864)(lbl_80392D34));
-                    }
+                    unitRankDefeat(buf, u);
                     txt(260.0f, 22.0f, 2, 0x2A, buf);
-                    {
-                        v2 = (fn_8010B094)(((u8*)e->first)[0x38E]);
-                        (fn_80290DDC)(buf, lbl_804CAB70, (fn_8009285C)(v2), (fn_80092904)(v2));
-                    }
+                    unitRankChapter(buf, (u8*)e->first);
                     txt(260.0f, 43.0f, 2, 0x2A, buf);
                 }
             }
@@ -1170,51 +1008,17 @@ namespace tu_f5 {
 #pragma push
 extern "C" {
 /* Unit record page draw (WRR_* strings).
-   Colouring: pageIcon, langX and the two recName blocks have to be inlines, and the call results
+   Colouring: pageIcon, langX and the helpers of unit_ranking.h have to be inlines, and the call results
    go straight into sprintf (fn_80290DDC) as nested arguments; sy has to be an int holding the
    narrowed value (an s16 local is coloured after the first draws). */
 }
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
-struct C4 { u8 r, g, b, a; };
-extern "C" {
-extern u8 lbl_804CAB57;
-}
-extern "C" {
-extern char lbl_80392D1C[];
-}
-extern "C" {
-extern char lbl_80392D28[];
-}
-extern "C" {
-extern char lbl_80392D34[];
-}
-extern "C" {
-extern char lbl_80392D40[];
-}
-extern "C" {
-extern char lbl_804CAB58[8];
-}
-extern "C" {
-extern char lbl_804CAB60[8];
-}
-extern "C" {
-extern char lbl_804CAB68[4];
-}
-extern "C" {
-extern char lbl_804CAB6C[4];
-}
-extern "C" {
-extern char lbl_804CAB70[8];
-}
 extern "C" {
 void fn_800804D4(int r, int g, int b, int a);
 }
 extern "C" {
 void fn_80080330(f32 x, f32 y);
-}
-extern "C" {
-void fn_80080508(C4* c);
 }
 extern "C" {
 void fn_80080A94(f32 s);
@@ -1269,15 +1073,6 @@ C4* fn_800CD204(int i);
 }
 extern "C" {
 int fn_800CA3DC(const char* s, int a, f32 v);
-}
-extern "C" {
-void* fn_8010B094(int a);
-}
-extern "C" {
-const char* fn_80092904(void* p);
-}
-extern "C" {
-const char* fn_8009285C(void* p);
 }
 extern "C" {
 #pragma readonly_strings on
@@ -1353,7 +1148,7 @@ static inline void tail(int n, const char* b) {
 extern "C" {
 static inline void txtm(int m, u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char* s) {
     hdr(a, m, x, y);
-    { C4 d; C4 c; c.a = lbl_804CAB57; c.r = r; c.g = g; c.b = b; *(u32*)&d = *(u32*)&c; (fn_80080508)(&d); }
+    unitRankColour(r, g, b);
     tail(n, s);
 }
 }
@@ -1368,9 +1163,12 @@ static inline void txt9(u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char*
 }
 }
 extern "C" {
+static inline void paletteColour(int i) { C4 c = *(fn_800CD204)(i); (fn_80080508)(&c); }
+}
+extern "C" {
 static inline void txt2m(int m, u8 a, f32 x, f32 y, int cn, int n, const char* s) {
     hdr(a, m, x, y);
-    { C4 c = *(fn_800CD204)(cn); (fn_80080508)(&c); }
+    paletteColour(cn);
     tail(n, s);
 }
 }
@@ -1420,23 +1218,6 @@ static inline int pageIcon(int n) {
     case 5: i = 0xB; break;
     }
     return i;
-}
-}
-extern "C" {
-/* names of the record with id u[0x38E], plus a suffix that depends on flag 0x20 */
-static inline void recNameSuffix(char* buf, u8* u) {
-    void* v = (fn_8010B094)(u[0x38E]);
-    if (*(u32*)(u + 0x10C) & 0x20) {
-        (fn_80290DDC)(buf, lbl_804CAB60, (fn_8009285C)(v), (fn_80092904)(v), (fn_800D0864)(lbl_80392D28));
-    } else {
-        (fn_80290DDC)(buf, lbl_804CAB58, (fn_8009285C)(v), (fn_80092904)(v), (fn_800D0864)(lbl_80392D1C));
-    }
-}
-}
-extern "C" {
-static inline void recName(char* buf, u8* u) {
-    void* v = (fn_8010B094)(u[0x38E]);
-    (fn_80290DDC)(buf, lbl_804CAB70, (fn_8009285C)(v), (fn_80092904)(v));
 }
 }
 extern "C" {
@@ -1556,16 +1337,12 @@ void fn_8028530C(Rec* o) {
         txt(o->m60, (s16)(0x1F0 - w), 76.0f, 0xFC, 0xED, 200, 2, buf);
     } else {
         if (lang == 0) {
-            recNameSuffix(buf, u);
+            unitRankChapterDefeat(buf, u);
             txt2(o->m5E, 318.0f, 76.0f, 2, 0x2A, buf);
         } else {
-            if (*(u32*)(u + 0x10C) & 0x20) {
-                (fn_80290DDC)(buf, lbl_804CAB6C, (fn_800D0864)(lbl_80392D40));
-            } else {
-                (fn_80290DDC)(buf, lbl_804CAB68, (fn_800D0864)(lbl_80392D34));
-            }
+            unitRankDefeat(buf, u);
             txt2(o->m5E, 318.0f, 52.0f, 2, 0x2A, buf);
-            recName(buf, u);
+            unitRankChapter(buf, u);
             txt2(o->m5E, 318.0f, 76.0f, 2, 0x2A, buf);
         }
     }
@@ -2028,30 +1805,11 @@ struct Item8 { int a; int b; };
 struct W2a { int w[2]; };
 struct VecI { Item8* data; int size; u32 cap; };
 extern "C" {
-extern u8 __files[];
+extern void* lbl_80392C90[28];
 }
 extern "C" {
-extern char lbl_803929E8[];
-}
-extern "C" {
-extern char lbl_80392A48[];
-}
-extern "C" {
-extern char lbl_80392C90[];
-}
-extern "C" {
-extern char lbl_80392D00[];
-}
-extern "C" {
-void* fn_80079150(int n);
-}
-extern "C" {
-void fn_80290B48(void* f, const char* s, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
-}
-extern "C" {
+/* the script (fn_80283BC8.cpp) */
+
 static inline void vecClear(VecI* v) { int n = ((u8*)v->data + v->size) - (u8*)v->data; v->size -= n; }
 }
 extern "C" {
@@ -2066,7 +1824,7 @@ extern "C" {
 static inline void swapI(int& a, int& b) { int t = a; a = b; b = t; }
 }
 extern "C" {
-static inline void reserve(VecI* v, const char* msg) {
+static inline void reserve(VecI* v) {
     if (v->cap < 0x50) {
         /*P*/
         VecI t;
@@ -2078,11 +1836,7 @@ static inline void reserve(VecI* v, const char* msg) {
         t.data = 0;
         t.size = 0;
         t.cap = 0;
-        m = (Item8*)(fn_80079150)(0x280);
-        if (m == 0) {
-            (fn_80290B48)(__files + 0xA0, msg);
-            (fn_80291BD0)();
-        }
+        m = (Item8*)unitRankAlloc(0x50);
         t.data = m;
         t.cap = 0x50;
         e = v->data + v->size;
@@ -2146,7 +1900,7 @@ void fn_80287188(void* parent) {
         p->v.cap = 0;
         p->m78 = 0;
         p->m79 = 0;
-        reserve(&p->v, lbl_80392D00);
+        reserve(&p->v);
         p->m54 = 0;
         p->m56 = 0;
         p->m58 = 0;
@@ -2172,37 +1926,14 @@ extern "C" {
    and the size read into a local before the subtraction in vclear. */
 }
 extern "C" {
-extern char __files[];
-}
-extern "C" {
 extern char lbl_80387C78[];
 }
 extern "C" {
-extern char lbl_80373C40[];
-}
-extern "C" {
-extern int lbl_804CAB50;
-}
-extern "C" {
+/* "Memory allocation failure" of vector<unit*>, the copy of an earlier file */
 extern u8* lbl_804CB810;
 }
 extern "C" {
-int fn_80290B48(void*, const char*, ...);
-}
-extern "C" {
-void fn_80291BD0(void);
-}
-extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
-void fn_80079210(void*);
-}
-extern "C" {
 void* memcpy(void*, const void*, u32);
-}
-extern "C" {
-void* memset(void*, int, u32);
 }
 static inline u32 const& Max(u32 const& a, u32 const& b) {
     return a < b ? b : a;
@@ -2395,11 +2126,7 @@ u8* fn_80287358(void) {
     reserve(&v, 0x50);
     const u8 tbl[7] = {0x00, 0x05, 0x07, 0x08, 0x09, 0x0A, 0xFF};
     u8 seen[0xB];
-    memset(seen, (u8)lbl_804CAB50, 0xB);
-    {
-        int q;
-        for (q = 0; tbl[q] != 0xFF; q++) seen[tbl[q]] = 1;
-    }
+    unitRankMark(seen, tbl);
     for (i = 1; i <= 0xFE; i++) {
         u = unitAt(i);
         if (*(void**)(u + 0xEC) != 0 && seen[(*(u8**)(u + 0xF4))[8]] != 0) v.push_back(u);

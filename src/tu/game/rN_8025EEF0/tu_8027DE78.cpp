@@ -17,92 +17,6 @@ extern "C" {
 }
 #pragma use_lmw_stmw on
 extern "C" {
-extern char lbl_8037359C[];
-}
-extern "C" {
-extern u8* lbl_804CC06C;
-}
-extern "C" {
-extern u8* lbl_804CC074;
-}
-extern "C" {
-extern u8* lbl_804CC068;
-}
-extern "C" {
-extern u8 lbl_80392840[];
-}
-extern "C" {
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-}
-extern "C" {
-struct Rooms { u8 pad[0x28]; V14* obj; };
-}
-extern "C" {
-/* isProc: pool-order helper, not needed in the TU */
-}
-extern "C" {
-/* roomData: pool-order helper, not needed in the TU */
-}
-extern "C" {
-struct Pad28 { u8 pad[0x28]; };
-}
-extern "C" {
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-}
-extern "C" {
-void fn_8027D46C(void);
-}
-extern "C" {
-void fn_8027D60C(void* parent);
-}
-extern "C" {
-BOOL fn_8027D6C4(void);
-}
-extern "C" {
-int fn_8027D6F8(u8* p);
-}
-extern "C" {
-int fn_8027D700(u8* p);
-}
-extern "C" {
-int fn_8027D708(u8* p);
-}
-extern "C" {
-int fn_8027D710(u8* p);
-}
-extern "C" {
-int fn_8027D718(u8* p);
-}
-extern "C" {
-int fn_8027D720(u8* p);
-}
-extern "C" {
-int fn_8027D728(u8* p);
-}
-extern "C" {
-int fn_8027D730(u8* p);
-}
-extern "C" {
-int fn_8027D738(u8* p);
-}
-extern "C" {
-int fn_8027D740(u8* p);
-}
-extern "C" {
-f64 fn_80295CF0(f64 v);
-}
-extern "C" {
-f64 fn_8027D748(int v);
-}
-extern "C" {
 extern char lbl_804CAB10[8];
 }
 extern "C" {
@@ -353,43 +267,6 @@ void fn_8028BC34(void);
 }
 extern "C" {
 void fn_8028BC44(void);
-}
-extern "C" {
-extern u8* lbl_804CC070;
-}
-extern "C" {
-void fn_800763E0(const char* s);
-}
-extern "C" {
-/* roomData2: pool-order helper, not needed in the TU */
-}
-extern "C" {
-void fn_8027D548(void);
-}
-extern "C" {
-extern u8 lbl_803928F8[];
-}
-extern "C" {
-void fn_8027D668(void* parent);
-}
-extern "C" {
-void fn_80272ED0(void* p);
-}
-extern "C" {
-void fn_80068C58(void);
-}
-extern "C" {
-void fn_80044850(void);
-}
-extern "C" {
-void fn_800F3874(void);
-}
-extern "C" {
- 
-void fn_8027CC3C(void);
-}
-extern "C" {
-void fn_8027CD44(void);
 }
 extern "C" {
 void fn_8027DE78(int x, int y, int w, int h) {
