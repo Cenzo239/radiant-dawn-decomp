@@ -1,5 +1,10 @@
 #include "game/rE_800E5DE4/evproc.h"
 
+/* The strings and floats of this unit are literals: its .rodata pool is lbl_8036707C, its
+ * .sdata2 pool starts at lbl_804CD928. */
+#pragma pool_strings on
+#pragma readonly_strings on
+
 /* 0x6E: skill/weapon id looked up by name, or -1 in mode 2. */
 static inline void EvProc_SetSkill(EvProc* p, char* name) {
     if (fn_8002DD1C(lbl_803C8E80) == 2) {
@@ -10,21 +15,15 @@ static inline void EvProc_SetSkill(EvProc* p, char* name) {
 }
 
 void fn_800E5DE4(EvProc* p, void (*cb)(EvProc*), const char* name) {
-    char* tbl;
     BOOL found;
     p->cb = cb;
     p->doneCb = 0;
     p->sub = NULL;
     p->unk30 = fn_800D68BC();
-    tbl = (char*)lbl_8036707C;
     p->unk70 = 0;
     p->unk6C = 0;
     p->unk6D = 0;
-    if (fn_8002DD1C(lbl_803C8E80) == 2) {
-        p->unk6E = -1;
-    } else {
-        p->unk6E = fn_800F0994(tbl);
-    }
+    EvProc_SetSkill(p, "\x8f""\xf1"); /* "staff" */
     fn_801CE800(p->unk30);
     fn_801CEAE0(p->unk30);
     fn_801CEC98(p->unk30);
@@ -55,7 +54,7 @@ void fn_800E5F60(EvProc* p) {
     if (p->unk6E >= 0) {
         a = HandleActor(p->h1);
         c = fn_8012FCD0();
-        *(f32*)(c + 0x68) = lbl_804CD928;
+        *(f32*)(c + 0x68) = 3.0f;
         fn_800FAFF0(a, 0);
         fn_800F651C(a, p->unk6E);
     }
@@ -84,7 +83,7 @@ void fn_800E607C(EvProc* p) {
             EvCmd* q = fn_800E3810(s, p);
             if (q) {
                 Vec pos = a->pos;
-                fn_800E48AC(q, pos.x, pos.y, pos.z - lbl_804CD92C);
+                fn_800E48AC(q, pos.x, pos.y, pos.z - 1.5f);
             }
         }
     }
@@ -183,7 +182,7 @@ void fn_800E65A8(EvCmd* c) {
     u8* t;
     if (fn_80008E28(c->ctl->unk0, 0x12) < 0) {
         t = fn_8012FCD0();
-        *(f32*)(t + 0x68) = lbl_804CD928;
+        *(f32*)(t + 0x68) = 3.0f;
         if (fn_801D049C(p->unk30) > 1) {
             fn_800D5B20(p->h2);
         }
@@ -206,7 +205,7 @@ void fn_800E660C(EvCmd* c) {
     }
     if (fn_800E46C4(c, 0x12)) {
         t = fn_8012FCD0();
-        *(f32*)(t + 0x68) = lbl_804CD928;
+        *(f32*)(t + 0x68) = 3.0f;
         fn_800E5CA8(c);
         fn_800D5B20(p->h2);
     }
@@ -221,11 +220,21 @@ void fn_800E676C(EvCmd* c) {
     u8* t;
     if (fn_80008E28(c->ctl->unk0, 0x12) < 0) {
         t = fn_8012FCD0();
-        *(f32*)(t + 0x68) = lbl_804CD928;
+        *(f32*)(t + 0x68) = 3.0f;
         if (fn_801D049C(p->unk30) > 1) {
             fn_800D5B20(p->h2);
         }
     }
+}
+
+static inline void PlayMiss(Handle* h) {
+    Vec v;
+    Vec w;
+    v = fn_800D5B4C(h);
+    w.x = v.x;
+    w.y = v.y;
+    w.z = v.z;
+    fn_802549C4("SFX_BMP_MISS1", &w, 0.0f);
 }
 
 void fn_800E67D0(EvCmd* c) {
@@ -234,7 +243,7 @@ void fn_800E67D0(EvCmd* c) {
     if (fn_800E46C4(c, 0)) {
         if (*(s16*)((u8*)p->unk30 + 2) == 0x70) {
             fn_800EE270(fn_800D5C44(p->h2), p);
-            PlayAt(p->h2);
+            PlayMiss(p->h2);
         } else {
             fn_80103234(HandleActor(p->h2), 1, 0x20, p);
         }
@@ -245,7 +254,7 @@ void fn_800E67D0(EvCmd* c) {
     }
     if (fn_800E46C4(c, 0x12)) {
         t = fn_8012FCD0();
-        *(f32*)(t + 0x68) = lbl_804CD928;
+        *(f32*)(t + 0x68) = 3.0f;
         fn_800E5CA8(c);
         fn_800D5B20(p->h2);
     }
@@ -290,7 +299,7 @@ void fn_800E6A10(EvCmd* c) {
 }
 
 void fn_800E6AA4(EvCmd* c) {
-    fn_800F6604(HandleActor(c->proc->h1), (char*)lbl_8036707C + 0x11);
+    fn_800F6604(HandleActor(c->proc->h1), "\x83""_\x83""\x81""\x81""[\x83""W"); /* "damage" */
 }
 
 void fn_800E6AD4(EvCmd* c) {
@@ -308,7 +317,7 @@ void fn_800E6AD4(EvCmd* c) {
             fn_800EFEB8(p->h1, v, p);
             fn_800EE6CC(fn_800F7790(HandleActor(p->h1)), v, p);
             fn_80103234(HandleActor(p->h1), 1, 0x20, p);
-            fn_80102C6C(HandleActor(p->h1), (char*)lbl_8036707C + 0x11, 0x10, 0, 0);
+            fn_80102C6C(HandleActor(p->h1), "\x83""_\x83""\x81""\x81""[\x83""W", 0x10, 0, 0); /* "damage" */
             fn_80102CD8(HandleActor(p->h1), -1, 0x10, 0);
         }
         if (p->cb && !p->doneCb) {
@@ -475,12 +484,12 @@ void fn_800E7AD8(EvProc* p) {
     if (p->h1->unkE != 0 || p->h2->unkE != 0) {
         fn_800EFB6C(p->h1, p->h2, p, 0);
     }
-    fn_800E24F8((char*)lbl_8036707C + 0x1A);
+    fn_800E24F8("EID_HEALINGHAND");
 }
 
 void fn_800E7B38(EvCmd* c) {
     u8* mdl = c->ctl->unkA4 + 0x28;
-    int idx = fn_80007630(mdl, (char*)lbl_8036707C + 0x2A);
+    int idx = fn_80007630(mdl, "r_hand");
     if (idx >= 0) {
         Vec pos = fn_800076E8(mdl, idx);
         fn_800E48C8(c, pos);
@@ -495,7 +504,7 @@ void fn_800E7BD0(EvProc* p) {
         return;
     }
     if (fn_800FAFD4(a, 0x16)) {
-        c = fn_800E3810((char*)lbl_8036707C + 0x1A, p);
+        c = fn_800E3810("EID_HEALINGHAND", p);
         if (c) {
             fn_800E4904(c, 0, a);
             c->ctl->onEvent = fn_800E7B38;

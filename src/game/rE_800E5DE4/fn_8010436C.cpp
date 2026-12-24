@@ -5,6 +5,7 @@
 /* fn_8010436C: start of a straight-line unit move (when not already set up): remember the start position,
    take the centre of the target tile as the goal, compute the step count from the speed and play the walk animation. */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 typedef struct Mv2 {
     u8 pad0[0x30];
@@ -24,7 +25,6 @@ typedef struct Mv2 {
     u8 ready;       /* 0x6B */
 } Mv2;
 extern "C" {
-extern u8 lbl_80367D50[];
 extern int fn_800F0994(char*);
 extern void fn_80102928(MapUnit*, int, int, int, int);
 static inline void PA(MapUnit* u, char* name) {
@@ -45,7 +45,7 @@ void fn_8010436C(Mv2* p) {
         n *= k; }
         if (n < 4) n = 4;
         p->n = n + 1;
-        PA(p->unit, (char*)lbl_80367D50 + 5);
+        PA(p->unit, STR_MOVE);
     }
 }
 }

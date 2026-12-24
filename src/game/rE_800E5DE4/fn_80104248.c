@@ -1,4 +1,7 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
+#include "game/rE_800E5DE4/slottbl.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 typedef struct Probe { u8 pad[0x30]; void* a; } Probe;
@@ -14,21 +17,6 @@ typedef struct R4248 {
     u8 b6C;     /* 0x6C */
 } R4248;
 
-typedef struct SlotEnt {
-    void* key;
-    u8 b4;
-    u8 f5 : 1;
-    u8 r5 : 7;
-    u8 pad6[0x22];
-} SlotEnt;
-typedef struct SlotTbl {
-    s32 count;
-    SlotEnt* ents;
-} SlotTbl;
-
-extern u8 lbl_80367D50[];
-extern u8 lbl_80385090[];
-extern u8 lbl_80385678[];
 extern void fn_80104A70(void* a, void* b);
 extern void* fn_800893E4(void*, void*, Probe*);
 extern void* fn_80081050(void*, void*);
@@ -78,9 +66,9 @@ void fn_80104248(R4248* p) {
         int n = 4;
         if (p->b6C) n = 2;
         if (p->b6B) {
-            PA4(u, (char*)lbl_80367D50 + 0x138, n, p);
+            PA4(u, STR_WAIT, n, p);
         } else {
-            PA4(u, (char*)lbl_80367D50 + 5, n, p);
+            PA4(u, STR_MOVE, n, p);
         }
         fn_80083B78(p);
     }
@@ -133,6 +121,55 @@ int fn_801047F4(R4248* p) {
     }
     return 1;
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The scripts E_MuClimb and E_MuAnim (mapproc.h), after the jump table of fn_80103D80. */
+extern void fn_801045F4();
+extern void fn_801044A8();
+extern void fn_801041DC();
+extern void fn_8010431C();
+extern void fn_80104908();
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_803855CC[43] = {
+    (void*)0x2003, (void*)"E_MuClimb",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_801045F4,
+    (void*)0x200F, (void*)fn_80103D80,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_8010403C,
+    (void*)0x201A, (void*)fn_801044A8,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_801041DC,
+    (void*)0x201A, (void*)fn_80104248,
+    (void*)0x200F, (void*)fn_8010431C,
+    (void*)0x200F, (void*)fn_8010436C,
+    (void*)0x201A, (void*)fn_801044A8,
+    (void*)0x2100C,
+    (void*)0x11001,
+    (void*)0x200F, (void*)fn_8010403C,
+    (void*)0x201A, (void*)fn_801044A8,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_801041DC,
+    (void*)0x201A, (void*)fn_80104248,
+    (void*)0x200F, (void*)fn_8010431C,
+    (void*)0x200F, (void*)fn_8010436C,
+    (void*)0x201A, (void*)fn_801044A8,
+    (void*)0x2100C,
+    (void*)0x21001,
+    0
+};
+void* lbl_80385678[10] = {
+    (void*)0x2003, (void*)"E_MuAnim",
+    (void*)0x2004, (void*)fn_80104744,
+    (void*)0x100A,
+    (void*)0x2014, (void*)fn_801047F4,
+    (void*)0x201A, (void*)fn_80104908,
+    0
+};
+#pragma pop
+#endif
 
 void* fn_80104948(MapUnit* u, s32 a, s32 n, int fl, void* parent, f32 f) {
     Probe s;

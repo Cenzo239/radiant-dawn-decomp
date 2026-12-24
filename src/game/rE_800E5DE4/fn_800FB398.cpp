@@ -6,9 +6,9 @@
  * each mark is a textured quad at tile (x, y), rotated by `angle` degrees about Z, fading out over
  * 60 frames once its age passes 120 (alpha 0xC0 down to 0), drawn through fn_800F280C.
  *
- * Constants: the camera vectors are aggregate initialisers; the compiler emits them as anonymous
- * .rodata objects that are lbl_80367AA0 ({0,0,-1}) and lbl_80367B8C ({0,1,0}) in the original (part of
- * the file's pooled .rodata at lbl_80367A58; checked by value). The colour's r, g, b come from three
+ * Constants: the camera vectors are lbl_80367AA0 ({0,0,-1}) and lbl_80367B8C ({0,1,0}) in the file's .rodata
+ * (aggregate initialisers in the original; read through their labels here, see mapro.h). They must not be
+ * const: MWCC would load them once, outside the loop. The colour's r, g, b come from three
  * 1-byte .sdata globals lbl_804CA4B0..B2 (all 0xFF in the DOL), declared extern here.
  *
  * Shape notes: eye/target are built by inlines returning Vec by value (word copies through r1+0x10 and
@@ -16,6 +16,7 @@
  * its by-value argument copy); `fy` declared before `fx` gives f28/f27.
  */
 #include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/mapro.h"
 #pragma auto_inline off
 typedef f32 Mtx34[3][4];
 struct Mark {
@@ -81,7 +82,7 @@ static inline int Fade(u8 age)
 
 static inline Vec Eye(f32 x, f32 y)
 {
-    Vec v = {0.0f, 0.0f, -1.0f};
+    Vec v = lbl_80367AA0;    /* {0, 0, -1} */
     v.x = x;
     v.y = y;
     return v;
@@ -147,7 +148,7 @@ void fn_800FB398(void)
         GXColor c = Col(alpha);
         Vec tgt = Target(fx, fy);
         Vec eye = Eye(fx, fy);
-        Vec up = {0.0f, 1.0f, 0.0f};
+        Vec up = lbl_80367B8C;    /* {0, 1, 0} */
         if (0.0f != ang) {
             fn_80312654(&rot[0][0], 0x5A, 0.017453292f * ang);
             fn_80312AC0(&look[0][0], &eye, &up, &tgt);

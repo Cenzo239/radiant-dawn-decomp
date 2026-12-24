@@ -210,14 +210,13 @@ void fn_800B3138(ChrE*);
 f32 fn_800B8FF8(ChrE*);
 void fn_800BFA4C(Eff*);
 struct Cx { u8 p[0x30]; Mdl* mdl; u8 p34[0x44-0x34]; f32 m44; u8 p48[0x5C-0x48]; s16 m5c; };
-extern const f32 lbl_804CD3B8;
 void fn_800B33F4(ChrE* c, int a) {
         int k3; Eff* y; int k2; int j2; int k1; ChrE* qi; Eff* x; int j1; int j0; int j3; int k0; ChrE* r3; ChrE* q1; int i; ChrE* r2; ChrE* q2; ChrE* q3; ChrE* r1;
     if (c->mdl == NULL) return;
     fn_800B3138(c);
     if (a != 0) {
         f32 d = fn_800B8FF8(c);
-        if (lbl_804CD3B8 != d) {
+        if (0.0f != d) {
             ((Cx*)c)->m44 += d;
             fn_800B3138(c);
             c->m50 |= 0x10;

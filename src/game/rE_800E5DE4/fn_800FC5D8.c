@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 /* Map-unit effect processes, part 2 (800FC5D8..800FD65C). */
@@ -49,7 +50,6 @@ typedef struct Knock {
 typedef struct Mtx34 { f32 m[3][4]; } Mtx34;
 
 extern s32 lbl_803EC898[];
-extern u8 lbl_8038536C[];
 extern void* lbl_80367CA4[];
 extern f32 fn_8001EDF8(int, f32, f32, f32, f32);
 extern f32 fn_8001EF30(f32, f32, f32, f32);
@@ -89,6 +89,29 @@ extern int fn_80007F10(void*);
 extern void fn_801780B0(void*);
 extern void fn_80312654(Mtx34*, int, f32);
 extern void fn_80312DB4(Mtx34*, Vec*, Vec*);
+
+/* Starts a turn of n frames from the unit's angle to `to` (degrees), the short way round. Used by fn_80102E10 in
+ * fn_801021D8.c, which has the same copy: the merged source of the link unit keeps this one. The original function
+ * must have been here too, not declared inline: its 180.0f is pooled between the constants of fn_800FC7D0 and those
+ * of fn_800FCBFC. Every call is inlined, so nothing references it at link time (force_active off). */
+#pragma push
+#pragma auto_inline on
+#pragma force_active off
+static void TurnTo(Turn* q, int n, f32 to) {
+    q->t = 0;
+    q->n = n;
+    q->target = to;
+    q->from = 0.015625f * (f32)q->u->angle;
+    q->to = to;
+    if ((f32)__fabs(q->from - to) > 180.0f) {
+        if (q->from > q->to) {
+            q->to += 360.0f;
+        } else {
+            q->from += 360.0f;
+        }
+    }
+}
+#pragma pop
 
 void fn_800FCBFC(Turn* p) {
     f32 a;
@@ -172,6 +195,121 @@ void fn_800FD368(Fxp* p) {
     }
 }
 #pragma use_lmw_stmw off
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The scripts E_MuBlend..E_MuTrace (mapproc.h), before the vector constant of fn_800FD51C. */
+extern void fn_800FC550();
+extern void fn_800FC56C();
+extern void fn_800FC5AC();
+extern void fn_800FC5D4();
+extern void fn_800FCBD0();
+extern void fn_800FCB30();
+extern void fn_800FCB74();
+extern void fn_800FCD90();
+extern void fn_800FCCFC();
+extern void fn_800FCD10();
+extern void fn_800FCEBC();
+extern void fn_800FCDA8();
+extern void fn_800FCFEC();
+extern void fn_800FCED8();
+extern void fn_800FD0CC();
+extern void fn_800FD034();
+extern void fn_800FD05C();
+extern void fn_800FD330();
+extern void fn_800FD0EC();
+extern void fn_800FD358();
+extern void fn_800FD4D4();
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_80385050[8] = {
+    (void*)0x2003, (void*)"E_MuBlend",
+    (void*)0x2004, (void*)fn_800FC550,
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800FC270,
+    0
+};
+void* lbl_80385070[8] = {
+    (void*)0x2003, (void*)"E_MuTransfer",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800FC56C,
+    (void*)0x200F, (void*)fn_800FC5AC,
+    0
+};
+void* lbl_80385090[8] = {
+    (void*)0x2003, (void*)"E_MuFlag",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800FC5D4,
+    (void*)0x201A, (void*)fn_800FC5D8,
+    0
+};
+void* lbl_803850B0[6] = {
+    (void*)0x2003, (void*)"E_MuFoot",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800FC7D0,
+    0
+};
+void* lbl_803850C8[12] = {
+    (void*)0x2003, (void*)"E_MuRotate",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FCBD0,
+    (void*)0x2014, (void*)fn_800FCB30,
+    (void*)0x200F, (void*)fn_800FCB74,
+    (void*)0x201A, (void*)fn_800FCBFC,
+    0
+};
+void* lbl_803850F8[10] = {
+    (void*)0x2003, (void*)"E_MuQuake",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FCD90,
+    (void*)0x200F, (void*)fn_800FCCFC,
+    (void*)0x201A, (void*)fn_800FCD10,
+    0
+};
+void* lbl_80385120[10] = {
+    (void*)0x2003, (void*)"E_MuFlash",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FCEBC,
+    (void*)0x200F, (void*)fn_800FCDA8,
+    (void*)0x201A, (void*)fn_800FCDD8,
+    0
+};
+void* lbl_80385148[10] = {
+    (void*)0x2003, (void*)"E_MuColorChange",
+    (void*)0x2004, (void*)fn_800FCFEC,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800FCED8,
+    (void*)0x201A, (void*)fn_800FCEE4,
+    0
+};
+void* lbl_80385170[10] = {
+    (void*)0x2003, (void*)"E_MuBounce",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FD0CC,
+    (void*)0x200F, (void*)fn_800FD034,
+    (void*)0x201A, (void*)fn_800FD05C,
+    0
+};
+void* lbl_80385198[12] = {
+    (void*)0x2003, (void*)"E_MuThrow",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FD330,
+    (void*)0x200F, (void*)fn_800FD0EC,
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800FD108,
+    0,
+    0
+};
+void* lbl_803851C8[10] = {
+    (void*)0x2003, (void*)"E_MuTrace",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800FD358,
+    (void*)0x2004, (void*)fn_800FD4D4,
+    (void*)0x201A, (void*)fn_800FD368,
+    0
+};
+#pragma pop
+#endif
 
 void fn_800FD51C(Knock* p) {
     Mtx34 m;

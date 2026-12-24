@@ -2,8 +2,6 @@
 extern "C" {
 extern void* lbl_803E7260[6];
 void* fn_80077DB0(void*);
-extern const f32 lbl_804CD630;
-extern const f64 lbl_804CD620, lbl_804CD628;
 int fn_80077A58(void*);
 int fn_80077BF0();
 f64 fn_80295AA4(f64, f64);
@@ -19,8 +17,8 @@ int fn_800CABA0(f32 f, void* p, int idx) {
     if (idx == -1) idx = 0;
     int prev = SwapMode(idx);
     f32 v = f * (f32)fn_80077A58(p);
-    f32 d = fn_80295AA4(lbl_804CD620, lbl_804CD628);
-    int r = (int)((f32)(int)(d * (v + lbl_804CD630 / d)) / d);
+    f32 d = fn_80295AA4(10.0, 0.0);
+    int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
     SwapMode(prev);
     return r;
@@ -39,8 +37,8 @@ int fn_800CAD6C(f32 f, void* p, int idx) {
     if (idx == -1) idx = 0;
     int prev = SwapMode(idx);
     f32 v = f * (f32)fn_800778A8(p);
-    f32 d = fn_80295AA4(lbl_804CD620, lbl_804CD628);
-    int r = (int)((f32)(int)(d * (v + lbl_804CD630 / d)) / d);
+    f32 d = fn_80295AA4(10.0, 0.0);
+    int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
     SwapMode(prev);
     return r;
@@ -49,8 +47,8 @@ int fn_800CAF38(f32 f, int idx) {
     if (idx == -1) idx = 0;
     int prev = SwapMode(idx);
     f32 v = f * (f32)fn_80077BE0();
-    f32 d = fn_80295AA4(lbl_804CD620, lbl_804CD628);
-    int r = (int)((f32)(int)(d * (v + lbl_804CD630 / d)) / d);
+    f32 d = fn_80295AA4(10.0, 0.0);
+    int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
     SwapMode(prev);
     return r;
@@ -68,7 +66,6 @@ void fn_80080A94(f32);
 void fn_80080AA8(f32);
 void fn_80080ABC(int, f32);
 void fn_80080B70(int, f32);
-extern const f32 lbl_804CD648, lbl_804CD610;
 void fn_800CB278(int x, int y, int col, const char* fmt, ...) {
 #if TARGET_PC
     /* Host: a host va_list; fn_80290C84 (vsprintf) gets its address, as on the Wii */
@@ -114,8 +111,8 @@ void fn_800CB3A8(f32 a, f32 b, int x, int y, int col, int k1, int k2, const char
     }
     fn_80080A94(a);
     fn_80080AA8(b);
-    fn_80080ABC(k1, lbl_804CD648);
-    fn_80080B70(k2, lbl_804CD610);
+    fn_80080ABC(k1, 2.0f);
+    fn_80080B70(k2, 1.0f);
     fn_80080C24(buf);
     fn_80080308();
 }
@@ -141,8 +138,8 @@ void fn_800CB520(f32 a, f32 b, int mode, int x, int y, int col, int k1, int k2, 
     }
     fn_80080A94(a);
     fn_80080AA8(b);
-    fn_80080ABC(k1, lbl_804CD648);
-    fn_80080B70(k2, lbl_804CD610);
+    fn_80080ABC(k1, 2.0f);
+    fn_80080B70(k2, 1.0f);
     fn_80080C24(buf);
     fn_80080308();
 }

@@ -15,7 +15,6 @@ struct Fc {
 };
 struct Ey { s16 a, b; };
 struct Fp { u8 p[0x30]; Fc* m30; u8 p34[8]; Ey e[2]; };
-extern const f32 lbl_804CD588, lbl_804CD564;
 void fn_800C5A34(f32, Fc*, int, int, int, int, int, int);
 void fn_800C6634(Fp* f, int w, int k) {
     Ey* e = w == 0 ? &f->e[0] : &f->e[1];
@@ -36,10 +35,10 @@ void fn_800C6634(Fp* f, int w, int k) {
     }
     Fc* c = f->m30;
     u32 fl = c->m48;
-    f32 v = (f32)c->m34->m25 / lbl_804CD588;
+    f32 v = (f32)c->m34->m25 / 255.0f;
     if (fl & 0x80) v += (f32)c->m40;
-    if (fl & 0x20000) v -= lbl_804CD564;
-    if (fl & 0x40000) v += lbl_804CD564;
+    if (fl & 0x20000) v -= 1.0f;
+    if (fl & 0x40000) v += 1.0f;
     Ey* e2 = w == 0 ? &f->e[0] : &f->e[1];
     fn_800C5A34(v, c, (int)c->m38, (int)c->m3c, c->m42, w, e2->a, 1);
 }

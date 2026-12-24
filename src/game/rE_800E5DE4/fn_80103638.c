@@ -1,23 +1,13 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/slottbl.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
-
-typedef struct SlotEnt {
-    void* key;
-    u8 pad4[0x24];
-} SlotEnt;
-
-typedef struct SlotTbl {
-    s32 count;
-    SlotEnt* ents;
-} SlotTbl;
 
 extern void fn_80110D38(SlotEnt*);
 extern void fn_80111D68(SlotEnt*, void*);
 extern void fn_80111E48(SlotEnt*, void*);
 extern SlotTbl lbl_804CB750;
 extern void* fn_800811E4(void*, void*);
-extern u8 lbl_803853E8[];
-extern u8 lbl_80385518[];
 extern void fn_80083DC4(void*, int);
 extern void fn_80083B78(void*);
 extern void fn_800F4B94(void*, int);
@@ -103,16 +93,6 @@ extern FE10_PROTO void* fn_80081050(void*, void *);
 extern void* fn_80081050(void*, int);
 #endif
 extern void* fn_80081194(void*, void*);
-extern u8 lbl_80385090[];
-extern u8 lbl_803851C8[];
-extern u8 lbl_80385290[];
-extern u8 lbl_803853A0[];
-extern u8 lbl_8038541C[];
-extern u8 lbl_80385450[];
-extern u8 lbl_80385198[];
-extern u8 lbl_803854D0[];
-extern u8 lbl_80385484[];
-extern u8 lbl_803855CC[];
 extern u8 lbl_803EC898[];
 extern void fn_80104A70(void* a, void* b);
 extern void fn_80104AA4(void* a, void* b);
@@ -319,13 +299,13 @@ void fn_801045F4(P45F4* p) {
     fn_800F3F14(p->u, 1.0f);
     p->u->flags |= 0x3C0;
 }
-typedef struct CharFlags { u8 pad0[0x14]; u8 b14; } CharFlags;
-typedef struct CharDesc { u8 pad0[0x10]; CharFlags* sub; } CharDesc;
-extern CharDesc* fn_800F43F0(MapUnit*);
+typedef struct StepFlags { u8 pad0[0x14]; u8 b14; } StepFlags;
+typedef struct StepDesc { u8 pad0[0x10]; StepFlags* sub; } StepDesc;   /* (CharDesc of fn_800FCA40.c) */
+extern StepDesc* fn_800F43F0(MapUnit*);
 typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u8 pad6A[2]; u8 c; } P46B0;
 void* fn_801046B0(MapUnit* u, int b, int c, void* parent) {
     P46B0* p = fn_800811E4(lbl_803855CC, parent);
-    CharDesc* d = fn_800F43F0(u);
+    StepDesc* d = fn_800F43F0(u);
     p->u = u;
     p->b = b;
     p->c = c;

@@ -7,17 +7,19 @@
 
 typedef struct SeEv { u16 id; u16 cond; } SeEv;
 typedef struct SeHost { u8 pad[0x5C]; f32 frame; u8 pad60[0x2C]; SeEv ev[4]; } SeHost;
+/* Own vector type: in a link unit types.h is read as C first, and copies of a C struct lose their temporaries. */
+typedef struct SeVec { f32 x, y, z; } SeVec;
 
 extern "C" {
 extern u8 lbl_803674B4[];
 extern u32 fn_800F14B4(u32 id);
 extern int fn_80007630(void*, char*);
-extern Vec fn_800076E8(void*, int);
-extern void fn_802549C4(u32, const Vec&, f32);
+extern SeVec fn_800076E8(void*, int);
+extern void fn_802549C4(u32, const SeVec&, f32);
 extern void fn_80253EE4(u32, f32);
 
-static inline void SePlay(u32 s, const Vec& v) {
-    Vec w;
+static inline void SePlay(u32 s, const SeVec& v) {
+    SeVec w;
     w = v;
     fn_802549C4(s, w, 0.0f);
 }
@@ -39,7 +41,7 @@ void fn_800F15AC(f32 x, f32 y, f32 z, void* h0) {
             if (e->cond == 1000 && h->frame < zero) continue;
             if (e->cond == 2000 && h->frame > zero) continue;
             {
-                Vec p;
+                SeVec p;
                 int j;
                 p.x = x;
                 p.y = y;

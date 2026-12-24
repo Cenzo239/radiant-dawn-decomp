@@ -41,12 +41,11 @@ Pk* fn_80081050(void*, Chr*);
 f32 fn_800A84A4(const char*);
 extern u8 lbl_80382508[];
 extern char lbl_803657E8[];
-extern C4 lbl_804CD45C;
 static inline C4 MCol(Chr* c) { C4 a; if (c->mdl == NULL) { *(u32*)&a = 0; } else { a = *(C4*)((u8*)c->mdl + 8); } return a; }
 void fn_800BCF10(Chr* c) {
     int n = fn_800A84A4(lbl_803657E8 + 0x318);
     if (n != 0) {
-        C4 col = lbl_804CD45C;
+        C4 col = {0xC0, 0xC0, 0xC0, 0xFF};
         C4 t;
         C4 a;
         Pk* p = fn_80081050(lbl_80382508, c);

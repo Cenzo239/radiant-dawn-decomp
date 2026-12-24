@@ -18,7 +18,10 @@ extern int fn_800F4628(void*, int);
 extern void fn_800F651C(void*, int);
 extern void fn_80083DC4(BtlProc*, int);
 extern CD* fn_800F43F0(void*);
+/* Only the per-function check needs this helper: it puts the strings of the functions before into the pool,
+ * in DOL order (lbl_803672A0). */
 #pragma pool_strings on
+#pragma readonly_strings on
 void pool_72a0() {
     const char* volatile s;
     s = "SFX_BMP_DAMAGE_DOOR_FINISH1"; /* 0x0 */
@@ -32,24 +35,6 @@ void pool_72a0() {
     s = "SFX_BMP_NO_DAMAGE1"; /* 0xb7 */
     s = "\x8d""\\\x82""\xa6"""; /* 0xca */
     s = "SFX_BMP_MISS1"; /* 0xcf */
-    s = "\x89""\x9c""\x8b""`\x82""P"; /* 0xdd */
-    s = "\x89""\x9c""\x8b""`\x82""Q"; /* 0xe4 */
-    s = "\x89""\x9c""\x8b""`\x82""R"; /* 0xeb */
-    s = "\x89""\x9c""\x8b""`\x82""S"; /* 0xf2 */
-    s = "\x89""\x9c""\x8b""`\x82""T"; /* 0xf9 */
-    s = "\x8f""\xe3""\x8d""U\x8c""\x82""\x82""P"; /* 0x100 */
-    s = "\x89""\xba""\x8d""U\x8c""\x82""\x82""P"; /* 0x109 */
-    s = "\x8d""U\x8c""\x82""\x82""P"; /* 0x112 */
-    s = "\x8f""\xe3""\x96""\x82""\x96""@\x82""P"; /* 0x119 */
-    s = "\x89""\xba""\x96""\x82""\x96""@\x82""P"; /* 0x122 */
-    s = "\x96""\x82""\x96""@\x82""P"; /* 0x12b */
-    s = "\x83""K\x81""[\x83""h"; /* 0x132 */
-    s = "\x92""e\x82""\xa9""\x82""\xea""\x82""P"; /* 0x139 */
-    s = "\x92""e\x82""\xa9""\x82""\xea""\x82""Q"; /* 0x142 */
-    s = "\x83""_\x83""\x81""\x81""[\x83""W"; /* 0x14b */
-    s = "\x89""\xf1""\x94""\xf0"""; /* 0x154 */
-    s = "magic"; /* 0x159 */
-    s = ""; /* 0x15f */
 }
 
 static inline int Find(void* a, const char* const& s) {

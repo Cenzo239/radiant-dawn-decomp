@@ -18,7 +18,6 @@ struct Fc {
 };
 struct Ey { s16 a, b; };
 struct Fp { u8 p[0x30]; Fc* m30; u8 p34[8]; Ey e[2]; };
-extern const f32 lbl_804CD588, lbl_804CD564;
 void fn_800C5A34(f32, Fc*, int, int, int, int, int, int);
 void fn_800C6634(Fp* f, int w, int k);
 

@@ -4,7 +4,6 @@ extern "C" {
 
 extern u8 lbl_80382188[];
 extern char lbl_803653B8[];
-extern const f32 lbl_804CD318;
 extern const f32 lbl_804CD328;
 extern const f32 lbl_804CD32C;
 extern const f32 lbl_804CD330;
@@ -227,7 +226,7 @@ void fn_800AA360(u8 a) {
         int t = fn_80020E74();
         fn_8000FF74(0);
         fn_801764F8(0, 0, 0x260, 0x1C0, t);
-        fn_8017659C(0, 0, 0x260, 0x1C0, 1, col, t, lbl_804CD318);
+        fn_8017659C(0, 0, 0x260, 0x1C0, 1, col, t, 0.0f);
         fn_800104DC(0);
     }
 }

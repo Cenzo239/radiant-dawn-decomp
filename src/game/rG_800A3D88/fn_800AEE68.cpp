@@ -6,7 +6,6 @@ extern "C" {
 
 extern char lbl_803656F8[];
 extern const f32 lbl_804CD3B0;
-extern const f32 lbl_804CD3B8;
 
 struct Vec {
     f32 x, y, z;
@@ -131,12 +130,12 @@ struct Anim2 {
 void fn_800B0244(Anim2* a) {
     a->m30 = NULL;
     a->m34 = NULL;
-    a->m40 = lbl_804CD3B8;
-    a->m44 = lbl_804CD3B8;
-    a->m48 = lbl_804CD3B8;
+    a->m40 = 0.0f;
+    a->m44 = 0.0f;
+    a->m48 = 0.0f;
     a->m50 = 0;
     a->m52 = 0;
-    a->m4c = lbl_804CD3B8;
+    a->m4c = 0.0f;
     a->m56 = -1;
     a->m58 = NULL;
 }

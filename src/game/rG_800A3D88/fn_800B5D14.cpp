@@ -29,7 +29,6 @@ struct T18 { u8 p[0x40]; f32 x, y; };
 struct Ef { u8 p[0x38]; void* m38; int m3c; u8 p40[4]; s16 m44; u16 m46; f32 m48, m4c, m50; };
 extern u8 lbl_803825A8[];
 extern char lbl_80365B64[];
-extern const f32 lbl_804CD470;
 void fn_800829CC(Ef*, void*);
 f32 fn_800A84A4(const char*);
 Ef* fn_80081050(void*, Ef*);
@@ -48,9 +47,9 @@ void fn_800BF444(Ef* e, int n, int k) {
         s16 v = e->m44;
         c->m3c = e->m3c;
         c->m44 = v;
-        c->m48 = lbl_804CD470;
+        c->m48 = 0.0f;
         c->m4c = y;
-        c->m50 = lbl_804CD470;
+        c->m50 = 0.0f;
         c->m46 |= 0x10;
         fn_800C0F44(c, k);
     }
@@ -70,9 +69,9 @@ void fn_800BF608(Ef* e, int n, int k) {
             s16 v = e->m44;
             c->m3c = e->m3c;
             c->m44 = v;
-            c->m48 = lbl_804CD470;
+            c->m48 = 0.0f;
             c->m4c = y;
-            c->m50 = lbl_804CD470;
+            c->m50 = 0.0f;
             c->m46 |= 0x10;
             fn_800C0F44(c, k);
         }
@@ -89,9 +88,9 @@ void fn_800C86D4(u8 r, u8 g, u8 b, int t0, int t1) {
     u8 c[4] = {r, g, b, 0};
     f->m34 = r; f->m35 = g; f->m36 = b; f->m37 = c[3];
     f->m38 = 0;
-    f->m3a = (f32)t0 / lbl_804CD5C8;
+    f->m3a = (f32)t0 / 16.666666f;
     f->m3c = 0;
-    f->m3e = (f32)t1 / lbl_804CD5C8;
+    f->m3e = (f32)t1 / 16.666666f;
 }
 class VO {
 public:

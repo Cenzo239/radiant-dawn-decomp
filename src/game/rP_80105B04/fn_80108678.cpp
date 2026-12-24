@@ -5,8 +5,11 @@ extern "C" {
 extern Color lbl_804CDC08;
 const Color* fn_80108678(CS* s);
 const Color* fn_80108774(CS* s);
-BOOL fn_80108660(CS* s);
 #pragma auto_inline off
+static inline u16 IsForged(CS* s) { return s->f20; }
+BOOL fn_80108660(CS* s) {
+    return IsForged(s) != 0;
+}
 static inline const Color* T1() { Color t = lbl_804CDC08; return &t; }
 static inline const Color* T2() { return T1(); }
 static inline const Color* A0(CS* s) { if (s->f20) { return fn_80108774(s); } { Color t = lbl_804CDC08; return &t; } }

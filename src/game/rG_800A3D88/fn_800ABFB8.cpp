@@ -149,7 +149,6 @@ void fn_800EE1BC(Vec*, Bat*);
 void fn_800EDE14(Vec*, Bat*);
 void fn_800BCF10(Ch*);
 void fn_802549C4(const char*, Vec*, f32);
-extern const f32 lbl_804CD358;
 struct W3 { u32 a, b, c; };
 void fn_800AD740(Bat* b, Ch* a, Ch* d) {
     Vec v1; Vec t1; Vec v2; Vec t2; Vec v3; Vec t3;
@@ -183,6 +182,6 @@ void fn_800AD740(Bat* b, Ch* a, Ch* d) {
     fn_800BCF10(d);
     fn_800B377C(&t3, d, -1);
     v3 = t3;
-    fn_802549C4(STR(0x21A), &v3, lbl_804CD358);
+    fn_802549C4(STR(0x21A), &v3, 0.0f);
 }
 }

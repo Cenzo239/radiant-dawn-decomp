@@ -1,44 +1,32 @@
 #include "game/rE_800E5DE4/types.h"
 #pragma auto_inline off
-typedef struct BSeq { u8 b0; u8 b1; s16 kind; } BSeq;
-typedef struct EP { u8 pad[0x30]; BSeq* seq; Handle* h1; Handle* h2; void* a1; void* a2; u8 doneCb; u8 pad45[0x2F]; void (*cb)(struct EP*); u8 b78; } EP;
-typedef struct Cmd { u8 pad[0x18]; EP* proc; } Cmd;
-class Snd { public:
-    virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void shake(int);
-};
+typedef struct BSeq { u8 b0; u8 b1; s16 kind; } BSeq; /* EvProc.unk30 */
+/* Copy of a position for the by-reference argument of fn_802549C4 (not derived from Vec: types.h may be read as C). */
+struct V { f32 x, y, z; V(const Vec& o) { x = o.x; y = o.y; z = o.z; } };
+/* The prototypes are those of evproc.h, which the C files of this unit include; the ones that take a
+ * Vec by value (a pointer to a copy) differ from it in the parameter type only. */
 extern "C" {
-extern Snd* lbl_804CB5B8;
-extern int fn_800E46C4(Cmd*, int);
+extern int fn_800E46C4(EvCmd*, int);
 extern Vec fn_800D5B4C(Handle*);
 extern Vec fn_800D5C44(Handle*);
-extern void fn_8013C14C(int, int, EP*, f32);
-extern void fn_800EE1BC(Vec, EP*);
-extern void fn_800EDE14(Vec, EP*);
-extern void fn_800EE270(Vec, EP*);
-extern void fn_800EDEC8(Vec, EP*);
-extern void fn_800EE61C(Vec, int, EP*);
-extern void fn_800EE6CC(Vec, int, EP*);
-extern void fn_802549C4(const char*, const Vec&, f32);
+extern void fn_8013C14C(int, int, void*, f32);
+extern void fn_800EE1BC(Vec, void*);
+extern void fn_800EDE14(Vec, void*);
+extern void fn_800EE61C(Vec, int, void*);
+extern void fn_802549C4(const char*, const V&, f32);
 extern int fn_801CE5B8(Handle*);
-extern void fn_800EFEB8(Handle*, int, EP*);
-extern void fn_80103234(void*, int, int, EP*);
-extern void fn_80102C6C(void*, const char*, int, int, int);
+extern void fn_800EFEB8(Handle*, int, void*);
+extern void fn_80103234(void*, int, int, void*);
+extern void fn_80102C6C(void*, char*, int, int, int);
 #if TARGET_PC
 extern FE10_PROTO void fn_80102CD8(void*, p32arg, p32arg, p32arg);
-extern FE10_PROTO void fn_80102D70(void*, const char*, p32arg, p32arg);
 #else
 extern void fn_80102CD8(void*, int, int, int);
-extern void fn_80102D70(void*, const char*, int, int);
 #endif
-extern void fn_8008319C(Cmd*);
-extern void fn_800E28E4(Cmd*);
-extern Handle* fn_800D6840(BSeq*);
-extern void fn_800EFC38(Handle*);
-extern void fn_800EFCD4(Handle*);
-extern void* fn_800D621C(BSeq*);
-extern void* fn_800E3810(void*, EP*);
-extern void fn_800E48AC(void*, f32, f32, f32);
+extern void fn_8008319C(EvCmd*);
+extern void fn_800E28E4(EvCmd*);
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036707C) */
 void pool_707c() {
     const char* volatile s;
     s = "\x8f""\xf1"""; /* 0x0 */
@@ -84,29 +72,28 @@ void pool_707c() {
     s = ""; /* 0x20b */
 }
 
-struct V : Vec { V(const Vec& o) { x = o.x; y = o.y; z = o.z; } };
 #define Snd(s, e) fn_802549C4(s, V(e), 0.0f);
 static inline void* Act(Handle* h) { return h->obj ? h->obj->actor : 0; }
-static inline int Neg(EP* p) {
+static inline int Neg(EvProc* p) {
     if (p->h2->unkE < 0) {
-        switch (p->b78) {
+        switch (p->u78.b) {
         case 0: case 1: case 2:
             return 1;
         }
     }
     return 0;
 }
-void fn_800E8F10(Cmd* c) {
-    EP* p = c->proc;
+void fn_800E8F10(EvCmd* c) {
+    EvProc* p = c->proc;
     void* a = Act(p->h2);
     if (fn_800E46C4(c, 0)) {
         Vec pos = fn_800D5B4C(p->h2);
         s16 dmg = p->h2->unkE;
-        switch (p->b78) {
+        switch (p->u78.b) {
         case 0: case 1: case 2: case 4:
             fn_8013C14C(6, 2, p, 15.0f);
             if (dmg == 0) {
-                if (p->seq->kind == 0x70) {
+                if (((BSeq*)p->unk30)->kind == 0x70) {
                     fn_800EE1BC(fn_800D5C44(p->h2), p);
                     Snd("SFX_BMP_MISS1", pos)
                 } else {

@@ -175,7 +175,6 @@ int fn_8010316C(MapUnit* u, int c, void* a, void* b, void* d) {
     return fn_80102E10(u, a, b, (f32)DirAngle(c), d);
 }
 
-extern u8 lbl_80367D50[];
 extern u8 lbl_8038536C[];
 extern u8 lbl_803EC898[];
 extern void* fn_800811E4(void*, void*);

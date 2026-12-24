@@ -1,4 +1,6 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 /* Map-unit movement process (guessed): walks a MapUnit along a path string of
@@ -81,13 +83,7 @@ typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u
 extern "C" {
 typedef struct MapData { u8 pad[0xD]; u8 g0[0x2000]; u8 g1[0x1000]; } MapData;
 extern MapData lbl_803EC898;
-extern const f32 lbl_804CDB4C;
 extern u8 lbl_803CAB38[];
-extern u8 lbl_80385090[];
-extern u8 lbl_803850B0[];
-extern u8 lbl_803851F0[];
-extern u8 lbl_803855CC[];
-extern u8 lbl_80367D50[];
 extern u8* lbl_804CB810;
 extern u8 lbl_804CB830;
 extern Pad* lbl_804CB5B8;
@@ -196,7 +192,7 @@ int fn_800FDA20(Mv* p, int x, int y, f32 f) {
     return 1;
 }
 
-static inline void* Fx(u8* cls, MapUnit* u, void* parent) {
+static inline void* Fx(void* cls, MapUnit* u, void* parent) {
     Probe s;
     Mv* q;
     s.a = u;
@@ -323,7 +319,7 @@ void fn_800FF05C(Mv* p) {
         *(f32*)(c + 0x944) = (f32)x;
         *(f32*)(c + 0x948) = (f32)y;
     }
-    PA(p->unit, (char*)lbl_80367D50 + 5);
+    PA(p->unit, STR_MOVE);
 }
 
 void fn_800FF8C0(Mv* p) {
@@ -348,7 +344,7 @@ static inline BOOL CanFoot(Mv* p) {
     CD1* d = fn_800F47F4(p->unit);
     if (d == 0) return 0;
     if ((d->v10->b10 & 8) == 0) return 0;
-    return fn_800F0994((char*)lbl_80367D50 + 5) == p->f3A;
+    return fn_800F0994(STR_MOVE) == p->f3A;
 }
 static inline void MkVec(Vec* o, f32 x, f32 y, f32 z) {
     o->x = x;
@@ -371,6 +367,47 @@ extern int fn_8011F680(MapUnit*);
 extern void fn_800F3F14(MapUnit*, f32);
 extern void fn_80078E24(u8*);
 
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The script E_MuWalk (mapproc.h), between the jump tables of fn_800FF8C0 and fn_800FFC58. Written with `::`: the
+ * merged source of the link unit puts this file into a namespace, but the script is a global object like the others. */
+extern void fn_800FED48(void*);
+extern void fn_800FEE3C(void*);
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* ::lbl_80385290[44] = {
+    (void*)0x2003, (void*)"E_MuWalk",
+    (void*)0x2004, (void*)fn_800FED48,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800FDCBC,
+    (void*)0x200F, (void*)fn_800FDBDC,
+    (void*)0x1206,
+    (void*)0x2014, (void*)fn_8014852C,
+    (void*)0x2014, (void*)fn_800FDD30,
+    (void*)0x200F, (void*)fn_800FDDE8,
+    (void*)0x11001,
+    (void*)0x200F, (void*)fn_800FDFFC,
+    (void*)0x201A, (void*)fn_800FE7EC,
+    (void*)0x1100C,
+    (void*)0x21001,
+    (void*)0x200F, (void*)fn_800FED4C,
+    (void*)0x201A, (void*)fn_800FEE3C,
+    (void*)0x100C,
+    (void*)0x41001,
+    (void*)0x200F, (void*)fn_800FEEF0,
+    (void*)0x200F, (void*)fn_800FF05C,
+    (void*)0x1100C,
+    (void*)0x31001,
+    (void*)0x200F, (void*)fn_800FF170,
+    (void*)0x201A, (void*)fn_800FF420,
+    (void*)0x3100C,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_800FF8C0,
+    0
+};
+#pragma pop
+#endif
 
 void fn_800FFC58(Mv* p) {
     Ev* e;
@@ -463,10 +500,8 @@ static inline void Tail(Mv* p) {
         int dx, dy;
         u8* q;
         int x, y;
-        char* b;
         y = (s8)p->b43;
         x = (s8)p->b42;
-        b = (char*)lbl_80367D50;
         q = p->path;
         for (; *q != 0x40; q++) {
             int c = *q;
@@ -475,9 +510,9 @@ static inline void Tail(Mv* p) {
             if (fn_801181E8(&lbl_803EC898, (s8)(x + dx), (s8)(y + dy))->v8->b7 & 8) {
                 f32 z = fn_80113F00(&lbl_803EC898, (f32)x, (f32)y);
                 if (fn_80113F00(&lbl_803EC898, (f32)(x + dx * 2), (f32)(y + dy * 2)) < z) {
-                    p->f3C = fn_800F0994(b + 0xB);
+                    p->f3C = fn_800F0994(STR_CLIMB_UP);
                 } else {
-                    p->f3D = fn_800F0994(b + 0x10);
+                    p->f3D = fn_800F0994(STR_CLIMB_DOWN);
                 }
             }
             x += dx;

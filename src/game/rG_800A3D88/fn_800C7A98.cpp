@@ -1,10 +1,11 @@
 /* Round 23 (r23b), exact: fn_800C7A98. From equiv/fn_800C7A98.cpp with the `sDel[i] = 2;` store moved one statement
    later (found by a statement-move search). Check with --symbol-map fn_800C7A98.symbols.json (copy of fn_800C7850's). */
 /* Round 20, functionally equal (check_regs.py: regs): fn_800C7A98. Self-contained: fn_800C725C.cpp with its exported bodies removed plus the function.
-   Uses the four pooled file statics of fn_800C7850.cpp (same translation unit in the original; base ...bss.0 = lbl_803E7200,
+   Uses the four pooled file statics of facecache.h (same translation unit as fn_800C7850 in the original; base ...bss.0 = lbl_803E7200,
    check_regs.py cannot verify that one reference, check_func.py --symbol-map ../fn_800C7850.symbols.json does). */
 /* symcheck: (a) block 3: temporaries in other volatile registers, both sthx stores equal; leftover r3 at blr of a void function (clean with --ret=none). */
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/facecache.h"
 
 // Face fade processes and the shared face resource cache (lbl_803E7200).
 
@@ -84,17 +85,6 @@ void fn_800C7680(DimP* p);
 DimP* fn_800C777C(int idx, int to, int n, void* parent);
 
 
-/* Face resource cache: up to 8 loaded faces */
-struct FaceCache {
-    void* res[8];
-    void* key[8];
-    s16 del[8];
-    s16 ref[8];
-};
-
-extern FaceCache lbl_803E7200;
-
-
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -132,12 +122,6 @@ u8 fn_800C7FF4();
 
 #pragma use_lmw_stmw off
 /* ---- from rG_800A3D88/wip/fn_800C7850.cpp ---- */
-/* The face cache at lbl_803E7200 is four file statics in the original (one pooled .bss base, per-array addi):
-   res +0x00, key +0x20, del +0x40, ref +0x50. */
-static void* sRes[8];
-static void* sKey[8];
-static s16 sDel[8];
-static s16 sRef[8];
 extern "C" {
 void fn_800C7A98(void* name) {
     void* k = fn_800C3FD0(name);

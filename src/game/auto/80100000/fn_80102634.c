@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #if TARGET_PC
 FE10_PROTO void * fn_80007F10(void *);
 FE10_PROTO void fn_80083DC4(void *, int);
@@ -10,7 +11,6 @@ M2C_UNK fn_80083DC4();
 s32 fn_800F0994();
 M2C_UNK fn_80102928();
 #endif
-extern u8 lbl_80367D50[0x140];
 
 void fn_80102634(s8 *arg0) {
     s32 temp_r0;
@@ -18,7 +18,7 @@ void fn_80102634(s8 *arg0) {
     s8 *temp_r3_2;
     s8 *temp_r5;
 
-    temp_r3 = fn_800F0994(lbl_80367D50 + 0x11C, lbl_80367D50);
+    temp_r3 = fn_800F0994(STR_DEATH);
     temp_r5 = M2C_FIELD(arg0, s8 **, 0x30);
     if (temp_r3 == (s8) M2C_FIELD(temp_r5, u8 *, 0xC7)) {
         fn_80083DC4(arg0, 0);

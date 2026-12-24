@@ -22,7 +22,6 @@ void fn_80177284(void*, Ef2*);
 #endif
 void fn_800C0A88(void*);
 extern char lbl_80365B64[];
-extern C4 lbl_804CD4AC;
 static inline const char* Nm(Eg* e) {
     if (e->m34 == NULL) return NULL;
     switch (fn_800A6844(e->m38, -1)) {
@@ -39,7 +38,7 @@ void fn_800C0BD0(Eg* e, int a) {
     if (n != NULL) {
         e->m40 = fn_80179040(e->m34, n, 1, e);
         if (e->m40 != NULL) {
-            C4 c = lbl_804CD4AC;
+            C4 c = {0x40, 0x40, 0x80, 0x80};
             fn_80177FCC(e->m40, &c);
             fn_80178048(e->m40, 1);
             f32 t = fn_800A84A4(lbl_80365B64 + 0xBA);

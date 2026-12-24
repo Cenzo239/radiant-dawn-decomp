@@ -6,8 +6,6 @@ extern "C" {
 
 extern char lbl_803657E8[];
 extern u8 lbl_80382550[];
-extern const f32 lbl_804CD3B8;
-extern const f32 lbl_804CD400;
 
 void fn_80290DDC(char*, const char*, ...);
 int fn_8023F9F4(char*);
@@ -137,14 +135,14 @@ Vec fn_800B5C3C(Chr* c) {
     f32 z = fn_800A84A4(lbl_803657E8 + 0x1D7);
     ZERO_VEC(d);
     d.z = -z;
-    fn_80312654(m, 'y', lbl_804CD400 * fn_8001E064(c->m58));
+    fn_80312654(m, 'y', 0.017453292f * fn_8001E064(c->m58));
     fn_80312DB4(m, &d, &d);
     return d;
 }
 
 BOOL fn_800B5CDC(Chr* c) {
     Vec v = c->m44;
-    return v.y > lbl_804CD3B8;
+    return v.y > 0.0f;
 }
 
 static inline int HasTag(Chr* c, int t) {

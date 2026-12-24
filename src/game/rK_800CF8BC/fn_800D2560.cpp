@@ -7,8 +7,8 @@ extern char lbl_803E8E78[];
 extern u8 lbl_80383CF0[];
 extern u32 lbl_804CB700;
 extern u8 lbl_803664C4[];
-extern u8 lbl_80383D68[];
-extern u8 lbl_80383DD4[];
+extern void* lbl_80383D68[];
+extern void* lbl_80383DD4[];
 extern u8 lbl_80383E1C[];
 extern u8 lbl_80383EBC[];
 extern u8 lbl_80386B50[];
@@ -698,18 +698,10 @@ void fn_800D3B00(FadeProc* p) {
     }
 }
 
-void fn_800D3BCC(WinProc* w, int d) {
-    FadeProc* p = (FadeProc*)fn_80081050(lbl_80383D68, w);
-    p->win = w;
-    p->t = 0;
-    p->d = d;
-    p->from = 0;
-    p->to = 0xFF;
-    w->alpha = 0;
-}
+void fn_800D3BCC(WinProc* w, int d); /* at the end of this file */
 
 void fn_800D3C30(WinProc* w, int d) {
-    FadeProc* p = (FadeProc*)fn_80081050(lbl_80383D68, w);
+    FadeProc* p = (FadeProc*)fn_80081050((u8*)lbl_80383D68, w);
     p->win = w;
     p->t = 0;
     p->d = d;
@@ -718,7 +710,7 @@ void fn_800D3C30(WinProc* w, int d) {
 }
 
 void fn_800D3C90(WinProc* w, int d) {
-    FadeProc* p = (FadeProc*)fn_80081050(lbl_80383D68, w);
+    FadeProc* p = (FadeProc*)fn_80081050((u8*)lbl_80383D68, w);
     p->win = w;
     p->t = 0;
     p->d = d;
@@ -774,27 +766,7 @@ void fn_800D3E58(TweenProc* p) {
 
 void fn_800D3ECC(TweenProc* p) { fn_800D3D00(p->win, p->k, p->to); }
 
-void fn_800D3EE0(WinProc* w, int k, int type, f32 from, f32 to, f32 dur) {
-    if ((lbl_804CB700 & 3) != 0 || dur == 0.0f) {
-        fn_800D3D00(w, k, to);
-    } else if (from == to) {
-        fn_800D3D00(w, k, from);
-    } else {
-        TweenProc* q = (TweenProc*)fn_80081050(lbl_80383DD4, w);
-        q->win = q->parent;
-        q->k = k;
-        q->type = type;
-        if (123456792.0f == from) {
-            q->from = fn_800D3DA8(q->win, k);
-        } else {
-            q->from = from;
-        }
-        q->to = to;
-        q->dur = (int)dur;
-        q->t = 0.0f;
-        fn_800D3D00(w, k, from);
-    }
-}
+void fn_800D3EE0(WinProc* w, int k, int type, f32 from, f32 to, f32 dur); /* at the end of this file */
 
 void fn_800D40C8(WinProc* p) {
     p->cur += p->rate;
@@ -942,5 +914,54 @@ u8 fn_800D44EC() {
     lbl_804CB720 = 0;
     fn_80083E90(lbl_80383E1C, fn_800D44D4);
     return lbl_804CB720;
+}
+
+/* fn_800D3BCC and fn_800D3EE0 with the classes of the processes they start. The original TU defines both classes in
+ * .data between the jump tables of the functions around them, so the link unit of these functions defines them. They
+ * stand last because the units of fn_800D40C8 and later also take every declaration above their function from here. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* E_RectInstFader: update fn_800D3B00 */
+extern char lbl_803664A8[];
+void* lbl_80383D68[5] = {(void*)0x2003, lbl_803664A8, (void*)0x201A, (void*)fn_800D3B00, 0};
+#endif
+
+void fn_800D3BCC(WinProc* w, int d) {
+    FadeProc* p = (FadeProc*)fn_80081050((u8*)lbl_80383D68, w);
+    p->win = w;
+    p->t = 0;
+    p->d = d;
+    p->from = 0;
+    p->to = 0xFF;
+    w->alpha = 0;
+}
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* E_RectCurve: end fn_800D3ECC, update fn_800D3E58 */
+extern char lbl_803664B8[];
+void* lbl_80383DD4[7] = {
+    (void*)0x2003, lbl_803664B8, (void*)0x2004, (void*)fn_800D3ECC, (void*)0x201A, (void*)fn_800D3E58, 0,
+};
+#endif
+
+void fn_800D3EE0(WinProc* w, int k, int type, f32 from, f32 to, f32 dur) {
+    if ((lbl_804CB700 & 3) != 0 || dur == 0.0f) {
+        fn_800D3D00(w, k, to);
+    } else if (from == to) {
+        fn_800D3D00(w, k, from);
+    } else {
+        TweenProc* q = (TweenProc*)fn_80081050((u8*)lbl_80383DD4, w);
+        q->win = q->parent;
+        q->k = k;
+        q->type = type;
+        if (123456792.0f == from) {
+            q->from = fn_800D3DA8(q->win, k);
+        } else {
+            q->from = from;
+        }
+        q->to = to;
+        q->dur = (int)dur;
+        q->t = 0.0f;
+        fn_800D3D00(w, k, from);
+    }
 }
 }

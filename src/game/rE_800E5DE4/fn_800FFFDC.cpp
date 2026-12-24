@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 /* Map-unit movement process (guessed): walks a MapUnit along a path string of
@@ -81,13 +82,11 @@ typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u
 extern "C" {
 typedef struct MapData { u8 pad[0xD]; u8 g0[0x2000]; u8 g1[0x1000]; } MapData;
 extern MapData lbl_803EC898;
-extern const f32 lbl_804CDB4C;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_80385090[];
 extern u8 lbl_803850B0[];
 extern u8 lbl_803851F0[];
 extern u8 lbl_803855CC[];
-extern u8 lbl_80367D50[];
 extern u8* lbl_804CB810;
 extern u8 lbl_804CB830;
 extern Pad* lbl_804CB5B8;
@@ -199,41 +198,12 @@ extern s32 fn_80254F28(void*, Vec, f32, f32);
 extern Ev* fn_8024F50C(s8);
 extern double fn_80295CF0(double);
 
-#pragma pool_strings on
-void pool_7d50() {
-    const char* volatile s;
-    s = "\x95""\xe0""\x82""\xab"""; /* 0x0 */
-    s = "\x88""\xda""\x93""\xae"""; /* 0x5 */
-    s = ""; /* 0xa */
-    s = "\x93""o\x82""\xe8"""; /* 0xb */
-    s = "\x8d""~\x82""\xe8"""; /* 0x10 */
-    s = "\x83""_\x83""\x81""\x81""[\x83""W"; /* 0x15 */
-    s = "EID_SMITE"; /* 0x1e */
-    s = "EID_TACKLE"; /* 0x28 */
-    s = "\x91""\xcc""\x93""\x96""\x82""\xbd""\x82""\xe8"""; /* 0x33 */
-    s = "SFX_BMP_DAMAGE_TACKLE1"; /* 0x3c */
-    s = "EID_QUICK_REWARP_F1"; /* 0x53 */
-    s = "EID_QUICK_REWARP_T1"; /* 0x67 */
-    s = "EID_QUICK_REWARP_W1"; /* 0x7b */
-    s = "EID_QUICK_REWARP1"; /* 0x8f */
-    s = "EID_RESCUE1"; /* 0xa1 */
-    s = "EID_QUICK_REWARP_F2"; /* 0xad */
-    s = "EID_QUICK_REWARP_T2"; /* 0xc1 */
-    s = "EID_QUICK_REWARP_W2"; /* 0xd5 */
-    s = "EID_QUICK_REWARP2"; /* 0xe9 */
-    s = "EID_RESCUE2"; /* 0xfb */
-    s = "\x95""\xcf""\x90""g"; /* 0x107 */
-    s = "EID_INCARNATION"; /* 0x10c */
-    s = "\x8e""\x80""\x96""S"; /* 0x11c */
-    s = "SFX_BMP_FADE_DIE_AWAY1"; /* 0x121 */
-    s = "\x91""\xd2""\x8b""@"; /* 0x138 */
-}
 
 static inline BOOL CanFoot(Mv* p) {
     CD1* d = fn_800F47F4(p->unit);
     if (d == 0) return 0;
     if ((d->v10->b10 & 8) == 0) return 0;
-    return fn_800F0994("\x88""\xda""\x93""\xae""") == p->f3A;
+    return fn_800F0994(STR_MOVE) == p->f3A;
 }
 static inline void MkVec(Vec* o, f32 x, f32 y, f32 z) {
     o->x = x;
@@ -311,9 +281,9 @@ switch (c) { case 4: dy = 1; break; case 8: dy = -1; break; default: dy = 0; bre
             if (fn_801181E8(&lbl_803EC898, (s8)(x + dx), (s8)(y + dy))->v8->b7 & 8) {
                 f32 z = fn_80113F00(&lbl_803EC898, (f32)x, (f32)y);
                 if (fn_80113F00(&lbl_803EC898, (f32)(x + dx * 2), (f32)(y + dy * 2)) < z) {
-                    p->f3C = fn_800F0994("\x93""o\x82""\xe8""");
+                    p->f3C = fn_800F0994(STR_CLIMB_UP);
                 } else {
-                    p->f3D = fn_800F0994("\x8d""~\x82""\xe8""");
+                    p->f3D = fn_800F0994(STR_CLIMB_DOWN);
                 }
             }
             x += dx;

@@ -13,8 +13,12 @@ typedef struct Popup {
     s32 n;        /* 0x58 */
 } Popup;
 
+/* The file's own colour type: a colour passed by value to an inline keeps its temporary copy, as in the
+   original, only when the struct is defined in C++ code. In the merged unit types.h is read as C, and with
+   its GXColor two of the copies disappear. */
+typedef struct Color { u8 r, g, b, a; } Color;
+
 extern "C" {
-extern const f32 lbl_804CD9B8;
 #if TARGET_PC
 extern FE10_PROTO void fn_80011B90(p32arg, Vec*, Vec*);
 #else
@@ -30,15 +34,15 @@ extern void fn_8007E374(void*, int, int);
 #endif
 extern void fn_8007E7DC(u8);
 extern void fn_8007E7F4(void);
-extern void fn_80176B54(int, int, int, GXColor*, int, int, int, int, int, int);
+extern void fn_80176B54(int, int, int, void*, int, int, int, int, int, int);
 
-static const GXColor kc0 = {0xFF, 0xA0, 0xA0, 0xFF};
-static const GXColor kc1 = {0xA0, 0xFF, 0xA0, 0xFF};
-static const GXColor kc2 = {0xFF, 0xFF, 0xFF, 0xFF};
+static const Color kc0 = {0xFF, 0xA0, 0xA0, 0xFF};
+static const Color kc1 = {0xA0, 0xFF, 0xA0, 0xFF};
+static const Color kc2 = {0xFF, 0xFF, 0xFF, 0xFF};
 
-static inline void Set(GXColor& o, GXColor v) { o = v; }
-static inline void Set2(GXColor& o, GXColor v) { Set(o, v); }
-static inline void Body(Popup* p, int n, const Vec& v, GXColor c) {
+static inline void Set(Color& o, Color v) { o = v; }
+static inline void Set2(Color& o, Color v) { Set(o, v); }
+static inline void Body(Popup* p, int n, const Vec& v, Color c) {
     if (n < 0) {
         n -= n * 2;
         Set(c, kc0);
@@ -46,7 +50,7 @@ static inline void Body(Popup* p, int n, const Vec& v, GXColor c) {
         Set2(c, kc1);
     }
     fn_8007E154();
-    fn_8007E4E4(v.x, v.y + p->f48, (f32)p->y, lbl_804CD9B8);
+    fn_8007E4E4(v.x, v.y + p->f48, (f32)p->y, 1.0f);
     fn_8007E374(p->font, 0x1B, 0x11);
     fn_8007E7DC(p->alpha);
     fn_8007E164();

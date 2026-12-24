@@ -2,8 +2,6 @@
 
 // Font: draw glyph idx from a sheet as one quad.
 extern "C" {
-extern const f32 lbl_804CD630;
-extern const f64 lbl_804CD620, lbl_804CD628;
 double fn_80295AA4(double, double);
 void fn_80304314(int, int, int);
 struct Font {
@@ -11,8 +9,8 @@ struct Font {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual int v11(); virtual void v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16();
 };
 static inline f32 Round(f32 v) {
-    f32 d = fn_80295AA4(lbl_804CD620, lbl_804CD628);
-    return (f32)(int)(d * (v + lbl_804CD630 / d)) / d;
+    f32 d = fn_80295AA4(10.0, 0.0);
+    return (f32)(int)(d * (v + 0.5f / d)) / d;
 }
 static inline void pos3(f32 x, f32 y, f32 z) { *(volatile f32*)0xCC008000 = x; *(volatile f32*)0xCC008000 = y; *(volatile f32*)0xCC008000 = z; }
 static inline void col4(u8 r, u8 g, u8 b, u8 a) { *(volatile u8*)0xCC008000 = r; *(volatile u8*)0xCC008000 = g; *(volatile u8*)0xCC008000 = b; *(volatile u8*)0xCC008000 = a; }

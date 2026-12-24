@@ -29,7 +29,6 @@ void fn_800C9EC0() {
 }
 }
 extern "C" {
-extern const f32 lbl_804CD5A0, lbl_804CD5D8, lbl_804CD5FC;
 void fn_800068A0(void*, const char*);
 void fn_80006A2C(void*);
 struct Hold { void* p; void Set(const char* n) { fn_800068A0(this, n); } void Free() { fn_80006A2C(this); } };
@@ -93,10 +92,10 @@ void fn_800C92CC(S92* p) {
     if (p->m48 == 0) p->m48 = fn_80079958(sz, 0x40);
     DCInvalidateRange(p->m48, sz);
     fn_80305A40(p->m4c, p->m48, 0x260, 0x1C0, 4, 0, 0, 0);
-    fn_80305C94(lbl_804CD5A0, lbl_804CD5A0, lbl_804CD5A0, p->m4c, 0, 0, 0, 0, 0);
+    fn_80305C94(0.0f, 0.0f, 0.0f, p->m4c, 0, 0, 0, 0, 0);
     *(S92**)((u8*)fn_80081050(lbl_803829A0, 6) + 0x54) = p;
-    p->m38 = lbl_804CD5D8;
-    p->m3c = lbl_804CD5FC;
+    p->m38 = 255.0f;
+    p->m3c = 127.0f;
     p->m34 = 0;
     p->m30 = 0;
 }

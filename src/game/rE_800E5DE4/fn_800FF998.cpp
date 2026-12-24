@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 /* Map-unit movement process (guessed): walks a MapUnit along a path string of
@@ -81,13 +82,11 @@ typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u
 extern "C" {
 typedef struct MapData { u8 pad[0xD]; u8 g0[0x2000]; u8 g1[0x1000]; } MapData;
 extern MapData lbl_803EC898;
-extern const f32 lbl_804CDB4C;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_80385090[];
 extern u8 lbl_803850B0[];
 extern u8 lbl_803851F0[];
 extern u8 lbl_803855CC[];
-extern u8 lbl_80367D50[];
 extern u8* lbl_804CB810;
 extern u8 lbl_804CB830;
 extern Pad* lbl_804CB5B8;
@@ -203,7 +202,7 @@ static inline BOOL CanFoot(Mv* p) {
     CD1* d = fn_800F47F4(p->unit);
     if (d == 0) return 0;
     if ((d->v10->b10 & 8) == 0) return 0;
-    return fn_800F0994((char*)lbl_80367D50 + 5) == p->f3A;
+    return fn_800F0994(STR_MOVE) == p->f3A;
 }
 static inline void MkVec(Vec* o, f32 x, f32 y, f32 z) {
     o->x = x;
@@ -269,10 +268,8 @@ static inline void Tail(Mv* p) {
         int dx, dy;
         u8* q;
         int x, y;
-        char* b;
         y = (s8)p->b43;
         x = (s8)p->b42;
-        b = (char*)lbl_80367D50;
         q = p->path;
         for (; *q != 0x40; q++) {
             int c = *q;
@@ -281,9 +278,9 @@ static inline void Tail(Mv* p) {
             if (fn_801181E8(&lbl_803EC898, (s8)(x + dx), (s8)(y + dy))->v8->b7 & 8) {
                 f32 z = fn_80113F00(&lbl_803EC898, (f32)x, (f32)y);
                 if (fn_80113F00(&lbl_803EC898, (f32)(x + dx * 2), (f32)(y + dy * 2)) < z) {
-                    p->f3C = fn_800F0994(b + 0xB);
+                    p->f3C = fn_800F0994(STR_CLIMB_UP);
                 } else {
-                    p->f3D = fn_800F0994(b + 0x10);
+                    p->f3D = fn_800F0994(STR_CLIMB_DOWN);
                 }
             }
             x += dx;
@@ -296,17 +293,14 @@ static inline void Tail(Mv* p) {
 
 static inline void SetV(f32* o, s8 x, s8 y, f32 k){ o[0]=(f32)x; o[1]=(f32)y; o[2]=k; }
 void fn_800FF998(Mv* p, MapUnit* u, int fl) {
-    {
-        char* s = (char*)lbl_80367D50;
-        p->unit = u;
-        p->h52 = fl;
-        p->h3E = -1;
-        p->h40 = -1;
-        p->f3B = -1;
-        p->f3A = -1;
-        p->f3C = fn_800F0994(s + 5);
-        p->f3D = fn_800F0994(s + 5);
-    }
+    p->unit = u;
+    p->h52 = fl;
+    p->h3E = -1;
+    p->h40 = -1;
+    p->f3B = -1;
+    p->f3A = -1;
+    p->f3C = fn_800F0994(STR_MOVE);
+    p->f3D = fn_800F0994(STR_MOVE);
     if (fl & 0x80) {
         p->f3A = fn_800D858C();
         p->f3B = fn_800D907C();
@@ -314,7 +308,7 @@ void fn_800FF998(Mv* p, MapUnit* u, int fl) {
         p->h40 = fn_800D878C();
     }
     if (p->f3A < 0 || !fn_800F4628(u, p->f3A)) {
-        p->f3A = fn_800F0994((char*)lbl_80367D50 + 5);
+        p->f3A = fn_800F0994(STR_MOVE);
     }
     if (p->f3B < 0 || !fn_800F4628(u, p->f3B)) {
         p->f3B = fn_800F760C(u);
@@ -326,15 +320,12 @@ void fn_800FF998(Mv* p, MapUnit* u, int fl) {
             p->h3E = (s16)t * 100 / u->unkC6;
         }
     }
-    {
-        char* s = (char*)lbl_80367D50;
-        p->path = fn_80078D9C(-0x100, s + 0xA, 0);
-        p->b55 = 0;
-        p->b56 = 0x40;
-        *(s8*)&p->b57 = -1;
-        p->v58 = 0;
-        p->v90 = fn_80078D9C(-0xC00, s + 0xA, 0);
-    }
+    p->path = fn_80078D9C(-0x100, "", 0);
+    p->b55 = 0;
+    p->b56 = 0x40;
+    *(s8*)&p->b57 = -1;
+    p->v58 = 0;
+    p->v90 = fn_80078D9C(-0xC00, "", 0);
     if (fl & 0x10) {
         fn_800F3F08(u, 0);
         u->flags2 |= 0x2000000000ULL;

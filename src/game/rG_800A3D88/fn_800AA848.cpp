@@ -5,7 +5,6 @@ extern "C" {
 extern u8 lbl_804CB834;
 extern const f32 lbl_804CD330;
 extern const f32 lbl_804CD348;
-extern const f32 lbl_804CD350;
 extern u8 lbl_803821F8[];
 extern u8 lbl_803C8E80[];
 
@@ -270,7 +269,7 @@ void fn_800AAD38(FadeP* p) {
 
 void fn_800AAD44(FadeP* p) {
     p->i = 0;
-    fn_80006D00(p, lbl_804CD350);
+    fn_80006D00(p, 1.0f);
 }
 
 void fn_800AAD54(FadeP* p) {

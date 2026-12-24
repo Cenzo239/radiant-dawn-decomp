@@ -110,31 +110,6 @@ void fn_800F001C(void) {
     fn_8023F1A0(lbl_80367458, 0);
 }
 
-/* Weapon-type index -> short type code string ("sw", "sp", ...). */
-char* fn_800F08DC(u32 type) {
-    switch (type) {
-    case 1:
-        return (char*)lbl_803674B4 + 0x4CB;
-    case 2:
-        return (char*)lbl_803674B4 + 0x4CE;
-    case 3:
-        return (char*)lbl_803674B4 + 0x4D1;
-    case 4:
-        return (char*)lbl_803674B4 + 0x4D4;
-    case 5:
-        return (char*)lbl_803674B4 + 0x4D7;
-    case 6:
-        return (char*)lbl_803674B4 + 0x4DA;
-    case 7:
-        return (char*)lbl_803674B4 + 0x4DD;
-    case 8:
-        return (char*)lbl_803674B4 + 0x4E0;
-    case 0:
-        return (char*)lbl_803674B4 + 0x4E3;
-    }
-    return NULL;
-}
-
 /* Looks a name up in the (data-file) name table; returns index or -1. */
 int fn_800F0994(char* name) {
     u16 n;
@@ -252,7 +227,8 @@ EvCmd* fn_800F1820(FxSpec* s, void* parent) {
     }
     e = s->slot;
     for (i = 0; i < 4; i++, e++) {
-        name = fn_800F173C(e->id);
+        /* (cast: next to its definition in fn_800F080C.c, fn_800F173C returns a u32) */
+        name = (char*)fn_800F173C(e->id);
         if (name) {
             c = fn_800E3810(name, parent);
             if (c) {

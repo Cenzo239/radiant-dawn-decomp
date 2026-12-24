@@ -205,6 +205,19 @@ extern "C" void fn_800CE6C8(Spr* p, f32 x, f32 y, int col, int frame) {
     }
 }
 
+#if !TARGET_PC
+/* .sdata2 order: 18.331657f and 24.0f (lbl_804CD710, lbl_804CD714) come right before the 1.0f of
+   fn_800CE8D0 (lbl_804CD718), although their first loads are in fn_800CF8CC, far behind it (a
+   function here that the link dropped must have made them, e.g. one that inlined that cell
+   width). This dead helper (force_active off, dead-stripped; declared, so the TU generator
+   keeps it) makes them here. */
+extern "C" void fe10_sdata2_order_800CE8D0(void);
+#pragma push
+#pragma force_active off
+extern "C" void fe10_sdata2_order_800CE8D0(void) { volatile float f; f = 18.331657f; f = 24.0f; }
+#pragma pop
+#endif
+
 extern "C" void fn_800CE8D0(Spr* p, f32 x, f32 y, f32 z, int a, int t, int frame) {
     if (frame != 0) {
         fn_8007E154();

@@ -4,7 +4,18 @@
 extern "C" {
 struct EData { u8 p[8]; const char* m8; u8 pc[0x21 - 0xC]; u8 m21; };
 struct EffL { u8 p[0x30]; void* m30; void* m34; EData* m38; u8 p3c[0x46 - 0x3C]; u16 m46; };
-extern u8 lbl_803825A8[];
+extern const char lbl_80365B48[]; /* "E_BWeaponActor" */
+extern void* lbl_803825A8[9];
+void fn_800BEEF4(EffL*);
+void fn_800BF0B4(EffL*);
+void fn_800BEF58(EffL*);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* script of the attached-effect process: name, init, end and per-frame functions */
+void* lbl_803825A8[9] = {
+    (void*)0x2003, (void*)lbl_80365B48, (void*)0x200F, (void*)fn_800BEEF4, (void*)0x2004, (void*)fn_800BF0B4,
+    (void*)0x201A, (void*)fn_800BEF58, 0,
+};
+#endif
 extern char lbl_80365B64[];
 #define S(a) (lbl_80365B64 + ((a) - 0x80365B64))
 void fn_800829CC(void*, void*);

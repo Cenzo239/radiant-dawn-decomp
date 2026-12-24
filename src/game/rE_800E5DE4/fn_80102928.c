@@ -2,6 +2,8 @@
  * says int): with u16 the ori r26,r26,0x20 schedules before mr r24,r3. Callers pass small flag constants, so the
  * port should probably declare it u16 (or check the callers' clrlwi). */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapanim.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 /* Plays an animation on a map unit: fn_80102928(unit, anim, blend, flags, parent). */
@@ -19,8 +21,6 @@ typedef struct CF { u8 pad[0x10]; u8 b10; u8 pad11[5]; u8 b16; } CF;
 typedef struct CD { u8 pad[0x10]; CF* v10; } CD;
 typedef struct AE { u8 pad[8]; u8 b8; } AE;
 
-extern u8 lbl_80385050[];
-extern u8 lbl_80385070[];
 extern void fn_80104A70(void* a, void* b);
 extern void fn_80104AA4(void* a, void* b);
 extern void* fn_800893E4(void*, void*, Probe*);
@@ -46,7 +46,7 @@ extern void fn_800FB288(MapUnit*, int);
 extern void fn_800F3F14(MapUnit*, f32);
 extern void fn_800FAF78(MapUnit*);
 
-static inline void StopCls(u8* cls, MapUnit* u) {
+static inline void StopCls(void* cls, MapUnit* u) {
     Probe s;
     s.a = u;
     fn_800893E4(cls, fn_80104A70, &s);
@@ -62,7 +62,7 @@ static inline void Cancel(MapUnit* u) {
     }
 }
 
-void* fn_80102928(MapUnit* u, int a, int n, u16 fl, void* parent) {
+void* fn_80102928(struct MapUnit* const u, int a, int n, u16 fl, void* parent) {
     CD* d;
     AE* e;
     u8* m;

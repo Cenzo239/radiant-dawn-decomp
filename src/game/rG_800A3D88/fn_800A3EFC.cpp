@@ -3,12 +3,6 @@
 extern "C" {
 
 extern u8 lbl_804CB630;
-extern const f32 lbl_804CD264;
-extern const f32 lbl_804CD270;
-extern const f32 lbl_804CD284;
-extern const f32 lbl_804CD288;
-extern const f32 lbl_804CD28C;
-extern const f32 lbl_804CD298;
 extern u8 lbl_80381E58[];
 extern u8 lbl_80381E80[];
 extern u8 lbl_80382100[];
@@ -76,7 +70,7 @@ struct Arg3A {
 s32 fn_800A3EFC(void* self, Holder* h, Arg3A* a) {
     lbl_804CB630 = a->b;
     if (h->obj->getModel()) {
-        fn_80253EE4(h->obj->getModel(), lbl_804CD264);
+        fn_80253EE4(h->obj->getModel(), 0.0f);
     }
     return 5;
 }
@@ -136,8 +130,8 @@ void fn_800A4298(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)fn_80081050(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD284;
-        p->d = lbl_804CD284;
+        p->c = 3.0f;
+        p->d = 3.0f;
     }
 }
 
@@ -147,8 +141,8 @@ void fn_800A4318(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)fn_80081050(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD288;
-        p->d = lbl_804CD264;
+        p->c = -1.0f;
+        p->d = 0.0f;
     }
 }
 
@@ -158,8 +152,8 @@ void fn_800A439C(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)fn_80081050(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD284;
-        p->d = lbl_804CD28C;
+        p->c = 3.0f;
+        p->d = -3.0f;
     }
 }
 

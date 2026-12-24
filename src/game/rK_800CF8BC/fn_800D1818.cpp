@@ -68,8 +68,6 @@ struct ChapProc {
     u8 b85;
 };
 
-static const Color k1 = {0, 0, 0, 0xFF};
-static const Color k2 = {0, 0, 0, 0xFF};
 extern "C" {
 int fn_801D09F0();
 void* fn_802356AC();
@@ -174,31 +172,6 @@ static inline BOOL IsEnd(MovProc* p) {
     return r;
 }
 
-static inline void BarTop() {
-    fn_800800D4(1);
-    {
-        int h = 0x34;
-        fn_80080388(0.0f, 0.0f, 608.0f, h);
-    }
-    fn_80080508(k1);
-    fn_80080308();
-}
-
-static inline void BarBottom() {
-    fn_800800D4(1);
-    {
-        int y = 0x18C;
-        fn_80080388(0.0f, y, 608.0f, 448.0f);
-    }
-    fn_80080508(k2);
-    fn_80080308();
-}
-
-static inline void Bars() {
-    BarTop();
-    BarBottom();
-}
-
 void fn_800D194C(MovProc* p);
 
 void fn_800D1B4C(MovProc* p, Color c, int a, int b, f32 f) {
@@ -229,6 +202,13 @@ void fn_800D1CA4(MovProc* p) {
         p->o30 = 0;
     }
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Name of the movie process, for its class lbl_80383CC0 in .data (end fn_800D1CA4, start
+ * fn_800D1818, update fn_800D194C). The original TU defines both here: the string sits in
+ * .sdata2 between fn_800D194C's literals and fn_800D2294's. */
+extern const char lbl_804CD798[] = "E_THPP";
+#endif
 
 static inline s8 Lang() {
     return fn_8024BC94()[0x1BC8];

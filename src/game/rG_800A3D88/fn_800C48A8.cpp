@@ -3,7 +3,6 @@ extern "C" {
 struct Rec { int x, y, w, h; u32 color; u8 mtx[0x30]; void* res; int idx; int prio; u8 flag; u8 p51[3]; };
 extern Rec lbl_803E5130[];
 extern int lbl_804CB6C8;
-extern const f32 lbl_804CD560, lbl_804CD568;
 struct FD { void* res; u8 p4[0x1E]; s16 m22; };
 struct FX { u8 p[0x30]; void* m30; FD* m34; u8 p38[0x10]; u32 m48; };
 struct FR { u8 p[0x2C]; s16 m2c; };
@@ -55,7 +54,7 @@ void fn_800C48A8(int x, int y, int col, FX* f, int prio) {
     fn_8007E164();
     if (prio == 0) {
         fn_800800D4(1);
-        fn_80080430(x, y, lbl_804CD560, lbl_804CD560, lbl_804CD568, lbl_804CD568);
+        fn_80080430(x, y, 0.0f, 0.0f, 64.0f, 64.0f);
         fn_80080578(0);
         if ((f->m48 & 1) == 1) fn_80080494();
         fn_80080308();
@@ -83,7 +82,7 @@ void fn_800C4AAC(void* tex, const char* name, int x, int y, int col, int prio) {
     fn_8007E164();
     if (prio == 0) {
         fn_800800D4(1);
-        fn_80080430(x, y, lbl_804CD560, lbl_804CD560, lbl_804CD568, lbl_804CD568);
+        fn_80080430(x, y, 0.0f, 0.0f, 64.0f, 64.0f);
         fn_80080578(0);
         fn_80080308();
     } else {
@@ -109,7 +108,7 @@ void fn_800C4C3C(void* tex, const char* name, int x, int y, int w, int h, int co
     if (prio == 0) {
         fn_800800D4(1);
         fn_80080388(x, y, w, h);
-        fn_800803C8(lbl_804CD560, lbl_804CD560, lbl_804CD568, lbl_804CD568);
+        fn_800803C8(0.0f, 0.0f, 64.0f, 64.0f);
         fn_80080578(0);
         fn_80080308();
     } else {

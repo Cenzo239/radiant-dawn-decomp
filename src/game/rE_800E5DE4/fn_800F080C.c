@@ -6,11 +6,17 @@ typedef struct IdEnt { u32 id; u32 v; } IdEnt;
 typedef struct IdTbl { s32 n; IdEnt e[1]; } IdTbl;
 typedef struct Grp { u8 pad[3]; u8 n; u16 ids[1]; } Grp;
 
+/* Declared as in evproc.h (one link unit reads both); evproc.h itself cannot be included here: it gives
+   fn_800F173C the types its caller in fn_800EF6F0.c sees. */
 extern u8 lbl_803674B4[];
-extern void* lbl_804CB7C4;
-extern u32 fn_80109A2C(void**);
+extern u8* lbl_804CB7C4;
+extern int fn_80109A2C(u8**);
 extern int fn_80291188(char*, char*);
-extern IdTbl* fn_80076F54(char*);
+#if TARGET_PC
+FE10_PROTO extern void* fn_80076F54(void*);
+#else
+extern void fn_80076F54(void*);
+#endif
 extern IdTbl* fn_80077064(char*);
 extern void* fn_80007F10(void*);
 extern int fn_80009E20(void*, Grp**);
@@ -18,10 +24,8 @@ extern u32 fn_800F173C(u32);
 #if TARGET_PC
 extern FE10_PROTO void fn_800E24F8(char *);
 #else
-extern void fn_800E24F8(u32);
+extern void fn_800E24F8(char*);
 #endif
-extern int fn_80008C98(void*, int);
-extern int fn_80008CF0(void*, int);
 extern void fn_8017EA78(int, int, int, int, int, void*);
 
 static inline int Spec(char* s) {
@@ -32,16 +36,41 @@ static inline int Spec(char* s) {
     return -r;
 }
 int fn_800F080C(char* s) {
-    void* b = lbl_804CB7C4;
+    u8* b = lbl_804CB7C4;
     int n = (u16)fn_80109A2C(&b);
     Pair* t;
     int i;
     fn_80109A2C(&b);
-    t = b;
+    t = (Pair*)b;
     for (i = 0; i < n; i++, t++) {
         if (fn_80291188(t->name, s) == 0) return i;
     }
     return Spec(s);
+}
+
+/* Weapon-type index -> short type code string ("sw", "sp", ...). */
+char* fn_800F08DC(u32 type) {
+    switch (type) {
+    case 1:
+        return (char*)lbl_803674B4 + 0x4CB;
+    case 2:
+        return (char*)lbl_803674B4 + 0x4CE;
+    case 3:
+        return (char*)lbl_803674B4 + 0x4D1;
+    case 4:
+        return (char*)lbl_803674B4 + 0x4D4;
+    case 5:
+        return (char*)lbl_803674B4 + 0x4D7;
+    case 6:
+        return (char*)lbl_803674B4 + 0x4DA;
+    case 7:
+        return (char*)lbl_803674B4 + 0x4DD;
+    case 8:
+        return (char*)lbl_803674B4 + 0x4E0;
+    case 0:
+        return (char*)lbl_803674B4 + 0x4E3;
+    }
+    return NULL;
 }
 
 u32 fn_800F14B4(u32 id) {
@@ -50,7 +79,7 @@ u32 fn_800F14B4(u32 id) {
     if (id == 0xFFFF) return 0;
     if (id < 1000) return 0;
     r = 0;
-    t = fn_80076F54((char*)lbl_803674B4 + 0x580);
+    t = ((IdTbl* (*)(void*))fn_80076F54)((char*)lbl_803674B4 + 0x580);
     if (t == 0) return 0;
     {
         int n = t->n;
@@ -152,7 +181,7 @@ int fn_800F18BC(void* m) {
     }
     r = out;
     for (j2 = 0; j2 < cnt; r++, j2++) {
-        fn_800E24F8(*r);
+        fn_800E24F8((char*)*r);
     }
     return cnt;
 }

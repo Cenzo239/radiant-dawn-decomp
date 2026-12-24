@@ -7,6 +7,7 @@
 /* fn_8010403C: start of a one-direction unit push (when not already set up): goal = position + dist along the
    direction bits (1 left, 2 right, 4 down, 8 up), step count from the speed and dist, walk animation. */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 typedef struct Mv3 {
     u8 pad0[0x30];
@@ -23,7 +24,6 @@ typedef struct Mv3 {
     u8 ready;       /* 0x6B */
 } Mv3;
 extern "C" {
-extern u8 lbl_80367D50[];
 extern int fn_800F0994(char*);
 extern void fn_80102928(MapUnit*, int, int, int, int);
 static inline void PA(MapUnit* u, char* name) {
@@ -58,7 +58,7 @@ void fn_8010403C(Mv3* p) {
         n *= p->dist;
         if (n < 4) n = 4;
         p->n = n + 1;
-        PA(p->unit, (char*)lbl_80367D50 + 5);
+        PA(p->unit, STR_MOVE);
     }
 }
 }

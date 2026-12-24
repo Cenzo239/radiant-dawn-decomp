@@ -120,8 +120,6 @@ struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
 struct BfA { u32 a:9; u32 x:2; u32 r:21; };
 struct BfB { u32 a:23; u32 y:1; u32 r:8; };
-extern const f32 lbl_804CD3B8;
-#define K0 lbl_804CD3B8
 struct Arc { u8 p[4]; f32 m4, m8, mC, m10, m14; };
 struct Nm { u8 p[4]; const char* m4; u16 m8; u8 mA; };
 struct DataZ { u8 p[4]; const char* m4; };
@@ -162,6 +160,9 @@ static inline int Node(ChrB* c, const char* const& n) {
     else { int t = fn_80007630(c->mdl, n); k = t; }
     return k;
 }
+/* The y and z offsets of the position update are zero, and the original really adds them: a literal in the sum
+   would be folded away, the result of an inline function is not. */
+static inline f32 NoOffset() { return 0.0f; }
 #define CB ((ChrE*)c)
 int fn_800B1B48(ChrB* c, int id, int fr, int mode, int k) {
     char buf[0x44];
@@ -310,7 +311,7 @@ int s;
             r4.w.a = 0; r4.w.b = 0; r4.w.c = 0;
             fn_800B4000(c, Node(c, STR(0x26)), &r4.v, -1, 0);
 t4.w = r4.w; pos.w = *(W3*)&c->m44; vB = t4.v;
-f32 d = vA.x - vB.x; f32 z = pos.v.z + K0; f32 y = pos.v.y + K0; c->m44.x = pos.v.x + d; c->m44.y = y; c->m44.z = z;
+f32 d = vA.x - vB.x; f32 z = pos.v.z + NoOffset(); f32 y = pos.v.y + NoOffset(); c->m44.x = pos.v.x + d; c->m44.y = y; c->m44.z = z;
             fn_800B33F4(c, 1);
         }
     }

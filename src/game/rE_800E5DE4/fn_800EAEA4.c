@@ -1,12 +1,5 @@
-#include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/evproc.h"
 #pragma auto_inline off
-
-typedef struct EvX {
-    EvProc b;
-    f32 f84;   /* 0x84 */
-    s16 h88;   /* 0x88 */
-    s16 h8A;   /* 0x8A */
-} EvX;
 
 typedef struct Seq2 {
     u8 pad[0xB];
@@ -23,47 +16,6 @@ typedef struct BP2 {
     u8 b44;    /* 0x44 */
 } BP2;
 
-typedef struct Gauge {
-    u8 pad[0x3C];
-    void* tex; /* 0x3C */
-    u8 pad40[7];
-    u8 b47;    /* 0x47 */
-} Gauge;
-
-extern u8 lbl_8036707C[];
-extern u8 lbl_803672A0[];
-extern s32 lbl_803E7320[];
-extern const f32 lbl_804CD9B8;
-extern const f32 lbl_804CD9C0;
-extern f32 fn_80176A4C(f32, f32, f32, f32);
-extern void fn_801CAD54(void*, void*, int, f32);
-#if TARGET_PC
-extern FE10_PROTO void fn_801030B8(void*, int, int, int, int, void *);
-#else
-extern void fn_801030B8(void*, int, int, int, int, int);
-#endif
-extern void* fn_800E3A10(char*, void*);
-extern void* fn_800E3810(char*, void*);
-extern void fn_800E48AC(void*, f32, f32, f32);
-extern void* fn_800CFD18(void*, int);
-extern void* fn_800CFB0C(void*);
-#if TARGET_PC
-extern FE10_PROTO void fn_80102C6C(void*, char*, int, int, int);
-extern FE10_PROTO void fn_80102CD8(void*, void *, void *, void *);
-extern FE10_PROTO void fn_80103234(void*, int, int, void *);
-#else
-extern void fn_80102C6C(void*, char*, int, int, void*);
-extern void fn_80102CD8(void*, int, int, int);
-extern void fn_80103234(void*, int, int, int);
-#endif
-extern void fn_800E5878(void*, void*);
-extern void fn_80083B78(void*);
-extern Handle* fn_801D0784(void*, int);
-#if TARGET_PC
-extern FE10_PROTO void fn_8010301C(void*, void*, int, int, void *);
-#else
-extern void fn_8010301C(void*, void*, int, int, void*);
-#endif
 extern int fn_801CFE78(Seq2*, int);
 extern void fn_800EB4AC(BP2*, int);
 extern int fn_801D0214(Seq2*, int);
@@ -72,20 +24,6 @@ extern int fn_801D012C(Seq2*, int);
 extern void* fn_801D009C(Seq2*, int);
 extern int fn_8013B9B0(void);
 extern void fn_801CE2F4(void*, int, int);
-extern void fn_8007E154(void);
-extern void fn_8007E164(void);
-extern void fn_8007E4E4(f32, f32, f32, f32);
-#if TARGET_PC
-extern FE10_PROTO void fn_8007E374(void*, void *, int);
-#else
-extern void fn_8007E374(void*, int, int);
-#endif
-extern void fn_8007E7DC(u8);
-extern void fn_8007E7F4(void);
-extern void fn_800800D4(int);
-extern void fn_80080430(f32, f32, f32, f32, f32, f32);
-extern void fn_80080578(int);
-extern void fn_80080308(void);
 
 void fn_800EAEA4(EvProc* p) {
     p->unk70 = fn_80176A4C((f32)p->unk7C, (f32)p->unk7D, (f32)p->unk7E, (f32)p->unk7F);
@@ -93,8 +31,6 @@ void fn_800EAEA4(EvProc* p) {
     fn_801030B8(p->actor1, p->unk7C, p->unk7D, 0x18, 0, 0);
 }
 
-
-#pragma use_lmw_stmw on
 #pragma use_lmw_stmw off
 
 int fn_800EC46C(BP2* p) {
@@ -128,39 +64,64 @@ int fn_800EC46C(BP2* p) {
     return 1;
 }
 
-static inline void Rect(f32 a, f32 b, f32 c, f32 d, int w, int h) {
-    fn_80080430(a, b, c, d, (f32)w, (f32)h);
-}
-static inline void Tex(void* t, int n, int f) { fn_8007E374(t, n, f); }
-
 typedef struct EvY {
     EvProc b;
     f32 f84;
 } EvY;
-typedef struct EvZ {
-    u8 pad[0x6C];
-    s8 x6C, y6C;
-    u8 pad6E[0xA];
-    u8* o;     /* 0x78 */
-    s8 x0, y0, x1, y1; /* 0x7C */
-    f32 z0;    /* 0x80 */
-    f32 z1;    /* 0x84 */
-} EvZ;
-extern u8 lbl_803CA870[];
-extern u8 lbl_803EC898[];
-extern const f32 lbl_804CD928;
-extern const f32 lbl_804CD92C;
-extern void* fn_8013B9A8(void);
-extern u8* fn_80135A54(void*, int, int, int, int);
-extern void fn_80083DC4(void*, int);
-extern f32 fn_801142F0(void*, f32, f32);
-extern void fn_800E24F8(char*);
-extern void fn_800F6604(void*, char*);
+
 extern f32 fn_80313508(Vec*);
 extern void fn_800E4AD4(EvCmd*, f32);
-extern void fn_800E49AC(EvCmd*, f32);
-void fn_800E9DA4(EvCmd*);
-void fn_800E9DF0(EvCmd*);
+int fn_800E9DF0(EvCmd*);
+
+/* The next function belongs to the TU before fn_800EC46C's: its strings and floats are literals
+ * (.rodata pool lbl_8036707C, .sdata2 pool from lbl_804CD928). The helper has the whole pool in DOL
+ * order, so that this file alone gets the original string offsets. */
+#pragma pool_strings on
+#pragma readonly_strings on
+void pool_707c(void) {
+    const char* volatile s;
+    s = "\x8f""\xf1"""; /* 0x0 */
+    s = "SFX_BMP_MISS1"; /* 0x3 */
+    s = "\x83""_\x83""\x81""\x81""[\x83""W"; /* 0x11 */
+    s = "EID_HEALINGHAND"; /* 0x1a */
+    s = "r_hand"; /* 0x2a */
+    s = "EID_HEALINGHAND_HEAL"; /* 0x31 */
+    s = "\x89""\x9c""\x8b""`\x82""T"; /* 0x46 */
+    s = "EID_CHANT"; /* 0x4d */
+    s = "EID_BLISS"; /* 0x57 */
+    s = "EID_SORROW"; /* 0x61 */
+    s = "EID_BRAVE"; /* 0x6c */
+    s = "EID_HEAL"; /* 0x76 */
+    s = "EID_BOON"; /* 0x7f */
+    s = "EID_BLESSING"; /* 0x88 */
+    s = "EID_CHANT_H"; /* 0x95 */
+    s = "EID_BLISS_H"; /* 0xa1 */
+    s = "EID_SORROW_H"; /* 0xad */
+    s = "EID_BRAVE_H"; /* 0xba */
+    s = "EID_HEAL_H"; /* 0xc6 */
+    s = "EID_BLESSING_HEAL"; /* 0xd1 */
+    s = "EID_BOON_CURE"; /* 0xe3 */
+    s = "EID_EVILEYE_STONE"; /* 0xf1 */
+    s = "EID_EVILEYE"; /* 0x103 */
+    s = "SFX_BMP_NO_DAMAGE1"; /* 0x10f */
+    s = "SFX_BMP_DAMAGE_FINISH1"; /* 0x122 */
+    s = "SFX_BMP_DAMAGE_DOWN1"; /* 0x139 */
+    s = "EID_CURE"; /* 0x14e */
+    s = "EID_POISON_H"; /* 0x157 */
+    s = "EID_ATTK1"; /* 0x164 */
+    s = "EID_LAVA01"; /* 0x16e */
+    s = "EID_LAVA02"; /* 0x179 */
+    s = "EID_STATE_RECOVER"; /* 0x184 */
+    s = "EID_SHOOTER"; /* 0x196 */
+    s = "\x8d""\\\x82""\xa6"""; /* 0x1a2 */
+    s = "\x89""\xf1""\x94""\xf0"""; /* 0x1a7 */
+    s = "SFX_BMP_DAMAGE_THRUST1"; /* 0x1ac */
+    s = "SFX_BMP_DAMAGE_SPECIAL1"; /* 0x1c3 */
+    s = "SFX_BMP_ROCK_BREAK2"; /* 0x1db */
+    s = "EID_ONAGER"; /* 0x1ef */
+    s = "EID_ONAGERSTONES"; /* 0x1fa */
+    s = ""; /* 0x20b */
+}
 
 void fn_800EA224(EvY* p) {
     Vec v = {0.0f, 0.0f, 0.0f};
@@ -171,16 +132,16 @@ void fn_800EA224(EvY* p) {
     v.y = (f32)(p->b.unk7F - p->b.unk7D);
     d = fn_80313508(&v);
     p->f84 = d;
-    p->b.unk82 = lbl_804CD928 * p->f84;
+    p->b.unk82 = 3.0f * p->f84;
     if (p->b.unk82 <= 0) p->b.unk82 = 1;
     p->b.unk80 = 0;
     a = fn_80176A4C((f32)p->b.unk7C, (f32)p->b.unk7D, (f32)p->b.unk7E, (f32)p->b.unk7F);
-    c = fn_800E3810((char*)lbl_8036707C + 0x196, p);
+    c = fn_800E3810("EID_SHOOTER", p);
     if (c) {
         c->ctl->onUpdate = fn_800E9DA4;
-        c->ctl->onEvent = fn_800E9DF0;
+        c->ctl->onEvent = (void (*)(EvCmd*))fn_800E9DF0;
         c->ctl->flags |= 0x801;
-        fn_800E4AD4(c, lbl_804CD92C);
+        fn_800E4AD4(c, 1.5f);
         fn_800E49AC(c, a);
     }
 }

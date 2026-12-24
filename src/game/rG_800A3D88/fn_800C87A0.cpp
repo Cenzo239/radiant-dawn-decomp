@@ -49,6 +49,11 @@ static inline void V2(s16 x, s16 y, u8 a) {
     FIFO_B = 0;
     FIFO_B = a;
 }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* name of the flash process (sFlash in fn_800C9084.cpp): the constant pool has it between the constants of
+   fn_800C83DC and those of this function */
+extern const char lbl_804CD5E0[] = "E_Flash";
+#endif
 void fn_800C87A0(Wipe* p) {
     Mtx34 v;
     Mtx44 pr;
