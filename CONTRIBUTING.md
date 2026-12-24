@@ -1,7 +1,8 @@
 # Contributing
 
-Help is welcome, especially with matching functions that are still assembly. Contributions
-made with AI agents are welcome too. Most of this project was made with AI coding agents.
+All functions match, but only about half of the data is defined in C so far. Help is most welcome
+there: string pools, tables and file statics that the sources still reference by their `lbl_` name.
+Contributions made with AI agents are welcome too. Most of this project was made with AI coding agents.
 Every result is checked by byte comparison against the original binary, and that check is
 what counts.
 
@@ -15,7 +16,9 @@ desktop app.
    not work. Your extracted `orig/RFEE01/sys/main.dol` must have the SHA-1
    `d1b8deabfec5a96bf38945665ffe203867612c1c` (the build output must match it too).
 2. **Never commit game data.** That means no disc image, no `main.dol`, no extracted or converted
-   files, no `build/` output, no generated assembly or Ghidra output from the game. Before your
+   files, no `build/` output, no generated assembly or Ghidra output from the game. Dialogue and other
+   visible game text, images, fonts, sound and keys don't belong here either, also not as arrays in
+   source files or as examples in docs. The guard can't detect those, so check them yourself. Before your
    first commit, install the guard hooks once per clone:
 
    ```sh
@@ -66,7 +69,8 @@ The source of truth is the per-function files under `src/game/`.
   Use one file per run of neighbouring functions, in address order.
 - Keep the `symbols.txt` names (`fn_8XXXXXXX`, `lbl_8XXXXXXX`). If you know what a function does,
   add a comment with a proposed real name, but don't rename it.
-- Shared types go in the region's `types.h`. Declare globals `extern` by their `lbl_` name.
+- Shared types go in the region's `types.h`. Define data that belongs to a file in
+  that file, at its original place. Declare other globals `extern` by their `lbl_` name.
 - Close attempts go in `src/game/<region>/wip/` with a comment that says how close they got.
   Functionally equivalent but not byte-exact versions go in `equiv/`.
 - Check a file before you submit it:
@@ -79,7 +83,7 @@ The source of truth is the per-function files under `src/game/`.
   the original address.
 
 After merging, the maintainer reruns the build generators (see [docs/BUILD.md](docs/BUILD.md)) so
-that new matches replace assembly in `src/tu/`. You don't have to do that yourself.
+that your changes reach `src/tu/`. You don't have to do that yourself.
 
 ## Using decompdecomp
 
@@ -104,9 +108,7 @@ repository doesn't need any changes to work with it.
    - Make sure no game data, assembly dumps or app files (logs, databases, `.decomp`) are in
      the commit. The guard hook refuses most of them.
 
-Useful targets for agents: functions that are still assembly, and the near misses in the `wip/`
-folders. Many of those differ only in register allocation. decompdecomp's permuter works on
-exactly that kind of difference.
+All functions already match, so the useful work left is mostly data (see the top of this page).
 
 Note: decompdecomp is new. Its GameCube/Wii support is still marked beta. If something in the
 import doesn't work with this repository, open an issue and describe what happened.
