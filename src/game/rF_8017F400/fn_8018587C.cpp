@@ -1,9 +1,7 @@
-/* fn_8018587C, fn_80185A10: sparkle sprite update/draw and placement. */
-#include "game/rF_8017F400/types.h"
+/* The moving background of the menus: fn_8018587C draws one of its letters, fn_80185A10 starts it. */
 #include "game/rF_8017F400/u_8018574C.h"
+#pragma readonly_strings on /* the names of the processes are .rodata (lbl_8036BC6C, lbl_8036BC78) */
 extern "C" {
-typedef struct SpG { u8 pad[0x30]; void* arch; int x34; } SpG;
-typedef struct Sp { u8 pad[0x30]; SpG* g; f32 x34, x38, x3c, x40; int x44; } Sp;
 typedef struct Tex { u8 b[0x20]; s16 w, h; } Tex;
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -16,27 +14,26 @@ extern void fn_80080308(void);
 extern void fn_8008031C(f32);
 extern void fn_80080388(f32, f32, f32, f32);
 extern void fn_800804D4(u8, u8, u8, u8);
-extern double fn_80295534(double);
-void fn_8018587C(Sp* p) {
+extern double fn_80295534(double); /* cos */
+void fn_8018587C(BackLetter* p) {
     Tex tex;
-    f32 a = 0.5f * (f32)fn_80295534(6.2831855f / p->x3c * p->x40) + 0.5f;
-    p->x40 += 0.016666668f;
-    if (p->x40 > p->x3c) p->x40 -= p->x3c;
-    fn_80006A64(p->g->arch, &tex, (u16)p->x44);
+    f32 glow = (f32)fn_80295534(6.2831855f / p->period * p->time);
+    f32 a = 0.5f * glow + 0.5f;
+    p->time += 0.016666668f;
+    if (p->time > p->period) p->time -= p->period;
+    fn_80006A64(p->back->arch, &tex, (u16)p->tile);
     tex.w = fn_80305DF8(&tex);
     tex.h = fn_80305E0C(&tex);
     fn_8007E154();
     fn_8007E174(&tex, 0x20);
     fn_8007E164();
     fn_800800D4(1);
-    fn_80080388(p->x34, (((int)(512.0f + p->x38 - p->g->x34 / 2)) & 0x1ff) - 0x20, (u16)tex.w, (u16)tex.h);
+    fn_80080388(p->x, (((int)(512.0f + p->y - p->back->scroll / 2)) & 0x1ff) - 0x20, (u16)tex.w, (u16)tex.h);
     fn_800804D4(0xc0, 0xc0, 0xff, 160.0f * a);
     fn_8008031C(-1.0f);
     fn_80080308();
 }
 typedef struct Rect16 { s16 x0, y0, x1, y1; } Rect16;
-typedef struct Bk { u8 pad[0x30]; void* arch; } Bk;
-extern char lbl_80388070[], lbl_8038808C[];
 extern void* fn_80081050(void*, void*);
 extern void* fn_800791B0(u32);
 extern void* fn_8028BE18(void*, void*, void*, u32, u32);
@@ -47,11 +44,30 @@ extern void fn_8017FB88(Rect16*);
 static inline void RInit(Rect16* r, s16 a, s16 b, s16 c, s16 d) { r->x0 = a; r->y0 = b; r->x1 = c; r->y1 = d; }
 static inline void Mv(Rect16* r, s16 dx, s16 dy) { r->x0 += dx; r->y0 += dy; r->x1 += dx; r->y1 += dy; }
 static inline s16 RnS(int n) { return fn_80089C88(n); }
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80388070[];
+extern void* lbl_8038808C[];
+#else
+extern void fn_8018574C(BackDraw* p);
+extern void fn_80185874(BackDraw* p);
+/* Scripts of the processes: 0x2003 name, 0x2004 callback at the end, 0x201A call every frame, 0 end */
+void* lbl_80388070[] = { /* the background */
+    (void*)0x2003, (void*)"E_BackDraw",
+    (void*)0x2004, (void*)fn_80185874, /* frees the pictures */
+    (void*)0x201A, (void*)fn_8018574C, /* draws it */
+    0,
+};
+void* lbl_8038808C[] = { /* a letter, a child of the background */
+    (void*)0x2003, (void*)"E_BackLetter",
+    (void*)0x201A, (void*)fn_8018587C,
+    0,
+};
+#endif
 void fn_80185A10(void* parent, int mode) {
     /*P*/
     Rect16* r;
     Rect16* q;
-    Bk* m;
+    BackDraw* m;
     void* arch;
     int left;
     Rect16* rects;
@@ -59,10 +75,10 @@ void fn_80185A10(void* parent, int mode) {
     int tile;
     int j;
     /*Y*/
-    Sp* sp;
+    BackLetter* sp;
 /*E*/
     Tex tex;
-    m = (Bk*)fn_80081050(lbl_80388070, parent);
+    m = (BackDraw*)fn_80081050(lbl_80388070, parent);
     BackOpen(&m->arch, mode);
     arch = m->arch;
     left = 100;
@@ -86,13 +102,13 @@ void fn_80185A10(void* parent, int mode) {
                 goto next;
             }
         }
-        sp = (Sp*)fn_80081050(lbl_8038808C, m);
-        sp->x34 = r->x0;
-        sp->x38 = r->y0;
-        sp->x44 = tile;
-        sp->g = (SpG*)m;
-        sp->x3c = 5.0f;
-        sp->x40 = sp->x3c / 32768.0f * fn_80089C88(0x8000);
+        sp = (BackLetter*)fn_80081050(lbl_8038808C, m);
+        sp->x = r->x0;
+        sp->y = r->y0;
+        sp->tile = tile;
+        sp->back = m;
+        sp->period = 5.0f;
+        sp->time = sp->period / 32768.0f * fn_80089C88(0x8000);
     next:;
     }
     if (rects) fn_80079474((u8*)rects - 0x10);

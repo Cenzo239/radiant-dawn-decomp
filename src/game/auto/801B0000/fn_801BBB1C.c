@@ -1,15 +1,17 @@
+/* fn_801BBB1C: unit list page 3 (class table lbl_80389A20), virtual function 0x10: help message of a column. The strings
+ * are defined in fn_801BA664.cpp. */
 #include "game/auto/m2c_prelude.h"
 #pragma use_lmw_stmw on
-extern u8 lbl_80389DA0[0x14];
-extern u8 lbl_80389DB4[0x16];
-extern u8 lbl_80389DCC[0x15];
-extern u8 lbl_80389DE4[0x14];
-extern u8 lbl_80389DF8[0x15];
-extern u8 lbl_80389E10[0x17];
-extern u8 lbl_80389E28[0x14];
+extern char lbl_80389DA0[]; /* "Mess_Help_list_Name" */
+extern char lbl_80389DB4[]; /* "Mess_Help_list_Weight" */
+extern char lbl_80389DCC[]; /* "Mess_Help_list_Build" */
+extern char lbl_80389DE4[]; /* "Mess_Help_list_Move" */
+extern char lbl_80389DF8[]; /* "Mess_Help_list_Range" */
+extern char lbl_80389E10[]; /* "Mess_Help_list_CritAvo" */
+extern char lbl_80389E28[]; /* "Mess_Help_list_Crit" */
 
-M2C_UNK *fn_801BBB1C(s32 arg0, s32 arg1) {
-    switch (arg1) {                                 /* irregular */
+const char *fn_801BBB1C(void *self, int col) {
+    switch (col) {
     case 1:
         return lbl_80389E28;
     case 2:
@@ -26,4 +28,3 @@ M2C_UNK *fn_801BBB1C(s32 arg0, s32 arg1) {
         return lbl_80389DA0;
     }
 }
-

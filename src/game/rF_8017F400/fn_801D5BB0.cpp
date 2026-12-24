@@ -79,6 +79,27 @@ extern "C" void fe10_pool_order_801D5BB0(const char** s) {
     s[4] = "basic_string: length_error";
 }
 #pragma pop
+
+/* Virtual table of the help bar (HbHelpBar in game/helpbar.h): its inline constructor stores it in every unit that builds
+   one. Destructor, two getters that return 0, the views of the outer and the inner rectangle, the text (this file), three
+   empty methods of the widget base and the background. Of the functions named here only the addresses matter. */
+extern "C" {
+void fn_801D5D54(void); void fn_801D588C(void); void fn_801D5884(void); void fn_801E2424(void); void fn_801E2924(void);
+void fn_801E2DF4(void); void fn_801E2DF8(void); void fn_801E2DFC(void); void fn_801D5B34(void);
+void* lbl_8038C1C0[12] = {
+    0, 0,
+    (void*)fn_801D5D54, /* 0x08 */
+    (void*)fn_801D588C, /* 0x0C */
+    (void*)fn_801D5884, /* 0x10 */
+    (void*)fn_801E2424, /* 0x14 */
+    (void*)fn_801E2924, /* 0x18 */
+    (void*)fn_801D5BB0, /* 0x1C */
+    (void*)fn_801E2DF4, /* 0x20 */
+    (void*)fn_801E2DF8, /* 0x24 */
+    (void*)fn_801E2DFC, /* 0x28 */
+    (void*)fn_801D5B34, /* 0x2C */
+};
+}
 #endif
 void fn_801D5BB0(HelpWin* w, int a) {
     char buf[0x108];

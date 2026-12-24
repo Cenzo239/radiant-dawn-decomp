@@ -9,20 +9,17 @@
  *  - the fixed-size tiles end in the inline Draw: with `x + 8.0f` written in the macro MWCC puts the literal first.
  * As in the original, the found iterator is left unset when the sort mode is not 0, 1 or 2. */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801B00C0.h"
 #pragma auto_inline off
+#pragma readonly_strings on
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
-struct PInfo { s8 id; s8 x1; s8 x2; u8 x3; s8 x4; u8 pad[7]; const char* xC; };
-struct LNode { LNode* prev; LNode* next; PInfo* val; };
-struct PList;
-typedef struct LData { void* arch; u8 p4[4]; const char** x8; const char** xC; const char** x10; u8 p14[4]; PList* list; int x1C; int x20; int x24; u8 p28[0x14]; int x3C; } LData;
-struct N3 { const char* a[3]; };
-extern LData* lbl_804CB9BC;
-extern u8 lbl_803CAB38[];
-extern const N3 lbl_8036DCC0;
-extern s8 lbl_804CB9CC;
-extern u16 lbl_804CB9D0[4];
+/* rectangle that fn_801B00A8 sets as the scissor box */
+struct Clip {
+    u16 x, y, w, h;
+    Clip() {}
+};
 extern void fn_801B00A8(void* p, void* arg);
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
@@ -36,7 +33,7 @@ extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E174(int, int);
 extern void fn_8007E7B4(void);
-extern void fn_8007E74C(void (*)(void*, void*), u16*);
+extern void fn_8007E74C(void (*)(void*, void*), void*);
 extern void fn_800800D4(int);
 extern void fn_80080388(f32, f32, f32, f32);
 extern void fn_800804D4(int, int, int, int);
@@ -76,23 +73,21 @@ static inline u32 Lk(u32* w, u32 k) {
     while (k >= 32) { k -= 32; w++; }
     return *w & (1 << k);
 }
-static inline int Dist(LNode* a, LNode* b) { int n = 0; while (a != b) { a = a->next; n++; } return n; }
 }
-/* iterator of the picture list (std::list<PInfo*>) */
+/* iterator of the tutorial list (std::list<TutEntry*>) */
 struct Iter {
-    LNode* n;
+    TutNode* n;
     Iter() {}
-    Iter(LNode* p) : n(p) {}
-    PInfo*& operator*() const { return n->val; }
+    Iter(TutNode* p) : n(p) {}
+    TutEntry*& operator*() const { return n->val; }
     Iter& operator++() { n = n->next; return *this; }
     Iter& operator--() { n = n->prev; return *this; }
     friend bool operator==(const Iter& a, const Iter& b) { return a.n == b.n; }
     friend bool operator!=(const Iter& a, const Iter& b) { return !(a == b); }
 };
-struct PList { u32 x0; LNode s; Iter begin() { return Iter(s.next); } Iter end() { return Iter(&s); } };
-struct Pred2 { s8 k; Pred2(s8 v) : k(v) {} bool operator()(PInfo* e) const { return e->id >= 0 && k == e->x2; } };
-struct Pred1 { s8 k; Pred1(s8 v) : k(v) {} bool operator()(PInfo* e) const { return e->id >= 0 && k == e->x1; } };
-struct Pred4 { s8 k; Pred4(s8 v) : k(v) {} bool operator()(PInfo* e) const { return e->id >= 0 && k == e->x4; } };
+struct Pred2 { s8 k; Pred2(s8 v) : k(v) {} bool operator()(TutEntry* e) const { return e->id >= 0 && k == e->chapter; } };
+struct Pred1 { s8 k; Pred1(s8 v) : k(v) {} bool operator()(TutEntry* e) const { return e->id >= 0 && k == e->category; } };
+struct Pred4 { s8 k; Pred4(s8 v) : k(v) {} bool operator()(TutEntry* e) const { return e->id >= 0 && k == e->initial; } };
 template <class I, class P> inline I find_if(I first, I last, P pred) {
     while (first != last && !pred(*first)) ++first;
     return first;
@@ -100,25 +95,25 @@ template <class I, class P> inline I find_if(I first, I last, P pred) {
 template <class I> inline int distance(I a, I b) { int n = 0; for (; a != b; ++a) ++n; return n; }
 /* fn_801B09D0: index of the first entry of the group `d` groups after `cur` */
 static inline int RowIdx(Iter cur, u8 d) {
-    Iter b = lbl_804CB9BC->list->begin();
-    Iter e = lbl_804CB9BC->list->end();
+    Iter b = Iter(lbl_804CB9BC->list->first);
+    Iter e = Iter((TutNode*)&lbl_804CB9BC->list->last);
     Iter r;
     switch (lbl_804CB9BC->x24) {
-    case 0: r = find_if(b, e, Pred2(d += (*cur)->x2)); break;
-    case 1: r = find_if(b, e, Pred1(d += (*cur)->x1)); break;
-    case 2: r = find_if(b, e, Pred4(d += (*cur)->x4)); break;
+    case 0: r = find_if(b, e, Pred2(d += (*cur)->chapter)); break;
+    case 1: r = find_if(b, e, Pred1(d += (*cur)->category)); break;
+    case 2: r = find_if(b, e, Pred4(d += (*cur)->initial)); break;
     }
     return distance(b, r);
 }
 extern "C" {
-static inline LNode* Adv(LNode* it, int k) {
+static inline TutNode* Adv(TutNode* it, int k) {
     if (k >= 0) { for (; k > 0; k--) it = it->next; }
     else { for (; k < 0; k++) it = it->prev; }
     return it;
 }
 #pragma use_lmw_stmw off
 void fn_801B2150(void) {
-    LNode* e0;
+    TutNode* e0;
     int row;
     int by;
     int bx;
@@ -128,7 +123,7 @@ void fn_801B2150(void) {
     int ry;
     int y;
     int yy;
-    LNode* it;
+    TutNode* it;
     int x;
     int xx;
     int n;
@@ -137,9 +132,9 @@ void fn_801B2150(void) {
     const char* s;
     fn_801BCA5C(-1.0f);
     {
-    N3 names = lbl_8036DCC0;
+    const char* names[3] = { "MT_TAB_CHAPTER", "MT_TAB_CATEGORY", "MT_TAB_INITIAL" };
     for (i = 0; i < 3; i++) {
-        LData* d = lbl_804CB9BC;
+        TutMenu* d = lbl_804CB9BC;
         f32 f;
         x = d->x1C;
         y = i * 0x1C + d->x20 + 10;
@@ -149,7 +144,7 @@ void fn_801B2150(void) {
         fn_801BCA5C(-0.1f);
         fn_801BCA94();
         {
-        s = fn_800D0864(names.a[i]);
+        s = fn_800D0864(names[i]);
         fn_800CB3A8(1.0f, 0.0f, x + 0x34 - fn_800CA3DC(s, -1, 1.0f) / 2, y + 4, col, 1, 0, s);
         }
         fn_801BCA5C(0.1f + ((1.4f - 0.2f * i) + f));
@@ -189,24 +184,24 @@ void fn_801B2150(void) {
     }
     fn_801BCA5C(-1.0f);
     fn_801BCA5C(-2.0f);
-    if (!lbl_804CB9CC) lbl_804CB9CC = 1;
-    lbl_804CB9D0[0] = bx; lbl_804CB9D0[1] = by + 0x20; lbl_804CB9D0[2] = 0x1C0; lbl_804CB9D0[3] = 0x100;
+    static Clip clip; /* lbl_804CB9D0, its guard lbl_804CB9CC */
+    clip.x = bx; clip.y = by + 0x20; clip.w = 0x1C0; clip.h = 0x100;
     fn_8007E154();
-    fn_8007E74C(fn_801B00A8, lbl_804CB9D0);
+    fn_8007E74C(fn_801B00A8, &clip);
     fn_8007E164();
     n = lbl_804CB9BC->x3C / 32;
-    PList* l = lbl_804CB9BC->list;
-    e0 = &l->s;
-    it = Adv(l->s.next, n);
+    TutList* l = lbl_804CB9BC->list;
+    e0 = (TutNode*)&l->last;
+    it = Adv(l->first, n);
     for (row = 0; row < 9; row++, n++) {
         if (it == e0) break;
         rx = lbl_804CB9BC->x1C + 0xF5;
         ry = row * 0x20 + lbl_804CB9BC->x20 + 0x22; ry -= lbl_804CB9BC->x3C % 32;
         if (n == RowIdx(it, 0)) {
             switch (lbl_804CB9BC->x24) {
-            case 0: s = fn_800D0864(lbl_804CB9BC->x8[it->val->x2]); break;
-            case 1: s = fn_800D0864(lbl_804CB9BC->xC[it->val->x1]); break;
-            case 2: s = fn_800D0864(lbl_804CB9BC->x10[it->val->x4]); break;
+            case 0: s = fn_800D0864(lbl_804CB9BC->chapters[it->val->chapter]); break;
+            case 1: s = fn_800D0864(lbl_804CB9BC->categories[it->val->category]); break;
+            case 2: s = fn_800D0864(lbl_804CB9BC->initials[it->val->initial]); break;
             }
             fn_80075124(bx + 0x18, ry - 2, 0x70, 0x1C);
             fn_801BCA94();
@@ -214,7 +209,7 @@ void fn_801B2150(void) {
         }
         fn_80074EB4(rx, ry + 0x12, 0x123, 0x80);
         fn_801BCA5C(-1.0f);
-        s = fn_800D0864(it->val->xC);
+        s = fn_800D0864(it->val->name);
         {
         u8 c;
         if (Lk((u32*)(lbl_803CAB38 + 0xDC), it->val->id) == 0) c = 0;

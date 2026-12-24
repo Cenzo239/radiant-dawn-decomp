@@ -1,6 +1,8 @@
 #include "game/rF_8017F400/types.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E538) */
 
 extern "C" {
 
@@ -24,9 +26,6 @@ typedef struct BattleSys {
 
 extern ActState lbl_803CA870;
 extern BattleSys lbl_803C8E80;
-extern char lbl_8036E500[];
-extern char lbl_8036E538[];
-extern u8 lbl_8038AA08[];
 extern u8 lbl_8038AA20[];
 extern u8 lbl_8038AA38[];
 extern u8 lbl_804CB830;
@@ -41,7 +40,6 @@ extern int lbl_804CA5E0;
 #endif
 extern void fn_800A04C8(void* a, u8 b, int c, int d);
 extern void fn_8012A7B8(u8* u, int a);
-extern void fn_80076D48(const char* s, void* a);
 extern s16 fn_801237EC(u8* u);
 extern void fn_80026CD8(BattleSys* b, u8* u, int a);
 #if TARGET_PC
@@ -112,12 +110,6 @@ int fn_801C7A70(void* a) {
     return 1;
 }
 
-void fn_801C7AF0(void) {
-    fn_80076D48(lbl_8036E500, lbl_8038AA08);
-    fn_80076D48(lbl_8036E500 + 0x14, lbl_8038AA08);
-    fn_80076D48(lbl_8036E500 + 0x24, lbl_8038AA08);
-}
-
 static inline BOOL IsAbove(u8* u) {
     int v = *(s8*)(u + 0x114);
     return v < fn_801237EC(u);
@@ -131,7 +123,7 @@ int fn_801C7B94(void* p) {
     u8 e;
     fn_80026CD8(&lbl_803C8E80, lbl_803CA870.unit, -1);
     e = lbl_803CA870.xE;
-    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228(lbl_8036E538)));
+    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228("IID_HERB")));
     fn_800E7054(p, 0);
     return 1;
 }
@@ -144,7 +136,7 @@ int fn_801C7C64(void* p) {
     u8 e;
     fn_80026CD8(&lbl_803C8E80, lbl_803CA870.unit, -1);
     e = lbl_803CA870.xE;
-    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228(lbl_8036E538 + 0x9)));
+    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228("IID_VULNERARY")));
     fn_800E709C(p, 0);
     return 1;
 }
@@ -157,7 +149,7 @@ int fn_801C7D38(void* p) {
     u8 e;
     fn_80026CD8(&lbl_803C8E80, lbl_803CA870.unit, -1);
     e = lbl_803CA870.xE;
-    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228(lbl_8036E538 + 0x17)));
+    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228("IID_CONCOCTION")));
     fn_800E70E4(p, 0);
     return 1;
 }
@@ -170,7 +162,7 @@ int fn_801C7E0C(void* p) {
     u8 e;
     fn_80026CD8(&lbl_803C8E80, lbl_803CA870.unit, -1);
     e = lbl_803CA870.xE;
-    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228(lbl_8036E538 + 0x26)));
+    fn_8002C270(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228("IID_ELIXIR")));
     fn_800E712C(p, 0);
     return 1;
 }
@@ -186,7 +178,7 @@ int fn_801C7EFC(void* p) {
     u8 e;
     fn_80026CD8(&lbl_803C8E80, lbl_803CA870.unit, -1);
     e = lbl_803CA870.xE;
-    fn_8002C394(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228(lbl_8036E538 + 0x31)));
+    fn_8002C394(&lbl_803C8E80, (s8)e, fn_801C8858(fn_8010B228("IID_OLIVI")));
     fn_800E6F34(p, 0);
     fn_80194524(p);
     return 1;

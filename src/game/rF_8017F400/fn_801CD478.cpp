@@ -2,7 +2,24 @@
  * the map height tables, set the units' heights, then refresh the world matrices. */
 #include "game/rF_8017F400/types.h"
 #pragma use_lmw_stmw off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4, fn_801CA688 and fn_801CBA60, which come
+ * first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CD478(const char** p) {
+    p[0] = ".g";
+    p[1] = ".gs";
+    p[2] = "texpack";
+    p[3] = ".tpl";
+    p[4] = ".ga";
+    p[5] = "root";
+    p[6] = "map_trans";
+    p[7] = "kbsand";
+}
+#pragma pop
 typedef struct Mat34 { f32 m[12]; } Mat34;
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct BN { struct BN* x0; u8 pad4[4]; struct BN* x8; u32 xc; Mat34 x10; u8 pad40[0xEC - 0x40]; u32 xEC; u8 padF0[4]; } BN;
@@ -19,7 +36,6 @@ typedef struct HMap {
 } HMap;
 extern HMap lbl_803EC898;
 extern MUnit* lbl_804CB810;
-extern char lbl_8036E9AC[];
 extern BAnim* fn_80007EE4(void*);
 extern Mat34* fn_800080B8(void*);
 extern Mat34* fn_800080E4(void*);
@@ -113,7 +129,7 @@ void fn_801CD478(MObj* o) {
         }
     }
     {
-    int j = fn_80007630(a, lbl_8036E9AC + 0x2E);
+    int j = fn_80007630(a, "height");
     if (j >= 0) {
         Mat34 t;
         Vec3 v;

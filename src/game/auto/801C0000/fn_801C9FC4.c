@@ -1,4 +1,6 @@
 #include "game/auto/m2c_prelude.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO void fn_80006E94(void *);
@@ -40,7 +42,6 @@ FE10_PROTO s32 fn_8023F838(char *);
 #else
 s32 fn_8023F838(s32);
 #endif
-extern u8 lbl_8036E9AC[0x3c];
 
 s32
 #if TARGET_PC
@@ -76,13 +77,13 @@ s8 *arg0, s32 arg1, s32 arg2
     fn_80109A2C(&sp8);
     temp_r30 = arg0 + 4;
     fn_80006E94(temp_r30);
-    M2C_FIELD(temp_r30, s32 *, 0x40) = fn_8000EB68(fn_8017F37C(arg2, temp_r3, lbl_8036E9AC));
-    M2C_FIELD(temp_r30, s32 *, 0x48) = fn_80017F10(fn_8017F37C(arg2, temp_r3, lbl_8036E9AC + 3));
-    if (fn_8023F838(fn_8017F37C(arg2, lbl_8036E9AC + 7, lbl_8036E9AC + 0xF)) != 0) {
-        M2C_FIELD(temp_r30, s32 *, 0x4C) = fn_8001D3B4(fn_8017F37C(arg2, lbl_8036E9AC + 7, lbl_8036E9AC + 0xF));
+    M2C_FIELD(temp_r30, s32 *, 0x40) = fn_8000EB68(fn_8017F37C(arg2, temp_r3, ".g"));
+    M2C_FIELD(temp_r30, s32 *, 0x48) = fn_80017F10(fn_8017F37C(arg2, temp_r3, ".gs"));
+    if (fn_8023F838(fn_8017F37C(arg2, "texpack", ".tpl")) != 0) {
+        M2C_FIELD(temp_r30, s32 *, 0x4C) = fn_8001D3B4(fn_8017F37C(arg2, "texpack", ".tpl"));
     }
     if (M2C_FIELD(arg0, s32 *, 0xB8) & 0x200) {
-        fn_80008F6C(temp_r30, fn_8017F37C(arg2, temp_r3, lbl_8036E9AC + 0x14));
+        fn_80008F6C(temp_r30, fn_8017F37C(arg2, temp_r3, ".ga"));
     }
     fn_80006F20(temp_r30);
     fn_80007ABC(temp_r30, 1);

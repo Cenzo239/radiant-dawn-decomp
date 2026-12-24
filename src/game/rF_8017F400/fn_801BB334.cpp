@@ -24,10 +24,6 @@ extern void* fn_80118F00(UEc*);
 extern const char* fn_800D0864(const char*);
 extern const char* fn_80118C44(UEc*);
 extern int fn_80290DDC(char*, const char*, ...);
-extern char lbl_80389B48[], lbl_80389B3C[], lbl_80389B30[];
-extern char lbl_80389BA0[], lbl_80389B94[];
-extern char lbl_804CA804[4], lbl_804CA800[4];
-extern char lbl_80389BC0[], lbl_80389BAC[];
 extern void fn_801B5EB4(int, int, void*, f32, f32);
 
 static inline int SortKey(U* u) {
@@ -84,8 +80,6 @@ extern u8 lbl_803E72D8[];
 
 extern int fn_8012C250(U* u, int i);
 extern const char* fn_801113DC(int);
-extern char lbl_804CA834[4], lbl_804CA830[4], lbl_804CA82C[4], lbl_804CA828[4], lbl_804CA824[4], lbl_804CA820[4], lbl_804CA81C[4], lbl_804CA818[4], lbl_804CA814[4], lbl_804CA810[4], lbl_804CA80C[4], lbl_804CA808[4];
-extern char lbl_80389CC4[], lbl_80389CB0[], lbl_80389C9C[], lbl_80389C88[], lbl_80389C74[], lbl_80389C60[], lbl_80389C4C[], lbl_80389C38[], lbl_80389C24[], lbl_80389C10[], lbl_80389BFC[], lbl_80389BE8[], lbl_80389BD4[];
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E4E4(f32 x, f32 y, f32 z, f32 w);
@@ -102,8 +96,6 @@ extern u8 fn_8012E8A0(U*, int);
 extern int fn_80109174(void*);
 extern int fn_801091E0(void*, int);
 extern void fn_80291110(char*, char*);
-extern char lbl_804CA844[4], lbl_804CA840[4], lbl_804CA838[8];
-extern char lbl_80389D4C[], lbl_80389D40[], lbl_80389CD8[];
 const char* fn_801BAB7C(void* self, int col);
 
 int fn_801BAC38(void* self, Row* e, int col);
@@ -137,19 +129,15 @@ extern s8 fn_80124144(void*);
 int fn_801BBBA4(void* self, Row* e, int col);
 
 
-extern char lbl_804CA874[4], lbl_804CA870[4], lbl_804CA868[8], lbl_804CA860[8], lbl_804CA858[8], lbl_804CA854[4], lbl_804CA850[4], lbl_804CA84C[4], lbl_804CA848[4];
-extern char lbl_80389D94[];
 char* fn_801BBC84(char* buf, Row* e, int col);
 
 int fn_801BBECC(void* self, Row* e, int col);
 
 extern const char* fn_8010F5E0(void*);
-extern char lbl_80389E3C[], lbl_804CA894[4], lbl_804CA88C[8], lbl_804CA888[4], lbl_804CA880[8], lbl_804CA87C[4], lbl_804CA878[4];
 char* fn_801BBF8C(char* buf, Row* e, int col);
 
 void fn_801BC094(void* self, int col, int* a, int* b, int* c, int* d);
 
-extern char lbl_80389F94[], lbl_80389F80[], lbl_80389F6C[], lbl_80389F54[], lbl_80389F40[], lbl_80389F2C[], lbl_80389F18[], lbl_80389F04[];
 const char* fn_801BC130(void* self, int col);
 
 extern s16 fn_8012386C(U*), fn_80123998(U*), fn_80123AC4(U*), fn_80123BF0(U*), fn_80123D1C(U*), fn_80123DC4(U*), fn_80123EF0(U*);
@@ -161,7 +149,6 @@ extern u8 fn_80126B0C(U*);
 extern s16 fn_801237EC(U*);
 int fn_801BC654(void* self, Row* e, int col);
 
-extern char lbl_804CA8EC[4], lbl_804CA8E4[8], lbl_804CA8E0[4], lbl_804CA8DC[4], lbl_804CA8D8[4], lbl_804CA8D0[8], lbl_80389FA8[];
 const char* fn_801BC740(char* buf, Row* e, int col);
 
 

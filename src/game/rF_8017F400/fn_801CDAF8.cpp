@@ -1,9 +1,18 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994 and fn_801CDA08, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CDAF8(const char** p) {
+    p[0] = "r_hand";
+    p[1] = "EID_HANDPOWDER";
+}
+#pragma pop
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Pt { f32 x, y, z; } Pt;
-extern char lbl_8036EA00[];
 extern void* fn_800B5784(void*, int);
 extern void* fn_800C0A6C(void*);
 typedef struct NA { u8 pad[0xC4]; struct { u8 pad[8]; u16 x8; }* xC4; } NA;
@@ -24,8 +33,8 @@ void fn_801CDAF8(UA* u) {
             if (b) {
                 MA* m = fn_800E3810(b, u);
                 if (m) {
-                    f32 h = fn_800A7370(u->x78, lbl_8036EA00 + 0x16);
-                    f32 o = fn_800A84A4(lbl_8036EA00 + 0x1B);
+                    f32 h = fn_800A7370(u->x78, "\x8D\x82\x82\xB3" /* takasa: height */);
+                    f32 o = fn_800A84A4("\x94\xAD\x93\xAE\x8D\x82\x93\x78" /* hatsudo kodo: height of the effect */);
                     Pt p = fn_800B377C(u, -1);
                     if (m->n->xC4->x8 & 0x80) {
                         o = 0.0f;

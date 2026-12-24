@@ -1,15 +1,9 @@
 /* File menu: choice cursor input (three choices). */
-#include "game/rF_8017F400/types.h"
-#include "game/rF_8017F400/fm_bss.h"
+#include "game/rF_8017F400/u_801945C0.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036C5E8) */
 
 extern "C" {
-
-/* simple frame-count wait process (class lbl_803886D8) */
-typedef struct WaitProc {
-    u8 pad[0x30];
-    f32 cur; /* 0x30 */
-    f32 end; /* 0x34 */
-} WaitProc;
 
 /* menu/help-bar global, pointed to by lbl_804CB934 */
 typedef struct HelpBar {
@@ -72,57 +66,12 @@ public:
     virtual u32 getHeld();    /* vtable +0x48 */
 };
 
-/* static save-file buffers built on first use */
-typedef struct DtorChain {
-    void* next;
-    void* dtor;
-    void* obj;
-} DtorChain;
-
 extern HelpBar* lbl_804CB934;
-extern const char lbl_8036C5E8[0x3D0];
-extern u8 lbl_803886D8[0x14];
-extern s8 lbl_804CB938;
-extern s8 lbl_804CB939;
-extern int lbl_804CBFCC;
-extern void fn_8019FAC8(void* p, int del);
-extern void fn_80245C88(void* p);
-extern void* __register_global_object(void* obj, void* dtor, void* chain);
-#if TARGET_PC
-extern FE10_PROTO void fn_8024B978(int slot, ptr32<const void>, p32arg);
-extern FE10_PROTO void fn_8024BB8C(int slot, ptr32<const void>, p32arg);
-#else
-extern void fn_8024B978(int slot, void* buf, int x);
-extern void fn_8024BB8C(int slot, void* buf, int x);
-#endif
-extern void fn_80246494(void);
-extern void* fn_80081194(void* cls, void* parent);
 extern void fn_80083B78(void* proc);
-extern void fn_8007E154(void);
-extern void fn_8007E164(void);
-extern void fn_8007E4E4(f32 x, f32 y, f32 z, f32 w);
-extern char* fn_800CEB4C(void);
-extern char* fn_800CEC24(void);
-extern char* fn_800CF3A4(void);
-extern char* fn_800CF470(void);
-extern char* fn_800D0864(const char* id);
-extern int fn_80290DDC(char* buf, const char* fmt, ...);
 extern SysInfo* fn_8024BC94(void);
 extern Pad* lbl_804CB5B8;
 extern s16 lbl_804CB93A;
 extern void fn_80253EE4(f32 vol, const char* name); /* play SFX */
-extern void fn_801795E8(void* w, int x);
-extern void* memset(void* p, int c, u32 n);
-extern char lbl_804CA440[8];
-extern void* fn_80078CCC(u32 size, const char* tag, int arg); /* alloc */
-extern void* fn_8017948C(void* w, int type);
-extern void fn_8017918C(void* w, int x, int y);
-extern void fn_801791D0(void* w, f32 v);
-extern void fn_8017920C(void* w, int a);
-extern void fn_801791D8(void* w, int n);
-extern f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d); /* interpolate */
-extern int fn_802450BC(SysInfo* s);
-
 
 static inline void FM_MoveRect(HelpBar::FMCursor* c, s16 x, s16 y, s16 w, s16 h)
 {
@@ -156,16 +105,16 @@ void fn_80194D58(void* proc) {
     SysInfo* sys = fn_8024BC94();
     if (trig & 0x400) {
         if (lbl_804CB934->cur.sel == 2 && !(sys->flags & 4)) {
-            fn_80253EE4(0.0f, lbl_8036C5E8 + 0x63);
+            fn_80253EE4(0.0f, "SFX_SYS_MISS1");
         } else {
-            fn_80253EE4(0.0f, lbl_8036C5E8 + 0x71);
+            fn_80253EE4(0.0f, "SFX_SYS_SELECT1");
             FM_SetBarColor(0, 15);
             FM_Hide();
             lbl_804CB93A = lbl_804CB934->cur.sel;
             fn_80083B78(proc);
         }
     } else if (trig & 0x800) {
-        fn_80253EE4(0.0f, lbl_8036C5E8 + 0x81);
+        fn_80253EE4(0.0f, "SFX_SYS_CANCEL1");
         FM_SetBarColor(0, 15);
         FM_Hide();
         lbl_804CB93A = 3;
@@ -196,7 +145,7 @@ void fn_80194D58(void* proc) {
                 }
             }
         }
-        if (old != lbl_804CB934->cur.sel) fn_80253EE4(0.0f, lbl_8036C5E8 + 0x91);
+        if (old != lbl_804CB934->cur.sel) fn_80253EE4(0.0f, "SFX_SYS_CURSOR_WINDOW_MOVE1");
     }
 }
 }

@@ -1,15 +1,7 @@
 /* Window parts, second batch: same primitives as fn_801D772C.cpp. */
-#include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/rects.h"
+#include "game/rR_80175E5C/u_801D5DC4.h"
 
 extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern u8 lbl_804CBA88[8];
-extern void* lbl_804CBDF8;
-extern char lbl_804CBE10;
-extern char lbl_804CBE11;
-extern Color lbl_8041EF90[4];
-extern Color lbl_8041EFA0[4];
 void fn_801D60D0(s16 x, s16 y, s16 w, s16 h, u16 fl, Rect* src, int flip);
 void fn_801D620C(s16 x, s16 y, s16 w, s16 h, u16 fl, Rect* src, int flip);
 void fn_801D6388(s16 x, s16 y, s16 w, s16 h, u16 fl, const Color& c, int flip);
@@ -21,7 +13,6 @@ void fn_801D087C();
 void fn_801D08E4();
 void fn_8007E84C(int);
 
-#define SPR(i) fn_80006A64(lbl_804CBDF8, lbl_8041EF60, i)
 static inline void Alpha(f32 v) { fn_8007E154(); fn_8007E720(v); fn_8007E164(); }
 
 void fn_801D74B4(int a, int b, int c, int d, int e) {
@@ -44,25 +35,12 @@ void fn_801D7574(s16 x, s16 y, s16 w, s16 h, u16 fl) {
     Rect a = {x, y, x1, y + t};
     Rect b = {x, y + t, x1, y + t * 2};
     Rect c = {x, y + t * 2, x1, y + t * 3};
-    if (!lbl_804CBE10) {
-        Color* q = lbl_8041EF90;
-        q[0].r = 0; q[0].g = 0; q[0].b = 0; q[0].a = 0;
-        q[1].r = 0; q[1].g = 0; q[1].b = 0; q[1].a = 0;
-        q[2].r = 0; q[2].g = 0; q[2].b = 0; q[2].a = 0xFF;
-        q[3].r = 0; q[3].g = 0; q[3].b = 0; q[3].a = 0xFF;
-        lbl_804CBE10 = 1;
-    }
-    if (!lbl_804CBE11) {
-        Color* q = lbl_8041EFA0;
-        q[0].r = 0; q[0].g = 0; q[0].b = 0; q[0].a = 0xFF;
-        q[1].r = 0; q[1].g = 0; q[1].b = 0; q[1].a = 0xFF;
-        q[2].r = 0; q[2].g = 0; q[2].b = 0; q[2].a = 0;
-        q[3].r = 0; q[3].g = 0; q[3].b = 0; q[3].a = 0;
-        lbl_804CBE11 = 1;
-    }
-    fn_801D65EC(a.x0, a.y0, fl, &a, lbl_8041EF90, 0);
-    fn_801D64AC(b.x0, b.y0, fl, &b, lbl_8041EFA0, 0);
-    fn_801D65EC(c.x0, c.y0, fl, &c, lbl_8041EFA0, 0);
+    /* the corner colours of the two ends (.bss 0x8041EF90 and 0x8041EFA0; their guards are .sbss 0x804CBE10 and 0x804CBE11) */
+    static Color top[4] = {Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0xFF), Color(0, 0, 0, 0xFF)};
+    static Color bottom[4] = {Color(0, 0, 0, 0xFF), Color(0, 0, 0, 0xFF), Color(0, 0, 0, 0), Color(0, 0, 0, 0)};
+    fn_801D65EC(a.x0, a.y0, fl, &a, top, 0);
+    fn_801D64AC(b.x0, b.y0, fl, &b, bottom, 0);
+    fn_801D65EC(c.x0, c.y0, fl, &c, bottom, 0);
 }
 
 struct PC { u8 r, g, b, a; };

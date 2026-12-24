@@ -1,17 +1,8 @@
-/* fn_8018508C, fn_801854B4: achievement window draw and init. */
-#include "game/rF_8017F400/types.h"
+/* The bonus experience of a chapter: fn_8018508C draws it, fn_801854B4 sets it up. */
+#include "game/rF_8017F400/u_801846D0.h"
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036BC00) */
 extern "C" {
-/* Scaffolding, not game code: the original file's earlier functions put these strings first in the pool. */
-#pragma push
-#pragma force_active off
-void StringPool_8018508C(const char** p) {
-    p[0] = "%6d";
-    p[1] = "MS_ACH_GOUKEI";
-    p[2] = "P";
-}
-#pragma pop
 typedef struct TexH { u16 x0, x2; } TexH;
 extern void* fn_80006A0C(void*, int);
 extern u8* fn_800CD204(int);
@@ -39,18 +30,16 @@ extern void fn_80080A94(f32);
 extern void fn_80080C24(const char*);
 extern int fn_801D09F0(void);
 extern int fn_80290DDC(char*, const char*, ...);
-typedef struct BD { u8 pad[0x100]; int x100[9]; int n; } BD;
-typedef struct BP { u8 pad[0x30]; int st; int t; int cur[6]; int x50; s16 inc[6]; u8 pad60[0x60-0x60]; void* arch; } BP;
 extern void fn_8007E7B4(void);
 extern void fn_801C6EAC(const char*, const char*, char*);
 extern int fn_8023F880(const char*);
 extern void fn_8023F1A0(const char*, int);
 extern void fn_800068A0(void*, const char*);
-extern void fn_801846D0(BP*, f32, f32);
-extern void fn_80184BEC(BP*, f32, f32);
-extern BD* fn_8008D750(void);
-extern int fn_8008DB58(BD*);
-extern int fn_8008DC34(BD*);
+extern void fn_801846D0(ArchieveProc*, f32, f32);
+extern void fn_80184BEC(ArchieveProc*, f32, f32);
+extern BonusTally* fn_8008D750(void);
+extern int fn_8008DB58(BonusTally*);
+extern int fn_8008DC34(BonusTally*);
 extern void fn_802512C4(f32);
 extern double fn_80295CF0(double);
 static inline void Sprite(void* arch, int tile, f32 x, f32 y, f32 w, f32 h) {
@@ -71,7 +60,7 @@ static inline void Tile(void* arch, int tile, f32 x, f32 y) {
     h = (*t)->x0;
     Sprite(arch, tile, x, y, w, h);
 }
-void fn_8018508C(BP* p) {
+void fn_8018508C(ArchieveProc* p) {
     char path[0x80];
     fn_801C6EAC("window/achieve/achieve", ".cms", path);
     if (fn_8023F880(path)) {
@@ -89,23 +78,23 @@ void fn_8018508C(BP* p) {
         fn_8007E164();
     }
 }
-void fn_801854B4(BP* p) {
+void fn_801854B4(ArchieveProc* p) {
     /*P*/
     int i;
-    BD* d;
+    BonusTally* d;
     /*E*/
     char path[0x80];
     d = fn_8008D750();
     fn_802512C4(1000.0f);
     p->arch = 0;
-    p->st = 0;
-    p->t = 0;
+    p->state = 0;
+    p->timer = 0;
     for (i = 0; i < 6; i++) {
-        p->cur[i] = 0;
-        p->inc[i] = (int)fn_80295CF0(d->x100[i]);
-        if (p->inc[i] < 1) p->inc[i] = 1;
+        p->shown[i] = 0;
+        p->step[i] = (int)fn_80295CF0(d->amount[i]);
+        if (p->step[i] < 1) p->step[i] = 1;
     }
-    p->x50 = fn_8008DC34(d) - fn_8008DB58(d);
+    p->total = fn_8008DC34(d) - fn_8008DB58(d);
     fn_801C6EAC("window/achieve/achieve", ".cms", path);
     fn_8023F1A0(path, 0);
 }

@@ -1,6 +1,8 @@
-#include "game/rF_8017F400/gmap.h"
+#include "game/rF_8017F400/u_801813D0.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036BA4C) */
 
 extern "C" {
 
@@ -14,7 +16,6 @@ extern void fn_801820CC(GMap* g);
 extern void fn_80181788(GMap* g);
 extern void fn_80181470(GMap* g);
 extern void fn_80183FE8(GMap* g, u8 idx, GMapInfo* info, GMapProc* proc);
-extern u8 lbl_80387FF0[]; /* process class: GMapProc */
 
 /* GMapProc update / draw */
 void fn_80184398(GMapProc* p)
@@ -83,6 +84,21 @@ void fn_801843EC(GMapProc* p)
     Proc_Delete(lbl_804CB908[p->idx]->proc21C);
 }
 
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80387FF0[];
+#else
+#pragma pool_strings off /* the name is an object of its own, not part of the functions' pool */
+/* script of the process that owns a gmap (GMapProc) */
+void* lbl_80387FF0[] = {
+    (void*)0x2003, (void*)"E_GMapDisp", /* name */
+    (void*)0x100A,                      /* wait one frame */
+    (void*)0x2004, (void*)fn_801843EC,  /* call when the process ends */
+    (void*)0x201A, (void*)fn_80184398,  /* call every frame */
+    0,
+};
+#pragma pool_strings on
+#endif
+
 /* create gmap for chapter id */
 void fn_8018454C(const char* id, void* parent)
 {
@@ -96,7 +112,7 @@ void fn_8018454C(const char* id, void* parent)
     for (int i = 0; i < 2; i++) {
         if (lbl_804CB908[i] == NULL) {
             GMap* g;
-            g = lbl_804CB908[i] = (GMap*)fn_80078CCC(sizeof(GMap), lbl_8036BA4C + 0x1A3, 0);
+            g = lbl_804CB908[i] = (GMap*)fn_80078CCC(sizeof(GMap), "", 0);
             memset(g, 0, sizeof(GMap));
             g->proc = (GMapProc*)fn_80081050(lbl_80387FF0, parent);
             g->proc->idx = i;

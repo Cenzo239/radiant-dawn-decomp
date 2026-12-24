@@ -1,61 +1,10 @@
-/* Config menu input handler. StringPool is scaffolding: it sets the pool offsets and is not game code. */
-#include "game/rF_8017F400/types.h"
+/* Config menu input handler. */
+#include "game/rF_8017F400/u_80186F8C.h"
 #pragma auto_inline off
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036C0A8) */
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_8018F4F4(const char** p) {
-    p[0] = "%s %s %s";
-    p[1] = "MCFG_SELE_ITEMS";
-    p[2] = "MCFG_SELE_CONTENTS";
-    p[3] = "MCFG_RETURN";
-    p[4] = "MCFG_CHANGE";
-    p[5] = "[%s]";
-    p[6] = "MCFG_MAP";
-    p[7] = "MCFG_IDENT";
-    p[8] = "dummy";
-    p[9] = "MCFG_OFF";
-    p[10] = "MCFG_NORMAL_2";
-    p[11] = "MCFG_HORIZON";
-    p[12] = "MCFG_NORMAL";
-    p[13] = "MCFG_MANUAL";
-    p[14] = "MCFG_FAST";
-    p[15] = "MCFG_SLOW";
-    p[16] = "MCFG_MAXSPEED";
-    p[17] = "MCFG_ON";
-    p[18] = "1";
-    p[19] = "2";
-    p[20] = "3";
-    p[21] = "4";
-    p[22] = "5";
-    p[23] = "6";
-    p[24] = "MCFG_SIMPLE";
-    p[25] = "MCFG_DETAIL";
-    p[26] = "MCFG_CAPTION";
-    p[27] = "MCFG_RM_VERTICAL";
-    p[28] = "MCFG_RM_HORIZON";
-    p[29] = "MCFG_NORMAL_E";
-    p[30] = "MCFG_REVERSE";
-    p[31] = "MCFG_WIDE";
-    p[32] = "MCFG_ADJUST_A";
-    p[33] = "MCFG_MONO";
-    p[34] = "MCFG_STEREO";
-    p[35] = "MCFG_SURROUND";
-    p[36] = "MCFG_AUTO";
-    p[37] = "window/configmode/configmode";
-    p[38] = ".cms";
-    p[39] = "SFX_SYS_CURSOR_WINDOW_MOVE2";
-    p[40] = "SFX_SYS_CANCEL1";
-    p[41] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
-    p[42] = "SFX_SYS_SELECT1";
-}
-#pragma pop
 
-typedef struct CfgEnt { u8 k; u8 a; u8 b; u8 pad[5]; const char* name; } CfgEnt;
 typedef struct Cfg { u8 pad[0x36]; s16 x36; u8 pad38[4]; f32 x3c; s16 x40, x42, x44, x46; u8 x48; u8 x49; s16 x4a, x4c, x4e, x50, x52, x54; u8 pad56[0x64-0x56];
   u16 x64; u8 x66, x67, x68; s8 x69; s8 x6a; u8 x6b, x6c, x6d, x6e, x6f, x70; s8 x71, x72, x73, x74, x75; u8 pad76[6]; u8 x7c; u8 x7D[1]; } Cfg;
 class Pad { public: virtual void v08(); virtual void v0C(); virtual int v10(); virtual int v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30();
@@ -63,7 +12,6 @@ class Pad { public: virtual void v08(); virtual void v0C(); virtual int v10(); v
  virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0();
  virtual int vA4(); virtual void vA8(int); };
 extern Pad* lbl_804CB5B8;
-extern u8 lbl_803881E8[];
 extern u8* fn_8024BC94(void);
 extern void fn_80253EE4(const char*, f32);
 extern void fn_80083DC4(void*, int);
@@ -79,21 +27,21 @@ extern void fn_8007A84C(int);
 extern u8 fn_80109A10(void);
 extern u8 fn_801099A0(void);
 extern int fn_801D09F0(void);
-static inline CfgEnt* EntAt(int k) { CfgEnt* p; if (k < 0) return 0; p = (CfgEnt*)(lbl_803881E8 + (k << 4)); if (k >= 0x1D) p = 0; return p; }
+static inline ConfigItem* EntAt(int k) { ConfigItem* p; if (k < 0) return 0; p = &lbl_803881E8[k]; if (k >= 0x1D) p = 0; return p; }
 static inline int Flg(void) {
     u32 f;
     int t;
-    f = *(u32*)(fn_8024BC94() + 0x20);
+    f = *(u32*)(fn_8024BC94() + 0x20); /* bits 0..3: the difficulties on which the game was cleared */
     t = f & 1;
     if (t == 0) t = (f >> 1) & 1;
     if (t == 0) t = (f >> 2) & 1;
     if (t == 0) t = (f >> 3) & 1;
     return t;
 }
-static inline int Vis(CfgEnt* e) {
+static inline int Vis(ConfigItem* e) {
     if (e == 0) return 0;
-    if (Flg()) return e->b;
-    return e->a;
+    if (Flg()) return e->showCleared;
+    return e->show;
 }
 #define MOVE2 fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE2", 0.0f)
 #define MOVED { c->x49 = 4; c->x4e = c->x4a; c->x50 = c->x4c; c->x52 = 0x10; c->x54 = (c->x48 - c->x42) * 0x20 + 0x5c; }
@@ -195,8 +143,8 @@ void fn_8018F4F4(Cfg* c) {
     }
     if (old != c->x48) fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     if (EntAt(c->x48) == 0) return;
-    switch (EntAt(c->x7D[c->x48])->k) {
-    case 0:
+    switch (EntAt(c->x7D[c->x48])->id) {
+    case CFG_ANIM:
         if ((trig & 0x400) && c->x66 == 3) {
             fn_80083DC4(c, 1);
             fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
@@ -208,12 +156,12 @@ void fn_8018F4F4(Cfg* c) {
             c->x66 = fn_8018F3AC(c->x66, t, 4);
         }
         break;
-    case 1: TGOFF(0x200)
-    case 2: CY(x67, 2) break;
-    case 3: CY(x68, 3) break;
-    case 4: STEP(x69)
-    case 5: TGON(1)
-    case 6: {
+    case CFG_BTLCAM: TGOFF(0x200)
+    case CFG_GAMESPEED: CY(x67, 2) break;
+    case CFG_MESSSPEED: CY(x68, 3) break;
+    case CFG_GRID: STEP(x69)
+    case CFG_TERWIN: TGON(1)
+    case CFG_UNITWIN: {
         int o = c->x6a;
         if (trig & L) {
             if (o == 0) c->x6a = 6; else if (o == 1) c->x6a = 0; else c->x6a = c->x6a - 1;
@@ -232,33 +180,33 @@ void fn_8018F4F4(Cfg* c) {
         if (c->x6a != o) MOVE2;
         break;
     }
-    case 7: CY(x6b, 2) break;
-    case 8: {
+    case CFG_BTLWIN: CY(x6b, 2) break;
+    case CFG_CTRLINFO: {
         int o = c->x6c;
         if (trig & L) { int t = o - 1; c->x6c = t < 1 ? 2 : t; } else if (rep & L) { int t = o - 1; c->x6c = t < 1 ? 1 : t; }
         if (trig & R) { int t = c->x6c + 1; c->x6c = t > 2 ? 1 : t; } else if (rep & R) { int t = c->x6c + 1; c->x6c = t > 2 ? 2 : t; }
         if (c->x6c != o) MOVE2;
         break;
     }
-    case 9: TGON(0x800)
-    case 10: TGON(0x2000)
-    case 11: TGON(0x4000)
-    case 12: TGON(2)
-    case 13: {
+    case CFG_HP_GAUGE: TGON(0x800)
+    case CFG_UNITMASK: TGON(0x2000)
+    case CFG_UNITCIRCLE: TGON(0x4000)
+    case CFG_HELP: TGON(2)
+    case CFG_REMOTE_DIR: {
         BOOL b; if (lbl_804CB5B8->v14() == 0 || lbl_804CB5B8->v14() == 1) b = 1; else b = 0;
         if (b) CY(x6d, 1)
         break;
     }
-    case 14: TGON(4)
-    case 15: TGON(8)
-    case 16: TGOFF(0x400)
-    case 17:
+    case CFG_CAMUD: TGON(4)
+    case CFG_CAMLR: TGON(8)
+    case CFG_WIDE: TGOFF(0x400)
+    case CFG_ADJUST:
         if (trig & 0x400) { fn_80083DC4(c, 2); fn_80253EE4("SFX_SYS_SELECT1", 0.0f); }
         break;
-    case 18: TGON(0x10)
-    case 19: TGON(0x20)
-    case 20: TGON(0x100)
-    case 21: {
+    case CFG_AUTOCUR: TGON(0x10)
+    case CFG_AUTOTURNEND: TGON(0x20)
+    case CFG_TALKSFX: TGON(0x100)
+    case CFG_SND_OUTPUT: {
         o70 = c->x70;
         {
         if (trig & L) { int t = o70 - 1; c->x70 = t < 0 ? 2 : t; } else if (rep & L) { int t = o70 - 1; c->x70 = t < 0 ? 0 : t; }
@@ -269,11 +217,11 @@ void fn_8018F4F4(Cfg* c) {
         }
         break;
     }
-    case 22: VOL(x71, fn_80250AB4)
-    case 23: VOL(x72, fn_80250C0C)
-    case 24: VOL(x73, fn_80250B60)
-    case 25: VOL(x74, fn_80250CB8)
-    case 26: {
+    case CFG_BGM: VOL(x71, fn_80250AB4)
+    case CFG_SE: VOL(x72, fn_80250C0C)
+    case CFG_ENV: VOL(x73, fn_80250B60)
+    case CFG_VOICE: VOL(x74, fn_80250CB8)
+    case CFG_RUMBLE: {
         int nz; nz = lbl_804CB5B8->vA4() != 0; if (nz) {
             o1a = (s8)(u8)c->x75;
             if (trig & L) { int t = o1a - 1; c->x75 = t < 0 ? 2 : t; } else if (rep & L) { int t = o1a - 1; c->x75 = t < 0 ? 0 : t; }
@@ -285,7 +233,7 @@ void fn_8018F4F4(Cfg* c) {
             }
         }
         break; }
-    case 28:
+    case CFG_DEFAULT:
         if (trig & 0x400) {
             int z = 0;
             c->x66 = z; c->x67 = z; c->x68 = 1; c->x69 = 0x14; c->x6a = 1; c->x6b = z; c->x6c = 2; c->x6d = 1;
@@ -300,7 +248,7 @@ void fn_8018F4F4(Cfg* c) {
             fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
         }
         break;
-    case 27: TGON(0x80)
+    case CFG_ACHIEVE: TGON(0x80)
     }
 }
 }

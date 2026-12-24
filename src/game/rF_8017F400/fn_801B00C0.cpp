@@ -1,85 +1,56 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801B00C0.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DCE0) */
 
 extern "C" {
 
-typedef struct Names1 { const char* a[5][6]; } Names1;
-typedef struct Names2 { const char* a[6][2]; } Names2;
+/* Scaffolding, not game code: the pool offsets of the strings of the unit's other files. */
+#pragma push
+#pragma force_active off
+void StringPool_801B00C0(const char** p) {
+    p[0] = "TUT_CHAPTER";
+    p[1] = "TUT_CATEGORY";
+    p[2] = "TUT_INITIAL";
+    p[3] = "TUT_DATA";
+    p[4] = "MH_TUT_CHAPTER_TAB";
+    p[5] = "MH_TUT_CATEGORY_TAB";
+    p[6] = "MH_TUT_INITIAL_TAB";
+    p[7] = "MH_TUT_TAG";
+    p[8] = "MH_TUT_ITEM";
+    p[9] = "SFX_SYS_CANCEL1";
+    p[10] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
+    p[11] = "SFX_SYS_MISS1";
+    p[12] = "SFX_SYS_SELECT3";
+    p[13] = "AllPush";
+    p[14] = "AllPop";
+    p[15] = "Startup";
+    p[16] = "MapReload";
+    p[17] = "UnitDispReload";
+    p[18] = "MapUpdate";
+    p[19] = "TutEntryCommon";
+    p[20] = "ComebackFunc";
+    p[21] = "MT_EX";
+    p[22] = "MT_CAP_ITEM";
+    p[23] = "MT_CAP_TAG";
+    p[24] = "MT_CAP_TAB";
+}
+#pragma pop
 
-typedef struct Lang {
-    u8 pad[0x1BC8];
-    u8 lang;
-} Lang;
-
-typedef struct Save {
-    u8 pad[0x11];
-    u8 x11;
-} Save;
-
-extern Names1 lbl_8036DA88;
-extern Names2 lbl_8036DC60;
-extern u8 lbl_803CAB38[];
-extern Lang* fn_8024BC94(void);
-extern Save* fn_80060728(void* p);
 extern void fn_8023F1A0(const char* path, int a);
-extern int fn_801D09F0(void);
 
-/* picture list and shared state */
 struct E { E() {} char c; };
 
-typedef struct LData {
-    void* res;  /* 0x00 */
-    void* x4;   /* 0x04 */
-    u8 pad8[0x18 - 8];
-    void* x18;  /* 0x18 */
-    int x1C;
-    int x20;
-    int x24;
-    int x28;
-    int x2C;
-    int x30;
-    int x34;
-    int x38;
-    int x3C;
-    int x40;
-    int x44;
-    int x48;
-    int x4C;
-    int x50;
-    int x54;
-    int x58;
-    int x5C;
-    int x60;
-    int x64;
-    f32 x68;
-} LData;
-
-extern LData* lbl_804CB9BC;
-extern void* lbl_804CB9B8;
-extern int lbl_804CB9C0;
-extern int lbl_804CB9C4;
-extern int lbl_804CB9C8;
 extern void fn_801B3B3C(void* p, E e);
 extern void fn_801B3E68(void* p, E e);
 extern void fn_801B4280(void* p, E e);
 extern void fn_801B05F8(void);
 
-static inline const char* Name1(void) {
-    Names1 t = lbl_8036DA88;
-    int lang = (s8)fn_8024BC94()->lang;
-    return t.a[fn_80060728(lbl_803CAB38)->x11][lang];
-}
-
-static inline const char* Name2(void) {
-    Names2 t = lbl_8036DC60;
-    int w = fn_801D09F0();
-    return t.a[(s8)fn_8024BC94()->lang][w];
-}
-
 void fn_801B00C0(void) {
-    fn_8023F1A0(Name1(), 0);
-    fn_8023F1A0(Name2(), 0);
+    fn_8023F1A0(TutDataPath(), 0);
+    fn_8023F1A0(TutPicPath(), 0);
 }
 
 static inline void Draw0(void* x) { fn_801B3B3C(x, E()); }
@@ -89,13 +60,13 @@ static inline void Draw2(void* x) { fn_801B4280(x, E()); }
 void fn_801B0418(void) {
     switch (lbl_804CB9BC->x24) {
     case 0:
-        Draw0(lbl_804CB9BC->x18);
+        Draw0(lbl_804CB9BC->list);
         break;
     case 1:
-        Draw1(lbl_804CB9BC->x18);
+        Draw1(lbl_804CB9BC->list);
         break;
     case 2:
-        Draw2(lbl_804CB9BC->x18);
+        Draw2(lbl_804CB9BC->list);
         break;
     }
 }
@@ -137,8 +108,6 @@ void fn_801B0530(void) {
     fn_801B05F8();
 }
 
-
-extern char lbl_8036DCE0[];
 extern const char* fn_800D0864(const char* s);
 
 const char* fn_801B092C(void) {
@@ -147,21 +116,21 @@ const char* fn_801B092C(void) {
     case 0:
         switch (lbl_804CB9BC->x24) {
         case 0:
-            s = lbl_8036DCE0 + 0x2E;
+            s = "MH_TUT_CHAPTER_TAB";
             break;
         case 1:
-            s = lbl_8036DCE0 + 0x41;
+            s = "MH_TUT_CATEGORY_TAB";
             break;
         case 2:
-            s = lbl_8036DCE0 + 0x55;
+            s = "MH_TUT_INITIAL_TAB";
             break;
         }
         break;
     case 1:
-        s = lbl_8036DCE0 + 0x68;
+        s = "MH_TUT_TAG";
         break;
     case 2:
-        s = lbl_8036DCE0 + 0x73;
+        s = "MH_TUT_ITEM";
         break;
     }
     return fn_800D0864(s);
@@ -178,7 +147,7 @@ void fn_801B0DD8(void) {
 }
 
 void fn_801B0E28(void) {
-    int max = (*(int*)lbl_804CB9BC->x18 - 8) * 32;
+    int max = (lbl_804CB9BC->list->size - 8) * 32;
     lbl_804CB9BC->x2C++;
     if (lbl_804CB9BC->x2C - lbl_804CB9BC->x38 / 32 >= 7) {
         lbl_804CB9BC->x38 += 32;
@@ -188,19 +157,17 @@ void fn_801B0E28(void) {
     }
 }
 
-
 extern void* fn_800C3558(void);
 extern void fn_801D0C88(void* a, const char* s);
 extern void fn_80062598(void* a, void* b);
 
 void fn_801B1DC8(void) {
-    fn_801D0C88(fn_800C3558(), lbl_8036DCE0 + 0xC9);
+    fn_801D0C88(fn_800C3558(), "AllPush");
 }
 
 void fn_801B1ED4(void) {
     fn_80062598(lbl_803CAB38, lbl_804CB9B8);
 }
-
 
 extern void fn_801BCA5C(f32 v);
 extern void fn_80072ACC(int a, int b, int c, int d, int e, int f, int g);
@@ -228,7 +195,75 @@ void fn_801B3688(void) {
     fn_801BCA5C(10.0f);
 }
 
-extern u8 lbl_80389328[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80389328[];
+#else
+extern void fn_80068C08(void);
+extern void fn_80068C58(void);
+extern void fn_80185720(void);
+extern void fn_801930DC(void);
+extern void fn_801B01E4(void);
+extern void fn_801B0850(void);
+extern void fn_801B10B0(void);
+extern void fn_801B1B10(void);
+extern void fn_801B1DF8(void);
+extern void fn_801B1EE4(void);
+#pragma pool_strings off /* the name is an object of its own, not part of the functions' pool */
+/* Process script of the menu. fn_80083DC4 sends it to a label (0x1001 and the number in the high half): 1 input,
+ * 2 show the chosen tutorial, 3 come back from it (fn_801B3A30), 5 close. */
+void* lbl_80389328[79] = {
+    (void*)0x2003, (void*)"E_TutorialMenu",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x32102, (void*)0xC8,
+    (void*)0x1104,
+    (void*)0x200F, (void*)fn_80068C58,
+    (void*)0x200F, (void*)fn_80185720,
+    (void*)0x200F, (void*)fn_801930DC,
+    (void*)0x200F, (void*)fn_801B00C0,
+    (void*)0x201A, (void*)fn_801B01E4,
+    (void*)0x2004, (void*)fn_801B0850,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_801B04A4,
+    (void*)0x22102, (void*)0xC8,
+    (void*)0x11001,
+    (void*)0x201A, (void*)fn_801B10B0,
+    (void*)0x21001,
+    (void*)0x200F, (void*)fn_801B1B10,
+    (void*)0x32102, (void*)0xC8,
+    (void*)0x1104,
+    (void*)0x200F, (void*)fn_80068C08,
+    (void*)0x200F, (void*)fn_801B1DC8,
+    (void*)0x200F, (void*)fn_801B1ED4,
+    (void*)0x200F, (void*)fn_801B1EE4,
+    (void*)0x100A,
+    (void*)0x22102, (void*)0xC8,
+    (void*)0x1100C,
+    (void*)0x31001,
+    (void*)0x12102, (void*)0,
+    (void*)0x200F, (void*)fn_80068C58,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801B1ED4,
+    (void*)0x200F, (void*)fn_801B1DF8,
+    (void*)0x200F, (void*)fn_80068C58,
+    (void*)0x200F, (void*)fn_801930DC,
+    (void*)0x200F, (void*)fn_801B00C0,
+    (void*)0x201A, (void*)fn_801B01E4,
+    (void*)0x2004, (void*)fn_801B0850,
+    (void*)0x200F, (void*)fn_801B0530,
+    (void*)0x22102, (void*)0xC8,
+    (void*)0x1100C,
+    (void*)0x51001,
+    (void*)0x32102, (void*)0xC8,
+    (void*)0x1104,
+    (void*)0x200F, (void*)fn_80068C08,
+    (void*)0x22102, (void*)0xC8,
+    0,
+};
+#pragma pool_strings on
+/* message of the list node allocator (an inline function, see Push in fn_801B05F8.cpp); other units share this copy */
+char lbl_80389464[] = "Memory allocation failure";
+#endif
 extern void* fn_80081194(void* cls, void* parent);
 extern void* fn_80078CCC(u32 size, const char* tag, int arg);
 extern void memset(void* p, int v, u32 n);
@@ -239,12 +274,12 @@ extern void fn_80083DC4(void* p, int r);
 
 typedef struct LProc {
     u8 pad[0x30];
-    LData* d;
+    TutMenu* d;
 } LProc;
 
 static inline void NewProc(void* parent) {
     lbl_804CB9B8 = fn_80081194(lbl_80389328, parent);
-    ((LProc*)lbl_804CB9B8)->d = (LData*)fn_80078CCC(0x6C, lbl_8036DCE0 + 0x147, 0);
+    ((LProc*)lbl_804CB9B8)->d = (TutMenu*)fn_80078CCC(0x6C, "", 0);
     lbl_804CB9BC = ((LProc*)lbl_804CB9B8)->d;
     memset(lbl_804CB9BC, 0, 0x6C);
 }
@@ -262,9 +297,7 @@ void fn_801B3A30(void) {
 }
 
 const char* fn_801B3ABC(void) {
-    Names1 t = lbl_8036DA88;
-    int lang = (s8)fn_8024BC94()->lang;
-    return t.a[fn_80060728(lbl_803CAB38)->x11][lang];
+    return TutDataPath();
 }
 
 }

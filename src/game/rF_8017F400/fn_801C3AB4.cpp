@@ -1,8 +1,7 @@
 /* fn_801C3AB4: draws the circular gauge "cur / max" (tile 0x17 as background, two numbers, then a ring of quads
  * from 0 to `v` in steps of max/18, drawn 9 times: once dark and 8 times offset by a pulsing glow). Names guessed.
  *   - lbl_804CB9E8 (pulse, .sbss) and lbl_804CA8F8 (step, .sdata, initially 0.02f) are almost certainly
- *     function-local statics; the first is a global here, the second an extern. The two offset tables are
- *     lbl_8036E0D0 / lbl_8036E0F4.
+ *     function-local statics; here they are globals. The two offset tables are lbl_8036E0D0 / lbl_8036E0F4.
  *   - `ratio` is unused: the original's int-to-float scratch slots alternate as if one more conversion of `max`
  *     followed the clamp, so a value like this was computed there and dropped.
  *   - Register colouring follows the declaration order; sc, dt and t come last (many neighbours, coloured first),
@@ -18,13 +17,14 @@ extern double fn_80295534(double); /* cos */
 extern double fn_80295940(double); /* sin */
 extern void fn_80080538(f32, f32, f32, f32);
 extern void fn_80080558(f32, f32, f32, f32);
-/* pulse value (function-local static in the original, most likely) */
+/* pulse value and pulse step (function-local statics in the original, most likely) */
 #if TARGET_PC /* the port takes the data objects from the dtk split */
 extern f32 lbl_804CB9E8;
+extern f32 lbl_804CA8F8;
 #else
 f32 lbl_804CB9E8;
+f32 lbl_804CA8F8 = 0.02f;
 #endif
-extern f32 lbl_804CA8F8;      /* pulse step, starts at 0.02f */
 void fn_801C3AB4(int max, f32 x, f32 y, f32 v);
 }
 static inline f32 Ang(f32 t, int max, f32 pi) { return 0.5f * pi + pi * (2.0f * (t / max)); }

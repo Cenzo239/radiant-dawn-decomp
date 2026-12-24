@@ -1,19 +1,13 @@
-/* fn_8019F5E8: file menu sound fade; fn_8019FD1C: buffer holder destructor; fn_8019FF0C: help window scissor callback. */
-#include "game/rF_8017F400/types.h"
+/* fn_8019F5E8: file menu sound fade; fn_8019FD1C: destructor of CardData as its class table (lbl_80388858) names it. */
+#include "game/rF_8017F400/u_801945C0.h"
 extern "C" {
 class Snd { public: virtual void v08(); virtual void v0C(); virtual int v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(int); virtual void v28(int); };
 typedef struct Fm { u8 pad[0x14]; u8 x14; } Fm;
-typedef struct Buf { void* p; u8 pad4[0xc-4]; u8 own; u8 padd[3]; void* vt; } Buf;
-typedef struct HW { u8 pad[0xf4]; f32 xf4, xf8; u8 padfc[0x10c-0xfc]; f32 x10c, x110; } HW;
 extern Fm* lbl_804CB934;
 extern int fn_800CD4DC(void);
 extern Snd* fn_8024F3FC(int);
 extern void fn_80250D64(int, f32, f32);
-extern char lbl_80380940[];
-extern void fn_80078E24(void*);
 extern void fn_80079210(void*);
-extern HW lbl_8041EB20;
-extern void fn_803080DC(u32, u32, u32, u32);
 void fn_8019F5E8(void) {
     f32 v = 500.0f;
     switch (lbl_804CB934->x14) {
@@ -38,28 +32,11 @@ void fn_8019F5E8(void) {
     }
     fn_80250D64(6, 1.0f, v);
 }
-Buf* fn_8019FD1C(Buf* b, int del) {
-    if (b) {
-        if (b) {
-            if (b) {
-                b->vt = lbl_80380940;
-                if (b->own) {
-                    fn_80078E24(b->p);
-                    b->p = 0;
-                    b->own = 0;
-                }
-            }
-        }
-        if (del > 0) fn_80079210(b);
+CardData* fn_8019FD1C(CardData* s, int del) {
+    if (s) {
+        s->buf.~MemWriter();
+        if (del > 0) fn_80079210(s);
     }
-    return b;
-}
-void fn_8019FF0C(void) {
-    HW* w = &lbl_8041EB20;
-    f32 c, b, a;
-    c = w->x10c;
-    b = w->xf8;
-    a = w->xf4;
-    fn_803080DC(8.0f + a, 8.0f + b, c - 16.0f, w->x110 - 8.0f);
+    return s;
 }
 }

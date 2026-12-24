@@ -1,10 +1,11 @@
 #include "game/rF_8017F400/types.h"
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the name of the process is .rodata (lbl_8036C348) */
 
 extern "C" {
 
-/* fade/overlay process (class lbl_803885F0) */
+/* the process that shows the help text of the buttons ("E_CtrlInfo"); fn_801912E0 draws it */
 typedef struct FadeProc {
     u8 pad[0x30];
     u16 flags;  /* 0x30 */
@@ -14,7 +15,7 @@ typedef struct FadeProc {
     s16 alpha;  /* 0x38 */
 } FadeProc;
 
-extern u8 lbl_803885F0[];
+extern void* lbl_803885F0[];
 extern void fn_801912E0(void* arg);
 #if TARGET_PC
 extern FE10_PROTO void fn_80177284(ptr32<const void>, void* arg); /* register draw callback */
@@ -43,6 +44,17 @@ void fn_80192F48(FadeProc* p)
 void fn_80192F74(void)
 {
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Script of the process */
+void* lbl_803885F0[] = {
+    (void*)0x2003, (void*)"E_CtrlInfo", /* name */
+    (void*)0x2004, (void*)fn_80192F74,  /* call when the process ends */
+    (void*)0x200F, (void*)fn_80192F48,  /* call */
+    (void*)0x100B,                      /* stay */
+    0,
+};
+#endif
 
 void fn_80192F78(void* parent)
 {

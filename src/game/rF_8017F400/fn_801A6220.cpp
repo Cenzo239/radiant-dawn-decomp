@@ -4,11 +4,11 @@
    - the tail's x is the same variable as the first part's (xi reused), its y a separate local declared at the top;
    - yi through a block temp ({ int t = ...; yi = t; }), tile declared at the top;
    - the row loop's y as an own local `ly` declared right after `def`;
-   - declaration order xi, it, tile, sel, h, yi, y2, def, ly, w, u, i (found by random search over these knobs);
-   - strings through lbl_8036D22C + offset like the rest of the unit ("%s" 0x66, "MP_LV" 0x69, "%2d" 0x6F,
-     "MP_HP" 0x73, "%3d" 0x5B, "/%3d" 0x79). */
-#include "game/rF_8017F400/types.h"
+   - declaration order xi, it, tile, sel, h, yi, y2, def, ly, w, u, i (found by random search over these knobs). */
+#include "game/rF_8017F400/u_801A4068.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D22C) */
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
@@ -23,11 +23,7 @@ struct ItemDef { u8 pad[0x16]; u16 x16; };
 struct ItemRef { ItemDef* d; };
 struct UDef { u8 pad[0xE1]; u8 xE1; };
 struct Unit { u8 pad[0xEC]; UDef* xEC; void* xF0; u8 pF4[0xA]; s8 xFE; u8 pFF[0x15]; s8 x114; u8 p115[3]; u8 x118; };
-struct Sel { int x0; u8 p4[0x10]; Unit* u; };
-typedef struct OData { u8 pad[0xC]; void* arch; u8 p10[0x310]; Sel* x320; u8 p324[0x10]; void* x334; u8 p338; u8 x339; } OData;
-extern OData* lbl_804CB964;
 extern u8 lbl_803E7290[];
-extern char lbl_8036D22C[];
 extern void fn_801A3FF8(void* p);
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
@@ -102,7 +98,7 @@ void fn_801A6220(f32 x, f32 y) {
     int xi;
     ItemRef* it;
     u16 tile;
-    Sel* sel;
+    JyokyoLine* sel;
     int h;
     int yi;
     int y2;
@@ -111,41 +107,41 @@ void fn_801A6220(f32 x, f32 y) {
     int w;
     Unit* u;
     int i;
-    sel = lbl_804CB964->x320;
+    sel = lbl_804CB964->cur;
     if (sel == 0) return;
-    if (sel->u == 0) return;
+    if (sel->unit == 0) return;
     fn_801BCA5C(-1.0f);
     xi = (int)x;
     { int t = (int)(17.0f + y); yi = t; }
     {
-    tile = sel->x0 + 0xB;
+    tile = sel->side + 0xB;
     w = 0x150; h = 0x90;
     F(tile, 0xC4, xi, yi, w, h);
     }
     fn_801BCA5C(-1.0f);
     fn_80070688(xi, yi, w, h);
-    u = sel->u;
+    u = (Unit*)sel->unit;
     def = u->xEC;
     fn_801BCA5C(-1.0f);
     ly = yi + 0x28; for (i = 0; i < 4; i++) { fn_80074EB4(xi + 0xC, ly, 200, 160); ly += 0x1C; }
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80118C44(def));
+    fn_80290DDC(buf, "%s", fn_80118C44(def));
     fn_800CB278(xi + 0x2A, yi + 0x14, 1, buf);
     {
     ((IconFont*)lbl_803E7290)->draw(xi + 0x12, yi + 0x14, fn_801196F0(Cls(u)));
     }
     fn_801BCA94();
-    fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80118F00(u->xF0));
+    fn_80290DDC(buf, "%s", fn_80118F00(u->xF0));
     fn_800CB278(xi + 0x12, yi + 0x30, 1, buf);
-    fn_800CB278(xi + 0x12, yi + 0x4C, 9, fn_800D0864(lbl_8036D22C + 0x69));
-    fn_800CB278(xi + 0x32, yi + 0x4C, 1, lbl_8036D22C + 0x6F, u->xFE);
-    fn_800CB278(xi + 0x56, yi + 0x4C, 9, fn_800D0864(lbl_8036D22C + 0x73));
-    fn_800CB278(xi + 0x72, yi + 0x4C, 1, lbl_8036D22C + 0x5B, u->x114);
-    fn_800CB278(xi + 0x9E, yi + 0x4C, 0xC, lbl_8036D22C + 0x79, fn_801237EC(u));
+    fn_800CB278(xi + 0x12, yi + 0x4C, 9, fn_800D0864("MP_LV"));
+    fn_800CB278(xi + 0x32, yi + 0x4C, 1, "%2d", u->xFE);
+    fn_800CB278(xi + 0x56, yi + 0x4C, 9, fn_800D0864("MP_HP"));
+    fn_800CB278(xi + 0x72, yi + 0x4C, 1, "%3d", u->x114);
+    fn_800CB278(xi + 0x9E, yi + 0x4C, 0xC, "/%3d", fn_801237EC(u));
     if (fn_8012759C(u)) {
         it = fn_8012759C(u);
-        fn_80290DDC(buf, lbl_8036D22C + 0x66, fn_80110F08(it));
+        fn_80290DDC(buf, "%s", fn_80110F08(it));
         fn_800CB278(xi + 0x2A, yi + 0x68, 1, buf);
         ((IconFont*)lbl_803E7290)->draw(xi + 0x12, yi + 0x68, (u8)(it->d ? it->d->x16 : 0) + 0x81);
     }
@@ -178,19 +174,19 @@ void fn_801A6220(f32 x, f32 y) {
     fn_80312378(m2, m0, m0);
     }
     }
-    fn_80312344(m0, (u8*)lbl_804CB964->x334 + 0x10);
-    fn_80008F20(lbl_804CB964->x334, lbl_804CB964->x339);
-    fn_80008F64(lbl_804CB964->x334, 0xFF);
-    fn_800081D4(lbl_804CB964->x334);
-    fn_80007C58(lbl_804CB964->x334);
-    fn_800F629C(u, lbl_804CB964->x334);
+    fn_80312344(m0, (u8*)lbl_804CB964->model + 0x10);
+    fn_80008F20(lbl_804CB964->model, lbl_804CB964->infoAlpha);
+    fn_80008F64(lbl_804CB964->model, 0xFF);
+    fn_800081D4(lbl_804CB964->model);
+    fn_80007C58(lbl_804CB964->model);
+    fn_800F629C(u, lbl_804CB964->model);
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 120.0f, 1.0f);
     fn_8007E174(0, 0x410);
     fn_8007E7DC(0xFF);
     fn_8007E164();
     fn_800800D4(0xB);
-    fn_80080910(fn_801A3FF8, lbl_804CB964->x334);
+    fn_80080910(fn_801A3FF8, lbl_804CB964->model);
     fn_80080308();
     fn_800F7E40(0x32);
     fn_801BCA5C(5.0f);

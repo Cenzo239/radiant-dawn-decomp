@@ -367,7 +367,71 @@ void fn_801C6830(BProc2* p) {
     d->x = 16.0f;
     if (d->t <= 0) fn_80083B78(p);
 }
-extern u8 lbl_8038A8A8[];
+/* Process script of the unit info screen (BProc2), created by fn_801C6D2C. The lower half of a command word is the
+ * opcode, the upper half an argument: 0x2003 name, 0x2004 callback at the end, 0x2005 call every frame after the script,
+ * 0x200F call, 0x201A call every frame until fn_80083B78 stops it or fn_80083DC4 jumps to a label, 0x1001 label, 0x100C
+ * goto, 0x100A wait, 0x1110 wait for the file reads, 0x2102 screen fade (kind; milliseconds), 0x1104 wait for its end,
+ * 0 end. */
+extern void* lbl_8038A8A8[];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern void fn_801BCAC4(void);  /* asks for the effects of the screen */
+extern void fn_801C6034(void*); /* remembers page and unit, frees everything */
+extern void fn_80068C58(void);
+extern void fn_801930DC(void);
+extern void fn_801BE2A4(void*); /* draws the screen */
+extern void fn_801BCB08(void*); /* sets the screen up */
+extern void fn_801BCD90(void*); /* input while a page is shown */
+extern void fn_801BD070(void*); /* input while the help cursor is on */
+extern void fn_801C6554(void*); /* 7 frames for the next slide */
+extern void fn_801C6564(void*); /* the page slides out */
+extern void fn_801C6690(void*); /* next or previous page */
+extern void fn_801C66F4(void*); /* the page slides in */
+extern void fn_801C6820(void*); /* 7 frames for the next slide */
+extern void fn_801C692C(void*); /* next or previous unit */
+extern void fn_801C6C30(void*); /* the unit slides in (it slides out in fn_801C6830) */
+extern void fn_80068C08(void);
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the name is .sdata2 (0x804CF6D0), behind the literals of the functions above */
+void* lbl_8038A8A8[57] = {
+    (void*)0x2003, (void*)"E_Xinfo",
+    (void*)0x200F, (void*)fn_801BCAC4,
+    (void*)0x1110,
+    (void*)0x72102, (void*)200,
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_801C6034,
+    (void*)0x200F, (void*)fn_80068C58,
+    (void*)0x200F, (void*)fn_801930DC,
+    (void*)0x2005, (void*)fn_801BE2A4,
+    (void*)0x200F, (void*)fn_801BCB08,
+    (void*)0x100A,
+    (void*)0x1001,                      /* 0: a page */
+    (void*)0x201A, (void*)fn_801BCD90,
+    (void*)0x11001,                     /* 1: help cursor */
+    (void*)0x201A, (void*)fn_801BD070,
+    (void*)0x21001,                     /* 2: change of page */
+    (void*)0x200F, (void*)fn_801C6554,
+    (void*)0x201A, (void*)fn_801C6564,
+    (void*)0x200F, (void*)fn_801C6690,
+    (void*)0x201A, (void*)fn_801C66F4,
+    (void*)0x100C,
+    (void*)0x31001,                     /* 3: change of unit */
+    (void*)0x32102, (void*)116,
+    (void*)0x200F, (void*)fn_801C6820,
+    (void*)0x201A, (void*)fn_801C6830,
+    (void*)0x1104,
+    (void*)0x22102, (void*)116,
+    (void*)0x200F, (void*)fn_801C692C,
+    (void*)0x201A, (void*)fn_801C6C30,
+    (void*)0x100C,
+    (void*)0x41001,                     /* 4: the screen closes */
+    (void*)0x1104,
+    (void*)0x72102, (void*)200,
+    (void*)0x200F, (void*)fn_80068C08,
+    0,
+};
+#pragma pop
+#endif
 typedef struct PA { u8 pad[0x34]; int x34, x38, x3C, x40; } PA;
 PA* fn_801C6D2C(int a, void* parent, int b, int c, int d) {
     PA* r = (PA*)fn_80081194(lbl_8038A8A8, parent);

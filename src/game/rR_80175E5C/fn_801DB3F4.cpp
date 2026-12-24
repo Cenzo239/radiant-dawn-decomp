@@ -2,21 +2,15 @@
  * `#pragma opt_lifetimes off` keeps it in one register (r28) instead of splitting it into three webs. */
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(40000)
-#include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/rects.h"
+#include "game/rR_80175E5C/u_801D5DC4.h"
 #pragma opt_lifetimes off
 extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern void* lbl_804CBDF8;
 void fn_801D60D0(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D620C(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D6388(s16 x, s16 y, s16 w, s16 h, int fl, const Color& c, int flip);
-#define SPR(i) fn_80006A64(lbl_804CBDF8, lbl_8041EF60, i)
 static inline void Alpha(f32 v) { fn_8007E154(); fn_8007E720(v); fn_8007E164(); }
 void fn_801D68E4(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, const Color& c, int flip);
 void fn_801D6BC0(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, const Color& c, int flip);
-#define SPRB(i) fn_80006A64(lbl_804CBE08, lbl_8041EF60, i)
-extern void* lbl_804CBE08;
 static inline void Body_fn_801DB3F4(s16 x, s16 y, int w, int cur, int tot, int page, int fl) {
     int by;
     s16 tw = RW(lbl_804CBC70) + 0x3E;

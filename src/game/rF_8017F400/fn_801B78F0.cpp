@@ -5,7 +5,25 @@
 /* near miss: fn_801B78F0, 6 words. Only the rect copy: the original loads kRect.w, .h, then .x (after the lha of x6A) and stores w, x, h, y; ours loads x, w, h. Everything else matches. Self-contained. */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DEB0) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of the functions before this one. */
+#pragma push
+#pragma force_active off
+void StringPool_801B78F0(const char** p) {
+    p[0] = "MESS_SALLY_NOREST";
+    p[1] = "#C0c%2d\x81\x5E%2d";
+    p[2] = "MESS_SALLY_REST";
+    p[3] = "#C02%2d#C0c\x81\x5E%2d";
+    p[4] = "MESS_AUXILIARY_NOREST";
+    p[5] = "MESS_AUXILIARY_REST";
+    p[6] = "%d";
+    p[7] = "/";
+    p[8] = "SFX_SYS_UNIT_WINDOW_SELECT1";
+    p[9] = "window/butai%s.cms";
+}
+#pragma pop
 
 /* unit list window init. Entry: unit, model handle, weapon, cached stats for sorting */
 struct R4 { s16 x, y, w, h; };
@@ -44,15 +62,15 @@ typedef struct LView {
 extern u32 lbl_804CB700;
 typedef struct LHead { u8* head; u32 a, b; } LHead;
 extern LHead* lbl_804CB814;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803C8E80[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803CA870[];
-extern u8 lbl_80389848[], lbl_80389B0C[], lbl_80389AE8[], lbl_80389A44[], lbl_80389A20[], lbl_803899A8[], lbl_80389984[], lbl_80389960[], lbl_8038986C[];
+/* virtual tables of the page classes, defined in fn_801BA664.cpp, fn_801BB530.cpp and fn_801BBE68.c */
+extern void *lbl_80389848[], *lbl_80389B0C[], *lbl_80389AE8[], *lbl_80389A44[], *lbl_80389A20[], *lbl_803899A8[], *lbl_80389984[], *lbl_80389960[], *lbl_8038986C[];
 extern char lbl_804CA440[8], lbl_804CA798[8], lbl_804CA380[8];
 extern char lbl_8041EC48[];
 extern const char* lbl_80389528[];
-extern char lbl_804CA8F0[8];
+extern char lbl_804CA8F0[1]; /* "" */
 extern void* fn_800791B0(u32);
 extern void* fn_80079150(u32);
 extern void* fn_8028BE18(void*, void*, void*, int, int);
@@ -89,10 +107,11 @@ extern void* fn_8001D3EC(const char*, int);
 extern void* fn_80177284(void*, void*);
 extern void fn_800453B4(void*, int);
 
+/* adds a unit to the list; the string (Shift-JIS) names its waiting animation */
 #define ADD(fl) do { \
     e->u = u; \
     { u32* h = fn_80006E1C(); e->h = h; h[1] = (u32)(u + 0x28); \
-    h[0x11] = fn_8000BD3C(fn_800F4544(u, lbl_8036DEB0 + 0x9E)); \
+    h[0x11] = fn_8000BD3C(fn_800F4544(u, "\x91\xD2\x8B\x40")); \
     h[0] |= fl; \
     fn_80006F20(h); } \
     e++; p->n++; } while (0)
@@ -110,21 +129,6 @@ static inline const char* LangName(void) {
     s8 m = fn_80244D88();
     if (m >= 0) return lbl_80389528[m];
     return lbl_804CA8F0;
-}
-static inline void SetTitle(LView* p) {
-    if (p->x62 < 0) {
-        switch (p->x6C) {
-        case 1: case 2: fn_8017A968(p->x50, lbl_8036DEB0 + 0xA3); break;
-        case 5: fn_8017A968(p->x50, lbl_8036DEB0 + 0xB4); break;
-        default: fn_8017A968(p->x50, lbl_8036DEB0 + 0xC4); break;
-        }
-    } else {
-        switch (p->x6C) {
-        case 1: case 2: fn_8017A968(p->x50, lbl_8036DEB0 + 0xD3); break;
-        case 5: fn_8017A968(p->x50, lbl_8036DEB0 + 0xE4); break;
-        default: fn_8017A968(p->x50, lbl_8036DEB0 + 0xF4); break;
-        }
-    }
 }
 static inline void Swp(LEnt* e, int j) { LEnt t(e[j]); e[j] = e[j+1]; e[j+1] = t; }
 static inline int LCmp(LView* p, int j) {
@@ -458,12 +462,25 @@ void fn_801B78F0(LView* p) {
     if (m) m = fn_8017AA08(m);
     p->x50 = m;
     }
-    SetTitle(p);
+    /* fn_801B9C20, written out: its strings come after the one of ADD in the pool */
+    if (p->x62 < 0) {
+        switch (p->x6C) {
+        case 1: case 2: fn_8017A968(p->x50, "MESS_LIST_SALLY2"); break;
+        case 5: fn_8017A968(p->x50, "MESS_LIST_ANIM2"); break;
+        default: fn_8017A968(p->x50, "MESS_LIST_CAP2"); break;
+        }
+    } else {
+        switch (p->x6C) {
+        case 1: case 2: fn_8017A968(p->x50, "MESS_LIST_SALLY1"); break;
+        case 5: fn_8017A968(p->x50, "MESS_LIST_ANIM1"); break;
+        default: fn_8017A968(p->x50, "MESS_LIST_CAP1"); break;
+        }
+    }
     p->x48 = NewWin(2);
     fn_801791D8(p->x48, 8);
     fn_8017918C(p->x48, 0x1B8, 0x2C);
     fn_801791D0(p->x48, 50.0f);
-    fn_80290DDC(lbl_8041EC48, lbl_8036DEB0 + 0x8B, LangName());
+    fn_80290DDC(lbl_8041EC48, "window/butai%s.cms", LangName());
     p->tex = fn_8001D3EC(lbl_8041EC48, 0x2080);
     p->x30 = fn_80177284((void*)fn_801B7290, p);
     fn_800453B4(lbl_803CA870, 0x80);

@@ -1,5 +1,7 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 extern "C" {
 typedef struct RGBA { u8 r, g, b, a; } RGBA;
 }
@@ -91,16 +93,24 @@ void fn_801CCCA0(MObj* m) {
 }
 typedef struct Pt { f32 x, y, z; } Pt;
 typedef struct PV { u8 pad[0x30]; struct { u8 pad[0xA4]; void* xA4; }* x30; } PV;
-extern char lbl_8036EA00[];
 extern BOOL fn_800B41C0(void*, const char*, Pt*, int, int);
 extern void fn_800E48C8(void*, Pt*);
 void fn_801CD994(PV* p) {
     Pt v;
-    if (fn_800B41C0(p->x30->xA4, lbl_8036EA00, &v, -1, 0)) {
+    if (fn_800B41C0(p->x30->xA4, "r_hand", &v, -1, 0)) {
         Pt t = v;
         fn_800E48C8(p, &t);
     }
 }
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CDA08 and fn_801CDAF8, which come between. */
+#pragma push
+#pragma force_active off
+void StringPool_801CE068(const char** p) {
+    p[0] = "EID_HANDPOWDER";
+    p[1] = "\x8D\x82\x82\xB3";
+    p[2] = "\x94\xAD\x93\xAE\x8D\x82\x93\x78";
+}
+#pragma pop
 extern u32 fn_8030585C(int, int, int, int, int);
 extern void* fn_80078D9C(u32, const char*, int);
 extern void* memset(void*, int, u32);
@@ -118,11 +128,11 @@ void fn_801CE068(PW* p) {
     u32 sz;
     NN* n = *p->x30;
     sz = fn_8030585C(0x80, 0x20, 6, 0, 0);
-    p->x60 = fn_80078D9C(sz, lbl_8036EA00 + 0x24, 0);
+    p->x60 = fn_80078D9C(sz, "", 0);
     memset(p->x60, 0, sz);
     DCFlushRange(p->x60, sz);
     n->x88 = p;
-    fn_80014E24(fn_80007F3C(n), lbl_8036EA00 + 0x25, (void*)fn_801CDC14, 2);
+    fn_80014E24(fn_80007F3C(n), "font", (void*)fn_801CDC14, 2);
     if (p->x3F) n->x5C = 2.0f;
 }
 typedef struct UA { u8 pad[0x3F0]; struct UB* x3F0; } UA;

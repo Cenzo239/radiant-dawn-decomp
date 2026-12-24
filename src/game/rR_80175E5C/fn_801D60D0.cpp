@@ -1,9 +1,5 @@
 /* Window sheet sprite primitives. */
-#include "game/rR_80175E5C/types.h"
-extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern u8 lbl_8041EF80[0x20];
-}
+#include "game/rR_80175E5C/u_801D5DC4.h"
 
 extern "C" {
 #define FLIP_TAIL(flip)             \
@@ -15,7 +11,7 @@ extern "C" {
 void fn_801D60D0(int x, int y, int w, int h, int fl, Rect* src, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E174(lbl_8041EF60, fl | 1);
+    fn_8007E174(&lbl_8041EF60, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;
@@ -28,7 +24,7 @@ void fn_801D60D0(int x, int y, int w, int h, int fl, Rect* src, int flip) {
 void fn_801D620C(int x, int y, int w, int h, int fl, Rect* src, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E174(lbl_8041EF60, fl | 1);
+    fn_8007E174(&lbl_8041EF60, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;
@@ -68,7 +64,7 @@ void fn_801D64AC(int x, int y, int fl, Rect* src, const Color& c, int flip) {
 void fn_801D68E4(int x, int y, int w, int h, int fl, Rect* src, const Color& c, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E174(lbl_8041EF60, fl | 1);
+    fn_8007E174(&lbl_8041EF60, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;
@@ -82,7 +78,7 @@ void fn_801D68E4(int x, int y, int w, int h, int fl, Rect* src, const Color& c, 
 void fn_801D6A4C(int x, int y, int w, int h, int fl, Rect* src, const Color& c, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E244(lbl_8041EF60, lbl_8041EF80, 0, fl | 1);
+    fn_8007E244(&lbl_8041EF60, &lbl_8041EF80, 0, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;
@@ -96,7 +92,7 @@ void fn_801D6A4C(int x, int y, int w, int h, int fl, Rect* src, const Color& c, 
 void fn_801D6BC0(int x, int y, int w, int h, int fl, Rect* src, const Color& c, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E174(lbl_8041EF60, fl | 1);
+    fn_8007E174(&lbl_8041EF60, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;
@@ -111,7 +107,7 @@ void fn_801D6BC0(int x, int y, int w, int h, int fl, Rect* src, const Color& c, 
 void fn_801D6D68(int x, int y, int w, int h, int fl, Rect* src, const Color& c, int flip) {
     if (w == 0 || h == 0) return;
     fn_8007E154();
-    fn_8007E244(lbl_8041EF60, lbl_8041EF80, 0, fl | 1);
+    fn_8007E244(&lbl_8041EF60, &lbl_8041EF80, 0, fl | 1);
     fn_8007E164();
     int mode = 1;
     if (flip & 0x300) mode = 2;

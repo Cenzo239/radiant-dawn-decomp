@@ -1,11 +1,15 @@
 /* fn_8017FE30: trail ribbon and arrow head draw. */
 #include "game/rF_8017F400/types.h"
+#pragma pool_strings on /* the file name lies in .rodata behind the name of the process (fn_80180E40.cpp) */
+#pragma readonly_strings on
 extern "C" {
 typedef struct Trail { u8 r, g, b, a; u8 pad4[2]; s16 x6; u8 count; u8 pad9; s16 n; f32 xc; u8 pad10[0x220 - 0x10]; Vec pts[(0x1a38 - 0x220) / 12]; Vec dirs[1]; } Trail;
 union WG { volatile u8 u8v; volatile f32 f32v; };
 #define GX (*(WG*)0xCC008000)
-extern void* lbl_804CB900;
-extern char lbl_8036B62C[];
+extern void* lbl_804CB900; /* etc/mizo.tpl, loaded by the first ribbon; the ribbon has only vertex colours, nothing reads it */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void* lbl_804CB900;
+#endif
 extern void* fn_8001D3B4(const char*);
 extern void fn_80021B68(int);
 extern void fn_803128AC(f32*, f32, f32, f32);
@@ -43,7 +47,7 @@ void fn_8017FE30(Trail* t) {
     if (t->count == 0) return;
     if (0.0f == t->xc) return;
     if (t->n == 0) return;
-    if (lbl_804CB900 == 0) lbl_804CB900 = fn_8001D3B4(lbl_8036B62C);
+    if (lbl_804CB900 == 0) lbl_804CB900 = fn_8001D3B4("etc/mizo.tpl");
     fn_80021B68(0);
     fn_803128AC(mtx[0], 0.0f, 0.0f, -0.01f);
     fn_80312378(fn_8000FB88(), mtx[0], mtx[0]);
@@ -88,17 +92,16 @@ void fn_8017FE30(Trail* t) {
     t = (Trail*)((u8*)t + (t->n - 1) * 12);
 #define q t
     fn_80304314(0x90, 0, 9);
-    const f32 k = 2.0f;
 #define V(X, Y) pos3(X, Y, q->pts[0].z); col4(0xff, 0xff, 0xff, a);
     V(q->dirs[0].x * sz + q->pts[0].x, q->dirs[0].y * sz + q->pts[0].y)
     V(q->pts[0].x - q->dirs[0].x * sz, q->pts[0].y - q->dirs[0].y * sz)
-    V(q->pts[0].x + k * (q->dirs[0].y * sz), q->pts[0].y - k * (q->dirs[0].x * sz))
+    V(q->pts[0].x + 2.0f * (q->dirs[0].y * sz), q->pts[0].y - 2.0f * (q->dirs[0].x * sz))
     V(q->pts[0].x - q->dirs[0].x * sz, q->pts[0].y - q->dirs[0].y * sz)
-    V(q->pts[0].x - k * (q->dirs[0].x * sz), q->pts[0].y - k * (q->dirs[0].y * sz))
-    V(q->pts[0].x + k * (q->dirs[0].y * sz), q->pts[0].y - k * (q->dirs[0].x * sz))
+    V(q->pts[0].x - 2.0f * (q->dirs[0].x * sz), q->pts[0].y - 2.0f * (q->dirs[0].y * sz))
+    V(q->pts[0].x + 2.0f * (q->dirs[0].y * sz), q->pts[0].y - 2.0f * (q->dirs[0].x * sz))
     V(q->dirs[0].x * sz + q->pts[0].x, q->dirs[0].y * sz + q->pts[0].y)
-    V(q->pts[0].x + k * (q->dirs[0].y * sz), q->pts[0].y - k * (q->dirs[0].x * sz))
-    V(q->pts[0].x + k * (q->dirs[0].x * sz), q->pts[0].y + k * (q->dirs[0].y * sz))
+    V(q->pts[0].x + 2.0f * (q->dirs[0].y * sz), q->pts[0].y - 2.0f * (q->dirs[0].x * sz))
+    V(q->pts[0].x + 2.0f * (q->dirs[0].x * sz), q->pts[0].y + 2.0f * (q->dirs[0].y * sz))
     }
 }
 }

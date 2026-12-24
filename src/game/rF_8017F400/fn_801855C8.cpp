@@ -1,44 +1,70 @@
-#include "game/rF_8017F400/types.h"
+/* The bonus experience of a chapter: end of its process, its script and its start. Then five functions that pass a call
+ * on to four other subsystems: the windows over the map. */
+#include "game/rF_8017F400/u_801846D0.h"
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the name of the process is .rodata (lbl_8036BBF0) */
 
 extern "C" {
 
 extern void fn_80006A2C(void* handle); /* release resource handle */
 extern void* fn_80081194(void* cls, void* parent); /* create process with parent */
 
-typedef struct Struct801855C8 {
-    u8 pad[0x60];
-    void* res; /* 0x60 */
-} Struct801855C8;
-
-void fn_801855C8(Struct801855C8* p)
+void fn_801855C8(ArchieveProc* p)
 {
-    if (p->res != NULL) {
-        fn_80006A2C(&p->res);
+    if (p->arch != NULL) {
+        fn_80006A2C(&p->arch);
     }
 }
 
 typedef struct Flags80060728 {
     u32 pad : 23;
-    u32 flag : 1;
+    u32 flag : 1; /* the option MCFG_ACHIEVE is off */
     u32 rest : 8;
 } Flags80060728;
 
-typedef struct Struct8008D750 {
-    u8 pad[0x120];
-    void* unk120;
-    void* unk124;
-} Struct8008D750;
-
 extern u8 lbl_803CAB38[];
-extern u8 lbl_80388010[]; /* process class */
 extern Flags80060728* fn_80060728(void* p);
-extern Struct8008D750* fn_8008D750(void);
+extern BonusTally* fn_8008D750(void);
+
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80388010[];
+#else
+extern void fn_8018508C(ArchieveProc* p);
+extern void fn_8018524C(ArchieveProc* p);
+extern void fn_801854B4(ArchieveProc* p);
+
+/* Script of the process. The lower half of a command word is its opcode, the upper half its argument:
+ *   0x2003 name of the process          0x2004 callback at its end
+ *   0x2005 call every frame, after the script
+ *   0x200F call                         0x201A call every frame, until fn_80083B78
+ *   0x1001 label                        0x100A wait n frames
+ *   0x2102 screen fade (kind: 1 dark at once, 2 in, 3 out; milliseconds)
+ *   0x1104 wait for its end             0x1108 the same for the other fade (fn_800C9020)
+ *   0      end */
+void* lbl_80388010[] = {
+    (void*)0x2003, (void*)"E_ArchieveDisp",
+    (void*)0x54911001,                 /* a label that no goto uses, like the last one */
+    (void*)0x2004, (void*)fn_801855C8, /* frees the pictures */
+    (void*)0x200F, (void*)fn_801854B4, /* sets it up */
+    (void*)0x2005, (void*)fn_8018508C, /* draws it */
+    (void*)0x1108,
+    (void*)0x1104,
+    (void*)0x00012102, (void*)0,
+    (void*)0x0001100A,
+    (void*)0x00022102, (void*)300,
+    (void*)0x1104,
+    (void*)0x201A, (void*)fn_8018524C, /* counts the amounts up and waits for a key */
+    (void*)0x00032102, (void*)300,
+    (void*)0x1104,
+    (void*)0x00631001,
+    0,
+};
+#endif
 
 void fn_801855E0(void* parent)
 {
-    if (fn_80060728(lbl_803CAB38)->flag != 1 && fn_8008D750()->unk120 != NULL && fn_8008D750()->unk124 != NULL) {
+    if (fn_80060728(lbl_803CAB38)->flag != 1 && fn_8008D750()->seen != 0 && fn_8008D750()->count != 0) {
         if (fn_80081194(lbl_80388010, parent) == NULL) {
             return;
         }
@@ -105,56 +131,6 @@ void fn_80185720(void)
     fn_801B5DA0();
     fn_801930DC();
     fn_80280EE0();
-}
-
-extern int fn_8017FA1C(void); /* frame counter */
-extern void fn_8007E154(void);
-extern void fn_8007E164(void);
-extern void fn_8007E4E4(f32 a, f32 b, f32 c, f32 d);
-#if TARGET_PC
-extern FE10_PROTO void fn_8007E374(void* tex, p32arg, int b);
-#else
-extern void fn_8007E374(void* tex, int a, int b);
-#endif
-extern void fn_800800D4(int a);
-extern void fn_80080388(f32 x0, f32 y0, f32 x1, f32 y1);
-extern void fn_80080410(f32 u0, f32 v0, f32 u1, f32 v1);
-extern void fn_8008031C(f32 z);
-extern void fn_80080308(void);
-extern void fn_800804D4(int r, int g, int b, int a);
-
-typedef struct Struct8018574C {
-    u8 pad[0x30];
-    void* tex;   /* 0x30 */
-    int scroll;  /* 0x34 */
-} Struct8018574C;
-
-/* draw scrolling full-screen background (608x480) */
-void fn_8018574C(Struct8018574C* p)
-{
-    p->scroll = fn_8017FA1C() & 0x3FF;
-    fn_8007E154();
-    fn_8007E4E4(0.0f, 0.0f, 900.0f, 1.0f);
-    fn_8007E374(p->tex, 0, 0);
-    fn_8007E164();
-    fn_800800D4(1);
-    fn_80080388(0.0f, 0.0f, 608.0f, 480.0f);
-    fn_80080410(0.0f, (1.0f / 1024.0f) * p->scroll, 1.0f, (1.0f / 1024.0f) * p->scroll + 0.9375f);
-    fn_8008031C(8.0f);
-    fn_80080308();
-    fn_8007E154();
-    fn_8007E374(p->tex, 1, 0x30);
-    fn_8007E164();
-    fn_800800D4(1);
-    fn_80080388(0.0f, 0.0f, 608.0f, 480.0f);
-    fn_800804D4(0x32, 0x32, 0x32, 0);
-    fn_8008031C(-2.0f);
-    fn_80080308();
-}
-
-void fn_80185874(Struct8018574C* p)
-{
-    fn_80006A2C(&p->tex);
 }
 
 }

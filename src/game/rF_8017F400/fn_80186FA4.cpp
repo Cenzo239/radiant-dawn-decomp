@@ -1,24 +1,15 @@
-/* Config menu line draw and frame draw. StringPool is scaffolding: it sets the pool offsets and is not game code. */
-#include "game/rF_8017F400/types.h"
+/* Config menu: clip callback, line draw and frame draw.
+ * fn_80186F8C is the first function of the original file 0x80186F8C..0x801912E0, whose table of options is defined here
+ * once, before it; the other functions of the file see it through u_80186F8C.h. */
+#include "game/rF_8017F400/u_80186F8C.h"
 #pragma auto_inline off
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036C0A8) */
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_80186FA4(const char** p) {
-    p[0] = "%s %s %s";
-    p[1] = "MCFG_SELE_ITEMS";
-    p[2] = "MCFG_SELE_CONTENTS";
-    p[3] = "MCFG_RETURN";
-}
-#pragma pop
 typedef struct GXColor2 { u8 r,g,b,a; } GXColor2;
 typedef struct TexH { u16 x0, x2; } TexH;
 typedef struct Cfg { u8 pad[0x30]; void* arch; u8 x34; u8 pad35[7]; f32 x3c; u8 pad40[8]; u8 x48; u8 pad49[0x58-0x49]; int x58; int x5C; void* x60; u8 pad64[0x7D-0x64]; u8 x7D[1]; } Cfg;
-extern u8 lbl_803881E8[];
+extern void fn_803080DC(int x, int y, int w, int h); /* GXSetScissor */
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 #if TARGET_PC
@@ -48,6 +39,49 @@ extern void fn_801C6D9C(char*, int, int, int);
 extern void fn_80179888(void*, int);
 extern void fn_80179A84(void*);
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* each string of the table is an object of its own, not part of the functions' pool */
+/* The options, in the order of the screen */
+ConfigItem lbl_803881E8[29] = {
+    { CFG_ANIM, 1, 1, 1, 1, "MCFG_ANIM", "MCFG_ANIM_EX" },
+    { CFG_BTLCAM, 1, 1, 0, 0, "MCFG_BTLCAM", "MCFG_BTLCAM_EX" },
+    { CFG_GAMESPEED, 1, 1, 0, 0, "MCFG_GAMESPEED", "MCFG_GAMESPEED_EX" },
+    { CFG_MESSSPEED, 1, 1, 0, 0, "MCFG_MESSSPEED", "MCFG_MESSSPEED_EX" },
+    { CFG_GRID, 1, 1, 0, 0, "MCFG_GRID", "MCFG_GRID_EX" },
+    { CFG_TERWIN, 1, 1, 0, 0, "MCFG_TERWIN", "MCFG_TERWIN_EX" },
+    { CFG_UNITWIN, 1, 1, 0, 0, "MCFG_UNITWIN", "MCFG_UNITWIN_EX" },
+    { CFG_BTLWIN, 1, 1, 0, 0, "MCFG_BTLWIN", "MCFG_BTLWIN_EX" },
+    { CFG_CTRLINFO, 1, 1, 0, 0, "MCFG_CTRLINFO", "MCFG_CTRLINFO_EX" },
+    { CFG_HP_GAUGE, 1, 1, 0, 0, "MCFG_HP_GAUGE", "MCFG_HP_GAUGE_EX" },
+    { CFG_UNITMASK, 1, 1, 0, 0, "MCFG_UNITMASK", "MCFG_UNITMASK_EX" },
+    { CFG_UNITCIRCLE, 1, 1, 0, 0, "MCFG_UNITCIRCLE", "MCFG_UNITCIRCLE_EX" },
+    { CFG_HELP, 1, 1, 0, 0, "MCFG_HELP", "MCFG_HELP_EX" },
+    { CFG_ACHIEVE, 0, 1, 0, 0, "MCFG_ACHIEVE", "MCFG_ACHIEVE_EX" },
+    { CFG_REMOTE_DIR, 1, 1, 0, 0, "MCFG_REMOTE_DIR", "MCFG_REMOTE_DIR_EX" },
+    { CFG_RUMBLE, 1, 1, 0, 0, "MCFG_RUMBLE", "MCFG_RUMBLE_EX" },
+    { CFG_CAMUD, 1, 1, 0, 0, "MCFG_CAMUD", "MCFG_CAMUD_EX" },
+    { CFG_CAMLR, 1, 1, 0, 0, "MCFG_CAMLR", "MCFG_CAMLR_EX" },
+    { CFG_WIDE, 0, 0, 0, 0, "MCFG_WIDE", "MCFG_WIDE_EX" },
+    { CFG_ADJUST, 1, 1, 1, 0, "MCFG_ADJUST", "MCFG_ADJUST_EX" },
+    { CFG_AUTOCUR, 1, 1, 0, 0, "MCFG_AUTOCUR", "MCFG_AUTOCUR_EX" },
+    { CFG_AUTOTURNEND, 1, 1, 0, 0, "MCFG_AUTOTURNEND", "MCFG_AUTOTURNEND_EX" },
+    { CFG_TALKSFX, 1, 1, 0, 0, "MCFG_TALKSFX", "MCFG_TALKSFX_EX" },
+    { CFG_SND_OUTPUT, 1, 1, 1, 0, "MCFG_SND_OUTPUT", "MCFG_SND_OUTPUT_EX" },
+    { CFG_BGM, 1, 1, 1, 0, "MCFG_BGM", "MCFG_BGM_EX" },
+    { CFG_SE, 1, 1, 1, 0, "MCFG_SE", "MCFG_SE_EX" },
+    { CFG_ENV, 1, 1, 1, 0, "MCFG_ENV", "MCFG_ENV_EX" },
+    { CFG_VOICE, 1, 1, 1, 0, "MCFG_VOICE", "MCFG_VOICE_EX" },
+    { CFG_DEFAULT, 1, 1, 0, 0, "MCFG_DEFAULT", "MCFG_DEFAULT_EX" },
+};
+#pragma pop
+#endif
+
+/* Draw callback: clips what follows to r (fn_8018732C, for the list) */
+void fn_80186F8C(void* p, ClipRect* r) {
+    fn_803080DC(r->x, r->y, r->w, r->h);
+}
+
 void fn_80186FA4(f32 x0, f32 y0, f32 x1, f32 y1, const GXColor2* c) {
     fn_8007E154();
     fn_8007E174(0, 0x12);
@@ -66,7 +100,7 @@ static inline void Dr2(void* arch, int tile, GXColor2* c, GXColor2* t, f32 x1, f
     *(u32*)t = *(u32*)c;
     fn_801BC88C(arch, tile, t, 0x11, 0, x1, y1, x2, y2, 0.0f, 0.0f, tw, th);
 }
-static inline u8* EntAt(int k) { u8* p; if (k < 0) return 0; p = lbl_803881E8 + (k << 4); if (k >= 0x1D) p = 0; return p; }
+static inline ConfigItem* EntAt(int k) { ConfigItem* p; if (k < 0) return 0; p = &lbl_803881E8[k]; if (k >= 0x1D) p = 0; return p; }
 void fn_8018708C(Cfg* c) {
     GXColor2 kt;
     GXColor2 k;
@@ -90,7 +124,7 @@ void fn_8018708C(Cfg* c) {
     }
     fn_801BCA5C(-1.0f);
     {
-    const char* s = fn_800D0864(*(const char**)(EntAt(c->x7D[c->x48]) + 0xc));
+    const char* s = fn_800D0864(EntAt(c->x7D[c->x48])->help);
     int w;
     fn_801BCA94();
     w = fn_800CA3DC(s, -1, 0.9f) / 2;

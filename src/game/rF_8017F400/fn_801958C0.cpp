@@ -1,4 +1,4 @@
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801945C0.h"
 
 extern "C" {
 
@@ -72,40 +72,11 @@ typedef struct Fade2 {
     s16 x10;   /* 0x10 */
 } Fade2;
 
-typedef struct ModelNode {
-    u8 pad[8];
-    s16 x8;    /* 0x8 */
-    u8 padA[0x18 - 0xA];
-    u32 flags; /* 0x18 */
-} ModelNode;
-
-typedef struct Model {
-    u8 pad[0x30];
-    ModelNode* node; /* 0x30 */
-} Model;
-
 /* 0x7c-byte entry */
 typedef struct FMEntry {
     s16 flags;
     u8 pad[0x7C - 2];
 } FMEntry;
-
-/* 0x1c-byte rank-marker entry */
-typedef struct FMMarker {
-    s16 flags;
-    s16 hidden; /* 0x2 */
-    s16 idx;    /* 0x4 */
-    s16 x6;
-    s16 x8;
-    s16 xa;
-    s16 xc;
-    s16 xe;
-    s16 x10;
-    s16 x12;
-    s16 x14;
-    u8 pad16[2];
-    Model* model; /* 0x18 */
-} FMMarker;
 
 typedef struct FMGlobal {
     u32 flags; /* 0x0 */
@@ -133,14 +104,10 @@ typedef struct FMGlobal {
     Mover2 win[6];   /* 0xb0 */
     FMEntry ent[6];  /* 0x1a0 */
     u8 cur[0x28];    /* 0x488 */
-    FMMarker mark[2]; /* 0x4b0 */
+    MenuMarker mark[2]; /* 0x4b0 */
 } FMGlobal;
 
 extern FMGlobal* lbl_804CB934;
-extern char lbl_80388864[0xF]; /* "EID_DRAGONBALL" */
-extern Model* fn_800E3C04(const char* name, void* archive);
-extern void fn_800E4AD4(Model* m, f32 v);
-extern void* memset(void* p, int c, u32 n);
 
 /* u8 tween (alpha) */
 typedef struct Tween8 {
@@ -179,23 +146,14 @@ void fn_801985DC(Tween8* p);
 extern void fn_801986C4(void* p);
 extern void fn_80198CC0(void* p);
 extern void fn_8019A82C(void* p);
-void fn_8019AD58(FMMarker* m);
+void fn_8019AD58(MenuMarker* m);
 extern void fn_801BCA5C(f32 z);
-extern void fn_801BCA94(void);
-extern void fn_800800D4(int x);
-extern void fn_80080330(f32 x, f32 y);
-extern void fn_800804D4(int r, int g, int b, int a);
-extern void fn_80080A94(f32 s);
-extern char* fn_800D0864(const char* id);
-extern void fn_80080C24(char* s);
-extern void fn_80080308(void);
 extern void fn_801C6D9C(char* s, int a, int b, int c);
 typedef s64 OSTime;
 extern OSTime OSGetTime(void);
-#define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 extern double fn_80295940(double x); /* sin */
-extern void fn_800E57B4(Model* m, int x, int y);
+extern void fn_800E57B4(Effect* m, int x, int y);
 extern void fn_800712E8(int x, int y, int a);
 #if TARGET_PC
 extern FE10_PROTO void fn_8007E174(p32arg, int b);
@@ -209,12 +167,6 @@ extern void fn_8007E4E4(f32 x, f32 y, f32 z, f32 w);
 extern s16 lbl_804CB93C;
 extern s16 lbl_804CB93E;
 extern int lbl_804CB940;
-extern u8 lbl_803886EC[0x34];
-#if TARGET_PC
-extern u8 lbl_80388798[0x34];
-#else
-extern void* lbl_80388798[13];
-#endif
 extern void* fn_80081194(void* cls, void* parent);
 #if TARGET_PC
 extern FE10_PROTO int fn_802F4318(int a, int b, p32arg);
@@ -222,6 +174,31 @@ extern FE10_PROTO int fn_802F4318(int a, int b, p32arg);
 extern int fn_802F4318(int a, int b, int c);
 #endif
 extern void fn_80283AC0(void);
+
+extern void fn_801951BC(void);
+extern void fn_801950F4(void);
+extern void fn_80194D58(void* proc);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_803886EC[0x34];
+extern u8 lbl_80388798[0x34];
+#else
+extern void* lbl_80388798[13];
+#pragma push
+#pragma readonly_strings on
+/* Process that lets the player choose the difficulty (commands: see lbl_803886D8) */
+void* lbl_803886EC[] = {
+    (void*)0x2003, (void*)"E_RankSeleWin",
+    (void*)0x54911001,                 /* a label that no goto uses */
+    (void*)0x2004, (void*)fn_801951BC, /* closes the window */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801950F4, /* opens it */
+    (void*)0x0005100A,
+    (void*)0x201A, (void*)fn_80194D58, /* its keys */
+    (void*)0x0005100A,
+    0,
+};
+#pragma pop
+#endif
 
 void* fn_801958C0(void* parent)
 {
@@ -339,17 +316,23 @@ void fn_80197908(void)
     lbl_804CB934->mode = 2;
 }
 
-/* lbl_80388798: class of the save-data inherit process (fn_801958D0, fn_801959A0, fn_801978E8,
-   fn_80197908); the original TU defines it here, between the jump tables of fn_801972FC and
-   fn_80198CC0. */
 extern void fn_801959A0(void* proc);
-extern const char lbl_8036C5CC[]; /* "E_FmInherit" */
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#if !TARGET_PC
+#pragma push
+#pragma readonly_strings on
+/* Process that takes over a save file of Path of Radiance. The original has it here, between the jump tables of
+   fn_801972FC and fn_80198CC0. */
 void* lbl_80388798[13] = {
-    (void*)0x2003, (void*)lbl_8036C5CC, (void*)0x54911001, (void*)0x2004, (void*)fn_80197908,
-    (void*)0x100A, (void*)0x200F, (void*)fn_801978E8, (void*)0x2005, (void*)fn_801958D0,
-    (void*)0x201A, (void*)fn_801959A0, 0,
+    (void*)0x2003, (void*)"E_FmInherit",
+    (void*)0x54911001,
+    (void*)0x2004, (void*)fn_80197908,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801978E8,
+    (void*)0x2005, (void*)fn_801958D0, /* was the memory card changed? */
+    (void*)0x201A, (void*)fn_801959A0,
+    0,
 };
+#pragma pop
 #endif
 
 void* fn_80197918(void* parent)
@@ -390,23 +373,6 @@ static inline void FMEntry_Init(FMEntry* e)
     e->flags = 0;
 }
 
-static inline void FM_InitMarker(FMMarker* e, int idx, s16 hidden)
-{
-    e->flags = 1;
-    e->hidden = hidden;
-    e->idx = idx;
-    if (!e->hidden && e->model == NULL) {
-        e->model = fn_800E3C04(lbl_80388864, NULL);
-        e->model->node->x8 = 0x71;
-        fn_800E4AD4(e->model, 0.1f);
-        e->model->node->flags |= 0x1004;
-    }
-    e->x8 = e->xc = e->x10 = -1000;
-    e->x6 = e->xa = e->xe = -1000;
-    e->x12 = 0;
-    e->x14 = 0;
-}
-
 void fn_80197928(void)
 {
     int i;
@@ -434,9 +400,9 @@ void fn_80197928(void)
     memset(lbl_804CB934->cur, 0, 0x28);
     for (i = 0; i < 2; i++) {
         if (i == 0) {
-            FM_InitMarker(&lbl_804CB934->mark[i], i, 0);
+            lbl_804CB934->mark[i].init(i, 0);
         } else {
-            FM_InitMarker(&lbl_804CB934->mark[i], i, 1);
+            lbl_804CB934->mark[i].init(i, 1);
         }
     }
 }
@@ -493,7 +459,7 @@ void fn_80197BF0(void)
     }
     fn_8019A82C(fn_80194814());
     for (i = 0; i < 2; i++) {
-        fn_8019AD58((FMMarker*)fn_80194820(i));
+        fn_8019AD58((MenuMarker*)fn_80194820(i));
     }
     if (lbl_804CB934->msg != NULL) {
         fn_80194644();
@@ -597,24 +563,24 @@ void fn_801985DC(Tween8* p)
     }
 }
 
-void fn_8019AD58(FMMarker* m)
+void fn_8019AD58(MenuMarker* m)
 {
-    if (m->model != NULL) {
-        fn_800E57B4(m->model, -1000, -1000);
+    if (m->effect != NULL) {
+        fn_800E57B4(m->effect, -1000, -1000);
     }
     if (m->flags & 1) {
         FM_Ortho();
-        switch (m->hidden) {
+        switch (m->kind) {
         case 0: {
             f32 off = 6.0f * (f32)fn_80295940(3.141592f * (2.0f * ((f32)((OSGetTime() / (OS_TIMER_CLOCK / 1000)) % 2000) / 2000.0f)));
-            if (m->model != NULL) {
-                fn_800E57B4(m->model, m->x6, m->x8 + off);
+            if (m->effect != NULL) {
+                fn_800E57B4(m->effect, m->x, m->y + off);
             }
             break;
         }
         case 1:
             fn_801BCA5C(-20.0f);
-            fn_800712E8(m->x6, m->x8, 1);
+            fn_800712E8(m->x, m->y, 1);
             fn_801BCA5C(20.0f);
             break;
         }

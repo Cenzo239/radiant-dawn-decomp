@@ -1,32 +1,83 @@
-/* fn_801813D0: world map x to widescreen x; fn_80183944: map country label. */
-#include "game/rF_8017F400/types.h"
+/* fn_801813D0: world map x to widescreen x.
+ * It is the first function of the original file 0x801813D0..0x801846D0, whose table of maps and variables are defined
+ * here once, before it; the other functions of the file see them through u_801813D0.h. */
+#include "game/rF_8017F400/u_801813D0.h"
+
 extern "C" {
-typedef struct GMap { u8 pad[0x10]; f32 x10, x14, x18, x1c, x20; u8 pad24[0x34-0x24]; struct { u8 a, b; u8 pad[2]; void* obj; } lab[1]; u8 pad3c[0x248-0x3c]; void* x248; } GMap;
-typedef struct Gfx { u8 pad[8]; u16 x8; u8 pada[0x18-0xa]; u32 x18; u8 pad1c[0x64-0x1c]; u8 x64, x65, x66, x67; } Gfx;
-typedef struct Spr { u8 pad[0x30]; Gfx* g; } Spr;
-extern int fn_801D09F0(void);
-extern Spr* fn_800E3C04(const char*, void*);
-extern void fn_800E48AC(Spr*, f32, f32, f32);
-extern void fn_800E4AD4(Spr*, f32);
-extern char lbl_8036BA4C[];
-static inline f32 Wide(GMap* m, f32 x) {
-    f32 lo, w, c, hi, off;
-    if (fn_801D09F0() == 0) return x;
-    c = (304.0f - m->x10) / m->x18;
-    w = 608.0 / m->x18;
-    lo = c - 0.5f * w;
-    hi = c + 0.5f * w;
-    off = 608.0f * ((0.5f * m->x20 - lo) / (hi - lo));
-    return 0.7638191f * (x - off) + off;
-}
+
+extern int fn_801D09F0(void); /* widescreen? */
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+
+GMap* lbl_804CB908[2];        /* .sbss: made by fn_8018454C, freed by fn_80184324 */
+GMapLineDef* lbl_8041C9D8[8]; /* .bss: loaded by fn_80181470, freed by fn_80181788 */
+
+#pragma push
+#pragma pool_strings off /* each string of the table is an object of its own, not part of the functions' pool */
+#pragma readonly_strings on
+/* fn_8018454C opens the map with the id that it gets from the event script. An id with _2 is the second map of a
+ * chapter. */
+GMapInfo lbl_80387D10[] = {
+    { "GID_0000", GMAP_ZENTAI, "c0000", NULL },
+    { "GID_0000_2", GMAP_DAYNE, NULL, NULL },
+    { "GID_0102", GMAP_ZENTAI, "gmap_1", "RectGmap0105" },
+    { "GID_0102_2", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0105", GMAP_ZENTAI, "gmap_1", "RectGmap0105" },
+    { "GID_0105_2", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0106", GMAP_DAYNE, "gmap_1", "RectGmap0106" },
+    { "GID_0107", GMAP_DAYNE, "gmap_1", "RectGmap0107" },
+    { "GID_0107_2", GMAP_DAYNE, NULL, NULL },
+    { "GID_0108", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0108_2", GMAP_DAYNE, NULL, NULL },
+    { "GID_0109", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0110", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0111", GMAP_DAYNE, "gmap_1", NULL },
+    { "GID_0201", GMAP_ZENTAI, "gmap_2", NULL },
+    { "GID_0201_2", GMAP_CRIMEA, "gmap_2", NULL },
+    { "GID_0202", GMAP_CRIMEA, "gmap_2", NULL },
+    { "GID_0203", GMAP_CRIMEA, "gmap_2", NULL },
+    { "GID_0204", GMAP_CRIMEA, "gmap_2", NULL },
+    { "GID_0205", GMAP_CRIMEA, "gmap_2", NULL },
+    { "GID_0300", GMAP_CRIMEA, "gmap_3", NULL },
+    { "GID_0301", GMAP_ZENTAI, "gmap_3", "RectGmap0301" },
+    { "GID_0302", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0303", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0304", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0304_2", GMAP_TOKASAKUSEN, NULL, NULL },
+    { "GID_0305", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0306", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0307", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0308", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0309", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0310", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0311", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0312", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0313", GMAP_ZENTAI, "gmap_3", NULL },
+    { "GID_0314", GMAP_DAYNE, "gmap_3", NULL },
+    { "GID_0315", GMAP_DAYNE, "gmap_3", NULL },
+    { "GID_0401", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0402", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0403", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0404", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0405", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0406", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_0407", GMAP_ZENTAI, "gmap_4", NULL },
+    { "GID_EXTRA", GMAP_ZENTAI, "gmap_extra.m", "RectGmapExtra.bin" },
+    { NULL, 0, NULL, NULL },
+};
+#pragma pop
+
+#endif
+
 f32 fn_801813D0(GMap* m, f32 x) {
     f32 w, lo, c, hi, off;
     if (fn_801D09F0() == 0) return x;
-    c = (304.0f - m->x10) / m->x18;
-    w = 608.0 / m->x18;
+    c = (304.0f - m->view[0]) / m->view[2];
+    w = 608.0 / m->view[2];
     lo = c - 0.5f * w;
     hi = c + 0.5f * w;
-    off = 608.0f * ((0.5f * m->x20 - lo) / (hi - lo));
+    off = 608.0f * ((0.5f * m->width - lo) / (hi - lo));
     return 0.7638191f * (x - off) + off;
 }
+
 }

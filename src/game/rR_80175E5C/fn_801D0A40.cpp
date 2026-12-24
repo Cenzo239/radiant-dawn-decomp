@@ -1,5 +1,6 @@
 /* Title and extras screen processes around the window sheet, event text lookup. */
 #include "game/rR_80175E5C/types.h"
+#include "game/rF_8017F400/event_vm.h"
 
 struct MenuP {
     u8 pad[0xA6];
@@ -39,7 +40,7 @@ FE10_PROTO extern void *lbl_804CB6A8;
 extern int lbl_804CB6A8;
 #endif
 extern char lbl_8036EA88[];
-extern u8 lbl_8041EEB8[];
+extern VM lbl_8041EEB8; /* defined in fn_801D0B08.c */
 extern u32 lbl_804CB700;
 extern u8 lbl_8038C100[], lbl_8038C10C[], lbl_8038C150[], lbl_8038BDD0[], lbl_8038B160[], lbl_8038B0F0[];
 #if TARGET_PC
@@ -59,11 +60,10 @@ void fn_801E5890(void*);
 void fn_800D56E8(MenuP*);
 void fn_80083B78(void*);
 
-void fn_801D0C20(void*);
+void fn_801D0C20(VM*);
 void* fn_800C3BC8(void*);
 const char* fn_8009D948(void*, u16);
 int fn_80291188(const char*, const char*);
-struct VM;
 void fn_801D0D58(VM*, u8*);
 
 struct Ev {
@@ -74,12 +74,12 @@ struct Ev {
 };
 
 void fn_801D0A40(const char* name) {
-    fn_801D0C20(lbl_8041EEB8);
+    fn_801D0C20(&lbl_8041EEB8);
     Ev* e = (Ev*)fn_800C3BC8(NULL);
     while (e != NULL) {
         if ((int)e->kind == 0x10) {
             if (fn_80291188(name, fn_8009D948(e, e->s14)) == 0) {
-                fn_801D0D58((VM*)lbl_8041EEB8, (u8*)e);
+                fn_801D0D58(&lbl_8041EEB8, (u8*)e);
                 return;
             }
         }
@@ -163,10 +163,6 @@ void fn_801DDDF8(void*, void*);
 void* fn_80083B84(void*);
 void fn_801FBF08(void*);
 void fn_801E5870();
-const char* fn_801D5DC4();
-void fn_801D5DFC();
-int fn_801D5F7C();
-int fn_8023F880(const char*);
 void* fn_80060728(void*);
 char* strcpy(char*, const char*);
 #if TARGET_PC
@@ -184,16 +180,6 @@ FE10_PROTO void fn_80251838(int, p32arg, f32);
 s8 fn_8024F7EC(int bgm);
 void fn_80251838(int, int, f32);
 #endif
-u8* fn_8024BC94();
-int fn_801D09F0();
-void fn_800068EC(void*, const char*, int);
-void fn_8023F1A0(const char*, int);
-void fn_800E24F8(const char*);
-extern void* lbl_8038C1F0[][2];
-extern void* lbl_8038C228[];
-extern char lbl_8036ECF8[];
-extern int lbl_804CBE0C;
-extern void* lbl_804CBDF8, *lbl_804CBDFC, *lbl_804CBE00, *lbl_804CBE04, *lbl_804CBE08;
 u8 fn_801E71B4();
 u8 fn_801E7164();
 u8 fn_801E7024();
@@ -205,18 +191,6 @@ int fn_801D0AE0() {
     }
     return 0;
 }
-
-
-
-struct VM {
-    int stack;
-    int s04;
-    u8* fn;
-    int pc;
-    int s10;
-    u8* locals;
-    int* sp;
-};
 
 
 void fn_801D32D0(TitleP* p) {
@@ -327,43 +301,6 @@ void fn_801D5454(void* a, void* b) {
     if (w != NULL) F(w, void*, 0x64) = lbl_8038BDD0;
     fn_801DDDF8(a, b);
 }
-
-#pragma push
-#pragma auto_inline off
-void fn_801D5DFC() {
-    if (lbl_804CBE0C++ == 0) {
-        s8 lang = fn_8024BC94()[0x1BC8];
-        fn_800068EC(&lbl_804CBDF8, (const char*)lbl_8038C1F0[lang][fn_801D09F0()], 0x2080);
-        fn_800068EC(&lbl_804CBDFC, lbl_8036ECF8, 0x2080);
-        fn_800068EC(&lbl_804CBE00, lbl_8036ECF8 + 0x15, 0x2080);
-        fn_800068EC(&lbl_804CBE04, (const char*)lbl_8038C228[(s8)fn_8024BC94()[0x1BC8]], 0x2080);
-        fn_800068EC(&lbl_804CBE08, lbl_8036ECF8 + 0x25, 0x2080);
-    }
-}
-#pragma pop
-
-void fn_801D5EC8() {
-    s8 lang = fn_8024BC94()[0x1BC8];
-    fn_8023F1A0((const char*)lbl_8038C1F0[lang][fn_801D09F0()], 0x2080);
-    fn_8023F1A0(lbl_8036ECF8, 0x2080);
-    fn_8023F1A0(lbl_8036ECF8 + 0x15, 0x2080);
-    fn_8023F1A0((const char*)lbl_8038C228[(s8)fn_8024BC94()[0x1BC8]], 0x2080);
-    fn_8023F1A0(lbl_8036ECF8 + 0x25, 0x2080);
-    fn_800E24F8(lbl_8036ECF8 + 0x3A);
-    fn_800E24F8(lbl_8036ECF8 + 0x45);
-}
-
-#pragma use_lmw_stmw on
-int fn_801D5F7C() {
-    int r = 0, d = 0, c = 0, b = 0;
-    s8 lang = fn_8024BC94()[0x1BC8];
-    if (fn_8023F880((const char*)lbl_8038C1F0[lang][fn_801D09F0()]) != 0 && fn_8023F880(lbl_8036ECF8) != 0) b = 1;
-    if (b != 0 && fn_8023F880(lbl_8036ECF8 + 0x15) != 0) c = 1;
-    if (c != 0 && fn_8023F880((const char*)lbl_8038C228[(s8)fn_8024BC94()[0x1BC8]]) != 0) d = 1;
-    if (d != 0 && fn_8023F880(lbl_8036ECF8 + 0x25) != 0) r = 1;
-    return r;
-}
-#pragma use_lmw_stmw off
 
 void fn_801E5880(void*);
 #if TARGET_PC

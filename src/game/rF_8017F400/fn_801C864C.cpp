@@ -1,56 +1,62 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/item_ufx.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E538) */
 extern "C" {
-/* registers the use effects of the consumable items ("IID_..._UFX") by name */
+/* registers the use effects of the items that are used up ("IID_..._UFX") by name */
 extern void fn_80076D48(const char* name, void* cls);
-extern char lbl_8036E538[];
 extern void fn_801C7AF0(void);
 extern void fn_801C7898(void);
+
+/* Scaffolding, not game code: the strings of the functions above, which come first in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_801C864C(const char** p) {
+    p[0] = "IID_HERB";
+    p[1] = "IID_VULNERARY";
+    p[2] = "IID_CONCOCTION";
+    p[3] = "IID_ELIXIR";
+    p[4] = "IID_OLIVI";
+    p[5] = "SFX_BMP_ITEM_KEKKAI1";
+}
+#pragma pop
 
 extern void fn_801C827C(void);
 extern void fn_801C828C(void);
 extern void fn_801C8300(void);
 
-extern void fn_801C7B4C(void);
-extern void fn_801C7B94(void);
-extern void fn_801C7C1C(void);
-extern void fn_801C7C64(void);
-extern void fn_801C7CF0(void);
-extern void fn_801C7D38(void);
-extern void fn_801C7DC4(void);
-extern void fn_801C7E0C(void);
-extern void fn_801C7E98(void);
-extern void fn_801C7EFC(void);
-extern void fn_801C7F90(void);
-extern void fn_801C7FA8(void);
-extern void fn_801C8028(void);
-extern void fn_801C8030(void);
-extern void fn_801C80B0(void);
-extern void fn_801C80C0(void);
-extern void fn_801C8144(void);
-extern void fn_801C8184(void);
-extern void fn_801C8208(void);
-extern void fn_801C8298(void);
-extern void fn_801C8318(void);
-extern void fn_801C8380(void);
-extern void fn_8003F744(void);
-extern void fn_801C83F0(void);
-extern void fn_801C8434(void);
-extern void fn_8003FBC0(void);
-extern void fn_801C846C(void);
-extern void fn_801C8598(void);
-extern void fn_8003FC28(void);
-extern void fn_801C85D0(void);
-
-/* one use effect: whether the unit can use the item, the target choice, the effect itself */
-typedef struct ItemUfx {
-    void* usable; /* 0x00 */
-    u8 x4;
-    u8 x5;
-    void* select; /* 0x08 */
-    void* apply;  /* 0x0C */
-    void* x10;
-} ItemUfx;
+/* the functions of the items, declared as the records call them: some take less */
+extern BOOL fn_801C7B4C(u8* unit, u8* item);
+extern int fn_801C7B94(void* proc);
+extern BOOL fn_801C7C1C(u8* unit, u8* item);
+extern int fn_801C7C64(void* proc);
+extern BOOL fn_801C7CF0(u8* unit, u8* item);
+extern int fn_801C7D38(void* proc);
+extern BOOL fn_801C7DC4(u8* unit, u8* item);
+extern int fn_801C7E0C(void* proc);
+extern BOOL fn_801C7E98(u8* unit, u8* item);
+extern int fn_801C7EFC(void* proc);
+extern BOOL fn_801C7F90(u8* unit, u8* item);
+extern int fn_801C7FA8(void* proc);
+extern BOOL fn_801C8028(u8* unit, u8* item);
+extern int fn_801C8030(void* proc);
+extern BOOL fn_801C80B0(u8* unit, u8* item);
+extern int fn_801C80C0(void* proc);
+extern BOOL fn_801C8144(u8* unit, u8* item);
+extern int fn_801C8184(void* proc);
+extern BOOL fn_801C8208(u8* unit, u8* item);
+extern int fn_801C8298(void* proc);
+extern int fn_801C8318(void* proc);
+extern BOOL fn_801C8380(u8* unit, u8* item);
+extern void fn_8003F744(void* proc);
+extern int fn_801C83F0(void* proc);
+extern BOOL fn_801C8434(u8* unit, u8* item);
+extern void fn_8003FBC0(void* proc);
+extern int fn_801C846C(void* proc);
+extern BOOL fn_801C8598(u8* unit, u8* item);
+extern void fn_8003FC28(void* proc);
+extern int fn_801C85D0(void* proc);
 
 #if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_8038AA38[];
@@ -78,41 +84,40 @@ void* lbl_8038AA38[8] = {
     (void*)0x200F, (void*)fn_801C827C, (void*)0x100A, (void*)0x200F, (void*)fn_801C828C,
     (void*)0x200F, (void*)fn_801C8300, 0,
 };
-static ItemUfx sHerb = { (void*)fn_801C7B4C, 1, 0, 0, (void*)fn_801C7B94, 0 };
-static ItemUfx sVulnerary = { (void*)fn_801C7C1C, 1, 0, 0, (void*)fn_801C7C64, 0 };
-static ItemUfx sConcoction = { (void*)fn_801C7CF0, 1, 0, 0, (void*)fn_801C7D38, 0 };
-static ItemUfx sElixir = { (void*)fn_801C7DC4, 1, 0, 0, (void*)fn_801C7E0C, 0 };
-static ItemUfx sOlivi = { (void*)fn_801C7E98, 1, 0, 0, (void*)fn_801C7EFC, 0 };
-static ItemUfx sDetoxDrug = { (void*)fn_801C7F90, 1, 0, 0, (void*)fn_801C7FA8, 0 };
-static ItemUfx sPanax = { (void*)fn_801C8028, 1, 0, 0, (void*)fn_801C8030, 0 };
-static ItemUfx sHolyWater = { (void*)fn_801C80B0, 1, 0, 0, (void*)fn_801C80C0, 0 };
-static ItemUfx sJackLight = { (void*)fn_801C8144, 1, 0, 0, (void*)fn_801C8184, 0 };
-static ItemUfx sChangeStone = { (void*)fn_801C8208, 1, 0, 0, (void*)fn_801C8298, 0 };
-static ItemUfx sChangeGem = { (void*)fn_801C8208, 1, 0, 0, (void*)fn_801C8318, 0 };
-static ItemUfx sCard = { (void*)fn_801C8380, 1, 0, (void*)fn_8003F744, (void*)fn_801C83F0, 0 };
-static ItemUfx sShineBarrier = { (void*)fn_801C8434, 1, 0, (void*)fn_8003FBC0, (void*)fn_801C846C, 0 };
-static ItemUfx sFreyrBomb = { (void*)fn_801C8598, 1, 0, (void*)fn_8003FC28, (void*)fn_801C85D0, 0 };
+static ItemUfx sHerb = { fn_801C7B4C, 1, 0, NULL, fn_801C7B94, NULL };
+static ItemUfx sVulnerary = { fn_801C7C1C, 1, 0, NULL, fn_801C7C64, NULL };
+static ItemUfx sConcoction = { fn_801C7CF0, 1, 0, NULL, fn_801C7D38, NULL };
+static ItemUfx sElixir = { fn_801C7DC4, 1, 0, NULL, fn_801C7E0C, NULL };
+static ItemUfx sOlivi = { fn_801C7E98, 1, 0, NULL, fn_801C7EFC, NULL };
+static ItemUfx sDetoxDrug = { fn_801C7F90, 1, 0, NULL, fn_801C7FA8, NULL };
+static ItemUfx sPanax = { fn_801C8028, 1, 0, NULL, fn_801C8030, NULL };
+static ItemUfx sHolyWater = { fn_801C80B0, 1, 0, NULL, fn_801C80C0, NULL };
+static ItemUfx sJackLight = { fn_801C8144, 1, 0, NULL, fn_801C8184, NULL };
+static ItemUfx sChangeStone = { fn_801C8208, 1, 0, NULL, fn_801C8298, NULL };
+static ItemUfx sChangeGem = { fn_801C8208, 1, 0, NULL, fn_801C8318, NULL };
+static ItemUfx sCard = { fn_801C8380, 1, 0, fn_8003F744, fn_801C83F0, NULL };
+static ItemUfx sShineBarrier = { fn_801C8434, 1, 0, fn_8003FBC0, fn_801C846C, NULL };
+static ItemUfx sFreyrBomb = { fn_801C8598, 1, 0, fn_8003FC28, fn_801C85D0, NULL };
 #endif
 
 void fn_801C864C(void) {
-    const char* s = lbl_8036E538;
-    fn_80076D48(s + 0x50, &sHerb);
-    fn_80076D48(s + 0x5D, &sVulnerary);
-    fn_80076D48(s + 0x6F, &sConcoction);
-    fn_80076D48(s + 0x82, &sElixir);
-    fn_80076D48(s + 0x91, &sOlivi);
-    fn_80076D48(s + 0x9F, &sDetoxDrug);
-    fn_80076D48(s + 0xB1, &sPanax);
-    fn_80076D48(s + 0xBF, &sHolyWater);
-    fn_80076D48(s + 0xD1, &sJackLight);
-    fn_80076D48(s + 0xE3, &sChangeStone);  /* IID_CHANGESTONE */
-    fn_80076D48(s + 0xF7, &sChangeStone);  /* IID_CHANGESTONE1 */
-    fn_80076D48(s + 0x10C, &sChangeGem);
-    fn_80076D48(s + 0x11E, &sCard);        /* IID_SPECTERCARD */
-    fn_80076D48(s + 0x132, &sCard);        /* IID_DEATHCARD */
-    fn_80076D48(s + 0x144, &sCard);        /* IID_ANASTASISCARD */
-    fn_80076D48(s + 0x15A, &sShineBarrier);
-    fn_80076D48(s + 0x16F, &sFreyrBomb);
+    fn_80076D48("IID_HERB_UFX", &sHerb);
+    fn_80076D48("IID_VULNERARY_UFX", &sVulnerary);
+    fn_80076D48("IID_CONCOCTION_UFX", &sConcoction);
+    fn_80076D48("IID_ELIXIR_UFX", &sElixir);
+    fn_80076D48("IID_OLIVI_UFX", &sOlivi);
+    fn_80076D48("IID_DETOXDRUG_UFX", &sDetoxDrug);
+    fn_80076D48("IID_PANAX_UFX", &sPanax);
+    fn_80076D48("IID_HOLYWATER_UFX", &sHolyWater);
+    fn_80076D48("IID_JACKLIGHT_UFX", &sJackLight);
+    fn_80076D48("IID_CHANGESTONE_UFX", &sChangeStone);
+    fn_80076D48("IID_CHANGESTONE1_UFX", &sChangeStone);
+    fn_80076D48("IID_CHANGEGEM_UFX", &sChangeGem);
+    fn_80076D48("IID_SPECTERCARD_UFX", &sCard);
+    fn_80076D48("IID_DEATHCARD_UFX", &sCard);
+    fn_80076D48("IID_ANASTASISCARD_UFX", &sCard);
+    fn_80076D48("IID_SHINEBARRIER_UFX", &sShineBarrier);
+    fn_80076D48("IID_FREYRBOMB_UFX", &sFreyrBomb);
     fn_801C7AF0();
     fn_801C7898();
 }

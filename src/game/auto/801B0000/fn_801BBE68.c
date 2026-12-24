@@ -1,19 +1,21 @@
+/* fn_801BBE68: unit list page 2 (class table lbl_80389A44), virtual function 0x10: help message of a column. The strings
+ * are defined in fn_801BA664.cpp. */
 #include "game/auto/m2c_prelude.h"
 #pragma use_lmw_stmw on
-extern u8 lbl_80389E48[0x14];
-extern u8 lbl_80389E5C[0x13];
-extern u8 lbl_80389E70[0x13];
-extern u8 lbl_80389E84[0x12];
-extern u8 lbl_80389E98[0x15];
+extern char lbl_80389E48[]; /* "Mess_Help_list_Name" */
+extern char lbl_80389E5C[]; /* "Mess_Help_list_Avo" */
+extern char lbl_80389E70[]; /* "Mess_Help_list_Hit" */
+extern char lbl_80389E84[]; /* "Mess_Help_list_At" */
+extern char lbl_80389E98[]; /* "Mess_Help_list_Equip" */
 
 /* Virtual tables of two page classes of the unit list (pages 3 and 2 of fn_801B78F0): critical, critical avoid,
  * range, move, build, weight; equipped weapon, attack, hit, avoid. The original TU has them here, between the
  * jump tables of fn_801BBC84 and fn_801BC094. Slots: see fn_801BB530.cpp. */
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-M2C_UNK *fn_801BBE68(s32 arg0, s32 arg1);
+const char *fn_801BBE68(void *self, int col);
 extern M2C_UNK fn_801BBC84();
 extern M2C_UNK fn_801BBBA4();
-extern M2C_UNK *fn_801BBB1C(s32 arg0, s32 arg1);
+extern const char *fn_801BBB1C(void *self, int col);
 extern M2C_UNK fn_801BBA8C();
 extern M2C_UNK fn_801BBF8C();
 extern M2C_UNK fn_801BBECC();
@@ -31,8 +33,8 @@ void *lbl_80389A44[9] = {
 };
 #endif
 
-M2C_UNK *fn_801BBE68(s32 arg0, s32 arg1) {
-    switch (arg1) {                                 /* irregular */
+const char *fn_801BBE68(void *self, int col) {
+    switch (col) {
     case 1:
         return lbl_80389E98;
     case 2:

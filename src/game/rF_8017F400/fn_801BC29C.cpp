@@ -4,19 +4,19 @@ extern "C" {
 /* unit list stats column: formats one stat, marked when it is at the cap */
 extern int fn_80290DDC(char*, const char*, ...);
 extern s16 fn_8012386C(u8*);
-extern char lbl_804CA8C8[4], lbl_80389EF8[], lbl_804CA8CC[4];
+extern char lbl_804CA8C8[4], lbl_80389EF8[], lbl_804CA8CC[3];
 extern s16 fn_80123998(u8*);
-extern char lbl_804CA8C0[4], lbl_80389EEC[], lbl_804CA8C4[4];
+extern char lbl_804CA8C0[4], lbl_80389EEC[], lbl_804CA8C4[3];
 extern s16 fn_80123AC4(u8*);
-extern char lbl_804CA8B8[4], lbl_80389EE0[], lbl_804CA8BC[4];
+extern char lbl_804CA8B8[4], lbl_80389EE0[], lbl_804CA8BC[3];
 extern s16 fn_80123BF0(u8*);
-extern char lbl_804CA8B0[4], lbl_80389ED4[], lbl_804CA8B4[4];
+extern char lbl_804CA8B0[4], lbl_80389ED4[], lbl_804CA8B4[3];
 extern s16 fn_80123D1C(u8*);
-extern char lbl_804CA8A8[4], lbl_80389EC8[], lbl_804CA8AC[4];
+extern char lbl_804CA8A8[4], lbl_80389EC8[], lbl_804CA8AC[3];
 extern s16 fn_80123DC4(u8*);
-extern char lbl_804CA8A0[4], lbl_80389EBC[], lbl_804CA8A4[4];
+extern char lbl_804CA8A0[4], lbl_80389EBC[], lbl_804CA8A4[3];
 extern s16 fn_80123EF0(u8*);
-extern char lbl_804CA898[4], lbl_80389EB0[], lbl_804CA89C[4];
+extern char lbl_804CA898[4], lbl_80389EB0[], lbl_804CA89C[3];
 
 char* fn_801BC29C(char* buf, u8** row, int col) {
     u8* u = *row;

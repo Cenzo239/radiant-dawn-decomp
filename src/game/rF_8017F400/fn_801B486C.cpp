@@ -1,5 +1,7 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DE44) */
 extern "C" {
 /* cursor unit info window draw */
 struct C4 { u8 r, g, b, a; };
@@ -27,11 +29,9 @@ public:
 };
 extern u8 lbl_803E7290[];
 extern u8 lbl_803CAB38[];
-extern char lbl_8036DE44[];
 extern void* lbl_804CB58C;
 extern void* lbl_804CA4E8;
 extern void* lbl_804CA4EC;
-extern const C4 lbl_8036DE28[4];
 extern int fn_8019120C(void);
 extern u8* fn_80060728(void*);
 extern void fn_80191240(s16*, s16*, int*);
@@ -129,13 +129,14 @@ void fn_801B486C(UWin* p) {
     fn_8007E7DC(p->alpha);
     fn_8007E164();
     {
-    struct T { C4 c[4]; } tbl = *(const T*)lbl_8036DE28;
+    /* window colour of each army */
+    C4 tbl[4] = { { 0x22, 0x24, 0x3E, 0xFF }, { 0x2B, 0x17, 0x16, 0xFF }, { 0x1D, 0x2C, 0x1F, 0xFF }, { 0x33, 0x31, 0x20, 0xFF } };
     fn_8007E154();
     fn_8007E374(p->tex, kind - 1, 0x11);
     fn_8007E164();
     fn_800800D4(1);
     fn_80080430(0.0f, 0.0f, 0.0f, 0.0f, 272.0f, big ? 0x80 : 0x68);
-    fn_80080508(tbl.c[army]);
+    fn_80080508(tbl[army]);
     fn_80080578(0);
     fn_80080308();
     }
@@ -230,25 +231,25 @@ void fn_801B486C(UWin* p) {
         DrawText(0xA6, 4, 1, nm);
     }
     if (*(u32*)(p->unit + 0x10C) & 0x10000000) {
-        fn_80290DDC(buf, lbl_8036DE44);
+        fn_80290DDC(buf, "??");
         DrawText(0x7F, 0x1E, 1, buf);
-        fn_800CB3A8(1.0f, 0.0f, 0xD2, 0x1E, 1, 0, 0, lbl_8036DE44 + 3);
-        fn_80290DDC(buf, lbl_8036DE44);
+        fn_800CB3A8(1.0f, 0.0f, 0xD2, 0x1E, 1, 0, 0, "/");
+        fn_80290DDC(buf, "??");
         DrawText(0xC4, 0x1E, 1, buf);
-        fn_80290DDC(buf, lbl_8036DE44);
+        fn_80290DDC(buf, "??");
         DrawText(0xE6, 0x1E, 4, buf);
     } else {
-        fn_80290DDC(buf, lbl_8036DE44 + 5, *(s8*)(p->unit + 0xFE));
+        fn_80290DDC(buf, "%d", *(s8*)(p->unit + 0xFE));
         DrawText(0x7F, 0x1E, 1, buf);
-        fn_800CB3A8(1.0f, 0.0f, 0xD8, 0x1E, 1, 0, 0, lbl_8036DE44 + 3);
-        fn_80290DDC(buf, lbl_8036DE44 + 5, *(s8*)(p->unit + 0x114));
+        fn_800CB3A8(1.0f, 0.0f, 0xD8, 0x1E, 1, 0, 0, "/");
+        fn_80290DDC(buf, "%d", *(s8*)(p->unit + 0x114));
         DrawText(0xC4, 0x1E, 1, buf);
-        fn_80290DDC(buf, lbl_8036DE44 + 5, (int)fn_801237EC(p->unit));
+        fn_80290DDC(buf, "%d", (int)fn_801237EC(p->unit));
         DrawText(0xF1, 0x1E, 0xC, buf);
     }
     if (big) {
-        if (fn_80126B0C(p->unit) != 0xFF) fn_80290DDC(buf, lbl_8036DE44 + 5, fn_80126B0C(p->unit));
-        else strcpy(buf, lbl_8036DE44 + 8);
+        if (fn_80126B0C(p->unit) != 0xFF) fn_80290DDC(buf, "%d", fn_80126B0C(p->unit));
+        else strcpy(buf, "\x81""|\x81""|");
         DrawText(0x88, 0x37, 1, buf);
     }
     {
@@ -256,7 +257,7 @@ void fn_801B486C(UWin* p) {
         int ly = 0x38;
         if (big) ly = 0x4E;
         if (fn_8011B77C(p->unit + 0x12C, lbl_804CA4E8) != 0) {
-            fn_80290DDC(buf, lbl_8036DE44 + 5, (int)fn_801284C4(p->unit));
+            fn_80290DDC(buf, "%d", (int)fn_801284C4(p->unit));
             DrawText(0x7C, (s16)ly + 2, 1, buf);
             {
                 int r = fn_8011B77C(p->unit + 0x12C, lbl_804CA4EC);
