@@ -443,7 +443,10 @@ void __GXCleanGPFifo() {
     OSRestoreInterrupts(enabled);
 }
 
-// FE10 (Nov 2006 SDK) links this function (0x80302B34, end of GXFifo.c)
+// FE10 (Nov 2006 SDK) links this function (0x80302B34, end of GXFifo.c). Only game code calls
+// it; a game function still linked from asm words carries no relocation, so the linker would
+// strip it: force_active.
+#pragma force_active on
 OSThread* GXSetCurrentGXThread(void) {
     BOOL enabled;
     OSThread* prev;
@@ -455,3 +458,4 @@ OSThread* GXSetCurrentGXThread(void) {
 
     return prev;
 }
+#pragma force_active reset

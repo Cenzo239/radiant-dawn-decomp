@@ -1,5 +1,10 @@
 #include <string.h>
 
+/* FE10 port: the original object has an exception table entry (extab/extabindex) for strtok, its only
+   function with a stack frame, and strtok's "" is an object of its own in .sdata2 (no string pool). */
+#pragma exceptions on
+#pragma pool_strings off
+
 #define K1 0x80808080
 #define K2 0xfefefeff
 
@@ -250,6 +255,31 @@ char* strchr(const char* str, int chr) {
     return c ? 0 : (char*)p;
 }
 
+// FE10: only game code calls the next three functions; force_active keeps them when those callers
+// are linked as raw words without relocations.
+#pragma force_active on
+
+// FE10: strrchr is linked too (0x80291314); body from the wii-ipl decomp
+// (lib/wii-ipl/libs/MSL/src/MSL_Common/string.c)
+char* strrchr(const char* str, int chr) {
+    const unsigned char* p = (unsigned char*)str - 1;
+    const unsigned char* q = 0;
+    unsigned long c = (chr & 0xff);
+    unsigned long ch;
+
+    while (ch = *++p) {
+        if (ch == c) {
+            q = p;
+        }
+    }
+
+    if (q) {
+        return (char*)q;
+    }
+
+    return c ? 0 : (char*)p;
+}
+
 // FE10: strtok is linked too (0x8029135C); standard MSL implementation
 typedef unsigned char char_map[32];
 #define set_char_map(map, ch) map[(unsigned char)ch >> 3] |= (unsigned char)(1 << (ch & 7))
@@ -326,3 +356,5 @@ char* strstr(const char* str, const char* pat) {
 
     return 0;
 }
+
+#pragma force_active reset

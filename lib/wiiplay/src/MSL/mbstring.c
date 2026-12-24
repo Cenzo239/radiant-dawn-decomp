@@ -1,9 +1,20 @@
+/* FE10 port: main.dol's MSL objects have exception tables (extab/extabindex entries for every
+   function with a stack frame), as if compiled as C++: compile this file as C++ with C linkage. */
+#pragma cplusplus on
+#pragma exceptions on
+#ifdef __cplusplus
+extern "C" {
+#endif
 #include <ctype.h>
 #include <string.h>
 
+// FE10: main.dol has no mbtowc and no mbstowcs (nothing it links calls them, the original link
+// dead-stripped them), so neither is compiled here.
+#if 0
 int mbtowc(wchar_t* pwc, const char* s, size_t n) {
     return _current_locale.cmap->decode_mb(pwc, s, n);
 }
+#endif
 
 int __mbtowc_noconv(wchar_t* pwc, const char* s, size_t n) {
     if (s == NULL) {
@@ -34,6 +45,7 @@ int __wctomb_noconv(char* s, wchar_t wchar) {
     return 1;
 }
 
+#if 0 // FE10: not in main.dol, see mbtowc above
 size_t mbstowcs(wchar_t* pwcs, const char* s, size_t n) {
     int result;
     const char* source;
@@ -66,6 +78,7 @@ size_t mbstowcs(wchar_t* pwcs, const char* s, size_t n) {
 
     return count;
 }
+#endif
 
 size_t wcstombs(char* s, const wchar_t* pwcs, size_t n) {
     int result;
@@ -97,3 +110,7 @@ size_t wcstombs(char* s, const wchar_t* pwcs, size_t n) {
 
     return chars_written;
 }
+
+#ifdef __cplusplus
+}
+#endif

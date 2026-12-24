@@ -3,12 +3,17 @@
 namespace nw4r {
 namespace ut {
 
+// FE10 links four functions of this file (0x802BC1B0-0x802BC2C4: List_Init, List_Append,
+// List_Remove, List_GetNext) and only game code calls them. A game function that is still
+// linked from asm words carries no relocation, so the linker would strip them: force_active.
+#pragma force_active on
 void List_Init(List* pList, u16 offset) {
     pList->headObject = NULL;
     pList->tailObject = NULL;
     pList->numObjects = 0;
     pList->offset = offset;
 }
+#pragma force_active reset
 
 static void SetFirstObject(List* pList, void* pObject) {
     Link* pLink = NW4R_UT_LIST_GET_LINK(*pList, pObject);
@@ -20,6 +25,7 @@ static void SetFirstObject(List* pList, void* pObject) {
     pList->numObjects++;
 }
 
+#pragma force_active on
 void List_Append(List* pList, void* pObject) {
     if (pList->headObject == NULL) {
         SetFirstObject(pList, pObject);
@@ -37,7 +43,13 @@ void List_Append(List* pList, void* pObject) {
 
     pList->numObjects++;
 }
+#pragma force_active reset
 
+// FE10: List_Prepend, List_Insert, List_GetPrev and List_GetNth are not in main.dol's nw4r copy
+// (the Home Button menu has its own copy of this file with List_GetNth:
+// lib/wii-ipl/libs/NW4R/src/ut_hbm/ut_list.cpp). They are compiled out so that the object
+// holds exactly the four linked functions.
+#if 0
 //! Unused in US Rev 0.
 void List_Prepend(List* pList, void* pObject) {
     if (pList->headObject == NULL) {
@@ -83,7 +95,9 @@ void List_Insert(List* pList, void* pTarget, void* pObject) {
 
     pList->numObjects++;
 }
+#endif
 
+#pragma force_active on
 void List_Remove(List* pList, void* pObject) {
     Link* pLink = NW4R_UT_LIST_GET_LINK(*pList, pObject);
 
@@ -116,7 +130,9 @@ void* List_GetNext(const List* pList, const void* pObject) {
 
     return NW4R_UT_LIST_GET_LINK(*pList, pObject)->nextObject;
 }
+#pragma force_active reset
 
+#if 0 // not in FE10's nw4r copy (see above)
 void* List_GetPrev(const List* pList, const void* pObject) {
     if (pObject == NULL) {
         return pList->tailObject;
@@ -137,6 +153,7 @@ void* List_GetNth(const List* pList, u16 n) {
 
     return NULL;
 }
+#endif
 
 } // namespace ut
 } // namespace nw4r

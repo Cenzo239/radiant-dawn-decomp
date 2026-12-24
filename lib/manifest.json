@@ -19037,6 +19037,40 @@
    "-DVERSION_RSPE01_01"
   ]
  },
+ "wiiplay/src/MSL/itoa.c": {
+  "cc": "GC/3.0a3",
+  "flags": [
+   "-nodefaults",
+   "-proc gekko",
+   "-align powerpc",
+   "-enum int",
+   "-fp hardware",
+   "-Cpp_exceptions off",
+   "-O4,p",
+   "-inline auto",
+   "-pragma \"cats off\"",
+   "-pragma \"warn_notinlined off\"",
+   "-maxerrors 1",
+   "-nosyspath",
+   "-RTTI off",
+   "-fp_contract on",
+   "-str reuse",
+   "-i lib/wiiplay/include",
+   "-i lib/wiiplay/include/MSL",
+   "-i lib/wiiplay/include/MSL/internal",
+   "-DBUILD_VERSION=1",
+   "-DVERSION_RSPE01_01",
+   "-ir lib/wiiplay/include/revolution/BTE",
+   "-DREVOLUTION",
+   "-use_lmw_stmw on",
+   "-str reuse,pool,readonly",
+   "-fp_contract off",
+   "-D_IEEE_LIBM",
+   "-DNDEBUG=1",
+   "-DBUILD_VERSION=1",
+   "-DVERSION_RSPE01_01"
+  ]
+ },
  "wiiplay/src/MSL/file_io.c": {
   "cc": "GC/3.0a3",
   "flags": [

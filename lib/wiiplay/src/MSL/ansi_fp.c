@@ -1,7 +1,7 @@
-#include <types.h>
-
-#include <math.h>
-
+/* FE10 port: main.dol's MSL objects have exception tables (extab/extabindex entries for every
+   function with a stack frame), as if compiled as C++: compile this file as C++ with C linkage.
+   The two types come first, still in C mode: a decimal declared in C++ mode is copied member by
+   member, but main.dol's __two_exp copies it as one block. */
 #define SIGDIGLEN 36
 
 typedef struct decimal {
@@ -20,6 +20,15 @@ typedef struct decform {
     char unused;
     short digits;
 } decform;
+
+#pragma cplusplus on
+#pragma exceptions on
+#ifdef __cplusplus
+extern "C" {
+#endif
+#include <types.h>
+
+#include <math.h>
 
 void __str2dec(decimal* d, const char* s, short exp);
 void __timesdec(decimal* result, const decimal* x, const decimal* y);
@@ -325,6 +334,10 @@ void __two_exp(decimal* result, long exp) {
     }
 }
 
+// FE10: main.dol has no __equals_dec, __less_dec, __minus_dec and __dec2num, but its string pool
+// (0x803741E8) still ends with __dec2num's string: the original object had them and the link
+// dead-stripped them (nothing calls __dec2num). They must stay compiled and unreferenced here;
+// without __dec2num, or with it static inline, the pool is 0x28 bytes short.
 int __equals_dec(const decimal* x, const decimal* y) {
     if (x->sig.text[0] == 0) {
         if (y->sig.text[0] == 0)
@@ -722,3 +735,7 @@ double __dec2num(const decimal* d) {
         return first_guess;
     }
 }
+
+#ifdef __cplusplus
+}
+#endif

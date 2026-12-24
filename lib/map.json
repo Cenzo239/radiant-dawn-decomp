@@ -16973,22 +16973,22 @@
 "unit": "ogws__src__revolution__MEM__mem_list.c",
 "functions": {
 "MEMInitList": [
-2150351280,
+2150690068,
 24,
 "ok"
 ],
 "MEMAppendListObject": [
-2150351304,
+2150690092,
 112,
 "ok"
 ],
 "MEMRemoveListObject": [
-2150351416,
+2150690204,
 108,
 "ok"
 ],
 "MEMGetNextListObject": [
-2150351524,
+2150690312,
 32,
 "ok"
 ]
@@ -17589,6 +17589,11 @@
 "__ct__Q36nw4hbm3lyt8DrawInfoFv": [
 2150967140,
 124,
+"ok"
+],
+"__dt__Q36nw4hbm3lyt8DrawInfoFv": [
+2150967264,
+64,
 "ok"
 ]
 },
@@ -19860,28 +19865,23 @@
 "unit": "ogws__src__nw4r__ut__ut_list.cpp",
 "functions": {
 "List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs": [
-2151013644,
+2150351280,
 24,
 "ok"
 ],
 "List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv": [
-2151013668,
+2150351304,
 112,
 "ok"
 ],
 "List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv": [
-2151013780,
+2150351416,
 108,
 "ok"
 ],
 "List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv": [
-2151013888,
+2150351524,
 32,
-"ok"
-],
-"List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs": [
-2151013920,
-76,
 "ok"
 ]
 },
@@ -26423,6 +26423,11 @@
 2150967140,
 124,
 "ok"
+],
+"__dt__Q36nw4hbm3lyt8DrawInfoFv": [
+2150967264,
+64,
+"ok"
 ]
 }
 },
@@ -26431,11 +26436,6 @@
 "sections": [],
 "syms": {},
 "functions": {
-"__dt__Q36nw4hbm2ut12LinkListNodeFv": [
-2150967264,
-64,
-"ok"
-],
 "__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane": [
 2150967328,
 268,
@@ -28760,12 +28760,12 @@
 "double2hex": [
 2150167912,
 968,
-"diff"
+"ok"
 ],
 "__pformatter": [
 2150171176,
 2140,
-"diff"
+"ok"
 ]
 }
 },
@@ -28897,11 +28897,6 @@
 "wiiplay/src/MSL/extras.c": {
 "unit": "wiiplay__src__MSL__extras.c",
 "functions": {
-"__msl_itoa": [
-2150162748,
-240,
-"ok"
-],
 "stricmp": [
 2150177860,
 168,
@@ -29037,9 +29032,19 @@
 48,
 "ok"
 ],
+"strrchr": [
+2150175508,
+72,
+"ok"
+],
 "strtok": [
 2150175580,
 292,
+"ok"
+],
+"strstr": [
+2150175872,
+108,
 "ok"
 ]
 }
@@ -29741,6 +29746,11 @@
 2150752272,
 96,
 "ok"
+],
+"OSGetSaveRegion": [
+2150752368,
+20,
+"ok"
 ]
 }
 },
@@ -29843,6 +29853,18 @@
 "udp_cc_initialize": [
 2150215336,
 8,
+"ok"
+]
+},
+"sections": [],
+"syms": {}
+},
+"wiiplay/src/MSL/itoa.c": {
+"unit": "wiiplay__src__MSL__itoa.c",
+"functions": {
+"__msl_itoa": [
+2150162748,
+240,
 "ok"
 ]
 },

@@ -18,6 +18,10 @@ typedef struct {
     int NullCharDetected;
 } __InStrCtrl;
 
+// FE10: main.dol links only __StringRead of this file (strtol, inlined into atoi, reads its string
+// through it). Nothing it links calls sscanf, so the original link dead-stripped parse_format,
+// __sformatter, vsscanf and sscanf; they are not compiled here.
+#if 0
 enum argument_options {
     normal_argument,
     char_argument,
@@ -765,6 +769,7 @@ exit:
 
     return items_assigned;
 }
+#endif
 
 int __StringRead(void* isc, int ch, int Action) {
     char RetVal;
@@ -797,6 +802,7 @@ int __StringRead(void* isc, int ch, int Action) {
     return 0;
 }
 
+#if 0 // FE10: not in main.dol, see above
 inline int vsscanf(const char* s, const char* format, va_list arg) {
     __InStrCtrl isc;
     isc.NextChar = (char*)s;
@@ -813,3 +819,4 @@ int sscanf(const char* s, const char* pformat, ...) {
     va_start(args, pformat);
     return vsscanf(s, pformat, args);
 }
+#endif

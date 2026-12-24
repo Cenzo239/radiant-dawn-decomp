@@ -1299,11 +1299,10 @@
 "IsValidBinaryFile__Q24nw4r2utFPCQ34nw4r2ut16BinaryFileHeaderUlUsUs": 2151005944
 },
 "ogws/src/nw4r/ut/ut_list.cpp": {
-"List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv": 2151013668,
-"List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv": 2151013888,
-"List_GetNth__Q24nw4r2utFPCQ34nw4r2ut4ListUs": 2151013920,
-"List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs": 2151013644,
-"List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv": 2151013780
+"List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv": 2150351304,
+"List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv": 2150351524,
+"List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs": 2150351280,
+"List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv": 2150351416
 },
 "ogws/src/revolution/AI/ai.c": {
 "AICheckInit": 2150354524,
@@ -1768,10 +1767,10 @@
 "MEMiInitHeapHead": 2150685272
 },
 "ogws/src/revolution/MEM/mem_list.c": {
-"MEMAppendListObject": 2150351304,
-"MEMGetNextListObject": 2150351524,
-"MEMInitList": 2150351280,
-"MEMRemoveListObject": 2150351416
+"MEMAppendListObject": 2150690092,
+"MEMGetNextListObject": 2150690312,
+"MEMInitList": 2150690068,
+"MEMRemoveListObject": 2150690204
 },
 "ogws/src/revolution/MTX/mtx44.c": {
 "C_MTXOrtho": 2150707016,
@@ -3639,6 +3638,7 @@
 "PackArgs": 2150735384
 },
 "petari/src/RVL_SDK/os/OSReboot.c": {
+"OSGetSaveRegion": 2150752368,
 "__OSReboot": 2150752272
 },
 "petari/src/RVL_SDK/os/OSRtc.c": {
@@ -3893,7 +3893,6 @@
 "AppendGroup__Q36nw4hbm3lyt14GroupContainerFPQ36nw4hbm3lyt5Group": 2150967964,
 "FindGroupByName__Q36nw4hbm3lyt14GroupContainerFPCc": 2150968016,
 "__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane": 2150967328,
-"__dt__Q36nw4hbm2ut12LinkListNodeFv": 2150967264,
 "__dt__Q36nw4hbm3lyt14GroupContainerFv": 2150967764,
 "__dt__Q36nw4hbm3lyt5GroupFv": 2150967596
 },
@@ -5338,13 +5337,15 @@
 "__fwrite": 2150161476
 },
 "wiiplay/src/MSL/extras.c": {
-"__msl_itoa": 2150162748,
 "itoa": 2150178028,
 "stricmp": 2150177860
 },
 "wiiplay/src/MSL/file_io.c": {
 "fclose": 2150162252,
 "fflush": 2150162440
+},
+"wiiplay/src/MSL/itoa.c": {
+"__msl_itoa": 2150162748
 },
 "wiiplay/src/MSL/math_sun.c": {
 "scalbn": 2150177796
@@ -5375,6 +5376,8 @@
 "strncat": 2150175036,
 "strncmp": 2150175396,
 "strncpy": 2150174924,
+"strrchr": 2150175508,
+"strstr": 2150175872,
 "strtok": 2150175580
 },
 "wiiplay/src/MSL/strtoul.c": {
