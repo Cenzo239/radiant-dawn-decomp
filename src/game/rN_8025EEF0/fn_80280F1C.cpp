@@ -3,32 +3,14 @@
    in f2/f3 before fn_80253EE4(const char*, f32) (reads r3, f1); stores equal. See docs/SCHED_REVIEW.md. */
 /* r19: copied from wip/fn_80280F1C.cpp; `sched` level (same instructions per basic block, order differs). */
 /* NEAR MISS: 10 lines: float temporaries in the scroll helper differ by site. */
-/* Save record list: input */
-#include "game/rN_8025EEF0/calls.h"
-
-struct RecScr {
-    u8 pad[0x3C];
-    f32 cur, from, to;
-    u16 t, tMax;
-    u8 m4C, m4D, m4E;
-};
+/* Clear record list: input */
+#include "game/rN_8025EEF0/clear_record.h"
 
 extern "C" {
 
-extern char lbl_80392BE8[], lbl_80392C08[];
+extern char lbl_80392C08[];
 f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d);
 double fn_80295CF0(double a);
-void fn_80253EE4(const char* s, f32 v);
-
-static inline void go(RecScr* o, u16 k, u16 t) {
-    f32 w = k * -0x46;
-    o->m4C = k;
-    o->from = o->cur;
-    o->to = w;
-    o->tMax = t;
-    o->t = t;
-    fn_80253EE4(lbl_80392BE8, 0.0f);
-}
 
 void fn_80280F1C(RecScr* o) {
 /*P*/

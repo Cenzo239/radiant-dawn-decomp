@@ -37,16 +37,9 @@ struct View {
 
 extern "C" {
 
-extern char lbl_80373748[];
 void fn_80312654(Mtx34* m, int axis, f32 a);
 void fn_80312378(Mtx34* a, Mtx34* b, Mtx34* c);
 void fn_80312DB4(Mtx34* a, Vec3* b, Vec3* c);
-void fn_80313484(void* a, void* b, Vec3* c);
-f32 fn_80313508(Vec3* a);
-void fn_803134C4(Vec3* a, Vec3* b);
-f32 fn_8031354C(Vec3* a, Vec3* b);
-void fn_8031356C(Vec3* a, Vec3* b, Vec3* c);
-f32 fn_80295A90(f32 a);
 Cam* fn_8000F470(void);
 #if TARGET_PC
 FE10_PROTO void fn_8000F954(Cam* c, p32arg, int b);
@@ -54,6 +47,21 @@ FE10_PROTO void fn_8000F954(Cam* c, p32arg, int b);
 void fn_8000F954(Cam* c, int a, int b);
 #endif
 void fn_8000FA98(Cam* c);
+
+/* default camera, the same values as the process init fn_8027E7AC; the original pools its constants
+   before those of fn_8027DF84 */
+static inline void resetView(View* o) {
+    o->x = 0.0f;
+    o->y = 10.0f;
+    o->z = 60.0f;
+    o->ax = -3.0f;
+    o->ay = 0.0f;
+    o->az = 0.0f;
+    o->fov = 36.0f;
+    o->near0 = 1.3571428f;
+    o->far0 = 2.0f;
+    o->m64 = 2000.0f;
+}
 
 void fn_8027DF84(View* o) {
     Mtx34 m0, m1, m2, m3;
@@ -72,16 +80,7 @@ void fn_8027DF84(View* o) {
         o->az += (f32)PAD->v70() / 100.0f;
         o->az -= (f32)PAD->v74() / 100.0f;
         if (lbl_804CB5B8->v48() & 0x1000) {
-            o->x = 0.0f;
-            o->y = 10.0f;
-            o->z = 60.0f;
-            o->ax = -3.0f;
-            o->ay = 0.0f;
-            o->az = 0.0f;
-            o->fov = 36.0f;
-            o->near0 = 1.3571428f;
-            o->far0 = 2.0f;
-            o->m64 = 2000.0f;
+            resetView(o);
         }
     } else {
         o->ax += (f32)-PAD->v5C() / 32.0f;

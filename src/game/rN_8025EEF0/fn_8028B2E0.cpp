@@ -1,7 +1,6 @@
 /* Health and safety screen: fade and draw */
 #include "game/rN_8025EEF0/calls.h"
-
-struct C4 { u8 r, g, b, a; };
+#include "game/rN_8025EEF0/homemenu.h"
 
 extern "C" {
 
@@ -39,8 +38,6 @@ void fn_80021860(int a, int b, int c);
 void fn_80021B68(int a);
 void fn_8032DC0C(void* a, void* b, int c);
 void fn_80304314(int a, int b, int c);
-
-static const C4 kc = {0xFF, 0xFF, 0xFF, 0};
 
 #define FIFO (*(volatile s16*)0xCC008000)
 
@@ -99,7 +96,7 @@ void fn_8028B2E0(void* p) {
     fn_80021BF4(1);
     {
         C4 d;
-        C4 c = kc;
+        C4 c = kFade;
         c.a = lbl_804CC104;
         *(u32*)&d = *(u32*)&c;
         fn_80306DDC(1, &d);

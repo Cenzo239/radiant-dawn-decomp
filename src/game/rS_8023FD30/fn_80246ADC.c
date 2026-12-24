@@ -1,49 +1,34 @@
-/* fn_80246ADC: exact. Matched with decompdecomp agents. */
-extern const char lbl_80372B4C[308];
-extern int lbl_804CBFCC;
-void fn_80246ADC(void);
-void *fn_80079958(int, int);
-void fn_80079978(void *);
-int fn_80290D04(char *, int, const char *, ...);
-int fn_80315C6C(void *);
-int fn_80315A5C(void *);
-extern const char *lbl_804CAAB0;
-#ifndef COMMON_H
-typedef unsigned char u8;
-typedef signed long s32;
-typedef unsigned long u32;
-typedef unsigned long long u64;
-#endif
-extern unsigned char lbl_80427820[13];
-#pragma cplusplus on
-namespace rd_fn_802465E0 {
-#ifndef RS_8023FD30_TYPES_H__rd_fn_802465E0
-typedef unsigned int u32;
-typedef signed int s32;
-#endif
-extern "C" s32 lbl_804CBFCC;
-extern "C" const char* lbl_804CAAB0;
-extern "C" const char* lbl_804CAAB4;
-extern "C" char lbl_80372B4C[];
-extern "C" u8 lbl_80427820[];
-extern "C" s32 fn_80315C6C(void*);
-extern "C" s32 fn_80315A5C(void*);
-extern "C" int fn_80290D04(char*, u32, const char*, ...);
-extern "C" void* fn_80079958(u32, u32);
-extern "C" void fn_80079978(void*);
+/* fn_80246ADC: save job. Reads banner.bin back and compares its CRC-32 with the one the system block
+   keeps (+0x1BCC). The result goes to lbl_804CBFCC: 0 = good, -0xC = no valid system block in memory,
+   -0x100 = wrong CRC, else the file system's error. Retries while that reports busy (-3).
+   Matched with decompdecomp agents; plain C since the file is merged into its link unit. */
+#include "game/rS_8023FD30/types.h"
+
+extern s32 lbl_804CBFCC;
+extern const char* lbl_804CAAB0;
+extern const char* lbl_804CAAB4;
+extern char lbl_80372B4C[];
+extern u8 lbl_80427820[];
+s32 fn_80315C6C(void*);
+s32 fn_80315A5C(void*);
+int fn_80290D04(char*, u32, const char*, ...);
+void* fn_80079958(u32, u32);
+void fn_80079978(void*);
+int fn_80314598(char*, void*, int);
+int fn_80313C94(void*, void*, int);
+int fn_80314818(void*);
+
 static inline u32 crcCalc(u32* t, u8* p, int n) {
     u32 c = 0xFFFFFFFF;
-    for (int i = 0; i < n; i++) {
+    int i;
+    for (i = 0; i < n; i++) {
         c = (c >> 8) ^ t[(c ^ *p++) & 0xFF];
     }
     return c ^ 0xFFFFFFFF;
 }
 #pragma use_lmw_stmw on
-extern "C" int fn_80314598(char*, void*, int);
-extern "C" int fn_80313C94(void*, void*, int);
-extern "C" int fn_80314818(void*);
 
-extern "C" int fn_80246ADC(void) {
+int fn_80246ADC(void) {
     u8* banner = (u8*)fn_80079958(0xF0A0, 0x40);
     u32* table = (u32*)fn_80079958(0x400, 0x40);
     int err;
@@ -54,6 +39,7 @@ extern "C" int fn_80246ADC(void) {
     do {
         u32 i;
         u32* entry;
+        int valid;
 
         err = fn_80315C6C(home);
         if (err != 0) goto done;
@@ -70,7 +56,7 @@ extern "C" int fn_80246ADC(void) {
         }
         err = fn_80314818(info);
         if (err != 0) goto done;
-        int valid = 0;
+        valid = 0;
         if (*(u64*)lbl_80427820 == 0x4645313041535953ULL &&
             *(u32*)(lbl_80427820 + 8) == 0x20061002) {
             valid = 1;
@@ -101,5 +87,4 @@ extern "C" int fn_80246ADC(void) {
     fn_80079978(banner);
     fn_80079978(table);
     return 0;
-}
 }

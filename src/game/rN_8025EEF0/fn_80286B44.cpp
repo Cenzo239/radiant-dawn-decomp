@@ -4,7 +4,6 @@
 
 extern "C" {
 
-extern char lbl_80373C40[];
 u8* fn_80006E1C(void);
 void fn_80006EE0(void* m);
 void fn_80006F20(void* m);
@@ -12,6 +11,17 @@ void fn_80011CBC(void* f, void* m);
 void* fn_800F4544(void* u, const char* s);
 void* fn_8000BD3C(void* res);
 void fn_8027DF68(void);
+
+#pragma readonly_strings on
+#pragma pool_strings on
+/* Scaffolding, not game code: the original file's earlier functions put these strings first in
+   the pool (lbl_80373C40). */
+#pragma push
+#pragma force_active off
+void StringPool_80286B44(const char** p) {
+    p[0] = "vector length error";
+}
+#pragma pop
 
 struct Pair { u8* unit; u8* model; };
 struct Rec {
@@ -48,7 +58,7 @@ static inline void load(Pair* e) {
     u8* m = fn_80006E1C();
     e->model = m;
     *(u8**)(m + 4) = e->unit + 0x28;
-    *(void**)(e->model + 0x44) = fn_8000BD3C(fn_800F4544(e->unit, lbl_80373C40 + 0x14));
+    *(void**)(e->model + 0x44) = fn_8000BD3C(fn_800F4544(e->unit, "\x91\xD2\x8B\x40"));
     *(u32*)e->model |= 0xE021A000;
     fn_80006F20(e->model);
 }

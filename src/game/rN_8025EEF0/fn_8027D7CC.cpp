@@ -15,8 +15,23 @@ void fn_80011280(void* a);
 void fn_8001B194(void* a);
 void fn_8001A4DC(void* a);
 
-static C4 c0 = {0xFF, 0xFF, 0xFF, 0xFF};
-static C4 c1 = {0x60, 0x60, 0x60, 0xFF};
+static const Vec lightPos = {0.0f, 0.0f, 1000.0f};
+
+/* lbl_80392958: class of the model viewport process (fn_8027DE00 creates it). The original TU
+   defines it after fn_8027D7CC: its name string follows that function's vector. */
+void fn_8027DDD8(void* p);
+void fn_8027DDD4(void* p);
+void fn_8027DDFC(void* p);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma readonly_strings on
+void* lbl_80392958[12] = {
+    (void*)0x2003, (void*)"E_BUnitInfo", (void*)0x1008, (void*)0x100A,
+    (void*)0x2004, (void*)fn_8027DDD8, (void*)0x200F, (void*)fn_8027DDD4,
+    (void*)0x201A, (void*)fn_8027DDFC, 0, 0,
+};
+#pragma pop
+#endif
 
 struct Mdl { u32 flags; u8 pad4[7]; u8 mB; u8 padC[0x75]; s8 m81; };
 
@@ -34,9 +49,11 @@ void fn_8027D7CC(u8* p) {
             fn_80010CA4(l);
             {
                 u8* e = fn_80010E38(l, 1);
-                Vec v = {0.0f, 0.0f, 1000.0f};
+                Vec v = lightPos;
                 *(Vec*)(e + 8) = v;
+                C4 c0 = {0xFF, 0xFF, 0xFF, 0xFF};
                 setC(e + 4, c0);
+                C4 c1 = {0x60, 0x60, 0x60, 0xFF};
                 setC(l + 2, c1);
             }
             fn_80011274();

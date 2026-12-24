@@ -12,6 +12,32 @@ extern "C" {
 extern Bars* lbl_804CC0A8;
 void fn_800804D4(int r, int g, int b, int a);
 
+/* lbl_80392A68: class of the bar process (fn_80280DF8 creates it) */
+void fn_80280060(void);
+void fn_80280990(void);
+void fn_80280A00(void);
+void fn_80280B24(void);
+void fn_80280C48(void);
+void fn_80280C80(void);
+void fn_80280CB4(u8* p);
+void fn_80280DA8(void);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma readonly_strings on
+void* lbl_80392A68[30] = {
+    (void*)0x2003, (void*)"E_DeadCount",
+    (void*)0x2004, (void*)fn_80280DA8, (void*)0x200F, (void*)fn_80280CB4, (void*)0x2005, (void*)fn_80280060,
+    (void*)0x1001, (void*)0x100B,
+    (void*)0x11001, (void*)0x201A, (void*)fn_80280990,
+    (void*)0x21001, (void*)0x201A, (void*)fn_80280A00, (void*)0x1100C,
+    (void*)0x31001, (void*)0x201A, (void*)fn_80280B24, (void*)0x100C,
+    (void*)0x41001, (void*)0x201A, (void*)fn_80280C48, (void*)0x1100C,
+    (void*)0x51001, (void*)0x201A, (void*)fn_80280C80, (void*)0x100C,
+    0,
+};
+#pragma pop
+#endif
+
 static inline void digit(s16 x, s16 y, int d, s16 al, f32 z, f32 s) {
     fn_8007E154();
     fn_8007E4E4(lbl_804CC0A8->m4, lbl_804CC0A8->m6, 300.0f + z, s);

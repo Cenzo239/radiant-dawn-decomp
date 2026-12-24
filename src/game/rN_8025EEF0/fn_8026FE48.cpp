@@ -120,6 +120,18 @@ static inline int step(TB* d) {
 }
 
 extern "C" {
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma readonly_strings on /* the file names are .rodata (0x803734D0..0x80373544) */
+/* epilogue message file per language: requested by fn_802721B8, polled by fn_80272138, opened by
+   fn_802720CC. This TU's .data starts with it, right before the two jump tables of fn_8026FE48. */
+const char* lbl_80392590[7] = {
+    "Mess/epilogue.m", "Mess/e_epilogue.m", "Mess/d_epilogue.m", "Mess/f_epilogue.m",
+    "Mess/s_epilogue.m", "Mess/i_epilogue.m", "Mess/e_epilogue.m",
+};
+#pragma pop
+#endif
+
 #pragma use_lmw_stmw on
 void fn_8026FE48(TBProc* p) {
 /*P*/

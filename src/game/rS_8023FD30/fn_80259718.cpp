@@ -101,7 +101,7 @@ void fn_802BAC48(void*, void*);
 void fn_802BAB0C(void*, int);
 void fn_802BAD54(void*);
 void fn_802AA628(void*, void*);
-void fn_802AA2CC(void*, int);
+void SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi(void*, int); /* at 0x802AA2CC */
 void fn_802AA734(void*);
 }
 
@@ -160,7 +160,7 @@ struct RawGuard {
 };
 struct HRef { void* h; };
 static inline void hsetB(HRef& s, int v) { if (s.h) fn_802BAB0C(s.h, v); }
-static inline void hsetA(HRef& s, int v) { if (s.h) fn_802AA2CC(s.h, v); }
+static inline void hsetA(HRef& s, int v) { if (s.h) SetChannelPriority__Q44nw4r3snd6detail8SeqSoundFi(s.h, v); }
 /* Mix parameters of a player pushed to the low-level handle. The four copies differ only in the
    minimum volume constant, so the real source is probably one template or four small overrides. */
 #define UPDATE_FN(NAME, MIN) \
