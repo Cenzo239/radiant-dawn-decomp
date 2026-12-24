@@ -1,13 +1,13 @@
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
 #include "game/rH_80112B48/map.h"
 #include "game/rH_80112B48/unit.h"
 
 #pragma use_lmw_stmw on
+#pragma readonly_strings on /* the names of the processes are .rodata */
 
 extern Map lbl_803EC898;
 extern u32 lbl_804CB700;
-extern u8 lbl_80384018[];
-extern u8 lbl_80384030[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_804CB838;
 extern u8 lbl_804CB73C;
@@ -95,20 +95,7 @@ struct MapCtl {
     f32 f74;
 };
 
-struct SavedCam {
-    u8 valid;
-    u8 pad1[3];
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    Vec v10;
-    s16 h1C;
-    s16 h1E;
-};
-extern SavedCam lbl_803E8F78;
 extern u8 lbl_804CA4AC;
-extern char lbl_80366654[];
-extern u8 lbl_80384110[];
 extern u8 lbl_803CB770[];
 
 struct MapCtl2 {
@@ -154,11 +141,7 @@ struct PairProc {
     void* a;
     void* b;
 };
-extern u8 lbl_80384138[];
 extern u8 lbl_803C8E80[];
-extern u8 lbl_80384188[];
-extern u8 lbl_803841AC[];
-extern u8 lbl_803841C8[];
 
 struct PointProc {
     u8 proc[0x30];
@@ -184,13 +167,11 @@ struct PfxObj {
     u8 pad34[8];
     u16 id3C;
 };
-extern u8 lbl_80384170[];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CA5A8;
 #else
 extern u32 lbl_804CA5A8;
 #endif
-extern u8 lbl_80384158[];
 
 struct EffProc {
     u8 proc[0x30];
@@ -205,11 +186,11 @@ extern UColor lbl_80413BF8[];
 extern UColor lbl_80413BE8[];
 
 extern "C" {
-OptProc* fn_80083B84(u8*);
+OptProc* fn_80083B84(void*);
 void* fn_8009E898();
 void* fn_800A237C();
-OptProc* fn_80081050(u8*, void*);
-void fn_800846BC(u8*);
+OptProc* fn_80081050(void*, void*);
+void fn_800846BC(void*);
 void fn_80081A90(void*);
 void fn_801476E8();
 void fn_800E4548();
@@ -426,7 +407,7 @@ void* fn_800E3810(char*, int);
 void* fn_801773BC(void*);
 void fn_80177418(void*, void*);
 int fn_80175E5C();
-void* fn_800811E4(u8*, void*);
+void* fn_800811E4(void*, void*);
 void fn_800E24F8(const char*);
 void* fn_800E45B0(int);
 int fn_800E4674(void*);
@@ -442,7 +423,7 @@ void fn_800E48F0(void*, int, int);
 void fn_800DEF6C(void*);
 void fn_800DF250(void*);
 void fn_800C835C(int, int);
-void* fn_80081194(u8*, void*);
+void* fn_80081194(void*, void*);
 void* fn_8017C218(int, void*);
 void fn_8017C1E0(void*, int);
 void* fn_8017C2B0(u16);
@@ -474,6 +455,21 @@ void fn_8011A36C(void*);
 void fn_800F5090(Unit*);
 void fn_8007E030(int);
 int fn_801B5DD8(int*, int*);
+
+void fn_800D7778(OptProc*);
+void fn_800E000C(PointProc*);
+void fn_800E0024(PointProc*);
+void fn_800E01A0(PointProc*);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Holds the options for as long as the event runs (parent: the event); its end callback undoes the changes. */
+void* lbl_80384018[6] = {
+    (void*)0x2003, (void*)"E_EventState",
+    (void*)0x2004, (void*)fn_800D7778,
+    (void*)0x100B,
+    0
+};
+#endif
 
 static inline OptProc* OptGet() {
     OptProc* p = fn_80083B84(lbl_80384018);
@@ -532,12 +528,15 @@ void fn_800D7E74(void* p) {
 void fn_800D7EB8(int a) { fn_801484B4(a); }
 
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* lbl_80384030: class of the option process (name lbl_803665B0, fn_800D7E74,
- * fn_800D7EB8), at its place in the TU's .data (before fn_800D987C's jump
- * table). As bytes (the build links at the original addresses), since every file
- * declares it as u8[]: {0x2003, lbl_803665B0, 0x2005, fn_800D7E74, 0x100A,
- * 0x200F, fn_800D7EB8, 0x100A, 0}. */
-u8 lbl_80384030[0x24] = {0x00, 0x00, 0x20, 0x03, 0x80, 0x36, 0x65, 0xB0, 0x00, 0x00, 0x20, 0x05, 0x80, 0x0D, 0x7E, 0x74, 0x00, 0x00, 0x10, 0x0A, 0x00, 0x00, 0x20, 0x0F, 0x80, 0x0D, 0x7E, 0xB8, 0x00, 0x00, 0x10, 0x0A, 0x00, 0x00, 0x00, 0x00};
+/* Parent of the unit actions the event has started. fn_800D7E74 ends it, and them, when the event is skipped. */
+void* lbl_80384030[9] = {
+    (void*)0x2003, (void*)"E_MuEventInst",
+    (void*)0x2005, (void*)fn_800D7E74,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800D7EB8,
+    (void*)0x100A,
+    0
+};
 #endif
 
 static inline void* Parent30() {
@@ -1569,22 +1568,24 @@ int fn_800DCF34() {
 
 void fn_800DCF58() { fn_80131534(); }
 
+#pragma pool_strings on /* these four start the string pool of the original file (lbl_80366654) */
 void fn_800DCF5C(EffProc* p) {
     char buf[0x40];
     u8 m1[0x30];
     u8 m2[0x30];
-    fn_80290DDC(buf, lbl_80366654);
+    fn_80290DDC(buf, "xcam/cam");
     p->eff = (u8*)fn_80006E1C();
-    fn_80009030(p->eff, fn_8017F37C(buf, lbl_80366654 + 9, 0));
-    fn_80009090(p->eff, fn_8017F37C(buf, lbl_80366654 + 0xD, 0));
+    fn_80009030(p->eff, fn_8017F37C(buf, ".gs", 0));
+    fn_80009090(p->eff, fn_8017F37C(buf, ".g", 0));
     fn_80006F20(p->eff);
-    fn_80290DDC(buf, lbl_80366654 + 0x10, p->name);
+    fn_80290DDC(buf, "xcam/%s.ga", p->name);
     fn_80008F6C(p->eff, buf);
     lbl_804CB838 |= 4;
     fn_80312654(m2, 4.712389f, 'x');
     fn_803128AC(m1, p->x, p->y, p->z);
     fn_80312378(m1, m2, p->eff + 0x10);
 }
+#pragma pool_strings off
 
 void fn_800DD050(EffProc* p) {
     fn_80006EE0(p->eff);
@@ -1600,6 +1601,18 @@ void fn_800DD094(EffProc* p) {
         fn_80083B78(p);
     }
 }
+
+#if !TARGET_PC
+/* FileCameraPlay: loads the files of the camera animation, then plays it to its end. */
+void* lbl_80384110[10] = {
+    (void*)0x2003, (void*)"E_FileCamera",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800DCF5C,
+    (void*)0x2004, (void*)fn_800DD050,
+    (void*)0x201A, (void*)fn_800DD094,
+    0
+};
+#endif
 
 #pragma use_lmw_stmw off
 int fn_800DD0F0(const char* name, int x, int y, int z) {
@@ -2108,6 +2121,17 @@ int fn_800DE8EC(int x, int y, const char* s) {
 
 void fn_800DE998(PairProc* p) { fn_80133B10(p->a, p->b); }
 
+#if !TARGET_PC
+/* ShowMapCursor: draws the cursor until HideMapCursor ends the process. */
+void* lbl_80384138[7] = {
+    (void*)0x2003, (void*)"E_EventCursor",
+    (void*)0x1007,
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800DE998,
+    0
+};
+#endif
+
 int fn_800DE9A8(void* a, void* b) {
     PairProc* q = (PairProc*)fn_80081050(lbl_80384138, fn_8009E898());
     q->a = a;
@@ -2140,6 +2164,16 @@ int fn_800DEA28(LoadProc* p) {
     }
     return 1;
 }
+
+#if !TARGET_PC
+/* EffectPlay, EffectPlay2D: starts the effect when its file has been read. */
+void* lbl_80384158[6] = {
+    (void*)0x2003, (void*)"E_EventEffect",
+    (void*)0x100A,
+    (void*)0x2014, (void*)fn_800DEA28,
+    0
+};
+#endif
 
 int fn_800DEAE8(const char* s) {
     if (lbl_804CB700 & 1) {
@@ -2426,6 +2460,16 @@ int fn_800DFB28(int id, int v) {
 
 void fn_800DFC70() { fn_8007E030(0); }
 
+#if !TARGET_PC
+/* HidePrim2D: switches the 2D drawing off every frame until HidePrim2D(0) ends the process. */
+void* lbl_80384170[6] = {
+    (void*)0x2003, (void*)"E_HidePrim2D",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800DFC70,
+    0
+};
+#endif
+
 int fn_800DFC78(int v) {
     if (v) {
         fn_80081050(lbl_80384170, fn_8009E898());
@@ -2453,6 +2497,18 @@ int fn_800DFD00() {
     return 0;
 }
 
+#if !TARGET_PC
+/* ShowPoint: the highlight of a tile pulses (fn_800E0024) until HidePoint breaks that loop, then fades out
+ * (fn_800E01A0). */
+void* lbl_80384188[9] = {
+    (void*)0x2003, (void*)"PointProc",
+    (void*)0x200F, (void*)fn_800E000C,
+    (void*)0x201A, (void*)fn_800E0024,
+    (void*)0x201A, (void*)fn_800E01A0,
+    0
+};
+#endif
+
 int fn_800E0284(int x, int y, u8 r, u8 g, u8 b) {
     if (lbl_804CB700 & 0x8001) {
         return 0;
@@ -2475,6 +2531,17 @@ void fn_800E0434() {
     }
 }
 
+#if !TARGET_PC
+/* MapHide: hides the map one frame after the screen fade has started and waits for the fade. */
+void* lbl_803841AC[7] = {
+    (void*)0x2003, (void*)"E_MapHide",
+    (void*)0x1100A,
+    (void*)0x200F, (void*)fn_800E0434,
+    (void*)0x1104,
+    0
+};
+#endif
+
 int fn_800E0468(int d) {
     MapHide* m = (MapHide*)fn_8013B9A8();
     if (m == 0) {
@@ -2496,6 +2563,17 @@ void fn_800E04F8() {
         m->flB4 &= 0x7FFFFFFF;
     }
 }
+
+#if !TARGET_PC
+/* MapShow: the same with the map shown again. */
+void* lbl_803841C8[7] = {
+    (void*)0x2003, (void*)"E_MapShow",
+    (void*)0x1100A,
+    (void*)0x200F, (void*)fn_800E04F8,
+    (void*)0x1104,
+    0
+};
+#endif
 
 int fn_800E052C(int d) {
     MapHide* m = (MapHide*)fn_8013B9A8();

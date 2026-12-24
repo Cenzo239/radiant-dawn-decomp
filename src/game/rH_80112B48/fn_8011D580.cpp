@@ -10,7 +10,15 @@ extern "C" {
 struct Sl { u8* item; u8 uses; u8 flags; void clear(); };
 typedef void (Sl::*SlMF)();
 struct SlFn { SlMF f; SlFn() {} SlFn(SlMF x) : f(x) {} };
-extern u32 lbl_80385CE0[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
+extern void fn_8011BD20(void**); /* Sl::clear */
+/* The constant &Sl::clear as the compiler stores a pointer to member function: a virtual one has its vtable offset,
+   any other -1 and the function. */
+struct MemFn { int delta; int vtOffset; void* fn; };
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u32 lbl_80385CE0[3];
+#else
+MemFn lbl_80385CE0 = { 0, -1, (void*)fn_8011BD20 };
+#endif
 static inline SlFn SlEach(Sl* a, Sl* e, SlFn f) {
     while (a != e) {
         (a->*f.f)();
@@ -144,7 +152,7 @@ void fn_8011D580(Unit* u, UDef* d) {
     fn_80109078(u->skills110);
     u->actor = 0;
     {
-        SlFn sg(*(SlMF*)lbl_80385CE0);
+        SlFn sg(*(SlMF*)&lbl_80385CE0);
         sp = (Sl*)u->skills;
         se = sp + 18;
         SlEach(sp, se, sg);

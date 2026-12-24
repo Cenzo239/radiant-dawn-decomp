@@ -11,9 +11,8 @@ extern "C" {
 extern void fn_8017F464(void*, int, int);
 extern void fn_8017F4A0(void*, void*, int);
 extern int fn_8010E314(int, int);
-extern void* fn_80078D9C(int, char*, int);
+extern void* fn_80078D9C(int, const char*, int);
 extern void fn_80078E24(void*);
-extern char lbl_80368760[];
 extern char lbl_803CB770[];
 extern Map lbl_803EC898;
 extern int fn_80066130(void*, int, int, int);

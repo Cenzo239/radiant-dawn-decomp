@@ -9,10 +9,10 @@
  * them, an exact setter whose home is fn_800F3360.c, and stands in for the rest here.
  */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 
 extern "C" {
-extern void* lbl_804CB730;
 extern u8* lbl_804CB810;
 extern void fn_80006A64(void*, void*, int);
 extern void fn_80022254(void*, int);

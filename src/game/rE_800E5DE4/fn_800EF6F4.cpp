@@ -1,16 +1,27 @@
-#include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/onbtwin.h"
+/* Sets up the HP gauge windows of one or two units (process E_OnBtWindow); each window is a process of its own
+   (E_OnBtWinProc). */
 #pragma auto_inline off
-typedef struct G { u8 pad[0x30]; f32 x; f32 y; Handle* h; void* font; u8 b[8]; } G;
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80367458) */
 typedef struct UO { u8 pad[0x48B]; u8 b48B; } UO;
-typedef struct GP { u8 pad[0x30]; u8 b30; u8 b31; u8 pad32[2]; int x[2]; int y; void* font; G* g[2]; Handle* h[2]; } GP;
 extern "C" {
-extern u8 lbl_80367458[];
-extern u8 lbl_80384ED0[];
-extern void* fn_8001D3B4(const char*);
 extern Vec fn_800D5DC4(Handle*);
-extern G* fn_80081050(void*, GP*);
-static inline void SetP(G* g, f32 x, f32 y) { g->x = x; g->y = y; }
-void fn_800EF6F4(GP* p, Handle* a, Handle* b, int mode) {
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* the name stands by itself before the pool */
+void* lbl_80384ED0[6] = {
+    (void*)0x2003, (void*)"E_OnBtWinProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800EF6F0,
+    0,
+};
+#pragma pop
+#endif
+
+static inline void SetP(OnBtWin* g, f32 x, f32 y) { g->x = x; g->y = y; }
+void fn_800EF6F4(OnBtWindow* p, Handle* a, Handle* b, int mode) {
 /*P*/
     int i;
     int cnt;
@@ -19,11 +30,11 @@ void fn_800EF6F4(GP* p, Handle* a, Handle* b, int mode) {
     int m2;
 /*E*/
     m2 = mode;
-    p->b30 = mode;
-    p->b31 = 0;
-    p->font = fn_8001D3B4((char*)lbl_80367458);
-    p->g[0] = 0;
-    p->g[1] = 0;
+    p->mode = mode;
+    p->timer = 0;
+    p->cms = fn_8001D3B4("window/onbtlwin.cms");
+    p->win[0] = 0;
+    p->win[1] = 0;
     p->h[0] = a;
     p->h[1] = b;
     mn = 10000;
@@ -66,24 +77,24 @@ void fn_800EF6F4(GP* p, Handle* a, Handle* b, int mode) {
     }
     for (i = 0; i < 2; i++) {
         if (p->h[i]) {
-            G* g = fn_80081050(lbl_80384ED0, p);
+            OnBtWin* g = (OnBtWin*)fn_80081050(lbl_80384ED0, p);
             g->y = 0.0f;
             g->x = 0.0f;
             g->h = 0;
-            g->font = 0;
-            g->b[0] = 0;
-            g->b[1] = 0;
-            g->b[2] = 0;
-            g->b[3] = 0;
-            g->b[4] = 0;
-            g->b[5] = 0;
-            g->b[6] = 0;
-            g->b[7] = 0;
-            p->g[i] = g;
-            g->font = p->font;
-            p->g[i]->h = p->h[i];
-            SetP(p->g[i], p->x[i], p->y);
-            p->g[i]->b[7] = 0;
+            g->cms = 0;
+            g->alpha = 0;
+            g->t = 0;
+            g->dur = 0;
+            g->amp = 0;
+            g->side = 0;
+            g->t2 = 0;
+            g->dur2 = 0;
+            g->wide = 0;
+            p->win[i] = g;
+            g->cms = p->cms;
+            p->win[i]->h = p->h[i];
+            SetP(p->win[i], p->x[i], p->y);
+            p->win[i]->wide = 0;
         }
     }
 }

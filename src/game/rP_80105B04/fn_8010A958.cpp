@@ -1,15 +1,8 @@
 /* fn_8010A958: exact (round m35). Same recipe as fn_8010A2FC: `#pragma opt_lifetimes off` with variable reuse the way the original shares registers: `z` is the record count, then the zero for the cleared bytes (r25); `nA` is also the counter of the second inner loop (r24); the flag byte lives in the read pointer `s` (r30) while s is dead. The zero stays a real variable through a cast self-copy in the loop (`z = (int)(unsigned)z;`, no code). Declaration order nB, s, q, j, i, k, z, nA = r31..r24. */
 #include "game/rP_80105B04/rp.h"
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
+#include "game/rP_80105B04/u_80109B18.h"
+/* The table "ItemData" has one big-endian record per item; in memory each one is an ItemData. */
 extern "C" {
-extern char lbl_80367F68[];
-extern int lbl_804CB798;
-extern u8* lbl_804CB79C;
 extern void* lbl_804CA4E8;
 u8* fn_80077064(const char* s);
 void* fn_800791B0(int n);
@@ -54,8 +47,6 @@ static inline u32 Rd(u8*& s) {
 #define W(p, o) (*(u32*)((u8*)(p) + (o)))
 #define H(p, o) (*(u16*)((u8*)(p) + (o)))
 #pragma use_lmw_stmw on
-extern int lbl_804CB7A0;
-extern u8* lbl_804CB7A4;
 void fn_8010AECC(void*);
 #if TARGET_PC
 u8 fn_8010F73C(p32arg);
@@ -93,14 +84,14 @@ void fn_8010A958() {
 #endif
 
     {
-        u8* d = fn_80077064(lbl_80367F68 + 0xA6);
+        u8* d = fn_80077064("ItemData");
         z = (d[0] << 24) + (d[1] << 16) + (d[2] << 8) + d[3];
         s = d + 4;
         lbl_804CB7A0 = z;
-        lbl_804CB7A4 = fn_8028BE18(fn_800791B0(z * 0x50 + 0x10), (void*)fn_8010AECC, 0, 0x50, z);
+        lbl_804CB7A4 = (ItemData*)fn_8028BE18(fn_800791B0(z * 0x50 + 0x10), (void*)fn_8010AECC, 0, 0x50, z);
         fn_8017F44C(lbl_804CB7A4, 0, lbl_804CB7A0 * 0x50);
     }
-    j = lbl_804CB7A4;
+    j = (u8*)lbl_804CB7A4;
     for (i = 0, z = 0; i < lbl_804CB7A0; i++) {
         H(j, 0xE) = i + 1;
         W(j, 0) = Rd(s);

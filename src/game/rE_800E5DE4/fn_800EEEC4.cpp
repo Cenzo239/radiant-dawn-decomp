@@ -2,9 +2,6 @@
 #pragma auto_inline off
 typedef struct GProc { u8 pad[0x3C]; void* font; u8 pad40[7]; u8 b47; } GProc;
 extern "C" {
-extern int lbl_804CA498;
-extern int lbl_804CA49C;
-extern int lbl_804CA4A0;
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E4E4(f32, f32, f32, f32);

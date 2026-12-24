@@ -1,6 +1,9 @@
 /* Event commands not reached in fn_800D7D74.cpp: map camera save and restore,
  * rescue/drop/child-send, hide point, tile highlight and post effect colour. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
+
+#pragma readonly_strings on /* the names of the processes are .rodata */
 
 struct UColor {
     u8 r, g, b, a;
@@ -15,14 +18,6 @@ struct Cam {
     u8 pad18[0x20];
     Vec v38;
     Vec v44;
-};
-struct SavedCam {
-    u8 valid;
-    u8 pad1[3];
-    f32 x4, x8, xC;
-    Vec v;
-    s16 tx;
-    s16 ty;
 };
 struct CurData {
     u8 pad[0x93C];
@@ -95,15 +90,10 @@ struct PostObj {
     PostD* d;
 };
 
-extern SavedCam lbl_803E8F78;
 extern CurData lbl_803CAB38;
 extern u32 lbl_804CB700;
 extern UX* lbl_804CB810;
 extern u8 lbl_803EC898[];
-extern u8 lbl_80384030[];
-extern u8 lbl_80384188[];
-extern u8 lbl_803841E8[];
-extern u8 lbl_80384200[];
 
 extern "C" {
 Cam* fn_8012FCD0();
@@ -161,6 +151,8 @@ void fn_801037D4(UX*, int, int, int, int, void*);
 void fn_800F3F38(UX*, u8);
 void fn_801036D0(UX*, UX*, int, int, void*);
 void* fn_80103778(UX*, UX*, UX*, void*);
+void fn_800E05BC(Pair*);
+void fn_800E0A08(Pair*);
 
 static inline UX* unitGet(u8 id) {
     if (id) {
@@ -251,13 +243,6 @@ void fn_800E0024(TileFx* p) {
     fn_800106AC(3, fn_800DFD3C, p);
 }
 
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* lbl_80366600: class name of lbl_80384188; the TU's .rodata has it ahead of
- * fn_800E0394's constants. */
-extern const char lbl_80366600[10];
-const char lbl_80366600[10] = "PointProc";
-#endif
-
 int fn_800E02FC(HideProc* p, HideArg* a) {
     if (a->x < 0.0f || ((f32)p->x == a->x && (f32)p->y == a->y)) {
         if (a->z < 0.0f) {
@@ -277,6 +262,16 @@ int fn_800E0394(int x, int y) {
     fn_800893E4(lbl_80384188, fn_800E02FC, &a);
     return 0;
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* UnitRescue: child of the rescue animation (fn_80103684); its end callback carries the rescue out. */
+void* lbl_803841E8[6] = {
+    (void*)0x2003, (void*)"E_UnitRescuePost",
+    (void*)0x2004, (void*)fn_800E05BC,
+    (void*)0x100B,
+    0
+};
+#endif
 
 int fn_800E0604(int ia, int ib) {
     UX* a = unitGet(ia);
@@ -354,6 +349,16 @@ int fn_800E07B0(int id, int dir) {
     return 1;
 }
 #pragma use_lmw_stmw off
+
+#if !TARGET_PC
+/* UnitChildSend: the same for the unit handed over (fn_80103778). */
+void* lbl_80384200[6] = {
+    (void*)0x2003, (void*)"E_UnitSendPost",
+    (void*)0x2004, (void*)fn_800E0A08,
+    (void*)0x100B,
+    0
+};
+#endif
 
 int fn_800E0A40(int ia, int ib) {
     UX* a = unitGet(ia);

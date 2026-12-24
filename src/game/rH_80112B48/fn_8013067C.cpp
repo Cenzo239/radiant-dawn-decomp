@@ -2,8 +2,6 @@
 #include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
-extern u8 lbl_804CB820;
-extern MapCam* lbl_804CB81C;
 struct Ev {
     u8 kind;
     s16 key;

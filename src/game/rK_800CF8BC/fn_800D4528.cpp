@@ -1,4 +1,4 @@
-#include "game/rK_800CF8BC/menu.h"
+#include "game/rK_800CF8BC/menucore.h"
 
 #pragma use_lmw_stmw on
 
@@ -11,16 +11,7 @@ struct HelpWin {
     u8 pad4[0x100];
 };
 extern HelpWin lbl_8041EB20;
-extern u8 lbl_80383ED0[];
-extern u8 lbl_80383F10[];
 extern u32 lbl_804CB700;
-extern u8 lbl_804CB728;
-extern int lbl_804CB72C;
-
-static const Color k0a = {0, 0, 0, 0xFF};
-static const Color k0b = {0, 0, 0, 0x40};
-static const Color k0c = {0, 0, 0, 0xFF};
-static const Color k0d = {0, 0, 0, 0x40};
 
 extern "C" {
 int fn_801A2224(HelpWin*);
@@ -46,21 +37,12 @@ void fn_801A1BE0(HelpWin*, MenuProc*, const char*, f32, f32);
 void fn_801A1CFC(HelpWin*);
 void fn_80253EE4(const char*, f32);
 void fn_80083B78(void*);
-void fn_80083E90(u8*, void*);
+void fn_80083E90(void*, void*);
 void fn_80081A90(void*);
-void* fn_80081050(u8*, void*);
-MenuProc* fn_800811E4(u8*, void*);
 void fn_800D5798(MenuProc*, MenuDef*);
-void fn_80126D9C(void*, int);
-void fn_800FAFF0(void*, int);
 
-void fn_800D4528() {}
-void fn_800D452C() {}
-void fn_800D4530() {}
-void fn_800D4534() {}
-
-int fn_800D4538() { return fn_801A2224(&lbl_8041EB20) ? 0x40 : 9; }
-int fn_800D4570() { return fn_801A2224(&lbl_8041EB20) ? 0x40 : 0x20; }
+u8 fn_800D4538(MenuDef*, MenuProc*, ItemProc*) { return fn_801A2224(&lbl_8041EB20) ? 0x40 : 9; }
+u8 fn_800D4570(MenuDef*, MenuProc*, ItemProc*) { return fn_801A2224(&lbl_8041EB20) ? 0x40 : 0x20; }
 
 static inline BOOL ItemEq(ItemProc* a, ItemProc* b) {
     return a == b;
@@ -90,6 +72,11 @@ void fn_800D45A8(MenuDef*, MenuProc* p) {
 static inline BOOL Paused(MenuProc* p) {
     return p->lockCnt || p->pause;
 }
+
+static const Color k0a = {0, 0, 0, 0xFF};
+static const Color k0b = {0, 0, 0, 0x40};
+static const Color k0c = {0, 0, 0, 0xFF};
+static const Color k0d = {0, 0, 0, 0x40};
 
 #pragma use_lmw_stmw off
 void fn_800D46B8(MenuDef*, MenuProc* p) {
@@ -202,6 +189,34 @@ u8 fn_800D4DFC(MenuDef*, MenuProc* p) {
     return it->item->v40(p, it);
 }
 
+void fn_800D4FAC(MenuProc* p);
+void fn_800D53C4(MenuProc* p);
+int fn_800D53DC(MenuProc* p);
+void fn_800D53F4(MenuProc* p);
+void fn_800D5400(MenuProc* p);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_80383ED0[16] = {
+    (void*)0x2003, (void*)"E_Menu",
+    (void*)0x2004, (void*)fn_800D53C4,
+    (void*)0x2005, (void*)fn_800D53DC, /* draws it */
+    (void*)0x100B,                     /* it opens */
+    (void*)0x200F, (void*)fn_800D53F4,
+    (void*)0x201A, (void*)fn_800D4FAC, /* it is open, until a choice closes it */
+    (void*)0x1023,
+    (void*)0x200F, (void*)fn_800D5400,
+    (void*)0x100B,                     /* it closes */
+    0
+};
+#pragma pop
+
+u8 lbl_804CB728;
+int lbl_804CB72C;
+#endif
+
 void fn_800D4FAC(MenuProc* p) {
     MenuDef* m = p->def;
     u8 r = 0;
@@ -247,7 +262,7 @@ void fn_800D4FAC(MenuProc* p) {
         if (m->v78()) {
             fn_80253EE4(m->v78(), 0.0f);
         }
-        while (p && *(u8**)p == lbl_80383ED0) {
+        while (p && *(void**)p == lbl_80383ED0) {
             fn_80083B78(p);
             if (p->flags & 4) {
                 p->flags &= ~4;
@@ -341,13 +356,13 @@ f32 fn_800D58FC(MenuProc* p) {
 
 void fn_800D5A04() { lbl_804CB72C++; }
 
-s16 fn_800D5A14() {
+s16 fn_800D5A14(MenuDef*) {
     lbl_804CB72C = 0;
     fn_80083E90(lbl_80383ED0, fn_800D5A04);
     return (lbl_804CB72C - 1) * 8 + 0x80;
 }
 
-s16 fn_800D5A60() {
+s16 fn_800D5A60(MenuDef*) {
     lbl_804CB72C = 0;
     fn_80083E90(lbl_80383ED0, fn_800D5A04);
     return (lbl_804CB72C - 1) * 0x10 + 0x20;
@@ -356,31 +371,45 @@ s16 fn_800D5A60() {
 void fn_800D5AAC(void* p) { fn_80083B78(p); }
 void fn_800D5AB0() { fn_80083E90(lbl_80383ED0, fn_800D5AAC); }
 
-void fn_800D5AC4() {}
-int fn_800D5AC8() { return 0; }
-int fn_800D5AD0() { return 0; }
-void fn_800D5AD8() {}
-void fn_800D5ADC() {}
-int fn_800D5AE0() { return 1; }
-int fn_800D5AE8() { return 0x10; }
+void fn_800D5AC4(MenuDef*, MenuProc*) {}
+int fn_800D5AC8(MenuDef*) { return 0; }
+int fn_800D5AD0(MenuDef*) { return 0; }
+void fn_800D5AD8(MenuDef*, MenuProc*) {}
+void fn_800D5ADC(MenuDef*, MenuProc*) {}
+int fn_800D5AE0(MenuDef*) { return 1; }
 
-struct Sel {
-    u8* unit;
-    u8 pad4[2];
-    s16 x6;
+int fn_800D5AE8(MenuDef*);
+/* The inline functions of the class are in the units that used them first. */
+const char* fn_80024EA8(MenuDef*); /* "DefaultMenu" */
+int fn_80024EA0(MenuDef*);
+u8 fn_80024E98(MenuDef*, MenuProc*, ItemProc*);
+u8 fn_80024E90(MenuDef*, MenuProc*, ItemProc*);
+MenuItem* fn_80024E80(MenuDef*, int);
+int fn_80024E30(MenuDef*);
+int fn_80024E78(MenuDef*);
+int fn_8006C2E4(MenuDef*);
+int fn_8006C2F4(MenuDef*);
+f32 fn_80024E70(MenuDef*);
+const char* fn_80051E8C(MenuDef*);
+const char* fn_80051E84(MenuDef*);
+const char* fn_80024E64(MenuDef*);
+const char* fn_80024E58(MenuDef*);
+const char* fn_80024E4C(MenuDef*);
+const char* fn_80024E40(MenuDef*);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* A table and not a virtual class: 16 of the 34 functions are defined in other link units, under their own names. */
+MenuDefVt lbl_80383F28 = {
+    0, 0,
+    fn_80024EA8, fn_80024EA0, fn_800D46B8, fn_800D5AD8, fn_800D5AC4, fn_800D5ADC, /* v08-v1C */
+    fn_800D4538, fn_800D4570, fn_80024E98, fn_80024E90,                           /* v20-v2C */
+    fn_800D4864, fn_800D4A10, fn_800D4CF0, fn_800D4D68, fn_800D4DFC, fn_80024E80, /* v30-v44 */
+    fn_800D5AE8, fn_800D5AD0, fn_80024E30, fn_80024E78, fn_8006C2E4, fn_8006C2F4, /* v48-v5C */
+    fn_800D5A14, fn_800D5A60, fn_800D5AE0, fn_800D5AC8, fn_80024E70,              /* v60-v70 */
+    fn_80051E8C, fn_80051E84, fn_80024E64, fn_80024E58, fn_80024E4C, fn_80024E40, /* v74-v88 */
+    fn_800D45A8
 };
+#endif
 
-void fn_800D5AF0(Sel* s) {
-    void* a = s->unit ? *(void**)(s->unit + 0x3F0) : 0;
-    if (a) {
-        fn_80126D9C(a, s->x6);
-    }
-}
-
-void fn_800D5B20(Sel* s) {
-    void* a = s->unit ? *(void**)(s->unit + 0x3F0) : 0;
-    if (a) {
-        fn_800FAFF0(a, 0);
-    }
-}
+int fn_800D5AE8(MenuDef*) { return 0x10; }
 }

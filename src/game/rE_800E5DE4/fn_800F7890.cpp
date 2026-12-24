@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 
 typedef struct Mtx34 { f32 m[3][4]; } Mtx34;
@@ -24,10 +25,6 @@ extern "C" {
 extern u8 lbl_803CAB38[];
 extern KVt lbl_803E7290_obj;
 extern u8 lbl_803E7290[];
-extern u8 lbl_804CB740;
-extern u8 lbl_804CA4AC;
-extern Vec2f lbl_803E8FD8;
-extern Vec2f lbl_803E8FE4;
 extern u8 lbl_803EC898[];
 extern void fn_80313460(Vec*, Vec*, Vec*);
 #if TARGET_PC

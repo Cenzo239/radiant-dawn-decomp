@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/u_800F002C.h"
 #pragma auto_inline off
 
 typedef struct Pair { char* name; int v; } Pair;
@@ -8,7 +9,6 @@ typedef struct Grp { u8 pad[3]; u8 n; u16 ids[1]; } Grp;
 
 /* Declared as in evproc.h (one link unit reads both); evproc.h itself cannot be included here: it gives
    fn_800F173C the types its caller in fn_800EF6F0.c sees. */
-extern u8 lbl_803674B4[];
 extern u8* lbl_804CB7C4;
 extern int fn_80109A2C(u8**);
 extern int fn_80291188(char*, char*);
@@ -28,47 +28,44 @@ extern void fn_800E24F8(char*);
 #endif
 extern void fn_8017EA78(int, int, int, int, int, void*);
 
-static inline int Spec(char* s) {
-    char* base = (char*)lbl_803674B4;
-    int r;
-    if (fn_80291188(base + 0x4A0, s) == 0) return -1;
-    r = fn_80291188(base + 0x4A5, s) == 0;
-    return -r;
-}
+/* Index of a weapon type in the name table at lbl_804CB7C4; -1 for "none" and "OFF". */
 int fn_800F080C(char* s) {
     u8* b = lbl_804CB7C4;
     int n = (u16)fn_80109A2C(&b);
     Pair* t;
     int i;
+    int off;
     fn_80109A2C(&b);
     t = (Pair*)b;
     for (i = 0; i < n; i++, t++) {
         if (fn_80291188(t->name, s) == 0) return i;
     }
-    return Spec(s);
+    if (fn_80291188("\x82\xC8\x82\xB5", s) == 0) return -1;
+    off = fn_80291188("OFF", s) == 0;
+    return -off;
 }
 
 /* Weapon-type index -> short type code string ("sw", "sp", ...). */
 char* fn_800F08DC(u32 type) {
     switch (type) {
     case 1:
-        return (char*)lbl_803674B4 + 0x4CB;
+        return "sw";
     case 2:
-        return (char*)lbl_803674B4 + 0x4CE;
+        return "sp";
     case 3:
-        return (char*)lbl_803674B4 + 0x4D1;
+        return "ja";
     case 4:
-        return (char*)lbl_803674B4 + 0x4D4;
+        return "ax";
     case 5:
-        return (char*)lbl_803674B4 + 0x4D7;
+        return "ha";
     case 6:
-        return (char*)lbl_803674B4 + 0x4DA;
+        return "bw";
     case 7:
-        return (char*)lbl_803674B4 + 0x4DD;
+        return "rd";
     case 8:
-        return (char*)lbl_803674B4 + 0x4E0;
+        return "bg";
     case 0:
-        return (char*)lbl_803674B4 + 0x4E3;
+        return "ex";
     }
     return NULL;
 }
@@ -79,7 +76,7 @@ u32 fn_800F14B4(u32 id) {
     if (id == 0xFFFF) return 0;
     if (id < 1000) return 0;
     r = 0;
-    t = ((IdTbl* (*)(void*))fn_80076F54)((char*)lbl_803674B4 + 0x580);
+    t = ((IdTbl* (*)(const char*))fn_80076F54)("SND_SFX_MAYA_DATA");
     if (t == 0) return 0;
     {
         int n = t->n;
@@ -114,7 +111,7 @@ u32 fn_800F173C(u32 id) {
     IdTbl* t;
     if (id == 0xFFFF) return 0;
     if (id < 300 || id >= 1000) return 0;
-    t = fn_80077064((char*)lbl_803674B4 + 0x595);
+    t = fn_80077064("EIDTable");
     {
         int lo = 0;
         int n = t->n;

@@ -1,4 +1,5 @@
 #include "game/rP_80105B04/rp.h"
+#include "game/rP_80105B04/u_8010B46C.h"
 /* Unit-side lists (lbl_804CB814): 11 {head, tail, n} with +8 the side index. */
 struct LUnit {
     u8 pad[0xE4];
@@ -14,12 +15,8 @@ struct LUnit {
 struct SideL { LUnit* head; LUnit* tail; u8 idx; };
 struct Mode { u32 w; };
 extern "C" {
-extern char lbl_80368054[];
-extern char lbl_803EC318[];
 extern LUnit* lbl_804CB810;
 extern u8 lbl_803CAB38[];
-extern int lbl_804CA4C0;
-extern int lbl_804CA4C4;
 void* fn_8017F37C(const char* a, void* b, const char* c);
 u32 fn_8023F9F4(const void* path);
 void fn_80075FB4(void* p, int k);
@@ -31,44 +28,49 @@ void fn_801223E0(LUnit* u, SideL* l);
 Mode* fn_80060728(void* g);
 void* memset(void* p, int v, u32 n);
 
-static inline void Load1(void* a, const char* c) {
-    void* p = fn_8017F37C(lbl_80368054 + 0x3F, a, c);
+/* Load and free one file of the map's folder, if it exists. */
+static inline void Load1(void* p) {
     if (fn_8023F9F4(p) != 0x40000) fn_80075FB4(p, 0x40);
 }
-static inline void Free1(void* a, const char* c) {
-    void* p = fn_8017F37C(lbl_80368054 + 0x3F, a, c);
+static inline void Free1(void* p) {
     if (fn_8023F9F4(p) != 0x40000) fn_800763E0(p);
 }
 void fn_8010DB48(void* a) {
-    Load1(a, lbl_80368054 + 0x45);
-    Load1(a, lbl_80368054 + 0x51);
-    Load1(a, lbl_80368054 + 0x5F);
-    Load1(a, lbl_80368054 + 0x6D);
+    Load1(fn_8017F37C("zmap/", a, "/dispos.cmp"));
+    Load1(fn_8017F37C("zmap/", a, "/dispos_c.bin"));
+    Load1(fn_8017F37C("zmap/", a, "/dispos_n.bin"));
+    Load1(fn_8017F37C("zmap/", a, "/dispos_h.bin"));
 }
 void fn_8010DC58(void* a) {
-    Free1(a, lbl_80368054 + 0x6D);
-    Free1(a, lbl_80368054 + 0x5F);
-    Free1(a, lbl_80368054 + 0x51);
-    Free1(a, lbl_80368054 + 0x45);
+    Free1(fn_8017F37C("zmap/", a, "/dispos_h.bin"));
+    Free1(fn_8017F37C("zmap/", a, "/dispos_n.bin"));
+    Free1(fn_8017F37C("zmap/", a, "/dispos_c.bin"));
+    Free1(fn_8017F37C("zmap/", a, "/dispos.cmp"));
 }
 void* fn_8010DD58(void* a, int k) {
     switch (k) {
-    case 3: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x5F);
-    case 0: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x5F);
-    case 1: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x6D);
-    case 2: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x6D);
-    case 4: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x51);
-    default: return fn_8017F37C(lbl_80368054 + 0x3F, a, lbl_80368054 + 0x45);
+    case 3: return fn_8017F37C("zmap/", a, "/dispos_n.bin");
+    case 0: return fn_8017F37C("zmap/", a, "/dispos_n.bin");
+    case 1: return fn_8017F37C("zmap/", a, "/dispos_h.bin");
+    case 2: return fn_8017F37C("zmap/", a, "/dispos_h.bin");
+    case 4: return fn_8017F37C("zmap/", a, "/dispos_c.bin");
+    default: return fn_8017F37C("zmap/", a, "/dispos.cmp");
     }
 }
+/* The last name fn_8010DE10 made. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern char lbl_803EC318[0x40];
+#else
+char lbl_803EC318[0x40];
+#endif
 char* fn_8010DE10(const char* a, int k) {
     strcpy(lbl_803EC318, a);
     switch (k) {
-    case 3: fn_80291110(lbl_803EC318, lbl_80368054 + 0x7B); break;
-    case 0: fn_80291110(lbl_803EC318, lbl_80368054 + 0x7B); break;
-    case 1: fn_80291110(lbl_803EC318, lbl_80368054 + 0x7E); break;
-    case 2: fn_80291110(lbl_803EC318, lbl_80368054 + 0x7E); break;
-    case 4: fn_80291110(lbl_803EC318, lbl_80368054 + 0x81); break;
+    case 3: fn_80291110(lbl_803EC318, "_n"); break;
+    case 0: fn_80291110(lbl_803EC318, "_n"); break;
+    case 1: fn_80291110(lbl_803EC318, "_h"); break;
+    case 2: fn_80291110(lbl_803EC318, "_h"); break;
+    case 4: fn_80291110(lbl_803EC318, "_c"); break;
     }
     if (fn_80076F54(lbl_803EC318) == 0) lbl_803EC318[0] = 0;
     return lbl_803EC318;
@@ -86,9 +88,12 @@ static inline u8 Rel(u32 a, u32 b) {
     return 2;
 }
 u8 fn_8010E314(u32 a, u32 b);
+/* std::fill_n: the value goes by reference, so the compiler makes an object of the 0 and of the 1 that the calls pass
+   (lbl_804CA4C0 and lbl_804CA4C4, .sdata). */
+static inline void fillBytes(u8* first, int n, const int& value) { memset(first, (u8)value, n); }
 void fn_8010E41C(u8* t, int mode) {
     u8 side;
-    memset(t, (u8)lbl_804CA4C0, 0xB);
+    fillBytes(t, 0xB, 0);
     side = lbl_803CAB38[0x11];
     switch (mode) {
     case 0:
@@ -117,7 +122,7 @@ void fn_8010E41C(u8* t, int mode) {
         t[5] = 1;
         break;
     case 5:
-        memset(t, (u8)lbl_804CA4C4, 0xB);
+        fillBytes(t, 0xB, 1);
         break;
     }
 }

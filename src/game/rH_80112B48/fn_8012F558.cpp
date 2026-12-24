@@ -4,13 +4,8 @@
 
 extern "C" {
 
-extern u8 lbl_804CB820;
 extern u8 lbl_804CB838;
-extern u8 lbl_804CB818;
-extern u8 lbl_804CB819;
-extern u8 lbl_804CA718;
 extern u8 lbl_803CAB38[];
-extern MapCam* lbl_804CB81C;
 extern MapView* fn_8000F470(void);
 extern void fn_8012F800(MapCam*);
 
@@ -24,7 +19,7 @@ static void CamInit(MapCam* c) {
     c->view = fn_8000F470();
     c->a.x = c->b.x = 0.0f;
     c->a.y = c->b.y = 40.0f;
-    c->a.z = c->b.z = c->v4(c->mode);
+    c->a.z = c->b.z = c->distance(c->mode);
     lbl_804CB818 = 0;
     lbl_804CB819 = 0;
     c->tgt.x = c->cur.x = c->v50.x = 0.0f;
@@ -79,7 +74,7 @@ u8 fn_8012FA3C(void) {
 
 void fn_8012FC4C(void) {
     if ((lbl_804CB838 & 4) == 0) {
-        lbl_804CB81C->v5();
+        lbl_804CB81C->follow();
         fn_8012F800(lbl_804CB81C);
     }
 }

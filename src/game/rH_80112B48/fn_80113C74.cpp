@@ -2,7 +2,11 @@
 #include "game/rH_80112B48/map.h"
 #pragma auto_inline off
 extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern Map lbl_803EC898;
+#else
+Map lbl_803EC898; /* the battle map; the other files reach it by this name */
+#endif
 struct Hg { s16 c[4]; };
 static inline f32 Sq3(f32 s, int a, int b) { f32 t = s * (f32)(a - b); return t * t; }
 #define D2(a, b) Sq3(m->scale, a, b)

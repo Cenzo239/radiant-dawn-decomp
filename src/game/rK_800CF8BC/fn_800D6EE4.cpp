@@ -4,6 +4,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int BOOL;
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 
 struct C4 { u8 r, g, b, a; };
 struct Glob {
@@ -28,8 +30,11 @@ struct PU { u8 pad[0x102]; s8 x; s8 y; };
 
 extern "C" {
 extern u8 lbl_803C8E80[];
-extern char lbl_8036651C[];
+#if TARGET_PC
 extern u8 lbl_80383FF8[];
+#else
+extern void* lbl_80383FF8[]; /* E_FlashPL (Pop), in fn_800D5B4C.cpp */
+#endif
 extern const char* lbl_804CA65C;
 extern const char* lbl_804CA660;
 extern const char* lbl_804CA664;
@@ -120,21 +125,38 @@ int fn_800D6EE4(Glob* a, void* p) {
 }
 #pragma pop
 
+#if !TARGET_PC
+/* Scaffolding, not game code (the link unit leaves it out): the strings of the functions before fn_800D724C, so that
+ * its strings have their original offsets in the string pool. */
+#pragma push
+#pragma force_active off
+void StringPool_800D724C(const char** p) {
+    p[0] = "EID_POISON_H";
+    p[1] = "EID_GUARD";
+    p[2] = "EID_CRIT1";
+    p[3] = "EID_STICK";
+    p[4] = "EID_ATTK1";
+    p[5] = "\x8D\x5C\x82\xA6";
+    p[6] = "EID_TRIANGLE";
+    p[7] = "MSID_TRI";
+}
+#pragma pop
+#endif
+
 #pragma inline_max_size(4000)
 #pragma inline_depth(10)
 #pragma push
 #pragma auto_inline off
 int fn_800D70F4(void*);
 #pragma pop
-extern C4 lbl_804CD878;
 static inline void Eff2(const char* const& s, u32 u, void* p) {
     if (u) {
         void* m = fn_800E3A10(s, p);
         if (m) fn_800E5878(m, u);
     }
 }
-static inline void Sup(Glob* a, Item* v, void* p, u32* buf, const C4& src, int& n, int& j, u32& u, const char*& s) {
-    C4 k = src;
+static inline void Sup(Glob* a, Item* v, void* p, u32* buf, int& n, int& j, u32& u, const char*& s) {
+    C4 k = {0x40, 0, 0x80, 0x20};
     n = fn_80124BC0(a, buf);
     if (n > 0) {
     for (j = 0; j < n; j++) {
@@ -152,9 +174,9 @@ static inline void Sup(Glob* a, Item* v, void* p, u32* buf, const C4& src, int& 
         ChatMsg(a, s);
     }
 }
-static inline void W1(Glob* a, Item* v, void* p, u32* buf, const C4& c, int& n, int& j, u32& u, const char*& s) { Sup(a, v, p, buf, c, n, j, u, s); }
-static inline void W2(Glob* a, Item* v, void* p, u32* buf, const C4& c, int& n, int& j, u32& u, const char*& s) { W1(a, v, p, buf, c, n, j, u, s); }
-static inline void W3(Glob* a, Item* v, void* p, u32* buf, const C4& c, int& n, int& j, u32& u, const char*& s) { W2(a, v, p, buf, c, n, j, u, s); }
+static inline void W1(Glob* a, Item* v, void* p, u32* buf, int& n, int& j, u32& u, const char*& s) { Sup(a, v, p, buf, n, j, u, s); }
+static inline void W2(Glob* a, Item* v, void* p, u32* buf, int& n, int& j, u32& u, const char*& s) { W1(a, v, p, buf, n, j, u, s); }
+static inline void W3(Glob* a, Item* v, void* p, u32* buf, int& n, int& j, u32& u, const char*& s) { W2(a, v, p, buf, n, j, u, s); }
 static inline int Guard(void* p) {
     Glob* g = (Glob*)lbl_803C8E80;
     if (!(g->fl & 0x40000)) return 0;
@@ -163,9 +185,9 @@ static inline int Guard(void* p) {
     u1 = g->u890;
     u2 = g->uD30;
     if (!u1 || !u2) return 0;
-    Eff2(lbl_8036651C + 0x50, u1, p);
-    Eff2(lbl_8036651C + 0x50, u2, p);
-    ChatMsg((Glob*)(lbl_803C8E80 + 0x4A0), fn_800D0864(lbl_8036651C + 0x5D));
+    Eff2("EID_GUARDIAN", u1, p);
+    Eff2("EID_GUARDIAN", u2, p);
+    ChatMsg((Glob*)(lbl_803C8E80 + 0x4A0), fn_800D0864("MSID_GUARD"));
     return 1;
 }
 static inline void Sup2(Glob* a, void* p) {
@@ -175,9 +197,9 @@ static inline void Sup2(Glob* a, void* p) {
     u1 = a->u3F0;
     u2 = a->u49C;
     if (!u1 || !u2) return;
-    Eff2(lbl_8036651C + 0x68, u1, p);
-    Eff2(lbl_8036651C + 0x68, u2, p);
-    ChatMsg(a, fn_800D0864(lbl_8036651C + 0x74));
+    Eff2("EID_SUPPORT", u1, p);
+    Eff2("EID_SUPPORT", u2, p);
+    ChatMsg(a, fn_800D0864("MSID_SUPPORT"));
 }
 static inline Glob* G2(Glob* g) { return (Glob*)((u8*)g + 0x4A0); }
 static inline void fn_800D724C_i(Glob* g, Glob* g2, void* p) {
@@ -199,9 +221,9 @@ static inline void fn_800D724C_i(Glob* g, Glob* g2, void* p) {
     fn_800D6EE4(g, p);
     fn_800D6EE4(g2, p);
     v = fn_8010B23C(lbl_804CA6B8);
-    W1(g, v, p, b1, lbl_804CD878, n1, j1, u1, s1);
+    W1(g, v, p, b1, n1, j1, u1, s1);
     v2 = fn_8010B23C(lbl_804CA6B8);
-    W3(g2, v2, p, b2, lbl_804CD878, n2, j2, u2, s2);
+    W3(g2, v2, p, b2, n2, j2, u2, s2);
     if (!Guard(p)) {
         Sup2(g, p);
         Sup2(g2, p);

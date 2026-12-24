@@ -1,50 +1,24 @@
 /* Menu item list build, split from fn_800D4528.cpp. The inline wrapper exists only to rank the parameters below the locals. */
-#include "game/rK_800CF8BC/menu.h"
+#include "game/rK_800CF8BC/menucore.h"
 
 #pragma use_lmw_stmw on
-
-struct HelpWin {
-    u32 flags;
-    u8 pad4[0x100];
-};
-extern HelpWin lbl_8041EB20;
-extern u8 lbl_80383ED0[];
-extern u8 lbl_80383F10[];
-extern u32 lbl_804CB700;
-extern u8 lbl_804CB728;
-extern int lbl_804CB72C;
 
 extern "C" {
-ItemProc* fn_80085EF8(u8);
 u8 fn_80085ECC(ItemProc*);
-void* fn_80081050(u8*, void*);
-void fn_800D5798(MenuProc*, MenuDef*);
+void* fn_80081050(void*, void*);
 
-static inline BOOL ItemEq(ItemProc* a, ItemProc* b) {
-    return a == b;
-}
-
-static inline BOOL Paused(MenuProc* p) {
-    return p->lockCnt || p->pause;
-}
-
-#pragma use_lmw_stmw off
-
-#pragma use_lmw_stmw on
-
-static inline ItemProc* Cur(MenuProc* p) { return fn_80085EF8(p->items[p->cur]); }
-
-static inline int MenuH(MenuDef* m, s8 n) {
-    return m->v5C() * n + m->v4C();
-}
-
-void fn_800D5798(MenuProc* p, MenuDef* m);
-
-struct Sel {
-    u8* unit;
-    u8 pad4[2];
-    s16 x6;
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_80383F10[5] = {
+    (void*)0x2003, (void*)"E_MenuItem",
+    (void*)0x1006,
+    (void*)0x100B,
+    0
 };
+#pragma pop
+#endif
 
 static inline void fn_800D5798_i(MenuProc* p, MenuDef* m) {
 
@@ -87,7 +61,4 @@ static inline void fn_800D5798_i(MenuProc* p, MenuDef* m) {
     }
 }
 void fn_800D5798(MenuProc* p, MenuDef* m) { fn_800D5798_i(p, m); }
-
-
-
 }

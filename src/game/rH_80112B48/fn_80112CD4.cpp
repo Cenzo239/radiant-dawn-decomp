@@ -9,17 +9,9 @@
  */
 #include "game/rH_80112B48/unit.h"
 #include "game/rH_80112B48/map.h"
+#include "game/rH_80112B48/u_80112C84.h"
 #pragma auto_inline off
 extern "C" {
-struct PairEnt {
-    void* a;
-    void* b;
-    u8 active;
-    s8 bonus;
-};
-extern PairEnt* lbl_804CB7E4;
-extern PairEnt lbl_803EC418[];
-extern int lbl_804CB800;
 extern u32 lbl_804CB700;
 extern Map lbl_803EC898;
 extern Unit* fn_8012CECC(void*);

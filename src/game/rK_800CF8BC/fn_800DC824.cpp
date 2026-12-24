@@ -5,6 +5,7 @@
 /* Event commands not reached in fn_800D7D74.cpp: map camera save and restore,
  * rescue/drop/child-send, hide point, tile highlight and post effect colour. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
 
 struct UColor {
     u8 r, g, b, a;
@@ -19,14 +20,6 @@ struct Cam {
     u8 pad18[0x20];
     Vec v38;
     Vec v44;
-};
-struct SavedCam {
-    u8 valid;
-    u8 pad1[3];
-    f32 x4, x8, xC;
-    Vec v;
-    s16 tx;
-    s16 ty;
 };
 struct CurData {
     u8 pad[0x93C];
@@ -99,15 +92,10 @@ struct PostObj {
     PostD* d;
 };
 
-extern SavedCam lbl_803E8F78;
 extern CurData lbl_803CAB38;
 extern u32 lbl_804CB700;
 extern UX* lbl_804CB810;
 extern u8 lbl_803EC898[];
-extern u8 lbl_80384030[];
-extern u8 lbl_80384188[];
-extern u8 lbl_803841E8[];
-extern u8 lbl_80384200[];
 
 extern "C" {
 Cam* fn_8012FCD0();

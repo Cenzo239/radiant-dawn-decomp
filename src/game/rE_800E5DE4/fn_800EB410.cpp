@@ -1,27 +1,8 @@
-// Register the event-process classes in their original order.
-// The class tables (command words and pointers) are the .data block at 0x80384300, one object per DOL label:
-// the process factories (fn_800E5DE4.c, fn_800E7DDC.c, fn_800E7E70.c, fn_800EA3DC.c) pass them by name.
-// Defined here, they share the base register of the original. Five of them (lbl_80384398, lbl_80384618,
-// lbl_80384740, lbl_80384854, lbl_80384900) are not registered here.
+/* Registers the effect processes of items, rods and songs (E_ItemFlashFX .. E_Stone) in their original order, and
+   defines their scripts: the .data of this original file (0x80384300..0x80384B38), which the factories in
+   fn_800E5DE4.c, fn_800E7DDC.c, fn_800E7E70.c and fn_800EA3DC.c start by name. Five of them (lbl_80384398,
+   lbl_80384618, lbl_80384740, lbl_80384854, lbl_80384900) are not registered here. */
 extern "C" {
-extern char lbl_80366F90[];
-extern char lbl_80366FA0[];
-extern char lbl_80366FB0[];
-extern char lbl_80366FBC[];
-extern char lbl_80366FCC[];
-extern char lbl_80366FD8[];
-extern char lbl_80366FE8[];
-extern char lbl_80366FF8[];
-extern char lbl_80367004[];
-extern char lbl_80367014[];
-extern char lbl_80367020[];
-extern char lbl_80367030[];
-extern char lbl_8036703C[];
-extern char lbl_8036704C[];
-extern char lbl_80367058[];
-extern char lbl_80367064[];
-extern char lbl_80367070[];
-extern char lbl_804CD990[];
 void fn_8009F3F0(void* p);
 #if TARGET_PC
 FE10_PROTO void fn_800A026C(ptr32<const void>);
@@ -101,10 +82,18 @@ void fn_801774DC(void* p, int a);
 void fn_80194524(void* p);
 void fn_800846BC(void*);
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* the names of the scripts stand one by one before the string pool of the functions */
+#pragma readonly_strings on
+/* Process scripts, run by rJ_800799AC/fn_8008580C.cpp. The upper half of a command word is an argument:
+   0x2003 name, 0x2004 callback at the end, 0x100A wait (frames; 0: until the next one), 0x200F call, 0x2014 wait while
+   the call returns nonzero, 0x2016 call with the argument (fn_801774DC: 10 or 30), 0x201A call every frame until
+   fn_80083B78, 0x1110 wait for the file reads, 0x1206 wait for the map camera, 0x1001 label (99: skip to the end),
+   0 end. */
 // Original address: 0x80384300.
 void* lbl_80384300[] = {
     (void*)0x2003,
-    (void*)lbl_80366F90,
+    (void*)"E_ItemFlashFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -119,7 +108,7 @@ void* lbl_80384300[] = {
 // Original address: 0x80384330.
 void* lbl_80384330[] = {
     (void*)0x2003,
-    (void*)lbl_80366FA0,
+    (void*)"E_ItemRecoverFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -148,7 +137,7 @@ void* lbl_80384330[] = {
 // Original address: 0x80384398.
 void* lbl_80384398[] = {
     (void*)0x2003,
-    (void*)lbl_80366FB0,
+    (void*)"E_HealFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -175,7 +164,7 @@ void* lbl_80384398[] = {
 // Original address: 0x803843F8.
 void* lbl_803843F8[] = {
     (void*)0x2003,
-    (void*)lbl_80366FBC,
+    (void*)"E_JackLightFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -190,7 +179,7 @@ void* lbl_803843F8[] = {
 // Original address: 0x80384428.
 void* lbl_80384428[] = {
     (void*)0x2003,
-    (void*)lbl_80366FCC,
+    (void*)"E_TorchFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -217,7 +206,7 @@ void* lbl_80384428[] = {
 // Original address: 0x80384488.
 void* lbl_80384488[] = {
     (void*)0x2003,
-    (void*)lbl_80366FD8,
+    (void*)"E_RodRecoverFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -262,7 +251,7 @@ void* lbl_80384488[] = {
 // Original address: 0x80384530.
 void* lbl_80384530[] = {
     (void*)0x2003,
-    (void*)lbl_80366FE8,
+    (void*)"E_RodFlashFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -297,7 +286,7 @@ void* lbl_80384530[] = {
 // Original address: 0x803845B0.
 void* lbl_803845B0[] = {
     (void*)0x2003,
-    (void*)lbl_80366FF8,
+    (void*)"E_ReserveFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -326,7 +315,7 @@ void* lbl_803845B0[] = {
 // Original address: 0x80384618.
 void* lbl_80384618[] = {
     (void*)0x2003,
-    (void*)lbl_80367004,
+    (void*)"E_HealHandFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -371,7 +360,7 @@ void* lbl_80384618[] = {
 // Original address: 0x803846C0.
 void* lbl_803846C0[] = {
     (void*)0x2003,
-    (void*)lbl_80367014,
+    (void*)"E_SongFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x200F,
@@ -406,7 +395,7 @@ void* lbl_803846C0[] = {
 // Original address: 0x80384740.
 void* lbl_80384740[] = {
     (void*)0x2003,
-    (void*)lbl_80367020,
+    (void*)"E_RoundSongFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -423,7 +412,7 @@ void* lbl_80384740[] = {
 // Original address: 0x80384778.
 void* lbl_80384778[] = {
     (void*)0x2003,
-    (void*)lbl_80367030,
+    (void*)"E_SnarlFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -448,7 +437,7 @@ void* lbl_80384778[] = {
 // Original address: 0x803847D0.
 void* lbl_803847D0[] = {
     (void*)0x2003,
-    (void*)lbl_8036703C,
+    (void*)"E_WholeAtkFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -484,7 +473,7 @@ void* lbl_803847D0[] = {
 // Original address: 0x80384854.
 void* lbl_80384854[] = {
     (void*)0x2003,
-    (void*)lbl_8036704C,
+    (void*)"E_EvilEyeFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -504,7 +493,7 @@ void* lbl_80384854[] = {
 // Original address: 0x80384898.
 void* lbl_80384898[] = {
     (void*)0x2003,
-    (void*)lbl_80367058,
+    (void*)"E_WarpFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -533,7 +522,7 @@ void* lbl_80384898[] = {
 // Original address: 0x80384900.
 void* lbl_80384900[] = {
     (void*)0x2003,
-    (void*)lbl_80366FE8,
+    (void*)"E_RodFlashFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -568,7 +557,7 @@ void* lbl_80384900[] = {
 // Original address: 0x80384980.
 void* lbl_80384980[] = {
     (void*)0x2003,
-    (void*)lbl_80367064,
+    (void*)"E_RoundFX",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -604,7 +593,7 @@ void* lbl_80384980[] = {
 // Original address: 0x80384A04.
 void* lbl_80384A04[] = {
     (void*)0x2003,
-    (void*)lbl_80367070,
+    (void*)"E_Shooter",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -652,7 +641,7 @@ void* lbl_80384A04[] = {
 // Original address: 0x80384AB8.
 void* lbl_80384AB8[] = {
     (void*)0x2003,
-    (void*)lbl_804CD990,
+    (void*)"E_Stone",
     (void*)0x2004,
     (void*)fn_800E61BC,
     (void*)0x100A,
@@ -684,6 +673,7 @@ void* lbl_80384AB8[] = {
     (void*)0x0,
     (void*)0x0
 };
+#pragma pop
 #else
 extern void* lbl_80384300[];
 extern void* lbl_80384330[];

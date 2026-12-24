@@ -23,12 +23,12 @@
  * exact only in an object whose .rodata starts there: see mapro_def.h.
  */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #include "game/rE_800E5DE4/mapro_def.h"
 #include "game/rE_800E5DE4/mapcam.h"
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_803EC898[];
-extern u8 lbl_804CA4AC;
 extern Vec fn_800076E8(void* actor, s32 idx);
 extern void fn_8001E9E4(const f32 (*m)[4], Vec* v);
 extern f32 fn_8001EF30(f32, f32, f32, f32);

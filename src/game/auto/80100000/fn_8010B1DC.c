@@ -1,17 +1,10 @@
 #include "game/auto/m2c_prelude.h"
-#if TARGET_PC
-FE10_PROTO extern u8 *lbl_804CB79C;
-#else
-extern s32 lbl_804CB79C;
-#endif
+#include "game/rP_80105B04/u_80109B18.h"
 
-s32
-#if TARGET_PC
-*
-#endif
-fn_8010B1DC(s32 arg0) {
-    if (arg0 == 0) {
+/* A class by number (from 1; 0 = none). */
+JobData* fn_8010B1DC(s32 no) {
+    if (no == 0) {
         return 0;
     }
-    return lbl_804CB79C + ((arg0 - 1) * 0x11C);
+    return &lbl_804CB79C[no - 1];
 }

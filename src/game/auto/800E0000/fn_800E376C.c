@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rK_800CF8BC/mueffect.h"
 #if TARGET_PC
 FE10_PROTO void fn_80011CBC(void (*)(void *), void *);
 FE10_PROTO void * fn_80083B84(void *);
@@ -7,7 +8,6 @@ M2C_UNK fn_80011CBC();
 s8 * fn_80083B84();
 #endif
 extern u8 fn_800E36E4[0x88];
-extern u8 lbl_80384218[0x24];
 extern s32 lbl_804CB5F4;
 
 void fn_800E376C(s8 *arg0) {

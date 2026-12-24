@@ -1,4 +1,5 @@
 #include "game/rP_80105B04/rp.h"
+#include "game/rP_80105B04/u_8010B46C.h"
 /* Deployment files: a header {count, kind, [x, id if kind == 7]} then records read by fn_8010BCBC. */
 struct Rec {
     u16 a0, a2;
@@ -37,9 +38,7 @@ void fn_800F6AEC(void* u, int k);
 
 struct USlot { u8 pad[0xFC]; u8 id; };
 struct SideL { USlot* head; USlot* tail; u8 idx; };
-struct Roster { u8 lock; u8 pad; u16 n; u16 ids[0x100]; };
 extern SideL* lbl_804CB814;
-extern Roster lbl_803EC1D0;
 void fn_8012D588();
 USlot* fn_8012CE54(void* id);
 void fn_8011FE74(USlot* u, int k);
@@ -305,7 +304,6 @@ int fn_8010CF20(const char* name, s8* out) {
 void fn_8010D684(DProc* p);
 void fn_8010D770(DProc* p);
 #pragma use_lmw_stmw off
-extern char lbl_80368054[];
 extern u8 lbl_803CAB38[];
 void* fn_80078D9C(int n, const char* s, int k);
 int fn_8010BED8(void* f, int k, void* list);
@@ -323,10 +321,10 @@ void fn_8010D3BC(DProc2* p) {
     int i;
     void** l;
     void** q;
-    l = (void**)fn_80078D9C(-0x200, lbl_80368054 + 0x31, 0);
+    l = (void**)fn_80078D9C(-0x200, "", 0);
     q = l;
     for (i = 0; i < 0x80; i++) {
-        *q = fn_80078D9C(-0x94, lbl_80368054 + 0x31, 0);
+        *q = fn_80078D9C(-0x94, "", 0);
         q++;
     }
     p->list = l;

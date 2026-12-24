@@ -1,17 +1,10 @@
-/* fn_80109DF8: class/job table loader ("BinData" block, one big-endian record per entry, 0xFC bytes in memory).
+/* fn_80109DF8: loader of the character table (exact).
    Lever: the four words at +0xEC are one `int` loop over a u32[4]; CW unrolls it by two, which leaves the dead
    counter `addi` after the pointer step. A two-iteration loop over pairs puts it before. */
 #include "game/rP_80105B04/rp.h"
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
+#include "game/rP_80105B04/u_80109B18.h"
+/* The table "PersonData" has one big-endian record per character; in memory each one is a PersonData. */
 extern "C" {
-extern char lbl_80367F68[];
-extern int lbl_804CB798;
-extern u8* lbl_804CB79C;
 extern void* lbl_804CA4E8;
 u8* fn_80077064(const char* s);
 void* fn_800791B0(int n);
@@ -56,8 +49,6 @@ static inline u32 Rd(u8*& s) {
 #define W(p, o) (*(u32*)((u8*)(p) + (o)))
 #define H(p, o) (*(u16*)((u8*)(p) + (o)))
 #pragma use_lmw_stmw on
-extern int lbl_804CB790;
-extern u8* lbl_804CB794;
 extern void* lbl_804CA4DC;
 void fn_80118D24(void*);
 #if TARGET_PC
@@ -81,14 +72,14 @@ void fn_80109DF8() {
     u8 k;
     u32 v;
     {
-        u8* d = fn_80077064(lbl_80367F68 + 0x93);
+        u8* d = fn_80077064("PersonData");
         n = (d[0] << 24) + (d[1] << 16) + (d[2] << 8) + d[3];
         q = d + 4;
         lbl_804CB790 = n;
-        lbl_804CB794 = fn_8028BE18(fn_800791B0(n * 0xFC + 0x10), (void*)fn_80118D24, 0, 0xFC, n);
+        lbl_804CB794 = (PersonData*)fn_8028BE18(fn_800791B0(n * 0xFC + 0x10), (void*)fn_80118D24, 0, 0xFC, n);
         fn_8017F44C(lbl_804CB794, 0, lbl_804CB790 * 0xFC);
     }
-    j = lbl_804CB794;
+    j = (u8*)lbl_804CB794;
     for (i = 0; i < lbl_804CB790; i++) {
         H(j, 0x1C) = i + 1;
         nS = q[0];

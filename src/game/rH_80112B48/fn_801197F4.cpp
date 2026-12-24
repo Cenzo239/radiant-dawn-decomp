@@ -4,16 +4,9 @@
  * comes at each use. The u8 list field extends at the assignment, and the const parameter lets the
  * load go above the last register save. */
 #include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/u_8011936C.h"
 
 extern "C" {
-
-/* Support pair: two characters and their level. */
-struct SupEnt {
-    void* a;
-    void* b;
-    s8 c;
-    u8 pad9[3];
-};
 
 struct SupItem {
     void* pid;
@@ -28,8 +21,6 @@ struct SupData {
     SupItem e[1];
 };
 
-extern SupEnt lbl_80412C18[0x60];
-extern int lbl_804CB80C;
 extern void* fn_8010B1D8(void*);
 
 static inline s8 SupGet(void* a, void* b) {

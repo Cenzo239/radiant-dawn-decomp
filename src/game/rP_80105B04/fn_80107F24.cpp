@@ -2,12 +2,9 @@
    item cannot be sold (names guessed). Round 21, exact: the x and y arguments
    go through two s16 locals before the colour is chosen. */
 #include "game/rP_80105B04/slot.h"
+#include "game/rP_80105B04/u_80107AE0.h"
 
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
 extern "C" {
-extern char lbl_80367F28[];
-extern char lbl_80367F40[];
 extern void* lbl_804CA6CC;
 extern void* lbl_804CA6D0;
 extern u8 lbl_803CAB38[];
@@ -26,15 +23,6 @@ int fn_800CA3DC(const char* s, int n, f32 k);
 int fn_800626E0(void* game);
 int fn_80111094(Slot* s);
 char* strcpy(char* a, const char* b);
-
-static inline void Tab(f32* out, f32 k) {
-    BioParam* p = (BioParam*)fn_80077064(lbl_80367F28);
-    out[0] = p[0].v * k;
-    out[1] = p[1].v * k;
-    out[2] = p[2].v * k;
-    out[3] = p[3].v * k;
-    out[4] = p[4].v * k;
-}
 
 #pragma use_lmw_stmw on
 void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums);
@@ -68,9 +56,9 @@ void fn_80107F24(Slot* s, int a, int x, int y) {
     r = 1;
     if ((*fn_801116B8(s) & 0x0002000000000000ULL) == 0 && s->f10 == 0) r = 0;
     if (r) {
-        strcpy(buf, lbl_80367F40 + 0x17);
+        strcpy(buf, "#E\x81\x7C\x81\x7C\x81\x7C");
     } else {
-        fn_80290DDC(buf, lbl_80367F40 + 0x12, fn_80111094(s));
+        fn_80290DDC(buf, "#E%d", fn_80111094(s));
     }
     {
     s16 px = x + (0x12C - (s16)fn_800CA3DC(buf, -1, 1.0f));

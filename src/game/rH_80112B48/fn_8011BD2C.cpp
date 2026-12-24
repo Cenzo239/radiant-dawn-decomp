@@ -17,8 +17,14 @@ struct SlotLess {
 };
 
 BOOL fn_8011A804(SlotLess*, SkillSlot*, SkillSlot*);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern int lbl_804CA6FC;
 extern int lbl_804CA700;
+#else
+/* where each of the two functions takes its next pivot sample: goes round from -4 to 4 */
+int lbl_804CA6FC = -4;
+int lbl_804CA700 = -4;
+#endif
 extern void fn_8011CDC0(SkillSlot*, SkillSlot*, SlotLess*);
 extern void fn_8011C330(SkillSlot*, SkillSlot*, SkillSlot*, SlotLess*);
 extern void fn_8011C2FC(SkillSlot*, SkillSlot*);

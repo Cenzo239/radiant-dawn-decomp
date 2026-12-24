@@ -5,8 +5,6 @@
 extern "C" {
 
 extern u8 lbl_804CB838;
-extern u8 lbl_804CB818;
-extern u8 lbl_804CB819;
 extern u8 lbl_803CAB38[];
 struct Fl { u8 pad[0x93c]; f32 x; f32 y; u8 pad2[8]; f32 z; };
 void fn_8012F640(MapCam* c) {
@@ -42,7 +40,7 @@ void fn_8012F640(MapCam* c) {
     c->cur.z = (p.z * kz + t.z) / (1.0f + kz);
     }
     if (lbl_804CB818 == 0) {
-        c->v3();
+        c->control();
     }
     {
     f32 q = 7.0f * c->v68;

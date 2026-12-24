@@ -1,38 +1,22 @@
 /*
- * fn_800FB398: exact (round m6). Lever: `f32 s = 0.5f;` is declared right after fy and fx at the top of
- * the loop body, before the first int-to-float conversion (in Fade): the hoisted load of `s` then comes
- * before the conversion magic, and s still ranks below fy/fx (f26).
- * Draws the map marks in the list lbl_804CB748 (a 16-byte node pool; head at +0xC, count at +0x14):
- * each mark is a textured quad at tile (x, y), rotated by `angle` degrees about Z, fading out over
- * 60 frames once its age passes 120 (alpha 0xC0 down to 0), drawn through fn_800F280C.
+ * fn_800FB398: draws the marks on the ground (lbl_804CB748). Each one is a textured quad at (x, y), turned by its
+ * angle, that fades out over 60 frames once its age passes 120 (alpha 0xC0 down to 0).
  *
- * Constants: the camera vectors are lbl_80367AA0 ({0,0,-1}) and lbl_80367B8C ({0,1,0}) in the file's .rodata
- * (aggregate initialisers in the original; read through their labels here, see mapro.h). They must not be
- * const: MWCC would load them once, outside the loop. The colour's r, g, b come from three
- * 1-byte .sdata globals lbl_804CA4B0..B2 (all 0xFF in the DOL), declared extern here.
- *
- * Shape notes: eye/target are built by inlines returning Vec by value (word copies through r1+0x10 and
- * r1+0x1C); declaration order tgt, eye, up sets their slots; the colour comes from an inline (slot below
- * its by-value argument copy); `fy` declared before `fx` gives f28/f27.
+ * What it takes to match:
+ * - The quad is drawn by inlines: DrawMark hands up, eye and target by value to LoadQuadMtx. Inside an inline the
+ *   locals get their stack slots from the lowest up and the arguments are evaluated from the last to the first; the
+ *   temporary of the eye comes from an inline one level deeper than that of the target.
+ * - The colour is copied from a record of 3 bytes by a constructor. Read by fields, the record's address would go into
+ *   a register outside the loop.
+ * - The eye direction lbl_80367AA0 ({0, 0, -1}) is read through a label that is not const (see mapro.h): MWCC would
+ *   load a const one once, outside the loop.
  */
 #include "game/rE_800E5DE4/types.h"
 #include "game/rE_800E5DE4/mapro.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 typedef f32 Mtx34[3][4];
-struct Mark {
-    Mark* next;  /* 0x0 */
-    Mark* prev;  /* 0x4 */
-    u8 age;      /* 0x8 */
-    u8 pad9;
-    s16 angle;   /* 0xA */
-    s16 x;       /* 0xC */
-    s16 y;       /* 0xE */
-};
-struct MarkList { void* pool; void* st; void* top; Mark* head; Mark* tail; int count; int n; };
 extern "C" {
-extern void* lbl_804CB730;
-extern MarkList* lbl_804CB748;
-extern u8 lbl_804CA4B0, lbl_804CA4B1, lbl_804CA4B2;
 extern void fn_80006A64(void*, void*, int);
 extern void fn_80022254(void*, int);
 extern void fn_80021B68(int);
@@ -60,7 +44,7 @@ extern void fn_80312AC0(f32*, const Vec*, const Vec*, const Vec*);
 extern void fn_80312D2C(f32*, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void fn_80307F10(f32*, int, int);
 extern void fn_80021F7C(int, int, int, int);
-extern void fn_800F280C(GXColor col, void* p, f32 x, f32 y);
+extern void fn_800F280C(struct RgbA col, void* p, f32 x, f32 y); /* (a GXColor) */
 
 static inline Mark* NextMark(MarkList* l, Mark* m)
 {
@@ -80,13 +64,23 @@ static inline int Fade(u8 age)
     return a;
 }
 
-static inline Vec Eye(f32 x, f32 y)
+/* a GXColor made of a colour without alpha and an alpha */
+struct RgbA {
+    Rgb rgb;
+    u8 a;
+    RgbA(const Rgb& c, u8 alpha) : rgb(c), a(alpha) {}
+};
+
+static inline Vec MoveTo(Vec& dir, f32 x, f32 y)
 {
-    Vec v = lbl_80367AA0;    /* {0, 0, -1} */
+    Vec v = dir;
     v.x = x;
     v.y = y;
     return v;
 }
+
+/* {x, y, -1} */
+static inline Vec Eye(f32 x, f32 y) { return MoveTo(lbl_80367AA0, x, y); }
 
 static inline Vec Target(f32 x, f32 y)
 {
@@ -96,22 +90,53 @@ static inline Vec Target(f32 x, f32 y)
     return v;
 }
 
-static inline GXColor Col(int a)
+/* Texture matrix of a quad: looks down at it (from eye to tgt) and turns it by ang degrees. Inside an inline the
+ * locals get their slots from the lowest up, and the arguments are evaluated from the last to the first. */
+static inline void LoadQuadMtx(Vec up, Vec eye, Vec tgt, f32 s, f32 ang)
 {
-    GXColor c = {lbl_804CA4B0, lbl_804CA4B1, lbl_804CA4B2, a};
-    return c;
+    Mtx34 mv;
+    Mtx34 tmp;
+    Mtx34 rot;
+    Mtx34 look;
+    Mtx34 proj;
+    if (0.0f != ang) {
+        fn_80312654(&rot[0][0], 'Z', 0.017453292f * ang);
+        fn_80312AC0(&look[0][0], &eye, &up, &tgt);
+        fn_80312D2C(&proj[0][0], -s, s, -s, s, 0.5f, 0.5f, 0.5f, 0.5f);
+        fn_80312378(&proj[0][0], &look[0][0], &mv[0][0]);
+        fn_803128AC(&tmp[0][0], -0.5f, -0.5f, 0.0f);
+        fn_80312378(&rot[0][0], &tmp[0][0], &rot[0][0]);
+        fn_803128AC(&tmp[0][0], 0.5f, 0.5f, 0.0f);
+        fn_80312378(&tmp[0][0], &rot[0][0], &rot[0][0]);
+        fn_80312378(&rot[0][0], &mv[0][0], &mv[0][0]);
+    } else {
+        fn_80312AC0(&look[0][0], &eye, &up, &tgt);
+        fn_80312D2C(&proj[0][0], -s, s, -s, s, 0.5f, 0.5f, 0.5f, 0.5f);
+        fn_80312378(&proj[0][0], &look[0][0], &mv[0][0]);
+    }
+    fn_80307F10(&mv[0][0], 0x1E, 0);
+    fn_80021F7C(0, 0, 0, 0x1E);
+}
+
+static inline void DrawMark(Mark* m)
+{
+    u8 tex[0x20];
+    f32 s = 0.5f;
+    f32 x = fn_8001E064(m->x);
+    f32 y = fn_8001E064(m->y);
+    int alpha = Fade(m->age);
+    fn_80006A64(lbl_804CB730, tex, 3);
+    fn_80022254(tex, 0);
+    f32 ang = m->angle;
+    RgbA c(lbl_804CA4B0, alpha);
+    LoadQuadMtx((Vec){0.0f, 1.0f, 0.0f}, Eye(x, y), Target(x, y), s, ang);
+    fn_800F280C(c, 0, x, y);
 }
 
 void fn_800FB398(void)
 {
     Mtx34 view;
     Mtx34 trans;
-    Mtx34 proj;
-    Mtx34 look;
-    Mtx34 rot;
-    Mtx34 tmp;
-    Mtx34 mv;
-    u8 tex[0x20];
     Mark* m;
     if (lbl_804CB748->count == 0) {
         return;
@@ -136,37 +161,7 @@ void fn_800FB398(void)
     fn_80021808(7, 0, 1, 7, 0);
     fn_80021EF8(0, 0);
     for (m = 0; (m = NextMark(lbl_804CB748, m)) != 0;) {
-        f32 fy;
-        f32 fx;
-        f32 s = 0.5f;
-        fx = fn_8001E064(m->x);
-        fy = fn_8001E064(m->y);
-        int alpha = Fade(m->age);
-        fn_80006A64(lbl_804CB730, tex, 3);
-        fn_80022254(tex, 0);
-        f32 ang = m->angle;
-        GXColor c = Col(alpha);
-        Vec tgt = Target(fx, fy);
-        Vec eye = Eye(fx, fy);
-        Vec up = lbl_80367B8C;    /* {0, 1, 0} */
-        if (0.0f != ang) {
-            fn_80312654(&rot[0][0], 0x5A, 0.017453292f * ang);
-            fn_80312AC0(&look[0][0], &eye, &up, &tgt);
-            fn_80312D2C(&proj[0][0], -s, s, -s, s, 0.5f, 0.5f, 0.5f, 0.5f);
-            fn_80312378(&proj[0][0], &look[0][0], &mv[0][0]);
-            fn_803128AC(&tmp[0][0], -0.5f, -0.5f, 0.0f);
-            fn_80312378(&rot[0][0], &tmp[0][0], &rot[0][0]);
-            fn_803128AC(&tmp[0][0], 0.5f, 0.5f, 0.0f);
-            fn_80312378(&tmp[0][0], &rot[0][0], &rot[0][0]);
-            fn_80312378(&rot[0][0], &mv[0][0], &mv[0][0]);
-        } else {
-            fn_80312AC0(&look[0][0], &eye, &up, &tgt);
-            fn_80312D2C(&proj[0][0], -s, s, -s, s, 0.5f, 0.5f, 0.5f, 0.5f);
-            fn_80312378(&proj[0][0], &look[0][0], &mv[0][0]);
-        }
-        fn_80307F10(&mv[0][0], 0x1E, 0);
-        fn_80021F7C(0, 0, 0, 0x1E);
-        fn_800F280C(c, 0, fx, fy);
+        DrawMark(m);
     }
 }
 }

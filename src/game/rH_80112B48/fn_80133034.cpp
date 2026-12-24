@@ -1,39 +1,11 @@
-/* fn_80133034, fn_801335C4, fn_80133B10: cursor/camera model update (lbl_80413510 work area).
+/* fn_80133034, fn_801335C4, fn_80133B10: map cursor model update (lbl_80413510, mapcursor.h).
    fn_80133034 = Reset + Update, fn_801335C4 = Update, fn_80133B10 = Reset + heights at a given tile + Children.
+   fn_80133E9C is the static initialiser of the original file.
    Matched in round 17. The float locals of both loops are uninitialised on one path, so they live from
    function entry: they are declared in each caller and passed by reference (order cx, cy, cz, hx, hy).
    ChildrenB is a copy of Children with its locals declared in a different order (needed by fn_80133B10). */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcursor.h"
 extern "C" {
-typedef f32 Mtx[3][4];
-struct Quat { f32 x, y, z, w; };
-struct Obj {
-    u32 flags;
-    u8 pad4[0xc];
-    Mtx mtx;
-    void* p40;
-    void* p44;
-    void* p48;
-    void* p4C;
-    u8 pad50[0x9c - 0x50];
-};
-struct CamW {
-    u8 pad0[8];
-    Obj a;
-    Obj b;
-    Obj c[4];
-    Obj d[4];
-    u8 pad620[0x658 - 0x620];
-    f32 f658;
-    f32 f65C;
-    f32 f660[4];
-    Quat q[4];
-    int i6B0;
-    u8 b6B4;
-    u8 pad6B5[0x6d4 - 0x6b5];
-    u8 b6D4;
-    u8 b6D5;
-};
 struct GmC {
     u8 pad0[0x934];
     f32 f934, f938;
@@ -44,11 +16,8 @@ struct MapH {
     u8 pad0[0x1D428];
     f32 top;
 };
-extern CamW lbl_80413510;
 extern GmC lbl_803CAB38;
 extern MapH lbl_803EC898;
-extern f32 lbl_80385F58[4];
-extern f32 lbl_80385F68[4];
 extern f32 fn_801142F0(MapH*, f32, f32);
 #if TARGET_PC
 extern FE10_PROTO void fn_80118B20(MapH*, Mtx, p32arg, p32arg, f32, f32);
@@ -63,9 +32,9 @@ extern void fn_80312344(const Mtx, Mtx);
 extern void fn_803135A8(Quat*, const Mtx);
 extern void fn_80313774(const Quat*, const Quat*, Quat*, f32);
 extern void fn_803129AC(Mtx, const Quat*);
-extern void fn_800180F0(Obj*);
-extern void fn_800081D4(Obj*);
-extern void fn_80007C58(Obj*);
+extern void fn_800180F0(CurModel*);
+extern void fn_800081D4(CurModel*);
+extern void fn_80007C58(CurModel*);
 extern int fn_8017FA1C(void);
 }
 extern "C" {
@@ -232,5 +201,11 @@ void fn_80133B10(int x, int y) {
         ChildrenB(cx, cy, cz);
         W.b6D4 = 1;
     }
+}
+
+/* the constructor of lbl_80413510 */
+void fn_80133E9C(void) {
+    lbl_80413510.b6D4 = 0;
+    lbl_80413510.b6D5 = 0;
 }
 }

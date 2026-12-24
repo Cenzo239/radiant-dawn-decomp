@@ -9,13 +9,21 @@
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_804CB830;
-extern u32 lbl_804CA4C8;
 extern u8 lbl_803CAB38[];
 extern void fn_80114B44(Map*, int, int);
 extern void fn_80066C48(void);
 extern void* memset(void*, int, u32);
 extern s8 fn_801241F4(Unit*);
 extern void fn_80117A84(Map*);
+/* A set of sides, one flag for each. The value to fill it with comes by reference, so the 0 of SideClear is an object of
+ * its own (.sdata) that all its uses share. */
+static inline void SideFill(u8* tbl, const int& v) {
+    memset(tbl, (u8)v, 0xb);
+}
+static inline void SideClear(u8* tbl) {
+    SideFill(tbl, 0);
+}
+/* Add the sides of a list that ends with 0xff. */
 static inline void SideSet(u8* tbl, const u8* a) {
     for (; *a != 0xff; a++) {
         tbl[*a] = 1;
@@ -57,7 +65,7 @@ void fn_80114D00(Map* m) {
     {
         u8 a[] = {0, 2, 3, 0xff};
         u8 tbl[0xb];
-        memset(tbl, (u8)lbl_804CA4C8, 0xb);
+        SideClear(tbl);
         SideSet(tbl, a);
         for (i = 0xfe; i >= 1; i--) {
             { int z = (u8)i; if (z) v = &lbl_804CB810[z - 1]; else v = 0; }
@@ -72,7 +80,7 @@ void fn_80114D00(Map* m) {
     if (lbl_803CAB38[0x11] != 1) {
         u8 a[] = {1, 0xff};
         u8 tbl[0xb];
-        memset(tbl, (u8)lbl_804CA4C8, 0xb);
+        SideClear(tbl);
         SideSet(tbl, a);
         for (i2 = 0xfe; i2 >= 1; i2--) {
             { int z = (u8)i2; if (z) v2 = &lbl_804CB810[z - 1]; else v2 = 0; }
@@ -90,7 +98,7 @@ if (!(v2->flags & 0x40)) v2->flags |= 0x240;
     } else {
         u8 a[] = {1, 0xff};
         u8 tbl[0xb];
-        memset(tbl, (u8)lbl_804CA4C8, 0xb);
+        SideClear(tbl);
         SideSet(tbl, a);
         for (i3 = 0xfe; i3 >= 1; i3--) {
             { int z = (u8)i3; if (z) v3 = &lbl_804CB810[z - 1]; else v3 = 0; }

@@ -1,10 +1,10 @@
 /* Terrain id from its name hash, 8011D1E4. */
 #include "game/rH_80112B48/unit.h"
+#include "game/rH_80112B48/u_8011D17C.h"
 #pragma auto_inline off
 extern "C" {
 extern int fn_8011B77C(void*, void*);
 extern u8* fn_801116B8(Inv*);
-extern u32 lbl_80413098[];
 static inline u32 SH(const char* s) { u32 h = 0; const u8* p=(const u8*)s; while ((s8)*p != 0) { h += *p; p++; h <<= 4; } return h; }
 u8 fn_8011D1E4(const char* s) {
     u32 h = SH(s);

@@ -6,15 +6,10 @@
 #include "game/rH_80112B48/map.h"
 
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 
-extern Map lbl_803EC898;
-extern char lbl_8036651C[];
-extern u8 lbl_803CAB38[];
-extern s8 lbl_804CB742;
 extern u8 lbl_803C8E80[];
-extern u8 lbl_804CB838;
-extern u8 lbl_80383FB8[];
-extern u8 lbl_80383FD8[];
 
 struct Actor {
     u8 pad0[4];
@@ -132,7 +127,6 @@ void fn_8013EE5C(int, int, Color);
 void fn_80011838(int);
 void fn_800106AC(int, void*, void*);
 void fn_80083B78(void*);
-void* fn_80083B84(u8*);
 void fn_8010301C(u32, u32, int, int, void*);
 void* fn_800E3A10(const char*, void*);
 void fn_800E5884(void*, u32, u32);
@@ -175,8 +169,6 @@ void fn_8012F5CC(Cam*, int);
 void fn_8012FCC0();
 void fn_8012FCB0();
 Bat* fn_801CE7F4();
-void fn_80081050(u8*, void*);
-void fn_800846BC(u8*);
 void* fn_80010BB0(int);
 void fn_80010C38(void*, void*);
 void fn_80010C20(void*);
@@ -291,6 +283,22 @@ int fn_800D70F4(void* p);
 extern "C" {
 
 
+#if !TARGET_PC
+/* Scaffolding, not game code (the link unit leaves it out): the strings of the functions before this one, so that this
+ * file's strings have their original offsets in the string pool. */
+#pragma push
+#pragma force_active off
+void StringPool_800D70F4(const char** p) {
+    p[0] = "EID_POISON_H";
+    p[1] = "EID_GUARD";
+    p[2] = "EID_CRIT1";
+    p[3] = "EID_STICK";
+    p[4] = "EID_ATTK1";
+    p[5] = "\x8D\x5C\x82\xA6";
+}
+#pragma pop
+#endif
+
 int fn_800D70F4(void* p) {
     Glob* g = (Glob*)lbl_803C8E80;
     u32 u[4];
@@ -319,12 +327,12 @@ int fn_800D70F4(void* p) {
     for (i = 0; i < 3; i++) {
         void* q;
         fn_8010301C(u[i], b, 0x18, 0, p2);
-        q = fn_800E3A10(lbl_8036651C + 0x3A, p2);
+        q = fn_800E3A10("EID_TRIANGLE", p2);
         if (q) {
             fn_800E5884(q, u[i], b);
         }
     }
-    ChatMsg((Glob*)lbl_803C8E80, fn_800D0864(lbl_8036651C + 0x47));
+    ChatMsg((Glob*)lbl_803C8E80, fn_800D0864("MSID_TRI"));
     fn_8009F630(p);
     return 1;
 }

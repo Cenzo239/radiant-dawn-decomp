@@ -1,9 +1,34 @@
-/* Add a key to the running camera script, 80131294. */
+/* The process that plays a camera script, and fn_80131294, which adds a key to the running one. */
 #include "game/rH_80112B48/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
-extern u8 lbl_80385E68[];
 extern void* fn_80083B84(void*);
+#if TARGET_PC /* the port takes the script from the dtk split */
+extern u8 lbl_80385E68[];
+#else
+extern void fn_80130EB4(void*);
+extern void fn_80131290(void);
+struct Evs;
+extern void fn_80130EB8(Evs*);
+/* 0x1008 ends another process of the same script, 0x2003 name, 0x2004 end callback, 0x1001 label (upper half its number),
+   0x201A call every frame. The keys are collected at label 0; fn_8013067C and fn_80130EB8 go to 10 to play them and back to 0
+   when they are over. */
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, not part of the functions' pool */
+void* lbl_80385E68[12] = {
+    (void*)0x1008,
+    (void*)0x2003, (void*)"E_EventCamera",
+    (void*)0x2004, (void*)fn_80130EB4,
+    (void*)0x1001,
+    (void*)0x201A, (void*)fn_80131290,
+    (void*)0x000A1001,
+    (void*)0x201A, (void*)fn_80130EB8,
+    0,
+};
+#pragma pop
+#endif
 struct Ev { u8 kind; s16 key; Vec v; u32 d; };
 struct Fx { u8 pad0[0x40]; Ev* ev; u8 n; };
 static inline void AddEv(Fx* s, u8 k, int t, Vec v, u32 d) {

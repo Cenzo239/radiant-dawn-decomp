@@ -1,11 +1,10 @@
 #include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/u_800F002C.h"
 #pragma auto_inline off
 typedef struct Pair { const char* name; int v; } Pair;
 typedef struct Ent { const char* name; const char* x4; int x8; } Ent;
 typedef struct MObj { u8 pad[0x10]; u8* tbl; } MObj;
-extern char lbl_803E8F98[];
 extern "C" {
-extern u8 lbl_803674B4[];
 extern void* lbl_804CB7C4;
 extern void* lbl_804CB7C0;
 extern u32 fn_80109A2C(void**);
@@ -14,16 +13,12 @@ int fn_800F130C(MObj* o, int i, int j);
 int fn_80290DDC(char*, const char*, ...);
 u32 fn_8023F9F4(char*);
 #pragma use_lmw_stmw on
-/* The strings are in the original file's string pool, lbl_803674B4, which lies outside this link unit (literals
-   here would start a pool of their own, at other offsets). */
-#define STR(off) ((const char*)lbl_803674B4 + (off))
-#define STR_NONE STR(0x4A0)     /* "\x82\xc8\x82\xb5" (none) */
-#define STR_OFF STR(0x4A5)      /* "OFF" */
-#define STR_BAREHAND STR(0x4C6) /* "\x91f\x8e\xe8" (bare hands) */
-#define STR_YMU STR(0x52A)      /* "ymu/" */
-#define STR_WAIT STR(0x564)     /* "\x91\xd2\x8b@" (idle) */
-#define STR_HIT STR(0x569)      /* "\x91\xcc\x93\x96\x82\xbd\x82\xe8" (tackle) */
-#define STR_GA STR(0x572)       /* "%s%s/%s_%d.ga" */
+/* Names of weapon types and motions in the tables (Shift-JIS) */
+#define STR_NONE "\x82\xC8\x82\xB5"
+#define STR_OFF "OFF"
+#define STR_BAREHAND "\x91\x66\x8E\xE8"
+#define STR_WAIT "\x91\xD2\x8B\x40"
+#define STR_HIT "\x91\xCC\x93\x96\x82\xBD\x82\xE8" /* shoving */
 
 #pragma inline_max_size(2000)
 #pragma inline_depth(10)
@@ -100,7 +95,7 @@ static inline void Last(MObj* o, int m, int j, int& v) {
     void* b = lbl_804CB7C0;
     fn_80109A2C(&b);
     fn_80109A2C(&b);
-    fn_80290DDC(lbl_803E8F98, STR_GA, STR_YMU, *(const char**)o->tbl, ((Ent*)b)[j].x4, v);
+    fn_80290DDC(lbl_803E8F98, "%s%s/%s_%d.ga", "ymu/", *(const char**)o->tbl, ((Ent*)b)[j].x4, v);
 }
 const char* fn_800F0CBC(MObj* o, int i, int j) {
     /*P*/

@@ -31,11 +31,22 @@ void fn_80111B34(void*);
 void fn_80111C24(void*, int);
 void fn_80105B04(void*, int);
 void fn_80105B6C(void*, int);
+
+/* The slot tables: parts of the 300 slots of sPool. The code of the tables is in fn_80105154.c and fn_80103638.c (SlotTbl
+   there); lbl_803856A0 gives the table of a side by its number. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern Span lbl_804CB750;
 extern Span lbl_804CB758;
 extern Span lbl_804CB760;
 extern Span lbl_804CB768;
 extern Span lbl_804CB770;
+#else
+Span lbl_804CB750; /* number 5: all the slots */
+Span lbl_804CB758; /* 1: slots 0 to 99 */
+Span lbl_804CB760; /* 2: 100 to 199 */
+Span lbl_804CB768; /* 3: 200 to 299 */
+Span lbl_804CB770; /* 4: 100 to 299, those of 2 and 3 */
+#endif
 
 /* The .bss block at lbl_803E8FF0, in the original's order. The objects other units reach are
    globals under their symbols.txt labels, so that this unit defines them; only this function

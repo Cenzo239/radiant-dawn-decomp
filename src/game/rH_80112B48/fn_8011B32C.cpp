@@ -1,15 +1,10 @@
-/* Skill slot lists and terrain name hashes, 8011B32C..8011D39C. */
+/* Skill slot lists, 8011B32C..8011C2FC. */
 #include "game/rH_80112B48/types.h"
 #pragma auto_inline off
 
 extern "C" {
 
 extern u8* fn_8010B23C(void*);
-extern u8* fn_8010B240(int);
-extern u32 lbl_80413098[];
-extern char* fn_800D0864(void*);
-extern void fn_8008A5AC(void*, int);
-extern void fn_8008A5C0(void*, int);
 
 #if TARGET_PC
 struct Slot {
@@ -96,38 +91,6 @@ void fn_8011C2FC(Slot* a, Slot* b) {
     b->item = item;
     b->uses = uses;
     b->flags = flags;
-}
-
-static inline u32 StrHash(const char* s) {
-    u8 c;
-    u32 h = 0;
-    while ((s8)(c = *s) != 0) {
-        h += c;
-        s++;
-        h <<= 4;
-    }
-    return h;
-}
-
-static inline u8 TerrainId(u32 h) {
-    u32* d = lbl_80413098;
-    int i;
-    for (i = 0; i < 0xc7; i++) {
-        if (h == *d) {
-            switch (i) {
-            case 0xb0:
-            case 0xb6:
-                return 0xb6;
-            }
-            return i;
-        }
-        d++;
-    }
-    return 0;
-}
-
-char* fn_8011D39C(void* p) {
-    return fn_800D0864(*(void**)((u8*)p + 4));
 }
 
 }

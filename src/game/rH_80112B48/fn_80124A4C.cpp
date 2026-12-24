@@ -6,7 +6,6 @@ extern "C" {
 extern int fn_8011B77C(void*, void*);
 extern int fn_80117A0C(Map*, int, int);
 extern Map lbl_803EC898;
-extern const u8 lbl_804CDD18[8];
 static inline int DX(int c) { switch (c) { case 1: return -1; case 2: return 1; } return 0; }
 static inline int DY(int c) { switch (c) { case 4: return 1; case 8: return -1; } return 0; }
 #pragma push
@@ -21,10 +20,11 @@ int fn_80124A4C(Unit* u, void* sk, Unit** out) {
     Unit* v;
     int c;
 /*E*/
+    static const u8 dirs[] = {1, 2, 8, 4, 0}; /* path codes, see DX and DY: x - 1, x + 1, y - 1, y + 1, end of the list */
     n = 0;
     if (!(u->flags108 & 0x100)) {
         w = out;
-        s = lbl_804CDD18;
+        s = dirs;
         for (; (c = *s, (s8)c); s++) {
             x = u->x + DX(c);
             y = u->y + DY(c);

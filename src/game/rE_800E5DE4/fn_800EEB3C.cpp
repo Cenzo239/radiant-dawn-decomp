@@ -2,9 +2,6 @@
 #pragma auto_inline off
 typedef struct GProc { u8 pad[0x3C]; void* font; u8 pad40[7]; u8 b47; } GProc;
 extern "C" {
-extern int lbl_804CA498;
-extern int lbl_804CA49C;
-extern int lbl_804CA4A0;
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E4E4(f32, f32, f32, f32);
@@ -25,6 +22,8 @@ extern void fn_80080308(void);
 extern void fn_80080388(f32, f32, f32, f32);
 extern void fn_800803C8(f32, f32, f32, f32);
 extern void fn_800808F8(f32, f32);
+/* Each call takes its 30 by reference: the three literals are objects in .sdata (lbl_804CA498, lbl_804CA49C,
+   lbl_804CA4A0). */
 static inline const int& Min(const int& a, const int& b) { return b < a ? b : a; }
 void fn_800EEB3C(GProc* p, int alpha, int v1, int v2, int flag, f32 x, f32 y) {
     f32 z = 400.0f;
@@ -50,7 +49,7 @@ void fn_800EEB3C(GProc* p, int alpha, int v1, int v2, int flag, f32 x, f32 y) {
         fn_8007E374(p->font, 0x16, 0x11);
         fn_8007E164();
         fn_800800D4(10);
-        fn_80080388(cb, yy + 1, Min(v2, lbl_804CA498) * 5, 16.0f);
+        fn_80080388(cb, yy + 1, Min(v2, 30) * 5, 16.0f);
         fn_800803C8(0.0f, 0.0f, 5.0f, 16.0f);
         fn_800808F8(0.0f, 0.0f);
         fn_80080308();
@@ -58,7 +57,7 @@ void fn_800EEB3C(GProc* p, int alpha, int v1, int v2, int flag, f32 x, f32 y) {
         fn_8007E374(p->font, 0x17, 0x11);
         fn_8007E164();
         fn_800800D4(1);
-        fn_80080430(Min(v2, lbl_804CA49C) * 5 + cb, yy, 0.0f, 0.0f, 7.0f, 16.0f);
+        fn_80080430(Min(v2, 30) * 5 + cb, yy, 0.0f, 0.0f, 7.0f, 16.0f);
         fn_80080578(0);
         fn_80080308();
         if (v1 > 0) {
@@ -67,7 +66,7 @@ void fn_800EEB3C(GProc* p, int alpha, int v1, int v2, int flag, f32 x, f32 y) {
             fn_8007E374(p->font, 0x18, 0x11);
             fn_8007E164();
             fn_800800D4(10);
-            fn_80080388(cb, yy + 3, Min(v1, lbl_804CA4A0) * 5, 16.0f);
+            fn_80080388(cb, yy + 3, Min(v1, 30) * 5, 16.0f);
             fn_800803C8(0.0f, 0.0f, 5.0f, 16.0f);
             fn_800808F8(0.0f, 0.0f);
             fn_80080308();

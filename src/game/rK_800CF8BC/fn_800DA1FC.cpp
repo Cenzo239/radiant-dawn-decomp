@@ -1,6 +1,7 @@
 /* Script command: turn a unit to face the tile (x, y) over dur milliseconds
    (negative: default speed). Proposed name: ScrUnitTurnToPos. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
 
 struct OptProc {
     u8 pad0[0x45];
@@ -15,12 +16,10 @@ struct Unit {
 
 extern Unit* lbl_804CB810;
 extern u32 lbl_804CB700;
-extern u8 lbl_80384018[];
-extern u8 lbl_80384030[];
 
 extern "C" {
-OptProc* fn_80083B84(u8*);
-OptProc* fn_80081050(u8*, void*);
+OptProc* fn_80083B84(void*);
+OptProc* fn_80081050(void*, void*);
 void* fn_8009E898();
 void* fn_800A237C();
 int fn_8011F5B4(Unit*);

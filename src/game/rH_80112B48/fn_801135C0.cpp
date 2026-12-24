@@ -1,15 +1,16 @@
 /* Map wall flags and terrain heights, 801135C0..80114A44. */
 #include "game/rH_80112B48/map.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the only string, the "" of fn_80116098, is .rodata */
 
 extern "C" {
 
 extern void fn_8017F464(void*, int, int);
 extern void fn_8017F4A0(void*, void*, int);
 extern int fn_8010E314(int, int);
-extern void* fn_80078D9C(int, char*, int);
+extern void* fn_80078D9C(int, const char*, int);
 extern void fn_80078E24(void*);
-extern char lbl_80368760[];
 extern char lbl_803CB770[];
 extern Map lbl_803EC898;
 #if TARGET_PC
@@ -304,7 +305,7 @@ void fn_8011567C(Map* m, u8* u) {
 #pragma push
 #pragma use_lmw_stmw on
 void fn_80116098(Map* m, s8 sx, s8 sy, void* a, void* b) {
-    void* p = fn_80078D9C(-fn_801148D8(&lbl_803EC898, 5), lbl_80368760, 0);
+    void* p = fn_80078D9C(-fn_801148D8(&lbl_803EC898, 5), "", 0);
     int y;
     int x;
     fn_80114944(&lbl_803EC898, 5, p);
