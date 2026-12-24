@@ -1,9 +1,9 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Node position lookups on the battle character.
 
 extern "C" {
-extern char lbl_803657E8[];
 int fn_80007630(Mdl*, const char*);
 int fn_800B4000(Chr*, int, Vec*, int, int);
 f32 fn_8001E064(s16);
@@ -29,7 +29,7 @@ static inline int NodePos(Chr* c, const char* name, Vec* v, int a, int b) {
 
 Vec fn_800B377C(Chr* c, int i) {
     Vec v;
-    const char* n = lbl_803657E8 + 0x26;
+    const char* n = "root";
     ZERO_VEC(v);
     NodePos(c, n, &v, i, 0);
     return v;
@@ -37,7 +37,7 @@ Vec fn_800B377C(Chr* c, int i) {
 
 static inline Vec NodeVec(Chr* c, int i) {
     Vec v;
-    const char* n = lbl_803657E8 + 0x26;
+    const char* n = "root";
     ZERO_VEC(v);
     NodePos(c, n, &v, i, 0);
     return v;
@@ -54,8 +54,8 @@ Vec fn_800B38F0(Chr* c, int i) {
     Vec r = NodeVec(c, i);
     Vec d;
     d.x = 0.0f;
-    d.y = fn_800A7370(c->data, lbl_803657E8 + 0x16D);
-    d.z = fn_800A7370(c->data, lbl_803657E8 + 0x176);
+    d.y = fn_800A7370(c->data, STR_HIT_HEIGHT);
+    d.z = fn_800A7370(c->data, STR_HIT_POSITION);
     fn_80312654(m, 'y', 0.017453292f * fn_8001E064(c->m58));
     fn_80312DB4(m, &d, &d);
     fn_80313460(&r, &d, &r);

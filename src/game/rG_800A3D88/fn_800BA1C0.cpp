@@ -1,94 +1,45 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 #pragma auto_inline off
 
+/* Battle character (process "E_BUnitActor"): its script and small functions. */
 extern "C" {
-
-extern char lbl_803657E8[];
-extern char lbl_80365B64[];
-extern u8 lbl_80382508[];
-extern u8 lbl_80382580[];
-extern u8 lbl_803825A8[];
-extern void* lbl_80382650[];
-extern u8 lbl_80382778[];
-extern u8 lbl_80382790[];
 
 void fn_800E4904(void*, int, void*);
 int fn_80007630(void*, const char*);
 int fn_800B4000(Chr*, int, Vec*, int, int);
 void fn_800E48AC(void*, f32, f32, f32);
-f32 fn_800A84A4(const char*);
 void* fn_80081050(void*, void*);
-void* fn_80081194(void*, void*);
-void fn_8001A954(void*);
 void fn_8001AA84(void*);
-void fn_800829CC(void*, void*);
-void fn_80006EE0(void*);
-void fn_8023F1A8(void*);
-void fn_80011CBC(void (*)(void*), void*);
-int fn_800A6844(void*, int);
-void fn_80008F20(void*, u8);
-void fn_80008F10(void*, u8, u8, u8);
-void* fn_800A7FAC(int);
-void fn_80108618(void*, void*);
-void fn_801780B0(void*);
 
-/* Effect attached to a battle character */
-struct EffData {
-    u8 pad[0xC];
-    void* mc;
-    void* m10;
-    void* m14;
-    void* m18;
-    u8 pad1c[0x21 - 0x1C];
-    u8 m21;
-};
+/* Callback of an effect: keeps it under the character while the motion that started it plays. */
+struct In { u8 pad[0x18]; u32 m18; f32 m1c, m20, m24; u8 p28[0x9C-0x28]; u32 m9c; u8 pa0[4]; Chr* a4; u8 pa8[8]; void* mb0; };
+struct PA { u8 pad[0x30]; In* m30; };
+static inline Vec GetNode(Chr* c, const char* nm) {
+    Vec b;
+    *(u32*)&b.x = 0; *(u32*)&b.y = 0; *(u32*)&b.z = 0;
+    int k; if (c->mdl == NULL) k = -1; else { int t = fn_80007630(c->mdl, nm); k = t; } fn_800B4000(c, k, &b, -1, 0);
+    return b;
+}
+void fn_800BA1C0(PA* p) {
+    In* n = p->m30;
+    Chr* c = n->a4;
+    if (c == NULL) return;
+    AnimState* st = c->m7c;
+    if (n->m18 & 0x80000000) {
+        fn_800E4904(p, 3, st);
+    } else if (st != n->mb0) {
+        n->m9c = 0;
+        return;
+    }
+    Vec a = *(Vec*)&p->m30->m1c;
+    const char* nm = "root";
+    Vec d = GetNode(c, nm);
+    fn_800E48AC(p, d.x, a.y, d.z);
+}
 
-struct EffMdl {
-    u8 pad[0xB];
-    u8 mb;
-};
-
-struct Eff {
-    void* pad0[0x30 / 4];
-    void* m30;
-    EffMdl* m34;
-    EffData* m38;
-    Chr* m3c;
-    void* m40;
-    s16 m44;
-    u16 m46;
-    Vec m48;
-    f32 m54;
-    u8 pad58[0x5C - 0x58];
-    s16 m5c;
-    u8 pad5e[0x6C - 0x5E];
-    f32 m6c;
-    u8 pad70[0x9C - 0x70];
-    f32 m9c;
-    f32 ma0;
-    u16 ma4;
-    s16 ma6;
-};
-
-
-struct Ctx {
-    u8 pad[0x18];
-    u32 m18;
-    Vec m1c;
-    u8 pad28[0x9C - 0x28];
-    int m9c;
-    Chr* a4;
-    u8 pada8[0xB0 - 0xA8];
-    AnimState* b0;
-};
-
-struct View {
-    u8 pad[0x30];
-    Ctx* ctx;
-};
-
-
+struct Eff;
 
 struct ChrE {
     u8 pad[0x30];
@@ -99,7 +50,6 @@ struct ChrE {
     u32 flags;
 };
 
-void fn_800C0EFC(Eff*);
 void fn_800C0F20(Eff*);
 
 void fn_800BE340(ChrE* c) {
@@ -113,241 +63,87 @@ void fn_800BE340(ChrE* c) {
     }
 }
 
-void* fn_800BEEA0(void* parent) {
-    return fn_80081050(lbl_80382580, parent);
+/* Draws the model in two passes when it has parts of the second one (m44). */
+struct FE { u8 p[0x3C]; int m3c, m40, m44; };
+int fn_8001CD78(Mdl*);
+void fn_8001B254(Mdl*);
+FE* fn_80007F3C(Mdl*);
+void fn_80008F54(Mdl*, int);
+void fn_800180F0(Mdl*);
+#pragma push
+#pragma use_lmw_stmw on
+void fn_800BE940(Chr* c) {
+    if (c->mdl == NULL) return;
+    if (c->flags & 1) return;
+    FE* f = fn_80007F3C(c->mdl);
+    u8 v = ((u8*)c->mdl)[0x82];
+    fn_8001CD78(c->mdl);
+    fn_8001B254(c->mdl);
+    int a = f->m3c;
+    int b = f->m40;
+    int d = f->m44;
+    fn_80008F54(c->mdl, 0x87);
+    f->m3c = a;
+    f->m40 = b;
+    f->m44 = 0;
+    fn_800180F0(c->mdl);
+    if (d != 0) {
+        fn_80008F54(c->mdl, 0x8D);
+        f->m3c = 0;
+        f->m40 = 0;
+        f->m44 = d;
+        fn_800180F0(c->mdl);
+    }
+    f->m3c = a;
+    f->m40 = b;
+    f->m44 = d;
+    fn_80008F54(c->mdl, v);
 }
+#pragma pop
 
-u32 fn_800BEEB0(Chr* c, u32 m) {
-    return c->flags & m;
-}
+void* fn_800E4060(void*, void*);
+void fn_800BEA14(void*);
 
-struct S56 {
-    u8 pad[0x56];
-    u8 m56;
+struct Spawned {
+    u8 pad[0x30];
+    struct SpawnedSub* s;
 };
 
-void fn_800BEEBC(S56* s) {
-    s->m56 = 0;
-}
-
-struct Small {
-    u8 pad[2];
-    s16 m2;
-    u8 pad4[4];
-    u8 m8;
-    u8 pad9[0x14 - 9];
-    u32 m14;
+struct SpawnedSub {
+    u8 pad[0x18];
+    u32 flags;
+    u8 pad1c[0x9C - 0x1C];
+    void (*cb)(void*);
 };
 
-s16 fn_800BEEC8(Small* s) {
-    return s->m2;
-}
-
-u8 fn_800BEED0(Small* s) {
-    return s->m8;
-}
-
-u32 fn_800BEED8(Small* s, int b) {
-    return s->m14 & (1 << b);
-}
-
-struct S48 {
-    u8 pad[0x48];
-    u8 m48;
+struct ChrSpawn {
+    u8 pad[0x78];
+    struct { u8 pad[0xC]; void* mc; }* m78;
+    u8 pad7c[0x98 - 0x7C];
+    Spawned* m98;
 };
 
-void fn_800BEEEC(S48* s, u8 v) {
-    s->m48 = v;
-}
+void fn_80081A90(void*);
 
-void fn_800BF0B4(Eff* e) {
-    e->m46 |= 1;
-    if (e->m34 != NULL) {
-        fn_800829CC(e, lbl_803825A8);
-        fn_80011CBC(fn_80006EE0, e->m34);
-        if (e->m30 != NULL) {
-            fn_80011CBC(fn_8023F1A8, e->m30);
+void fn_800BEBD4(ChrSpawn* c) {
+    if (c->m78 != NULL) {
+        if (c->m98 != NULL) {
+            fn_80081A90(c->m98);
+            c->m98 = NULL;
         }
-        e->m34 = NULL;
-        e->m30 = NULL;
-        e->m46 = 0;
-    }
-}
-
-void* fn_800BF138(void* parent) {
-    return fn_80081050(lbl_803825A8, parent);
-}
-
-void fn_800C1064(Eff*, int);
-void fn_800C0F44(Eff*, int);
-void fn_800BF444(Eff*, int, int);
-
-void fn_800BF568(Eff* e, int n) {
-    if (e->m38 != NULL) {
-        if (e->m38->m21 & 2) {
-            e->m46 &= ~0x10;
-            fn_800C1064(e, 0);
-            fn_800829CC(e, lbl_803825A8);
-        } else {
-            e->m46 |= 0x10;
-            fn_800C0F44(e, -1);
-            if (n > 1) {
-                fn_800BF444(e, n - 1, -1);
-            }
+        if (c->m78->mc != NULL) {
+            Spawned* s = (Spawned*)fn_800E4060(c->m78->mc, c);
+            c->m98 = s;
+            s->s->cb = fn_800BEA14;
+            fn_800E4904(c->m98, 0, c);
+            c->m98->s->flags |= 0x2004;
+            c->m98->s->flags &= ~0x8000;
         }
     }
-}
-
-void fn_800BF750(Eff* e, Chr* c, const char* name) {
-    int i = fn_80007630(c->mdl, name);
-    e->m3c = c;
-    e->m44 = i;
-}
-
-void fn_800C0988(Eff* e) {
-    e->m6c = 0.0f;
-    e->m46 |= 0x40;
-    if (e->m40 != NULL) {
-        fn_801780B0(e->m40);
-        e->m40 = NULL;
-    }
-}
-
-u8 fn_800C09E0(Eff* e, int i) {
-    if (e->m38 == NULL) {
-        return 0;
-    }
-    return fn_800A6844(e->m38, i);
-}
-
-void* fn_800C0A18(Eff* e) {
-    EffData* d = e->m38;
-    if (d == NULL) {
-        return NULL;
-    }
-    return d->mc;
-}
-
-void* fn_800C0A34(Eff* e) {
-    EffData* d = e->m38;
-    if (d == NULL) {
-        return NULL;
-    }
-    return d->m10;
-}
-
-void* fn_800C0A50(Eff* e) {
-    EffData* d = e->m38;
-    if (d == NULL) {
-        return NULL;
-    }
-    return d->m14;
-}
-
-void* fn_800C0A6C(Eff* e) {
-    EffData* d = e->m38;
-    if (d == NULL) {
-        return NULL;
-    }
-    return d->m18;
-}
-
-static inline u16 EffFlag(Eff* e, u16 m) {
-    return e->m46 & m;
-}
-
-BOOL fn_800C0EE4(Eff* e) {
-    return EffFlag(e, 2) != 0;
-}
-
-void fn_800C0EFC(Eff* e) {
-    if (e->m34 != NULL && (e->m46 & 0x10)) {
-        fn_8001A954(e->m34);
-    }
-}
-
-void fn_800C0F20(Eff* e) {
-    if (e->m34 != NULL && (e->m46 & 0x10)) {
-        fn_8001AA84(e->m34);
-    }
-}
-
-void fn_800C0F44(Eff* e, int t) {
-    if (e->m34 != NULL) {
-        if (t < 0) {
-            t = fn_800A84A4(lbl_80365B64 + 0xC7);
-        }
-        if (e->m38->m21 & 8) {
-            if (e->ma4 != 0 && 255.0f == e->ma0) {
-                return;
-            }
-            e->m9c = e->m34->mb;
-            e->ma0 = 255.0f;
-            if (t == 0) {
-                fn_80008F20(e->m34, e->ma0);
-            }
-        } else {
-            if (e->ma4 != 0 && 1.0f == e->ma0) {
-                return;
-            }
-            e->m9c = e->m54;
-            e->ma0 = 1.0f;
-            if (t == 0) {
-                e->m54 = e->ma0;
-            }
-        }
-        e->ma4 = t;
-        e->ma6 = 0;
-    }
-}
-
-void fn_800C1064(Eff* e, int t) {
-    if (e->m34 != NULL) {
-        if (t < 0) {
-            t = fn_800A84A4(lbl_80365B64 + 0xC7);
-        }
-        if (e->m38->m21 & 8) {
-            if (e->ma4 != 0 && 0.0f == e->ma0) {
-                return;
-            }
-            e->m9c = e->m34->mb;
-            e->ma0 = 0.0f;
-            if (t == 0) {
-                fn_80008F20(e->m34, e->ma0);
-            }
-        } else {
-            if (e->ma4 != 0 && 0.0f == e->ma0) {
-                return;
-            }
-            e->m9c = e->m54;
-            e->ma0 = 0.0f;
-            if (t == 0) {
-                e->m54 = e->ma0;
-            }
-        }
-        e->ma4 = t;
-        e->ma6 = 0;
-    }
-}
-
-void fn_800C1184(Eff* e, int i) {
-    e->m38 = (EffData*)fn_800A7FAC(i);
-}
-
-void fn_800C11B8(Eff* e, u8* c) {
-    if (e->m34 != NULL) {
-        fn_80008F10(e->m34, c[0], c[1], c[2]);
-        fn_80008F20(e->m34, c[3]);
-    }
-}
-
-void fn_800C1218(Eff* e, void* p) {
-    fn_80108618(e->m34, p);
 }
 
 void fn_80079210(void*);
 void fn_800B2710(Chr*);
-void fn_800B29D0(Chr*);
 
 struct Blend {
     u32 mode;
@@ -420,68 +216,69 @@ void fn_800BEE20(ChrB* c) {
     }
 }
 
-void* fn_800E4060(void*, void*);
-void fn_800BEA14(void*);
-
-struct Spawned {
-    u8 pad[0x30];
-    struct SpawnedSub* s;
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80382580[10];
+#else
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+#pragma readonly_strings on
+/* Script of the process that a battle character is. Command words: rJ_800799AC/NOTES.md, "Script format". */
+void* lbl_80382580[10] = {
+    (void*)0x2003, (void*)"E_BUnitActor",
+    (void*)0x641002,                   /* layer 100: the end of the battle ends all its processes (fn_800A99C4) */
+    (void*)0x200F, (void*)fn_800BEE18, /* clears it */
+    (void*)0x2004, (void*)fn_800BEE20, /* when it ends: releases the model */
+    (void*)0x201A, (void*)fn_800BEE1C, /* every frame: nothing, the battle calls fn_800BE3B4 */
+    0,
 };
+#pragma pop
+#endif
 
-struct SpawnedSub {
-    u8 pad[0x18];
-    u32 flags;
-    u8 pad1c[0x9C - 0x1C];
-    void (*cb)(void*);
-};
-
-struct ChrSpawn {
-    u8 pad[0x78];
-    struct { u8 pad[0xC]; void* mc; }* m78;
-    u8 pad7c[0x98 - 0x7C];
-    Spawned* m98;
-};
-
-void fn_80081A90(void*);
-
-void fn_800BEBD4(ChrSpawn* c) {
-    if (c->m78 != NULL) {
-        if (c->m98 != NULL) {
-            fn_80081A90(c->m98);
-            c->m98 = NULL;
-        }
-        if (c->m78->mc != NULL) {
-            Spawned* s = (Spawned*)fn_800E4060(c->m78->mc, c);
-            c->m98 = s;
-            s->s->cb = fn_800BEA14;
-            fn_800E4904(c->m98, 0, c);
-            c->m98->s->flags |= 0x2004;
-            c->m98->s->flags &= ~0x8000;
-        }
-    }
+void* fn_800BEEA0(void* parent) {
+    return fn_80081050(lbl_80382580, parent);
 }
 
-void fn_800BEEF4(Eff* e) {
-    Vec v;
-    *(u32*)&v.x = 0;
-    *(u32*)&v.y = 0;
-    *(u32*)&v.z = 0;
-    e->m34 = NULL;
-    e->m30 = NULL;
-    e->m3c = NULL;
-    e->m38 = NULL;
-    e->m40 = NULL;
-    e->m44 = -1;
-    e->m46 = 0;
-    e->m5c = 0;
-    e->ma4 = 0;
-    e->m54 = 1.0f;
-    e->m48 = v;
+u32 fn_800BEEB0(Chr* c, u32 m) {
+    return c->flags & m;
 }
 
-struct EffD2 {
-    u8 pad[0x21];
-    u8 m21;
+struct S56 {
+    u8 pad[0x56];
+    u8 m56;
 };
+
+void fn_800BEEBC(S56* s) {
+    s->m56 = 0;
+}
+
+struct Small {
+    u8 pad[2];
+    s16 m2;
+    u8 pad4[4];
+    u8 m8;
+    u8 pad9[0x14 - 9];
+    u32 m14;
+};
+
+s16 fn_800BEEC8(Small* s) {
+    return s->m2;
+}
+
+u8 fn_800BEED0(Small* s) {
+    return s->m8;
+}
+
+u32 fn_800BEED8(Small* s, int b) {
+    return s->m14 & (1 << b);
+}
+
+struct S48 {
+    u8 pad[0x48];
+    u8 m48;
+};
+
+void fn_800BEEEC(S48* s, u8 v) {
+    s->m48 = v;
+}
 
 } // extern "C"

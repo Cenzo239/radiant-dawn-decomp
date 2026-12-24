@@ -2,7 +2,7 @@
 
 // Battle character: release the model, sounds and effects.
 extern "C" {
-extern u8 lbl_80382550[];
+extern void* lbl_80382550[9]; /* script of the feet's processes (fn_800AFC3C.cpp) */
 void fn_80006EE0(void*);
 void fn_8023F1A8(void*);
 void fn_80011CBC(void (*)(void*), void*);

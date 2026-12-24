@@ -1,6 +1,6 @@
 #include "game/auto/m2c_prelude.h"
 #if TARGET_PC
-/* Host: stream object layout of MemStream (rD fn_80089AA8.cpp, TARGET_PC): base 0,
+/* Host: stream object layout of MemStream (rJ fn_8008A1B4.cpp, TARGET_PC): base 0,
    cur 8, size 0x10, owned 0x18, vtbl 0x20; arg1 is the data pointer. */
 extern u8 lbl_803810B0[];
 

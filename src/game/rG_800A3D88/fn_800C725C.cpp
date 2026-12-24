@@ -1,16 +1,13 @@
-#include "game/rG_800A3D88/types.h"
-
-// Face fade processes and the shared face resource cache (lbl_803E7200).
+/* The processes that fade a face in (E_FaceFadeIn), fade it out and delete it (E_FaceFadeOutDelete) and change its
+   brightness (E_FaceBriInOut). Each script stands in front of the first function of its process here; the callbacks
+   fn_800C7230 and fn_800C763C are in fn_800C4A58.cpp and fn_800C763C.cpp. Types and variables: face.h. */
+#include "game/rG_800A3D88/face.h"
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the names of the processes are .rodata */
 
 extern "C" {
 
-extern u8 lbl_803828B0[];
-extern u8 lbl_803828D0[];
-extern u8 lbl_803828F8[];
-extern u8 lbl_80382918[];
-extern void* lbl_803E50D0[8];
 extern u32 lbl_804CB700;
 
 f32 fn_8017F68C(int, f32, f32, f32, f32);
@@ -18,19 +15,6 @@ void fn_80083B78(void*);
 void* fn_80081050(void*, void*);
 void* fn_80081194(void*, void*);
 void fn_80081A90(void*);
-void fn_800C3E70(void*, char*);
-void fn_80006A2C(void*);
-void* fn_800C3FD0(void*);
-void fn_800068EC(void*, char*, int);
-void fn_800C3EE0(void*, u16);
-void fn_800C3F64(void*);
-
-struct FaceX {
-    u8 pad[0x40];
-    u8 id;
-    u8 m41;
-    u8 m42;
-};
 
 struct FadeP {
     u8 pad[0x60];
@@ -40,8 +24,21 @@ struct FadeP {
     int from;
 };
 
+void fn_800C7230(FadeP* p);
+void fn_800C725C(FadeP* p);
+/* Process scripts, see fn_800C4A58.cpp for the command words. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void* lbl_803828B0[8] = {
+    (void*)0x2003, (void*)"E_FaceFadeIn",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C7230,
+    (void*)0x201A, (void*)fn_800C725C,
+    0,
+};
+#endif
+
 void fn_800C725C(FadeP* p) {
-    FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
+    Face* f = lbl_803E50D0[p->idx];
     if (f != NULL) {
         f->m42 = fn_8017F68C(0, 0.0f, 255.0f, p->t, p->n);
         if (p->n == p->t) {
@@ -53,7 +50,7 @@ void fn_800C725C(FadeP* p) {
 }
 
 FadeP* fn_800C7324(int idx, int n, void* parent) {
-    FaceX* f = (FaceX*)lbl_803E50D0[idx];
+    Face* f = lbl_803E50D0[idx];
     if (f == NULL) {
         return NULL;
     }
@@ -72,8 +69,22 @@ FadeP* fn_800C7324(int idx, int n, void* parent) {
     return p;
 }
 
+void fn_800C73D0(FadeP* p);
+void fn_800C7400(FadeP* p);
+void fn_800C74F0(FadeP* p);
+#if !TARGET_PC
+void* lbl_803828D0[10] = {
+    (void*)0x2003, (void*)"E_FaceFadeOutDelete",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800C74F0,
+    (void*)0x200F, (void*)fn_800C73D0,
+    (void*)0x201A, (void*)fn_800C7400,
+    0,
+};
+#endif
+
 void fn_800C73D0(FadeP* p) {
-    FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
+    Face* f = lbl_803E50D0[p->idx];
     if (f != NULL) {
         p->t = 0;
         p->from = f->m42;
@@ -81,7 +92,7 @@ void fn_800C73D0(FadeP* p) {
 }
 
 void fn_800C7400(FadeP* p) {
-    FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
+    Face* f = lbl_803E50D0[p->idx];
     if (f != NULL) {
         if (lbl_804CB700 & 1) {
             p->t = p->n;
@@ -95,9 +106,9 @@ void fn_800C7400(FadeP* p) {
     }
 }
 
-static inline void FaceFree(FaceX* f) {
+static inline void FaceFree(Face* f) {
     if (f != NULL) {
-        void** s = &lbl_803E50D0[f->id];
+        Face** s = &lbl_803E50D0[f->m40];
         if (*s != NULL) {
             fn_80081A90(*s);
         }
@@ -106,14 +117,14 @@ static inline void FaceFree(FaceX* f) {
 }
 
 void fn_800C74F0(FadeP* p) {
-    FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
+    Face* f = lbl_803E50D0[p->idx];
     if (f != NULL) {
         FaceFree(f);
     }
 }
 
 FadeP* fn_800C755C(int idx, int n, void* parent) {
-    FaceX* f = (FaceX*)lbl_803E50D0[idx];
+    Face* f = lbl_803E50D0[idx];
     if (f == NULL) {
         return NULL;
     }
@@ -146,9 +157,20 @@ struct DimP {
     int mode;
 };
 
+void fn_800C763C(DimP* p);
+void fn_800C7680(DimP* p);
+#if !TARGET_PC
+void* lbl_803828F8[8] = {
+    (void*)0x2003, (void*)"E_FaceBriInOut",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C763C,
+    (void*)0x201A, (void*)fn_800C7680,
+    0,
+};
+#endif
 
 void fn_800C7680(DimP* p) {
-    FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
+    Face* f = lbl_803E50D0[p->idx];
     int v = (u8)(int)fn_8017F68C(p->mode, p->from, p->to, p->t, p->n);
     if (v > 0xFF) {
         v = 0xFF;
@@ -165,7 +187,7 @@ void fn_800C7680(DimP* p) {
 }
 
 DimP* fn_800C777C(int idx, int to, int n, void* parent) {
-    FaceX* f = (FaceX*)lbl_803E50D0[idx];
+    Face* f = lbl_803E50D0[idx];
     if (f == NULL) {
         return NULL;
     }
@@ -192,34 +214,6 @@ DimP* fn_800C777C(int idx, int to, int n, void* parent) {
     p->n = n;
     p->to = to;
     return p;
-}
-
-/* Face resource cache: up to 8 loaded faces */
-struct FaceCache {
-    void* res[8];
-    void* key[8];
-    s16 del[8];
-    s16 ref[8];
-};
-
-extern FaceCache lbl_803E7200;
-
-
-#pragma push
-#pragma use_lmw_stmw on
-
-#pragma pop
-
-
-void fn_800C7B14() {
-}
-
-void fn_800C7B18(void* name, int f) {
-    fn_800C3EE0(fn_800C3FD0(name), (u16)(f | 0x2000));
-}
-
-void fn_800C7B50(void* name) {
-    fn_800C3F64(fn_800C3FD0(name));
 }
 
 } // extern "C"

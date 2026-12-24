@@ -31,7 +31,7 @@ FE10_PROTO Ph* fn_80081050(void*, p32arg);
 #else
 Ph* fn_80081050(void*, int);
 #endif
-extern u8 lbl_803829D8[];
+extern u8 lbl_803829D8[]; /* E_Pause, fn_800C9718.cpp */
 
 #if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_80382930[], lbl_80382970[], lbl_803829A0[];
@@ -45,11 +45,19 @@ static void* sFade[] = {
 };
 #endif
 
+/* The effect processes: m30 mode, m32 state bits, m48 copy of the frame (the fades only). */
 struct FadeG { u8 pad[0x30]; u8 m30; u8 pad31; u16 m32; u8 pad34[0x14]; void* m48; };
+#if TARGET_PC
 extern FadeG* lbl_804CB6D0;
 extern FadeG* lbl_804CB6D4;
 extern FadeG* lbl_804CB6D8;
 extern FadeG* lbl_804CB6DC;
+#else
+FadeG* lbl_804CB6D0; /* of sForce: a second fade, drawn over everything */
+FadeG* lbl_804CB6D4; /* of sFade: the screen fade */
+FadeG* lbl_804CB6D8; /* of sFlash: a flash of one colour */
+FadeG* lbl_804CB6DC; /* of sWipe: a black bar that moves over the screen */
+#endif
 
 u32 fn_800C7F90() {
     return lbl_804CB6D4->m32 & 1;

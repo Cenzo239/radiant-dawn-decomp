@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 #if TARGET_PC
 FE10_PROTO void * fn_80083B84(void *);
 #else
@@ -9,7 +10,6 @@ FE10_PROTO void * fn_800A2918(void);
 #else
 M2C_UNK fn_800A2918();
 #endif
-extern u8 lbl_80381B80[0x54];
 
 void
 #if TARGET_PC

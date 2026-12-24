@@ -296,6 +296,21 @@ int fn_800994E8(int ms)
     return ms / 16.666666f;
 }
 
+/* Scripts of the procs that the commands start, each defined before the function that uses it (see
+ * fn_80092D04.cpp, also for the strings). Commands used here besides the ones listed there:
+ *   0x2004 called when the proc ends              0x1028 wait n milliseconds
+ *   0x2102 screen fade n, time in milliseconds (fade 0: the whole screen visible at once) */
+#pragma readonly_strings on
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_803818A8[0x38];
+extern u8 lbl_803818E0[0x4C];
+extern u8 lbl_8038192C[0x14];
+extern u8 lbl_80381940[0x20];
+#else
+void fn_800D20A4(void); /* fades out the sound of the movie in 100 ms */
+void fn_800D20B0(void); /* ends the movie */
+#endif
+
 void fn_800D1D14(void* p, int a, int b);
 
 void fn_80099524(u8* p)
@@ -305,7 +320,6 @@ void fn_80099524(u8* p)
 
 
 int fn_800D2150(void);
-extern u8 lbl_803818A8[0x14];
 char* strcpy(char* dst, const char* src);
 
 void fn_80099534(void* proc)
@@ -314,6 +328,21 @@ void fn_80099534(void* proc)
         fn_80083B78(proc);
     }
 }
+
+#if !TARGET_PC
+/* MoviePlay: plays the movie named at 0x30 of the proc. */
+void* lbl_803818A8[14] = {
+    (void*)0x2003, (void*)"E_MoviePlay",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80099524,
+    (void*)0x201A, (void*)fn_80099534,
+    (void*)0x200F, (void*)fn_800D20A4,
+    (void*)0x641028,
+    (void*)0x200F, (void*)fn_800D20B0,
+    (void*)0x1100A,
+    0,
+};
+#endif
 
 int fn_8009957C(char* name)
 {
@@ -334,17 +363,33 @@ void* fn_800D25D4(void* buf, const char* path);
 void fn_800D1EDC(void* p, u8 mode, int a, int b);
 void fn_800D2578(void* p);
 
+#pragma pool_strings on
+#if !TARGET_PC
+/* Not game code, nothing calls it (dead-stripped at link time): the strings that the original file pools before the ones
+ * of this file (fn_80092D04.cpp uses them), so that these have their original offsets here too. */
+#pragma push
+#pragma force_active off
+void fe10_pool_order_80099620(const char** p)
+{
+    p[0] = "E_Talk";
+    p[1] = "BGM_DEAD1";
+    p[2] = "BGM_DEAD2";
+    p[3] = "E_JyokyoMapCapture";
+}
+#pragma pop
+#endif
+
 void fn_80099620(u8* proc)
 {
     u8 buf[0x80];
     u8 mode = fn_80060728(lbl_803CAB38)->b0e;
-    fn_800D1EDC(fn_800D25D4(buf, lbl_80363B74 + 0x2e), mode, 0, 0); /* "Movie/chapter.thp" */
+    fn_800D1EDC(fn_800D25D4(buf, "Movie/chapter.thp"), mode, 0, 0);
     fn_800D2578(*(void**)(proc + 0x54));
 }
 
 
 int fn_800D20EC(void);
-extern u8 lbl_803818E0[0x14];
+#pragma pool_strings off
 
 void fn_8009968C(void* proc)
 {
@@ -356,6 +401,24 @@ void fn_8009968C(void* proc)
 void fn_800996D4(void)
 {
 }
+
+#if !TARGET_PC
+/* ChapterMoviePlay: plays the chapter movie for the chapter at 0x54 of the proc. */
+void* lbl_803818E0[19] = {
+    (void*)0x2003, (void*)"E_ChapterMovie",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800996D4,
+    (void*)0x2102, 0,
+    (void*)0x200F, (void*)fn_80099620,
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_8009968C,
+    (void*)0x200F, (void*)fn_800D20A4,
+    (void*)0x641028,
+    (void*)0x200F, (void*)fn_800D20B0,
+    (void*)0x1100A,
+    0,
+};
+#endif
 
 int fn_800996D8(void* p)
 {
@@ -385,7 +448,13 @@ typedef struct MemStream {
 
 extern u8 lbl_80380928[];  /* MemWriter vtable */
 extern u8 lbl_80380940[];  /* MemStream vtable */
-extern u8* lbl_804CB618;   /* save buffer */
+
+/* Buffer that UnitsPush and AllPush save to, until UnitsPop, AllPop free it. */
+#if TARGET_PC
+extern u8* lbl_804CB618;
+#else
+u8* lbl_804CB618;
+#endif
 
 void* fn_80079958(u32 size, int align);
 void fn_80079978(void* p);
@@ -647,6 +716,7 @@ void fn_80084F0C(char* s);
 void fn_800846BC(void* p);
 extern u8 lbl_803873C8[];
 
+#pragma pool_strings on
 int fn_8009A030(int mode)
 {
     SysFlags* sf = fn_8024BCA0();
@@ -678,7 +748,7 @@ int fn_8009A030(int mode)
     }
     lbl_803CAB38[0x9c] = v;
     fn_800444F4(2);
-    fn_80084F0C(lbl_80363B74 + 0x40); /* "E_BMapPlph" */
+    fn_80084F0C("E_BMapPlph");
     fn_800846BC(lbl_803873C8);
     return 1;
 }
@@ -687,6 +757,7 @@ u8 fn_8009A110(void)
 {
     return lbl_803CAB38[0x9e];
 }
+#pragma pool_strings off
 
 void fn_80061A8C(void* p, s8 a, s8 b);
 void fn_80061AB8(void* p, char* v);
@@ -743,7 +814,6 @@ int fn_8009A2B0(char* s)
 
 
 extern PadObj* lbl_804CB5B8;
-extern u8 lbl_8038192C[0x14];
 
 void fn_8009A310(void* proc)
 {
@@ -751,6 +821,13 @@ void fn_8009A310(void* proc)
         fn_80083B78(proc);
     }
 }
+
+#if !TARGET_PC
+/* WaitPressAnyKey: holds the event until a button is pressed. */
+void* lbl_8038192C[5] = {
+    (void*)0x2003, (void*)"WaitPressAnyKey", (void*)0x201A, (void*)fn_8009A310, 0,
+};
+#endif
 
 int fn_8009A35C(void)
 {
@@ -848,7 +925,6 @@ void fn_801D0BAC(void* ctx, void* stack, int n);
 #endif
 void fn_801D0C48(void* ctx, void* v);
 void fn_801D0C88(void* ctx, void* v);
-extern u8 lbl_80381940[0x14];
 
 void fn_8009A5AC(ScriptProc* proc)
 {
@@ -857,6 +933,13 @@ void fn_8009A5AC(ScriptProc* proc)
         proc->stack = NULL;
     }
 }
+
+#if !TARGET_PC
+/* CreateVMCThread..CreateVMCThread4: runs a function of the event script beside the event (ScriptProc). */
+void* lbl_80381940[7] = {
+    (void*)0x2003, (void*)"E_VMCThread", (void*)0x2004, (void*)fn_8009A5AC, (void*)0x201A, (void*)fn_8009A55C, 0,
+};
+#endif
 
 ScriptProc* fn_8009A5F0(void* entry)
 {

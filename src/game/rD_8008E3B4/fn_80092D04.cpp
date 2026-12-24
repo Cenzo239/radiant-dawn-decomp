@@ -192,15 +192,37 @@ int fn_80093254(const char* name)
 }
 
 
-/* String pool: "E_Talk", "BGM_DEAD1", "BGM_DEAD2", ... (see NOTES.md) */
-extern char lbl_80363B74[];
+/* The strings of this file are read-only. The original file (0x80092D04-0x8009C454, all files of the unit) pools the ones
+ * of its functions in one object, lbl_80363B74, in order of first use; the names of the scripts are objects of their own
+ * in front of it. So pooling is on only around the functions that use a string. */
+#pragma readonly_strings on
+
 extern u32 lbl_804CB878[2];
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB810;
+extern u8 lbl_803E5064[0x24];
+
+/* Scripts of the procs that the commands start, each defined before the function that uses it. Format:
+ * rJ_800799AC/NOTES.md, "Script format". Commands used in this file:
+ *   0x2003 name of the proc           0x100A wait n frames (n in the high half; 0: until the next frame)
+ *   0x200F call                       0x1104 wait until no fade runs (fn_800C7F90)
+ *   0x201A call every frame           0x1108 the same for the second fade (fn_800C9020)
+ *   0x1001 label n                    0x1008 end another proc with this script
+ *   0      end */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_80381678[0x14];
 extern u8 lbl_8038168C[0x14];
 extern u8 lbl_803816A0[0x14];
-extern u8 lbl_803E5064[0x24];
+extern u8 lbl_803816B4[0x3C];
+extern u8 lbl_803816F0[0x3C];
+extern u8 lbl_8038172C[0x3C];
+extern u8 lbl_80381768[0x14];
+extern u8 lbl_8038177C[0x14];
+extern u8 lbl_80381790[0x14];
+extern u8 lbl_803817A4[0x14];
+extern u8 lbl_803817B8[0x14];
+extern u8 lbl_80381890[0x18];
+#endif
 
 #if TARGET_PC
 FE10_PROTO p32ret fn_80085708(const char* name);
@@ -242,9 +264,10 @@ static inline u8* GetUnit(u8 id)
     return NULL;
 }
 
+#pragma pool_strings on
 int fn_80093328(void* ctx)
 {
-    if (fn_80085708(lbl_80363B74) != 0) { /* "E_Talk" */
+    if (fn_80085708("E_Talk") != 0) {
         fn_8014C598(ctx);
         return 1;
     }
@@ -254,7 +277,7 @@ int fn_80093328(void* ctx)
 
 int fn_80093388(void* ctx)
 {
-    if (fn_80085708(lbl_80363B74) != 0) {
+    if (fn_80085708("E_Talk") != 0) {
         fn_8014C2AC(ctx);
         return 1;
     }
@@ -267,6 +290,14 @@ int fn_800933E8(void* ctx)
     fn_8014C59C(ctx);
     return 1;
 }
+#pragma pool_strings off
+
+#if !TARGET_PC
+/* Parent of the talk that TalkLeave detaches from the event: it lives as long as its child, the talk. */
+void* lbl_80381678[5] = {
+    (void*)0x2003, (void*)"E_TalkBind", (void*)0x1008, (void*)0x100A, 0,
+};
+#endif
 
 int fn_8009340C(void* ctx)
 {
@@ -274,9 +305,10 @@ int fn_8009340C(void* ctx)
     return 1;
 }
 
+#pragma pool_strings on
 BOOL fn_80093458(void)
 {
-    if (fn_80085708(lbl_80363B74) == 0) {
+    if (fn_80085708("E_Talk") == 0) {
         return 0;
     }
     return !(lbl_804CB878[0] & 0x10);
@@ -287,6 +319,7 @@ int fn_800934A0(void* ctx, const char* str)
     fn_800D0AE4(ctx, str);
     return 1;
 }
+#pragma pool_strings off
 
 int fn_800934C4(void* ctx, void* p)
 {
@@ -334,6 +367,13 @@ static inline void setFlag1C(u8* p)
     p[0x1c] = 1;
 }
 
+#if !TARGET_PC
+/* FocusWait: holds the event while the camera moves. */
+void* lbl_8038168C[5] = {
+    (void*)0x2003, (void*)"E_FocusWait", (void*)0x201A, (void*)fn_80093630, 0,
+};
+#endif
+
 int fn_8009368C(void)
 {
     if (lbl_804CB700 & 0x8001) {
@@ -358,6 +398,13 @@ void fn_80093708(void* proc)
         fn_80083B78(proc);
     }
 }
+
+#if !TARGET_PC
+/* FocusHardWait: the same with a smaller tolerance (fn_8012FD80(1)). */
+void* lbl_803816A0[5] = {
+    (void*)0x2003, (void*)"E_FocusHardWait", (void*)0x201A, (void*)fn_80093708, 0,
+};
+#endif
 
 int fn_80093764(void)
 {
@@ -441,6 +488,7 @@ void fn_80126D9C(void* unit, s16 v);
 void fn_80128E14(void* unit, int v);
 void fn_801283F8(void* unit);
 
+#pragma pool_strings on
 int fn_800938C4(void)
 {
     void* ctx;
@@ -449,7 +497,7 @@ int fn_800938C4(void)
     }
     ctx = fn_80119010(*(void**)(lbl_803CA870[0] + 0xec));
     if (fn_80076F54(ctx) != 0) {
-        if (fn_80085708(lbl_80363B74) != 0) {
+        if (fn_80085708("E_Talk") != 0) {
             fn_8014C2AC(ctx);
         } else {
             fn_8014BED4(ctx, fn_8009E898());
@@ -471,7 +519,7 @@ int fn_8009394C(void)
     if (fn_80076F54(ctx) == 0) {
         return 0;
     }
-    if (fn_80085708(lbl_80363B74) != 0) {
+    if (fn_80085708("E_Talk") != 0) {
         fn_8014C2AC(ctx);
     } else {
         fn_8014BED4(ctx, fn_8009E898());
@@ -485,9 +533,9 @@ int fn_8009394C(void)
             snd->v0C();
         }
         if (fn_8011B77C(unit + 0x12c, lbl_804CA4D8) != 0) {
-            fn_80251838(1, lbl_80363B74 + 0x7, 0.0f); /* "BGM_DEAD1" */
+            fn_80251838(1, "BGM_DEAD1", 0.0f);
         } else {
-            fn_80251838(1, lbl_80363B74 + 0x11, 0.0f); /* "BGM_DEAD2" */
+            fn_80251838(1, "BGM_DEAD2", 0.0f);
         }
         fn_80068A4C();
     }
@@ -505,6 +553,7 @@ int fn_80093AB0(int id)
     fn_800D7EBC();
     return 1;
 }
+#pragma pool_strings off
 
 #pragma use_lmw_stmw on
 int fn_80093B20(void)
@@ -656,9 +705,6 @@ void fn_8009401C(ProcFlags* p)
 }
 
 
-extern u8 lbl_803816B4[0x14];
-extern u8 lbl_803816F0[0x14];
-extern u8 lbl_8038172C[0x14];
 void* fn_8010B228(void* x);
 void* fn_8010B23C(void* x);
 
@@ -669,6 +715,24 @@ typedef struct UnitProc {
     u8 pad5c[4];
     int v60;      /* 0x60 */
 } UnitProc;
+
+#if !TARGET_PC
+/* _gi: a unit gets an item. If the screen is faded out, it is opened (fn_80093E38) for the window of the item
+ * (fn_8009401C) and closed again afterwards (fn_80093F68). */
+void* lbl_803816B4[15] = {
+    (void*)0x2003, (void*)"E_GetItemShowing",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x1104,
+    (void*)0x1108,
+    (void*)0x200F, (void*)fn_80093E38,
+    (void*)0x200F, (void*)fn_8009401C,
+    (void*)0x200F, (void*)fn_80093F68,
+    (void*)0x1104,
+    (void*)0x1108,
+    0,
+};
+#endif
 
 int fn_8009408C(int id, void* x)
 {
@@ -687,6 +751,25 @@ int fn_8009408C(int id, void* x)
     proc->data = d;
     return 1;
 }
+
+#if !TARGET_PC
+void fn_80094130(UnitProc* proc);
+
+/* _gs: the same for a skill (fn_80094130). */
+void* lbl_803816F0[15] = {
+    (void*)0x2003, (void*)"E_GetSkillShowing",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x1104,
+    (void*)0x1108,
+    (void*)0x200F, (void*)fn_80093E38,
+    (void*)0x200F, (void*)fn_80094130,
+    (void*)0x200F, (void*)fn_80093F68,
+    (void*)0x1104,
+    (void*)0x1108,
+    0,
+};
+#endif
 
 int fn_8009419C(int id, void* x)
 {
@@ -715,6 +798,23 @@ void fn_80094240(UnitProc* proc)
     fn_800615DC(&lbl_803CAB38, proc->v60 + fn_800626E0(&lbl_803CAB38));
     fn_80031984(proc->v60, proc, proc->unit);
 }
+
+#if !TARGET_PC
+/* MindGetMoney: the same for money (fn_80094240, which also adds it). */
+void* lbl_8038172C[15] = {
+    (void*)0x2003, (void*)"E_GetMoneyShowing",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x1104,
+    (void*)0x1108,
+    (void*)0x200F, (void*)fn_80093E38,
+    (void*)0x200F, (void*)fn_80094240,
+    (void*)0x200F, (void*)fn_80093F68,
+    (void*)0x1104,
+    (void*)0x1108,
+    0,
+};
+#endif
 
 int fn_800942A0(int v)
 {
@@ -956,7 +1056,12 @@ void fn_80094898(MoveProc* proc)
 }
 
 
-extern u8 lbl_80381768[0x14];
+#if !TARGET_PC
+/* RectMove, RectMoveOffset: moves and scales a rectangle to its target (MoveProc). */
+void* lbl_80381768[5] = {
+    (void*)0x2003, (void*)"E_RectMove", (void*)0x201A, (void*)fn_80094898, 0,
+};
+#endif
 
 int fn_80094A68(void* p, int x, int y, int dur, int v68, f32 scale)
 {
@@ -1073,7 +1178,12 @@ int fn_80094EA0(void* p)
     return fn_800D395C(q);
 }
 
+/* Name of the map that the GMap commands work on (GMapSetCurrentGID). */
+#if TARGET_PC
 extern char lbl_803E5028[0x18];
+#else
+char lbl_803E5028[0x18];
+#endif
 char* strcpy(char* dst, const char* src);
 void fn_8018454C(void* p, void* parent);
 void* fn_80184648(void* p);
@@ -1374,7 +1484,12 @@ void fn_80096190(UnitProc* proc)
     fn_80083B78(proc);
 }
 
-extern u8 lbl_8038177C[0x14];
+#if !TARGET_PC
+/* GMapCurveDrawWait: holds the event while a curve of the map is being drawn. */
+void* lbl_8038177C[5] = {
+    (void*)0x2003, (void*)"E_GMapCurveDrawWait", (void*)0x201A, (void*)fn_80096190, 0,
+};
+#endif
 
 int fn_80096218(void)
 {
@@ -1688,7 +1803,12 @@ void fn_80096E5C(FaceProc* proc)
     }
 }
 
-extern u8 lbl_80381790[0x14];
+#if !TARGET_PC
+/* FaceMove: moves a face to its target (FaceProc). */
+void* lbl_80381790[5] = {
+    (void*)0x2003, (void*)"E_FACEMOVE", (void*)0x201A, (void*)fn_80096E5C, 0,
+};
+#endif
 
 int fn_80096F70(int id, int x, int y, int ms, int mode)
 {
@@ -1859,7 +1979,6 @@ void fn_800C8C3C(int ms);
 void fn_800C8C90(int ms);
 void fn_800C8CE4(void);
 int fn_800C8CF4(void);
-extern u8 lbl_803817A4[0x14];
 
 void fn_80097444(void* proc)
 {
@@ -1867,6 +1986,13 @@ void fn_80097444(void* proc)
         fn_80083B78(proc);
     }
 }
+
+#if !TARGET_PC
+/* FlashWait: holds the event until the flash is over. */
+void* lbl_803817A4[5] = {
+    (void*)0x2003, (void*)"E_FlashWait", (void*)0x201A, (void*)fn_80097444, 0,
+};
+#endif
 
 int fn_80097480(void)
 {
@@ -1915,14 +2041,10 @@ void fn_80097560(void* proc)
 }
 
 
-/* Class of the proc that waits for the end of a wipe. The original TU defines it here, before
- * the jump table of fn_80097694 (its .data is 8-aligned, the jump table alone is at 4 mod 8). */
-#if TARGET_PC /* the port takes the data objects from the dtk split */
-extern u8 lbl_803817B8[0x14];
-#else
-extern char lbl_80363B14[]; /* "E_WipeWait" */
+#if !TARGET_PC
+/* WipeWait: holds the event until the wipe is over. */
 void* lbl_803817B8[5] = {
-    (void*)0x2003, (void*)lbl_80363B14, (void*)0x201A, (void*)fn_80097560, 0,
+    (void*)0x2003, (void*)"E_WipeWait", (void*)0x201A, (void*)fn_80097560, 0,
 };
 #endif
 
@@ -2316,20 +2438,28 @@ int fn_800980A0(int x, int y, int n)
     return 1;
 }
 
+#pragma pool_strings on
 void fn_800980E4(void* proc)
 {
-    if (fn_80085708(lbl_80363B74 + 0x1b) == 0) { /* "E_JyokyoMapCapture" */
+    if (fn_80085708("E_JyokyoMapCapture") == 0) {
         fn_80083B78(proc);
     }
 }
 
-extern u8 lbl_80381890[0x14];
 void fn_801A7BB0(void);
 void fn_801A7BE0(void* parent);
 void fn_801A7C88(void);
 void fn_801A7CCC(void);
 void fn_801A7C48(void);
 void fn_801A7D10(void);
+#pragma pool_strings off
+
+#if !TARGET_PC
+/* JyokyoMapCapture: holds the event until the capture of the situation map is over. */
+void* lbl_80381890[5] = {
+    (void*)0x2003, (void*)"E_JyokyoMapCaptureWait", (void*)0x201A, (void*)fn_800980E4, 0,
+};
+#endif
 
 int fn_8009812C(void)
 {

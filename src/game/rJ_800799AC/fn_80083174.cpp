@@ -1,17 +1,9 @@
 /* Process system: queries, the per-frame runner and the script interpreter.
  * Functions that inline Proc_End are in fn_80081A90.cpp. */
-#include "game/rJ_800799AC/proc.h"
+#include "game/rJ_800799AC/proc_bss.h"
 
 extern "C" {
 
-extern u8 lbl_803E4E88[0x20];
-extern Proc* lbl_803E4E60[10];
-extern Proc* lbl_803E4A58[];
-extern Proc** lbl_804CB5C8;
-extern Proc lbl_803D9A58[0x100];
-extern void* lbl_803E4EA8[8];
-extern const f32 lbl_804CD140;
-extern const f64 lbl_804CD148;
 void fn_80085F0C(Proc* p);
 Proc* fn_80081050(void* script, Proc* parent);
 
@@ -37,9 +29,9 @@ void fn_8008319C(Proc* p) {
 /* Proc_CountFree */
 int fn_800839DC(void) {
     int n;
-    ((ProcLock*)lbl_803E4E88)->lock();
+    sProcLock.lock();
     n = lbl_804CB5C8 - lbl_803E4A58;
-    ((ProcLock*)lbl_803E4E88)->unlock();
+    sProcLock.unlock();
     return n;
 }
 
@@ -97,7 +89,7 @@ void fn_80083B78(Proc* p) {
 /* Proc_Find */
 Proc* fn_80083B84(void* script) {
     Proc* result = 0;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     Proc* p;
     int i;
     lock->lock();
@@ -115,7 +107,7 @@ Proc* fn_80083B84(void* script) {
 /* Proc_Count */
 int fn_80083CB4(void* script) {
     int n = 0;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     Proc* p;
     int i;
     lock->lock();

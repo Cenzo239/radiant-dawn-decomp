@@ -3,7 +3,6 @@
 
 extern "C" {
 
-extern Proc lbl_803D9A58[0x100];
 Proc* fn_800831C4(void);
 
 #pragma use_lmw_stmw on
@@ -19,7 +18,7 @@ void fn_80081A90(Proc* p) {
 /* Proc_Alloc: pop the free stack, or kill a killable process when it is empty */
 Proc* fn_800831C4(void) {
     Proc* p;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     lock->lock();
     p = *lbl_804CB5C8;
     if (p != 0) {

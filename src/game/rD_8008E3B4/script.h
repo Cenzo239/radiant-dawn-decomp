@@ -16,7 +16,6 @@ extern u8* lbl_804CB810;     /* unit array */
 extern u8* lbl_804CB814;     /* army list heads */
 extern u8 lbl_803E5064[0x24];
 extern u8 lbl_803EC898[];    /* map */
-extern char lbl_80363B74[];  /* string pool */
 
 void* fn_8009E898(void);
 void* fn_80081050(void* cls, void* parent);

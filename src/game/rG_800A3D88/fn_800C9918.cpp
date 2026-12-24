@@ -1,84 +1,103 @@
-/* fn_800C9918: exact since the round 21 regs review (was regs, 5 words). Helpers from fn_800B5D14.cpp (exported bodies removed), body from wip/fn_800B5D14.cpp.
-   symcheck: (c) fixed. fn_8031292C is PSMTXScale(m, x, y, z); the draft passed no z (f3 held the int-to-float bias 2^52+2^31),
-   the original passes 1.0f. Only rows 0-1 are loaded afterwards (fn_80307F10(m, 0x21, 1)), so nothing was visible. */
-#include "game/rG_800A3D88/chr.h"
+/* The icon sheets of the texts: the methods of TextIcons (textfont.h). loadTexture, fn_800C986C, is still in
+ * fn_800B5D14.cpp. At the end, the preload of the system font. */
+#include "game/rG_800A3D88/textfont.h"
+
 extern "C" {
-struct FG { s16 x, y, fl; };
-extern FG lbl_803E50F0[];
-extern const f64 lbl_804CD550;
-struct F43 { u8 p[0x38]; f32 m38, m3c; u8 p40[3]; s8 m43; u8 p44[4]; u32 m48; };
-int fn_8007E9BC(int);
 
-f32 fn_800081B4(Mdl*);
-int fn_800B5AB8(Chr*);
-static inline f32 Frame(Chr* c) { if (c->mdl == NULL) return 0.0f; return fn_800081B4(c->mdl); }
-int fn_800B5D14(Chr* c);
+struct TexSize { u16 h, w; };
+struct TexInfo { TexSize* size; void* palette; };
+TexInfo* fn_80006A0C(void* file, int texture); /* TPLGet */
 
-struct WB { u8 p[0x18]; struct { u8 p[0x40]; f32 x, y; }* m18; u8 p1c[0x14]; f32 m30, m34, m38; int m38i; };
-struct WC { u8 p[0x18]; struct { u8 p[0x40]; f32 x, y; }* m18; u8 p1c[0x14]; f32 m30, m34; int m38; f32 m3c, m40, m44; };
-f64 fn_80295CF0(f64);
-int fn_8017F990(int, int);
-f64 fn_80295940(f64);
-extern const f32 lbl_804CD270, lbl_804CD280;
-struct T18 { u8 p[0x40]; f32 x, y; };
+/* The GX state behind a cache of its last values */
+void fn_80021CB4(int stage, int coord, int map, int color);                      /* GXSetTevOrder */
+void fn_80021D18(int stage, int op, int bias, int scale, int clamp, int out);    /* GXSetTevColorOp */
+void fn_80021D9C(int stage, int op, int bias, int scale, int clamp, int out);    /* GXSetTevAlphaOp */
+void fn_80021E20(int stage, int a, int b, int c, int d);                         /* GXSetTevColorIn */
+void fn_80021E8C(int stage, int a, int b, int c, int d);                         /* GXSetTevAlphaIn */
+void fn_80021EF8(int stage, int mode);                                           /* GXSetTevOp */
+void fn_80021F7C(int coord, int func, int src, int mtx);                         /* GXSetTexCoordGen */
+void fn_8031292C(void* m, f32 x, f32 y, f32 z);                                  /* PSMTXScale */
+void fn_80307F10(void* m, int id, int type);                                     /* GXLoadTexMtxImm */
+void fn_80304314(int prim, int fmt, int n);                                      /* GXBegin */
+f64 fn_80295AA4(f64, f64);                                                       /* pow */
+int fn_80077C08(void*);
 
-struct Ef { u8 p[0x38]; void* m38; int m3c; u8 p40[4]; s16 m44; u16 m46; f32 m48, m4c, m50; };
-extern u8 lbl_803825A8[];
-extern char lbl_80365B64[];
-extern const f32 lbl_804CD470;
-void fn_800829CC(Ef*, void*);
-f32 fn_800A84A4(const char*);
-Ef* fn_80081050(void*, Ef*);
-void fn_800BF148(Ef*);
-void fn_800C0F44(Ef*, int);
-#pragma use_lmw_stmw on
-
-void fn_800BF444(Ef* e, int n, int k);
-
-void fn_800BF608(Ef* e, int n, int k);
-
-#pragma use_lmw_stmw off
-extern FG lbl_dummy;
-struct FadeG { u8 pad[0x32]; u16 m32; u8 m34, m35, m36, m37; s16 m38, m3a, m3c, m3e; };
-extern FadeG* lbl_804CB6D8;
-extern const f32 lbl_804CD5C8;
-void fn_800C86D4(u8 r, u8 g, u8 b, int t0, int t1);
-
-class VO {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void* v9();
-    virtual void* v10();
-    virtual int v11();
-    virtual int v12();
-    void* m4;
-};
-#if TARGET_PC
-FE10_PROTO void fn_80006B84(void*, void*, void*, ptr32<const void>, ptr32<const void>);
-#else
-void fn_80006B84(void*, void*, void*, void*, void*);
-#endif
-void fn_80305DB4(void*, int, int);
-void fn_80022254(void*, int);
-#if TARGET_PC
-FE10_PROTO void fn_80306054(void*, ptr32<const void>);
-#else
-void fn_80306054(void*, void*);
-#endif
-void fn_8031292C(void*, f32, f32, f32);
-void fn_80307F10(void*, int, int);
-void fn_800C986C(VO* o);
-
-
+/* The icon's texture (map 1, matrix 0x21) times the vertex colour */
+void fn_800C9770(TextIcons* t) {
+    fn_80021F7C(0, 1, 4, 0x21);
+    fn_80021EF8(0, 0);
+    fn_80021CB4(0, 0, 1, 4);
 }
 
-/* ---- from rG_800A3D88/wip/fn_800B5D14.cpp ---- */
-extern "C" {
+/* Back to the glyphs: their texture (map 0, matrix 0x1E) gives only the alpha */
+void fn_800C97C0(TextIcons* t) {
+    fn_80021F7C(0, 1, 4, 0x1E);
+    fn_80021E20(0, 0xF, 0xF, 0xF, 0xA);
+    fn_80021D18(0, 0, 0, 0, 1, 0);
+    fn_80021E8C(0, 7, 4, 5, 7);
+    fn_80021D9C(0, 0, 0, 0, 1, 0);
+    fn_80021CB4(0, 0, 0, 4);
+}
 
-void fn_800C9918(VO* o) {
-    u8 m[0x30];
-    f32 y = 1.0f / (f32)o->v12();
-    fn_8031292C(m, 1.0f / (f32)o->v11(), y, 1.0f);
+/* Texture coordinates are in pixels */
+void fn_800C9918(TextIcons* t) {
+    f32 m[3][4];
+    f32 y = 1.0f / (f32)t->texH();
+    fn_8031292C(m, 1.0f / (f32)t->texW(), y, 1.0f);
     fn_80307F10(m, 0x21, 1);
 }
+
+static inline f32 Round(f32 v) {
+    f32 d = fn_80295AA4(10.0, 0.0);
+    return (f32)(int)(d * (v + 0.5f / d)) / d;
+}
+static inline void Pos3(f32 x, f32 y, f32 z) { *(volatile f32*)0xCC008000 = x; *(volatile f32*)0xCC008000 = y; *(volatile f32*)0xCC008000 = z; }
+static inline void Col4(u8 r, u8 g, u8 b, u8 a) { *(volatile u8*)0xCC008000 = r; *(volatile u8*)0xCC008000 = g; *(volatile u8*)0xCC008000 = b; *(volatile u8*)0xCC008000 = a; }
+static inline void Tex2(f32 u, f32 v) { *(volatile f32*)0xCC008000 = u; *(volatile f32*)0xCC008000 = v; }
+
+/* One cell as a quad with its left top corner at (x, y) */
+void fn_800C99DC(TextIcons* t, int cell, const TextRgba* c, f32 x, f32 y, f32 z) {
+    if (cell >= 0) {
+        x = Round(x);
+        y = Round(y);
+        f32 u = (cell % t->columns()) * t->cellW();
+        f32 v = (cell / t->columns()) * t->cellH();
+        f32 tw = t->cellW();
+        f32 th = t->cellH();
+        f32 w = t->drawW();
+        f32 h = t->drawH();
+        fn_80304314(0x80, 0, 4);
+        Pos3(x, y, z);
+        Col4(c->r, c->g, c->b, c->a);
+        Tex2(u, v);
+        Pos3(x + w, y, z);
+        Col4(c->r, c->g, c->b, c->a);
+        Tex2(u + tw, v);
+        Pos3(x + w, y + h, z);
+        Col4(c->r, c->g, c->b, c->a);
+        Tex2(u + tw, v + th);
+        Pos3(x, y + h, z);
+        Col4(c->r, c->g, c->b, c->a);
+        Tex2(u, v + th);
+    }
+}
+
+int fn_800C9D58(TextIcons* t) { return 0; }
+int fn_800C9D60(TextIcons* t) { return 0; }
+int fn_800C9D68(TextIcons* t) { return fn_80006A0C(t->file.p, t->texture())->size->w; }
+int fn_800C9DB4(TextIcons* t) { return fn_80006A0C(t->file.p, t->texture())->size->h; }
+int fn_800C9E00(TextIcons* t) {
+    int w = t->cellW();
+    return t->texW() / w;
+}
+int fn_800C9E5C(TextIcons* t) {
+    int h = t->cellH();
+    return t->texH() / h;
+}
+
+/* Starts the read of the system font */
+void fn_800C9EB8() {
+    fn_80077C08(0);
+}
+
 }

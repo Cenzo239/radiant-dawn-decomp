@@ -1,4 +1,6 @@
 #include "game/rG_800A3D88/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the unit is .rodata (0x80365D94) */
 // Title slide 2: score panels drawn with the Prim2D helpers.
 extern "C" {
 struct Col { u8 r, g, b, a; };
@@ -13,11 +15,6 @@ struct Title2 {
     u8 pad4e[2];
     void* m50;
 };
-extern char lbl_80365D94[];
-extern int lbl_804CA468;
-extern int lbl_804CA46C;
-extern int lbl_804CA470;
-extern int lbl_804CA474;
 void fn_8007E154();
 void fn_8007E164();
 #if TARGET_PC
@@ -39,6 +36,7 @@ void fn_80080578(int);
 int fn_800CB0FC(int, f32);
 void fn_80176B54(int, int, int, const Col*, int, int, int, int, int, int);
 void fn_80176EA8(int, int, int, const char*);
+// The compiler makes one .sdata object per literal bound to these references (0x804CA468, 0x804CA46C: 0 each).
 static inline const int& Max(const int& a, const int& b) { return a < b ? b : a; }
 static inline void Cp(Col* d, Col s) { *d = s; }
 static const Col K0 = {0x3C, 0x34, 0x29, 0xFF};
@@ -54,7 +52,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         fn_80176B54(0x12, 5, 2, &c, 0, 0, 0xB, 0x10, k, m46);
         d1 = m3e - m44;
-        fn_80176B54(0x12, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA468, d1));
+        fn_80176B54(0x12, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d1));
         fn_80176B54(0x12, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4a);
     } else {
         fn_8007E154();
@@ -63,17 +61,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         fn_800800D4(5);
         *(u32*)&x1 = *(u32*)&c;
         fn_80080508(&x1);
-        fn_80176EA8(0x12, 0xD - w, 2, lbl_80365D94);
+        fn_80176EA8(0x12, 0xD - w, 2, "--");
         fn_80080308();
         fn_800800D4(5);
         *(u32*)&x2 = *(u32*)&c;
         fn_80080508(&x2);
-        fn_80176EA8(0x12, 0x20 - w, 2, lbl_80365D94);
+        fn_80176EA8(0x12, 0x20 - w, 2, "--");
         fn_80080308();
         fn_800800D4(5);
         *(u32*)&x3 = *(u32*)&c;
         fn_80080508(&x3);
-        fn_80176EA8(0x12, 0x33 - w, 2, lbl_80365D94);
+        fn_80176EA8(0x12, 0x33 - w, 2, "--");
         fn_80080308();
     }
     if (t->m3d > 0) {
@@ -83,7 +81,7 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         int k = 10;
         fn_80176B54(0x4C, 5, 2, &c, 0, 0, 0xB, 0x10, k, m48);
         d2 = m40 - m42;
-        fn_80176B54(0x4C, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(lbl_804CA46C, d2));
+        fn_80176B54(0x4C, 0x18, 2, &c, 0, 0, 0xB, 0x10, k, Max(0, d2));
         fn_80176B54(0x4C, 0x2B, 2, &c, 0, 0, 0xB, 0x10, 10, m4c);
     } else {
         fn_8007E154();
@@ -92,17 +90,17 @@ static inline void Pan(Title2* t, Col c, int m3e, int m42, int m40, int m44, int
         fn_800800D4(5);
         *(u32*)&x4 = *(u32*)&c;
         fn_80080508(&x4);
-        fn_80176EA8(0x4C, 0xD - w, 2, lbl_80365D94);
+        fn_80176EA8(0x4C, 0xD - w, 2, "--");
         fn_80080308();
         fn_800800D4(5);
         *(u32*)&x5 = *(u32*)&c;
         fn_80080508(&x5);
-        fn_80176EA8(0x4C, 0x20 - w, 2, lbl_80365D94);
+        fn_80176EA8(0x4C, 0x20 - w, 2, "--");
         fn_80080308();
         fn_800800D4(5);
         *(u32*)&x6 = *(u32*)&c;
         fn_80080508(&x6);
-        fn_80176EA8(0x4C, 0x33 - w, 2, lbl_80365D94);
+        fn_80176EA8(0x4C, 0x33 - w, 2, "--");
         fn_80080308();
     }
 }

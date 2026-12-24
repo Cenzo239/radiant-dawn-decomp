@@ -4,15 +4,9 @@
 
 extern "C" {
 
-extern const char* lbl_80382650[][2];
-extern u8 lbl_80382688[];
-extern u8 lbl_803826D8[];
-extern u8 lbl_80382728[];
-extern u8 lbl_80382778[];
-extern u8 lbl_80382790[];
-extern const f32 lbl_804CD4B8;
-extern void* lbl_804CB6B4;
-extern void* lbl_804CB6B8;
+extern const char* lbl_80382650[7][2];
+extern void* lbl_80382778[6]; /* the tween scripts, fn_800C1220.cpp */
+extern void* lbl_80382790[6];
 
 struct Save1 { u8 pad[0x1BC8]; u8 lang; };
 Save1* fn_8024BC94();
@@ -135,7 +129,6 @@ struct Title3 {
 
 
 
-struct Fl { u8 pad[0x1F]; u8 m1f; };
 
 
 

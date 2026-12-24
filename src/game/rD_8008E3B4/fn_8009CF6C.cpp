@@ -1,5 +1,10 @@
-/* Script system startup, global flags, event caller: 0x8009CF6C..0x8009E7CC. */
+/* Script system startup, global flags and the item of a location event: fn_8009CF6C, fn_8009D958 and fn_8009DA7C of the
+   original file 0x8009CF5C-0x8009DF28. */
 #include "game/rD_8008E3B4/types.h"
+
+/* The strings of the original file are one read-only object (lbl_80364A70, 0x98 bytes), in order of first use */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 extern "C" {
 
@@ -15,29 +20,31 @@ extern FlagTable lbl_803CAB38;
 u32 fn_80076D18(const char* s);        /* string hash */
 int fn_80291188(const char* a, const char* b); /* strcmp */
 
-extern u32 lbl_804CB700;
-extern char lbl_80364A70[];
-extern char lbl_80364B30[];
-extern u8 lbl_80381B58[];
-extern u8 lbl_80381B80[];
-extern u8 lbl_80379FA8[];
-extern u8 lbl_80379F58[];
-extern u8 lbl_8037DB60[];
-extern u8 lbl_803C8DA0[];
-extern u8 lbl_803CA870[];
-extern u32 lbl_804CB620;
-extern u32 lbl_804CB624;
+/* A script VM (fn_801D0EC0 runs it); fn_801D0B20 gives it a stack */
+typedef struct ScriptVm {
+    int* stack;       /* 0x00 */
+    int stackWords;   /* 0x04 */
+    u8* func;         /* 0x08 header of the function that runs */
+    u8* pc;           /* 0x0C */
+    int globalsTop;   /* 0x10 */
+    int* locals;      /* 0x14 */
+    int* sp;          /* 0x18 */
+    s8 halt;          /* 0x1C a command that waits sets it: the script goes on in the next frame */
+    s8 argc;          /* 0x1D arguments pushed for the next call */
+    u8 inCommand;     /* 0x1E */
+    u8 replaced;      /* 0x1F another VM took its place as the running one */
+    void* proc;       /* 0x20 the process the script runs in (E_Event) */
+} ScriptVm;
 
-/* Three 0x24-byte script contexts (scriptCtx0..2): .bss of this file's original TU, defined here so
-   that fn_8009CF6C reaches them through one base register. Other files use them by name. */
+/* The .bss of the original file: its three VMs. Other files use them by name. */
 #if TARGET_PC /* the port takes the data objects from the dtk split */
-extern u8 lbl_803E5040[0x24];
-extern u8 lbl_803E5064[0x24];
-extern u8 lbl_803E5088[0x24];
+extern ScriptVm lbl_803E5040;
+extern ScriptVm lbl_803E5064;
+extern ScriptVm lbl_803E5088;
 #else
-u8 lbl_803E5040[0x24];
-u8 lbl_803E5064[0x24];
-u8 lbl_803E5088[0x24];
+ScriptVm lbl_803E5040; /* the events */
+ScriptVm lbl_803E5064; /* the tutorials (process E_TutEvent) */
+ScriptVm lbl_803E5088; /* takes over while the event is suspended (command SuspendEvent) */
 #endif
 
 void fn_800C3784(int a, int b);
@@ -52,38 +59,8 @@ void fn_8009CEA4(void);
 void fn_801D0B08(void);
 void fn_800C3840(const char* name, int k);
 u8* fn_800C3558(void);
-#if TARGET_PC
-FE10_PROTO void * fn_800C357C(void);
-#else
-int fn_800C357C(void);
-#endif
-void fn_801D0C88(void* ctx, void* v);
+void fn_801D0C88(void* ctx, const char* name); /* runs a script function */
 void* fn_800C3BC8(void* p);
-void fn_80256A78(f32 v);
-void* fn_80083B84(void* cls);
-void fn_800846BC(void* cls);
-void fn_800C900C(int a, int b);
-void fn_80250E38(int k, f32 a, f32 b);
-void fn_80250F0C(int k, f32 a, f32 b);
-void fn_80250FE0(int k, f32 a, f32 b);
-void fn_80250D64(int k, f32 a, f32 b);
-u8* fn_80251174(int k);
-u8* fn_8025121C(int k);
-void* fn_80076F54(void* p);
-void* fn_80081194(void* cls, void* parent);
-void* fn_80081050(void* cls, void* parent);
-void fn_801D0D58(void* ctx, void* p);
-void fn_801D0E18(void* ctx);
-void fn_80081A90(void* p);
-void* fn_80085708(const char* name);
-void fn_80084F0C(const char* name);
-void fn_800C3568(void* ctx);
-void fn_8012FCB0(void);
-void fn_8012FCC0(void);
-void fn_800450A4(void* p);
-void fn_800A248C(void);
-void* fn_800A2918(void);
-void fn_80083DC4(void* p, int k);
 
 static inline int flagFind(FlagTable* t, const char* const& name)
 {
@@ -140,62 +117,6 @@ static inline BOOL flagGetBit(FlagTable* t, int i)
     return flagTestBit(t, i);
 }
 
-static inline BOOL flagGet(FlagTable* t, const char* name)
-{
-    if (name[0] == 0) {
-        return 0;
-    }
-    return flagGetBit(t, flagFind(t, name));
-}
-
-static inline void flagSetBit3(FlagTable* t, int i)
-{
-    if (i < 0 || i >= 0x80) {
-        return;
-    }
-    t->bits[i >> 3] |= (1 << (i & 7));
-}
-
-static inline void flagSetBit2(FlagTable* t, int i)
-{
-    if (i < 0 || i >= 0x80) {
-        return;
-    }
-    flagSetBit3(t, i);
-}
-
-static inline void flagSetBit(FlagTable* t, int i)
-{
-    if (i < 0 || i >= 0x80) {
-        return;
-    }
-    flagSetBit2(t, i);
-}
-
-static inline void flagClrBit3(FlagTable* t, int i)
-{
-    if (i < 0 || i >= 0x80) {
-        return;
-    }
-    t->bits[i >> 3] &= ~(1 << (i & 7));
-}
-
-static inline void flagClrBit2(FlagTable* t, int i)
-{
-    if (i < 0) {
-        return;
-    }
-    flagClrBit3(t, i);
-}
-
-static inline void flagClrBit(FlagTable* t, int i)
-{
-    if (i < 0 || i >= 0x80) {
-        return;
-    }
-    flagClrBit2(t, i);
-}
-
 static inline int flagFindR(FlagTable*& q, const char* name, u32& h)
 {
     int k;
@@ -213,10 +134,10 @@ void fn_8009CF6C(void)
 {
     int i;
     fn_800C3784(0x20, 0x300);
-    fn_801D0B20(lbl_803E5040, 0x80);
-    fn_801D0B20(lbl_803E5064, 0x80);
-    fn_801D0B20(lbl_803E5088, 0x80);
-    fn_800C3560(lbl_803E5040);
+    fn_801D0B20(&lbl_803E5040, 0x80);
+    fn_801D0B20(&lbl_803E5064, 0x80);
+    fn_801D0B20(&lbl_803E5088, 0x80);
+    fn_800C3560(&lbl_803E5040);
     fn_80091E38();
     fn_8009AE54();
     fn_800A35E0();
@@ -224,7 +145,7 @@ void fn_8009CF6C(void)
     fn_800E1048();
     fn_8009CEA4();
     fn_801D0B08();
-    fn_800C3840(lbl_80364A70, 0);
+    fn_800C3840("scripts/startup.cmb", 0);
     for (i = 0; i < 0x80; i++) {
         lbl_803CAB38.names[i] = NULL;
         lbl_803CAB38.hashes[i] = 0;
@@ -232,15 +153,15 @@ void fn_8009CF6C(void)
     for (i = 0; i < 0x10; i++) {
         lbl_803CAB38.bits[i] = 0;
     }
-    flagRegist(lbl_80364A70 + 0x14);
-    flagRegist(lbl_80364A70 + 0x20);
-    flagRegist(lbl_80364A70 + 0x2c);
-    flagRegist(lbl_80364A70 + 0x38);
-    flagRegist(lbl_80364A70 + 0x45);
-    flagRegist(lbl_80364A70 + 0x52);
-    flagRegist(lbl_80364A70 + 0x5f);
-    flagRegist(lbl_80364A70 + 0x6c);
-    fn_801D0C88(fn_800C3558(), lbl_80364A70 + 0x79);
+    flagRegist("gf_canceled");
+    flagRegist("gf_gameover");
+    flagRegist("gf_complete");
+    flagRegist("gf_reserved2");
+    flagRegist("gf_reserved3");
+    flagRegist("gf_reserved4");
+    flagRegist("gf_reserved5");
+    flagRegist("gf_reserved6");
+    fn_801D0C88(fn_800C3558(), "RegistGlobalFlags");
 }
 
 static inline s16 rd16(u8* p)
@@ -259,6 +180,7 @@ static inline int rd32(u8* p)
     return a;
 }
 
+/* The string a script function passes to the command `name`: the last one it pushes before the first call of it */
 #pragma push
 #pragma use_lmw_stmw on
 void* fn_8009D958(u8* obj, const char* name)
@@ -315,6 +237,7 @@ void* fn_8009D958(u8* obj, const char* name)
     return NULL;
 }
 
+/* The item that the location event of the tile gives, NULL: no such event, or its flag is set already */
 void* fn_8009DA7C(int x, int y)
 {
     /*P*/
@@ -336,7 +259,7 @@ void* fn_8009DA7C(int x, int y)
                 r = flagGetBit(&lbl_803CAB38, i);
             }
             if (!r) {
-                return fn_8009D958(p, lbl_80364A70 + 0x8b);
+                return fn_8009D958(p, "MindGetItem");
             }
         }
         p = (u8*)fn_800C3BC8(p);
@@ -344,158 +267,5 @@ void* fn_8009DA7C(int x, int y)
     return NULL;
 }
 #pragma pop
-
-void fn_8009DF90(void)
-{
-    flagSetBit(&lbl_803CAB38, flagFind(&lbl_803CAB38, lbl_80364B30));
-    lbl_804CB700 |= 1;
-    fn_80256A78(0.0f);
-}
-
-static inline BOOL flagGet2(FlagTable* t, const char* const& name)
-{
-    if (name[0] == 0) {
-        return 0;
-    }
-    return flagGetBit(t, flagFind(t, name));
-}
-
-int fn_8009E080(void)
-{
-    /*P*/
-    FlagTable* q;
-    u32 h;
-    const char* name;
-    int i;
-/*E*/
-    if ((lbl_804CB700 & 1) == 0) {
-        if (!flagGet2(&lbl_803CAB38, lbl_80364B30)) {
-            if (fn_80083B84(lbl_80381B58) == NULL) {
-                return 0;
-            }
-        }
-    }
-    fn_800846BC(lbl_80381B58);
-    name = lbl_80364B30;
-    i = flagFindR(q, name, h);
-    flagClrBit(&lbl_803CAB38, i);
-    lbl_804CB700 &= ~1;
-    fn_800C900C(0, 0);
-    fn_80250E38(1, 1.0f, 266.0f);
-    fn_80250F0C(1, 1.0f, 266.0f);
-    fn_80250FE0(1, 1.0f, 266.0f);
-    return 1;
-}
-
-static inline void eventStop(void)
-{
-    int* p = (int*)fn_800C3558();
-    u8 v = 0;
-    p[8] = v;
-    lbl_803C8DA0[0xa1] = v;
-}
-
-void fn_8009E3D4(void)
-{
-    flagClrBit(&lbl_803CAB38, flagFind(&lbl_803CAB38, lbl_80364B30));
-    lbl_804CB700 &= ~1;
-    fn_800C900C(0, 0);
-    fn_80250E38(1, 1.0f, 266.0f);
-    fn_80250F0C(1, 1.0f, 266.0f);
-    fn_80250FE0(1, 1.0f, 266.0f);
-    if (1.0f != *(f32*)(fn_80251174(6) + 0x10)) {
-        fn_80250D64(6, 1.0f, 266.0f);
-    }
-    if (1.0f != *(f32*)(fn_8025121C(6) + 0x10)) {
-        fn_80250E38(6, 1.0f, 266.0f);
-    }
-    eventStop();
-}
-
-struct RunBits { u32 pad : 29; u32 b4 : 1; u32 b2 : 1; u32 b1 : 1; };
-
-static inline void clrRun1(void)
-{
-    lbl_804CB700 &= ~1;
-}
-
-#pragma push
-#pragma use_lmw_stmw on
-void fn_8009E554(void* a, void* parent)
-{
-    /*P*/
-    const char* name;
-    FlagTable* q;
-    void* x;
-    void* p;
-    u32 h;
-    int i;
-/*E*/
-    x = fn_80076F54(a);
-    if (x != NULL) {
-        p = fn_80081194(lbl_80381B80, parent);
-        name = lbl_80364B30;
-        i = flagFindR(q, name, h);
-        flagClrBit(&lbl_803CAB38, i);
-        clrRun1();
-        ((RunBits*)&lbl_804CB700)->b4 = 0;
-        *(void**)(fn_800C3558() + 0x20) = p;
-        fn_801D0D58(fn_800C3558(), x);
-        fn_801D0E18(fn_800C3558());
-        if (fn_800C357C() == 0) {
-            eventStop();
-            fn_80081A90(p);
-        }
-    }
-}
-#pragma pop
-
-void fn_8009E694(int stop)
-{
-    void* p = fn_80083B84(lbl_80381B80);
-    if (p != NULL) {
-        if (stop) {
-            eventStop();
-        }
-        fn_80081A90(p);
-    }
-}
-
-void fn_8009E704(void)
-{
-    u8* p;
-    lbl_804CB700 |= 0x10;
-    p = (u8*)fn_80083B84(lbl_80379FA8);
-    lbl_804CB620 = p != NULL ? *(u32*)(p + 4) : 0;
-    if (p == NULL) {
-        fn_80081050(lbl_80379F58, fn_80081194(lbl_80379FA8, fn_80085708(lbl_80364B30 + 0xc)));
-    }
-    p = (u8*)fn_80083B84(lbl_8037DB60);
-    lbl_804CB624 = p != NULL ? *(u32*)(p + 4) : 0;
-    fn_80084F0C(lbl_80364B30 + 0x1b);
-    fn_800C3568(lbl_803E5088);
-    fn_8012FCB0();
-}
-
-void fn_8009E7CC(void)
-{
-    u8* p;
-    fn_800450A4(lbl_803CA870);
-    fn_800A248C();
-    lbl_804CB700 &= 0xFFBFF76F;
-    p = (u8*)fn_80083B84(lbl_80379FA8);
-    if (lbl_804CB620) {
-        *(u32*)(p + 4) = lbl_804CB620;
-    } else {
-        fn_800846BC(lbl_80379FA8);
-    }
-    if (lbl_804CB624) {
-        u8* q = (u8*)fn_80081194(lbl_8037DB60, p);
-        *(u32*)(q + 4) = lbl_804CB624;
-    }
-    fn_800C3568(lbl_803E5040);
-    fn_80083DC4(fn_80081194(lbl_80381B80, fn_800A2918()), 0);
-    fn_8012FCC0();
-}
 
 }

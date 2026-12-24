@@ -1,36 +1,7 @@
+/* Battle scene functions. fn_800A5DE8 itself is in fn_800A5F08.cpp, with the rest of the battle camera. */
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 extern "C" {
-char* strcpy(char*, const char*);
-void fn_80291110(char*, const char*);
-#if TARGET_PC
-FE10_PROTO void* fn_800A8324(char*);
-#else
-void fn_800A8324(char*);
-#endif
-extern char lbl_80365064[];
-struct A5 { u8 p[0x6D]; u8 m6d; u8 m6e; u8 p6f[7]; s8 m76; };
-void
-#if TARGET_PC
-*
-#endif
-fn_800A5DE8(A5* a) {
-    char buf[0x40];
-    buf[0] = 0;
-    switch (a->m76) {
-    case 0: strcpy(buf, lbl_80365064 + 0xEE); break;
-    case 1: strcpy(buf, lbl_80365064 + 0xFF); break;
-    case 2: strcpy(buf, lbl_80365064 + 0x110); break;
-    case 3: strcpy(buf, lbl_80365064 + 0x11F); break;
-    case 4: strcpy(buf, lbl_80365064 + 0x12E); break;
-    }
-    if (a->m6d) fn_80291110(buf, lbl_80365064 + 0x13B);
-    if (a->m6e) fn_80291110(buf, lbl_80365064 + 0x140);
-#if TARGET_PC
-    return fn_800A8324(buf);
-#else
-    fn_800A8324(buf);
-#endif
-}
 struct B44 { u8 p[1]; };
 struct EffE;
 struct Unit { u8 p[0xF4]; struct { u8 p[8]; u8 m8; }* f4; };
@@ -47,7 +18,6 @@ struct Bat {
     u8 m80; u8 m81; u8 p82[3]; u8 m85;
     void* m88;
 };
-extern char lbl_80365488[];
 int fn_80194524(void*);
 f32 fn_800A84A4(const char*);
 int fn_800BD280(Chr*);
@@ -73,11 +43,11 @@ void fn_800AE368(Bat* b) {
     Chr* c = Pick(b);
     if (fn_801D038C(b->m88) < 0 && fn_800A471C(b->m44) != c) {
         fn_800A4B00(b->m44, c);
-        fn_800A6100(b->m44, c, lbl_80365488 + 0x49);
+        fn_800A6100(b->m44, c, STR_STANCE);
     }
-    b->m7e = fn_800A84A4(lbl_80365488 + 0x150);
+    b->m7e = fn_800A84A4(STR_GROWTH_WAIT);
     } else {
-        b->m7e = fn_800A84A4(lbl_80365488 + 0x15F);
+        b->m7e = fn_800A84A4(STR_END_WAIT);
     }
 }
 struct FA { u8 p[0x18]; int m18; };
@@ -88,7 +58,7 @@ int fn_800ACF58(Bat* b) {
     Unit* u = up->u != NULL ? *(Unit**)((u8*)up->u + 0x3F0) : NULL;
     Mdl* m = b->m74->mdl;
     FA* a = fn_80007F10(m);
-    int t = a->m18 - (int)fn_800A84A4(lbl_80365488 + 0x120);
+    int t = a->m18 - (int)fn_800A84A4(STR_DEATH_FADE_TIME);
     if (!(b->m74->flags & 0x400000))
     switch (u->f4->m8) {
     case 0:
@@ -115,13 +85,13 @@ void fn_800AC418(Bat* b) {
     if (b->m85 == 0) c = b->m70;
     if (b->m85 == 1) c = b->m74;
     if (c != NULL) {
-        int k = fn_800A8208(lbl_80365488 + 0x4E);
-        if (fn_800A7460(c->data, lbl_80365488 + 0x1D) != NULL && fn_800B1B48(c, k, 0, 0xFFFF, -1) != 0) {
+        int k = fn_800A8208(STR_APPEAL);
+        if (fn_800A7460(c->data, STR_APPEAL_FIRST) != NULL && fn_800B1B48(c, k, 0, 0xFFFF, -1) != 0) {
             fn_800A4B00(b->m44, c);
             fn_800A5F08(b->m44, c, k);
-            fn_800BD024(c, lbl_80365488 + 0x49);
+            fn_800BD024(c, STR_STANCE);
         } else {
-            fn_800B26B0(c, lbl_80365488 + 0x49, -1, 0xFFFF);
+            fn_800B26B0(c, STR_STANCE, -1, 0xFFFF);
         }
     }
     b->m85++;
@@ -129,18 +99,18 @@ void fn_800AC418(Bat* b) {
 int fn_800B69D8(Chr*, int);
 f32 fn_800B4240(Chr*, int);
 void fn_800AC52C(Bat* b) {
-    int k = fn_800A8208(lbl_80365488 + 0xCE);
+    int k = fn_800A8208(STR_RUN);
     if (b->m81 != 0) {
         b->m80 = 1;
         fn_800B1B48(b->m70, k, -1, 0xFFFF, -1);
         b->m81 = 0;
     } else if (fn_800B69D8(b->m70, *(s8*)((u8*)b + 0x68)) == 0) {
         f32 d = fn_800B4240(b->m70, 1);
-        if (d < fn_800A84A4(lbl_80365488 + 0xD3)) return;
+        if (d < fn_800A84A4(STR_RUN_START_DISTANCE)) return;
         if (fn_800B1B48(b->m70, k, -1, 0xFFFF, -1) != 0) {
             b->m80 = 1;
             b->m70->flags |= 0x80000;
-            if (d > fn_800A84A4(lbl_80365488 + 0xE0)) {
+            if (d > fn_800A84A4(STR_RUN_CAM_DISTANCE)) {
                 fn_800A4B00(b->m44, b->m70);
                 fn_800A5F08(b->m44, b->m70, k);
             }

@@ -7,6 +7,7 @@ extern int fn_8011B8A4(void *);
 extern void fn_8011AEA0(void *, int, int, int);
 extern unsigned char *lbl_804CB810;
 
+/* UnitAddSkillWhatever: the unit loses its cheapest removable skills until there is room (six skills, its capacity) */
 int fn_8009167C(int index, int arg)
 {
     unsigned char *p, *slot;

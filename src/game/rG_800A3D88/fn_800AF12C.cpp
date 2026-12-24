@@ -1,6 +1,6 @@
 #include "game/rG_800A3D88/efflookup.h"
 
-// Fade process on a battle character's tint (colour blend, step counter).
+// Fade process on a battle character's tint (colour blend, step counter): its script, its first call and its frame.
 // The blend returns a 4-byte colour struct by value (stored byte-wise with r0);
 // returning u32 and splitting it by hand gives the wrong registers.
 // Local order from a hill climb; the effect lookup is the hand-unfolded E4 (see NOTES.md).
@@ -22,6 +22,28 @@ struct TintP {
     int total;
     int t;
 };
+void fn_800AF120(TintP*);
+void fn_800AF584(TintP*);
+void fn_800AF12C(TintP*);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+#pragma readonly_strings on
+/* Script of the process. Command words: rJ_800799AC/NOTES.md, "Script format". */
+void* lbl_80382508[11] = {
+    (void*)0x2003, (void*)"E_BUnitColor",
+    (void*)0x1008,                     /* ends another process of this script */
+    (void*)0x100A,                     /* goes on in the next frame */
+    (void*)0x200F, (void*)fn_800AF120, /* step 0 */
+    (void*)0x2004, (void*)fn_800AF584, /* when it ends: sets the last tint (a flash, mode 1: the first one again) */
+    (void*)0x201A, (void*)fn_800AF12C, /* every frame */
+    0,
+};
+#pragma pop
+#endif
+void fn_800AF120(TintP* p) {
+    p->t = 0;
+}
 static inline void MdlTint(ChrE* c, Col* v) {
     fn_80008F10(c->mdl, v->r, v->g, v->b);
     fn_80008F20(c->mdl, v->a);

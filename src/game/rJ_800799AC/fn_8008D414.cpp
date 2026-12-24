@@ -4,7 +4,7 @@
    are declared the other way round from fn_8008CA90 (i, s, c and a before b),
    and the second loop has a counter of its own.
    Port: `applyVideo` below is fn_8008CA90; call that instead of the copy. */
-#include "game/rJ_800799AC/types.h"
+#include "game/rJ_800799AC/video.h"
 
 struct RenderMode {
     u8 pad0[0xA];
@@ -17,12 +17,6 @@ struct RenderMode {
 };
 
 extern "C" {
-extern s16 lbl_804CA3D0;
-extern s16 lbl_804CA3D2;
-extern s8 lbl_804CA3D4;
-extern s8 lbl_804CB600;
-extern s8 lbl_804CB601;
-extern volatile u32 lbl_804CB5F4;
 RenderMode* fn_802356AC(void);
 void fn_803304B4(RenderMode*); /* VIConfigure */
 void fn_80304CEC(u8 aa, u8 pattern[12][2], u8 vf, u8* vfilter); /* GXSetCopyFilter */

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 extern "C" {
 struct Sc { u8 m0; u8 m1; s16 m2; u8 p4[4]; u8 m8, m9; u8 pA; u8 mB; u8 mC; u8 pD; u16 mE[1]; };
 struct Un { u8 p[0xEC]; int ec; u8 pf0[4]; struct { u8 p[8]; u8 m8; }* f4; };
@@ -33,13 +34,11 @@ struct Bat {
 #define SceneGlobal SceneGlobalX
 struct SceneGlobal { u8 p[0x15EC]; u32 flags; void* m15f0[2]; };
 extern SceneGlobal lbl_803C8E80;
-extern char lbl_80365488[];
 #if TARGET_PC
 FE10_PROTO extern char *lbl_804CA5A0, *lbl_804CA5AC;
 #else
 extern char lbl_804CA5A0[12], lbl_804CA5AC[12];
 #endif
-#define STR(n) (lbl_80365488 + (n))
 int fn_800BD280(Ch*);
 UP* fn_801D0784(Sc*, int);
 int fn_801D0674(Sc*, int);
@@ -96,31 +95,31 @@ void fn_800ABFB8(Bat* b) {
     b->m84 = 0;
     if (fn_801CFA90(b->m88)) {
         switch (b->m88->mB) {
-        case 1: b->m68 = fn_800B727C(b->m70, STR(0x84)); break;
-        case 2: b->m68 = fn_800B727C(b->m70, STR(0x8B)); break;
-        case 3: b->m68 = fn_800B727C(b->m70, STR(0x92)); break;
-        case 4: b->m68 = fn_800B727C(b->m70, STR(0x99)); break;
-        case 5: b->m68 = fn_800B727C(b->m70, STR(0xA0)); break;
+        case 1: b->m68 = fn_800B727C(b->m70, STR_MASTERY1); break;
+        case 2: b->m68 = fn_800B727C(b->m70, STR_MASTERY2); break;
+        case 3: b->m68 = fn_800B727C(b->m70, STR_MASTERY3); break;
+        case 4: b->m68 = fn_800B727C(b->m70, STR_MASTERY4); break;
+        case 5: b->m68 = fn_800B727C(b->m70, STR_MASTERY5); break;
         }
     } else {
         b->m68 = fn_800B75FC(b->m70, b->m88);
     }
     if ((lbl_803C8E80.flags & 0x200000) && b->m88->m8 != 0) {
-        b->m68 = fn_800B727C(b->m70, STR(0));
+        b->m68 = fn_800B727C(b->m70, STR_CRITICAL);
     }
     switch (b->m88->m2) {
     case 0x6E: case 0x6F:
         if (fn_801CFCE0(b->m88)) {
-            b->m69 = fn_800B727C(b->m74, STR(0xA7));
+            b->m69 = fn_800B727C(b->m74, STR_GUARD);
             b->m84 = 1;
         } else {
-            b->m69 = fn_800B727C(b->m74, STR(0xAE));
+            b->m69 = fn_800B727C(b->m74, STR_FLINCH);
         }
         break;
     case 0x70:
-        if (fn_80089ED0() & 1) b->m69 = fn_800B727C(b->m74, STR(0xB7));
-        if (b->m69 < 0) b->m69 = fn_800B727C(b->m74, STR(0xBE));
-        if (fn_800A7460(b->m74->data, STR(0xC5))) b->m84 = 1;
+        if (fn_80089ED0() & 1) b->m69 = fn_800B727C(b->m74, STR_DODGE2);
+        if (b->m69 < 0) b->m69 = fn_800B727C(b->m74, STR_DODGE1);
+        if (fn_800A7460(b->m74->data, STR_DODGE_REPEL)) b->m84 = 1;
         break;
     }
     b->m80 = 0;
@@ -157,10 +156,10 @@ void fn_800AD740(Bat* b, Ch* a, Ch* d) {
     fn_800B5010(a);
     fn_800A4BDC(b->m44, 0x6D);
     if (fn_800B1B48(a, fn_800B79AC(a), -1, 0xFFFF, -1)) {
-        fn_800BD024(a, STR(0x49));
+        fn_800BD024(a, STR_STANCE);
         b->m6b = b->m6a;
     }
-    if (fn_800B1B48(d, b->m69, -1, 0xFFFF, -1)) fn_800BD024(d, STR(0x49));
+    if (fn_800B1B48(d, b->m69, -1, 0xFFFF, -1)) fn_800BD024(d, STR_STANCE);
     if (b->m6b == b->m6a) {
         int i; u16 k; int off;
         for (i = 0, off = 0; i < b->m88->mC; off += 2, i++) {
@@ -182,6 +181,6 @@ void fn_800AD740(Bat* b, Ch* a, Ch* d) {
     fn_800BCF10(d);
     fn_800B377C(&t3, d, -1);
     v3 = t3;
-    fn_802549C4(STR(0x21A), &v3, 0.0f);
+    fn_802549C4("SFX_BTL_NO_DAMAGE1", &v3, 0.0f);
 }
 }

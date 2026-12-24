@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 // Battle camera: start a camera effect on the body.
 extern "C" {
@@ -22,7 +23,6 @@ struct Body {
     u8 p88[0xA0 - 0x88];
     void* mA0[2];
 };
-extern char lbl_80365064[];
 #if TARGET_PC
 FE10_PROTO char * fn_800A6BD4(Cam*, char*);
 #else
@@ -60,7 +60,7 @@ int i;
         return 0;
     }
     if (!fn_800A6BD4(c, buf)) return 0;
-    if (t < 0) t = (int)fn_800A84A4(lbl_80365064);
+    if (t < 0) t = (int)fn_800A84A4(STR_CAM_SPEED);
     if (b->m78->m44 != NULL && t > 0) {
         b->m84 = t;
         b->m86 = 0;

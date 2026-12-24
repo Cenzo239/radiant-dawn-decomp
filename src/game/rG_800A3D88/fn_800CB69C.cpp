@@ -1,40 +1,27 @@
 /* fn_800CB69C: draws a string at (x, y, z) with the current font, glyph by glyph as textured quads through the
  * GX FIFO. Handles the same '#' escapes as the width function fn_800CA3DC: #Cnn palette colour, #Rnn #Gnn #Bnn
  * #Ann colour channels, #c restore colour, #Snn #Xnn #Ynn scale (nn/64) and #s #x #y reset, #Inn slant (nn/16)
- * and #i reset, #E/#e shadow on/off, #O/#o outline on/off, #D reset all, ## literal '#', #Pnnn ruby/icon nnn
- * drawn by the resource object lbl_804CB6F0, #K/#k switch that object, #Fnn switch font. Names guessed.
- * Needs fn_800CB69C.symbols.json: the function-local static `dirs` is lbl_80382E68, its guard lbl_804CB6F8.
- * WGPIPE is the GX FIFO; Pos3/Col4/Tex2 are GXPosition3f32/GXColor4u8/GXTexCoord2f32. Res, Glyph8 and FontHdr8
- * are local views (see fn_800CA3DC for the width function).
+ * and #i reset, #E/#e shadow on/off, #O/#o outline on/off, #D reset all, ## literal '#', #Pnnn icon nnn of the
+ * sheet in use (lbl_804CB6F0), #K/#k switch that sheet, #Fnn switch font. Names guessed.
+ * The function-local static `dirs` is lbl_80382E68, its guard lbl_804CB6F8. They have no entry in the symbol map: the
+ * number in their names (dirs$247) changes with every declaration that is added to textfont.h.
+ * WGPIPE is the GX FIFO; Pos3/Col4/Tex2 are GXPosition3f32/GXColor4u8/GXTexCoord2f32. Glyph8 and FontHdr8 are
+ * local views (see fn_800CA3DC for the width function).
  * What the match depends on: the colour bytes tr..ba and `font` declared at function level in that order, the
  * bool initialisers as ternaries, ox/oy computed before the colour copies, u0/u1/v0/v1 declared in pairs. */
 #pragma auto_inline off
-#include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/textfont.h"
 extern "C" {
-typedef struct C4 { u8 r, g, b, a; } C4;
+typedef TextRgba C4;
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Glyph8 { u8 p0[8]; u8 w; u8 h; s8 left; s8 top; } Glyph8;
 typedef struct FontHdr8 { u8 p0[8]; u16 base; u8 pA[0x18 - 0xA]; u16 fmt; u8 p1A[4]; u16 texW; u16 texH; } FontHdr8;
-struct Res {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(int id, C4* col, f32 x, f32 y, f32 z);
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual int v15();
-    virtual int v16();
-};
 typedef union Fifo { u8 u8; f32 f32; } Fifo;
 volatile Fifo WGPIPE : 0xCC008000;
-extern void* lbl_803E7260[6];
-extern u8 lbl_804CB6E0[8];
-extern u8 lbl_804CB6E8[8];
-extern Res* lbl_804CB6F0;
-#define RA ((Res*)lbl_804CB6E0)
-#define RB ((Res*)lbl_804CB6E8)
 FontHdr8* fn_80077F5C(void);
 Glyph8* fn_80077DDC(const u8* s);
 char* fn_80077D18(char* s, int* tex, int* u, int* v, int* adv);
 int fn_80077BF0();
-void* fn_80077DB0(void*);
 int fn_800CA1B4(char**, u32);
 u8* fn_800CD204(int);
 void fn_8031292C(void*, f32, f32, f32);
@@ -48,14 +35,6 @@ f64 fn_80295534(f64);   /* cos */
 f64 fn_80295940(f64);   /* sin */
 void fn_800CB69C(f32 x, f32 y, f32 z, f32 scale, f32 slant, s16 sw, s16 sh, u8 alpha, C4* colTop, C4* colBot,
                  C4* colShadow, C4* colOutline, char* s);
-}
-static inline int SwapMode(int idx) {
-    void* old = fn_80077DB0(lbl_803E7260[idx]);
-    int i;
-    for (i = 0; i < 6; i++) {
-        if (lbl_803E7260[i] == old) return i;
-    }
-    return -1;
 }
 static inline void Pos3(f32 x, f32 y, f32 z) { WGPIPE.f32 = x; WGPIPE.f32 = y; WGPIPE.f32 = z; }
 static inline void Col4(u8 r, u8 g, u8 b, u8 a) { WGPIPE.u8 = r; WGPIPE.u8 = g; WGPIPE.u8 = b; WGPIPE.u8 = a; }
@@ -84,13 +63,13 @@ void fn_800CB69C(f32 x, f32 y, f32 z, f32 scale, f32 slant, s16 sw, s16 sh, u8 a
     bool outline = sh ? true : false;
     f32 sx = 1.0f;
     f32 sy = sx;
-    Res* saveRes = lbl_804CB6F0;
+    TextIcons* saveIcons = lbl_804CB6F0;
     C4 top = Val(colTop);
     C4 bot = Val(colBot);
     C4 topSave = top;
     C4 botSave = bot;
     texId = 0;
-    int ruby;
+    int icon;
     f32 adv;
 
     if (!shadow) sw = 0x200;
@@ -98,7 +77,7 @@ void fn_800CB69C(f32 x, f32 y, f32 z, f32 scale, f32 slant, s16 sw, s16 sh, u8 a
     FontMtx(font, mtx);
     f32 iconZ = z;
     while (*s) {
-        ruby = -1;
+        icon = -1;
         if (*s == '#') {
             char* p = s;
             s = p + 2;
@@ -182,19 +161,19 @@ void fn_800CB69C(f32 x, f32 y, f32 z, f32 scale, f32 slant, s16 sw, s16 sh, u8 a
                 s--;
                 break;
             case 'P':
-                ruby = fn_800CA1B4(&s, 3);
+                icon = fn_800CA1B4(&s, 3);
                 break;
             case 'K':
-                saveRes = lbl_804CB6F0;
-                lbl_804CB6F0 = RB ? RB : RA;
+                saveIcons = lbl_804CB6F0;
+                UseIcons(&lbl_804CB6E8);
                 continue;
             case 'k':
-                lbl_804CB6F0 = saveRes ? saveRes : RA;
+                UseIcons(saveIcons);
                 continue;
             case 'F': {
                 int n = fn_800CA1B4(&s, 2);
                 if (n == -1) n = 0;
-                SwapMode(n);
+                UseFont(n);
                 font = fn_80077F5C();
                 FontMtx(font, mtx);
                 continue;
@@ -208,21 +187,21 @@ void fn_800CB69C(f32 x, f32 y, f32 z, f32 scale, f32 slant, s16 sw, s16 sh, u8 a
             f32 sxs = sx * scale;
             f32 sys = sy * scale;
             adv = 0.0f;
-            if (ruby >= 0) {
-                Res* r = lbl_804CB6F0;
+            if (icon >= 0) {
+                TextIcons* r = lbl_804CB6F0;
                 if (r != 0) {
                     f32 lh;
                     C4 rc;
-                    r->v3();
-                    r->v4();
-                    r->v1();
+                    r->loadTexture();
+                    r->loadMatrix();
+                    r->begin();
                     lh = sys * fn_80077BF0();
-                    lh = 0.5f * (lh - r->v16());
+                    lh = 0.5f * (lh - r->drawH());
                     rc.r = rc.g = rc.b = alpha * 255 >> 7;
                     rc.a = (ta + ba + 1) >> 1;
-                    r->v5(ruby, &rc, x, y + lh, iconZ);
-                    r->v2();
-                    adv = r->v15();
+                    r->draw(icon, &rc, x, y + lh, iconZ);
+                    r->end();
+                    adv = r->drawW();
                 }
             } else {
                 Glyph8* g = fn_80077DDC((const u8*)s);

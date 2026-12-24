@@ -1,6 +1,8 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
+
+// Battle character: keeps it inside a range of the x axis, and throws the opponent at the marks of its motion.
 extern "C" {
-extern char lbl_803657E8[];
 int fn_80007630(Mdl*, const char*);
 int fn_800B4000(Chr*, int, Vec*, int, int);
 void fn_800B33F4(Chr*, int);
@@ -15,7 +17,7 @@ static inline Vec GetNode(Chr* c, const char* nm) {
 int fn_800B93F8(Chr* c, f32* lo, f32* hi) {
     if (!(((Cx*)c)->m50 & 4)) return 0;
     f32 d = 0.0f;
-    const char* nm = lbl_803657E8 + 0x26;
+    const char* nm = "root";
     Vec v = GetNode(c, nm);
     if (v.x < *lo) d = *lo - v.x;
     if (v.x > *hi) d = *hi - v.x;
@@ -37,91 +39,32 @@ f32 fn_800A84A4(const char*);
 struct Pt { u8 p[0x50]; u32 m50; u8 p54[0x78-0x54]; ChrData* m78; u8 p7c[8]; f32 m84, m88; };
 struct C7 { u8 p[0x30]; Mdl* mdl; u8 p34[0x80-0x34]; Pt* m80; };
 static inline int Mov(C7* c, int k) { if (c->mdl == NULL) return 0; return fn_80008C98(c->mdl, k); }
-static inline s16 Frm(C7* c, int k) { if (c->mdl == NULL) return -1; return fn_80008CF0(c->mdl, k); }
+static inline int Frm(C7* c, int k) { if (c->mdl == NULL) return -1; return fn_80008CF0(c->mdl, k); }
+static inline void SetLaunch(Pt* p, int v) {
+    if (p->m78 != NULL && fn_800A7460(p->m78, STR_HEAVY) == NULL) {
+        p->m84 = (f32)v * fn_800A84A4(STR_LAUNCH_RATE) / 10000.0f;
+        p->m50 |= 0x200;
+    }
+}
+static inline void SetPush(Pt* p, int v) {
+    if (p->m78 != NULL && fn_800A7460(p->m78, STR_FIXED) == NULL) {
+        p->m88 = (f32)v * fn_800A84A4(STR_PUSH_RATE) / 10000.0f;
+        p->m50 |= 0x400;
+    }
+}
 int fn_800B7F98(C7* c) {
-    int f1;
-    int f2;
-    Pt* p2;
-    Pt* p1;
     int r;
-    char* sb;
 
     if (c->m80 == NULL) return 0;
     r = 0;
     if (Mov(c, 0x3F)) {
-        if (c->mdl == NULL) f1 = -1; else { int t = fn_80008CF0(c->mdl, 0x3F); f1 = t; }
-        p1 = c->m80;
-        if (p1->m78 != NULL) {
-            sb = lbl_803657E8;
-            if (fn_800A7460(p1->m78, sb + 0xFF) == NULL) {
-                p1->m84 = (f32)f1 * fn_800A84A4(sb + 0x251) / 10000.0f;
-                p1->m50 |= 0x200;
-            }
-        }
+        SetLaunch(c->m80, Frm(c, 0x3F));
         r = 1;
     }
     if (Mov(c, 0x40)) {
-        if (c->mdl == NULL) f2 = -1; else { int t = fn_80008CF0(c->mdl, 0x40); f2 = t; }
-        p2 = c->m80;
-        if (p2->m78 != NULL && fn_800A7460(p2->m78, lbl_803657E8 + 0x25E) == NULL) {
-            p2->m88 = (f32)f2 * fn_800A84A4(lbl_803657E8 + 0x267) / 10000.0f;
-            p2->m50 |= 0x400;
-        }
+        SetPush(c->m80, Frm(c, 0x40));
         r = 1;
     }
     return r;
-}
-struct M2 { u8 p[0x58]; f32 frame; };
-struct Ch3 { u8 p[0x30]; M2* m30; u8 p34[0x1C]; u32 m50; };
-struct E3 { u8 p[0x3C]; Ch3* m3c; u8 p40[4]; s16 m44; u16 m46; };
-struct T3 { u8 p[0x18]; E3* m18; };
-void fn_80178254(T3*);
-void* fn_800078E4(M2*, int);
-void fn_80007A00(M2*, u32);
-void fn_8000F3E4(void*, u32);
-f32 fn_80006CF8();
-void fn_80007DE8(M2*);
-void fn_800BFA4C(E3*);
-void fn_801780B8(T3*);
-void fn_80007A5C(M2*, u32);
-void fn_80178364(T3*);
-void fn_80178C98(T3*);
-#pragma use_lmw_stmw off
-void fn_800C0A88(T3* t) {
-    Ch3* c;
-    int n;
-    int i;
-    void* h;
-    f32 sv;
-    E3* e;
-    M2* m;
-
-    e = t->m18;
-    c = e->m3c;
-    n = e->m44;
-    m = c->m30;
-    fn_80178254(t);
-    if (!(c->m50 & 0x100) && !(e->m46 & 2)) {
-        h = fn_800078E4(m, n);
-        fn_80007A00(m, 0x10000000);
-        fn_8000F3E4(h, 0x10000000);
-        sv = m->frame;
-        m->frame = sv - 1.0f;
-        int d = 4;
-        f32 step = fn_80006CF8() / (f32)d;
-        for (i = 0; i < 3; i++) {
-            m->frame += step;
-            fn_80007DE8(m);
-            fn_800BFA4C(e);
-            fn_801780B8(t);
-        }
-        m->frame = sv;
-        fn_80007DE8(m);
-        fn_800BFA4C(e);
-        fn_80007A5C(m, 0x10000000);
-    }
-    fn_801780B8(t);
-    fn_80178364(t);
-    fn_80178C98(t);
 }
 }

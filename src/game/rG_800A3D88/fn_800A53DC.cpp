@@ -26,8 +26,6 @@ struct Body {
     Tgt* m94;
     Tgt* m98;
 };
-extern Vec lbl_80365040;
-extern Vec lbl_8036504C;
 u16* fn_8000F470();
 int fn_801D09F0();
 void fn_800A47AC(Body*, int);
@@ -106,7 +104,7 @@ void fn_800A53DC(Body* b) {
         fn_80312378(&b->m78->m10, &scale, &b->m78->m10);
     }
     if (b->m88 != 0) {
-        Vec v = lbl_80365040;
+        Vec v = {1.0f, 0.25f, 0.125f}; /* shake at full strength, before the turn around the view axis */
         b->m8c++;
         f32 a = fn_80295940(fn_8001EF30(0.0f, 6.2831855f, b->m8a, b->m8c));
         a = fn_8001EF30(a, 0.0f, b->m8a, b->m8c);
@@ -139,7 +137,7 @@ void fn_800A53DC(Body* b) {
         b->m3c.z = 0.0f;
     }
     if ((b->m72 & 2) || (b->m72 & 4)) {
-        Vec s = lbl_8036504C;
+        Vec s = {1.0f, 1.0f, 1.0f};
         if (b->m72 & 2) s.x = -1.0f;
         if (b->m72 & 4) s.z = -1.0f;
         fn_8031292C(&sc, s.x, s.y, s.z);

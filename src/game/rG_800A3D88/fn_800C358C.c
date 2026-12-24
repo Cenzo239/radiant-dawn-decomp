@@ -1,7 +1,7 @@
 /* fn_800C358C: exact. Matched with decompdecomp agents. */
+#include "game/rG_800A3D88/cmb.h"
+
 extern void fn_80076D48(void *, void *);
-extern unsigned int lbl_804CB6B8;
-extern unsigned short lbl_804CB6A4, lbl_804CB6A6;
 
 void fn_800C358C(char *data, int swapped) {
     char *entry;

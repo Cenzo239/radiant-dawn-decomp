@@ -3,6 +3,7 @@
 // gives the original's temp + word copy in the blend branch, and
 // `b->m30 = fn_800A4D88(b);` the float copy in the other branch.
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 // Battle camera: recompute the target position and view flags.
 extern "C" {
@@ -22,7 +23,6 @@ struct Body {
     Tgt* m9c;
     Tgt* mA0[2];
 };
-extern char lbl_80365064[];
 void* fn_800A7460(void*, const char*);
 Vec fn_800A4D88(Body*);
 f32 fn_800A5120(Body*);
@@ -71,7 +71,7 @@ void fn_800A47AC(Body* b, int mode) {
     t = Target(b);
     if (t != NULL) {
         if (t->m54 == 1) side = 1;
-        if (t->m78 != NULL && fn_800A7460(t->m78, lbl_80365064 + 0xF) != NULL) {
+        if (t->m78 != NULL && fn_800A7460(t->m78, STR_CAM_FLIP) != NULL) {
             side = side == 0;
         }
     }

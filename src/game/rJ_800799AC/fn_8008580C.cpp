@@ -1,11 +1,8 @@
 /* Process system: tree walks and the script interpreter. */
-#include "game/rJ_800799AC/proc.h"
+#include "game/rJ_800799AC/proc_bss.h"
 
 extern "C" {
 
-extern u8 lbl_803E4E88[0x20];
-extern Proc lbl_803D9A58[0x100];
-extern void** lbl_803E4EA8[8];
 Proc* fn_800857F8(Proc* p, Proc* parent);
 Proc* fn_80081050(void* script, Proc* parent);
 
@@ -14,7 +11,7 @@ Proc* fn_80081050(void* script, Proc* parent);
 Proc* fn_8008580C(void* script, Proc* parent) {
     int i;
     Proc* p;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     Proc* result = 0;
     lock->lock();
     p = lbl_803D9A58;
@@ -53,8 +50,7 @@ Proc* fn_80085EF8(int i) {
 
 /* RunProcessScript */
 void fn_80085F0C(Proc* p) {
-    typedef int (*Cmd)(Proc*);
-    void*** t;
+    ProcCmd** t;
     if (p->script == 0) {
         return;
     }
@@ -70,7 +66,7 @@ void fn_80085F0C(Proc* p) {
     t = lbl_803E4EA8;
     do {
         u32 w = *p->cur;
-        if (((Cmd)t[(w >> 8) & 7][w & 0xFF])(p) == 0) {
+        if (t[(w >> 8) & 7][w & 0xFF](p) == 0) {
             return;
         }
     } while (p->script != 0 && p->lockCnt == 0 && p->pause == 0);
@@ -305,7 +301,7 @@ int fn_80087DCC(Proc* p) {
 
 static inline Proc* findClass(void* script) {
     Proc* result = 0;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     Proc* q;
     int i;
     lock->lock();
@@ -414,7 +410,8 @@ int fn_80089314(Proc* p) {
     return 0;
 }
 
-void fn_80089388(int i, void** table) {
+/* Set a table of script commands */
+void fn_80089388(int i, ProcCmd* table) {
     lbl_803E4EA8[i] = table;
 }
 
@@ -441,7 +438,7 @@ void fn_800893D4(Proc* p) {
 #pragma use_lmw_stmw on
 Proc* fn_800893E4(void* script, Proc* (*f)(Proc*, void*), void* arg) {
     Proc* result = 0;
-    ProcLock* lock = (ProcLock*)lbl_803E4E88;
+    Lock* lock = &sProcLock;
     Proc* q;
     int i;
     lock->lock();

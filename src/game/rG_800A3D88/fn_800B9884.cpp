@@ -1,10 +1,9 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: refresh the skinning matrices of one of two named bones.
 extern "C" {
 struct ChrU { u8 p[0x30]; void* mdl; u8 p34[0x50 - 0x34]; u32 m50; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80007630(void*, const char*);
 void* fn_80007EE4(void*);
 void* fn_8000F3D4(void*, int);
@@ -25,7 +24,7 @@ void* m2;
 void* n1;
 void* n2;
     if (c->m50 & 0x20000) {
-        b = Bone(c, STR(0x274));
+        b = Bone(c, "long");
         if (b != NULL) {
             m1 = fn_800080B8(c->mdl);
             m2 = fn_800080E4(c->mdl);
@@ -34,7 +33,7 @@ void* n2;
             fn_8000EC30(b, m1, m2);
         }
     } else {
-        b = Bone(c, STR(0x279));
+        b = Bone(c, "short");
         if (b != NULL) {
             n1 = fn_800080B8(c->mdl);
             n2 = fn_800080E4(c->mdl);

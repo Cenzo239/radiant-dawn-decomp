@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: jump arcs and other per-frame animation events.
 extern "C" {
@@ -8,8 +9,6 @@ struct Arc { u8 p[4]; f32 m4, m8, mC, m10, m14; };
 struct ChJ { u8 p[0x30]; Mdl* mdl; u8 p34[0x44 - 0x34]; Vec m44; u32 m50; u8 p54[4]; s16 m58; u8 p5a[0x78 - 0x5A]; void* data; u8 p7c[4]; ChJ* m80; u8 p84[0x90 - 0x84]; Arc* m90; };
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80008C98(Mdl*, int);
 int fn_80008E88(Mdl*, int, int);
 int fn_80007630(Mdl*, const char*);
@@ -68,17 +67,17 @@ void fn_800B8BC4(ChJ* c) {
             r0.w.a = 0;
             r0.w.b = 0;
             r0.w.c = 0;
-            fn_800B4000(c, Node(c, STR(0x26)), &r0, to, 0);
+            fn_800B4000(c, Node(c, "root"), &r0, to, 0);
             o = c->m80;
             va.w = r0.w;
             r1.w.a = 0;
             r1.w.b = 0;
             r1.w.c = 0;
-            fn_800B4000(o, Node(o, STR(0x26)), &r1, -1, 0);
+            fn_800B4000(o, Node(o, "root"), &r1, -1, 0);
             vs.w = r1.w;
             vk.x = 0.0f;
-            vk.y = fn_800A7370(o->data, STR(0x16D));
-            vk.z = fn_800A7370(o->data, STR(0x176));
+            vk.y = fn_800A7370(o->data, STR_HIT_HEIGHT);
+            vk.z = fn_800A7370(o->data, STR_HIT_POSITION);
             fn_80312654(&mm, 0x79, 0.017453292f * fn_8001E064(o->m58));
             fn_80312DB4(&mm, &vk, &vk);
             fn_80313460(&vs.v, &vk, &vs.v);

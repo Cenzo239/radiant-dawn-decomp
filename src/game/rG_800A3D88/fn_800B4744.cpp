@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -115,8 +116,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
 #pragma use_lmw_stmw on
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 struct Eff5 { u8 p[0x46]; u16 m46; };
 void fn_80081A90(Eff*);
 #if TARGET_PC
@@ -147,15 +146,15 @@ static inline void Mk(ChrE* c, int i, int s, const char* col, Eff*& x) {
         c->e[i] = x;
         fn_800C1184(x, s);
         if (c->m50 & 0x04000000) ((Eff5*)x)->m46 |= 0x80;
-        if (!fn_800A7460(c->data, STR(0x198))) {
+        if (!fn_800A7460(c->data, STR_BARE_HANDS)) {
             fn_800BF148(x);
             fn_800BF750(x, c, col);
         }
-        if (fn_800A7460(c->data, STR(0x1A1))) ((Eff5*)x)->m46 |= 0x20;
+        if (fn_800A7460(c->data, STR_REVERSE_GRIP)) ((Eff5*)x)->m46 |= 0x20;
     }
 }
 /* The original keeps these names as const arrays in .sdata2 (lbl_804CD424..34); string
-   literals would go to .sdata. */
+   literals would go to the string pool of the file. */
 static const char sRHand[] = "r_hand";
 static const char sLHand[] = "l_hand";
 static const char sArrow[] = "arrow";
@@ -210,13 +209,13 @@ int o5;
     if (s2 == 0) return;
     switch ((u8)fn_800A6844(s2, -1)) {
     case 10: {
-        int b = fn_800A7EEC(STR(0x195));
+        int b = fn_800A7EEC(STR_ARROW);
         c1 = t[1]; Mk(c, 0, s, c1, x1);
         Mk(c, 1, b, t[0], y1);
         break;
     }
     case 11: {
-        int b = fn_800A7EEC(STR(0x1AA));
+        int b = fn_800A7EEC(STR_BOLT);
         Mk(c, 0, s, t[0], y2);
         c2 = t[2]; Mk(c, 1, b, c2, x2);
         break;
@@ -225,7 +224,7 @@ int o5;
         c3 = t[1]; Mk(c, 1, s, c3, x3);
         break;
     default:
-        if (fn_800A7460(c->data, STR(0x1B5))) {
+        if (fn_800A7460(c->data, STR_TWO_SWORDS)) {
             Mk(c, 0, s, t[0], y4);
             c4 = t[1]; Mk(c, 1, s, c4, x4);
         } else {
@@ -248,11 +247,11 @@ int o5;
                 *(Eff**)((u8*)c + o5 + 0x3C) = x5;
                 fn_800C1184(x5, s);
                 if (c->m50 & 0x04000000) ((Eff5*)x5)->m46 |= 0x80;
-                if (!fn_800A7460(c->data, STR(0x198))) {
+                if (!fn_800A7460(c->data, STR_BARE_HANDS)) {
                     fn_800BF148(x5);
                     fn_800BF750(x5, c, c5);
                 }
-                if (fn_800A7460(c->data, STR(0x1A1))) ((Eff5*)x5)->m46 |= 0x20;
+                if (fn_800A7460(c->data, STR_REVERSE_GRIP)) ((Eff5*)x5)->m46 |= 0x20;
             }
         }
         break;

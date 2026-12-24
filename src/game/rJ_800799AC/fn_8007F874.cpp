@@ -1,21 +1,7 @@
 /* 2D render pass: draws the sorted node list. */
-#include "game/rJ_800799AC/types.h"
+#include "game/rJ_800799AC/prim2d.h"
 
 extern "C" {
-
-struct GState2 {
-    u8 pad00[0x94];
-    f32 v94;
-    f32 v98;
-    f32 v9C;
-    f32 vA0;
-    u32 tick;
-    u8 padA8;
-    u8 vA9;
-};
-
-extern GState2* lbl_804CB5C0;
-extern s16 lbl_80380F44[10];
 
 void fn_80312F48(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, void* m);
 void fn_80307D98(void* m, int x);
@@ -76,7 +62,7 @@ static inline void depthBlend(void) {
 /* Render the state's list */
 void fn_8007F874(void) {
     u8** list;
-    GState2* g;
+    GState* g;
     f32 m[16];
     u32 x0;
     u32 y0;
@@ -132,6 +118,13 @@ blended:
 }
 
 typedef void (*NodeCb)(u16, u32, void*, void*, u8);
+
+/* Ids of the ten position matrices of the graphics chip, one for each of the next nodes to draw */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern s16 lbl_80380F44[10];
+#else
+s16 lbl_80380F44[10] = {0, 3, 6, 9, 12, 15, 18, 21, 24, 27};
+#endif
 
 /* Draw one node */
 void fn_8007FCB8(u8** np) {

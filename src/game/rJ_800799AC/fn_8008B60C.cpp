@@ -1,9 +1,6 @@
 /* MSL-style red-black tree (std::set<u16> of glyph codes): insert a new node below `at`.
- * Names guessed. The string pool scaffold dumps the file's two real strings at lbl_803630C4. */
+ * Names guessed. */
 #include "game/rJ_800799AC/types.h"
-
-#pragma pool_strings on
-#pragma readonly_strings on /* the pool is .rodata */
 
 struct Node {
     Node* left;   /* 0x00 */
@@ -25,6 +22,9 @@ void fn_80291BD0(void);                     /* abort */
 void* fn_80079150(u32 size);
 void fn_80079210(void* p);
 void fn_8008B9B8(Node* n, Node* root);
+/* The file's string pool: "" (fn_8008A868) and, at +1, "tree::insert length error". It stands right behind
+ * the disc error messages in .rodata, which stay asm, so it is read through its label. */
+extern const char lbl_803630C4[];
 }
 
 struct NodeGuard {
@@ -52,20 +52,22 @@ inline Node* allocGlyphNode() {
 
 extern "C" {
 
-/* Scaffolding: sets the offsets of the file's string pool at lbl_803630C4. */
-void StringPool(const char** p) {
-    p[0] = "";
-    p[1] = "tree::insert length error";
-}
-
-static inline void lengthError(const char* msg) {
+/* The C++ library's error helper: fprintf(stderr, message); abort(); */
+static inline void fail(const char* msg) {
     fn_80290B48(&__files[2], msg);
     fn_80291BD0();
+}
+static inline void lengthError() {
+    const char* why = lbl_803630C4 + 1; /* "tree::insert length error" */
+#if !TARGET_PC
+    why = (const char*)(int)why; /* the message's address is taken before the file's, as with a literal */
+#endif
+    fail(why);
 }
 #pragma use_lmw_stmw on
 Node* fn_8008B60C(Tree* t, Node* at, u8 left, u8 first, const u16* key) {
     if (t->size == 0xFFFFFFFF) {
-        lengthError("tree::insert length error");
+        lengthError();
     }
     Node* n = allocGlyphNode();
     NodeGuard g(&t->root, n);

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -124,7 +125,6 @@ int fn_8023F9F4(const char*);
 void* fn_8000BDB0(const char*, int);
 int fn_8000A0A8(void*, int);
 void fn_8000BE20(void*);
-extern char lbl_803657E8[];
 int fn_800B6E2C(ChrE* c, int k, int a) {
             int j0; int k3; int j1; Eff* y; int j2; int k2; Eff* x; int k1; int j3; int k0; ChrE* q1; ChrE* r3; ChrE* q2; ChrE* r2; ChrE* q3; ChrE* r1;
     char buf[0x40];
@@ -144,7 +144,7 @@ int fn_800B6E2C(ChrE* c, int k, int a) {
         if (fn_800A7324(c->data, s, k) == NULL) ok = 0;
         else {
             NmE* m = fn_800A81AC(s);
-            fn_80290DDC(buf, lbl_803657E8 + 0x7C, ((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
+            fn_80290DDC(buf, "zu/%s/%s_%s.ga",((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
             ok = fn_8023F9F4(buf) != 0x40000;
         }
     }
@@ -173,7 +173,7 @@ int fn_800B69D8(ChrE* c, int k) {
         if (fn_800A7324(c->data, s, k) == NULL) ok = 0;
         else {
             NmE* m = fn_800A81AC(s);
-            fn_80290DDC(buf, lbl_803657E8 + 0x7C, ((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
+            fn_80290DDC(buf, "zu/%s/%s_%s.ga",((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
             ok = fn_8023F9F4(buf) != 0x40000;
         }
     }
@@ -248,7 +248,7 @@ int fn_800BCC5C(ChrE* c, int k) {
         if (fn_800A7324(c->data, s, k) == NULL) ok = 0;
         else {
             NmE* m = fn_800A81AC(s);
-            fn_80290DDC(buf, lbl_803657E8 + 0x7C, ((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
+            fn_80290DDC(buf, "zu/%s/%s_%s.ga",((NmE*)c->data)->name, fn_800A82C8(k)->name, m->name);
             ok = fn_8023F9F4(buf) != 0x40000;
         }
     }
@@ -282,7 +282,7 @@ int fn_800B54DC(ChrE* c, int k) {
         NmE* e = fn_800A81AC(k);
         if (e == NULL) ok = 0;
         else {
-            fn_80290DDC(buf, lbl_803657E8 + 0x6F, ((NmE*)c->data)->name, e->name);
+            fn_80290DDC(buf, "zu/%s/%s.pak",((NmE*)c->data)->name, e->name);
             ok = fn_8023F9F4(buf) != 0x40000;
         }
     }
@@ -292,7 +292,7 @@ int fn_800B54DC(ChrE* c, int k) {
         c->m38 = NULL;
     }
     c->m38 = fn_8023F1A4(buf, (c->m50 & 0x4000000) ? 0xA0 : 0x2080);
-    if (c->m7c != NULL) fn_800B1B48(c, fn_800A8208(lbl_803657E8 + 0x1BC), 0, 0, -1);
+    if (c->m7c != NULL) fn_800B1B48(c, fn_800A8208(STR_STANCE), 0, 0, -1);
     OSGetTime();
     return 1;
 }

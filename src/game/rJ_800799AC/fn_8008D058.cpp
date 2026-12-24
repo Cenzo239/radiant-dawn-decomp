@@ -1,10 +1,9 @@
 /* video.cpp: screen adjust menu, creation. Names guessed. */
-#include "game/rJ_800799AC/types.h"
+#include "game/rJ_800799AC/vi_adjust.h"
 
 extern "C" {
 void* fn_80081194(void* script, void* parent);
 void* fn_80079150(int size);
-extern u8 lbl_80381330[];
 extern void* lbl_8038C294[];
 }
 
@@ -48,11 +47,7 @@ struct Spr {
 #endif
 };
 
-struct AdjProc {
-    u8 pad[0x30];
-    void* img;      /* 0x30 */
-    u8 dirty;       /* 0x34 */
-    void* arrow[3]; /* 0x38 */
+struct AdjMenu : AdjProc {
     Spr* o44;
     Spr* o48;
     Spr* o4c;
@@ -61,8 +56,38 @@ struct AdjProc {
     Spr* o58;
 };
 
+extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80381330[];
+#else
+void fn_8008C300(AdjProc* p);
+void fn_8008C594(AdjProc* p);
+void fn_8008CD0C(AdjProc* p);
+void fn_8008CE58(void* p);
+void fn_8008CEC8(void);
+void fn_8008CF20(AdjProc* p);
+#pragma pool_strings off /* the name is an object of its own, before the string pool of the file */
+#pragma readonly_strings on
+/* Process of the menu. The commands are described at the tables 0 (fn_80081050.cpp) and 1 (fn_80089A98.c). */
+void* lbl_80381330[21] = {
+    (void*)0x2003, (void*)"VIAdjustmentProc",
+    (void*)0x2004, (void*)fn_8008CF20, /* at the end: free everything */
+    (void*)0x54911001,                 /* label 0x5491, not used */
+    (void*)0x200F, (void*)fn_8008CEC8, /* start to load the picture */
+    (void*)0x201A, (void*)fn_8008CE58, /* wait until it is there */
+    (void*)0x00022102, (void*)200,     /* start the screen fade 2, 200 ms */
+    (void*)0x200F, (void*)fn_8008CD0C, /* set up */
+    (void*)0x2005, (void*)fn_8008C594, /* draw, from now on every frame */
+    (void*)0x201A, (void*)fn_8008C300, /* read the pad until the player leaves the menu */
+    (void*)0x00032102, (void*)200,     /* start the screen fade 3, 200 ms */
+    (void*)0x1104,                     /* wait for its end */
+    0,
+};
+#endif
+}
+
 extern "C" void fn_8008D058(void* parent) {
-    AdjProc* p = (AdjProc*)fn_80081194(lbl_80381330, parent);
+    AdjMenu* p = (AdjMenu*)fn_80081194(lbl_80381330, parent);
     if (p != NULL) {
         p->img = NULL;
         p->dirty = 0;

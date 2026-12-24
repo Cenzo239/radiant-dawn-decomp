@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 // Battle body: load the camera model and reset the view state.
 extern "C" {
@@ -22,7 +23,6 @@ struct Body {
     f32 m90;
     void* m94, *m98, *m9c, *mA0, *mA4;
 };
-extern char lbl_80365064[];
 int fn_80290DDC(char*, const char*, ...);
 void* fn_80006E1C();
 #if TARGET_PC
@@ -43,11 +43,10 @@ Cm* fn_8027E824(int);
 void fn_800A5B84(Body* b) {
     char buf[0x40];
     Vec v0, v1, v2, v3;
-    const char* s = lbl_80365064;
-    fn_80290DDC(buf, s + 0xDE);
+    fn_80290DDC(buf, "xcam/cam");
     b->m78 = fn_80006E1C();
-    fn_80009030(b->m78, fn_8017F37C(buf, s + 0xE7, 0));
-    fn_80009090(b->m78, fn_8017F37C(buf, s + 0xEB, 0));
+    fn_80009030(b->m78, fn_8017F37C(buf, ".gs", 0));
+    fn_80009090(b->m78, fn_8017F37C(buf, ".g", 0));
     fn_80006F20(b->m78);
     fn_80007A00(b->m78, 0x8000000);
     b->m80 = fn_8027E824(4);

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: root position for the current animation frame, with optional lift.
 extern "C" {
@@ -8,8 +9,6 @@ struct Anm { u8 p[8]; u16 m8; u8 pa; u8 mb; };
 struct Mo { u8 p[0x14]; int m14; };
 struct ChrU { u8 p[0x30]; void* mdl; u8 p34[0x5A - 0x34]; s16 m5a; u8 p5c[0x78 - 0x5C]; void* data; Anm* m7c; };
 struct Sc { u8 p[0x34]; u8 m34; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80007630(void*, const char*);
 int fn_800B4000(ChrU*, int, Vec*, int, int);
 f32 fn_8001E064(int);
@@ -29,7 +28,7 @@ static inline int Node(ChrU* c, const char* const& n) {
 static inline void PosI(ChrU* c, int i, Vec* out) {
     Vec v, t;
     ZERO(t);
-    fn_800B4000(c, Node(c, STR(0x26)), &t, i, 0);
+    fn_800B4000(c, Node(c, "root"), &t, i, 0);
     *(W3*)&v = *(W3*)&t;
     v.y = fn_8001E064(c->m5a);
     *(W3*)out = *(W3*)&v;
@@ -37,7 +36,7 @@ static inline void PosI(ChrU* c, int i, Vec* out) {
 static inline void PosF(ChrU* c, f32 f, Vec* out) {
     Vec v, t;
     ZERO(t);
-    fn_800B4000(c, Node(c, STR(0x26)), &t, (int)f, 0);
+    fn_800B4000(c, Node(c, "root"), &t, (int)f, 0);
     *(W3*)&v = *(W3*)&t;
     v.y = fn_8001E064(c->m5a);
     *(W3*)out = *(W3*)&v;
@@ -70,7 +69,7 @@ static inline int Len(ChrU* c) {
 }
 Vec fn_800B3A1C(ChrU* c, int flag, int idx) {
     Vec p, a, b;
-    if (!fn_800B4000(c, Node(c, STR(0x17F)), &p, idx, 0)) Full(c, idx, &p);
+    if (!fn_800B4000(c, Node(c, "cam"), &p, idx, 0)) Full(c, idx, &p);
     Anm* m = c->m7c;
     if (m != NULL && (m->m8 & 0x200)) {
         f32 fr;
@@ -96,7 +95,7 @@ Vec fn_800B3A1C(ChrU* c, int flag, int idx) {
         }
         p.z = 0.0f;
     }
-    if (flag != 0) p.y += fn_800A7370(c->data, STR(0x183));
+    if (flag != 0) p.y += fn_800A7370(c->data, STR_CAM_HEIGHT);
     Sc* sc = fn_800AAD2C();
     if (sc != NULL) {
         f32 lim = (int)sc->m34;

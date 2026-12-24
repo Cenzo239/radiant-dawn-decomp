@@ -7,13 +7,9 @@
    - Saved registers: the lookup's locals in the order e, i, n with a u16 count,
      the rule lookup one inline deeper than that, the name an own local. */
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A64AC.h"
 
 extern "C" {
-
-extern u8* lbl_804CB650;
-extern u8* lbl_804CB698;
-extern const f32 lbl_804CD2C8;
-extern const f32 lbl_804CD2CC;
 
 int fn_80109A2C(u8**); /* reads one number of a table header; the first is the entry count */
 int fn_80291188(const char*, const char*); /* strcmp */
@@ -48,9 +44,9 @@ static inline int Index98(const char* name) {
 f32 fn_800A7370(Params* self, const char* name) {
     int i = Index98(name);
     if (i < 0) {
-        return lbl_804CD2C8;
+        return 0.0f;
     }
-    return lbl_804CD2CC * self->v[i];
+    return 0.00390625f * self->v[i];
 }
 
 struct Entry154 {

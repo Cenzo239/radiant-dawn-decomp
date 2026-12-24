@@ -1,12 +1,11 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AE940.h"
 
 // Background model: load the files of one scene entry.
 extern "C" {
 struct BgM { u32 flags; u8 p4[0x5C - 4]; f32 m5c; };
 struct Bg { u8 p[0x34]; f32 m34; void* m38; BgM* m3c; void* m40; };
 struct BgE { u8 p[4]; const char* m4; };
-extern char lbl_803656F8[];
-#define S(a) (lbl_803656F8 + ((a) - 0x803656F8))
 long long OSGetTime();
 void fn_80011CBC(void*, void*);
 void fn_80006EE0(void*);
@@ -55,15 +54,15 @@ int fn_800AE940(Bg* b, int k) {
     }
     const char* n = fn_800A7CE8(k)->m4;
     if (n == NULL) return 0;
-    fn_80290DDC(f.buf, lbl_803656F8, n, n);
-    if (fn_8023F9F4(fn_8017F37C(f.buf, S(0x80365702), 0)) == 0x40000) return 0;
-    b->m38 = fn_8023F1A4(fn_8017F37C(f.buf, S(0x80365702), 0), 0x2040);
+    fn_80290DDC(f.buf, "sky/%s/%s", n, n);
+    if (fn_8023F9F4(fn_8017F37C(f.buf, ".cmp", 0)) == 0x40000) return 0;
+    b->m38 = fn_8023F1A4(fn_8017F37C(f.buf, ".cmp", 0), 0x2040);
     b->m3c = fn_80006E1C();
-    fn_80009214(b->m3c, fn_8017F37C(f.buf, S(0x80365707), 0), 0x2040);
-    fn_80009274(b->m3c, fn_8017F37C(f.buf, S(0x8036570B), 0), 0x2040);
-    fn_800092D4(b->m3c, fn_8017F37C(f.buf, S(0x8036570E), 0), 0x2040);
-    if (fn_8023F9F4(fn_8017F37C(f.buf, S(0x80365713), 0)) != 0x40000) {
-        fn_80009150(b->m3c, fn_8017F37C(f.buf, S(0x80365713), 0), 0x2040);
+    fn_80009214(b->m3c, fn_8017F37C(f.buf, ".gs", 0), 0x2040);
+    fn_80009274(b->m3c, fn_8017F37C(f.buf, ".g", 0), 0x2040);
+    fn_800092D4(b->m3c, fn_8017F37C(f.buf, ".tpl", 0), 0x2040);
+    if (fn_8023F9F4(fn_8017F37C(f.buf, ".ga", 0)) != 0x40000) {
+        fn_80009150(b->m3c, fn_8017F37C(f.buf, ".ga", 0), 0x2040);
         if (fn_8000A168(fn_80007F10(b->m3c), 0x19, &f.c)) {
             b->m3c->m5c = (f32)f.c / 100.0f;
         }
@@ -72,13 +71,13 @@ int fn_800AE940(Bg* b, int k) {
     b->m3c->flags |= 0x20000;
     fn_80008F54(b->m3c, 0x8C);
     fn_80008F5C(b->m3c, 3);
-    if (fn_80008110(b->m3c, S(0x80365717))) {
+    if (fn_80008110(b->m3c, "lens01")) {
         b->m40 = fn_800A91B0(b);
         fn_800A8B80(b->m40, b->m3c);
     } else {
         b->m40 = NULL;
     }
-    b->m34 = fn_800A84A4(S(0x8036571E));
+    b->m34 = fn_800A84A4(STR_SKY_SCALE);
     OSGetTime();
     return 1;
 }

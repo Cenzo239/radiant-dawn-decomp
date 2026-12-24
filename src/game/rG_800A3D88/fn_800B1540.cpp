@@ -1,11 +1,9 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 #pragma auto_inline off
 
 extern "C" {
-
-extern char lbl_803657E8[];
-extern u8 lbl_80382550[];
 
 void fn_80290DDC(char*, const char*, ...);
 int fn_8023F9F4(char*);
@@ -55,7 +53,7 @@ static inline int HasAnimFile(ChrData* d, int i, char* buf) {
     if (d == NULL) {
         return 0;
     }
-    fn_80290DDC(buf, lbl_803657E8 + 0x62, d->name, d->anims[i].name);
+    fn_80290DDC(buf, "zu/%s/%s.tpl", d->name, d->anims[i].name);
     return fn_8023F9F4(buf) != 0x40000;
 }
 
@@ -132,7 +130,7 @@ void fn_800B2994(Chr* c, f32 a) {
 Vec fn_800B5C3C(Chr* c) {
     f32 m[12];
     Vec d;
-    f32 z = fn_800A84A4(lbl_803657E8 + 0x1D7);
+    f32 z = fn_800A84A4(STR_CHARGE_DISTANCE);
     ZERO_VEC(d);
     d.z = -z;
     fn_80312654(m, 'y', 0.017453292f * fn_8001E064(c->m58));
@@ -213,7 +211,7 @@ BOOL fn_800BD218(Chr* c) {
 }
 
 BOOL fn_800BD22C(Chr* c) {
-    if ((c->m7c->flags & 0x40) && fn_800A7460(c->data, lbl_803657E8 + 0x325) != NULL) {
+    if ((c->m7c->flags & 0x40) && fn_800A7460(c->data, STR_KILL_STOP) != NULL) {
         return 1;
     }
     return 0;

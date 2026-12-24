@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800BEEF4.h"
 
 // Attached effect: launch toward a target, children first.
 extern "C" {
@@ -30,7 +31,6 @@ struct Eff {
     u8 m82[6];
 };
 extern u8 lbl_803825A8[];
-extern char lbl_80365B64[];
 u8 fn_800A6844(void*, int);
 f32 fn_800A84A4(const char*);
 void fn_8001E9E4(Mt, Vec*);
@@ -46,7 +46,6 @@ void fn_800C0478(Eff* e, Vec v, int n) {
     Mt m;
     Vec p, d, t;
     Eff* c;
-    const char* s;
     f32 a, f, h, dist, r, g;
     if (e->m34 == NULL) return;
     c = e->m1c;
@@ -61,30 +60,26 @@ void fn_800C0478(Eff* e, Vec v, int n) {
     g = 10.0f;
     switch (fn_800A6844(e->m38, -1)) {
     case 2: case 5:
-        s = lbl_80365B64;
-        a = fn_800A84A4(s + 0x48);
-        g = fn_800A84A4(s + 0x51);
-        f = fn_800A84A4(s + 0x5A);
-        h = fn_800A84A4(s + 0x63);
+        a = fn_800A84A4(STR_JAVELIN_SPEED);
+        g = fn_800A84A4(STR_JAVELIN_OFFSET);
+        f = fn_800A84A4(STR_JAVELIN_TURN);
+        h = fn_800A84A4(STR_JAVELIN_SWAY);
         break;
     case 3: case 6:
         if (n < 0) return;
-        s = lbl_80365B64;
-        g = fn_800A84A4(s + 0x6C);
-        f = fn_800A84A4(s + 0x75);
-        h = fn_800A84A4(s + 0x7E);
+        g = fn_800A84A4(STR_HANDAXE_OFFSET);
+        f = fn_800A84A4(STR_HANDAXE_TURN);
+        h = fn_800A84A4(STR_HANDAXE_SWAY);
         break;
     case 15:
-        s = lbl_80365B64;
-        a = fn_800A84A4(s + 0x87);
-        g = fn_800A84A4(s + 0x8E);
-        f = fn_800A84A4(s + 0x95);
+        a = fn_800A84A4(STR_ARROW_SPEED);
+        g = fn_800A84A4(STR_ARROW_OFFSET);
+        f = fn_800A84A4(STR_ARROW_TURN);
         break;
     case 4: case 7:
-        s = lbl_80365B64;
-        a = fn_800A84A4(s + 0x9C);
-        g = fn_800A84A4(s + 0xA5);
-        f = fn_800A84A4(s + 0xAE);
+        a = fn_800A84A4(STR_LIGHT_SPEED);
+        g = fn_800A84A4(STR_LIGHT_OFFSET);
+        f = fn_800A84A4(STR_LIGHT_TURN);
         break;
     case 0: case 1: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
         break;

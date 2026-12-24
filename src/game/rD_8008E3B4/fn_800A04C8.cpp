@@ -1,21 +1,9 @@
 /* Event lookups: 0x800A04C8.. */
 #include "game/rD_8008E3B4/evflags.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 
 extern "C" {
 
-typedef struct EvFilter {
-    s16 a;
-    s16 b;
-    s16 c;
-    s16 d;
-    s16 d2;
-    u8 e;    /* 0xA */
-} EvFilter;
-extern EvFilter lbl_803E50B0;
-
-extern u8 lbl_80381BD4[];
-extern u8 lbl_80381B80[];
-extern char lbl_80364B30[];
 extern u8 lbl_803C8DA0[];
 extern u32 lbl_804CB700;
 typedef struct BattleCur {
@@ -170,7 +158,7 @@ void fn_800A0998(int n, void* parent)
     p = evNth(n);
     lbl_803E50B0.e = 0;
     proc = fn_80081194(lbl_80381B80, parent);
-    flagClrBit(&lbl_803CAB38, flagFindW(&lbl_803CAB38, lbl_80364B30));
+    flagClrBit(&lbl_803CAB38, flagFindW(&lbl_803CAB38, "gf_canceled"));
     lbl_804CB700 &= ~1;
     ((RunBits*)&lbl_804CB700)->b4 = 0;
     *(void**)(fn_800C3558() + 0x20) = proc;

@@ -1,5 +1,6 @@
 /* Controller polling. */
 #include "game/rJ_800799AC/pad.h"
+#include "game/rJ_800799AC/pad_vt.h"
 
 struct PadData {
     Pad* pads[4];        /* 0x00 */
@@ -162,9 +163,6 @@ void fn_803234A0(int chan, int cmd);
 void fn_80337248(int chan, int cmd);
 int fn_80337348(void);
 void fn_80079978(void* p);
-extern void* lbl_80380978[];
-extern void* lbl_80380A64[];
-extern void* lbl_80380B50[];
 
 /* Pad::Rumble, base version */
 void fn_8007C06C(Pad* p, int t) {
@@ -231,10 +229,10 @@ void fn_8007C0E4(Pad* p, u8* wii, PadStatus* s) {
     p->vD4(p->v14());
 }
 
-/* Destructor of the Wii Remote pad */
+/* Destructor of the GameCube controller */
 Pad* fn_8007C30C(Pad* p, int del) {
     if (p != 0) {
-        *(void***)p = lbl_80380978;
+        *(PadVt**)p = &lbl_80380978;
         p->vAC();
         if (del > 0) {
             fn_80079978(p);
@@ -284,7 +282,7 @@ int fn_8007CA68(void) {
 
 Pad* fn_8007CA74(Pad* p, int del) {
     if (p != 0) {
-        *(void***)p = lbl_80380A64;
+        *(PadVt**)p = &lbl_80380A64;
         p->vAC();
         if (del > 0) {
             fn_80079978(p);
@@ -329,7 +327,7 @@ int fn_8007CBCC(Pad* p) {
 
 Pad* fn_8007D418(Pad* p, int del) {
     if (p != 0) {
-        *(void***)p = lbl_80380B50;
+        *(PadVt**)p = &lbl_80380B50;
         p->vAC();
         if (del > 0) {
             fn_80079978(p);
@@ -367,11 +365,9 @@ int fn_8007D568(Pad* p) {
     }
 }
 
-extern void* lbl_80380C3C[];
-
 Pad* fn_8007DDB4(Pad* p, int del) {
     if (p != 0) {
-        *(void***)p = lbl_80380C3C;
+        *(PadVt**)p = &lbl_80380C3C;
         p->vAC();
         if (del > 0) {
             fn_80079978(p);

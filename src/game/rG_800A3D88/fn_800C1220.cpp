@@ -1,17 +1,122 @@
+/* Battle window processes: the HP gauge plate of one side (Title), the battle forecast (Title2), the name plate of one
+   side (Title3) and the tweens that fade and slide them. The table of their texture files and all their scripts are
+   here: the .data of the original translation unit, 0x80382650-0x803827A8. */
 #include "game/rG_800A3D88/types.h"
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the file names and the names of the processes are .rodata */
 
 extern "C" {
 
+struct Title;
+struct Title2;
+struct Title3;
+struct TweenB;
+struct TweenS;
+
+void fn_800C1280(Title*);
+void fn_800C1340(Title*);
+void fn_800C13A4(Title*);
+void fn_800C18A4(Title*);
+void fn_800C219C(Title*);
+void fn_800C229C(Title*);
+void fn_800C2310();
+void fn_800C2364(Title2*);
+void fn_800C23C8(Title2*);
+void fn_800C2D60(Title2*);
+void fn_800C2D88(Title2*);
+void fn_800C2DE8(Title2*);
+void fn_800C2E84(Title3*);
+void fn_800C2F24(Title3*);
+void fn_800C2F88(Title3*);
+void fn_800C308C(Title3*);
+void fn_800C31EC(Title3*);
+void fn_800C32EC(Title3*);
+void fn_800C3374(TweenB*);
+void fn_800C3460(TweenS*);
+
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern const char* lbl_80382650[][2];
 extern u8 lbl_80382688[];
 extern u8 lbl_803826D8[];
 extern u8 lbl_80382728[];
 extern u8 lbl_80382778[];
 extern u8 lbl_80382790[];
-extern void* lbl_804CB6B4;
-extern void* lbl_804CB6B8;
+#else
+/* Texture file of the windows: [Save1::lang][wide screen (fn_801D09F0)] */
+const char* lbl_80382650[7][2] = {
+    {"window/krbtlwin.cms", "window/krbtlwin.cms"},
+    {"window/krbtlwin_en.cms", "window/krbtlwin_en_w.cms"},
+    {"window/krbtlwin_de.cms", "window/krbtlwin_de_w.cms"},
+    {"window/krbtlwin_fr.cms", "window/krbtlwin_fr_w.cms"},
+    {"window/krbtlwin_es.cms", "window/krbtlwin_es_w.cms"},
+    {"window/krbtlwin_it.cms", "window/krbtlwin_it_w.cms"},
+    {"window/krbtlwin_en.cms", "window/krbtlwin_en_w.cms"},
+};
+
+/* Process scripts, run by rJ_800799AC/fn_8008580C.cpp. The upper half of a command word is its argument:
+   0x2003 name, 0x1001 label, 0x2004 callback at the end, 0x2005 callback every frame, 0x200F call,
+   0x201A call every frame until a jump or a break, 0x100A wait a frame, 0x1028 wait (milliseconds),
+   0x1110 wait for the file reads, 0x100B stop here until a jump, 0 end.
+   Label 10 is the closing part of a window; the name plate goes on to it by itself after one second. */
+void* lbl_80382688[19] = {
+    (void*)0x2003, (void*)"E_BWinHpGauge",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C1280,
+    (void*)0x2004, (void*)fn_800C229C,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C1340,
+    (void*)0x2005, (void*)fn_800C18A4,
+    (void*)0x200F, (void*)fn_800C13A4,
+    (void*)0x100B,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C219C,
+    0,
+};
+void* lbl_803826D8[20] = {
+    (void*)0x2003, (void*)"E_BWinBattleInfo",
+    (void*)0x54911001,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C2310,
+    (void*)0x2004, (void*)fn_800C2DE8,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C2364,
+    (void*)0x2005, (void*)fn_800C2D60,
+    (void*)0x200F, (void*)fn_800C23C8,
+    (void*)0x100B,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C2D88,
+    0,
+};
+void* lbl_80382728[19] = {
+    (void*)0x2003, (void*)"E_BWinName",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800C2E84,
+    (void*)0x2004, (void*)fn_800C32EC,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_800C2F24,
+    (void*)0x2005, (void*)fn_800C308C,
+    (void*)0x200F, (void*)fn_800C2F88,
+    (void*)0x03E81028,
+    (void*)0x000A1001,
+    (void*)0x200F, (void*)fn_800C31EC,
+    0,
+};
+/* tween of a u8 field (TweenB) */
+void* lbl_80382778[6] = {
+    (void*)0x2003, (void*)"E_IntplValueProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800C3374,
+    0,
+};
+/* tween of an s16 field (TweenS) */
+void* lbl_80382790[6] = {
+    (void*)0x2003, (void*)"E_IntplValueProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_800C3460,
+    0,
+};
+#endif
 
 struct Save1 { u8 pad[0x1BC8]; u8 lang; };
 Save1* fn_8024BC94();
@@ -304,29 +409,6 @@ void fn_800C3460(TweenS* w) {
     if (w->t == w->n) {
         fn_80083B78(w);
     }
-}
-
-void* fn_800C3558() {
-    return lbl_804CB6B4;
-}
-
-void fn_800C3560(void* v) {
-    lbl_804CB6B4 = v;
-}
-
-struct Fl { u8 pad[0x1F]; u8 m1f; };
-
-void fn_800C3568(void* v) {
-    ((Fl*)lbl_804CB6B4)->m1f = 1;
-    lbl_804CB6B4 = v;
-}
-
-void* fn_800C357C() {
-    return lbl_804CB6B8;
-}
-
-void fn_800C3584(void* v) {
-    lbl_804CB6B8 = v;
 }
 
 #define TWEEN_B(t, field, target, zero, cnt)                  \

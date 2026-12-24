@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 extern "C" {
 struct Vec { f32 x, y, z; };
@@ -17,7 +18,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-extern char lbl_80365064[];
 f32 fn_800A84A4(const char*);
 int fn_800BD280(Tgt*);
 Vec fn_800B3A1C(Tgt*, int, int);
@@ -72,28 +72,24 @@ extern Snd* lbl_804CB5B8;
 #define ADV(q) (q = (Body*)((u8*)q + 4))
 // Battle body: start a screen shake and a rumble for hit types 0x6D..0x6F.
 void fn_800A4BDC(Body* b, int k) {
-    const char* s;
     int r = 0;
     int a = 0;
     f32 v = 0.0f;
     switch (k) {
     case 0x6E:
-        s = lbl_80365064;
-        a = (int)fn_800A84A4(s + 0x1A);
-        v = fn_800A84A4(s + 0x27);
-        r = (int)fn_800A84A4(s + 0x36);
+        a = (int)fn_800A84A4(STR_HIT_TIME);
+        v = fn_800A84A4(STR_HIT_SIZE);
+        r = (int)fn_800A84A4(STR_HIT_PAD);
         break;
     case 0x6F:
-        s = lbl_80365064;
-        a = (int)fn_800A84A4(s + 0x45);
-        v = fn_800A84A4(s + 0x52);
-        r = (int)fn_800A84A4(s + 0x61);
+        a = (int)fn_800A84A4(STR_CRITICAL_TIME);
+        v = fn_800A84A4(STR_CRITICAL_SIZE);
+        r = (int)fn_800A84A4(STR_CRITICAL_PAD);
         break;
     case 0x6D:
-        s = lbl_80365064;
-        a = (int)fn_800A84A4(s + 0x70);
-        v = fn_800A84A4(s + 0x7D);
-        r = (int)fn_800A84A4(s + 0x8C);
+        a = (int)fn_800A84A4(STR_GUARD_TIME);
+        v = fn_800A84A4(STR_GUARD_SIZE);
+        r = (int)fn_800A84A4(STR_GUARD_PAD);
         break;
     }
     if (a != 0 && b->m88 >= 0) {

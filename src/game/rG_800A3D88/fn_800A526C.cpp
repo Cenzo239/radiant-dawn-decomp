@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 extern "C" {
 struct Vec { f32 x, y, z; };
@@ -17,7 +18,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-extern char lbl_80365064[];
 f32 fn_800A84A4(const char*);
 int fn_800BD280(Tgt*);
 Vec fn_800B3A1C(Tgt*, int, int);
@@ -92,16 +92,15 @@ f32 fn_800A526C(Body* b) {
     if (!(b->m72 & 0x200)) return m;
     if (b->m7c != NULL && (b->m7c->m8 & 0x100)) {
         Tgt* t = Target(b);
-        if (t != NULL) return fn_800A7370(t->m78, lbl_80365064 + 0xC4);
+        if (t != NULL) return fn_800A7370(t->m78, STR_CAM_SCALE);
     }
-    const char* s = lbl_80365064;
     Tgt* c;
     Body* q;
     int i;
     for (q = b, i = 0; i < 2; i++, ADV(q)) {
         c = q->mA0[0];
         if (fn_800BD280(c)) {
-            f32 v = fn_800A7370(c->m78, s + 0xC4);
+            f32 v = fn_800A7370(c->m78, STR_CAM_SCALE);
             if (m < v) m = v;
         }
     }

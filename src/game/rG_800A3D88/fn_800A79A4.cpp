@@ -1,9 +1,8 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A64AC.h"
 
 // Battle data: find a table 0x10 entry by name, take one of its five slots (with fallbacks) and return that table 0x18 entry.
 extern "C" {
-extern u8* lbl_804CB664;
-extern u8* lbl_804CB668;
 int fn_80109A2C(u8**);
 int fn_80291188(const char*, const char*);
 struct Entry10 { const char* name; s16 slot[5]; u8 pad[2]; };

@@ -1,7 +1,7 @@
 #ifndef RJ_800799AC_PROC_INL_H
 #define RJ_800799AC_PROC_INL_H
 
-#include "game/rJ_800799AC/proc.h"
+#include "game/rJ_800799AC/proc_bss.h"
 
 /* Teardown walkers spelled out layer by layer: in the original each recursive
  * walker was auto-inlined to a fixed depth, and that expansion was then inlined
@@ -9,9 +9,6 @@
  * layers end in a call. */
 
 extern "C" {
-extern u8 lbl_803E4E88[0x20];
-extern Proc* lbl_803E4E60[10];
-extern Proc** lbl_804CB5C8;
 void fn_8008130C(Proc* p);
 void fn_800815A8(Proc* p);
 void fn_80081948(Proc* p);
@@ -35,9 +32,9 @@ MARK_LAYER(mark3, mark2)
 #define FREE_TAIL(q, l)                                                        \
     if (!(q->flags & PROC_FREED)) {                                            \
         q->flags |= PROC_FREED;                                                \
-        ((ProcLock*)lbl_803E4E88)->lock();                                     \
+        sProcLock.lock();                                                      \
         *--lbl_804CB5C8 = q;                                                   \
-        ((ProcLock*)lbl_803E4E88)->unlock();                                   \
+        sProcLock.unlock();                                                    \
         OSRestoreInterrupts(l);                                                \
     }
 

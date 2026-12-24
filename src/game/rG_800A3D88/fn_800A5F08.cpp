@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 // Battle camera: start a camera effect if it differs from the running one.
 extern "C" {
@@ -7,7 +8,10 @@ struct CamR { u8 p[0x18]; int m18; };
 struct Mod { u8 p[0x44]; CamR* m44; u8 p48[0x58 - 0x48]; f32 m58; };
 struct Tgt { u8 p[0x80]; void* m80; };
 struct Body {
-    u8 p[0x72];
+    u8 p[0x6D];
+    u8 m6d;
+    u8 m6e;
+    u8 p6f[3];
     u16 m72;
     u8 p74;
     u8 m75;
@@ -21,7 +25,9 @@ struct Body {
     void* m9c;
 };
 Cam* fn_800A6C38(void*);
-Cam* fn_800A5DE8(Body*);
+char* strcpy(char*, const char*);
+void fn_80291110(char*, const char*); /* strcat */
+Cam* fn_800A8324(const char*);
 #if TARGET_PC
 FE10_PROTO ptr32<void> fn_800B175C(void*, int);
 #else
@@ -66,6 +72,21 @@ static inline int Start(Body* b, Cam* c, BOOL adj) {
         b->m78->m58 = b->m78->m44->m18;
     }
     return r;
+}
+/* The camera that keeps both in view, by how far they stand from each other (m76) and by the size of the unit. */
+Cam* fn_800A5DE8(Body* b) {
+    char buf[0x40];
+    buf[0] = 0;
+    switch (b->m76) {
+    case 0: strcpy(buf, STR_FOCUS_NEAR); break;
+    case 1: strcpy(buf, STR_FOCUS_FAR); break;
+    case 2: strcpy(buf, STR_FOCUS_AIR_NEAR); break;
+    case 3: strcpy(buf, STR_FOCUS_AIR_FAR); break;
+    case 4: strcpy(buf, STR_FOCUS_WALL); break;
+    }
+    if (b->m6d) fn_80291110(buf, STR_MIDDLE);
+    if (b->m6e) fn_80291110(buf, STR_LARGE);
+    return fn_800A8324(buf);
 }
 int fn_800A5F08(Body* b, void* e, int k) {
     BOOL adj = 0;

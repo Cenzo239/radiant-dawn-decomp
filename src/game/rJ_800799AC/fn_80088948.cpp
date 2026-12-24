@@ -1,18 +1,14 @@
 /* fn_80088948: script command "end by name". Finds the live process whose name matches
  * the script argument and ends it (Proc_End inlined to its fixed depth: unlink, mark,
  * cleanup, free). The name search steps an explicit byte offset beside the counter. */
-#include "game/rJ_800799AC/proc.h"
+#include "game/rJ_800799AC/proc_bss.h"
 extern "C" {
-extern u8 lbl_803E4E88[0x20];
-extern Proc* lbl_803E4E60[10];
-extern Proc** lbl_804CB5C8;
-extern Proc lbl_803D9A58[0x100];
 void fn_8008130C(Proc* p);
 void fn_800815A8(Proc* p);
 void fn_80081948(Proc* p);
 }
 #pragma inline_max_size(5000)
-#define FREE_TAIL(q, l) if (!(q->flags & PROC_FREED)) { q->flags |= PROC_FREED; ((ProcLock*)lbl_803E4E88)->lock(); *--lbl_804CB5C8 = q; ((ProcLock*)lbl_803E4E88)->unlock(); OSRestoreInterrupts(l); }
+#define FREE_TAIL(q, l) if (!(q->flags & PROC_FREED)) { q->flags |= PROC_FREED; sProcLock.lock(); *--lbl_804CB5C8 = q; sProcLock.unlock(); OSRestoreInterrupts(l); }
 static inline void sUnlink(Proc* p) {
     if (p->next != 0) p->next->prev = p->prev;
     if (p->prev != 0) p->prev->next = p->next;

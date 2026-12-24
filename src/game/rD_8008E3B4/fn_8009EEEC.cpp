@@ -3,6 +3,7 @@
    (the ternary/inline forms put i and u in r8/r10 instead of r10/r8). */
 /* Event triggers: 0x8009E900..0x8009F630. */
 #include "game/rD_8008E3B4/types.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 
 extern "C" {
 
@@ -23,12 +24,8 @@ int fn_80291188(const char* a, const char* b); /* strcmp */
 
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB810;
-extern char lbl_80364B30[];
-extern u8 lbl_80381B80[];
-extern u8 lbl_80381BD4[];
 extern u8 lbl_803C8DA0[];
 extern u8 lbl_803C8E80[];
-extern u8 lbl_803E50B0[];
 extern u8 lbl_803EC898[];
 
 u8* fn_800C3558(void);
@@ -228,7 +225,7 @@ static inline BOOL evCheck(u8* p)
 static inline int evRun(void* parent, int kind, EvCond c)
 {
     EvProc* q;
-    lbl_803E50B0[0xa] = 0;
+    lbl_803E50B0.e = 0;
     q = (EvProc*)fn_80081194(lbl_80381BD4, parent);
     q->kind = kind;
     q->cond = c;
@@ -322,7 +319,7 @@ int fn_8009EEEC(void* parent)
     if (!evAny(1)) {
         return 0;
     }
-    if (flagGet(&lbl_803CAB38, lbl_80364B30 + 0x23)) {
+    if (flagGet(&lbl_803CAB38, "gf_gameover")) {
         return 0;
     }
     fn_8013F204();

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 
 // Battle scene controller: damage applied to the target.
 extern "C" {
@@ -20,9 +21,7 @@ struct Bat {
 };
 struct Sg { u8 p[0x15EC]; u32 flags; };
 extern Sg lbl_803C8E80;
-extern char lbl_80365488[];
 extern u8 lbl_80382220[];
-#define STR(n) (lbl_80365488 + (n))
 struct W3 { u32 a, b, c; };
 struct PP { u8 p[0x34]; int m34; int m38; f32 m3c; };
 struct QQ { u8 p[0x3E]; s16 m3e; };
@@ -87,14 +86,14 @@ int d;
     if (mode >= 0) {
         int k = p->m69;
         switch (mode) {
-        case 0: k = fn_800B727C(c, STR(0xAE)); break;
-        case 1: k = fn_800B727C(c, STR(0x16E)); break;
-        case 2: k = fn_800B727C(c, STR(0x173)); break;
+        case 0: k = fn_800B727C(c, STR_FLINCH); break;
+        case 1: k = fn_800B727C(c, STR_FALL); break;
+        case 2: k = fn_800B727C(c, STR_BLOWN_AWAY); break;
         }
-        if (k < 0) k = fn_800B727C(c, STR(0xAE));
+        if (k < 0) k = fn_800B727C(c, STR_FLINCH);
         int fl = 0xFFFF;
         if (fn_800B5CDC(c)) fl = 0x41;
-        if (fn_800B1B48(c, k, -1, fl, -1)) fn_800BD024(c, STR(0x49));
+        if (fn_800B1B48(c, k, -1, fl, -1)) fn_800BD024(c, STR_STANCE);
         if (p->m6b < p->m6a) c->m50 |= 0x800;
         else c->m50 &= ~0x800;
     }
@@ -110,9 +109,9 @@ int d;
             d = hp - g->to;
             Gg_Set(g, hp);
             if (isF) {
-                Shake(g, 0x1E, 4.0f * ((f32)d / (f32)g->m5c) + 3.0f, 0);
+                Shake(g, 0x1E, 3.0f + 4.0f * ((f32)d / (f32)g->m5c), 0);
             } else {
-                Shake(g, 0x15, 4.0f * ((f32)d / (f32)g->m5c) + 2.0f, 1);
+                Shake(g, 0x15, 2.0f + 4.0f * ((f32)d / (f32)g->m5c), 1);
             }
             if (d != 0) {
                 fn_800B38F0(&f.r3, c, -1);
@@ -128,14 +127,14 @@ int d;
         int n = 0;
         int e = 0;
         if (fn_801CFA90(p->m88)) {
-            t = fn_800A84A4(STR(0x17C));
-            n = (int)fn_800A84A4(STR(0x18B));
-            e = (int)fn_800A84A4(STR(0x19A));
+            t = fn_800A84A4(STR_MASTERY_SLOW_RATE);
+            n = (int)fn_800A84A4(STR_MASTERY_SLOW_TIME);
+            e = (int)fn_800A84A4(STR_MASTERY_SLOW_DELAY);
         }
         if (p->m88->m8 != 0) {
-            t = fn_800A84A4(STR(0x1A9));
-            n = (int)fn_800A84A4(STR(0x1B8));
-            e = (int)fn_800A84A4(STR(0x1C7));
+            t = fn_800A84A4(STR_KILL_SLOW_RATE);
+            n = (int)fn_800A84A4(STR_KILL_SLOW_TIME);
+            e = (int)fn_800A84A4(STR_KILL_SLOW_DELAY);
             if (lbl_803C8E80.flags & 0x200000) {
                 n <<= 3;
                 t *= 0.125f;
@@ -166,16 +165,16 @@ int d;
     if (isF) {
         fn_800B377C(&f.r2, c, -1);
         f.a2 = f.r2;
-        fn_802549C4(STR(0x1D6), &f.a2, 0.0f);
+        fn_802549C4("SFX_BTL_DAMAGE_SPECIAL1", &f.a2, 0.0f);
     } else {
         fn_800B377C(&f.r1, c, -1);
         f.a1 = f.r1;
-        fn_802549C4(STR(0x1EE), &f.a1, 0.0f);
+        fn_802549C4("SFX_BTL_DAMAGE_DOWN1", &f.a1, 0.0f);
     }
     if (p->m88->m8 != 0) {
         fn_800B377C(&f.r0, c, -1);
         f.a0 = f.r0;
-        fn_802549C4(STR(0x203), &f.a0, 0.0f);
+        fn_802549C4("SFX_BTL_DAMAGE_FINISH1", &f.a0, 0.0f);
     }
 }
 }

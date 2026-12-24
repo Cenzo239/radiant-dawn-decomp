@@ -18,6 +18,7 @@ void fn_8012E398(void* a, void* b);
 void fn_8012E88C(void* a, s8 i, u8 v);
 extern u8* lbl_804CB808;
 
+/* PersonGetYellLevel: level of the support of two persons, -1 if they are not partners */
 int fn_80091BAC(void* pidA, void* pidB)
 {
     u8* a = fn_8012CE54(pidA);
