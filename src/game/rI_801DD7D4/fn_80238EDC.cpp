@@ -1,16 +1,9 @@
 /* Archive/file entry manager: reference counts run up the parent chain. */
-#include "game/rI_801DD7D4/fn_thp.h"
+#include "game/rI_801DD7D4/fe_tu.h"
 
-struct FE {
-    u8 p0[0x50];
-    u32 flags;
-    u16 rc;
-    u8 p56[6];
-    FE* parent;
-};
 extern "C" {
-inline int fn_80238EDC(FE* e, int m) { return e->flags & m; }
-inline FE* fn_80238FB0(FE* e) { return e->parent; }
+int fn_80238EDC(FE* e, int m) { return e->flags & m; }
+FE* fn_80238FB0(FE* e) { return e->parent; }
 #pragma push
 #pragma use_lmw_stmw on
 #pragma inline_depth(4)

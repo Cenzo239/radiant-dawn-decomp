@@ -39,6 +39,7 @@ void fn_80176F7C(int, int, int, int, int);
 int fn_8012EA2C(void*, int);
 }
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803712B0), all of it from this function */
 struct DB { u8 pad[0x44]; };
 class DV : public DB {
 public:
@@ -88,7 +89,10 @@ static inline int cen3(WV* V, int k) { s16 a = V->v30(); int b = k ? fn_800CB0FC
 static inline int cs(int a) { return (s16)a; }
 static inline u8 clsOf(TT* t) { u8 v = t->x118; if ((s8)v == -1) return t->xec->xe1; return v; }
 #pragma inline_max_size(4000)
-extern "C" void fn_802125CC(WO* o) {
+/* inside a block: the code is generated once the token after the function is read, so the block's `}` keeps
+   pool_strings in force when the merged TU puts a `#pragma pop` after the function */
+extern "C" {
+void fn_802125CC(WO* o) {
     /*P*/
     int y4;
     int r31;
@@ -183,4 +187,5 @@ extern "C" void fn_802125CC(WO* o) {
         o->x50 = 0;
         o->m44.v2C(o->x38);
     }
+}
 }

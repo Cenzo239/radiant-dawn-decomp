@@ -1,12 +1,9 @@
-/* Message-queue worker pool: file statics at lbl_80423120. */
+/* Copy request thread: creates it and posts requests. Its queues, thread and stack are in copyreq_bss.h. */
 #include "game/rI_801DD7D4/fn_thp.h"
+#include "game/rI_801DD7D4/copyreq_bss.h"
 #pragma auto_inline off
 
 extern "C" {
-static u8 sQ1[0x20];
-static u8 sQ2[0x20];
-static u8 sThread[0x318];
-static u8 sStack[0x2000];
 extern u32 lbl_804CBF84;
 extern void* lbl_804CBF80;
 extern void* lbl_804CBF88;

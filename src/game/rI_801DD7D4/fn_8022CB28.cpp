@@ -25,7 +25,26 @@ int fn_800CA3DC(f32, const char*, int);
 void fn_800CB278(int, int, int, const char*, ...);
 void fn_801DA230(int, int, int);
 void fn_801DA2C0(int, int, int);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Pool order: the TU's .sdata2 starts with fn_8022C384's 1.0f and 0.0f, then the int-to-float constant
+   lbl_804CFF20, ahead of the table's "MMM_DEL" (lbl_804CFF28). No function that is left between them converts an
+   int, so that constant was probably made by one that the link dropped. This dead helper (force_active off,
+   dead-stripped; declared, so the TU generator keeps it) makes it. */
+void fe10_pool_order_8022CB28(volatile f32* f, int i);
+#pragma push
+#pragma force_active off
+void fe10_pool_order_8022CB28(volatile f32* f, int i) {
+    *f = i;
+}
+#pragma pop
+#pragma push
+#pragma readonly_strings on /* lbl_80371FF8, lbl_80372004 and lbl_80372010 are .rodata */
+/* command names of the string editor: characters, delete, back, decide */
+const char* lbl_803904A8[4] = { "MMM_EISUUJI", "MMM_DEL", "MMM_BACK", "MMM_DECIDE" };
+#pragma pop
+#else
 extern const char* lbl_803904A8[];
+#endif
 extern char lbl_80372034[];
 extern MF lbl_803904B8;
 struct KVX { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual int v34(); virtual int v38(); virtual int v3c(); virtual void v40(); virtual int v44(); };

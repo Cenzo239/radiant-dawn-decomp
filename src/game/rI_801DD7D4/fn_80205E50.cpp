@@ -36,6 +36,23 @@ static inline void setHelp(void* s, const char* t) {
     HbHelpBar* h = (HbHelpBar*)fn_801E5640(s, -0x1000, 0);
     if (h != NULL) h->a64 = t;
 }
+
+#if !TARGET_PC
+/* .sdata2 order: after fn_80205778's 1.0f (lbl_804CFAA0) the pool has the int-to-float conversion constant, 0.0f, 0.5f,
+   the 20.0f, 0.01f and 0.8f of the tab strips (fn_802114BC and its neighbours) and only then this function's 0.75f
+   (lbl_804CFAC4), although it comes first in the code: the tab strips are probably virtual functions written inside
+   their classes, which MWCC parses, making their literals, before this function and emits at the end. These dead
+   helpers (force_active off, dead-stripped; declared, so the TU generator keeps them) make the constants here in that
+   order. They are two because MWCC makes a conversion constant only after all literals of the same function. */
+extern "C" void fe10_sdata2_order_80205E50(void);
+extern "C" void fe10_sdata2_order_80205E50_1(void);
+#pragma push
+#pragma force_active off
+extern "C" void fe10_sdata2_order_80205E50(void) { volatile double d; volatile int i = 0; d = i; }
+extern "C" void fe10_sdata2_order_80205E50_1(void) { volatile float f; f = 0.0f; f = 0.5f; f = 20.0f; f = 0.01f; f = 0.8f; }
+#pragma pop
+#endif
+
 extern "C" void fn_80205E50(Sc* s) {
     {
         HbHelpBar* b = new HbHelpBar;

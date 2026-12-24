@@ -1,6 +1,8 @@
 #include "game/rI_801DD7D4/types.h"
 extern "C" {
-#pragma pool_strings on
+/* the TU's string pool: "MH_BCHAR" (returned by fn_8022A7C0), then "SFX_SYS_NAME_WINDOW_MOVE2" at 9. By label
+   like fn_80226BF0.cpp, the other file of the unit that names it: the pool then has one definition. */
+extern char lbl_80371F70[];
 #if TARGET_PC
 FE10_PROTO const char* fn_8022B6DC(ptr32<const void>, int, int);
 #else
@@ -45,7 +47,6 @@ void fn_8022A6E4(TW* o) {
 
 struct TB { u8 p[0x40]; void* x40; s16 x44, x46, x48, x4a, x4c, x4e, x50, x52; u8 p2[8]; f32 x5c; };
 static inline int flg(u32 v, u32 m) { return v & m; }
-const char* dummy1() { return "MH_BCHAR"; }
 void fn_8022B07C(TB* o) {
     if (inputBlocked()) return;
     u32 press;
@@ -163,7 +164,7 @@ void fn_8022B07C(TB* o) {
         }
     }
     if (ox != o->x4c || oy != o->x4e || oz != o->x4a) {
-        fn_80253EE4("SFX_SYS_NAME_WINDOW_MOVE2", 0.0f);
+        fn_80253EE4(lbl_80371F70 + 9, 0.0f); /* "SFX_SYS_NAME_WINDOW_MOVE2" */
     }
 }
 }

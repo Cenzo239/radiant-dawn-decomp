@@ -1,10 +1,10 @@
 #include "game/auto/m2c_prelude.h"
-M2C_UNK fn_802357A8();
-M2C_UNK fn_80237B3C();
-M2C_UNK fn_80237DE8();
-M2C_UNK fn_802FAED4();
-s32 fn_8031D34C();
-M2C_UNK fn_8032F774();
+M2C_UNK fn_802357A8(void);
+M2C_UNK fn_80237B3C(void);
+M2C_UNK fn_80237DE8(void);
+M2C_UNK fn_802FAED4(void *);
+s32 fn_8031D34C(void *, void *, s32);
+M2C_UNK fn_8032F774(s32);
 extern u8 lbl_80420420[0x200];
 extern u8 lbl_80420680[0x40];
 #if TARGET_PC

@@ -1,10 +1,9 @@
 /* fn_8023BF78: open (or re-reference) an archive/file entry by name and wait until it is loaded.
    Sibling of fn_8023C9C8; takes one more reference and returns the entry's data pointer. */
-#include "game/rI_801DD7D4/fn_fe.h"
+#include "game/rI_801DD7D4/fe_tu.h"
 extern "C" {
 extern s8 lbl_804CAA9C;
 extern void* lbl_804CBF94;
-extern u8 lbl_80390C58[];
 void* fn_8030EB98(void*);
 void fn_8023E264(int, int);
 void fn_8023E8EC(int, int);

@@ -1,4 +1,4 @@
-#include "game/rI_801DD7D4/fn_fe.h"
+#include "game/rI_801DD7D4/fe_tu.h"
 extern "C" {
 extern void* lbl_804CBF90;
 extern void* lbl_804CBF94;

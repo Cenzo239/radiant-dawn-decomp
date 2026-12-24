@@ -1,6 +1,7 @@
 #include "game/rI_801DD7D4/types.h"
 extern "C" {
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80371FA0: "#X%02X", "#x", the cursor sound) */
 void* memset(void*, int, u32);
 #if TARGET_PC
 FE10_PROTO int fn_8022B620(ptr32<const void>);

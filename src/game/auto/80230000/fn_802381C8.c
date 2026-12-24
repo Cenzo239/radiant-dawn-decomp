@@ -1,10 +1,9 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rI_801DD7D4/copyreq_bss.h"
 M2C_UNK DCInvalidateRange();
 M2C_UNK fn_8031D284();
 M2C_UNK fn_8031D34C();
 M2C_UNK memmove();
-extern u8 lbl_80423120[0x20];
-extern u8 lbl_80423140[0x2338];
 
 void fn_802381C8(void) {
     s8 *sp8;

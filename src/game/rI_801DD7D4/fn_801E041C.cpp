@@ -2,6 +2,8 @@
  * The two key-label objects are real function-local statics (guard byte + inline constructor); check with
  *   python3 -I tools/check_func.py <this file> --strict-references -v --symbol-map <this file>.symbols.json
  * KB/KA/KC stand in for a small class hierarchy with virtual functions (vtables by label). */
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED60) */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
@@ -30,14 +32,12 @@ extern s8 lbl_804CBE1F;
 extern char lbl_8038C830[];
 extern char lbl_8038C7B8[];
 extern char lbl_8038C740[];
-extern char lbl_8036ED60[];
 extern char lbl_8038C8A8[];
-extern char lbl_8038C2C8[];
-extern char lbl_8038C668[], lbl_8038C2D4[], lbl_8038C594[], lbl_8038C2E0[], lbl_8038C4C0[], lbl_8038C448[], lbl_8038C3D0[], lbl_8038C2EC[], lbl_8038C2F8[];
+extern char lbl_8038C668[], lbl_8038C594[], lbl_8038C4C0[], lbl_8038C448[], lbl_8038C3D0[], lbl_8038C2F8[];
 extern char lbl_804CA930[8], lbl_804CA938[8];
 
 typedef struct Win {
-    void* vt0;
+    class KB** items; /* NULL-terminated */
     void* vt4;
     s16 x8, xa, xc, xe;
     s16 x10, x12, x14, x16;
@@ -90,17 +90,18 @@ Win* fn_801E041C(const char* s1, const char* s2) {
     Win* w;
     static KD sa(lbl_804CA930);
     static KE sc(lbl_804CA938);
+    static KB* items[] = { &sa, &sc, NULL }; /* lbl_8038C2EC */
     ((VK*)&sa)->v58(0);
     ((VK*)&sc)->v58(0);
-    ((VK*)&sa)->v74(s1 ? s1 : lbl_8036ED60);
-    ((VK*)&sc)->v74(s2 ? s2 : lbl_8036ED60 + 8);
+    ((VK*)&sa)->v74(s1 ? s1 : "M_ASK_Y");
+    ((VK*)&sc)->v74(s2 ? s2 : "M_ASK_N");
     ((VK*)&sa)->v60(0x1f);
     ((VK*)&sc)->v60(0x1f);
     ((VK*)&sa)->v68(4);
     ((VK*)&sc)->v68(4);
     w = (Win*)fn_80079150(0x28);
     if (w != NULL) {
-        w->vt0 = lbl_8038C2EC;
+        w->items = items;
         w->vt4 = lbl_8038C8A8;
         w->x8 = 0x80;
         w->xa = 0x9c;

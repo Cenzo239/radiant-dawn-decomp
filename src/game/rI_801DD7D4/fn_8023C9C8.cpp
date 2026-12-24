@@ -1,8 +1,7 @@
-#include "game/rI_801DD7D4/fn_fe.h"
+#include "game/rI_801DD7D4/fe_tu.h"
 extern "C" {
 extern s8 lbl_804CAA9C;
 extern void* lbl_804CBF94;
-extern u8 lbl_80390C58[];
 void* fn_8030EB98(void*);
 void fn_8023E264(int, int);
 void fn_8023E8EC(int, int);
@@ -64,7 +63,7 @@ static inline void feInit(FE* e) {
     e->a8 = 0;
 }
 #define H ((s8)*(u8*)&lbl_804CAA9C)
-#define TRY(fn, h) { int m = 0x2000; while (m != -1 && (p = (FE*)fn_8030EB98(lbl_804CBF94)) == NULL) { fn(h, m); m = nextMode(m); } }
+#define TRY(h, fn) { int m = 0x2000; while (m != -1 && (p = (FE*)fn_8030EB98(lbl_804CBF94)) == NULL) { fn(h, m); m = nextMode(m); } }
 extern "C" {
 #pragma push
 #pragma use_lmw_stmw on
@@ -117,13 +116,13 @@ void fn_8023C9C8(const char* name, u32 fl) {
 FE* fn_8023D9B8(void) {
     FE* p = (FE*)fn_8030EB98(lbl_804CBF94);
     if (p == NULL) {
-        TRY(fn_8023E264, H)
+        TRY(H, fn_8023E264)
         if (p == NULL) {
-            TRY(fn_8023E8EC, H)
+            TRY(H, fn_8023E8EC)
             if (p == NULL) {
-                TRY(fn_8023E264, -1)
+                TRY(-1, fn_8023E264)
                 if (p == NULL) {
-                    TRY(fn_8023E8EC, -1)
+                    TRY(-1, fn_8023E8EC)
                 }
             }
         }

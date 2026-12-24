@@ -89,6 +89,23 @@ static inline void help(Sc* o, const char* const& s) {
     W* h = fn_801E5640(o, -0x1000, 0);
     if (h) h->x64 = s;
 }
+
+#if !TARGET_PC
+/* .sdata2 order: the signed conversion constant (lbl_804CFA18) sits right after fn_801F19A0's 0.0f
+   and before fn_801F2228's 0.5f, although its first load is in fn_801F3A3C (an earlier function
+   made it without loading it). This dead helper (force_active off, dead-stripped; declared, so the
+   TU generator keeps it) makes it here. */
+void fe10_sdata2_order_801F1FB0(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_801F1FB0(void) {
+    volatile double d;
+    volatile int i = 0;
+    d = i;
+}
+#pragma pop
+#endif
+
 void fn_801F1FB0(Sc* o) {
     /*P*/
     W* a;

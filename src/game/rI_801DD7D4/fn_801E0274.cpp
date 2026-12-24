@@ -3,6 +3,7 @@
  *   python3 -I tools/check_func.py <this file> --strict-references -v --symbol-map <this file>.symbols.json
  * KB/KA/KC stand in for a small class hierarchy with virtual functions (vtables by label). */
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED60) */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
@@ -31,14 +32,12 @@ extern s8 lbl_804CBE1F;
 extern char lbl_8038C830[];
 extern char lbl_8038C7B8[];
 extern char lbl_8038C740[];
-extern char lbl_8036ED60[];
 extern char lbl_8038C8A8[];
-extern char lbl_8038C2C8[];
-extern char lbl_8038C668[], lbl_8038C2D4[], lbl_8038C594[], lbl_8038C2E0[], lbl_8038C4C0[], lbl_8038C448[], lbl_8038C3D0[], lbl_8038C2EC[], lbl_8038C2F8[];
+extern char lbl_8038C668[], lbl_8038C594[], lbl_8038C4C0[], lbl_8038C448[], lbl_8038C3D0[], lbl_8038C2F8[];
 extern char lbl_804CA930[8], lbl_804CA938[8];
 
 typedef struct Win {
-    void* vt0;
+    class KB** items; /* NULL-terminated */
     void* vt4;
     s16 x8, xa, xc, xe;
     s16 x10, x12, x14, x16;
@@ -79,11 +78,12 @@ Win* fn_801E0274(void* a) {
     Win* w;
     static KA sa("M_ASK_Y");
     static KC sc("M_ASK_N");
+    static KB* items[] = { &sa, &sc, NULL }; /* lbl_8038C2E0 */
     ((VO0*)&sa)->v58(0);
     ((VO0*)&sc)->v58(0);
     w = (Win*)fn_80079150(0x28);
     if (w != NULL) {
-        w->vt0 = lbl_8038C2E0;
+        w->items = items;
         w->vt4 = lbl_8038C8A8;
         w->x8 = 0x80;
         w->xa = 0x9c;

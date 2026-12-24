@@ -21,9 +21,6 @@ typedef struct FE10Node801E215C {
 extern float fn_801E3468();
 #pragma cplusplus on
 void *fn_801E2204(void *self, unsigned short *out, unsigned short *pos);
-extern "C" float lbl_804CF8E0, lbl_804CF8E4, lbl_804CF8E8;
-extern "C" float fn_801E3300(char *);
-extern "C" float fn_801E33B4(char *);
 
 extern "C" void fn_801E2924(char *self)
 {

@@ -1,8 +1,8 @@
 #include "game/auto/m2c_prelude.h"
-M2C_UNK fn_8031D284();
-M2C_UNK fn_8031D34C();
+int fn_8031D284(void *, void *, int);
+int fn_8031D34C(void *, void *, int);
 extern u8 lbl_804254B8[0x20];
-extern u8 lbl_804254D8[0x2338];
+extern u8 lbl_804254D8[0x20];
 
 void fn_8023BD70(s32 arg0, s8 *arg1) {
     s8 *sp8;

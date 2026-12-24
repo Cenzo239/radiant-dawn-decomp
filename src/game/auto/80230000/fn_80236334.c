@@ -1,10 +1,10 @@
 #include "game/auto/m2c_prelude.h"
-s32 OSDisableInterrupts();
-M2C_UNK OSRestoreInterrupts();
+s32 OSDisableInterrupts(void);
+void OSRestoreInterrupts(s32);
 #if TARGET_PC
 FE10_PROTO void * fn_802BCD60(void *);
 #else
-M2C_UNK fn_802BCD60();
+M2C_UNK fn_802BCD60(s32);
 #endif
 extern s32 lbl_804CBF50;
 #if TARGET_PC

@@ -1,9 +1,11 @@
-#include "game/rI_801DD7D4/fn_fe.h"
+/* fn_8023A0BC: archive/file entry manager, make a copy of an entry in the current heap: allocate its buffer and
+   queue the copy from `src`. Same allocation inlines as fn_802396CC.cpp: their per-call-site locals
+   are passed by reference, so that this function's own declaration order decides the registers. */
+#include "game/rI_801DD7D4/fe_tu.h"
 extern "C" {
 extern s8 lbl_804CAA9C;
 extern void* lbl_804CBF90;
 extern void* lbl_804CBF94;
-extern char lbl_80372758[];
 void fn_8023B5B0(FE*, const char*);
 char* fn_80291314(const char*, int);
 int fn_80291188(const char*, const char*);
@@ -47,18 +49,18 @@ static inline int nextMode(int m) {
     }
     return r;
 }
-static inline void evict1(int h, u32 size) {
+static inline void evict1(int& h, u32 size, int& m) {
     if (fn_80079088(h) < size) {
-        int m = 0x2000;
+        m = 0x2000;
         while (m != -1 && fn_80079088(h) < size) {
             fn_8023E264(h, m);
             m = nextMode(m);
         }
     }
 }
-static inline void evict2(int h, u32 size) {
+static inline void evict2(int& h, u32 size, int& m) {
     if (fn_8030E4C0(lbl_804CBF90, 0x20) < size) {
-        int m = 0x2000;
+        m = 0x2000;
         while (m != -1 && fn_8030E4C0(lbl_804CBF90, 0x20) < size) {
             fn_8023E8EC(h, m);
             if (fn_8030E4C0(lbl_804CBF90, 0x20) < size) {
@@ -68,38 +70,40 @@ static inline void evict2(int h, u32 size) {
         }
     }
 }
-static inline void* tail1(u32 size, const char* hint) {
-    int h = lbl_804CAA9C;
-    int p = h;
-    evict1(h, size);
+static inline void* tail1(u32 size, const char* hint, int& h, int& p, int& m) {
+    h = lbl_804CAA9C;
+    p = h;
+    evict1(h, size, m);
     p = (int)fn_80078D28(h, -size, hint, size);
     if (p == 0) fn_8007914C();
     return (void*)p;
 }
-static inline void* tail2(u32 size) {
-    int h = lbl_804CAA9C;
-    int p = h;
-    evict2(h, size);
+static inline void* tail2(u32 size, int& h, int& p, int& m) {
+    h = lbl_804CAA9C;
+    p = h;
+    evict2(h, size, m);
     p = (int)fn_8030E344(lbl_804CBF90, size, -0x20);
     if (p == 0) fn_8007914C();
     return (void*)p;
 }
-static inline void* head1(u32 size, const char* hint) {
-    int h = lbl_804CAA9C;
-    int p = h;
-    evict1(h, size);
+static inline void* head1(u32 size, const char* hint, int& h, int& p, int& m) {
+    h = lbl_804CAA9C;
+    p = h;
+    evict1(h, size, m);
     p = (int)fn_80078D28(h, size, hint, size);
     if (p == 0) { fn_8007914C(); fn_8023DE84(); }
     return (void*)p;
 }
-static inline void* head2(u32 size) {
-    int h = lbl_804CAA9C;
-    int p = h;
-    evict2(h, size);
+static inline void* head2(u32 size, int& h, int& p, int& m) {
+    h = lbl_804CAA9C;
+    p = h;
+    evict2(h, size, m);
     p = (int)fn_8030E344(lbl_804CBF90, size, 0x20);
     if (p == 0) { fn_8007914C(); fn_8023DE84(); }
     return (void*)p;
 }
+#pragma pool_strings on
+#pragma readonly_strings on
 static inline BOOL hasExt(const char* name, const char* const& ext) {
     char* p = fn_80291314(name, '.');
     if (p != NULL) return fn_80291188(p, ext) == 0;
@@ -107,9 +111,9 @@ static inline BOOL hasExt(const char* name, const char* const& ext) {
 }
 static inline u32 getFl(const char* name) {
     u32 x = 0;
-    if (hasExt(name, lbl_80372758)) x |= 0x0C000000;
-    if (hasExt(name, lbl_80372758 + 5)) x |= 0x08000000;
-    if (hasExt(name, lbl_80372758 + 10)) x |= 0x04000000;
+    if (hasExt(name, ".cmp")) x |= 0x0C000000;
+    if (hasExt(name, ".pak")) x |= 0x08000000;
+    if (hasExt(name, ".cms")) x |= 0x04000000;
     return x;
 }
 extern "C" {
@@ -120,6 +124,14 @@ int fn_8023A0BC(FE* e, const char* name, FE* src, u32 fl, int (*cb)(u32, u32, u3
     u32 x;
     u32 size;
     u32 f;
+    int hA; int pA; int mA;
+    int hB; int pB; int mB;
+    int hC; int pC; int mC;
+    int hD; int pD; int mD;
+    int hE; int pE; int mE;
+    int hF; int pF; int mF;
+    int hG; int pG; int mG;
+    int hH; int pH; int mH;
 /*E*/
     fn_8023B5B0(e, name);
     {
@@ -141,12 +153,12 @@ int fn_8023A0BC(FE* e, const char* name, FE* src, u32 fl, int (*cb)(u32, u32, u3
             int n = strlen(e->name) - 0xf;
             const char* hint = e->name + n;
             if (e->flags & 0x10) {
-                void* p = tail1(size + 1, hint);
+                void* p = tail1(size + 1, hint, hA, pA, mA);
                 e->data = (u32)p;
                 e->size = size;
                 *(u8*)(size + ((u32)p + 0x40000000)) = 0;
             } else {
-                void* p = tail1(size, hint);
+                void* p = tail1(size, hint, hB, pB, mB);
                 e->data = (u32)p;
                 e->size = size;
             }
@@ -156,12 +168,12 @@ int fn_8023A0BC(FE* e, const char* name, FE* src, u32 fl, int (*cb)(u32, u32, u3
         } else {
             strlen(e->name);
             if (e->flags & 0x10) {
-                void* p = tail2(size + 1);
+                void* p = tail2(size + 1, hC, pC, mC);
                 e->data = (u32)p;
                 e->size = size;
                 *(u8*)(size + ((u32)p + 0x40000000)) = 0;
             } else {
-                void* p = tail2(size);
+                void* p = tail2(size, hD, pD, mD);
                 e->data = (u32)p;
                 e->size = size;
             }
@@ -174,12 +186,12 @@ int fn_8023A0BC(FE* e, const char* name, FE* src, u32 fl, int (*cb)(u32, u32, u3
             int n = strlen(e->name) - 0xf;
             const char* hint = e->name + n;
             if (e->flags & 0x10) {
-                void* p = head1(size + 4, hint);
+                void* p = head1(size + 4, hint, hE, pE, mE);
                 e->data = (u32)p;
                 e->size = size;
                 ((u32*)((u32)p + 0x40000000))[size] = 0;
             } else {
-                void* p = head1(size, hint);
+                void* p = head1(size, hint, hF, pF, mF);
                 e->data = (u32)p;
                 e->size = size;
             }
@@ -189,12 +201,12 @@ int fn_8023A0BC(FE* e, const char* name, FE* src, u32 fl, int (*cb)(u32, u32, u3
         } else {
             strlen(e->name);
             if (e->flags & 0x10) {
-                void* p = head2(size + 4);
+                void* p = head2(size + 4, hG, pG, mG);
                 e->data = (u32)p;
                 e->size = size;
                 ((u32*)((u32)p + 0x40000000))[size] = 0;
             } else {
-                void* p = head2(size);
+                void* p = head2(size, hH, pH, mH);
                 e->data = (u32)p;
                 e->size = size;
             }

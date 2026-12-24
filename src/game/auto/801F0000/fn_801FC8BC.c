@@ -12,7 +12,7 @@ extern u8 lbl_803CAB38[0x988];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CB814;
 #else
-extern s32 lbl_804CB814;
+extern void **lbl_804CB814; /* as in rI_801DD7D4/fn_wf.h: the link unit sees both declarations at one scope */
 #endif
 
 s32 fn_801FC8BC(void) {
@@ -22,7 +22,7 @@ s32 fn_801FC8BC(void) {
     if (fn_8002460C() == 0) {
         var_r31 = fn_8010E2F4(lbl_804CB814);
     }
-    var_r31 += fn_8010E2F4(lbl_804CB814 + 0x3C);
+    var_r31 += fn_8010E2F4((u8 *)lbl_804CB814 + 0x3C);
     if ((var_r31 <= 1) && (fn_80060754(lbl_803CAB38) == 0)) {
         return 2;
     }

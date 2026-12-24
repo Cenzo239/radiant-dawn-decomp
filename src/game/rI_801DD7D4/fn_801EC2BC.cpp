@@ -229,6 +229,28 @@ int fn_801ECEC0(void* o, IEnt* e) {
     return 4;
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* What the category pages call on each of their child widgets: the member pointers that fn_801ED290.cpp (v1C),
+   fn_801FF6D4.cpp (v20) and fn_801EDC18.cpp (v28) read by these names. The TU's .data has those of the first two
+   pages between the jump tables of fn_801ECE40 and fn_801ECF24, so they are defined here. */
+class KB;
+class Widget : public RObj { /* only the vtable slots are known */
+public:
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C(KB*);
+    virtual void v20(KB*);
+    virtual void v24();
+    virtual void v28(int);
+};
+void (Widget::*lbl_8038D058)(KB*) = &Widget::v1C;
+void (Widget::*lbl_8038D064)(KB*) = &Widget::v20;
+void (Widget::*lbl_8038D070)(int) = &Widget::v28;
+void (Widget::*lbl_8038D07C)(KB*) = &Widget::v1C;
+void (Widget::*lbl_8038D088)(KB*) = &Widget::v20;
+void (Widget::*lbl_8038D094)(int) = &Widget::v28;
+#endif
+
 int fn_801ECF24(void* o, IEnt* e) {
     switch (entType(e)) {
     case 0:
@@ -299,31 +321,6 @@ void fn_801ED238(Win* o) {
     o->v14();
     fn_801D870C(0, 0, (s16)(o->xe - o->xa), 0x10);
 }
-
-typedef struct FnT { void (RObj::*f)(int); int arg; } FnT;
-
-static inline void forEach(LNode* n, LNode* e, FnT f) {
-    while (n != e) {
-        (n->val->*f.f)(f.arg);
-        n = n->next;
-    }
-}
-
-#define MENU_FOREACH(name, tbl) \
-void name(Win* o, int arg) { \
-    LNode* e; \
-    FnT g; \
-    o->v24(); \
-    e = (LNode*)((u8*)o + 0x44); \
-    g.f = tbl; \
-    g.arg = arg; \
-    forEach(*(LNode**)((u8*)o + 0x48), e, g); \
-}
-
-extern void (RObj::*lbl_8038D070)(int);
-extern void (RObj::*lbl_8038D094)(int);
-extern void (RObj::*lbl_8038D0F0)(int);
-
 
 LIST_DTOR(fn_801EDEE4)
 

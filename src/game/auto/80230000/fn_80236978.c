@@ -4,19 +4,19 @@ FE10_PROTO void fn_802359A8(void *);
 FE10_PROTO void fn_80237C9C(int);
 FE10_PROTO void fn_80238170(int);
 #else
-M2C_UNK fn_802359A8();
-M2C_UNK fn_80237C9C();
-M2C_UNK fn_80238170();
+M2C_UNK fn_802359A8(void *);
+M2C_UNK fn_80237C9C(void *);
+M2C_UNK fn_80238170(void *);
 #endif
-M2C_UNK fn_8031D224();
+M2C_UNK fn_8031D224(void *, void *, s32);
 extern u8 lbl_80420420[0x200];
 extern u8 lbl_80420660[0x20];
 extern u8 lbl_804CBF54[0x4];
 
 void fn_80236978(void) {
-    s8 *var_r31_3;
-    s8 *var_r31_2;
-    s8 *var_r31;
+    u8 *var_r31_3;
+    u8 *var_r31_2;
+    u8 *var_r31;
     s32 var_r30_3;
     s32 var_r30_2;
     s32 var_r30;
