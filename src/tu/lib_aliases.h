@@ -3215,6 +3215,7 @@
 #define lbl_80390468 __vt__5Tab80
 #define lbl_80390F30 __vt__Q25tu_f38ConvItem
 #define lbl_80390F54 __vt__Q26tu_f137Strip40
+#define lbl_80393578 __lconv
 #define lbl_80393728 _current_locale
 #define lbl_80393BC8 __vt__Q44nw4r3snd6detail11BasicPlayer
 #define lbl_80393BF0 __vt__Q44nw4r3snd6detail10BasicSound

@@ -1,4 +1,44 @@
 {
+ "donor/src/axfx/AXFXLfoTable.c": {
+  "cc": "GC/3.0a5.2",
+  "flags": [
+   "-nodefaults",
+   "-proc gekko",
+   "-align powerpc",
+   "-enum int",
+   "-fp hardware",
+   "-Cpp_exceptions off",
+   "-O4,p",
+   "-inline auto",
+   "-pragma \"cats off\"",
+   "-pragma \"warn_notinlined off\"",
+   "-maxerrors 1",
+   "-nosyspath",
+   "-RTTI off",
+   "-fp_contract on",
+   "-str reuse"
+  ]
+ },
+ "donor/src/os/__start.c": {
+  "cc": "GC/3.0a5.2",
+  "flags": [
+   "-nodefaults",
+   "-proc gekko",
+   "-align powerpc",
+   "-enum int",
+   "-fp hardware",
+   "-Cpp_exceptions off",
+   "-O4,p",
+   "-inline auto",
+   "-pragma \"cats off\"",
+   "-pragma \"warn_notinlined off\"",
+   "-maxerrors 1",
+   "-nosyspath",
+   "-RTTI off",
+   "-fp_contract on",
+   "-str reuse"
+  ]
+ },
  "ogws/src/MSL/e_acos.c": {
   "cc": "GC/3.0a3",
   "flags": [
@@ -3553,6 +3593,48 @@
    "-enc SJIS",
    "-fp_contract off",
    "-ipa file",
+   "-i lib/ogws/include/nw4r",
+   "-DNDEBUG=1",
+   "-DBUILD_VERSION=1",
+   "-DVERSION_RSPE01_01"
+  ]
+ },
+ "ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp": {
+  "cc": "GC/3.0a5.2",
+  "flags": [
+   "-nodefaults",
+   "-proc gekko",
+   "-align powerpc",
+   "-enum int",
+   "-fp hardware",
+   "-Cpp_exceptions off",
+   "-O4,p",
+   "-inline auto",
+   "-pragma \"cats off\"",
+   "-pragma \"warn_notinlined off\"",
+   "-maxerrors 1",
+   "-nosyspath",
+   "-RTTI off",
+   "-fp_contract on",
+   "-str reuse",
+   "-i lib/ogws/include",
+   "-i lib/ogws/include/MSL",
+   "-i lib/ogws/include/MSL/internal",
+   "-DBUILD_VERSION=1",
+   "-DVERSION_RSPE01_01",
+   "-ir lib/ogws/include/revolution/BTE",
+   "-DREVOLUTION",
+   "-w unused",
+   "-w missingreturn",
+   "-w hidevirtual",
+   "-w filecaps",
+   "-w sysfilecaps",
+   "-w tokenpasting",
+   "-w impl_float2int",
+   "-pragma \"warn_no_explicit_virtual on\"",
+   "-w err",
+   "-enc SJIS",
+   "-fp_contract off",
    "-i lib/ogws/include/nw4r",
    "-DNDEBUG=1",
    "-DBUILD_VERSION=1",
@@ -18605,7 +18687,7 @@
   ]
  },
  "wiiplay/src/MSL_C/printf.c": {
-  "cc": "GC/3.0a3",
+  "cc": "GC/3.0a5.2",
   "flags": [
    "-nodefaults",
    "-proc gekko",
@@ -18633,6 +18715,7 @@
    "-str reuse,pool,readonly",
    "-fp_contract off",
    "-D_IEEE_LIBM",
+   "-ipa file",
    "-DNDEBUG=1",
    "-DBUILD_VERSION=1",
    "-DVERSION_RSPE01_01"

@@ -1,3 +1,5 @@
+MATCH    1/1   donor/src/axfx/AXFXLfoTable.c
+MATCH    6/6   donor/src/os/__start.c
 MATCH   13/13  mhtri/src/MIX/mix.c
 MATCH    1/1   ogws/src/MSL/e_acos.c
 MATCH    1/1   ogws/src/MSL/e_asin.c
@@ -26,7 +28,7 @@ MATCH    1/1   ogws/src/MSL/w_fmod.c
 MATCH    1/1   ogws/src/MSL/w_log10.c
 MATCH    1/1   ogws/src/MSL/w_pow.c
 MATCH    2/2   ogws/src/MetroTRK/debugger/Portable/dispatch.c
-DIFF     0/1   ogws/src/MetroTRK/debugger/Portable/mem_TRK.c
+DIFF     0/3   ogws/src/MetroTRK/debugger/Portable/mem_TRK.c
 MATCH    1/1   ogws/src/MetroTRK/debugger/Portable/msg.c
 MATCH   14/18  ogws/src/MetroTRK/debugger/Portable/msgbuf.c
 MATCH    3/3   ogws/src/MetroTRK/debugger/Portable/mutex_TRK.c
@@ -94,7 +96,8 @@ MATCH    6/9   ogws/src/nw4r/snd/snd_SoundActor.cpp
 MATCH   27/30  ogws/src/nw4r/snd/snd_SoundArchive.cpp
 MATCH   22/33  ogws/src/nw4r/snd/snd_SoundArchiveFile.cpp
 MATCH    3/6   ogws/src/nw4r/snd/snd_SoundArchiveLoader.cpp
-DIFF    32/62  ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp
+DIFF    33/62  ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp
+MATCH    1/43  ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp
 MATCH    3/3   ogws/src/nw4r/snd/snd_SoundHandle.cpp
 MATCH    8/14  ogws/src/nw4r/snd/snd_SoundHeap.cpp
 MATCH   19/31  ogws/src/nw4r/snd/snd_SoundPlayer.cpp
@@ -210,7 +213,7 @@ MATCH    2/2   ogws/src/revolution/OS/OSSync.c
 MATCH   20/31  ogws/src/revolution/OS/OSThread.c
 MATCH    4/7   ogws/src/revolution/OS/OSTime.c
 MATCH    4/4   ogws/src/revolution/OS/OSUtf.c
-MATCH    3/5   ogws/src/revolution/OS/__ppc_eabi_init.c
+MATCH    3/7   ogws/src/revolution/OS/__ppc_eabi_init.c
 MATCH    1/1   ogws/src/revolution/PAD/Pad.c
 MATCH   17/17  ogws/src/revolution/SC/scapi.c
 MATCH   22/27  ogws/src/revolution/SC/scsystem.c
@@ -226,20 +229,20 @@ MATCH    1/1   ogws/src/revolution/WPAD/debug_msg.c
 MATCH   64/89  ogws/src/revolution/WUD/WUD.c
 MATCH    5/5   ogws/src/revolution/WUD/WUDHidHost.c
 MATCH    1/1   ogws/src/revolution/WUD/debug_msg.c
-MATCH    1/1   ogws/src/runtime/__mem.c
+MATCH    1/4   ogws/src/runtime/__mem.c
 MATCH    1/1   ogws/src/runtime/__va_arg.c
 MATCH    2/2   ogws/src/runtime/global_destructor_chain.c
 MATCH    2/2   ogws/src/runtime/ptmf.c
 MATCH   11/11  ogws/src/runtime/runtime.c
 MATCH    9/33  petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/UDP_Stubs.c
-MATCH    6/33  petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c
+MATCH    6/34  petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c
 MATCH   13/47  petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk_glue.c
 MATCH    1/1   petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/targcont.c
 MATCH    2/2   petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/target_options.c
 MATCH    2/2   petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/usr_put.c
 MATCH    1/1   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/main_TRK.c
 MATCH    1/1   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/mainloop.c
-MATCH    1/1   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c
+MATCH    1/3   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/mem_TRK.c
 MATCH   16/19  petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/msghndlr.c
 MATCH    1/1   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/notify.c
 MATCH    3/4   petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/nubinit.c
@@ -496,7 +499,7 @@ MATCH    8/9   wiiplay/src/MSL/string.c
 MATCH    2/4   wiiplay/src/MSL/strtoul.c
 MATCH    1/1   wiiplay/src/MSL/w_sqrt.c
 MATCH    1/1   wiiplay/src/MSL_C/misc_io.c
-DIFF     7/12  wiiplay/src/MSL_C/printf.c
+MATCH    9/9   wiiplay/src/MSL_C/printf.c
 MATCH    1/1   wiiplay/src/MSL_C/wchar_io.c
 MATCH    3/5   wiiplay/src/MSL_C/wstring.c
 MATCH   10/11  wiiplay/src/revolution/AXFX/AXFXReverbHiExp.c

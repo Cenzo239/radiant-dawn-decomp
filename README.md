@@ -82,6 +82,7 @@ Help with matching is welcome, including work done with AI agents such as
   [xbret/xenoblade](https://github.com/xbret/xenoblade),
   [Nikman800/wiiplay-pc](https://github.com/Nikman800/wiiplay-pc),
   [TeamOrre/xd-decomp](https://github.com/TeamOrre/xd-decomp).
+- An anonymous donor: the sources in `lib/donor/` and the matching forms of the last open library functions.
 - Much of the decompilation work was done with the help of AI coding agents and checked by
   byte comparison against the original binary.
 

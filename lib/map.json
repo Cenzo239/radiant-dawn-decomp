@@ -1,5 +1,68 @@
 {
 "sources": {
+"donor/src/axfx/AXFXLfoTable.c": {
+"unit": "donor__src__axfx__AXFXLfoTable.c",
+"functions": {
+"__AXFXGetLfoSinTable": [
+2150377812,
+12,
+"ok"
+]
+},
+"sections": [
+{
+"base": 2150377812,
+"size": 12,
+"name": ".text",
+"idx": 1
+}
+],
+"syms": {}
+},
+"donor/src/os/__start.c": {
+"unit": "donor__src__os____start.c",
+"functions": {
+"__check_pad3": [
+2147508456,
+40,
+"ok"
+],
+"__set_debug_bba": [
+2147508496,
+12,
+"ok"
+],
+"__get_debug_bba": [
+2147508508,
+8,
+"ok"
+],
+"__start": [
+2147508516,
+364,
+"ok"
+],
+"__init_registers": [
+2147508880,
+144,
+"ok"
+],
+"__init_data": [
+2147509024,
+168,
+"ok"
+]
+},
+"sections": [
+{
+"base": 2147508456,
+"size": 736,
+"name": ".init",
+"idx": 1
+}
+],
+"syms": {}
+},
 "ogws/src/revolution/DVD/dvd.c": {
 "unit": "ogws__src__revolution__DVD__dvd.c",
 "functions": {
@@ -15149,6 +15212,18 @@
 "syms": {
 "__dt__Q44nw4r2ut6detail12LinkListImplFv": 2150351556
 }
+},
+"ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp": {
+"unit": "ogws__src__nw4r__snd__snd_SoundArchivePlayer_SetupSoundImpl.cpp",
+"functions": {
+"detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": [
+2150301892,
+2564,
+"ok"
+]
+},
+"sections": [],
+"syms": {}
 },
 "ogws/src/nw4r/snd/snd_Voice.cpp": {
 "unit": "ogws__src__nw4r__snd__snd_Voice.cpp",

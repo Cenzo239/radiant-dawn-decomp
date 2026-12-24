@@ -44,8 +44,19 @@ public:
  * SoundArchivePlayer
  *
  ******************************************************************************/
+class SoundArchivePlayer;
+
+// detail_GetFileAddress(u32) const, defined as a free function (see snd_SoundArchivePlayer.cpp)
+extern "C" const void*
+detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl(
+    const SoundArchivePlayer* __restrict self, u32 id);
+
 class SoundArchivePlayer : public detail::DisposeCallback,
                            public SoundStartable {
+    friend const void*
+    detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl(
+        const SoundArchivePlayer* __restrict self, u32 id);
+
 public:
     SoundArchivePlayer();
     virtual ~SoundArchivePlayer(); // at 0x8

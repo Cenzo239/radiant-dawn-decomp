@@ -806,6 +806,10 @@ def place(obj, names=None, strip_check=True):
 
     # ---- text
     text_idx = [i for i, s in enumerate(secs) if s["name"] == ".text" and s["size"]]
+    tsec = ".text"
+    if not text_idx:   # boot code: an object whose functions all sit in .init (__start.c)
+        text_idx = [i for i, s in enumerate(secs) if s["name"] == ".init" and s["size"]]
+        tsec = ".init" if text_idx else tsec
     if len(text_idx) != 1:
         P.errors.append(f"expected one .text section, found {len(text_idx)}")
         return P
@@ -814,13 +818,13 @@ def place(obj, names=None, strip_check=True):
     def swallowed(o, size):
         """The DOL's symbols split a trailing `blr` (or another tiny unnamed piece) off the end of
         the function: o plus the unnamed fn_ symbols right after it tile exactly `size` bytes."""
-        if size <= o.size or o.sec != ".text":
+        if size <= o.size or o.sec != tsec:
             return False
         a = o.addr + o.size
         end = o.addr + size
         while a < end:
             i_ = bisect.bisect_left(by_addr, (a, ""))
-            n_ = next((n for x_, n in by_addr[i_:i_ + 3] if x_ == a and S[n].sec == ".text" and S[n].type == "function"
+            n_ = next((n for x_, n in by_addr[i_:i_ + 3] if x_ == a and S[n].sec == tsec and S[n].type == "function"
                        and re.match(r"fn_[0-9A-Fa-f]+$", n) and S[n].size <= 8), None)
             if n_ is None:
                 # a raw `blr` after a function that ends in a branch (unreachable): the DOL symbol
@@ -838,10 +842,10 @@ def place(obj, names=None, strip_check=True):
     for s in fsyms:
         n = orig_name(s["name"])
         o = S.get(n)
-        if base is not None and (o is None or o.sec != ".text") and base + s["value"] + s["size"] <= embed_end:
+        if base is not None and (o is None or o.sec != tsec) and base + s["value"] + s["size"] <= embed_end:
             P.functions.append((n, base + s["value"], s["size"]))
             continue
-        if o is None or o.sec != ".text":
+        if o is None or o.sec != tsec:
             P.errors.append(f"function {s['name']} not in symbols.txt")
             continue
         if o.size > s["size"] and base is not None or (o.size > s["size"] and base is None and len(fsyms) > 1):
@@ -857,7 +861,7 @@ def place(obj, names=None, strip_check=True):
     if base is None:
         return P
     tsize = secs[ti]["size"]
-    P.ranges[".text"] = (base, base + tsize)
+    P.ranges[tsec] = (base, base + tsize)
     secbase = {ti: base}
 
     # ---- data sections: find the base from references in code (and data); repeated so that

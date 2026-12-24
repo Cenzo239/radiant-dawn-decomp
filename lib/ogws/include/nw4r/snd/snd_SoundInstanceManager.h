@@ -12,6 +12,20 @@ namespace nw4r {
 namespace snd {
 namespace detail {
 
+// ut::Clamp with a result local. The one-line ternary leaves Alloc's allocPriority as an optimiser temporary,
+// numbered below the evicted sound, which swaps their registers in detail_SetupSoundImpl.
+inline int ClampPriority(int value, int min, int max) {
+    int result;
+    if (value > max) {
+        result = max;
+    } else if (value < min) {
+        result = min;
+    } else {
+        result = value;
+    }
+    return result;
+}
+
 template <typename T> class SoundInstanceManager {
 public:
     SoundInstanceManager() {
@@ -30,7 +44,7 @@ public:
 
     T* Alloc(int priority, int ambientPriority) {
         int allocPriority =
-            ut::Clamp(priority + ambientPriority, 0, T::PRIORITY_MAX);
+            ClampPriority(priority + ambientPriority, 0, T::PRIORITY_MAX);
 
         ut::detail::AutoLock<OSMutex> lock(mMutex);
         T* pSound = NULL;
@@ -41,7 +55,13 @@ public:
                 continue;
             }
 
-            T* pSound = GetLowestPrioritySound();
+            T* pSound;
+            if (mPriorityList.IsEmpty()) {
+                pSound = NULL;
+            } else {
+                pSound = &mPriorityList.GetFront();
+            }
+
             if (pSound == NULL) {
                 return NULL;
             }

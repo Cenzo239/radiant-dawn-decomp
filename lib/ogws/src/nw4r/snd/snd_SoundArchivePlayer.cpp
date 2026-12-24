@@ -381,38 +381,43 @@ SoundPlayer& SoundArchivePlayer::GetSoundPlayer(u32 idx) {
     return mSoundPlayers[idx];
 }
 
-const void* SoundArchivePlayer::detail_GetFileAddress(u32 id) const {
+// detail_GetFileAddress(u32) const, written as a free function: the original loads mFileManager from r3
+// before it saves `this`, which MWCC only does when the self parameter is __restrict, and a member
+// function has no way to say that. (Form found by an anonymous donor.)
+extern "C" const void*
+detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl(
+    const SoundArchivePlayer* __restrict self, u32 id) {
     // FE10: the file manager is asked first
-    if (mFileManager != NULL) {
-        const void* pAddr = mFileManager->GetFileAddress(id);
+    if (self->mFileManager != NULL) {
+        const void* pAddr = self->mFileManager->GetFileAddress(id);
         if (pAddr != NULL) {
             return pAddr;
         }
     }
 
-    const void* pAddr = mSoundArchive->detail_GetFileAddress(id);
+    const void* pAddr = self->mSoundArchive->detail_GetFileAddress(id);
     if (pAddr != NULL) {
         return pAddr;
     }
 
     SoundArchive::FileInfo file;
-    if (!mSoundArchive->detail_ReadFileInfo(id, &file)) {
+    if (!self->mSoundArchive->detail_ReadFileInfo(id, &file)) {
         return NULL;
     }
 
     for (unsigned int i = 0; i < file.filePosCount; i++) {
         SoundArchive::FilePos pos;
-        if (!mSoundArchive->detail_ReadFilePos(id, i, &pos)) {
+        if (!self->mSoundArchive->detail_ReadFilePos(id, i, &pos)) {
             continue;
         }
 
-        const void* pGroup = GetGroupAddress(pos.groupId);
+        const void* pGroup = self->GetGroupAddress(pos.groupId);
         if (pGroup == NULL) {
             continue;
         }
 
         SoundArchive::GroupItemInfo item;
-        if (mSoundArchive->detail_ReadGroupItemInfo(pos.groupId, pos.index,
+        if (self->mSoundArchive->detail_ReadGroupItemInfo(pos.groupId, pos.index,
                                                     &item)) {
             return static_cast<const u8*>(pGroup) + item.offset;
         }
@@ -556,8 +561,9 @@ SoundStartable::StartResult SoundArchivePlayer::detail_SetupSoundImpl(
             detail::BasicSound::GetAmbientPriority(*pArgInfo, id);
     }
 
-    int allocPriority = ut::Clamp(priority + ambientPriority, 0,
-                                  detail::BasicSound::PRIORITY_MAX);
+    int allocPriority = priority + ambientPriority;
+    allocPriority =
+        ut::Clamp(allocPriority, 0, detail::BasicSound::PRIORITY_MAX);
 
     detail::ExternalSoundPlayer* pExtPlayer = NULL;
     if (pActor != NULL) {

@@ -59,7 +59,7 @@ class Obj:
     def __init__(self, path):
         self.secs, self.syms, self.relocs = parse_elf(path)
         self.funcs = [s for s in self.syms if s["type"] == 2 and 0 < s["shndx"] < 0xFF00
-                      and self.secs[s["shndx"]]["name"].startswith(".text")]
+                      and self.secs[s["shndx"]]["name"].startswith((".text", ".init"))]
         self.bysec = {}
         for f in self.funcs:
             self.bysec.setdefault(f["shndx"], []).append(f)
@@ -170,7 +170,7 @@ def main():
                 rs = rsym["shndx"]
                 if named_ok(rn, oe - radd):
                     pass
-                elif 0 < rs < len(secs) and secs[rs]["type"] != 8 and not secs[rs]["name"].startswith(".text"):
+                elif 0 < rs < len(secs) and secs[rs]["type"] != 8 and not secs[rs]["name"].startswith((".text", ".init")):
                     if depth >= 12 or not pointee_ok(rsym, radd, oe, depth + 1):
                         return False
                 else:
@@ -221,7 +221,7 @@ def main():
                 continue
             sh = tsym["shndx"]
             tsec = secs[sh] if 0 < sh < len(secs) else None
-            if tsec is not None and tsec["name"].startswith(".text"):
+            if tsec is not None and tsec["name"].startswith((".text", ".init")):
                 ok, dep, msg = text_target(tsym, addend, want, F, addr)
                 if not ok:
                     res["bad"].append(f"+0x{rel:03X} -> {target}+0x{addend:X} but original uses 0x{want:08X} ({msg})")
@@ -247,7 +247,7 @@ def main():
                                 continue
                             oe, = struct.unpack(">I", to[e:e + 4])
                             rs = rsym["shndx"]
-                            if 0 < rs < len(secs) and secs[rs]["name"].startswith(".text"):
+                            if 0 < rs < len(secs) and secs[rs]["name"].startswith((".text", ".init")):
                                 eok, dep, msg = text_target(rsym, radd, oe, F, addr)
                                 if not eok:
                                     ok = False

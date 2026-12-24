@@ -1,4 +1,15 @@
 {
+"donor/src/axfx/AXFXLfoTable.c": {
+"__AXFXGetLfoSinTable": 2150377812
+},
+"donor/src/os/__start.c": {
+"__check_pad3": 2147508456,
+"__get_debug_bba": 2147508508,
+"__init_data": 2147509024,
+"__init_registers": 2147508880,
+"__set_debug_bba": 2147508496,
+"__start": 2147508516
+},
 "mhtri/src/MIX/mix.c": {
 "MIXInit": 2150690584,
 "MIXInitChannel": 2150690848,
@@ -850,8 +861,12 @@
 "__dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv": 2150297944,
 "__dt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFv": 2150297880,
 "__dt__Q44nw4r3snd6detail10PlayerHeapFv": 2150306992,
+"detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl": 2150301204,
 "detail_GetFileWaveDataAddress__Q34nw4r3snd18SoundArchivePlayerCFUl": 2150301540,
 "detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo": 2150301872
+},
+"ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp": {
+"detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": 2150301892
 },
 "ogws/src/nw4r/snd/snd_SoundHandle.cpp": {
 "DetachSound__Q34nw4r3snd11SoundHandleFv": 2150307288,
@@ -872,7 +887,7 @@
 "SetPlayableSoundCount__Q34nw4r3snd11SoundPlayerFi": 2150309776,
 "SetVolume__Q34nw4r3snd11SoundPlayerFf": 2150308456,
 "Update__Q34nw4r3snd11SoundPlayerFv": 2150308332,
-"__arraydtor$8962": 2150309140,
+"__arraydtor$8979": 2150309140,
 "__ct__Q34nw4r2ut44LinkList<Q44nw4r3snd6detail10BasicSound,236>Fv": 2150308212,
 "__ct__Q34nw4r3snd11SoundPlayerFv": 2150308076,
 "__dt__Q34nw4r2ut44LinkList<Q44nw4r3snd6detail10BasicSound,236>Fv": 2150308244,
@@ -5361,6 +5376,8 @@
 "wiiplay/src/MSL_C/printf.c": {
 "__FileWrite": 2150173316,
 "__StringWrite": 2150173404,
+"__pformatter": 2150171176,
+"double2hex": 2150167912,
 "float2str": 2150169176,
 "long2str": 2150166688,
 "longlong2str": 2150167240,

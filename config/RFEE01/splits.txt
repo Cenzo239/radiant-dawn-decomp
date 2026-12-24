@@ -7149,6 +7149,15 @@ lib/wii-ipl/libs/MSL/src/MSL_Common/math_api.c:
 lib/wiiplay/src/MSL_C/misc_io.c:
 	.text       start:0x8028EA94 end:0x8028EAA4
 
+lib/wiiplay/src/MSL_C/printf.c:
+	extab       start:0x800065C0 end:0x800065F8
+	extabindex  start:0x80006780 end:0x800067D4
+	.text       start:0x8028EAA4 end:0x80290B48
+	.rodata     start:0x803747D0 end:0x80374800
+	.data       start:0x80393770 end:0x803939C0
+	.sdata      start:0x804CAB88 end:0x804CAB90
+	.sdata2     start:0x804D0C00 end:0x804D0C08
+
 lib/wiiplay/src/MSL/printf.c:
 	extab       start:0x800065F8 end:0x80006620
 	extabindex  start:0x800067D4 end:0x80006810
@@ -7610,6 +7619,9 @@ lib/ogws/src/nw4r/snd/snd_SoundArchiveLoader.cpp:
 lib/ogws/src/nw4r/lyt/lyt_group.cpp:
 	.text       start:0x802AF158 end:0x802AF198
 
+lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp:
+	.text       start:0x802B00C4 end:0x802B0AC8
+
 lib/ogws/src/nw4r/snd/snd_SoundHandle.cpp:
 	.text       start:0x802B1510 end:0x802B1628
 
@@ -7805,6 +7817,9 @@ lib/wiiplay/src/revolution/AXFX/AXFXReverbHiExp.c:
 lib/wii-ipl/libs/RVL_SDK/src/axfx/AXFXChorusExp.c:
 	.text       start:0x802C1E50 end:0x802C2954
 	.sdata2     start:0x804D14B0 end:0x804D14E0
+
+lib/donor/src/axfx/AXFXLfoTable.c:
+	.text       start:0x802C2954 end:0x802C2960
 
 lib/ogws/src/revolution/AXFX/AXFXSrcCoef.c:
 	.text       start:0x802C2960 end:0x802C2974
@@ -8504,6 +8519,10 @@ lib/ogws/src/revolution/OS/OSStateTM.c:
 	.data       start:0x803AECD8 end:0x803AEDA0
 	.bss        start:0x804B85E0 end:0x804B86A0
 	.sbss       start:0x804CC708 end:0x804CC728
+
+lib/donor/src/os/__start.c:
+	.init       start:0x800060E8 end:0x800063C8
+	.sbss       start:0x804CC728 end:0x804CC730
 
 lib/ogws/src/revolution/OS/OSPlayRecord.c:
 	.text       start:0x803213B8 end:0x80321AB0

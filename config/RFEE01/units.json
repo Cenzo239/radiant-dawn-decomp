@@ -2,6 +2,42 @@
  "generated_by": "tools/build/gen_units.py",
  "units": [
   {
+   "name": "lib/donor/src/axfx/AXFXLfoTable.c",
+   "kind": "lib",
+   "lib_source": "donor/src/axfx/AXFXLfoTable.c",
+   "group": "donor",
+   "functions": 1,
+   "renames": {
+    "fn_802C2954": "__AXFXGetLfoSinTable"
+   },
+   "ranges": {
+    ".text": [
+     "0x802C2954",
+     "0x802C2960"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/donor/src/os/__start.c",
+   "kind": "lib",
+   "lib_source": "donor/src/os/__start.c",
+   "group": "donor",
+   "functions": 6,
+   "renames": {},
+   "ranges": {
+    ".init": [
+     "0x800060E8",
+     "0x800063C8"
+    ],
+    ".sbss": [
+     "0x804CC728",
+     "0x804CC730"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/mhtri/src/MIX/mix.c",
    "kind": "lib",
    "lib_source": "mhtri/src/MIX/mix.c",
@@ -737,7 +773,7 @@
     "lbl_803B3A50": "__RTTI__Q210homebutton15FrameController"
    },
    "dead_stripped": [
-    "@11052",
+    "@11069",
     "__RTTI__Q210homebutton15FrameController",
     "__dt__Q210homebutton15FrameControllerFv"
    ],
@@ -2115,8 +2151,8 @@
     "@208@InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv",
     "@220@OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv",
     "@220@OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv",
-    "@10313",
-    "@10327",
+    "@10330",
+    "@10344",
     "__vt__Q54nw4r3snd6detail11SoundThread14PlayerCallback",
     "__vt__Q44nw4r3snd6detail15DisposeCallback"
    ],
@@ -2693,6 +2729,65 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp",
+   "group": "ogws",
+   "functions": 1,
+   "renames": {},
+   "dead_stripped": [
+    "GXSetTexCoordGen",
+    "GXFastCallDisplayList",
+    "OSInitFastCast",
+    "OSSetGQR6",
+    "OSSetGQR7",
+    "__OSu8tof32",
+    "OSu8tof32",
+    "__OSu16tof32",
+    "OSu16tof32",
+    "__OSs16tof32",
+    "OSs16tof32",
+    "__OSf32tou8",
+    "OSf32tou8",
+    "__OSf32tou16",
+    "OSf32tou16",
+    "__OSf32tos16",
+    "OSf32tos16",
+    "GXEnd",
+    "GXSetViewportv",
+    "MEMCreateExpHeap",
+    "MEMAllocFromExpHeap",
+    "MEMGetAllocatableSizeForExpHeap",
+    "MEMCreateFrmHeap",
+    "MEMAllocFromFrmHeap",
+    "MEMGetAllocatableSizeForFrmHeap",
+    "GetUIntPtr",
+    "ComparePtr",
+    "AddU32ToPtr",
+    "SubU32ToPtr",
+    "AddU32ToCPtr",
+    "SubU32ToCPtr",
+    "GetOffsetFromPtr",
+    "GetOptForHeap",
+    "SetOptForHeap",
+    "LockHeap",
+    "UnlockHeap",
+    "FillAllocMemory",
+    "MEMGetHeapTotalSize",
+    "MEMGetHeapEndAddress",
+    "__dt__Q44nw4r2ut6detail18AutoLock<7OSMutex>Fv",
+    "__dt__Q54nw4r3snd6detail11SoundThread8AutoLockFv",
+    "__dt__Q44nw4r2ut51@unnamed@snd_SoundArchivePlayer_SetupSoundImpl_cpp@11NonCopyableFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802B00C4",
+     "0x802B0AC8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/nw4r/snd/snd_SoundHandle.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/snd/snd_SoundHandle.cpp",
@@ -2852,7 +2947,7 @@
    },
    "dead_stripped": [
     "GetRequiredMemSize__Q34nw4r3snd11SoundSystemFRCQ44nw4r3snd11SoundSystem16SoundSystemParam",
-    "defaultWorkSize$8619"
+    "defaultWorkSize$8636"
    ],
    "keep_data": [
     ".bss",
@@ -13236,6 +13331,51 @@
     ".text": [
      "0x8028EA94",
      "0x8028EAA4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wiiplay/src/MSL_C/printf.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL_C/printf.c",
+   "group": "wiiplay",
+   "functions": 9,
+   "renames": {
+    "fn_80290ADC": "__StringWrite",
+    "lbl_80393578": "__lconv"
+   },
+   "extra_cflags": [
+    "-Cpp_exceptions on"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8028EAA4",
+     "0x80290B48"
+    ],
+    "extab": [
+     "0x800065C0",
+     "0x800065F8"
+    ],
+    "extabindex": [
+     "0x80006780",
+     "0x800067D4"
+    ],
+    ".rodata": [
+     "0x803747D0",
+     "0x80374800"
+    ],
+    ".data": [
+     "0x80393770",
+     "0x803939C0"
+    ],
+    ".sdata": [
+     "0x804CAB88",
+     "0x804CAB90"
+    ],
+    ".sdata2": [
+     "0x804D0C00",
+     "0x804D0C08"
     ]
    },
    "status": "Matching"
@@ -33205,7 +33345,7 @@
    "name": "tu/game/rE_800E5DE4/tu_800F22E8.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",
-   "functions": 265,
+   "functions": 266,
    "sources": [
     "src/game/auto/800F0000/fn_800FED48.c",
     "src/game/auto/80100000/fn_80100C20.c",
@@ -33243,6 +33383,7 @@
     "src/game/rE_800E5DE4/fn_800FB9D0.cpp",
     "src/game/rE_800E5DE4/fn_800FBC90.cpp",
     "src/game/rE_800E5DE4/fn_800FBDF0.cpp",
+    "src/game/rE_800E5DE4/fn_800FC5AC.c",
     "src/game/rE_800E5DE4/fn_800FC5D8.c",
     "src/game/rE_800E5DE4/fn_800FCA40.c",
     "src/game/rE_800E5DE4/fn_800FD7F0.cpp",
@@ -33282,7 +33423,6 @@
     "fn_800FB398",
     "fn_800FC09C",
     "fn_800FC270",
-    "fn_800FC5AC",
     "fn_800FC5D8",
     "fn_800FC7D0",
     "fn_800FCBFC",
@@ -33359,7 +33499,7 @@
     "fn_80105260",
     "fn_8010536C"
    ],
-   "asm_bytes": 45700,
+   "asm_bytes": 45656,
    "asm_data": [],
    "dead_stripped": [
     "tu_ord_fn_800F22E8",

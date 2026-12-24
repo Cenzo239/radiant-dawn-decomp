@@ -1143,7 +1143,10 @@ int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* WriteProc
         field_width = num_chars;
 
         if (format.justification_options != left_justification) {
-            fill_char = (format.justification_options == zero_fill) ? '0' : ' ';
+            if (format.justification_options == zero_fill)
+                fill_char = '0';
+            else
+                fill_char = ' ';
 
             if (((*buff_ptr == '+') || (*buff_ptr == '-') || (*buff_ptr == ' ')) && (fill_char == '0')) {
                 if ((*WriteProc)(WriteProcArg, buff_ptr, 1) == 0)

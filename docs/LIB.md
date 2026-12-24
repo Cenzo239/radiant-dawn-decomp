@@ -431,3 +431,16 @@ OSPlayRecord.c (.bss +0x180), dvd.c (text -0x23c, rodata/data -0x240), OS.c (dtk
 OSExec.c (extab/data shifts), lyt_picture (needs lyt_material, which is skipped), lyt_textBox (needs ut_TextWriterBase). Model-ok but not linked:
 those plus petari OSThread.c (overlaps OSIdle.c). `tools/build/dropunit.py` + `iter` loop (gen_config, configure, ninja relink, shiftdiag) bisects a failing batch in ~4 min per step
 once units.json holds the full set.
+
+## The last four library functions (2026-12-24, matching forms from an anonymous donor)
+- `double2hex`, `__pformatter` (`wiiplay/src/MSL_C/printf.c`): GC/3.0a5.2 instead of GC/3.0a3, plus `-ipa file`, and the fill
+  character of `__pformatter` as an if/else instead of a ternary. The whole file links now.
+- `SoundArchivePlayer::detail_GetFileAddress`: the early `lwz r0,0x18(r3)` needs a `__restrict` self parameter, which a member
+  function cannot have, so it is a free function under the mangled name.
+- `SoundArchivePlayer::detail_SetupSoundImpl`: r15/r16 need a result local in `SoundInstanceManager::Alloc`'s clamp, the inlined
+  lowest-priority lookup as an if/else, and no `-ipa file`. The rest of the file needs `-ipa file`, so the function has its own
+  source, `snd_SoundArchivePlayer_SetupSoundImpl.cpp`, which links.
+- `lib/donor/`: boot code (`__start.c`, `.init`; `__start` and `__init_registers` are assembly in the original too) and
+  `__AXFXGetLfoSinTable`. `place.py` and `libcheck.py` accept objects whose code is all in `.init`.
+- Traps: gen_units.py needs `build/RFEE01/asm` (run `ninja` once first), and `gen_units.py --dry-run --select` with a few lines
+  rewrites `src/tu/lib_aliases.h` for just those lines (`git checkout` it afterwards).
