@@ -55,13 +55,7 @@ public:
                 continue;
             }
 
-            T* pSound;
-            if (mPriorityList.IsEmpty()) {
-                pSound = NULL;
-            } else {
-                pSound = &mPriorityList.GetFront();
-            }
-
+            T* pSound = GetLowestPrioritySound();
             if (pSound == NULL) {
                 return NULL;
             }

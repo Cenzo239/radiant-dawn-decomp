@@ -22,3 +22,6 @@ ogws/src/nw4r/ut/ut_CharStrmReader.cpp
 ogws/src/nw4r/ut/ut_Font.cpp
 ogws/src/nw4r/ut/ut_binaryFileFormat.cpp
 wii-ipl/libs/NW4R/src/lyt_hbm/lyt_arcResourceAccessor.cpp
+# ogws lyt_group.cpp places only as a LinkListNode destructor at 0x802AF158, which is SoundArchivePlayer's
+# WsdCallback destructor (same bytes)
+ogws/src/nw4r/lyt/lyt_group.cpp

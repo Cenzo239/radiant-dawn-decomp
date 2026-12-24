@@ -8,7 +8,8 @@ differ). The function's bytes are cut out of .text, the symbol becomes undefined
 the object binds to the copy that exists elsewhere in the link), later functions move up and
 relocation offsets/addends follow.
 
-Usage: dropfn.py <in.o> <out.o> name [name ...]     (in and out may be the same file)
+Usage: dropfn.py <in.o> <out.o> name[=other] [name[=other] ...]     (in and out may be the same file)
+name=other: the now undefined symbol is called `other`, the name the link has for the existing copy.
 Exit status 1 (and the file untouched) when a name is not a function of .text, a relocation
 targets the middle of a dropped span, or the object has exception tables.
 """
@@ -21,7 +22,8 @@ def rd(fmt, d, o):
 
 
 def main(argv):
-    src, dst, names = argv[1], argv[2], set(argv[3:])
+    src, dst = argv[1], argv[2]
+    names = dict((a.split("=", 1) + [None])[:2] for a in argv[3:])
     d = open(src, "rb").read()
     if d[:4] != b"\x7fELF" or d[4] != 1 or d[5] != 2:
         sys.exit("dropfn: not a big-endian ELF32 object")
@@ -92,6 +94,9 @@ def main(argv):
     for s in syms:
         if id(s) in dropped_idx:
             ty = s["info"] & 0xF
+            if names[s["name"]]:
+                s["n"] = len(strtab)
+                strtab += names[s["name"]].encode() + b"\0"
             s["shndx"], s["value"], s["size"], s["info"] = 0, 0, 0, 0x10 | (undef_info & 0xF if ty == 2 else ty)
         elif s["shndx"] in spans and s["info"] & 0xF != 3:
             # (a section symbol stays at the section start, also when the first function is dropped)
@@ -119,7 +124,7 @@ def main(argv):
     st["data"] = bytearray()
     for s in syms:
         st["data"] += struct.pack(">IIIBBH", s["n"], s["value"], s["size"], s["info"], s["other"], s["shndx"])
-    # layout
+    # layout (string table grown by the new names)
     buf = bytearray(d[:0x34])
     for i, s in enumerate(secs):
         if i == 0 or s["type"] == 0:

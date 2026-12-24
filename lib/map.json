@@ -15100,11 +15100,6 @@
 88,
 "ok"
 ],
-"@12@detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc": [
-2150307080,
-8,
-"ok"
-],
 "__ct__Q34nw4r2ut42LinkList<Q44nw4r3snd6detail9StrmSound,220>Fv": [
 2150298128,
 32,
@@ -15193,12 +15188,37 @@
 "detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": [
 2150301892,
 2564,
-"diff"
+"ok"
 ],
 "detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc": [
 2149970488,
 8,
 "diff"
+],
+"__dt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFv": [
+2150297880,
+64,
+"ok"
+],
+"__dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv": [
+2150297944,
+64,
+"ok"
+],
+"@12@__dt__Q34nw4r3snd18SoundArchivePlayerFv": [
+2150307080,
+8,
+"ok"
+],
+"@12@detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc": [
+2149970872,
+8,
+"ok"
+],
+"@12@detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo": [
+2149970880,
+8,
+"ok"
 ]
 },
 "sections": [
@@ -15212,18 +15232,6 @@
 "syms": {
 "__dt__Q44nw4r2ut6detail12LinkListImplFv": 2150351556
 }
-},
-"ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp": {
-"unit": "ogws__src__nw4r__snd__snd_SoundArchivePlayer_SetupSoundImpl.cpp",
-"functions": {
-"detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": [
-2150301892,
-2564,
-"ok"
-]
-},
-"sections": [],
-"syms": {}
 },
 "ogws/src/nw4r/snd/snd_Voice.cpp": {
 "unit": "ogws__src__nw4r__snd__snd_Voice.cpp",
@@ -16100,6 +16108,68 @@
 "idx": 1
 }
 ],
+"syms": {}
+},
+"ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp": {
+"unit": "",
+"functions": {
+"InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": [
+2150264084,
+4,
+"ok"
+],
+"OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": [
+2150264064,
+4,
+"ok"
+],
+"OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": [
+2150264068,
+16,
+"ok"
+],
+"IsPause__Q44nw4r3snd6detail9SeqPlayerCFv": [
+2150264092,
+8,
+"ok"
+],
+"IsStarted__Q44nw4r3snd6detail9SeqPlayerCFv": [
+2150264100,
+8,
+"ok"
+],
+"IsActive__Q44nw4r3snd6detail9SeqPlayerCFv": [
+2150264108,
+8,
+"ok"
+],
+"@208@InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": [
+2150264124,
+8,
+"ok"
+],
+"@220@OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": [
+2150264140,
+8,
+"ok"
+],
+"@208@InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": [
+2150264116,
+8,
+"ok"
+],
+"@220@OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": [
+2150264132,
+8,
+"ok"
+],
+"OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv": [
+2150264088,
+4,
+"ok"
+]
+},
+"sections": [],
 "syms": {}
 },
 "ogws/src/nw4r/snd/snd_MmlParser.cpp": {
@@ -25364,6 +25434,18 @@
 "sections": [],
 "syms": {}
 },
+"ogws/src/nw4r/snd/snd_FxBase.cpp": {
+"unit": "",
+"functions": {
+"OnChangeOutputMode__Q34nw4r3snd6FxBaseFv": [
+2150260516,
+4,
+"ok"
+]
+},
+"sections": [],
+"syms": {}
+},
 "ogws/src/nw4r/snd/snd_FxChorus.cpp": {
 "unit": "ogws__src__nw4r__snd__snd_FxChorus.cpp",
 "functions": {
@@ -31977,7 +32059,9 @@
 "GXMpal480IntDf": 2151285812,
 "__TRK_reset": 2147508412,
 "__AXFXGetLfoSinTable": 2150377812,
-"WPADIsDpdEnabled": 2150864424
+"WPADIsDpdEnabled": 2150864424,
+"__vt__Q44nw4r3snd6detail9MmlParser": 2151235360,
+"__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator": 2151235392
 },
 "conflicts": {
 "ogws/src/revolution/WUD/WUD.c:_wcb": [

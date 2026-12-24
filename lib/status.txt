@@ -72,10 +72,12 @@ MATCH   27/32  ogws/src/nw4r/snd/snd_DvdSoundArchive.cpp
 MATCH   10/12  ogws/src/nw4r/snd/snd_EnvGenerator.cpp
 MATCH    7/12  ogws/src/nw4r/snd/snd_ExternalSoundPlayer.cpp
 MATCH   10/16  ogws/src/nw4r/snd/snd_FrameHeap.cpp
+MATCH    1/8   ogws/src/nw4r/snd/snd_FxBase.cpp
 MATCH    9/17  ogws/src/nw4r/snd/snd_FxChorus.cpp
 MATCH    8/16  ogws/src/nw4r/snd/snd_FxReverbHi.cpp
 MATCH    5/7   ogws/src/nw4r/snd/snd_InstancePool.cpp
 MATCH    4/5   ogws/src/nw4r/snd/snd_Lfo.cpp
+MATCH   11/15  ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp
 MATCH    4/8   ogws/src/nw4r/snd/snd_MmlParser.cpp
 MATCH    3/3   ogws/src/nw4r/snd/snd_MmlSeqTrack.cpp
 MATCH    6/7   ogws/src/nw4r/snd/snd_MmlSeqTrackAllocator.cpp
@@ -96,8 +98,7 @@ MATCH    6/9   ogws/src/nw4r/snd/snd_SoundActor.cpp
 MATCH   27/30  ogws/src/nw4r/snd/snd_SoundArchive.cpp
 MATCH   22/33  ogws/src/nw4r/snd/snd_SoundArchiveFile.cpp
 MATCH    3/6   ogws/src/nw4r/snd/snd_SoundArchiveLoader.cpp
-DIFF    33/62  ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp
-MATCH    1/43  ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp
+DIFF    34/62  ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp
 MATCH    3/3   ogws/src/nw4r/snd/snd_SoundHandle.cpp
 MATCH    8/14  ogws/src/nw4r/snd/snd_SoundHeap.cpp
 MATCH   19/31  ogws/src/nw4r/snd/snd_SoundPlayer.cpp

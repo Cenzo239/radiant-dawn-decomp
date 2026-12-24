@@ -999,33 +999,6 @@
    "status": "Matching"
   },
   {
-   "name": "lib/ogws/src/nw4r/lyt/lyt_group.cpp",
-   "kind": "lib",
-   "lib_source": "ogws/src/nw4r/lyt/lyt_group.cpp",
-   "group": "ogws",
-   "functions": 1,
-   "renames": {},
-   "dead_stripped": [
-    "__ct__Q34nw4r3lyt5GroupFPCQ44nw4r3lyt3res5GroupPQ34nw4r3lyt4Pane",
-    "__dt__Q44nw4r2ut23@unnamed@lyt_group_cpp@11NonCopyableFv",
-    "__dt__Q34nw4r2ut39LinkList<Q44nw4r3lyt6detail8PaneLink,0>Fv",
-    "Init__Q34nw4r3lyt5GroupFv",
-    "__dt__Q34nw4r3lyt5GroupFv",
-    "AppendPane__Q34nw4r3lyt5GroupFPQ34nw4r3lyt4Pane",
-    "__dt__Q34nw4r3lyt14GroupContainerFv",
-    "AppendGroup__Q34nw4r3lyt14GroupContainerFPQ34nw4r3lyt5Group",
-    "FindGroupByName__Q34nw4r3lyt14GroupContainerFPCc",
-    "__vt__Q34nw4r3lyt5Group"
-   ],
-   "ranges": {
-    ".text": [
-     "0x802AF158",
-     "0x802AF198"
-    ]
-   },
-   "status": "Matching"
-  },
-  {
    "name": "lib/ogws/src/nw4r/math/math_types.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/math/math_types.cpp",
@@ -1110,8 +1083,7 @@
    ],
    "drop_functions": [
     "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
-    "PushBack__Q34nw4r2ut30LinkList<Q34nw4r3snd6FxBase,4>FPQ34nw4r3snd6FxBase",
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
+    "PushBack__Q34nw4r2ut30LinkList<Q34nw4r3snd6FxBase,4>FPQ34nw4r3snd6FxBase"
    ],
    "ranges": {
     ".text": [
@@ -1200,9 +1172,6 @@
     "SetVoiceRmtIIR__Q44nw4r3snd6detail17AxVoiceParamBlockFRC12__AXPBRMTIIR",
     "UpdateDelta__Q44nw4r3snd6detail17AxVoiceParamBlockFv"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x8029DA60",
@@ -1241,9 +1210,6 @@
     "__dt__Q34nw4r2ut17AutoInterruptLockFv",
     "Free__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice",
     "ReserveForFree__Q44nw4r3snd6detail14AxVoiceManagerFPQ44nw4r3snd6detail7AxVoice"
-   ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
    "ranges": {
     ".text": [
@@ -1429,9 +1395,6 @@
     "detail_GetRequiredVoiceOutCount__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl",
     "detail_GetAmbientPriority__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallbackFPCvUl"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802A1C34",
@@ -1493,9 +1456,6 @@
     "__dt__Q44nw4r3snd6detail7ChannelFv",
     "GetSweepValue__Q44nw4r3snd6detail7ChannelCFv"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802A32F0",
@@ -1535,9 +1495,6 @@
     "__dt__Q34nw4r2ut17AutoInterruptLockFv",
     "__dt__Q34nw4r2ut47LinkList<Q44nw4r3snd6detail15DisposeCallback,0>Fv",
     "__ct__Q44nw4r3snd6detail22DisposeCallbackManagerFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
-   "drop_functions": [
     "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
    "ranges": {
@@ -1681,9 +1638,6 @@
     "__dt__Q54nw4r3snd6detail11SoundThread8AutoLockFv",
     "GetLowestPrioritySound__Q44nw4r3snd6detail19ExternalSoundPlayerFv"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802A51C8",
@@ -1718,13 +1672,35 @@
     "NewSection__Q44nw4r3snd6detail9FrameHeapFv",
     "ClearSection__Q44nw4r3snd6detail9FrameHeapFv"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802A5654",
      "0x802A5F24"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/nw4r/snd/snd_FxBase.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_FxBase.cpp",
+   "group": "ogws",
+   "functions": 1,
+   "renames": {},
+   "dead_stripped": [
+    "CreateFxBase__Q24nw4r3sndFPv",
+    "__dt__Q44nw4r2ut24@unnamed@snd_FxBase_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "UpdateBuffer__Q34nw4r3snd6FxBaseFiPPvUlQ34nw4r3snd12SampleFormatfQ34nw4r3snd10OutputMode",
+    "Shutdown__Q34nw4r3snd6FxBaseFv",
+    "StartUp__Q34nw4r3snd6FxBaseFv",
+    "__dt__Q34nw4r3snd6FxBaseFv",
+    "__vt__Q34nw4r3snd6FxBase"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A5F24",
+     "0x802A5F28"
     ]
    },
    "status": "Matching"
@@ -1759,7 +1735,6 @@
    ],
    "drop_functions": [
     "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q34nw4r3snd8FxChorusFv"
    ],
    "ranges": {
@@ -1807,7 +1782,6 @@
    ],
    "drop_functions": [
     "OnChangeOutputMode__Q34nw4r3snd6FxBaseFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q34nw4r3snd10FxReverbHiFv"
    ],
    "ranges": {
@@ -1883,6 +1857,36 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp",
+   "group": "ogws",
+   "functions": 11,
+   "renames": {
+    "fn_802A6D00": "OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv",
+    "fn_802A6D04": "OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv",
+    "fn_802A6D1C": "IsPause__Q44nw4r3snd6detail9SeqPlayerCFv",
+    "fn_802A6D24": "IsStarted__Q44nw4r3snd6detail9SeqPlayerCFv",
+    "fn_802A6D2C": "IsActive__Q44nw4r3snd6detail9SeqPlayerCFv",
+    "fn_802A6D3C": "@208@InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv",
+    "fn_802A6D4C": "@220@OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv"
+   },
+   "dead_stripped": [
+    "__dt__Q44nw4r3snd6detail13MidiSeqPlayerFv",
+    "ChannelCallback__Q44nw4r3snd6detail13MidiSeqPlayerFPQ44nw4r3snd6detail7Channel",
+    "@208@__dt__Q44nw4r3snd6detail13MidiSeqPlayerFv",
+    "@220@__dt__Q44nw4r3snd6detail13MidiSeqPlayerFv",
+    "__vt__Q44nw4r3snd6detail13MidiSeqPlayer"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802A6D00",
+     "0x802A6D54"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/nw4r/snd/snd_MmlParser.cpp",
    "kind": "lib",
    "lib_source": "ogws/src/nw4r/snd/snd_MmlParser.cpp",
@@ -1893,10 +1897,10 @@
     "fn_802A7384": "CommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackUlll",
     "fn_802A7AC8": "NoteOnCommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackiilb",
     "fn_802A7AE0": "ReadArg__Q44nw4r3snd6detail9MmlParserCFPPCUcPQ44nw4r3snd6detail9SeqPlayerPQ44nw4r3snd6detail8SeqTrackQ54nw4r3snd6detail9MmlParser10SeqArgType",
+    "lbl_80393F20": "__vt__Q44nw4r3snd6detail9MmlParser",
     "lbl_804CC1B0": "mPrintVarEnabledFlag__Q44nw4r3snd6detail9MmlParser"
    },
    "dead_stripped": [
-    "__vt__Q44nw4r3snd6detail9MmlParser",
     "Read16__Q44nw4r3snd6detail9MmlParserCFPPCUc",
     "Read24__Q44nw4r3snd6detail9MmlParserCFPPCUc",
     "ReadVar__Q44nw4r3snd6detail9MmlParserCFPPCUc",
@@ -1909,7 +1913,7 @@
     ],
     ".data": [
      "0x80393D00",
-     "0x80393F20"
+     "0x80393F30"
     ],
     ".sdata": [
      "0x804CABB8",
@@ -1960,12 +1964,12 @@
     "fn_802A7D0C": "AllocTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail9SeqPlayer",
     "fn_802A7D74": "FreeTrack__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPQ44nw4r3snd6detail8SeqTrack",
     "fn_802A7DDC": "Create__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl",
-    "fn_802A7DF0": "__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv"
+    "fn_802A7DF0": "__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv",
+    "lbl_80393F40": "__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator"
    },
    "dead_stripped": [
     "__dt__Q44nw4r3snd6detail11MmlSeqTrackFv",
-    "Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl",
-    "__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator"
+    "Destroy__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFPvUl"
    ],
    "drop_functions": [
     "__dt__Q44nw4r3snd6detail11MmlSeqTrackFv"
@@ -1974,6 +1978,10 @@
     ".text": [
      "0x802A7D0C",
      "0x802A7E30"
+    ],
+    ".data": [
+     "0x80393F40",
+     "0x80393F58"
     ]
    },
    "status": "Matching"
@@ -2238,7 +2246,6 @@
     "LoadData__Q44nw4r3snd6detail8SeqSoundFPFbPCvPv_vPv"
    ],
    "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q44nw4r3snd6detail10BasicSoundFv"
    ],
    "ranges": {
@@ -2469,9 +2476,6 @@
     "__dt__Q44nw4r2ut33@unnamed@snd_Sound3DListener_cpp@11NonCopyableFv",
     "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802ACC2C",
@@ -2527,7 +2531,6 @@
     "__vt__Q54nw4r3snd6detail10BasicSound26AmbientParamUpdateCallback"
    ],
    "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q34nw4r2ut41LinkList<Q34nw4r3snd15Sound3DListener,80>Fv",
     "__dt__Q34nw4r3snd13Sound3DEngineFv",
     "__dt__Q34nw4r3snd14Sound3DManagerFv"
@@ -2726,60 +2729,107 @@
    "status": "Matching"
   },
   {
-   "name": "lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp",
+   "name": "lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp",
    "kind": "lib",
-   "lib_source": "ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp",
+   "lib_source": "ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp",
    "group": "ogws",
-   "functions": 1,
-   "renames": {},
+   "functions": 32,
+   "renames": {
+    "fn_802B0AC8": "PrepareSeqImpl__Q34nw4r3snd18SoundArchivePlayerFPQ44nw4r3snd6detail8SeqSoundPCQ44nw4r3snd12SoundArchive9SoundInfoPCQ44nw4r3snd12SoundArchive12SeqSoundInfoQ54nw4r3snd14SoundStartable9StartInfo15StartOffsetTypei",
+    "fn_802B0D84": "PrepareStrmImpl__Q34nw4r3snd18SoundArchivePlayerFPQ44nw4r3snd6detail9StrmSoundPCQ44nw4r3snd12SoundArchive9SoundInfoPCQ44nw4r3snd12SoundArchive13StrmSoundInfoQ54nw4r3snd14SoundStartable9StartInfo15StartOffsetTypei",
+    "fn_802B0F3C": "PrepareWaveSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ44nw4r3snd6detail9WaveSoundPCQ44nw4r3snd12SoundArchive9SoundInfoPCQ44nw4r3snd12SoundArchive13WaveSoundInfoQ54nw4r3snd14SoundStartable9StartInfo15StartOffsetTypei",
+    "fn_802B107C": "LoadGroup__Q34nw4r3snd18SoundArchivePlayerFUlPQ34nw4r3snd22SoundMemoryAllocatableUl",
+    "fn_802B11E4": "InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv",
+    "fn_802B1238": "InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv",
+    "fn_802B128C": "NoteOn__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFPQ44nw4r3snd6detail9SeqPlayeriRCQ44nw4r3snd6detail10NoteOnInfo",
+    "fn_802B13B4": "GetWaveSoundData__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackCFPQ44nw4r3snd6detail13WaveSoundInfoPQ44nw4r3snd6detail17WaveSoundNoteInfoPQ44nw4r3snd6detail8WaveDataPCviiUl",
+    "fn_802B14B0": "__dt__Q44nw4r3snd6detail10PlayerHeapFv",
+    "fn_802AF210": "__ct__Q34nw4r2ut42LinkList<Q44nw4r3snd6detail9StrmSound,220>Fv",
+    "fn_802AF230": "__dt__Q34nw4r2ut42LinkList<Q44nw4r3snd6detail9StrmSound,220>Fv",
+    "fn_802AF288": "__ct__Q34nw4r2ut42LinkList<Q44nw4r3snd6detail9WaveSound,220>Fv",
+    "fn_802AF2A8": "__dt__Q34nw4r2ut42LinkList<Q44nw4r3snd6detail9WaveSound,220>Fv",
+    "fn_802AF300": "__dt__Q34nw4r3snd18SoundArchivePlayerFv",
+    "fn_802AF5EC": "GetRequiredStrmBufferSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive",
+    "fn_802AFDFC": "GetSoundArchive__Q34nw4r3snd18SoundArchivePlayerCFv",
+    "fn_802AFF64": "detail_GetFileWaveDataAddress__Q34nw4r3snd18SoundArchivePlayerCFUl",
+    "fn_802AEFEC": "__ct__Q34nw4r3snd18SoundArchivePlayerFv",
+    "fn_802AF3B8": "Setup__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUlPvUl",
+    "fn_802AF638": "SetupMram__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUl",
+    "fn_802AF4BC": "GetRequiredMemSize__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchive",
+    "fn_802AF8D0": "SetupSoundPlayer__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePPvPv",
+    "fn_802AFA64": "Update__Q34nw4r3snd18SoundArchivePlayerFv",
+    "fn_802AFE04": "GetSoundPlayer__Q34nw4r3snd18SoundArchivePlayerFUl",
+    "fn_802AFE14": "detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl",
+    "fn_802B00B0": "detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo",
+    "fn_802AF118": "__dt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallbackFv",
+    "fn_802AF158": "__dt__Q44nw4r3snd18SoundArchivePlayer11WsdCallbackFv",
+    "fn_802B1508": "@12@__dt__Q34nw4r3snd18SoundArchivePlayerFv",
+    "lbl_803940E8": "__vt__Q34nw4r3snd18SoundArchivePlayer",
+    "fn_802AF198": "__ct__Q34nw4r2ut41LinkList<Q44nw4r3snd6detail8SeqSound,220>Fv",
+    "fn_802AF1B8": "__dt__Q34nw4r2ut41LinkList<Q44nw4r3snd6detail8SeqSound,220>Fv",
+    "fn_8025F238": "detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc",
+    "lbl_80394118": "__vt__Q44nw4r3snd18SoundArchivePlayer11WsdCallback",
+    "lbl_80394128": "__vt__Q44nw4r3snd18SoundArchivePlayer17SeqNoteOnCallback",
+    "lbl_80394138": "__vt__Q44nw4r3snd6detail10PlayerHeap"
+   },
    "dead_stripped": [
-    "GXSetTexCoordGen",
-    "GXFastCallDisplayList",
-    "OSInitFastCast",
-    "OSSetGQR6",
-    "OSSetGQR7",
-    "__OSu8tof32",
-    "OSu8tof32",
-    "__OSu16tof32",
-    "OSu16tof32",
-    "__OSs16tof32",
-    "OSs16tof32",
-    "__OSf32tou8",
-    "OSf32tou8",
-    "__OSf32tou16",
-    "OSf32tou16",
-    "__OSf32tos16",
-    "OSf32tos16",
-    "GXEnd",
-    "GXSetViewportv",
-    "MEMCreateExpHeap",
-    "MEMAllocFromExpHeap",
-    "MEMGetAllocatableSizeForExpHeap",
-    "MEMCreateFrmHeap",
-    "MEMAllocFromFrmHeap",
-    "MEMGetAllocatableSizeForFrmHeap",
-    "GetUIntPtr",
-    "ComparePtr",
-    "AddU32ToPtr",
-    "SubU32ToPtr",
-    "AddU32ToCPtr",
-    "SubU32ToCPtr",
-    "GetOffsetFromPtr",
-    "GetOptForHeap",
-    "SetOptForHeap",
-    "LockHeap",
-    "UnlockHeap",
-    "FillAllocMemory",
-    "MEMGetHeapTotalSize",
-    "MEMGetHeapEndAddress",
+    "__dt__Q44nw4r3snd6detail15DisposeCallbackFv",
+    "__dt__Q34nw4r2ut12LinkListNodeFv",
+    "__dt__Q44nw4r2ut36@unnamed@snd_SoundArchivePlayer_cpp@11NonCopyableFv",
+    "__dt__Q34nw4r3snd14SoundStartableFv",
+    "__dt__Q44nw4r3snd6detail14NoteOnCallbackFv",
+    "__dt__Q54nw4r3snd6detail9WsdPlayer11WsdCallbackFv",
+    "__dt__Q44nw4r3snd6detail17SeqTrackAllocatorFv",
+    "__dt__Q44nw4r3snd6detail49SoundInstanceManager<Q44nw4r3snd6detail8SeqSound>Fv",
+    "__dt__Q44nw4r3snd6detail50SoundInstanceManager<Q44nw4r3snd6detail9StrmSound>Fv",
+    "__dt__Q44nw4r3snd6detail50SoundInstanceManager<Q44nw4r3snd6detail9WaveSound>Fv",
+    "__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv",
+    "IsAvailable__Q34nw4r3snd18SoundArchivePlayerCFv",
+    "SetupStrmBuffer__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePvUl",
+    "Shutdown__Q34nw4r3snd18SoundArchivePlayerFv",
     "__dt__Q44nw4r2ut6detail18AutoLock<7OSMutex>Fv",
+    "CreatePlayerHeap__Q34nw4r3snd18SoundArchivePlayerFPvUl",
+    "CreateGroupAddressTable__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchivePPvPv",
+    "SetupSeqSound__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchiveiPPvPv",
+    "SetupWaveSound__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchiveiPPvPv",
+    "SetupStrmSound__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchiveiPPvPv",
+    "SetupSeqTrack__Q34nw4r3snd18SoundArchivePlayerFPCQ34nw4r3snd12SoundArchiveiPPvPv",
+    "GetGroupAddress__Q34nw4r3snd18SoundArchivePlayerCFUl",
+    "SetGroupAddress__Q34nw4r3snd18SoundArchivePlayerFUlPCv",
+    "GetGroupWaveDataAddress__Q34nw4r3snd18SoundArchivePlayerCFUl",
+    "SetGroupWaveDataAddress__Q34nw4r3snd18SoundArchivePlayerFUlPCv",
     "__dt__Q54nw4r3snd6detail11SoundThread8AutoLockFv",
-    "__dt__Q44nw4r2ut51@unnamed@snd_SoundArchivePlayer_SetupSoundImpl_cpp@11NonCopyableFv"
+    "LoadGroup__Q34nw4r3snd18SoundArchivePlayerFPCcPQ34nw4r3snd22SoundMemoryAllocatableUl",
+    "detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc",
+    "@12@detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc",
+    "@12@detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo",
+    "__vt__Q54nw4r3snd6detail9WsdPlayer11WsdCallback",
+    "__vt__Q34nw4r3snd14SoundStartable",
+    "__vt__Q44nw4r3snd6detail17SeqTrackAllocator",
+    "__vt__Q44nw4r3snd6detail14NoteOnCallback",
+    "__vt__Q44nw4r3snd6detail15DisposeCallback"
+   ],
+   "drop_functions": [
+    "@12@detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc=fn_8025F3B8",
+    "@12@detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo=fn_8025F3C0",
+    "__dt__Q44nw4r3snd6detail20MmlSeqTrackAllocatorFv",
+    "__dt__Q44nw4r3snd6detail49SoundInstanceManager<Q44nw4r3snd6detail8SeqSound>Fv",
+    "__dt__Q44nw4r3snd6detail50SoundInstanceManager<Q44nw4r3snd6detail9StrmSound>Fv",
+    "__dt__Q44nw4r3snd6detail50SoundInstanceManager<Q44nw4r3snd6detail9WaveSound>Fv",
+    "detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc"
    ],
    "ranges": {
     ".text": [
-     "0x802B00C4",
-     "0x802B0AC8"
+     "0x802AEFEC",
+     "0x802B1510"
+    ],
+    ".data": [
+     "0x803940E8",
+     "0x80394148"
+    ],
+    ".sdata2": [
+     "0x804D1348",
+     "0x804D1358"
     ]
    },
    "status": "Matching"
@@ -2880,9 +2930,6 @@
     "RemoveSoundList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound",
     "detail_InsertPriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound",
     "detail_RemovePriorityList__Q34nw4r3snd11SoundPlayerFPQ44nw4r3snd6detail10BasicSound"
-   ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
    "symbol_sizes": {
     "lbl_80435CF8": "0x600"
@@ -3011,8 +3058,7 @@
     "OnShutdownSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv"
    ],
    "drop_functions": [
-    "OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
+    "OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv"
    ],
    "ranges": {
     ".text": [
@@ -3167,7 +3213,6 @@
    ],
    "drop_functions": [
     "OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q44nw4r3snd6detail11BasicPlayerFv"
    ],
    "ranges": {
@@ -3314,9 +3359,6 @@
     "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q34nw4r2ut17AutoInterruptLockFv",
     "GetNextTask__Q44nw4r3snd6detail11TaskManagerFQ54nw4r3snd6detail11TaskManager12TaskPriorityb"
-   ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
    "ranges": {
     ".text": [
@@ -3475,9 +3517,6 @@
     "StopAllAxVoice__Q44nw4r3snd6detail5VoiceFv",
     "__vt__Q44nw4r3snd6detail15DisposeCallback"
    ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
-   ],
    "ranges": {
     ".text": [
      "0x802B71AC",
@@ -3524,9 +3563,6 @@
     "RemoveVoiceList__Q44nw4r3snd6detail12VoiceManagerFPQ44nw4r3snd6detail5Voice",
     "UpdateEachVoicePriority__Q44nw4r3snd6detail12VoiceManagerFRCQ44nw4r2ut38LinkList<Q44nw4r3snd6detail5Voice,276>8IteratorRCQ44nw4r2ut38LinkList<Q44nw4r3snd6detail5Voice,276>8Iterator",
     "DropLowestPriorityVoice__Q44nw4r3snd6detail12VoiceManagerFi"
-   ],
-   "drop_functions": [
-    "__dt__Q34nw4r2ut12LinkListNodeFv"
    ],
    "ranges": {
     ".text": [
@@ -3717,7 +3753,6 @@
    ],
    "drop_functions": [
     "OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv",
-    "__dt__Q34nw4r2ut12LinkListNodeFv",
     "__dt__Q44nw4r3snd6detail11BasicPlayerFv",
     "__dt__Q44nw4r3snd6detail9WsdPlayerFv"
    ],
@@ -27729,16 +27764,13 @@
    "sources": [
     "src/game/auto/80080000/fn_8008B5F8.c",
     "src/game/rD_8008E3B4/fn_80089AA8.cpp",
+    "src/game/rJ_800799AC/fn_8008A868.cpp",
     "src/game/rJ_800799AC/fn_8008AEE4.cpp",
-    "src/game/rJ_800799AC/fn_8008B19C.cpp"
+    "src/game/rJ_800799AC/fn_8008B19C.cpp",
+    "src/game/rJ_800799AC/fn_8008B60C.cpp"
    ],
-   "asm_functions": [
-    "fn_8008A868",
-    "fn_8008B60C"
-   ],
-   "asm_bytes": 1892,
-   "asm_data": [],
    "dead_stripped": [
+    "__dt__Q25tu_f04TreeFv",
     "fn_80089AA8__tu_inl",
     "fn_80089C1C__tu_inl",
     "fn_80089C88__tu_inl",
@@ -27755,7 +27787,8 @@
     "fn_8008A5E4__tu_inl",
     "fn_8008A628__tu_inl",
     "fn_8008A820__tu_inl",
-    "tu_ord_fn_8008B19C"
+    "tu_ord_fn_8008B19C",
+    "__dt__Q25tu_f59NodeGuardFv"
    ],
    "ranges": {
     ".text": [
@@ -27765,6 +27798,14 @@
     ".ctors": [
      "0x803609DC",
      "0x803609E0"
+    ],
+    ".rodata": [
+     "0x80362FD0",
+     "0x803630E0"
+    ],
+    ".data": [
+     "0x803811B0",
+     "0x803811D0"
     ],
     ".sdata2": [
      "0x804CD150",
@@ -51524,6 +51565,7 @@
     "src/game/rS_8023FD30/fn_80246494.cpp",
     "src/game/rS_8023FD30/fn_802465E0.cpp",
     "src/game/rS_8023FD30/fn_80246ADC.c",
+    "src/game/rS_8023FD30/fn_80246E68.cpp",
     "src/game/rS_8023FD30/fn_802479A8.cpp",
     "src/game/rS_8023FD30/fn_80248154.cpp",
     "src/game/rS_8023FD30/fn_80248CCC.c",
@@ -51534,11 +51576,6 @@
     "src/game/rS_8023FD30/fn_8024C57C.cpp",
     "src/game/rS_8023FD30/fn_8024CB10.cpp"
    ],
-   "asm_functions": [
-    "fn_80246E68"
-   ],
-   "asm_bytes": 1808,
-   "asm_data": [],
    "renames": {
     "fn_8024CCAC": "Clear__11ClearRecordFv"
    },
@@ -51548,7 +51585,7 @@
     "fn_80241ED0__tu_inl",
     "fn_802420CC__tu_inl",
     "fn_80242514__tu_inl",
-    "__dt__Q26tu_f314Buf3Fv"
+    "__dt__Q26tu_f324Buf3Fv"
    ],
    "ranges": {
     ".text": [
@@ -52907,6 +52944,45 @@
     ".sdata2": [
      "0x804D0700",
      "0x804D07A0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "tu/game/rN_8025EEF0/tu_8027F9B0.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 11,
+   "sources": [
+    "src/game/auto/80280000/fn_80280990.c",
+    "src/game/rN_8025EEF0/fn_8027D46C.cpp",
+    "src/game/rN_8025EEF0/fn_8027F9B0.cpp",
+    "src/game/rN_8025EEF0/fn_80280060.cpp",
+    "src/game/rN_8025EEF0/fn_80280A00.cpp",
+    "src/game/rN_8025EEF0/fn_80280CB4.cpp",
+    "src/game/rN_8025EEF0/fn_80280DF8.cpp"
+   ],
+   "dead_stripped": [
+    "tu_ord_fn_8027F9B0",
+    "tu_ord_fn_80280060",
+    "tu_ord_fn_80280A00"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8027F9B0",
+     "0x80280E5C"
+    ],
+    ".rodata": [
+     "0x803738B0",
+     "0x80373938"
+    ],
+    ".data": [
+     "0x80392A68",
+     "0x80392AE0"
+    ],
+    ".sdata2": [
+     "0x804D07A0",
+     "0x804D0810"
     ]
    },
    "status": "Matching"

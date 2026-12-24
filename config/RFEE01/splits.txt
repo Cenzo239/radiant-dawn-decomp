@@ -2438,6 +2438,8 @@ tu/game/rJ_800799AC/tu_8008A820.cpp:
 tu/game/rJ_800799AC/tu_8008A868.cpp:
 	.text       start:0x8008A868 end:0x8008B730
 	.ctors      start:0x803609DC end:0x803609E0
+	.rodata     start:0x80362FD0 end:0x803630E0
+	.data       start:0x803811B0 end:0x803811D0
 	.sdata2     start:0x804CD150 end:0x804CD160
 
 tu/game/rJ_800799AC/tu_8008B730.cpp:
@@ -6793,6 +6795,12 @@ tu/game/rN_8025EEF0/tu_8027E884.cpp:
 	.data       start:0x803929B0 end:0x80392A48
 	.sdata2     start:0x804D0700 end:0x804D07A0
 
+tu/game/rN_8025EEF0/tu_8027F9B0.cpp:
+	.text       start:0x8027F9B0 end:0x80280E5C
+	.rodata     start:0x803738B0 end:0x80373938
+	.data       start:0x80392A68 end:0x80392AE0
+	.sdata2     start:0x804D07A0 end:0x804D0810
+
 tu/game/rN_8025EEF0/tu_80280E5C.cpp:
 	.text       start:0x80280E5C end:0x80280E68
 
@@ -7277,6 +7285,9 @@ lib/ogws/src/nw4r/snd/snd_ExternalSoundPlayer.cpp:
 lib/ogws/src/nw4r/snd/snd_FrameHeap.cpp:
 	.text       start:0x802A5654 end:0x802A5F24
 
+lib/ogws/src/nw4r/snd/snd_FxBase.cpp:
+	.text       start:0x802A5F24 end:0x802A5F28
+
 lib/ogws/src/nw4r/snd/snd_FxChorus.cpp:
 	.text       start:0x802A5F28 end:0x802A6310
 	.data       start:0x80393CB0 end:0x80393CD8
@@ -7295,9 +7306,12 @@ lib/ogws/src/nw4r/snd/snd_Lfo.cpp:
 	.rodata     start:0x80375620 end:0x80375648
 	.sdata2     start:0x804D1230 end:0x804D1260
 
+lib/ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp:
+	.text       start:0x802A6D00 end:0x802A6D54
+
 lib/ogws/src/nw4r/snd/snd_MmlParser.cpp:
 	.text       start:0x802A6D54 end:0x802A7C4C
-	.data       start:0x80393D00 end:0x80393F20
+	.data       start:0x80393D00 end:0x80393F30
 	.sdata      start:0x804CABB8 end:0x804CABC8
 	.sbss       start:0x804CC1B0 end:0x804CC1B8
 	.sdata2     start:0x804D1260 end:0x804D1280
@@ -7308,6 +7322,7 @@ lib/ogws/src/nw4r/snd/snd_MmlSeqTrack.cpp:
 
 lib/ogws/src/nw4r/snd/snd_MmlSeqTrackAllocator.cpp:
 	.text       start:0x802A7D0C end:0x802A7E30
+	.data       start:0x80393F40 end:0x80393F58
 
 lib/ogws/src/nw4r/snd/snd_PlayerHeap.cpp:
 	.text       start:0x802A7E30 end:0x802A7E44
@@ -7390,11 +7405,10 @@ lib/ogws/src/nw4r/snd/snd_SoundArchiveFile.cpp:
 lib/ogws/src/nw4r/snd/snd_SoundArchiveLoader.cpp:
 	.text       start:0x802AE99C end:0x802AEFEC
 
-lib/ogws/src/nw4r/lyt/lyt_group.cpp:
-	.text       start:0x802AF158 end:0x802AF198
-
-lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp:
-	.text       start:0x802B00C4 end:0x802B0AC8
+lib/ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp:
+	.text       start:0x802AEFEC end:0x802B1510
+	.data       start:0x803940E8 end:0x80394148
+	.sdata2     start:0x804D1348 end:0x804D1358
 
 lib/ogws/src/nw4r/snd/snd_SoundHandle.cpp:
 	.text       start:0x802B1510 end:0x802B1628

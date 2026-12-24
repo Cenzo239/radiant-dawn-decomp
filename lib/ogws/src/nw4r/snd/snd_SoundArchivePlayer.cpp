@@ -3,6 +3,50 @@
 
 namespace nw4r {
 namespace snd {
+namespace detail {
+
+// SoundInstanceManager<T>::Alloc with GetLowestPrioritySound() written out. Only this spelling gives allocPriority
+// and the evicted sound the original registers in the first of the three copies inlined into
+// detail_SetupSoundImpl; the other two match with the template. The original source of the difference is unknown.
+template <>
+inline SeqSound* SoundInstanceManager<SeqSound>::Alloc(int priority, int ambientPriority) {
+    int allocPriority =
+        ClampPriority(priority + ambientPriority, 0, SeqSound::PRIORITY_MAX);
+
+    ut::detail::AutoLock<OSMutex> lock(mMutex);
+    SeqSound* pSound = NULL;
+
+    while (pSound == NULL) {
+        if (void* pBuffer = mPool.Alloc()) {
+            pSound = new (pBuffer) SeqSound(this, priority, ambientPriority);
+            continue;
+        }
+
+        SeqSound* pSound;
+        if (mPriorityList.IsEmpty()) {
+            pSound = NULL;
+        } else {
+            pSound = &mPriorityList.GetFront();
+        }
+
+        if (pSound == NULL) {
+            return NULL;
+        }
+
+        if (allocPriority < pSound->CalcCurrentPlayerPriority()) {
+            return NULL;
+        }
+
+        OSUnlockMutex(&mMutex);
+        pSound->Stop(0);
+        OSLockMutex(&mMutex);
+    }
+
+    InsertPriorityList(pSound, allocPriority);
+    return pSound;
+}
+
+} // namespace detail
 
 SoundArchivePlayer::SoundArchivePlayer()
     : mSoundArchive(NULL),
@@ -30,19 +74,6 @@ bool SoundArchivePlayer::IsAvailable() const {
     }
 
     return mSoundArchive->IsAvailable();
-}
-
-u32 SoundArchivePlayer::GetRequiredStrmBufferSize(
-    const SoundArchive* pArchive) {
-    int strmChannels = 0;
-
-    SoundArchive::SoundArchivePlayerInfo info;
-    if (pArchive->ReadSoundArchivePlayerInfo(&info)) {
-        strmChannels = info.strmChannelCount;
-    }
-
-    // TODO(kiwi) How is this calculated?
-    return strmChannels * 0xA000;
 }
 
 bool SoundArchivePlayer::SetupStrmBuffer(const SoundArchive* pArchive,
@@ -143,43 +174,17 @@ u32 SoundArchivePlayer::GetRequiredMemSize(const SoundArchive* pArchive) {
     return size;
 }
 
-bool SoundArchivePlayer::SetupMram(const SoundArchive* pArchive, void* pBuffer,
-                                   u32 bufferSize) {
-    void* pEndPtr = static_cast<u8*>(pBuffer) + bufferSize;
-    void* pPtr = pBuffer;
-
-    if (!SetupSoundPlayer(pArchive, &pPtr, pEndPtr)) {
-        return false;
-    }
-
-    if (!CreateGroupAddressTable(pArchive, &pPtr, pEndPtr)) {
-        return false;
-    }
+u32 SoundArchivePlayer::GetRequiredStrmBufferSize(
+    const SoundArchive* pArchive) {
+    int strmChannels = 0;
 
     SoundArchive::SoundArchivePlayerInfo info;
     if (pArchive->ReadSoundArchivePlayerInfo(&info)) {
-        if (!SetupSeqSound(pArchive, info.seqSoundCount, &pPtr, pEndPtr)) {
-            return false;
-        }
-
-        if (!SetupStrmSound(pArchive, info.strmSoundCount, &pPtr, pEndPtr)) {
-            return false;
-        }
-
-        if (!SetupWaveSound(pArchive, info.waveSoundCount, &pPtr, pEndPtr)) {
-            return false;
-        }
-
-        if (!SetupSeqTrack(pArchive, info.seqTrackCount, &pPtr, pEndPtr)) {
-            return false;
-        }
+        strmChannels = info.strmChannelCount;
     }
 
-    mSoundArchive = pArchive;
-    mSetupBufferAddress = pBuffer;
-    mSetupBufferSize = bufferSize;
-
-    return true;
+    // TODO(kiwi) How is this calculated?
+    return strmChannels * 0xA000;
 }
 
 detail::PlayerHeap* SoundArchivePlayer::CreatePlayerHeap(void* pBuffer,
@@ -193,69 +198,6 @@ detail::PlayerHeap* SoundArchivePlayer::CreatePlayerHeap(void* pBuffer,
     }
 
     return pHeap;
-}
-
-bool SoundArchivePlayer::SetupSoundPlayer(const SoundArchive* pArchive,
-                                          void** ppBuffer, void* pEnd) {
-    u32 playerCount = pArchive->GetPlayerCount();
-    u32 requireSize = playerCount * sizeof(SoundPlayer);
-
-    void* pPlayerEnd =
-        ut::RoundUp(ut::AddOffsetToPtr(*ppBuffer, requireSize), 4);
-
-    if (ut::ComparePtr(pPlayerEnd, pEnd) > 0) {
-        return false;
-    }
-
-    void* pPlayerBuffer = *ppBuffer;
-    *ppBuffer = pPlayerEnd;
-
-    mSoundPlayers = static_cast<SoundPlayer*>(pPlayerBuffer);
-    mSoundPlayerCount = playerCount;
-
-    u8* pPtr = static_cast<u8*>(pPlayerBuffer);
-
-    for (u32 i = 0; i < playerCount; i++, pPtr += sizeof(SoundPlayer)) {
-        SoundPlayer* pPlayer = new (pPtr) SoundPlayer();
-
-        SoundArchive::PlayerInfo info;
-        if (!pArchive->ReadPlayerInfo(i, &info)) {
-            continue;
-        }
-
-        pPlayer->SetPlayableSoundCount(info.playableSoundCount);
-
-        if (info.heapSize == 0) {
-            continue;
-        }
-
-        for (int j = 0; j < info.playableSoundCount; j++) {
-            u32 requireSize = sizeof(detail::PlayerHeap) + info.heapSize;
-
-            void* pHeapEnd =
-                ut::RoundUp(ut::AddOffsetToPtr(*ppBuffer, requireSize), 4);
-
-            if (ut::ComparePtr(pHeapEnd, pEnd) > 0) {
-                return false;
-            }
-
-            void* pHeapBuffer = *ppBuffer;
-            *ppBuffer = pHeapEnd;
-
-            detail::PlayerHeap* pHeap =
-                CreatePlayerHeap(pHeapBuffer, info.heapSize);
-
-            if (pHeap == NULL) {
-                return false;
-            }
-
-            pPlayer->detail_AppendPlayerHeap(pHeap);
-        }
-
-        pPlayer->detail_SetPlayableSoundLimit(info.playableSoundCount);
-    }
-
-    return true;
 }
 
 bool SoundArchivePlayer::CreateGroupAddressTable(const SoundArchive* pArchive,
@@ -363,6 +305,108 @@ bool SoundArchivePlayer::SetupSeqTrack(const SoundArchive* pArchive, int tracks,
     return true;
 }
 
+bool SoundArchivePlayer::SetupMram(const SoundArchive* pArchive, void* pBuffer,
+                                   u32 bufferSize) {
+    void* pEndPtr = static_cast<u8*>(pBuffer) + bufferSize;
+    void* pPtr = pBuffer;
+
+    if (!SetupSoundPlayer(pArchive, &pPtr, pEndPtr)) {
+        return false;
+    }
+
+    if (!CreateGroupAddressTable(pArchive, &pPtr, pEndPtr)) {
+        return false;
+    }
+
+    SoundArchive::SoundArchivePlayerInfo info;
+    if (pArchive->ReadSoundArchivePlayerInfo(&info)) {
+        if (!SetupSeqSound(pArchive, info.seqSoundCount, &pPtr, pEndPtr)) {
+            return false;
+        }
+
+        if (!SetupStrmSound(pArchive, info.strmSoundCount, &pPtr, pEndPtr)) {
+            return false;
+        }
+
+        if (!SetupWaveSound(pArchive, info.waveSoundCount, &pPtr, pEndPtr)) {
+            return false;
+        }
+
+        if (!SetupSeqTrack(pArchive, info.seqTrackCount, &pPtr, pEndPtr)) {
+            return false;
+        }
+    }
+
+    mSoundArchive = pArchive;
+    mSetupBufferAddress = pBuffer;
+    mSetupBufferSize = bufferSize;
+
+    return true;
+}
+
+bool SoundArchivePlayer::SetupSoundPlayer(const SoundArchive* pArchive,
+                                          void** ppBuffer, void* pEnd) {
+    u32 playerCount = pArchive->GetPlayerCount();
+    u32 requireSize = playerCount * sizeof(SoundPlayer);
+
+    void* pPlayerEnd =
+        ut::RoundUp(ut::AddOffsetToPtr(*ppBuffer, requireSize), 4);
+
+    if (ut::ComparePtr(pPlayerEnd, pEnd) > 0) {
+        return false;
+    }
+
+    void* pPlayerBuffer = *ppBuffer;
+    *ppBuffer = pPlayerEnd;
+
+    mSoundPlayers = static_cast<SoundPlayer*>(pPlayerBuffer);
+    mSoundPlayerCount = playerCount;
+
+    u8* pPtr = static_cast<u8*>(pPlayerBuffer);
+
+    for (u32 i = 0; i < playerCount; i++, pPtr += sizeof(SoundPlayer)) {
+        SoundPlayer* pPlayer = new (pPtr) SoundPlayer();
+
+        SoundArchive::PlayerInfo info;
+        if (!pArchive->ReadPlayerInfo(i, &info)) {
+            continue;
+        }
+
+        pPlayer->SetPlayableSoundCount(info.playableSoundCount);
+
+        if (info.heapSize == 0) {
+            continue;
+        }
+
+        for (int j = 0; j < info.playableSoundCount; j++) {
+            u32 requireSize = sizeof(detail::PlayerHeap) + info.heapSize;
+
+            void* pHeapEnd =
+                ut::RoundUp(ut::AddOffsetToPtr(*ppBuffer, requireSize), 4);
+
+            if (ut::ComparePtr(pHeapEnd, pEnd) > 0) {
+                return false;
+            }
+
+            void* pHeapBuffer = *ppBuffer;
+            *ppBuffer = pHeapEnd;
+
+            detail::PlayerHeap* pHeap =
+                CreatePlayerHeap(pHeapBuffer, info.heapSize);
+
+            if (pHeap == NULL) {
+                return false;
+            }
+
+            pPlayer->detail_AppendPlayerHeap(pHeap);
+        }
+
+        pPlayer->detail_SetPlayableSoundLimit(info.playableSoundCount);
+    }
+
+    return true;
+}
+
 void SoundArchivePlayer::Update() {
     for (u32 i = 0; i < mSoundPlayerCount; i++) {
         GetSoundPlayer(i).Update();
@@ -379,6 +423,48 @@ const SoundArchive& SoundArchivePlayer::GetSoundArchive() const {
 
 SoundPlayer& SoundArchivePlayer::GetSoundPlayer(u32 idx) {
     return mSoundPlayers[idx];
+}
+
+const void* SoundArchivePlayer::GetGroupAddress(u32 id) const {
+    if (mGroupTable == NULL) {
+        return NULL;
+    }
+
+    if (id >= mGroupTable->count) {
+        return NULL;
+    }
+
+    return mGroupTable->items[id].address;
+}
+
+void SoundArchivePlayer::SetGroupAddress(u32 id, const void* pAddr) {
+    if (mGroupTable == NULL) {
+        return;
+    }
+
+    // @bug Index not validated
+    mGroupTable->items[id].address = pAddr;
+}
+
+const void* SoundArchivePlayer::GetGroupWaveDataAddress(u32 id) const {
+    if (mGroupTable == NULL) {
+        return NULL;
+    }
+
+    if (id >= mGroupTable->count) {
+        return NULL;
+    }
+
+    return mGroupTable->items[id].waveDataAddress;
+}
+
+void SoundArchivePlayer::SetGroupWaveDataAddress(u32 id, const void* pAddr) {
+    if (mGroupTable == NULL) {
+        return;
+    }
+
+    // @bug Index not validated
+    mGroupTable->items[id].waveDataAddress = pAddr;
 }
 
 // detail_GetFileAddress(u32) const, written as a free function: the original loads mFileManager from r3
@@ -463,48 +549,6 @@ const void* SoundArchivePlayer::detail_GetFileWaveDataAddress(u32 id) const {
     }
 
     return NULL;
-}
-
-const void* SoundArchivePlayer::GetGroupAddress(u32 id) const {
-    if (mGroupTable == NULL) {
-        return NULL;
-    }
-
-    if (id >= mGroupTable->count) {
-        return NULL;
-    }
-
-    return mGroupTable->items[id].address;
-}
-
-void SoundArchivePlayer::SetGroupAddress(u32 id, const void* pAddr) {
-    if (mGroupTable == NULL) {
-        return;
-    }
-
-    // @bug Index not validated
-    mGroupTable->items[id].address = pAddr;
-}
-
-const void* SoundArchivePlayer::GetGroupWaveDataAddress(u32 id) const {
-    if (mGroupTable == NULL) {
-        return NULL;
-    }
-
-    if (id >= mGroupTable->count) {
-        return NULL;
-    }
-
-    return mGroupTable->items[id].waveDataAddress;
-}
-
-void SoundArchivePlayer::SetGroupWaveDataAddress(u32 id, const void* pAddr) {
-    if (mGroupTable == NULL) {
-        return;
-    }
-
-    // @bug Index not validated
-    mGroupTable->items[id].waveDataAddress = pAddr;
 }
 
 SoundStartable::StartResult

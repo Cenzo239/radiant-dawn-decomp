@@ -546,6 +546,9 @@
 "__ct__Q44nw4r3snd6detail9FrameHeapFv": 2150258260,
 "__dt__Q44nw4r3snd6detail9FrameHeapFv": 2150258296
 },
+"ogws/src/nw4r/snd/snd_FxBase.cpp": {
+"OnChangeOutputMode__Q34nw4r3snd6FxBaseFv": 2150260516
+},
 "ogws/src/nw4r/snd/snd_FxChorus.cpp": {
 "AssignWorkBuffer__Q34nw4r3snd8FxChorusFPvUl": 2150260708,
 "GetParam__Q34nw4r3snd8FxChorusCFv": 2150261424,
@@ -579,6 +582,19 @@
 "Init__Q44nw4r3snd6detail8LfoParamFv": 2150263568,
 "Reset__Q44nw4r3snd6detail3LfoFv": 2150263604,
 "Update__Q44nw4r3snd6detail3LfoFi": 2150263624
+},
+"ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp": {
+"@208@InvalidateData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": 2150264124,
+"@208@InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": 2150264116,
+"@220@OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": 2150264132,
+"@220@OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": 2150264140,
+"InvalidateWaveData__Q44nw4r3snd6detail9SeqPlayerFPCvPCv": 2150264084,
+"IsActive__Q44nw4r3snd6detail9SeqPlayerCFv": 2150264108,
+"IsPause__Q44nw4r3snd6detail9SeqPlayerCFv": 2150264092,
+"IsStarted__Q44nw4r3snd6detail9SeqPlayerCFv": 2150264100,
+"OnShutdownSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": 2150264068,
+"OnUpdateFrameSoundThread__Q44nw4r3snd6detail9SeqPlayerFv": 2150264064,
+"OnUpdateVoiceSoundThread__Q54nw4r3snd6detail11SoundThread14PlayerCallbackFv": 2150264088
 },
 "ogws/src/nw4r/snd/snd_MmlParser.cpp": {
 "CommandProc__Q44nw4r3snd6detail9MmlParserCFPQ44nw4r3snd6detail11MmlSeqTrackUlll": 2150265732,
@@ -863,10 +879,8 @@
 "__dt__Q44nw4r3snd6detail10PlayerHeapFv": 2150306992,
 "detail_GetFileAddress__Q34nw4r3snd18SoundArchivePlayerCFUl": 2150301204,
 "detail_GetFileWaveDataAddress__Q34nw4r3snd18SoundArchivePlayerCFUl": 2150301540,
+"detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": 2150301892,
 "detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo": 2150301872
-},
-"ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp": {
-"detail_SetupSoundImpl__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlPQ54nw4r3snd6detail10BasicSound14AmbientArgInfoPQ34nw4r3snd10SoundActorbPCQ44nw4r3snd14SoundStartable9StartInfo": 2150301892
 },
 "ogws/src/nw4r/snd/snd_SoundHandle.cpp": {
 "DetachSound__Q34nw4r3snd11SoundHandleFv": 2150307288,

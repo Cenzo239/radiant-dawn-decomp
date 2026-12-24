@@ -39,7 +39,6 @@ lib ogws/src/homebuttonMiniLib/HBMBase.cpp
 lib ogws/src/homebuttonMiniLib/HBMFrameController.cpp
 lib ogws/src/homebuttonMiniLib/HBMRemoteSpk.cpp
 lib ogws/src/homebuttonMiniLib/HBMSound.cpp
-lib ogws/src/nw4r/lyt/lyt_group.cpp
 lib ogws/src/nw4r/math/math_types.cpp
 lib ogws/src/nw4r/snd/snd_AxManager.cpp
 lib ogws/src/nw4r/snd/snd_AxVoice.cpp
@@ -55,10 +54,12 @@ lib ogws/src/nw4r/snd/snd_DvdSoundArchive.cpp
 lib ogws/src/nw4r/snd/snd_EnvGenerator.cpp
 lib ogws/src/nw4r/snd/snd_ExternalSoundPlayer.cpp
 lib ogws/src/nw4r/snd/snd_FrameHeap.cpp
+lib ogws/src/nw4r/snd/snd_FxBase.cpp
 lib ogws/src/nw4r/snd/snd_FxChorus.cpp
 lib ogws/src/nw4r/snd/snd_FxReverbHi.cpp
 lib ogws/src/nw4r/snd/snd_InstancePool.cpp
 lib ogws/src/nw4r/snd/snd_Lfo.cpp
+lib ogws/src/nw4r/snd/snd_MidiSeqPlayer.cpp
 lib ogws/src/nw4r/snd/snd_MmlParser.cpp
 lib ogws/src/nw4r/snd/snd_MmlSeqTrack.cpp
 lib ogws/src/nw4r/snd/snd_MmlSeqTrackAllocator.cpp
@@ -79,7 +80,7 @@ lib ogws/src/nw4r/snd/snd_SoundActor.cpp
 lib ogws/src/nw4r/snd/snd_SoundArchive.cpp
 lib ogws/src/nw4r/snd/snd_SoundArchiveFile.cpp
 lib ogws/src/nw4r/snd/snd_SoundArchiveLoader.cpp
-lib ogws/src/nw4r/snd/snd_SoundArchivePlayer_SetupSoundImpl.cpp
+lib ogws/src/nw4r/snd/snd_SoundArchivePlayer.cpp
 lib ogws/src/nw4r/snd/snd_SoundHandle.cpp
 lib ogws/src/nw4r/snd/snd_SoundHeap.cpp
 lib ogws/src/nw4r/snd/snd_SoundPlayer.cpp
@@ -1170,7 +1171,7 @@ game 8008A71C-8008A780
 game 8008A780-8008A7D0
 game 8008A7D0-8008A820
 game 8008A820-8008A868
-game 8008A868-8008B730 asm=fn_8008A868,fn_8008B60C cnative hfix=game/auto/m2c_prelude.h|s32|u32 def=lbl_803811B0 order hoist inl
+game 8008A868-8008B730 cnative hfix=game/auto/m2c_prelude.h|s32|u32 lead=lbl_80362FD0,lbl_8036303C order hoist inl
 game 8008B730-8008B9B8
 game 8008B9B8-8008BD3C
 game 8008BD3C-8008BD9C
@@ -2442,7 +2443,7 @@ game 80241BE8-80241BEC
 game 80241BEC-80241BF0
 game 80241BF0-802428AC
 game 802428AC-80242920
-game 80242920-8024CC5C asm=fn_80246E68 cnative order hoist inl
+game 80242920-8024CC5C cnative order hoist inl
 game 8024CC5C-8024CC70
 game 8024CC70-8024CC84
 game 8024CC84-8024CC98
@@ -2512,7 +2513,7 @@ game 8027E848-8027E85C
 game 8027E85C-8027E870
 game 8027E870-8027E884
 game 8027E884-8027F9B0
-game 8027F9B0-80280E5C
+game 8027F9B0-80280E5C cnative order hoist
 game 80280E5C-80280E68
 game 80280E68-80280EA4
 game 80280EA4-80280EE0

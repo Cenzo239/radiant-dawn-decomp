@@ -437,10 +437,19 @@ once units.json holds the full set.
   character of `__pformatter` as an if/else instead of a ternary. The whole file links now.
 - `SoundArchivePlayer::detail_GetFileAddress`: the early `lwz r0,0x18(r3)` needs a `__restrict` self parameter, which a member
   function cannot have, so it is a free function under the mangled name.
-- `SoundArchivePlayer::detail_SetupSoundImpl`: r15/r16 need a result local in `SoundInstanceManager::Alloc`'s clamp, the inlined
-  lowest-priority lookup as an if/else, and no `-ipa file`. The rest of the file needs `-ipa file`, so the function has its own
-  source, `snd_SoundArchivePlayer_SetupSoundImpl.cpp`, which links.
+- `SoundArchivePlayer::detail_SetupSoundImpl`: r15/r16 depend on how `SoundInstanceManager::Alloc` looks up the lowest-priority
+  sound. With `-ipa file` the StrmSound and WaveSound copies want the call to `GetLowestPrioritySound()`, the SeqSound copy (the
+  first one inlined) wants it written out, so `Alloc` has an explicit specialisation for SeqSound in `snd_SoundArchivePlayer.cpp`.
+  The original source of that difference is unknown.
 - `lib/donor/`: boot code (`__start.c`, `.init`; `__start` and `__init_registers` are assembly in the original too) and
   `__AXFXGetLfoSinTable`. `place.py` and `libcheck.py` accept objects whose code is all in `.init`.
 - Traps: gen_units.py needs `build/RFEE01/asm` (run `ninja` once first), and `gen_units.py --dry-run --select` with a few lines
   rewrites `src/tu/lib_aliases.h` for just those lines (`git checkout` it afterwards).
+
+### SoundArchivePlayer as a whole object, and two objects of inline functions (2026-12-24)
+- `snd_SoundArchivePlayer.cpp` links as one object: the functions stand in the order of the DOL, and `map.json` has the owners of
+  0x802AF118 and 0x802AF158 right (the destructors of `SeqNoteOnCallback` and `WsdCallback`, see the vtables at 0x80394118/0x80394128;
+  before, `lyt_group.cpp` claimed the second one, it is in `lib_exclude.txt` now).
+- `snd_FxBase.cpp` (0x802A5F24) and `snd_MidiSeqPlayer.cpp` (0x802A6D00-0x802A6D54) are reconstructed: the linker stripped all of
+  their own code, but they hold the first copies of inline virtual functions that later objects' vtables point to. The file names
+  are guesses from the alphabetical link order.

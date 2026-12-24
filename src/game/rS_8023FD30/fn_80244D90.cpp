@@ -62,12 +62,6 @@ void fn_80246100(void) {
     lbl_804CBFCC = 0;
 }
 
-#if !TARGET_PC
-/* The constant behind the functor of fn_80246E68, which has no exact C yet: the compiler makes one
-   such constant per function that resets the block. Delete this when that function links from C. */
-void (ClearRecord::*lbl_80391134)() = &ClearRecord::Clear;
-#endif
-
 /* Save job: resets both blocks and deletes the save file and its banner. */
 int fn_80247578(void) {
     SysData* sys = &sSysData;

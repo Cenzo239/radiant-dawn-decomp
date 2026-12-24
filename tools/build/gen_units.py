@@ -149,6 +149,9 @@ LIB_RENAMES = {}
 _EXT_FUNCS = None
 
 
+LIB_START = 0x8028BC54     # first library function (docs/LIB.md)
+
+
 def lib_unit(key, lib_map, manifest):
     S, _dol, by_addr = PL.dolmodel()
     m = manifest[key]
@@ -342,6 +345,9 @@ def lib_unit(key, lib_map, manifest):
                  and not (o in S_all and S_all[o].size <= 8)]   # (leaf stubs are identical in every source)
         if clash:
             P.errors.append(f"dead-stripped object would rename library symbol {clash[0]}")
+    # a dropped thunk (@12@...) whose DOL copy is a function of the game code: a C source cannot define that
+    # name, so the reference takes the function's symbols.txt name
+    drops = [f"{n}={inv[n]}" if n.startswith("@") and inv.get(n) in S and S[inv[n]].addr < LIB_START else n for n in drops]
     name = "lib/" + key
     S_ = PL.dolmodel()[0]
     defs = sorted({inv.get(s["name"], s["name"]) for s in syms if s["shndx"] and s["shndx"] < 0xFF00 and s["type"] in (1, 2)
