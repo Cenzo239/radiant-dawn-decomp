@@ -1,15 +1,8 @@
 /* fn_8010A2FC: exact (round m35). Levers: `#pragma opt_lifetimes off` (one register per variable for the whole function) with variable reuse the way the original shares registers: `z` holds the record count, then the zero stored at +0x101, then the counter of the last loop (r26); `nA` is also the counter of the second inner loop (r25). The zero stays a real variable through a cast self-copy in the loop (`z = (int)(unsigned)z;`, no code); without it CW propagates the constant and re-hoists it as a temp coloured first (r31). Declaration order nB, q, j, i, k, z, nA = r31..r25. */
 #include "game/rP_80105B04/rp.h"
-/* Job table loader: "BinData" block with one big-endian record per job, 0x11C bytes in memory. */
-struct JobRec {
-    u32 w[9];       /* 0x00 */
-    u16 x24[0x48];  /* 0x24: skill list */
-    u8 padB4[0];
-};
+#include "game/rP_80105B04/u_80109B18.h"
+/* The table "JobData" has one big-endian record per class; in memory each one is a JobData. */
 extern "C" {
-extern char lbl_80367F68[];
-extern int lbl_804CB798;
-extern u8* lbl_804CB79C;
 extern void* lbl_804CA4E8;
 u8* fn_80077064(const char* s);
 void* fn_800791B0(int n);
@@ -65,14 +58,14 @@ void fn_8010A2FC() {
     int nA;
 
     {
-        u8* p = fn_80077064(lbl_80367F68 + 0x9E);
+        u8* p = fn_80077064("JobData");
         z = (p[0] << 24) + (p[1] << 16) + (p[2] << 8) + p[3];
         q = p + 4;
         lbl_804CB798 = z;
-        lbl_804CB79C = fn_8028BE18(fn_800791B0(z * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, z);
+        lbl_804CB79C = (JobData*)fn_8028BE18(fn_800791B0(z * 0x11C + 0x10), (void*)fn_80118DF4, 0, 0x11C, z);
         fn_8017F44C(lbl_804CB79C, 0, lbl_804CB798 * 0x11C);
     }
-    j = lbl_804CB79C;
+    j = (u8*)lbl_804CB79C;
     for (i = 0, z = 0; i < lbl_804CB798; i++) {
         H(j, 0xEC) = i + 1;
         W(j, 0x00) = Rd(q);
@@ -152,7 +145,7 @@ void fn_8010A2FC() {
         }
     }
     for (z = 0; z < lbl_804CB798; z++) {
-        fn_801192F0(lbl_804CB79C + z * 0x11C);
+        fn_801192F0(&lbl_804CB79C[z]);
     }
 }
 }

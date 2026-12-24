@@ -1,18 +1,22 @@
+/* The tile list and the choice of a target, one original file (0x800CFB0C-0x800D0864): the list of the map tiles a
+ * command can reach (lbl_803E7320, filled by the range functions of rB_8002E1C4) and the process "E_KouhoSelector"
+ * (kouho: candidate), in which the player picks one of them. What a range does meanwhile is a class: Menu in types.h.
+ *
+ * The functions in front of fn_800CFB0C (fn_800CF8BC .. fn_800CFAD4) are in fn_800CF890.cpp, the messages behind
+ * fn_800D0788 in fn_800D0BFC.cpp. */
 #include "game/rK_800CF8BC/types.h"
 #include "game/rH_80112B48/map.h"
 #include "game/rH_80112B48/unit.h"
 
 #pragma use_lmw_stmw on
 
+/* The strings of the functions are one pool in .rodata (lbl_80366400), in the order of their first use. */
+#pragma pool_strings on
+#pragma readonly_strings on
+
 extern Map lbl_803EC898;
-extern TileList lbl_803E7320;
-extern char lbl_80366400[];
 extern u32 lbl_804CB700;
 extern u8 lbl_804CB728;
-extern u8 lbl_80383A78[];
-extern u8 lbl_80383A88[];
-extern u8 lbl_80383AA0[];
-extern u8 lbl_80383AB0[];
 
 struct Act {
     u8 pad0[4];
@@ -36,50 +40,18 @@ struct Fl {
 };
 extern Fl lbl_803CAB38;
 
-struct MsgVar {
-    int len;
-    char str[0x40];
-};
-extern MsgVar lbl_803E8D28[];
-extern char lbl_803E8528[0x800];
-extern char lbl_803E8E38[];
-extern char* lbl_804CA480;
-extern char lbl_804CA0C0[8];
-extern char lbl_80366438[];
-extern const char* lbl_8037AB10[];
-
-struct Tex {
-    u32 w[8];
-};
-struct Img {
-    Tex t;
-    u16 w;
-    u16 h;
-};
-struct Cap {
-    int id;
-    int x4;
-    int x8;
-    int xC;
-    int x10;
-};
-struct CapProc {
-    u8 proc[0x30];
-    void* o30;
-    void* o34;
-    void* o38;
-    Cap* cap;
-    u32 t;
-};
 struct SelProc : MapSelProc {
-    s8 b48;
+    s8 b48; /* 0x48: tile of the cursor when the choice started */
     s8 b49;
 };
 
-extern u8 lbl_80383AC8[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern TileList lbl_803E7320;
+#else
+TileList lbl_803E7320; /* the tiles of the current range */
+#endif
 
 extern "C" {
-int fn_801D09F0();
 u8 fn_80118130(Map*, int, int);
 void fn_80114B44(Map*, int, int);
 void fn_8013F1C4();
@@ -88,82 +60,14 @@ void fn_80131DE4();
 void fn_800620A8(Fl*, f32, f32);
 void fn_80253EE4(const char*, f32);
 void fn_80133034();
-SelProc* fn_80081194(u8*, void*);
+SelProc* fn_80081194(void*, void*);
 #if TARGET_PC
-FE10_PROTO SelProc* fn_80081050(u8*, p32arg);
+FE10_PROTO SelProc* fn_80081050(void*, p32arg);
 #else
-SelProc* fn_80081050(u8*, int);
+SelProc* fn_80081050(void*, int);
 #endif
 f32 fn_8017F68C(int, f32, f32, f32, f32);
-char* fn_80076F54(const char*);
-int fn_80290D04(char*, int, const char*, ...);
-int fn_80290DDC(char*, const char*, ...);
-int strlen(const char*);
-char* strcpy(char*, const char*);
-void fn_80291CEC(int, char*, int);
-int fn_8023F9F4(const char*);
-s8 fn_80244D88();
-void fn_80079474(void*);
-void fn_800761F0(void*);
-void fn_80006A2C(void*);
 void fn_80083DC4(void*, int);
-void fn_80083B78(void*);
-void fn_800068EC(void*, void*, int);
-void fn_80006A64(void*, Tex*, int);
-u16 fn_80305DF8(Tex*);
-u16 fn_80305E0C(Tex*);
-void fn_8007E154();
-void fn_8007E164();
-void fn_8007E4E4(f32, f32, f32, f32);
-void fn_8007E7DC(int);
-void fn_8007E7E8(int);
-void fn_8007E84C(int);
-void fn_8007E174(Tex*, int);
-void fn_800800D4(int);
-void fn_80080388(f32, f32, f32, f32);
-void fn_800803C8(f32, f32, f32, f32);
-void fn_800804F4(u8);
-void fn_80080308();
-const char* fn_800CEB4C();
-const char* fn_800CEC24();
-const char* fn_800CECFC();
-const char* fn_800CEDD4();
-const char* fn_800CEEAC();
-const char* fn_800CEF84();
-const char* fn_800CF05C();
-const char* fn_800CF134();
-const char* fn_800CF20C();
-const char* fn_800CF2D8();
-const char* fn_800CF3A4();
-const char* fn_800CF470();
-const char* fn_800CF53C();
-const char* fn_800CF608();
-const char* fn_800CF6E0();
-const char* fn_800CF7B8();
-char* fn_800D0BFC(const char*);
-int fn_800D0998(const char*);
-
-
-int fn_800CF8BC() { return 0; }
-int fn_800CF8C4() { return 0x20; }
-int fn_800CF8CC() { return fn_801D09F0() ? 18.331657f : 24.0f; }
-int fn_800CF90C() { return 0x18; }
-int fn_800CF914() { return 0x18; }
-int fn_800CF91C() { return fn_801D09F0() ? 18.331657f : 24.0f; }
-int fn_800CF95C() { return 0xA; }
-int fn_800CF964() { return 0xF0; }
-int fn_800CF96C() { return fn_801D09F0() ? 586.61304f : 768.0f; }
-int fn_800CF9AC() { return 0x20; }
-int fn_800CF9B4() { return fn_801D09F0() ? 24.442211f : 32.0f; }
-int fn_800CF9F4() { return 0x20; }
-int fn_800CF9FC() { return fn_801D09F0() ? 24.442211f : 32.0f; }
-int fn_800CFA3C() { return 3; }
-int fn_800CFA44() { return 0x20; }
-int fn_800CFA4C() { return 0x60; }
-int fn_800CFA54() { return fn_801D09F0() ? 782.15076f : 1024.0f; }
-int fn_800CFA94() { return 1; }
-u8* fn_800CFA9C() { return fn_801D09F0() ? lbl_80383A88 : lbl_80383A78; }
-u8* fn_800CFAD4() { return fn_801D09F0() ? lbl_80383AB0 : lbl_80383AA0; }
 
 Unit* fn_800CFB0C(TileEntry* e) {
     int u = e->unit;
@@ -258,7 +162,9 @@ TileEntry* fn_800CFD3C(TileList* l) {
 void fn_800CFD64(TileList* l) { l->cur++; }
 void fn_800CFD74(TileList* l) { l->n = l->cur; }
 
-void fn_800CFD80() {
+/* ---- the base class of the ranges */
+
+void fn_800CFD80(Menu*, MapSelProc*) {
     int i;
     fn_80114B44(&lbl_803EC898, 6, -1);
     fn_80114B44(&lbl_803EC898, 9, 0);
@@ -269,7 +175,7 @@ void fn_800CFD80() {
     fn_8013F1C4();
 }
 
-void fn_800CFE3C() { fn_8013F204(); }
+void fn_800CFE3C(Menu*, MapSelProc*) { fn_8013F204(); }
 
 int fn_800CFE40(Menu*, MapSelProc* p) {
     TileEntry* e = p->e40;
@@ -286,7 +192,7 @@ int fn_800CFE40(Menu*, MapSelProc* p) {
     return 5;
 }
 
-int fn_800CFEA8() {
+int fn_800CFEA8(Menu*, MapSelProc*) {
     lbl_803CAB38.b92C = 0xF;
     return 9;
 }
@@ -333,7 +239,7 @@ void fn_800CFEC0(Menu* m, MapSelProc* p) {
         s8 iy = n->y;
         SetPos(p, 0.5f + ix, 0.5f + iy);
         fn_800620A8(&lbl_803CAB38, n->x, n->y);
-        fn_80253EE4(lbl_80366400, 0.0f);
+        fn_80253EE4("SFX_SYS_CURSOR_MAP_MOVE1", 0.0f);
         p->e40 = n;
         if (n) {
             p->e44 = n;
@@ -344,7 +250,9 @@ void fn_800CFEC0(Menu* m, MapSelProc* p) {
     }
 }
 
-void fn_800D0258() { fn_80133034(); }
+void fn_800D0258(Menu*, MapSelProc*) { fn_80133034(); }
+
+/* ---- the process */
 
 void fn_800D025C(MapSelProc* p) {
     u8 r = 0;
@@ -369,10 +277,10 @@ void fn_800D025C(MapSelProc* p) {
         fn_80253EE4(p->menu->v30(), 0.0f);
     }
     if (r & 8) {
-        fn_80253EE4(lbl_80366400 + 0x19, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
     }
     if (r & 0x10) {
-        fn_80253EE4(lbl_80366400 + 0x29, 0.0f);
+        fn_80253EE4("SFX_SYS_MISS1", 0.0f);
     }
     if (r & 1) {
         fn_80083DC4(p, 0x63);
@@ -389,259 +297,113 @@ static inline TileEntry* First() {
     return &lbl_803E7320.e[0];
 }
 
-SelProc* fn_800D042C(Menu* m, void* parent);
+/* Links every tile with its neighbours in the list, the last one with the first. An inline with its own locals. */
+static inline void LinkRing(TileList* l) {
+    int i;
+    for (i = 0; i < l->n; i++) {
+        int n = l->n;
+        int pv = (i + n - 1) % n;
+        int nx = (i + 1) % n;
+        l->e[i].left = &l->e[pv];
+        l->e[i].right = &l->e[nx];
+    }
+}
 
-void fn_800D0788(int* a, int* b, int* c, int* d) {
+#if TARGET_PC
+extern u8 lbl_80383AC8[];
+#else
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+void* lbl_80383AC8[10] = {
+    (void*)0x2003, (void*)"E_KouhoSelector",
+    (void*)0x2005, (void*)fn_800D0414, /* every frame: draws the window about the target */
+    (void*)0x201A, (void*)fn_800D025C, /* every frame, until label 0x63: the cursor and the buttons */
+    (void*)0x631001,                   /* label 0x63 */
+    (void*)0x200F, (void*)fn_800D03FC, /* takes the tiles of the range away */
+    0,
+};
+#pragma pop
+#endif
+
+SelProc* fn_800D042C(Menu* m, void* parent) {
+    SelProc* p;
+    if (parent) {
+        p = fn_80081194(lbl_80383AC8, parent);
+    } else {
+        p = fn_80081050(lbl_80383AC8, 3);
+    }
+    p->b48 = (int)lbl_803CAB38.f934;
+    p->b49 = (int)lbl_803CAB38.f938;
+    LinkRing(&lbl_803E7320);
+    p->menu = m;
+    {
+        TileEntry* e = First();
+        p->e40 = e;
+        if (e) {
+            p->e44 = e;
+        }
+    }
+    {
+        TileEntry* a = First();
+        TileEntry* b = First();
+        s8 ix = a->x;
+        s8 iy = b->y;
+        SetPos(p, 0.5f + ix, 0.5f + iy);
+    }
+    fn_800620A8(&lbl_803CAB38, First()->x, First()->y);
+    m->v0C(p);
+    m->count = 0;
+    m->v1C(p);
+    lbl_803CAB38.b92C = 0x10;
+    return p;
+}
+
+#if !TARGET_PC
+/* Class table of Menu (types.h), a range without a window: two zero words (no RTTI), then the virtual functions, named
+ * after their offset. It is written out, because the objects are made in another file: the ranges, with the tables of the
+ * derived classes (RangeStateVt of rB_8002E1C4/statefn.h) and the two objects of the base class itself
+ * (rB_8002E1C4/fn_8003F7A0.cpp), which name it lbl_80383AF0. The four functions at 0x80042AD0 are inline in the original,
+ * their code stands there too. */
+struct RangeVt {
+    void* rtti;
+    int offset;
+    void (*v08)(Menu*, int* x, int* y, int* alpha); /* place and opacity of the window */
+    void (*v0C)(Menu*, MapSelProc*);                /* the choice starts: shows the tiles of the range */
+    void (*v10)(Menu*, MapSelProc*);                /* the choice ends */
+    int (*v14)(Menu*, MapSelProc*);                 /* A button: takes the target */
+    int (*v18)(Menu*, MapSelProc*);                 /* B button. Both return flags: 1 end, 4 sound v30, 8 and 0x10 others */
+    void (*v1C)(Menu*, MapSelProc*);                /* the cursor has moved to another tile */
+    void (*v20)(Menu*, MapSelProc*);
+    void (*v24)(Menu*, MapSelProc*);                /* moves the cursor */
+    void (*v28)(Menu*, MapSelProc*);                /* draws the cursor */
+    void (*v2C)(Menu*, MapSelProc*);                /* draws the window about the target */
+    const char* (*v30)(Menu*);                      /* the sound of the A button */
+};
+
+void fn_80042AE0(Menu*, MapSelProc*); /* these three are empty */
+void fn_80042ADC(Menu*, MapSelProc*);
+void fn_80042AE4(Menu*, MapSelProc*);
+const char* fn_80042AD0(Menu*); /* "SFX_SYS_SELECT4" */
+
+void fn_800D0788(Menu*, int* x, int* y, int* alpha);
+
+RangeVt lbl_80383AF0 = {
+    0, 0,
+    fn_800D0788, fn_800CFD80, fn_800CFE3C, fn_800CFE40, fn_800CFEA8, fn_80042AE0,
+    fn_80042ADC, fn_800CFEC0, fn_800D0258, fn_80042AE4, fn_80042AD0,
+};
+#endif
+
+/* Place and opacity of the window about the target: it moves in during the first 8 frames. */
+void fn_800D0788(Menu* m, int* x, int* y, int* alpha) {
     int t;
-    *c = 0;
-    t = *a;
+    *y = 0;
+    t = m->count;
     t += 1;
     if (t > 8) {
         t = 8;
     }
-    *b = fn_8017F68C(6, -64.0f, 0.0f, t, 8.0f);
-    *d = fn_8017F68C(0, 0.0f, 255.0f, t, 8.0f);
-}
-
-static inline const char* MsgGet(const char* s) {
-    const char* p = fn_80076F54(s);
-    if (p == 0) {
-        p = s;
-    } else if (*p == 0x40) {
-        p = fn_800D0BFC(p + 1);
-    }
-    return p;
-}
-
-const char* fn_800D0864(const char* s) { return MsgGet(s); }
-
-const char* fn_800D08B4(const char* s, int fm) {
-    char buf[0x80];
-    if (fm == 0) {
-        return MsgGet(s);
-    }
-    fn_80290D04(buf, 0x80, lbl_80366438, s);
-    if (fn_80076F54(buf) == 0) {
-        return MsgGet(s);
-    }
-    return MsgGet(buf);
-}
-
-#define IS_SJIS(s) ((((u8)(s)[0] >= 0x81 && (u8)(s)[0] <= 0x9F) || ((u8)(s)[0] >= 0xE0 && (u8)(s)[0] <= 0xFC)) && (((u8)(s)[1] >= 0x40 && (u8)(s)[1] <= 0x7E) || ((u8)(s)[1] >= 0x80 && (u8)(s)[1] <= 0xFC)))
-
-static inline BOOL IsSjis(const u8* s) {
-    u8 c = s[0];
-    if ((c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC)) {
-        c = s[1];
-        if ((c >= 0x40 && c <= 0x7E) || (c >= 0x80 && c <= 0xFC)) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
-const char* fn_800D0B90(int c);
-
-int fn_800D0998(const char* s) {
-    MsgVar* tbl = lbl_803E8D28;
-    int n = 0;
-    while (*s) {
-        if (*s == '@') {
-            s++;
-            switch (*s) {
-            case '@':
-                s++;
-                n++;
-                continue;
-            case '{': {
-                int i = (s8)s[1] - '0';
-                s += 3;
-                n += tbl[i].len;
-                continue;
-            }
-            case '[': {
-                int i = s[1];
-                s += 3;
-                n += strlen(fn_800D0B90(i));
-                continue;
-            }
-            default:
-                n++;
-                break;
-            }
-        }
-        if (IsSjis((const u8*)s)) {
-            n += 2;
-            s += 2;
-        } else {
-            n++;
-            s++;
-        }
-    }
-    return n;
-}
-
-char* fn_800D0AE4(int i, int v) {
-    MsgVar* e = &lbl_803E8D28[i];
-    fn_80291CEC(v, e->str, 10);
-    e->len = strlen(e->str);
-    return e->str;
-}
-
-void fn_800D0B38(int i, const char* s) {
-    MsgVar* e = &lbl_803E8D28[i];
-    e->len = strlen(s);
-    strcpy(e->str, s);
-}
-
-const char* fn_800D0B90(int c) {
-    const char* r = 0;
-    switch (c) {
-    case 0x41: r = fn_800CEB4C(); break;
-    case 0x42: return fn_800CEC24();
-    case 0x58: return fn_800CECFC();
-    case 0x59: return fn_800CEDD4();
-    case 0x4C: return fn_800CEEAC();
-    case 0x52: return fn_800CEF84();
-    case 0x5A: return fn_800CF05C();
-    case 0x50:
-    case 0x53: return fn_800CF134();
-    case 0x64: return fn_800CF20C();
-    case 0x73: return fn_800CF2D8();
-    case 0x7C: return fn_800CF3A4();
-    case 0x2D: return fn_800CF470();
-    case 0x2B: return fn_800CF53C();
-    case 0x43: return fn_800CF608();
-    case 0x6C: return fn_800CF6E0();
-    case 0x5F: r = fn_800CF7B8(); break;
-    }
-    return r;
-}
-
-char* fn_800D0BFC(const char* s);
-
-char* fn_800D0DBC(const char* name) {
-    s8 lang = fn_80244D88();
-    fn_80290DDC(lbl_803E8E38, lbl_80366438 + 6, lang >= 0 ? lbl_8037AB10[lang] : lbl_804CA0C0, name);
-    if (fn_8023F9F4(lbl_803E8E38) == 0x40000) {
-        fn_80290DDC(lbl_803E8E38, lbl_80366438 + 0x10, name);
-    }
-    return lbl_803E8E38;
-}
-
-void fn_800D0E6C() {}
-
-void fn_800D0E70(CapProc* p) {
-    if (p->o30) {
-        fn_80079474(p->o30);
-        p->o30 = 0;
-    }
-    if (p->o34) {
-        fn_800761F0(p->o34);
-        p->o34 = 0;
-    }
-    if (p->o38) {
-        fn_80006A2C(&p->o38);
-    }
-}
-
-static inline void ImgDraw(Img* i, u8 a) {
-    fn_8007E154();
-    fn_8007E4E4(0.0f, 0.0f, 9.0f, 1.0f);
-    fn_8007E7DC(0xFF);
-    fn_8007E7E8(0x80);
-    fn_8007E84C(1);
-    fn_8007E164();
-    fn_8007E154();
-    fn_8007E174(&i->t, 0x10);
-    fn_8007E164();
-    fn_800800D4(1);
-    fn_80080388((0x260 - i->w) >> 1, 0x1B0 - i->h, i->w, i->h);
-    fn_800803C8(0.0f, 0.0f, 1.0f, 1.0f);
-    fn_800804F4(a);
-    fn_80080308();
-}
-
-void fn_800D0EE0(CapProc* p) {
-    Cap* c = p->cap;
-    f32 d = c->x10 / 16.666666f;
-    if (d <= (f32)(p->t = p->t + 1)) {
-        p->t = 0;
-        p->cap++;
-        if (p->cap->id >= 0) {
-            fn_80083DC4(p, 1);
-        } else {
-            fn_80083DC4(p, 2);
-        }
-    } else {
-        f32 v = fn_8017F68C(0, 1.0f, 0.0f, p->t, p->cap->x10 / 16.666666f);
-        Tex t;
-        fn_80006A64(p->o38, &t, p->cap->id);
-        Img i;
-        i.t = t;
-        i.w = fn_80305DF8(&i.t);
-        i.h = fn_80305E0C(&i.t);
-        ImgDraw(&i, 255.9f * v);
-    }
-}
-
-void fn_800D1124(CapProc* p) {
-    Cap* c = p->cap;
-    f32 d = c->xC / 16.666666f;
-    if (d <= (f32)(p->t = p->t + 1)) {
-        p->t = 0;
-        Tex t;
-        fn_80006A64(p->o38, &t, p->cap->id);
-        Img i;
-        i.t = t;
-        i.w = fn_80305DF8(&i.t);
-        i.h = fn_80305E0C(&i.t);
-        ImgDraw(&i, 0xFF);
-        fn_80083B78(p);
-    } else {
-        Tex t;
-        fn_80006A64(p->o38, &t, p->cap->id);
-        Img i;
-        i.t = t;
-        i.w = fn_80305DF8(&i.t);
-        i.h = fn_80305E0C(&i.t);
-        ImgDraw(&i, 0xFF);
-    }
-}
-
-void fn_800D1418(CapProc* p) {
-    Cap* c = p->cap;
-    f32 d = c->x8 / 16.666666f;
-    if (d <= (f32)(p->t = p->t + 1)) {
-        p->t = 0;
-        Tex t;
-        fn_80006A64(p->o38, &t, p->cap->id);
-        Img i;
-        i.t = t;
-        i.w = fn_80305DF8(&i.t);
-        i.h = fn_80305E0C(&i.t);
-        ImgDraw(&i, 0xFF);
-        fn_80083B78(p);
-    } else {
-        f32 v = fn_8017F68C(0, 0.0f, 1.0f, p->t, p->cap->x8 / 16.666666f);
-        Tex t;
-        fn_80006A64(p->o38, &t, p->cap->id);
-        Img i;
-        i.t = t;
-        i.w = fn_80305DF8(&i.t);
-        i.h = fn_80305E0C(&i.t);
-        ImgDraw(&i, 255.9f * v);
-    }
-}
-
-void fn_800D176C(CapProc* p) {
-    Cap* c = p->cap;
-    if (c->x4 / 16.666666f <= (f32)(p->t = p->t + 1)) {
-        if (p->o38 == 0) {
-            fn_800068EC(&p->o38, p->o30, 0x2080);
-        }
-        p->t = 0;
-        fn_80083B78(p);
-    }
+    *x = fn_8017F68C(6, -64.0f, 0.0f, t, 8.0f);
+    *alpha = fn_8017F68C(0, 0.0f, 255.0f, t, 8.0f);
 }
 }

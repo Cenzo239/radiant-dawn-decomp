@@ -16,12 +16,12 @@
  *   80367AF0  4 x 4 colours                       fn_800F8C2C
  *   80367B30  {1, 0, 0}, 4 x {0, 1, 0}  up        fn_800F98E4
  *   80367B70  4 colours, {0, 1, 0}  up            fn_800FA590
- *   80367B8C  {0, 1, 0}  up, {0, 1, 0} (no user)  fn_800FB398
- *   80367BA4  the strings
+ *   80367B8C  {0, 1, 0}  up                       fn_800FB398
+ *   80367B98  {0, 1, 0}                           no function of the DOL (see fn_800FB824)
+ *   80367BA4  the strings                         u_800F201C.h
  *
- * In the original they are initialisers of locals. The link unit of 0x800F22E8 owns 80367A58..80367B8C; the
- * constants several of its files share are objects defined in mapro_def.h (an initialiser would make a second copy),
- * and lbl_80367B8C lies behind that part.
+ * In the original they are initialisers of locals and a few constants at the head of the file. Those, which several
+ * of the per-function files share, are objects defined in mapro_def.h (an initialiser would make a second copy).
  *
  * Declared without const on purpose: MWCC moves loads of const objects out of loops (fn_800FB398) and keeps their
  * values across calls, which it does not do with the initialisers of the original.
@@ -30,10 +30,13 @@ typedef struct ColorTable {
     GXColor c[14];
 } ColorTable;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern ColorTable lbl_80367A68;
 extern Vec lbl_80367AA0;
-extern Vec lbl_80367B8C;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

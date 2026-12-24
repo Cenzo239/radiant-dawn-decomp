@@ -1,6 +1,6 @@
 #include "game/auto/m2c_prelude.h"
-extern u8 lbl_803EC1D0[0x108];
+#include "game/rP_80105B04/u_8010B46C.h"
 
-M2C_UNK *fn_8010B46C(void) {
-    return lbl_803EC1D0;
+Roster* fn_8010B46C(void) {
+    return &lbl_803EC1D0;
 }

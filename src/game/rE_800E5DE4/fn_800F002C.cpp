@@ -1,9 +1,9 @@
 /* fn_800F002C: looks up the weapon-type index of a unit's animation class in the name table at
-   lbl_804CB7C4, with special cases. The strings are read through the label of the original TU's string
-   pool (lbl_803674B4, .rodata), which other units share. Lookup2 is Lookup with u16 n and a different
-   declaration order, which is what gives the first lookup its own register ranks; the original probably
-   had one inline (fn_800F080C is its out-of-line copy). */
+   lbl_804CB7C4, with special cases. Lookup2 is Lookup with u16 n and a different declaration order, which is
+   what gives the first lookup its own register ranks; the original probably had one inline (fn_800F080C is
+   its out-of-line copy). */
 #include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/u_800F002C.h"
 #pragma auto_inline off
 
 typedef struct Pair { const char* name; int v; } Pair;
@@ -12,25 +12,24 @@ typedef struct UData { u8 pad[0x12]; u8 kind; } UData;
 typedef struct UF { u32 f0; u32 f4; } UF;
 
 extern "C" {
-extern u8 lbl_803674B4[];
 extern void* lbl_804CB7C4;
 extern u32 fn_80109A2C(void**);
 extern int fn_80291188(const char*, const char*);
 extern u8 fn_801108D8(UData*);
 extern UF* fn_801116B8(Unit*);
 
-/* Offsets of the (Shift-JIS) type names in the pool */
-#define NAME_JAVELIN  ((const char*)lbl_803674B4 + 0x49B) /* "te yari" */
-#define NAME_NONE     ((const char*)lbl_803674B4 + 0x4A0) /* "nashi" */
-#define NAME_OFF      ((const char*)lbl_803674B4 + 0x4A5) /* "OFF" */
-#define NAME_HANDAXE  ((const char*)lbl_803674B4 + 0x4A9) /* "te ono" */
-#define NAME_STAFF    ((const char*)lbl_803674B4 + 0x4AE) /* "tsue" */
-#define NAME_SWORD    ((const char*)lbl_803674B4 + 0x4B1) /* "ken" */
-#define NAME_LANCE    ((const char*)lbl_803674B4 + 0x4B4) /* "yari" */
-#define NAME_AXE      ((const char*)lbl_803674B4 + 0x4B7) /* "ono" */
-#define NAME_BOW      ((const char*)lbl_803674B4 + 0x4BA) /* "yumi" */
-#define NAME_CROSSBOW ((const char*)lbl_803674B4 + 0x4BD) /* "bougan" */
-#define NAME_UNARMED  ((const char*)lbl_803674B4 + 0x4C6) /* "sude" */
+/* Names of the weapon types in the table (Shift-JIS) */
+#define NAME_JAVELIN "\x8E\xE8\x91\x84"
+#define NAME_NONE "\x82\xC8\x82\xB5"
+#define NAME_OFF "OFF"
+#define NAME_HANDAXE "\x8E\xE8\x95\x80"
+#define NAME_STAFF "\x8F\xF1"
+#define NAME_SWORD "\x8C\x95"
+#define NAME_LANCE "\x91\x84"
+#define NAME_AXE "\x95\x80"
+#define NAME_BOW "\x8B\x7C"
+#define NAME_CROSSBOW "\x83\x7B\x83\x45\x83\x4B\x83\x93"
+#define NAME_UNARMED "\x91\x66\x8E\xE8"
 
 static inline int Spec(const char* s) {
     if (fn_80291188(NAME_NONE, s) == 0) return -1;

@@ -1,13 +1,11 @@
-/* Pair list: add an unordered pair (a, b) with a byte value unless present (at most 0x60). */
+/* Support list: add an unordered pair (a, b) with its level unless present (at most 0x60). */
 #include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/u_8011936C.h"
 extern "C" {
-struct Pr { void* a; void* b; u8 c; };
-extern Pr lbl_80412C18[0x60];
-extern int lbl_804CB80C;
 void fn_80119BB4(void* a, void* b, u8 c) {
     /*P*/
     int i;
-    Pr* e;
+    SupEnt* e;
     void* t;
     int n;
     int r;

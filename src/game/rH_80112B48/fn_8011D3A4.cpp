@@ -1,12 +1,14 @@
-/* Battle terrain name lookup, 8011D3A4. */
+/* Terrain name text and battle terrain name lookup, 8011D39C, 8011D3A4. */
 #include "game/rH_80112B48/unit.h"
+#include "game/rH_80112B48/u_8011D17C.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (lbl_80368FB8) */
 extern "C" {
 extern int fn_8011B77C(void*, void*);
 extern u8* fn_801116B8(Inv*);
-extern u32 lbl_80413098[];
-extern char lbl_80368FB8[];
-extern u8* fn_80077064(char*);
+extern char* fn_800D0864(void*);
+extern u8* fn_80077064(const char*);
 extern u16 fn_80109A2C(u8**);
 #if TARGET_PC
 extern FE10_PROTO ptr32<char> fn_80109A88(u8**);
@@ -31,6 +33,26 @@ static inline u8 TerrainId(u32 h) {
     }
     return 0;
 }
+char* fn_8011D39C(void* p) {
+    return fn_800D0864(*(void**)((u8*)p + 4));
+}
+
+#if !TARGET_PC
+/* Pool end: "BattleSkyData" (+0x26) follows the strings of fn_8011D3A4, but no function of the DOL uses it: a later
+   function that the link dropped must have made it. This dead helper (force_active off, dead-stripped; declared, so
+   the TU generator keeps it) makes the four in order. */
+void fe10_pool_order_8011D3A4(const char** s);
+#pragma push
+#pragma force_active off
+void fe10_pool_order_8011D3A4(const char** s) {
+    s[0] = "BattleTerrIndex";
+    s[1] = "bg\x96\x82\x96\x40"; /* "bg magic" */
+    s[2] = "BattleTerrName";
+    s[3] = "BattleSkyData";
+}
+#pragma pop
+#endif
+
 #pragma use_lmw_stmw on
 char* fn_8011D3A4(char** t, const char* s) {
     int off;
@@ -46,7 +68,7 @@ char* fn_8011D3A4(char** t, const char* s) {
     u8* q1;
     u8* q2;
     id = TerrainId(SH((const u8*)*t));
-    p = fn_80077064(lbl_80368FB8);
+    p = fn_80077064("BattleTerrIndex");
     cols = fn_80109A2C(&p);
     rows = fn_80109A2C(&p);
     cols += cols % 2;
@@ -66,7 +88,7 @@ char* fn_8011D3A4(char** t, const char* s) {
             off += stride;
         }
         if (row < 0) {
-            return lbl_80368FB8 + 0x10;
+            return (char*)"bg\x96\x82\x96\x40"; /* "bg magic" */
         }
     }
     ofs2 = row * (cols * 2 + 4);
@@ -76,7 +98,7 @@ char* fn_8011D3A4(char** t, const char* s) {
         q2 = p + ofs2 + 4;
         k = (s16)fn_80109A2C(&q2);
     }
-    p = fn_80077064(lbl_80368FB8 + 0x17);
+    p = fn_80077064("BattleTerrName");
     p += k * 4;
     return fn_80109A88(&p);
 }

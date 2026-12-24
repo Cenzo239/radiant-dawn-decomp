@@ -4,10 +4,6 @@
    original file is before fn_8012F558 (see fn_8012F558.cpp). */
 #include "game/rH_80112B48/mapcam.h"
 extern "C" {
-extern u8 lbl_804CB818;
-extern u8 lbl_804CB819;
-extern u8 lbl_804CB820;
-extern MapCam* lbl_804CB81C;
 extern MapView* fn_8000F470(void);
 /* Taking the base class matters: with the upcast CW loads the 0 before it forms the camera's address,
    which gives the shared 0 the register below the first camera's (r28, r29). */
@@ -19,7 +15,7 @@ static inline void CamInit(MapCam* c) {
     c->view = fn_8000F470();
     c->a.x = c->b.x = 0.0f;
     c->a.y = c->b.y = 40.0f;
-    c->a.z = c->b.z = c->v4(c->mode);
+    c->a.z = c->b.z = c->distance(c->mode);
     lbl_804CB818 = 0;
     lbl_804CB819 = 0;
     c->tgt.x = c->cur.x = c->v50.x = 0.0f;

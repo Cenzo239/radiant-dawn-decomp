@@ -1,5 +1,6 @@
 /* Commands split from fn_800D7D74.cpp: number parser, camera move, map tint. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
 #include "game/rH_80112B48/map.h"
 #include "game/rH_80112B48/unit.h"
 
@@ -7,8 +8,6 @@
 
 extern Map lbl_803EC898;
 extern u32 lbl_804CB700;
-extern u8 lbl_80384018[];
-extern u8 lbl_80384030[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_804CB838;
 extern u8 lbl_804CB73C;
@@ -96,20 +95,7 @@ struct MapCtl {
     f32 f74;
 };
 
-struct SavedCam {
-    u8 valid;
-    u8 pad1[3];
-    f32 f4;
-    f32 f8;
-    f32 fC;
-    Vec v10;
-    s16 h1C;
-    s16 h1E;
-};
-extern SavedCam lbl_803E8F78;
 extern u8 lbl_804CA4AC;
-extern char lbl_80366654[];
-extern u8 lbl_80384110[];
 extern u8 lbl_803CB770[];
 
 struct MapCtl2 {
@@ -155,11 +141,7 @@ struct PairProc {
     void* a;
     void* b;
 };
-extern u8 lbl_80384138[];
 extern u8 lbl_803C8E80[];
-extern u8 lbl_80384188[];
-extern u8 lbl_803841AC[];
-extern u8 lbl_803841C8[];
 
 struct PointProc {
     u8 proc[0x30];
@@ -185,13 +167,11 @@ struct PfxObj {
     u8 pad34[8];
     u16 id3C;
 };
-extern u8 lbl_80384170[];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CA5A8;
 #else
 extern u32 lbl_804CA5A8;
 #endif
-extern u8 lbl_80384158[];
 
 struct EffProc {
     u8 proc[0x30];
@@ -206,10 +186,10 @@ extern UColor lbl_80413BF8[];
 extern UColor lbl_80413BE8[];
 
 extern "C" {
-OptProc* fn_80083B84(u8*);
+OptProc* fn_80083B84(void*);
 void* fn_8009E898();
 void* fn_800A237C();
-OptProc* fn_80081050(u8*, void*);
+OptProc* fn_80081050(void*, void*);
 void fn_801476E8();
 int fn_8011F5B4(Unit*);
 int fn_800FC09C(Unit*, f32);

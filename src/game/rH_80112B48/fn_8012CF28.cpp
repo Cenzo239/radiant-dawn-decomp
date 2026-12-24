@@ -1,5 +1,5 @@
 /* Unit table loops: units at a position, side counts, 8012CF28..8012D07C. */
-#include "game/rH_80112B48/unit.h"
+#include "game/rH_80112B48/u_8012CB70.h"
 #pragma auto_inline off
 
 extern "C" {
@@ -49,26 +49,7 @@ extern void fn_80083B78(void*);
 extern void* fn_80081194(void*, void*);
 extern u64 fn_8017DA30(u64);
 extern u32 lbl_804CB5F4;
-extern u32 lbl_804CA710;
-extern void* memset(void*, int, u32);
 extern void* lbl_804CA4D8;
-extern char lbl_80369258[];
-extern u8 lbl_80385E20[];
-extern u8 lbl_80385E44[];
-
-struct Team {
-    Unit* head;
-    Unit* tail;
-    int n;
-};
-
-extern Team* lbl_804CB814;
-
-static inline void SideSet(u8* tbl, const u8* a) {
-    for (; *a != 0xff; a++) {
-        tbl[*a] = 1;
-    }
-}
 
 Unit* fn_8012CF28(int x, int y) {
     u8 tbl[0xb];

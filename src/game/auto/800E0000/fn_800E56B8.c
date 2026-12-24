@@ -21,7 +21,7 @@ FE10_PROTO void fn_8007E7DC(unsigned char);
 FE10_PROTO void fn_800800D4(unsigned int);
 #else
 M2C_UNK fn_8007E174();
-void fn_8007E4E4(s32, f32, f32, f32, f32); /* prototyped: with float literals for the labels (the build's rw=), an unprototyped call would pass them as double constants */
+void fn_8007E4E4(s32, f32, f32, f32, f32); /* prototyped: an unprototyped call would pass the float literals as doubles */
 M2C_UNK fn_8007E7DC();
 M2C_UNK fn_800800D4();
 #endif
@@ -32,8 +32,6 @@ FE10_PROTO void fn_80080910(int, int);
 M2C_UNK fn_80080910();
 #endif
 extern u8 fn_800E3594[0x80];
-extern f32 lbl_804CD8D8;
-extern f32 lbl_804CD8FC;
 
 void fn_800E56B8(s8 *arg0) {
     s32 temp_r3;
@@ -57,7 +55,7 @@ void fn_800E56B8(s8 *arg0) {
         }
         fn_8007E154();
         temp_r3 = M2C_FIELD(M2C_FIELD(arg0, s8 **, 0x30), s16 *, 8);
-        fn_8007E4E4(temp_r3, lbl_804CD8D8, lbl_804CD8D8, (f32) temp_r3, lbl_804CD8FC);
+        fn_8007E4E4(temp_r3, 0.0f, 0.0f, (f32) temp_r3, 1.0f);
         fn_8007E174(0, 0x410);
         fn_8007E7DC(0xFF);
         fn_8007E164();

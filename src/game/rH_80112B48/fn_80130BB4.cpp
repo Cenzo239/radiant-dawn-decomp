@@ -1,26 +1,7 @@
 /* Apply camera script keys at time t, 80130BB4. */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
-struct View;
-struct CamBase {
-    View* view;
-    Vec a;       /* 0x04 */
-    Vec b;       /* 0x10 */
-    int mode;    /* 0x1C */
-    Vec mn;      /* 0x20 */
-    Vec mx;      /* 0x2C */
-    Vec cur;     /* 0x38 */
-    Vec tgt;     /* 0x44 */
-    Vec v50;     /* 0x50 */
-    Vec col;     /* 0x5C */
-    f32 v68;     /* 0x68 */
-};
-class Cam : public CamBase {
-public:
-    virtual void v0();
-};
-extern Cam* lbl_804CB81C;
 struct Keyf { u8 pad[4]; Vec v; };
 struct Ev {
     u8 kind;
@@ -47,7 +28,7 @@ extern void fn_8012F3A8(Vec*, const Vec*, const Vec*);
 extern f32 fn_8001EF30(f32, f32, f32, f32);
 struct W3 { u32 a, b, c; };
 #define WC(d,s) *(W3*)&(d) = *(W3*)&(s)
-static inline void SetT(Cam* c, Vec v) { c->cur = c->tgt = v; }
+static inline void SetT(MapCam* c, Vec v) { c->cur = c->tgt = v; }
 static inline Keyf* Seek(Evs* s, f32 t) {
     Ev* e;
     Keyf* r;
@@ -67,9 +48,9 @@ static inline Vec E(Evs* s, int k, f32 t) { Vec r = fn_8012FFD0(s->first[k], s->
 static inline Vec F0(Evs* s, int k, f32 t) { return E(s, k, t); }
 static inline Vec F(Evs* s, int k, f32 t) { return F0(s, k, t); }
 static inline void L5(Vec* r, const Vec& a, Evs* s, f32 t) { Vec bb = E(s, 1, t); Vec aa = a; fn_8012F3A8(r, &aa, &bb); }
-static inline Vec Look(Cam* c, Evs* s, f32 t) { Vec r; Vec a = c->cur; L5(&r, a, s, t); return r; }
+static inline Vec Look(MapCam* c, Evs* s, f32 t) { Vec r; Vec a = c->cur; L5(&r, a, s, t); return r; }
 void fn_80130BB4(Evs* s, f32 t) {
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     if (s->cnt[0]) {
         SetT(c, F(s, 0, t));
     }

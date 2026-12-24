@@ -1,9 +1,9 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 typedef f32 Mtx34[3][4];
 typedef f32 Mtx44[4][4];
 extern "C" {
-extern void* lbl_804CB730;
 extern u8* lbl_804CB810;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803EC898[];
@@ -56,8 +56,6 @@ extern void fn_8000F9C8(int, int, int, int, int);
 extern void fn_8000FF74(int);
 extern void fn_80020354(int, int, int, int, int, f32);
 #endif
-extern u8 lbl_804CB73F;
-extern void* lbl_804CB738;
 #if TARGET_PC
 /* Host: C++ does not allow a type defined in a return type. MWCC allocates bitfields from the
    MSB (b = bit 3), clang from the LSB: bitfield order is still to be fixed (P2 bitfield audit). */

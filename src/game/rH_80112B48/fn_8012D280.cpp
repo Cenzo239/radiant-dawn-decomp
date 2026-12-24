@@ -1,5 +1,8 @@
-/* Unit table loops: apply something to every unit of a side, 8012D280..8012E3A4 (split from fn_8012CF28.cpp: other TU). */
-#include "game/rH_80112B48/unit.h"
+/* Unit table loops: apply something to every unit of a side, 8012D280..8012E264 (split from fn_8012CF28.cpp: other TU). */
+#include "game/rH_80112B48/u_8012CB70.h"
+/* The person that fn_8012D2B0 looks for is in the string pool of the file (lbl_80369258). */
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma auto_inline off
 
 extern "C" {
@@ -49,26 +52,7 @@ extern void fn_80083B78(void*);
 extern void* fn_80081194(void*, void*);
 extern u64 fn_8017DA30(u64);
 extern u32 lbl_804CB5F4;
-extern u32 lbl_804CA710;
-extern void* memset(void*, int, u32);
 extern void* lbl_804CA4D8;
-extern char lbl_80369258[];
-extern u8 lbl_80385E20[];
-extern u8 lbl_80385E44[];
-
-struct Team {
-    Unit* head;
-    Unit* tail;
-    int n;
-};
-
-extern Team* lbl_804CB814;
-
-static inline void SideSet(u8* tbl, const u8* a) {
-    for (; *a != 0xff; a++) {
-        tbl[*a] = 1;
-    }
-}
 
 Unit* fn_8012D280(int i) {
     return lbl_804CB814[i].head;
@@ -103,7 +87,7 @@ static inline Unit* FindUnit(Person* p) {
 }
 
 Unit* fn_8012D2B0(int k) {
-    Unit* h = FindUnit((Person*)fn_80076F54(lbl_80369258));
+    Unit* h = FindUnit((Person*)fn_80076F54((void*)"PID_IKE"));
     Unit* u;
     Unit* r = 0;
     for (u = lbl_804CB814[k].head; u; u = u->next) {
@@ -155,7 +139,7 @@ void fn_8012D820(void) {
     u8 a[] = {7, 8, 9, 10, 0xff};
     u8 tbl[0xb];
     int i;
-    memset(tbl, (u8)lbl_804CA710, 0xb);
+    SideClear(tbl);
     SideSet(tbl, a);
     for (i = 1; i <= 0xfe; i++) {
         Unit* v = UnitGet(i);
@@ -313,6 +297,23 @@ void fn_8012E08C(void) {
     FOR_SIDE(3, fn_800F6AEC(v, 0));
 }
 
+/* Script of the process that loads the models of the units on the map (sides 0 to 3): fn_8012DF18 asks for the files,
+   fn_8012DFB4 waits until they are there, 18000 frames at most, and fn_8012E08C sets the models up. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_80385E20[];
+#else
+#pragma push
+#pragma pool_strings off
+void* lbl_80385E20[] = {
+    (void*)0x2003, (void*)"E_DispLoad",
+    (void*)0x2004, (void*)fn_8012E08C, /* when the process ends */
+    (void*)0x200F, (void*)fn_8012DF18,
+    (void*)0x201A, (void*)fn_8012DFB4, /* every frame, until it ends the process */
+    0,
+};
+#pragma pop
+#endif
+
 void fn_8012E120(void* p) {
     fn_80081194(lbl_80385E20, p);
 }
@@ -356,31 +357,24 @@ void fn_8012E20C(void) {
     }
 }
 
+/* The same for the absent units, those of side 5. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_80385E44[];
+#else
+#pragma push
+#pragma pool_strings off
+void* lbl_80385E44[] = {
+    (void*)0x2003, (void*)"E_DispLoadAbsent",
+    (void*)0x2004, (void*)fn_8012E20C,
+    (void*)0x200F, (void*)fn_8012E130,
+    (void*)0x201A, (void*)fn_8012E180,
+    0,
+};
+#pragma pop
+#endif
+
 void fn_8012E254(void* p) {
     fn_80081194(lbl_80385E44, p);
-}
-
-struct UnitExt {
-    u8 pad0[0x2FC];
-    void* p2FC;
-};
-
-void fn_8012E388(UnitExt* u, void* p) {
-    u->p2FC = p;
-}
-
-void* fn_8012E390(UnitExt* u) {
-    return u->p2FC;
-}
-
-void fn_8012E398(UnitExt* u, Unit* v) {
-    u->p2FC = v->person;
-}
-
-extern Unit* fn_8012CECC(void*);
-
-Unit* fn_8012E3A4(UnitExt* u) {
-    return fn_8012CECC(u->p2FC);
 }
 
 }

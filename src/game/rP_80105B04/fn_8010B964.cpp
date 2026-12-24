@@ -1,4 +1,5 @@
 #include "game/rP_80105B04/rp.h"
+#include "game/rP_80105B04/u_8010B46C.h"
 /* Deployment files: a header {count, kind, [x, id if kind == 7]} then records read by fn_8010BCBC. */
 struct Rec {
     u16 a0, a2;
@@ -37,9 +38,7 @@ void fn_800F6AEC(void* u, int k);
 
 struct USlot { u8 pad[0xFC]; u8 id; };
 struct SideL { USlot* head; USlot* tail; u8 idx; };
-struct Roster { u8 lock; u8 pad; u16 n; u16 ids[0x100]; };
 extern SideL* lbl_804CB814;
-extern Roster lbl_803EC1D0;
 void fn_8012D588();
 USlot* fn_8012CE54(void* id);
 void fn_8011FE74(USlot* u, int k);
@@ -176,7 +175,6 @@ int fn_8010D018(const char* name);
 void fn_8010D684(DProc* p);
 void fn_8010D770(DProc* p);
 #pragma use_lmw_stmw off
-extern char lbl_80368054[];
 extern u8 lbl_803CAB38[];
 void* fn_80078D9C(int n, const char* s, int k);
 void fn_80083DC4(void* p, int k);
@@ -226,7 +224,6 @@ FE10_PROTO char * fn_80291480(const char*, const char*);
 #else
 int fn_80291480(const char*, const char*);
 #endif
-extern char lbl_8036807C[];
 extern s8 lbl_803EC89C_[];
 #if TARGET_PC
 FE10_PROTO struct Unit * fn_8012CF28(int, int);
@@ -257,7 +254,7 @@ int fn_8010BED8(const char* name, int mode, DE** list) {
     cur = s;
     n = 0;
     fl = 0;
-    if (fn_80291480(name, lbl_80368054 + 0x28)) fl |= 1;
+    if (fn_80291480(name, "_mikata_")) fl |= 1;
     switch (x) {
     case 1: fl |= 2; break;
     case 2: fl |= 4; break;
@@ -523,7 +520,36 @@ u8* w = e->path; d = 0x40; while (*w != 0x40) { d = *w++; }
     fn_8012D588();
 }
 
+void fn_8010D3BC(DProc2* p);
+void fn_8010D568(DProc* p);
+void fn_8010D574(DProc* p);
+void fn_8010D608(DProc* p);
+int fn_8014852C(void);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_803857A8[];
+#else
+/* Script of the deployment process: makes the list of the deployment file, places one unit per frame and asks for its model
+   files, waits for them, sets the models up and starts the walks. fn_8010D770 frees the list at the end. */
+#pragma push
+#pragma pool_strings off
+void* lbl_803857A8[23] = {
+    (void*)0x2003, (void*)"E_Dispos",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_8010D770,
+    (void*)0x200F, (void*)fn_8010D3BC,
+    (void*)0x100A,
+    (void*)0x2014, (void*)fn_8014852C,
+    (void*)0x201A, (void*)fn_8010D4E8,
+    (void*)0x200F, (void*)fn_8010D568,
+    (void*)0x201A, (void*)fn_8010D574,
+    (void*)0x200F, (void*)fn_8010D608,
+    (void*)0x200F, (void*)fn_8010D684,
+    (void*)0x100A,
+    (void*)0x631001, /* label 0x63: fn_8010D3BC goes here when the list is empty */
+    0
+};
+#pragma pop
+#endif
 extern u32 lbl_804CB700;
 u16 fn_800D8F4C(void);
 void fn_8012D908(void);
@@ -553,10 +579,10 @@ void fn_8010D8B4(const char* name, int mode, void* proc) {
     if (lbl_804CB700 & 0x8001) proc = 0;
     if (proc == 0) {
         fade = fn_800D8F4C();
-        l = (void**)fn_80078D9C(-0x200, lbl_80368054 + 0x31, 0);
+        l = (void**)fn_80078D9C(-0x200, "", 0);
         q = l;
         for (i = 0; i < 0x80; i++) {
-            *q = fn_80078D9C(-0x94, lbl_80368054 + 0x31, 0);
+            *q = fn_80078D9C(-0x94, "", 0);
             q++;
         }
         n = fn_8010BED8(name, mode, (DE**)l);

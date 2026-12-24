@@ -2,8 +2,6 @@
 #include "game/rH_80112B48/map.h"
 #pragma auto_inline off
 extern "C" {
-extern const u8 lbl_804CA4CC[4];
-
 static inline void CostE(Map* m, int x, int y, int mask, int want, u16* r) {
     if ((s8)x >= m->w || (m->flags[(s8)(x + 1) + (s8)y * 0x40] & mask) != want) {
         *r = 0xffff;
@@ -53,6 +51,7 @@ static inline void PathEnd(u8* e, u8* start) {
 #pragma push
 #pragma use_lmw_stmw on
 u8* fn_80116294(Map* m, u8* p, int x, int y) {
+    static u8 dirs[4] = {1, 2, 4, 8}; /* path codes: east, west, north, south (the order of cost) */
     u8* path = p;
     u8 tmp[8];
     int mv;
@@ -88,7 +87,7 @@ u8* fn_80116294(Map* m, u8* p, int x, int y) {
             if (mn > cost[i]) mn = cost[i];
         }
         for (int i = 0; i < 4; i++) {
-            if (mn == cost[i]) tmp[n++] = lbl_804CA4CC[i];
+            if (mn == cost[i]) tmp[n++] = dirs[i];
         }
         switch (n) {
         case 1:

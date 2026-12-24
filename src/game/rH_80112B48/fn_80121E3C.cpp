@@ -116,7 +116,15 @@ struct SkFn {
     SkFn() {}
     SkFn(SkMF x) : f(x) {}
 };
-extern u32 lbl_80385D70[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
+extern void fn_8011BD20(void**); /* empties a slot of the skill list */
+/* The constant pointer to that method as the compiler stores a pointer to member function: a virtual one has its vtable
+   offset, any other -1 and the function. */
+struct MemFn { int delta; int vtOffset; void* fn; };
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u32 lbl_80385D70[3];
+#else
+MemFn lbl_80385D70 = { 0, -1, (void*)fn_8011BD20 };
+#endif
 static inline SkFn Mk(SkMF f) { return SkFn(f); }
 
 static inline SkFn SkEach(Sk* a, Sk* e, SkFn f) {
@@ -163,7 +171,7 @@ void fn_801221E8(Unit* u, int k) {
     u->pad121[1] = 0;
     u->pad121[0] = 0;
     {
-        SkFn g(*(SkMF*)lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
+        SkFn g(*(SkMF*)&lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
     }
     {
         int i;

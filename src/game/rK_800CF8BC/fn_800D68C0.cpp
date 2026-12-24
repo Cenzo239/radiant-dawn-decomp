@@ -5,13 +5,10 @@
 #pragma use_lmw_stmw on
 
 extern Map lbl_803EC898;
-extern char lbl_8036651C[];
 extern u8 lbl_803CAB38[];
 extern s8 lbl_804CB742;
 extern u8 lbl_803C8E80[];
 extern u8 lbl_804CB838;
-extern u8 lbl_80383FB8[];
-extern u8 lbl_80383FD8[];
 
 struct Actor {
     u8 pad0[4];
@@ -129,7 +126,6 @@ void fn_8013EE5C(int, int, Color);
 void fn_80011838(int);
 void fn_800106AC(int, void*, void*);
 void fn_80083B78(void*);
-void* fn_80083B84(u8*);
 #if TARGET_PC
 FE10_PROTO void fn_8010301C(p32arg, p32arg, int, int, p32arg);
 #else
@@ -184,8 +180,6 @@ void fn_8012F5CC(Cam*, int);
 void fn_8012FCC0();
 void fn_8012FCB0();
 Bat* fn_801CE7F4();
-void fn_80081050(u8*, void*);
-void fn_800846BC(u8*);
 void* fn_80010BB0(int);
 void fn_80010C38(void*, void*);
 void fn_80010C20(void*);

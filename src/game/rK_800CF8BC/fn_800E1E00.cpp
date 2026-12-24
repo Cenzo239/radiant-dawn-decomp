@@ -1,6 +1,7 @@
 /* Model processes: load and release of the files behind a character model
  * (.cmp, .gs, .g, .ga, .tpl), language suffixes, event hooks in the animation. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/mueffect.h"
 
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
@@ -147,12 +148,7 @@ struct KeyList {
     KeyEntry e[1];
 };
 
-extern char lbl_803842E8[];
-extern char lbl_803842F4[];
-extern void* lbl_80384218[]; /* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
-extern u8 lbl_80384278[];
-extern u8 lbl_803842C8[];
 extern u8 lbl_803EC898[];
 
 extern "C" {
@@ -259,19 +255,19 @@ int fn_80008C98(void*, int);
 int fn_80008E88(void*, int, int);
 void* fn_80076F60(const char*);
 
-#pragma use_lmw_stmw on
-void fn_800E1E00(WaitProc* p) {
-    /*P*/
-    int i;
-    Voice* v;
-    int j;
+/* These two are not static: the string of such an inline function is a writable object of its own behind the other data
+ * of the file, that of the last function first (0x803842F4 and 0x803842E8). It carries the function's name, which
+ * therefore must be unique in the link. The locals are declared in the order that gives the original registers. */
+inline void releaseAramSounds(WaitProc* p) {
     const char* s;
-/*E*/
+    int j;
+    Voice* v;
+    int i;
     for (i = 0; i < 16; i++) {
         v = fn_8024F50C(i);
         if (v && v->active() && v->sd) {
             s = v->sd->name;
-            if (fn_80291480(s, lbl_803842F4) == s) {
+            if (fn_80291480(s, "SFX_ARAM_") == s) {
                 v->stop(0);
             }
         }
@@ -280,45 +276,48 @@ void fn_800E1E00(WaitProc* p) {
         fn_802573EC();
     }
 }
+
+inline BOOL aramVoicePlaying() {
+    const char* s;
+    Voice* v;
+    int i;
+    for (i = 0; i < 16; i++) {
+        v = fn_8024F50C(i);
+        if (v && v->active() && v->sd) {
+            s = v->sd->name;
+            if (fn_80291480(s, "SFX_ARAM_") == s) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+#pragma use_lmw_stmw on
+void fn_800E1E00(WaitProc* p) { releaseAramSounds(p); }
 #pragma use_lmw_stmw off
 
 void fn_800E1EC0(WaitProc* p) {
-    /*P*/
-    int i;
-    Voice* v;
-    const char* s;
-    int f;
-/*E*/
-    if (p->n30 <= 0) {
-        for (i = 0; i < 16; i++) {
-            v = fn_8024F50C(i);
-            if (v && v->active() && v->sd) {
-                s = v->sd->name;
-                if (fn_80291480(s, lbl_803842E8) == s) {
-                    f = 1;
-                    goto done;
-                }
-            }
-        }
-        f = 0;
-    done:
-        if (!f) {
-            if ((p->t38 = p->t38 + 1) >= 0x708) {
-                fn_80083B78(p);
-            }
+    if (p->n30 <= 0 && !aramVoicePlaying()) {
+        if ((p->t38 = p->t38 + 1) >= 0x708) {
+            fn_80083B78(p);
         }
     }
 }
 
-/* lbl_80384218: class of the wait process above (fn_800E1E00 run, fn_800E1EC0
- * update); the TU defines it here, ahead of fn_800E21D0's jump table. */
-extern "C" void fn_800E1DEC(void);
-extern char lbl_80366F18[];
+void fn_800E1DEC(WaitProc*);
+
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
 void* lbl_80384218[9] = {
-    (void*)0x2003, lbl_80366F18, (void*)0x200F, (void*)fn_800E1DEC,
-    (void*)0x2004, (void*)fn_800E1E00, (void*)0x201A, (void*)fn_800E1EC0, 0,
+    (void*)0x2003, (void*)"E_MuSoundStack",
+    (void*)0x200F, (void*)fn_800E1DEC,
+    (void*)0x2004, (void*)fn_800E1E00,
+    (void*)0x201A, (void*)fn_800E1EC0,
+    0
 };
+#pragma pop
 #endif
 
 void* fn_800E1FE0(ModelDef* m, void* h) {
@@ -401,6 +400,34 @@ char* fn_800E22F8(ModelDef* m, char* buf) {
     }
     return buf;
 }
+
+void fn_800E2CA4(ModelProc*);
+int fn_800E2D14(ModelProc*);
+int fn_800E2D64(ModelProc*);
+void fn_800E2D8C(ModelProc*);
+void fn_800E3614(ModelProc*);
+int fn_800E369C(ModelProc*);
+void fn_800E376C(ModelProc*);
+
+#if !TARGET_PC
+#pragma push
+#pragma pool_strings off
+void* lbl_80384278[20] = {
+    (void*)0x2003, (void*)"E_MuEffect",
+    (void*)0x2004, (void*)fn_800E376C,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800E2CA4, /* loads the files; goes to 0 if flag 0x8000 is clear */
+    (void*)0x2014, (void*)fn_800E2D14, /* until they are there */
+    (void*)0x1001,
+    (void*)0x2014, (void*)fn_800E2D64, /* start delay */
+    (void*)0x200F, (void*)fn_800E2D8C, /* makes the model; goes to 1 if there is no file */
+    (void*)0x201A, (void*)fn_800E3614,
+    (void*)0x2015, (void*)fn_800E369C, /* until its child effects are gone */
+    (void*)0x00011001,
+    0
+};
+#pragma pop
+#endif
 
 Vec fn_800E240C(ModelProc* p) {
     Vec r = {0.0f, 0.0f, 0.0f};
@@ -997,11 +1024,6 @@ void fn_800E4B20(ModelProc* p, int n) {
 }
 #pragma use_lmw_stmw off
 
-/* 94.0f, negated at run time (lfs + fneg): a variable, not a literal (as a
- * literal the compiler folds -94.0f). The typedef keeps the build's literal
- * rewrite (rw=) away from it. */
-typedef f32 f32_var;
-extern f32_var lbl_804CD91C;
 
 void fn_800E4C14(ModelProc* p) {
     Mtx34 ms;
@@ -1095,7 +1117,7 @@ void fn_800E4C14(ModelProc* p) {
             fn_803128AC(&mq, -304.0f, 0.0f, 0.0f);
             fn_80312378(&mq, &mo, &mo);
             if (fn_800D44EC()) {
-                fn_803128AC(&mq, lbl_804CD91C, 0.0f, 0.0f);
+                fn_803128AC(&mq, 94.0f, 0.0f, 0.0f);
                 fn_80312378(&mq, &mo, &mo);
             }
             break;
@@ -1106,7 +1128,8 @@ void fn_800E4C14(ModelProc* p) {
             fn_803128AC(&mq, 304.0f, 0.0f, 0.0f);
             fn_80312378(&mq, &mo, &mo);
             if (fn_800D44EC()) {
-                fn_803128AC(&mq, -lbl_804CD91C, 0.0f, 0.0f);
+                f32 dx = 94.0f;
+                fn_803128AC(&mq, -dx, 0.0f, 0.0f);
                 fn_80312378(&mq, &mo, &mo);
             }
             break;
@@ -1117,11 +1140,6 @@ void fn_800E4C14(ModelProc* p) {
     fn_80312378(&mo, &mq, &mq);
     fn_80312378(&mt, &mq, &h->o10);
 }
-
-/* defined here: after fn_800E4C14's literals, before fn_800E515C's */
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-__declspec(section ".sdata2") f32_var lbl_804CD91C = 94.0f;
-#endif
 
 void fn_800E515C(ModelProc* p) {
     /*P*/
@@ -1321,6 +1339,21 @@ void fn_800E5BD8(RotProc* e) {
         fn_80083B78(e);
     }
 }
+
+void fn_800E5BCC(RotProc*);
+
+#if !TARGET_PC
+#pragma push
+#pragma pool_strings off
+void* lbl_803842C8[8] = {
+    (void*)0x2003, (void*)"E_MuShoot",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800E5BCC,
+    (void*)0x201A, (void*)fn_800E5BD8,
+    0
+};
+#pragma pop
+#endif
 
 static inline void spawnRot(ModelProc* p, int n, Vec b, Vec a) {
     if (n >= 0) {

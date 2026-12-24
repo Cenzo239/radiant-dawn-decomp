@@ -3,7 +3,6 @@
 typedef struct Mm { u8 pad[0xC]; f32 x; f32 y; f32 z; u8 rest[0x94]; } Mm;
 typedef struct Obj { u8 pad[0x30]; f32 x; f32 y; f32 z; f32 s; u8 pad40[0x10]; void* v50; u8 pad54; u8 c[4]; } Obj;
 extern "C" {
-extern u8 lbl_803674B4[];
 extern u16 fn_80008D48(void*, const u16*);
 extern u32 fn_80008CF0(void*, u16);
 extern int fn_80008C98(void*, int);

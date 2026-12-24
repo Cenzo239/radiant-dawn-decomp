@@ -8,7 +8,7 @@ extern u8 fn_80126B0C(Unit*);
 extern u8* fn_80060728(void*);
 extern u8 lbl_803CAB38[];
 extern void* lbl_804CA4E8;
-extern const int lbl_804CA708;
+/* The parameters are references, so the 100 of the call is an object of its own (.sdata, lbl_804CA708). */
 static inline const int& Min(const int& a, const int& b) { return b < a ? b : a; }
 f32 fn_80120524(Unit* u, int x) {
     /*P*/
@@ -49,7 +49,7 @@ f32 fn_80120524(Unit* u, int x) {
         r = t * (d * ((f32)g * m - 1.0f)) + t;
         x -= 100 - fn_80126B0C(u);
         for (g++; x > 0; g++, x -= 100) {
-            f32 t2 = Min(x, lbl_804CA708);
+            f32 t2 = Min(x, 100);
             r += t2 * (d * ((f32)g * m - 1.0f)) + t2;
         }
     }

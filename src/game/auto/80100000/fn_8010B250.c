@@ -1,14 +1,7 @@
 #include "game/auto/m2c_prelude.h"
-#if TARGET_PC
-FE10_PROTO extern u8 *lbl_804CB7D8;
-#else
-extern s32 lbl_804CB7D8;
-#endif
+#include "game/rP_80105B04/u_80109B18.h"
 
-s32
-#if TARGET_PC
-*
-#endif
-fn_8010B250(s32 arg0) {
-    return lbl_804CB7D8 + (arg0 * 0xC);
+/* An affinity by number. */
+DivineData* fn_8010B250(s32 no) {
+    return &lbl_804CB7D8[no];
 }

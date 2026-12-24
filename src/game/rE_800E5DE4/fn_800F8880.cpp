@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 typedef struct UBits {
     u16 a : 3;
@@ -20,8 +21,6 @@ public:
     virtual void draw(int, int, int);
 };
 extern "C" {
-extern u8 lbl_804CB73D;
-extern u8 lbl_804CB741;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803E7290[];
 extern void* lbl_804CA4F8;

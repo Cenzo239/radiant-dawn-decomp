@@ -3,15 +3,12 @@
  * the first Data result is an own local (dd1); m is a cast copy of the parameter; p2 is declared early;
  * k3 has a cast self-copy, which keeps it ahead of e3. */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 
 typedef struct AnimInfo { u8 pad[0x10]; void* v10; } AnimInfo;
 typedef struct CF2 { u8 pad[0x10]; u8 b10; u8 b11; } CF2;
 typedef struct CData { u8 pad[0x10]; CF2* v10; } CData;
-
-/* the unit's strings: one readonly pool at lbl_80367BA4 (0x74 bytes, shared with fn_800F3360.c/fn_800F35AC.cpp),
-   reached through the label with the offset, the string in a comment */
-extern "C" char lbl_80367BA4[];
 
 extern "C" {
 extern CData* fn_800F0AF4(int);
@@ -54,11 +51,11 @@ static inline CData* Data(MapUnit* m, char*& s, CData*& r) {
     }
     s = fn_800F416C(m);
     if (s == 0 || *s == 0) {
-        return fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        return fn_800F0B04("AID_DUMMY");
     }
     r = fn_800F0B04(s);
     if (r == 0) {
-        r = fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        r = fn_800F0B04("AID_DUMMY");
     }
     return r;
 }
@@ -167,10 +164,10 @@ void fn_800F6AEC(MapUnit* m0, u32 fl) {
         Setup(m, mdl, d, fl);
         if (m->flags & 0x10) {
             if (d->v10->b10 & 8) {
-                k1 = fn_800F0994(lbl_80367BA4 + 0x64 /* "\x8d""\\\x82""\xa6""" */);
+                k1 = fn_800F0994("\x8D\x5C\x82\xA6" /* ready to fight */);
                 SA(k1, 1, PKD(k1, 1))
             } else {
-                k2 = fn_800F0994(lbl_80367BA4 + 0x69 /* "\x8e""\x80""\x96""S" */);
+                k2 = fn_800F0994("\x8E\x80\x96\x53" /* death */);
                 SA(k2, 2, PKN(k2, 2))
                 if (m->flags & 2) {
                     qq = (u8*)m + 0x28;
@@ -185,7 +182,7 @@ void fn_800F6AEC(MapUnit* m0, u32 fl) {
         *(u32*)mdl |= 0x2040;
         { f32 z = 0.0f; m->offX = z; m->offY = z; m->offZ = z; }
         m->unkC6 = d->v10->b11;
-        m->unkC8 = fn_80007630(mdl, lbl_80367BA4 + 0x6E /* "root" */);
+        m->unkC8 = fn_80007630(mdl, "root");
         {
             const char* tbl[] = {lbl_804CDAB0, lbl_804CDAB4, lbl_804CDAB8, lbl_804CDABC};
             q = tbl;

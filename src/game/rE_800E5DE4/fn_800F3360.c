@@ -1,43 +1,13 @@
 #include "game/rE_800E5DE4/mapunit.h"
-
-
-typedef struct PoolNode {
-    struct PoolNode* a; /* 0x00 next */
-    struct PoolNode* b; /* 0x04 prev */
-    u8 timer;           /* 0x08 */
-    u8 pad9;
-    s16 id;             /* 0x0A */
-    s16 x;              /* 0x0C */
-    s16 y;              /* 0x0E */
-} PoolNode;
-
-/* Fixed-size node pool: node array, free list, cursor. */
-typedef struct ObjPair {
-    PoolNode* a;      /* 0x00 nodes */
-    PoolNode** b;     /* 0x04 free list */
-    PoolNode** cur;   /* 0x08 */
-    PoolNode* head;   /* 0x0C */
-    PoolNode* tail;   /* 0x10 */
-    s32 used;         /* 0x14 */
-    s32 count;        /* 0x18 */
-} ObjPair;
+#include "game/rE_800E5DE4/u_800F201C.h"
 
 extern void fn_800F280C(GXColor c, f32 x, f32 y, int z);
 extern void fn_8012D78C(void);
 extern void fn_80079978(void*);
 extern void fn_80078E24(void*);
 extern void fn_8001D424(void*);
-extern void* lbl_804CB730;
-extern void* lbl_804CB734;
-extern void* lbl_804CB738;
-extern ObjPair* lbl_804CB748;
-extern u8 lbl_804CB743;
-extern GXColor lbl_804CB744;
 extern void fn_801764F8(int, int, int, int, void*);
 extern void fn_8017659C(f32, int, int, int, int, u8, void*, void*);
-extern u8 lbl_804CB740;
-extern f32 lbl_803E8FD8[3];
-extern f32 lbl_803E8FE4[3];
 extern u8 lbl_803CAB38[];
 extern void fn_8001E9E4(void*, Vec*);
 extern void fn_80313460(Vec*, Vec*, Vec*);
@@ -106,7 +76,6 @@ typedef struct AnimInfo {
     s32 unk10; /* 0x10 */
 } AnimInfo;
 extern void* fn_80060728(void*);
-extern u8 lbl_804CB73C;
 extern void fn_800FA9C0(void);
 extern AnimInfo* fn_80007F10(void*);
 extern void fn_8000866C(void*, f32);
@@ -118,20 +87,8 @@ extern void* fn_800620A8(void*, f32, f32);
 #endif
 extern void fn_8012FED4(void*);
 extern f32 fn_80176A4C(f32, f32, f32, f32);
-typedef struct MUProc {
-    u8 pad0[0x18];
-    u32 unk18;       /* 0x18 */
-    u8 pad1C[0x14];
-    MapUnit* unit;   /* 0x30 */
-    s32 unk34;       /* 0x34 */
-    s32 unk38;       /* 0x38 */
-    u8 pad3C[4];
-    u16 flags40;     /* 0x40 */
-} MUProc;
 extern void fn_800FB398(void);
 extern s16 fn_8001E094(f32);
-extern void fn_80008B50(void*);
-extern void fn_80083B78(void*);
 #if TARGET_PC
 extern FE10_PROTO void fn_80102928(MapUnit*, s32, s32, u16, void *);
 #else
@@ -187,8 +144,6 @@ extern void fn_80304314(int, int, int);
 extern void fn_800FA264(void);
 extern void fn_80305A40(void*, void*, int, int, int, int, int, int);
 extern void fn_80305C94(void*, int, int, int, int, int, f32, f32, f32);
-extern s8 lbl_804CB742;
-extern u8 lbl_804CB741;
 extern u8 lbl_803EC898[];
 extern f32 fn_80113F00(void*, f32, f32);
 extern int fn_8013B9CC(void);
@@ -203,7 +158,6 @@ extern void* lbl_804CA4E0;
 extern void* lbl_804CA4E4;
 extern void* lbl_804CA4E8;
 extern void* lbl_804CA4EC;
-extern char lbl_80367BA4[];   /* (char like the other files of the unit: one definition fits all, m37) */
 #if TARGET_PC
 extern FE10_PROTO int fn_80007630(void*, char *);
 #else
@@ -219,13 +173,12 @@ extern int fn_80009BC8(void*, int);
 extern void* fn_8012759C(MapUnit*);
 extern int fn_800F002C(void*, int);
 extern void* fn_800F0AF4(int);
-extern void* fn_800F0B04(void*);
+extern void* fn_800F0B04(const char*);
 extern int fn_800F0994(char*);
 extern int fn_800F130C(void*, int, int);
 extern void* fn_800F0CBC(void*, int, int);
 extern char* fn_800F0C68(void*, int);
 extern u32 fn_8023F9F4(char*);
-extern char* lbl_804CA4A8;
 extern void fn_800F5090(MapUnit*);
 extern void fn_8031292C(f32*, f32, f32, f32);
 extern void* fn_800080B8(void*);
@@ -271,17 +224,17 @@ void fn_800F3360(GXColor c, f32 x, f32 y, int z) {
 }
 
 void fn_800F3874(void) {
-    ObjPair* p;
+    MarkList* p;
     fn_8012D78C();
     fn_80079978(lbl_804CB738);
     fn_80079978(lbl_804CB734);
     p = lbl_804CB748;
     if (p) {
         if (p) {
-            fn_80078E24(p->a);
-            p->a = NULL;
-            fn_80078E24(p->b);
-            p->b = NULL;
+            fn_80078E24(p->pool);
+            p->pool = NULL;
+            fn_80078E24(p->free);
+            p->free = NULL;
             fn_80078E24(p);
         }
         lbl_804CB748 = NULL;
@@ -290,24 +243,24 @@ void fn_800F3874(void) {
     lbl_804CB730 = NULL;
 }
 
-static inline void PoolReset(ObjPair* p) {
+static inline void MarkList_Reset(MarkList* p) {
     int i;
-    p->used = 0;
-    for (i = 0; i < p->count; i++) {
-        PoolNode* n = &p->a[i];
-        n->a = NULL;
-        n->b = NULL;
-        p->b[i] = &p->a[i];
+    p->count = 0;
+    for (i = 0; i < p->n; i++) {
+        Mark* m = &p->pool[i];
+        m->next = NULL;
+        m->prev = NULL;
+        p->free[i] = &p->pool[i];
     }
-    p->cur = p->b;
-    p->b[p->count] = NULL;
+    p->top = p->free;
+    p->free[p->n] = NULL;
     p->head = NULL;
     p->tail = NULL;
 }
 
 void fn_800F3900(void) {
     if (lbl_804CB748) {
-        PoolReset(lbl_804CB748);
+        MarkList_Reset(lbl_804CB748);
     }
 }
 
@@ -487,7 +440,7 @@ char* fn_800F416C(MapUnit* m) {
         s = d->name20;
     }
     if (s == NULL) {
-        s = (char*)lbl_80367BA4 + 0x10;
+        s = "";
     }
     return s;
 }
@@ -563,11 +516,11 @@ void* fn_800F43F0(MapUnit* m) {
     }
     s = fn_800F416C(m);
     if (s == NULL || *s == 0) {
-        return fn_800F0B04(lbl_80367BA4 + 0x11);
+        return fn_800F0B04("AID_DUMMY");
     }
     r = fn_800F0B04(s);
     if (r == NULL) {
-        r = fn_800F0B04(lbl_80367BA4 + 0x11);
+        r = fn_800F0B04("AID_DUMMY");
     }
     return r;
 }
@@ -863,35 +816,35 @@ void fn_800F7D04(MapUnit* m) {
 }
 
 void fn_800F7D30(void) {
-    lbl_803E8FD8[0] = 10000.0f;
-    lbl_803E8FD8[1] = 10000.0f;
-    lbl_803E8FE4[0] = -10000.0f;
-    lbl_803E8FE4[1] = -10000.0f;
+    lbl_803E8FD8.x = 10000.0f;
+    lbl_803E8FD8.y = 10000.0f;
+    lbl_803E8FE4.x = -10000.0f;
+    lbl_803E8FE4.y = -10000.0f;
 }
 
 void fn_800F7D5C(void) {
     if (lbl_804CB740) {
-        lbl_803E8FD8[0] = 0.0f;
-        lbl_803E8FD8[1] = 0.0f;
-        lbl_803E8FE4[0] = 608.0f;
-        lbl_803E8FE4[1] = 448.0f;
+        lbl_803E8FD8.x = 0.0f;
+        lbl_803E8FD8.y = 0.0f;
+        lbl_803E8FE4.x = 608.0f;
+        lbl_803E8FE4.y = 448.0f;
         return;
     }
-    lbl_803E8FD8[0] -= 64.0f;
-    lbl_803E8FD8[1] -= 64.0f;
-    lbl_803E8FE4[0] += 64.0f;
-    lbl_803E8FE4[1] += 64.0f;
-    if (lbl_803E8FD8[0] < 0.0f) {
-        lbl_803E8FD8[0] = 0.0f;
+    lbl_803E8FD8.x -= 64.0f;
+    lbl_803E8FD8.y -= 64.0f;
+    lbl_803E8FE4.x += 64.0f;
+    lbl_803E8FE4.y += 64.0f;
+    if (lbl_803E8FD8.x < 0.0f) {
+        lbl_803E8FD8.x = 0.0f;
     }
-    if (lbl_803E8FD8[1] < 0.0f) {
-        lbl_803E8FD8[1] = 0.0f;
+    if (lbl_803E8FD8.y < 0.0f) {
+        lbl_803E8FD8.y = 0.0f;
     }
-    if (lbl_803E8FE4[0] > 608.0f) {
-        lbl_803E8FE4[0] = 608.0f;
+    if (lbl_803E8FE4.x > 608.0f) {
+        lbl_803E8FE4.x = 608.0f;
     }
-    if (lbl_803E8FE4[1] < 448.0f) {
-        lbl_803E8FE4[1] = 448.0f;
+    if (lbl_803E8FE4.y < 448.0f) {
+        lbl_803E8FE4.y = 448.0f;
     }
 }
 
@@ -924,10 +877,10 @@ void fn_800F7F04(void) {
     lbl_804CB744.b = 0x60;
     lbl_804CB744.a = 0x60;
     lbl_804CB743 = 1;
-    if (lbl_803E8FD8[0] >= lbl_803E8FE4[0] || lbl_803E8FD8[1] >= lbl_803E8FE4[1]) {
+    if (lbl_803E8FD8.x >= lbl_803E8FE4.x || lbl_803E8FD8.y >= lbl_803E8FE4.y) {
         return;
     }
-    fn_8000F9C8(0, lbl_803E8FD8[0], lbl_803E8FD8[1], lbl_803E8FE4[0] - lbl_803E8FD8[0], lbl_803E8FE4[1] - lbl_803E8FD8[1]);
+    fn_8000F9C8(0, lbl_803E8FD8.x, lbl_803E8FD8.y, lbl_803E8FE4.x - lbl_803E8FD8.x, lbl_803E8FE4.y - lbl_803E8FD8.y);
     fn_8000FF74(0);
     fn_800F3984();
     fn_800104DC(0);
@@ -1169,71 +1122,87 @@ void fn_800FB304(MapUnit* m, void* r) {
     fn_8008A1A0(r);
 }
 
-static inline PoolNode* Pool_Next(ObjPair* p, PoolNode* n) {
-    if (n == NULL) {
+#if !TARGET_PC
+/* A second {0, 1, 0} behind the up vector of fn_800FB398 (0x80367B98): the constant of a function that is not in the
+   DOL, probably the copy of fn_800FB398's "draw one mark" that is not inlined. Nothing reads it, but the constants of
+   the file stay together, because fn_800F98E4 and fn_800FA590 address them from the start of the section. This dead
+   helper (declared, so the TU generator keeps it) makes it in its place. */
+extern void fn_80312AC0(Mtx, Vec*, Vec*, Vec*); /* C_MTXLookAt */
+void fe10_const_order_800FB824(Mtx look, Vec* eye, Vec* tgt);
+#pragma push
+#pragma force_active off
+void fe10_const_order_800FB824(Mtx look, Vec* eye, Vec* tgt) {
+    Vec up = {0.0f, 1.0f, 0.0f};
+    fn_80312AC0(look, eye, &up, tgt);
+}
+#pragma pop
+#endif
+
+static inline Mark* MarkList_Next(MarkList* p, Mark* m) {
+    if (m == NULL) {
         return p->head;
     }
-    return n->a;
+    return m->next;
 }
 
-static inline void Pool_Free(ObjPair* p, PoolNode* n) {
-    if (n) {
-        if (n->a) {
-            n->a->b = n->b;
+static inline void MarkList_Free(MarkList* p, Mark* m) {
+    if (m) {
+        if (m->next) {
+            m->next->prev = m->prev;
         }
-        if (n->b) {
-            n->b->a = n->a;
+        if (m->prev) {
+            m->prev->next = m->next;
         }
-        if (n == p->head) {
-            p->head = n->a;
+        if (m == p->head) {
+            p->head = m->next;
         }
-        if (n == p->tail) {
-            p->tail = n->b;
+        if (m == p->tail) {
+            p->tail = m->prev;
         }
-        *--p->cur = n;
-        p->used--;
+        *--p->top = m;
+        p->count--;
     }
 }
 
 void fn_800FB824(void) {
-    PoolNode* n;
+    Mark* m;
     if (lbl_804CB748 == NULL) {
         return;
     }
-    n = NULL;
-    while ((n = Pool_Next(lbl_804CB748, n)) != NULL) {
-        if (++n->timer == 180) {
-            Pool_Free(lbl_804CB748, n);
+    m = NULL;
+    while ((m = MarkList_Next(lbl_804CB748, m)) != NULL) {
+        if (++m->age == 180) {
+            MarkList_Free(lbl_804CB748, m);
         }
     }
     fn_80010788((void*)3, 0x83, fn_800FB398, 0);
 }
 
-static inline PoolNode* Pool_Alloc(ObjPair* p) {
-    PoolNode* n = *p->cur;
-    if (n == NULL) {
+static inline Mark* MarkList_Alloc(MarkList* p) {
+    Mark* m = *p->top;
+    if (m == NULL) {
         return NULL;
     }
-    n->b = p->tail;
-    n->a = NULL;
+    m->prev = p->tail;
+    m->next = NULL;
     if (p->tail) {
-        p->tail->a = n;
+        p->tail->next = m;
     }
     if (p->head == NULL) {
-        p->head = n;
+        p->head = m;
     }
-    p->tail = n;
-    p->cur++;
-    p->used++;
-    return n;
+    p->tail = m;
+    p->top++;
+    p->count++;
+    return m;
 }
 
-void fn_800FB904(s16 id, f32 x, f32 y) {
-    PoolNode* n = Pool_Alloc(lbl_804CB748);
-    if (n) {
-        n->x = fn_8001E094(x);
-        n->y = fn_8001E094(y);
-        n->id = id;
-        n->timer = 0;
+void fn_800FB904(s16 angle, f32 x, f32 y) {
+    Mark* m = MarkList_Alloc(lbl_804CB748);
+    if (m) {
+        m->x = fn_8001E094(x);
+        m->y = fn_8001E094(y);
+        m->angle = angle;
+        m->age = 0;
     }
 }

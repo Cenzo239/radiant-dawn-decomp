@@ -1,10 +1,7 @@
 #include "game/rP_80105B04/slot.h"
+#include "game/rP_80105B04/u_80107AE0.h"
 
-struct BioParam { f32 v; u8 b[8]; };
-struct Out7 { s8 v[7]; };
 extern "C" {
-extern char lbl_80367F28[];
-extern char lbl_80367F40[];
 extern void* lbl_804CA6CC;
 extern void* lbl_804CA6D0;
 extern u8 lbl_803CAB38[];
@@ -23,15 +20,6 @@ int fn_800CA3DC(const char* s, int n, f32 k);
 int fn_800626E0(void* game);
 int fn_80111094(Slot* s);
 char* strcpy(char* a, const char* b);
-
-static inline void Tab(f32* out, f32 k) {
-    BioParam* p = (BioParam*)fn_80077064(lbl_80367F28);
-    out[0] = p[0].v * k;
-    out[1] = p[1].v * k;
-    out[2] = p[2].v * k;
-    out[3] = p[3].v * k;
-    out[4] = p[4].v * k;
-}
 
 #pragma use_lmw_stmw on
 void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums);
@@ -63,10 +51,10 @@ void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums) {
     fn_8007E154();
     fn_8007E174(0, 0x13);
     fn_8007E164();
-    fn_800CB278(x + 0x18, y, c, lbl_80367F40, fn_80110F08(s));
+    fn_800CB278(x + 0x18, y, c, "#E%s", fn_80110F08(s));
     if ((*fn_801116B8(s) & 0x0001000000000040ULL) == 0 && !s->f10 && nums) {
-        fn_800CB278(x + 0xA8, y, hl, (nums = lbl_80367F40) + 5, s->uses);
-        fn_800CB278(x + 0xCB, y, c2, nums + 0xC, s->item ? s->item->maxUses : 0);
+        fn_800CB278(x + 0xA8, y, hl, "#E%2d/", s->uses);
+        fn_800CB278(x + 0xCB, y, c2, "#E%2d", s->item ? s->item->maxUses : 0);
     }
     if (icon) {
         ICONS->v4(x, y, (u8)(s->item ? s->item->icon : 0) + 0x81);

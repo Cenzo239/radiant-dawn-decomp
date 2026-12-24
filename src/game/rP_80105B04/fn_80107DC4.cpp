@@ -2,6 +2,7 @@
    item itself. The colour goes through a u8 by-value parameter, which keeps
    the narrowing at the draw call. */
 #include "game/rP_80105B04/slot.h"
+#include "game/rP_80105B04/u_80107AE0.h"
 
 struct SlotColor { u8 r, g, b, a; };
 extern "C" {
@@ -14,7 +15,6 @@ extern SlotColor lbl_804CDC08;
 extern const SlotColor lbl_804CDC08;
 const SlotColor lbl_804CDC08 = { 0x80, 0x80, 0x80, 0xFF };
 #endif
-extern char lbl_80367F40[];
 extern u8 lbl_803CAB38[];
 void fn_8007E154();
 void fn_8007E174(int a, int b);
@@ -41,7 +41,7 @@ void fn_80107DC4(Slot* s, int a, int x, int y, f32 k) {
     fn_8007E154();
     fn_8007E174(0, 0x13);
     fn_8007E164();
-    fn_80290DDC(buf, lbl_80367F40 + 0x12, (int)(k * (f32)fn_80111074(s)));
+    fn_80290DDC(buf, "#E%d", (int)(k * (f32)fn_80111074(s)));
     w = fn_800CA3DC(buf, -1, 1.0f);
     c = 0;
     if (a) c = 0x20;

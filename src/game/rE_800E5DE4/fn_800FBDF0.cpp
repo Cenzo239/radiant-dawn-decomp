@@ -1,6 +1,7 @@
-/* fn_800F491C (17 of 158 words), fn_800F4B94 (7 of 157), fn_800F4E08 (15 of 160): registers only. These three are the same inline, which fn_800F6AEC also expands.
- * The original gives the Pick locals r30/r29 (Data1 r30); this version gives them the same register as k. */
+/* fn_800FBDF0: makes a map unit play its death; a unit with the trait lbl_804CA58C does, any other just gets flag 0x20.
+ * The start of the motion is the code of fn_800F4E08 (fn_800F491C.cpp). */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 
 typedef struct AnimInfo { u8 pad[0x10]; void* v10; } AnimInfo;
@@ -42,48 +43,17 @@ extern void fn_80008F5C(void*, u8);
 extern int fn_8011B77C(void*, void*);
 extern void* lbl_804CA58C;
 
-/* the unit's strings: one readonly pool at lbl_80367BA4 (0x74 bytes, shared with fn_800F3360.c/fn_800F35AC.cpp),
-   reached through the label with the offset, the string in a comment */
-extern "C" char lbl_80367BA4[];
-#pragma pool_strings on
-void pool_7ba4() {
-    const char* volatile s;
-    s = lbl_80367BA4 /* "zmap/common.tpl" */; /* 0x0 */
-    s = lbl_80367BA4 + 0x10 /* "" */; /* 0x10 */
-    s = lbl_80367BA4 + 0x11 /* "AID_DUMMY" */; /* 0x11 */
-    s = lbl_80367BA4 + 0x1B /* "sw" */; /* 0x1b */
-    s = lbl_80367BA4 + 0x1E /* "sp" */; /* 0x1e */
-    s = lbl_80367BA4 + 0x21 /* "ja" */; /* 0x21 */
-    s = lbl_80367BA4 + 0x24 /* "ax" */; /* 0x24 */
-    s = lbl_80367BA4 + 0x27 /* "ha" */; /* 0x27 */
-    s = lbl_80367BA4 + 0x2A /* "bw" */; /* 0x2a */
-    s = lbl_80367BA4 + 0x2D /* "ar" */; /* 0x2d */
-    s = lbl_80367BA4 + 0x30 /* "rd" */; /* 0x30 */
-    s = lbl_80367BA4 + 0x33 /* "bg" */; /* 0x33 */
-    s = lbl_80367BA4 + 0x36 /* "ex" */; /* 0x36 */
-    s = lbl_80367BA4 + 0x39 /* "long" */; /* 0x39 */
-    s = lbl_80367BA4 + 0x3E /* "short" */; /* 0x3e */
-    s = lbl_80367BA4 + 0x44 /* "m_haze" */; /* 0x44 */
-    s = lbl_80367BA4 + 0x4B /* "m_haze1" */; /* 0x4b */
-    s = lbl_80367BA4 + 0x53 /* "m_haze2" */; /* 0x53 */
-    s = lbl_80367BA4 + 0x5B /* "m_light1" */; /* 0x5b */
-    s = lbl_80367BA4 + 0x64 /* "\x8d""\\\x82""\xa6""" */; /* 0x64 */
-    s = lbl_80367BA4 + 0x69 /* "\x8e""\x80""\x96""S" */; /* 0x69 */
-    s = lbl_80367BA4 + 0x6E /* "root" */; /* 0x6e */
-    s = lbl_80367BA4 + 0x10 /* "" */; /* 0x73 */
-}
-
 static inline CData* Data(MapUnit* m, char*& s, CData*& r) {
     if (m->unkDA >= 0) {
         return fn_800F0AF4(m->unkDA);
     }
     s = fn_800F416C(m);
     if (s == 0 || *s == 0) {
-        return fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        return fn_800F0B04("AID_DUMMY");
     }
     r = fn_800F0B04(s);
     if (r == 0) {
-        r = fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        r = fn_800F0B04("AID_DUMMY");
     }
     return r;
 }
@@ -132,7 +102,7 @@ void fn_800FBDF0(MapUnit* m) {
     CData* e;
     /*E*/
     if (fn_8011B77C((u8*)m + 0x12c, lbl_804CA58C)) {
-        k = fn_800F0994(lbl_80367BA4 + 0x69 /* "\x8e""\x80""\x96""S" */);
+        k = fn_800F0994("\x8E\x80\x96\x53" /* death */);
         SETANIM(m, k)
     } else {
         m->flags |= 0x20;

@@ -1,9 +1,8 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 typedef struct GF { u32 pad : 7; u32 b : 1; } GF;
 extern "C" {
-extern u8 lbl_804CB73E;
-extern u8 lbl_804CB741;
 extern u8 lbl_803CAB38[];
 extern GF* fn_80060728(void*);
 extern void fn_8007E154(void);

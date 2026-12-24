@@ -7,13 +7,10 @@
  * comes from an inline returning u16; the absolute value goes through a double (`fabs; frsp`).
  */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 
 typedef struct CData { u8 pad[0x10]; struct S10* v10; } CData;
-
-/* the unit's strings: one readonly pool at lbl_80367BA4 (0x74 bytes, shared with fn_800F3360.c/fn_800F35AC.cpp),
-   reached through the label with the offset, the string in a comment */
-extern "C" char lbl_80367BA4[];
 
 extern "C" {
 extern CData* fn_800F0AF4(int);
@@ -30,11 +27,11 @@ static inline CData* Data(MapUnit* m) {
     }
     s = fn_800F416C(m);
     if (s == 0 || *s == 0) {
-        return fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        return fn_800F0B04("AID_DUMMY");
     }
     r = fn_800F0B04(s);
     if (r == 0) {
-        r = fn_800F0B04(lbl_80367BA4 + 0x11 /* "AID_DUMMY" */);
+        r = fn_800F0B04("AID_DUMMY");
     }
     return r;
 }

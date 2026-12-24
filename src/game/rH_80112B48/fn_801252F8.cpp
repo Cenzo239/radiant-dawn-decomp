@@ -1,8 +1,5 @@
-/* Equipment-and-aura stat bonuses with the halved doubled stat, 801252F8 and 801258D8 (siblings in fn_80124CF0.cpp).
-   Under `opt_lifetimes off` the aura test's first flag walk takes its counter and table walker from the
-   function (`y`, `q`, by reference), and the second and third doubled-stat reads store into `y`: that puts
-   those temps in the flag counter's saved register (r27) as in the original. Locals are declared in this order. */
-#include "game/rH_80112B48/unit.h"
+/* Equipment-and-aura stat bonuses with the halved doubled stat, 801252F8 and 801258D8 (siblings in fn_80124CF0.cpp). */
+#include "game/rH_80112B48/u_80121E3C.h"
 #pragma auto_inline off
 
 extern "C" {
@@ -10,10 +7,6 @@ extern "C" {
 extern int fn_8011B77C(void*, void*);
 extern u8* fn_801116B8(Inv*);
 extern f32 fn_801070A4(Unit*);
-extern u32 fn_80076D18(const char*);
-extern int fn_80291188(const char*, const char*);
-extern char lbl_80385DD0[];
-extern char lbl_80385DBC[];
 extern void* lbl_804CA4EC;
 extern void* lbl_804CA4F4;
 extern void* lbl_804CA65C;
@@ -29,41 +22,7 @@ extern s8 fn_8010F3C0(void);
 extern s8 fn_8010F328(void);
 extern s8 fn_8010F458(void);
 
-struct FlagTable {
-    u8 pad0[0x144];
-    const char* names[0x80]; /* 0x144 */
-    u32 hashes[0x80];        /* 0x344 */
-    u8 bits[0x10];           /* 0x544 */
-};
-extern FlagTable lbl_803CAB38;
-
-static inline int flagFind(FlagTable* t, const char* name) {
-    u32 h = fn_80076D18(name);
-    int i;
-    FlagTable* p;
-    for (i = 0, p = t; i < 0x80; i++, p = (FlagTable*)((u8*)p + 4)) {
-        if (h == p->hashes[0] && fn_80291188(p->names[0], name) == 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline bool flagTestBit(FlagTable* t, int i) {
-    if (i < 0 || i >= 0x80) {
-        return false;
-    }
-    return t->bits[i >> 3] & (1 << (i & 7));
-}
-
-static inline bool flagGetBit(FlagTable* t, int i) {
-    if (i < 0 || i >= 0x80) {
-        return false;
-    }
-    return flagTestBit(t, i);
-}
-
-static inline int EquipIdx2(Unit* u) {
+static inline int EquipIdx(Unit* u) {
     int i;
     for (i = 0; i < 7; i++) {
         Inv* it = &u->inv[i];
@@ -121,70 +80,23 @@ static inline s16 StatDbl(Unit* u, int i) {
     return v;
 }
 
-static inline int flagFindR(FlagTable* t, const char* name, int& i) {
-    u32 h = fn_80076D18(name);
-    FlagTable* p;
-    for (i = 0, p = t; i < 0x80; i++, p = (FlagTable*)((u8*)p + 4)) {
-        if (h == p->hashes[0] && fn_80291188(p->names[0], name) == 0) {
-            return i;
-        }
-    }
-    return -1;
+/* Two more inline levels around the stat: the original has its value as deep as the flag number of YuneProtection::isOn
+   (isOn, has, find), which decides the saved register it gets behind that test. */
+static inline s16 StatDbl2(Unit* u, int i) {
+    return StatDbl(u, i);
 }
-static inline s16 StatDblR(Unit* u, int i, int& v) {
-    v = StatBaseF(u, i);
-    if (fn_8011B77C(u->skills, lbl_804CA4EC)) {
-        if (fn_8011B77C(u->skills, lbl_804CA4F4) || (u->flags10C & 0x8000000)) {
-            v *= 1.5f;
-        } else {
-            v *= 2;
-        }
-    }
-    if (v > u->job->max[i]) {
-        v = u->job->max[i];
-    }
-    if (v < 0) {
-        v = 0;
-    }
-    return v;
-}
-static inline int flagFindo(FlagTable* t, const char* name) { int i; return flagFindR(t, name, i); }
-static inline int flagFind2RP(FlagTable* t, const char* name, int& i, FlagTable*& p) {
-    u32 h = fn_80076D18(name);
-    p = t;
-    for (i = 0; i < 0x80; i++) {
-        if (h == p->hashes[0] && fn_80291188(p->names[0], name) == 0) {
-            return i;
-        }
-        p = (FlagTable*)((u8*)p + 4);
-    }
-    return -1;
-}
-static inline BOOL AuP(Unit* u, int& y, FlagTable*& q) {
-    if (u == 0) {
-        return 0;
-    }
-    switch (u->team[8]) {
-    case 1:
-    case 4:
-    default:
-        return 0;
-    case 0:
-    case 2:
-    case 3:
-    case 5:
-        break;
-    }
-    return flagFind2RP(&lbl_803CAB38, lbl_80385DD0, y, q) >= 0 && flagGetBit(&lbl_803CAB38, flagFindo(&lbl_803CAB38, lbl_80385DBC));
+static inline s16 Stat(Unit* u, int i) {
+    return StatDbl2(u, i);
 }
 
-#define BONUS_B(NAME, OFF, SK, ST, FN, BIT) \
-s8 NAME(Unit* u) { \
-    int i; Inv* e; Inv* base; FlagTable* q; int r; int y; \
-    base = u->inv; \
-    r = 0; \
+/* the body of both functions, which differ only in these values */
+#define BONUS_B(OFF, SK, ST, FN, BIT) \
+    Inv* base = u->inv; \
+    int r = 0; \
+    Inv* e; \
+    int i; \
     { \
-        int idx = EquipIdx2(u); \
+        int idx = EquipIdx(u); \
         if (idx < 0) { \
             e = 0; \
         } else { \
@@ -208,17 +120,17 @@ s8 NAME(Unit* u) { \
         base++; \
     } \
     if (u->flags108 & 0x80) { \
-        r += StatDbl(u, ST) / 2; \
+        r += Stat(u, ST) / 2; \
     } \
     r += fn_80124A4C(u, SK, 0) * 5; \
-    if (AuP(u, y, q)) { \
+    if (YuneProtection::isOn(u)) { \
         r += FN(); \
     } \
     if (UB(u)->BIT) { \
-        r -= StatDblR(u, ST, y) / 2; \
+        r -= Stat(u, ST) / 2; \
     } \
     if ((u->flags10C & 2) && !fn_8011B77C(u->skills, lbl_804CA6D8)) { \
-        r -= (r + StatDblR(u, ST, y)) / 2; \
+        r -= (r + Stat(u, ST)) / 2; \
     } \
     if (r > 0x7f) { \
         r = 0x7f; \
@@ -226,13 +138,14 @@ s8 NAME(Unit* u) { \
     if (r < -0x80) { \
         r = -0x80; \
     } \
-    return r; \
+    return r;
+
+s8 fn_801252F8(Unit* u) {
+    BONUS_B(0x25, lbl_804CA65C, 3, fn_8010F1F8, a)
 }
 
-#pragma push
-#pragma opt_lifetimes off
-BONUS_B(fn_801252F8, 0x25, lbl_804CA65C, 3, fn_8010F1F8, a)
-BONUS_B(fn_801258D8, 0x26, lbl_804CA660, 4, fn_8010F290, b)
-#pragma pop
+s8 fn_801258D8(Unit* u) {
+    BONUS_B(0x26, lbl_804CA660, 4, fn_8010F290, b)
+}
 
 }

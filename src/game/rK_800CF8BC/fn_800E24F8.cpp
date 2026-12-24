@@ -2,6 +2,7 @@
 /* Model processes: load and release of the files behind a character model
  * (.cmp, .gs, .g, .ga, .tpl), language suffixes, event hooks in the animation. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/mueffect.h"
 
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_80366F40) */
@@ -148,12 +149,7 @@ struct KeyList {
     KeyEntry e[1];
 };
 
-extern char lbl_803842E8[];
-extern char lbl_803842F4[];
-extern void* lbl_80384218[]; /* the wait process class (defined in fn_800E1E00.cpp) */
 extern u32 lbl_804CB5F4;
-extern u8 lbl_80384278[];
-extern u8 lbl_803842C8[];
 extern u8 lbl_803EC898[];
 
 extern "C" {

@@ -1,21 +1,13 @@
 #include "game/auto/m2c_prelude.h"
-extern s32 lbl_804CB7D0;
-#if TARGET_PC
-FE10_PROTO extern u8 *lbl_804CB7D4;
-#else
-extern s32 lbl_804CB7D4;
-#endif
+#include "game/rP_80105B04/u_80109B18.h"
 
-s32
-#if TARGET_PC
-*
-#endif
-fn_8010B0CC(s32 arg0) {
-    if (arg0 < 0) {
+/* A chapter by its place in the table. */
+ChapterData* fn_8010B0CC(s32 i) {
+    if (i < 0) {
         return 0;
     }
-    if (arg0 >= (s32) lbl_804CB7D0) {
+    if (i >= lbl_804CB7D0) {
         return 0;
     }
-    return lbl_804CB7D4 + (arg0 * 0xB4);
+    return &lbl_804CB7D4[i];
 }

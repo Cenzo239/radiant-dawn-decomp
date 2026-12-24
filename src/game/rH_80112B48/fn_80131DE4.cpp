@@ -16,19 +16,8 @@
  */
 #include "game/rH_80112B48/campad.h"
 #include "game/rH_80112B48/map.h"
+#include "game/rH_80112B48/mapcursor.h"
 extern "C" {
-struct CamW {
-    f32 f0;
-    f32 f4;
-    u8 pad8[0x658 - 8];
-    f32 f658;
-    f32 f65C;
-    u8 pad660[0x6b4 - 0x660];
-    u8 b6B4;
-    u8 pad6B5[0x6d4 - 0x6b5];
-    u8 b6D4;
-    u8 b6D5;
-};
 struct GmC {
     u8 pad0[0x934];
     f32 f934, f938;
@@ -39,20 +28,15 @@ struct CamS {
     u8 pad0[0x108];
     f32 yaw;
 };
-extern CamW lbl_80413510;
 extern GmC lbl_803CAB38;
 extern Map lbl_803EC898;
-extern s8 lbl_80369430[16][2];
-extern char lbl_80386018[];
 extern u32 lbl_804CB700;
 extern u8 lbl_804CB819;
-extern int lbl_804CB828;
 u8 fn_80118098(Map* m, s8 x, s8 y);
 void fn_80062230(GmC*, f32, f32);
 CamS* fn_8000F470(void);
 double fn_80295534(double);
 double fn_80295940(double);
-void fn_80253EE4(const char*, f32);
 
 #define W lbl_80413510
 #define G lbl_803CAB38
@@ -333,7 +317,7 @@ void fn_80131DE4(void) {
             }
         }
         if (tx != (int)G.x || ty != (int)G.y) {
-            fn_80253EE4(lbl_80386018, 0.0f);
+            W.playMove();
         }
         W.b6D4 = 0;
     }

@@ -3,6 +3,7 @@
  * the stores; that gives lfs f0 (x8) / lfs f2 (y) / fctiwz f0,f2. Kept apart from fn_800DC770.cpp, which holds
  * the following functions. */
 #include "game/rK_800CF8BC/types.h"
+#include "game/rK_800CF8BC/evcmd.h"
 struct Cam {
     u8 pad0[4];
     f32 x4, x8, xC;
@@ -11,21 +12,15 @@ struct Cam {
     Vec v38;
     Vec v44;
 };
-struct SavedCam {
-    u8 valid;
-    u8 pad1[3];
-    f32 x4, x8, xC;
-    Vec v;
-    s16 tx;
-    s16 ty;
-};
 struct CurData {
     u8 pad[0x93C];
     f32 x;
     f32 y;
 };
-extern SavedCam lbl_803E8F78;
 extern CurData lbl_803CAB38;
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+SavedCam lbl_803E8F78;
+#endif
 extern "C" {
 Cam* fn_8012FCD0();
 int fn_800DC770() {

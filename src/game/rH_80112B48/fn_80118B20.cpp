@@ -17,8 +17,6 @@ extern void fn_8031356C(Vec*, Vec*, Vec*);
 extern void fn_8001EACC(Vec*, Vec*, Vec*);
 extern f32 fn_80113F00(void*, f32, f32);
 extern void* memset(void*, int, u32);
-extern f32 lbl_804CDCB8;
-extern f32 lbl_804CDCC0;
 
 Vec* fn_80118B20(void* o, Vec* ret, void* x, void* y, f32 fx, f32 fy) {
     Vec a;
@@ -27,9 +25,9 @@ Vec* fn_80118B20(void* o, Vec* ret, void* x, void* y, f32 fx, f32 fy) {
     Vec k;
     fn_8011843C(o, &a, &b, x, y, fx, fy);
     fn_8031356C(&a, &b, &c);
-    k.x = lbl_804CDCB8;
-    k.y = lbl_804CDCB8;
-    k.z = lbl_804CDCC0;
+    k.x = 0.0f;
+    k.y = 0.0f;
+    k.z = -1.0f;
     fn_8001EACC(&k, &c, ret);
     return ret;
 }

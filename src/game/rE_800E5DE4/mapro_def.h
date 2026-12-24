@@ -8,7 +8,7 @@
  * functions that address their constants as start of the section + offset (fn_800F98E4, fn_800FA590).
  *
  * Only they include this header, and they match in the link only when their object owns the section from
- * 0x80367A58 on, so the colour table fn_800F201C.c (another link unit) reads is defined here too.
+ * 0x80367A58 on.
  *
  * In a namespace: the other files of the unit declare the same labels in mapro.h, without const.
  */

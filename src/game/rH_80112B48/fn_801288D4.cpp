@@ -1,6 +1,8 @@
 /* Promotion, load and save of unit strings, 801288D4..8012978C. */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the list names of fn_8012978C are their original file's pool in .rodata (lbl_803691D0) */
 
 extern "C" {
 
@@ -29,7 +31,6 @@ extern void* fn_802449B8(void*, u8);
 extern void* fn_80244AC4(void*, u8);
 extern void* fn_80244BD0(void*, u8);
 extern void* lbl_804CBFC8;
-extern char lbl_803691D0[];
 extern void* lbl_804CA4E8;
 extern void* lbl_804CA4EC;
 
@@ -214,31 +215,31 @@ void fn_8012978C(Unit* u, void* s) {
             u->p3A4 = *(void**)p;
         }
     } else {
-        void** t = (void**)fn_80077064(lbl_803691D0);
+        void** t = (void**)fn_80077064((void*)"CP_ATKSEQ_LIST");
         p = fn_80076F54(t[fn_8008A1A0(s)]);
         if (p) {
             u->ptr[0] = *(void**)(p + 0x18);
             u->cnt[0] = 0;
         }
-        t = (void**)fn_80077064(lbl_803691D0 + 0xf);
+        t = (void**)fn_80077064((void*)"CP_MOVSEQ_LIST");
         p = fn_80076F54(t[fn_8008A1A0(s)]);
         if (p) {
             u->ptr[1] = *(void**)(p + 0x18);
             u->cnt[1] = 0;
         }
-        t = (void**)fn_80077064(lbl_803691D0 + 0xf);
+        t = (void**)fn_80077064((void*)"CP_MOVSEQ_LIST");
         p = fn_80076F54(t[fn_8008A1A0(s)]);
         if (p) {
             u->ptr[2] = *(void**)(p + 0x18);
             u->cnt[2] = 0;
         }
-        t = (void**)fn_80077064(lbl_803691D0 + 0x1e);
+        t = (void**)fn_80077064((void*)"CP_HEALSEQ_LIST");
         p = fn_80076F54(t[fn_8008A1A0(s)]);
         if (p) {
             u->ptr[3] = *(void**)p;
             u->cnt[3] = 0;
         }
-        t = (void**)fn_80077064(lbl_803691D0 + 0x2e);
+        t = (void**)fn_80077064((void*)"CP_MTYPE_LIST");
         p = fn_80076F54(t[fn_8008A1A0(s)]);
         if (p) {
             u->p3A4 = *(void**)p;

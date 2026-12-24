@@ -1,31 +1,18 @@
 #include "game/rP_80105B04/slot.h"
+/* "BioParam" is in the string pool of the file, with the "BioData" of fn_80106F98.cpp. */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 struct BioParam { f32 v; u8 b[8]; };
 struct Out7 { s8 v[7]; };
 extern "C" {
-extern char lbl_80367F28[];
-extern char lbl_80367F40[];
 extern void* lbl_804CA6CC;
 extern void* lbl_804CA6D0;
-extern u8 lbl_803CAB38[];
 void* fn_80077064(const char* name);
 int fn_8011B77C(void* skills, void* id);
-void fn_8007E154();
-#if TARGET_PC
-FE10_PROTO void fn_8007E174(p32arg, int b);
-#else
-void fn_8007E174(int a, int b);
-#endif
-void fn_8007E164();
-void fn_800CB278(s16 x, s16 y, u8 c, const char* fmt, ...);
-int fn_80290DDC(char* buf, const char* fmt, ...);
-int fn_800CA3DC(const char* s, int n, f32 k);
-int fn_800626E0(void* game);
-int fn_80111094(Slot* s);
-char* strcpy(char* a, const char* b);
 
 static inline void Tab(f32* out, f32 k) {
-    BioParam* p = (BioParam*)fn_80077064(lbl_80367F28);
+    BioParam* p = (BioParam*)fn_80077064("BioParam");
     out[0] = p[0].v * k;
     out[1] = p[1].v * k;
     out[2] = p[2].v * k;
@@ -43,7 +30,7 @@ void fn_80107864(Out7* o, void* u, f32 x) {
     o->v[0] = 0;
     o->v[6] = 0;
     o->v[5] = 0;
-    p = (BioParam*)fn_80077064(lbl_80367F28);
+    p = (BioParam*)fn_80077064("BioParam");
     Tab(t, 1.0f);
     if (x < t[0]) p++;
     if (x < t[1]) p++;
@@ -72,37 +59,5 @@ void fn_80107864(Out7* o, void* u, f32 x) {
         o->v[5] = o->v[5] / 2;
         o->v[6] = o->v[6] / 2;
     }
-}
-
-#pragma use_lmw_stmw on
-void fn_80107AE0(Slot* s, int a, int x, int y, int icon, char* nums);
-static inline BOOL Flag(Slot* s) {
-    BOOL r = 1;
-    if ((*fn_801116B8(s) & 0x0100000000000000ULL) == 0 && s->f04 == 0) r = 0;
-    return r;
-}
-
-void fn_80107C80(Slot* s, int a, int x, int y) {
-    if (s->item == 0) return;
-    if (s->f80 && Flag(s)) {
-        ICONS->v4(x - 0x12, y, 0x79);
-    } else if (s->f80) {
-        ICONS->v4(x - 0x12, y, 0x57);
-    } else if (Flag(s)) {
-        ICONS->v4(x - 0x12, y, 0x7B);
-    }
-    fn_80107AE0(s, a, x, y, 1, (char*)1);
-}
-
-#pragma use_lmw_stmw on
-void fn_80108048(Slot* s, int a, int x, int y) {
-    if (s->item) fn_80107AE0(s, a, x, y, 1, 0);
-}
-void fn_80108064(Slot* s, int a, int x, int y) {
-    if (s->item) fn_80107AE0(s, a, x, y, 0, 0);
-}
-void fn_80108080(Slot* s, int x, int y, int d) {
-    if (s->item == 0) return;
-    ICONS->v5(x, y, (u8)(s->item ? s->item->icon : 0) + 0x81, d, 0xFF, 0x258);
 }
 }

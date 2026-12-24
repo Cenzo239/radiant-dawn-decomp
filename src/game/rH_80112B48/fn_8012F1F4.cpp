@@ -1,9 +1,9 @@
 /* Camera offset limited by the map size, 8012F1F4. */
 #include "game/rH_80112B48/map.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
 extern Map lbl_803EC898;
-extern f32 lbl_804CA71C;
 extern u8 lbl_804CB838;
 extern f32 fn_8001EF30(f32, f32, f32, f32);
 static inline int G(int v) { return v; }

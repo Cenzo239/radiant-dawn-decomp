@@ -2,15 +2,14 @@
 #include "game/rH_80112B48/map.h"
 
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on
 
 extern Map lbl_803EC898;
-extern char lbl_8036651C[];
 extern u8 lbl_803CAB38[];
 extern s8 lbl_804CB742;
 extern u8 lbl_803C8E80[];
 extern u8 lbl_804CB838;
-extern u8 lbl_80383FB8[];
-extern u8 lbl_80383FD8[];
 
 struct Actor {
     u8 pad0[4];
@@ -128,7 +127,7 @@ void fn_8013EE5C(int, int, Color);
 void fn_80011838(int);
 void fn_800106AC(int, void*, void*);
 void fn_80083B78(void*);
-void* fn_80083B84(u8*);
+void* fn_80083B84(void*);
 #if TARGET_PC
 FE10_PROTO void fn_8010301C(p32arg, p32arg, int, int, p32arg);
 #else
@@ -183,14 +182,31 @@ void fn_8012F5CC(Cam*, int);
 void fn_8012FCC0();
 void fn_8012FCB0();
 Bat* fn_801CE7F4();
-void fn_80081050(u8*, void*);
-void fn_800846BC(u8*);
+void fn_80081050(void*, void*);
+void fn_800846BC(void*);
 void* fn_80010BB0(int);
 void fn_80010C38(void*, void*);
 void fn_80010C20(void*);
 void* fn_80068DE4();
 void fn_8017EA78(int, int, int, int, int, void*);
 void fn_8017F194(int, int, int, void*);
+
+void fn_80126D9C(Actor*, int);
+void fn_800FAFF0(Actor*, int);
+
+void fn_800D5AF0(Sel* s) {
+    Actor* a = SelActor(s);
+    if (a) {
+        fn_80126D9C(a, s->x6);
+    }
+}
+
+void fn_800D5B20(Sel* s) {
+    Actor* a = SelActor(s);
+    if (a) {
+        fn_800FAFF0(a, 0);
+    }
+}
 
 #pragma push
 #pragma inline_max_size(1000)
@@ -329,18 +345,18 @@ const char* fn_800D621C(Bat* b) {
         }
     }
     if (fn_801CFED8(b, 0x7E)) {
-        return lbl_8036651C;
+        return "EID_POISON_H";
     }
     switch (b->h2) {
     case 0x6E:
     case 0x6F:
         if (fn_801CFCE0(b)) {
-            return lbl_8036651C + 0xD;
+            return "EID_GUARD";
         }
         break;
     case 0x70:
         if (a && (((u8*)fn_800F43F0(a)[4])[0x10] & 2)) {
-            return lbl_8036651C + 0xD;
+            return "EID_GUARD";
         }
         break;
     }
@@ -361,12 +377,12 @@ const char* fn_800D621C(Bat* b) {
             }
             switch (b->h2) {
             case 0x6F:
-                return lbl_8036651C + 0x17;
+                return "EID_CRIT1";
             case 0x6E:
                 if (fn_801D049C(b) > 1) {
-                    return lbl_8036651C + 0x21;
+                    return "EID_STICK";
                 }
-                return lbl_8036651C + 0x2B;
+                return "EID_ATTK1";
             }
             break;
         case 0:
@@ -408,6 +424,8 @@ void fn_800D64E4(Bat* b) {
     }
 }
 
+#define STANCE "\x8D\x5C\x82\xA6" /* Shift-JIS "stance": name of a unit animation */
+
 void fn_800D6624(Bat* b) {
     Actor* a0;
     Actor* a1;
@@ -418,13 +436,13 @@ void fn_800D6624(Bat* b) {
     a1 = SelActor(fn_801D0784(b, 1));
     a2 = SelActor(fn_801D0784(b, 2));
     if (a0) {
-        fn_800F6604(a0, lbl_8036651C + 0x35);
+        fn_800F6604(a0, STANCE);
     }
     if (a1) {
-        fn_800F6604(a1, lbl_8036651C + 0x35);
+        fn_800F6604(a1, STANCE);
     }
     if (a2) {
-        fn_800F6604(a2, lbl_8036651C + 0x35);
+        fn_800F6604(a2, STANCE);
     }
 }
 
@@ -509,6 +527,27 @@ void fn_800D6950(CamProc* p) {
     lbl_804CB742 = -8;
 }
 
+/* Process scripts: a command word (opcode in bits 0-11, length in words in bits 12-15) and its operand. Used here:
+ *   0x2003 name of the process   0x2004 callback at its end    0x200F call
+ *   0x100A wait one frame        0x201A call every frame       0x100B stay
+ *   0      end */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_80383FB8[];
+extern u8 lbl_80383FD8[];
+#else
+#pragma push
+#pragma pool_strings off /* the names of the processes are not in the string pool */
+/* Moves the map camera to the units of a battle on the map; its end callback puts it back (CamProc) */
+void* lbl_80383FB8[8] = {
+    (void*)0x2003, (void*)"E_OnBtCamera",
+    (void*)0x2004, (void*)fn_800D68C0,
+    (void*)0x200F, (void*)fn_800D6950,
+    (void*)0x100B,
+    0
+};
+#pragma pop
+#endif
+
 void fn_800D6A44(void* parent) {
     if (!(lbl_804CB838 & 2)) {
         fn_80081050(lbl_80383FB8, parent);
@@ -551,6 +590,21 @@ void fn_800D6B4C(SaveProc* p) {
     }
 }
 
+#if !TARGET_PC
+#pragma push
+#pragma pool_strings off
+/* Gives the units of a battle on the map (SaveProc) their own light set, 2, so that fn_800D6C44 can darken the rest
+ * (guessed); its end callback undoes it */
+void* lbl_80383FD8[8] = {
+    (void*)0x2003, (void*)"E_OnBtLight",
+    (void*)0x2004, (void*)fn_800D6B4C,
+    (void*)0x200F, (void*)fn_800D6A70,
+    (void*)0x100B,
+    0
+};
+#pragma pop
+#endif
+
 void fn_800D6C28(void* parent) { fn_80081050(lbl_80383FD8, parent); }
 
 void fn_800D6C38() { fn_800846BC(lbl_80383FD8); }
@@ -570,6 +624,22 @@ void fn_800D6D10(RingProc* p);
 #pragma use_lmw_stmw on
 
 void fn_800D6E78(RingProc* p) { p->t = 0; }
+
+void fn_800D6E84(RingProc* p);
+
+#if !TARGET_PC
+#pragma push
+#pragma pool_strings off
+/* Tints the squares around a unit whose skill or support takes effect (RingProc); created in fn_800D6EE4.cpp */
+void* lbl_80383FF8[8] = {
+    (void*)0x2003, (void*)"E_FlashPL",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800D6E78,
+    (void*)0x201A, (void*)fn_800D6E84,
+    0
+};
+#pragma pop
+#endif
 
 void fn_800D6E84(RingProc* p) {
     p->t++;

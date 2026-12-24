@@ -2,10 +2,8 @@
 #include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
-extern u8 lbl_804CB820;
 extern u8 lbl_804CB838;
 extern u8 lbl_803CAB38[];
-extern MapCam* lbl_804CB81C;
 struct Fl { u8 pad[0x93c]; f32 x; f32 y; u8 pad2[8]; f32 z; };
 struct Evs {
     u8 pad[0x3c];

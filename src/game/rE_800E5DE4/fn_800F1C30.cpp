@@ -1,10 +1,10 @@
 /* fn_800F1C30: exact (round m34). 800F1E9C is in its own file. */
 #include "game/rE_800E5DE4/types.h"
+#include "game/rE_800E5DE4/u_800F002C.h"
 #pragma auto_inline off
 typedef struct Mm { u8 pad[0xC]; f32 x; f32 y; f32 z; u8 rest[0x94]; } Mm;
 typedef struct Obj { u8 pad[0x30]; f32 x; f32 y; f32 z; f32 s; u8 pad40[0x10]; void* v50; u8 pad54; u8 c[4]; } Obj;
 extern "C" {
-extern u8 lbl_803674B4[];
 extern u16 fn_80008D48(void*, const u16*);
 extern u32 fn_80008CF0(void*, u16);
 extern int fn_80008C98(void*, int);
@@ -43,7 +43,7 @@ int fn_800F1C30(u8* m0, void* a, void* q) {
     if (k == 0xFFFF) return 0;
     v = fn_80008CF0(m, k);
     if (v == 0) v = 8;
-    j = fn_80007630(m, (char*)lbl_803674B4 + 0x59E);
+    j = fn_80007630(m, "pl");
     if (j < 0) return 0;
     Vec p = fn_800076E8(m, j);
     f32 s = fn_8000793C(m, j);

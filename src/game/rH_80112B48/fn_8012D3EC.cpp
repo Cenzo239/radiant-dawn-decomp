@@ -1,6 +1,6 @@
 /* Unit list rebuild: reset the side lists, init all units, then sort units back into their side lists. */
 /* Unit table loops: apply something to every unit of a side, 8012CC80..8012E3A4. */
-#include "game/rH_80112B48/unit.h"
+#include "game/rH_80112B48/u_8012CB70.h"
 #pragma auto_inline off
 
 extern "C" {
@@ -50,20 +50,7 @@ extern void fn_80083B78(void*);
 extern void* fn_80081194(void*, void*);
 extern u64 fn_8017DA30(u64);
 extern u32 lbl_804CB5F4;
-extern u32 lbl_804CA710;
-extern void* memset(void*, int, u32);
 extern void* lbl_804CA4D8;
-extern char lbl_80369258[];
-extern u8 lbl_80385E20[];
-extern u8 lbl_80385E44[];
-
-struct Team {
-    Unit* head;
-    Unit* tail;
-    int n;
-};
-
-extern Team* lbl_804CB814;
 
 void fn_8012D3EC(void* r0) {
     /*P*/

@@ -1,10 +1,7 @@
 /* Clear the enemy sides and rebuild their lists, 8012CC80. */
-#include "game/rH_80112B48/unit.h"
+#include "game/rH_80112B48/u_8012CB70.h"
 #pragma auto_inline off
 extern "C" {
-struct Team { Unit* head; Unit* tail; int n; };
-extern Team* lbl_804CB814;
-extern u32 lbl_804CA710;
 extern void fn_8010E41C(u8*, int);
 extern void fn_8010DF10(void*, int);
 extern void fn_8010DF24(void*);
@@ -15,12 +12,6 @@ extern void fn_8011FDD8(Unit*, int);
 extern void fn_80126EB0(Unit*, int, int);
 extern u8* fn_8024BCA0(void);
 extern int fn_80121A28(Unit*, void*);
-extern void* memset(void*, int, u32);
-static inline void SideSet(u8* tbl, const u8* a) {
-    for (; *a != 0xff; a++) {
-        tbl[*a] = 1;
-    }
-}
 void fn_8012CC80(void) {
     int off;
     Unit* p;
@@ -54,7 +45,7 @@ void fn_8012CC80(void) {
     {
     u8 a[] = {5, 7, 8, 9, 10, 0xff};
     u8 tbl[0xb];
-        memset(tbl, (u8)lbl_804CA710, 0xb);
+        SideClear(tbl);
         SideSet(tbl, a);
         for (j = 1; j <= 0xfe; j++) {
             w = UnitGet(j);

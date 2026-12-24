@@ -3,9 +3,10 @@
    in the constant pool ahead of that function's constants (lbl_804CDA0C). */
 #include "game/rE_800E5DE4/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80367458) */
 typedef struct G { u8 pad[0x30]; f32 x; f32 y; Handle* h; void* font; u8 alpha; u8 t; u8 dur; u8 amp; u8 side; u8 t2; u8 dur2; u8 b47; } G;
 extern "C" {
-extern u8 lbl_80367458[];
 extern u8 lbl_803C8E80[];
 extern void* fn_801CE670(Handle*);
 extern int fn_801CE620(Handle*);
@@ -46,6 +47,11 @@ static f32 ShakeEnd(f32 dur) {
     return 20.0f * dur / 10.0f;
 }
 #pragma pop
+
+/* Only the per-function check needs this helper: it puts the string of the functions before into the pool. */
+void pool_800EF25C(const char** s) {
+    s[0] = "window/onbtlwin.cms";
+}
 
 /* Name plate: the plate of level n and the name centred on it. */
 void fn_800EE798(G* p, int alpha, int n, void* name, f32 x, f32 y) {
@@ -95,13 +101,13 @@ void fn_800EF25C(G* p) {
             lv = 4;
             switch (*(u32*)(lbl_803C8E80 + 0x15EC) & 0x180000) {
             case 0x80000:
-                name = fn_800D0864((char*)lbl_80367458 + 0x14);
+                name = fn_800D0864("MT_\x94\xE0"); /* message id: door */
                 break;
             case 0x100000:
-                name = fn_800D0864((char*)lbl_80367458 + 0x1A);
+                name = fn_800D0864("MT_\x95\xC7"); /* wall */
                 break;
             case 0x180000:
-                name = fn_800D0864((char*)lbl_80367458 + 0x20);
+                name = fn_800D0864("MT_\x93y\x94X"); /* sandbags */
                 break;
             }
         }

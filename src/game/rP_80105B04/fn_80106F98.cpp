@@ -1,4 +1,7 @@
 #include "game/rP_80105B04/rp.h"
+/* The names of the two tables are one read-only object (lbl_80367F28). */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 /* Biorhythm. "BioParam" holds the band limits, "BioData" one row per
    curve {amp, scale, freq, base}. Unit +0x378 curve id, +0x37A phase, +0x37C time. */
@@ -28,7 +31,6 @@ static inline f32 BioSign2(f32 m) {
     return s;
 }
 extern "C" {
-extern char lbl_80367F28[];
 void* fn_80077064(const char* name);
 double fn_80295940(double x);
 double fn_80295A94(double x);
@@ -36,7 +38,7 @@ int fn_80089C1C();
 f32 fn_80127868(BioUnit* u);
 
 void fn_80106F98(f32* out, f32 k) {
-    BioParam* p = (BioParam*)fn_80077064(lbl_80367F28);
+    BioParam* p = (BioParam*)fn_80077064("BioParam");
     out[0] = p[0].v * k;
     out[1] = p[1].v * k;
     out[2] = p[2].v * k;
@@ -48,7 +50,7 @@ void fn_8010701C(BioUnit* u, f32* a, f32* b, f32* c, f32* d) {
     s8 curve = u->curve;
     BioRow* r;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     *a = r[(u8)curve].a;
     *b = r[(u8)curve].b;
     *c = r[(u8)curve].c;
@@ -62,7 +64,7 @@ f32 fn_801070A4(BioUnit* u) {
     f32 d, b, c, a, s, p, q;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -80,7 +82,7 @@ f32 fn_801071C4(BioUnit* u, int t) {
     f32 a, b, d, c, p, q;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -98,7 +100,7 @@ f32 fn_801072E4(BioUnit* u) {
     f32 a, b, c, p, s;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -118,7 +120,7 @@ f32 fn_80107444(BioUnit* u) {
     f32 a, b, c, p, s;
     int ph;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     c = r[(u8)curve].c;
@@ -153,7 +155,7 @@ f32 fn_801075A4(BioUnit* u, s8 id) {
     BioRow* r;
     f32 a, b, v;
     if (curve < 0) curve = u->person->e4;
-    r = (BioRow*)fn_80077064(lbl_80367F28 + 9);
+    r = (BioRow*)fn_80077064("BioData");
     a = r[(u8)curve].a;
     b = r[(u8)curve].b;
     switch (id) {

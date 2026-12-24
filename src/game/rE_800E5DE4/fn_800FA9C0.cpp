@@ -1,9 +1,9 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/u_800F201C.h"
 #pragma auto_inline off
 typedef f32 Mtx34[3][4];
 typedef f32 Mtx44[4][4];
 extern "C" {
-extern void* lbl_804CB730;
 extern u8* lbl_804CB810;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803EC898[];

@@ -1,1 +1,19 @@
-{"...bss.0": "lbl_804133B8"}
+{
+  "...bss.0": "lbl_804133B8",
+  "__vt__7GameCam": "lbl_80385ED8",
+  "__vt__8TodayCam": "lbl_80385EB8",
+  "__vt__8EventCam": "lbl_80385E98",
+  "setOffset__6MapCamFP3Vec": "fn_8012F610",
+  "clearOffset__6MapCamFv": "fn_8012F62C",
+  "follow__6MapCamFv": "fn_8012F640",
+  "name__7GameCamFv": "fn_80131AE0",
+  "control__7GameCamFv": "fn_80131828",
+  "distance__7GameCamFi": "fn_801317EC",
+  "name__8TodayCamFv": "fn_801317E0",
+  "control__8TodayCamFv": "fn_80131628",
+  "distance__8TodayCamFi": "fn_801315EC",
+  "name__8EventCamFv": "fn_801315E0",
+  "control__8EventCamFv": "fn_801315DC",
+  "follow__8EventCamFv": "fn_801315C0",
+  "distance__8EventCamFi": "fn_801315B8"
+}

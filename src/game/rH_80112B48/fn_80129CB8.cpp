@@ -1,6 +1,8 @@
 /* Equip checks, 80129CB8..8012B104. Item flags at +0x38 are a u64. */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the original file's string pool is in .rodata (lbl_80369210) */
 
 extern "C" {
 
@@ -18,7 +20,6 @@ extern u8* fn_801116B8(Inv*);
 extern s16 fn_8012C0A8(Unit*, int, int);
 extern void* fn_8010B200(const char*);
 extern Inv* fn_80129B20(Unit*, int);
-extern char lbl_80369210[];
 extern void* lbl_804CA4D8;
 extern void* lbl_804CA4E8;
 extern void* lbl_804CA4EC;
@@ -189,6 +190,21 @@ Inv* fn_80129F40(Unit* u, int idx) {
         return 0;                                                       \
     }
 
+#if !TARGET_PC
+/* Pool end: the names of the two keys follow fn_8012ADC8's string, but no function of the DOL uses them: later functions
+   that the link dropped must have made them. This dead helper (force_active off, dead-stripped; declared, so the TU
+   generator keeps it) makes all three in order. */
+void fe10_pool_order_8012ADC8(const char** s);
+#pragma push
+#pragma force_active off
+void fe10_pool_order_8012ADC8(const char** s) {
+    s[0] = "JID_BKNIGHT";
+    s[1] = "IID_TREASUREKEY";
+    s[2] = "IID_DOORKEY";
+}
+#pragma pop
+#endif
+
 int fn_8012ADC8(Unit* u, Item* it) {
     if (it->flags & 0x1FFFE00000ULL) {
         NEED(0x800000, lbl_804CA4D8)
@@ -212,7 +228,7 @@ int fn_8012ADC8(Unit* u, Item* it) {
         NEED(0x200000, lbl_804CA4FC)
         if (it->flags & 0x400000) {
             Job* j = u->job;
-            if (j != fn_8010B200(lbl_80369210)) {
+            if (j != fn_8010B200("JID_BKNIGHT")) {
                 return 0;
             }
         }

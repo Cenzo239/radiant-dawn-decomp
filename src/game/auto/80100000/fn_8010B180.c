@@ -1,21 +1,13 @@
 #include "game/auto/m2c_prelude.h"
-extern s32 lbl_804CB7DC;
-#if TARGET_PC
-FE10_PROTO extern u8 *lbl_804CB7E0;
-#else
-extern s32 lbl_804CB7E0;
-#endif
+#include "game/rP_80105B04/u_80109B18.h"
 
-s32
-#if TARGET_PC
-*
-#endif
-fn_8010B180(s32 arg0) {
-    if (arg0 < 0) {
+/* A group by number. */
+GroupData* fn_8010B180(s32 no) {
+    if (no < 0) {
         return 0;
     }
-    if (arg0 >= (s32) lbl_804CB7DC) {
+    if (no >= lbl_804CB7DC) {
         return 0;
     }
-    return lbl_804CB7E0 + (arg0 * 0xC);
+    return &lbl_804CB7E0[no];
 }
