@@ -191,9 +191,6 @@ extern "C" {
 void fn_80111B64(Item*, Item*);
 }
 extern "C" {
-struct Slot;
-}
-extern "C" {
 void fn_80111C24(Item*, int);
 }
 extern "C" {

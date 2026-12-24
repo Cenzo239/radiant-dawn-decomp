@@ -449,7 +449,7 @@ extern "C" {
 void fn_80010C38(GLightSet* src, GLightSet* dst);
 }
 extern "C" {
-extern Vec lbl_80360BC8;
+/* GLight_ResetPos: pool-order helper, not needed in the TU */
 }
 extern "C" {
 /* GLight_Clear: pool-order helper, not needed in the TU */
@@ -478,8 +478,9 @@ extern "C" {
 extern void fn_80312DB4(Mtx m, const Vec* src, Vec* dst);
 }
 extern "C" {
- 
-
+/* MTXReflectY: pool-order helper, not needed in the TU */
+}
+extern "C" {
  
 void fn_800110F4(GLightSet* s, Mtx m);
 }
@@ -534,6 +535,16 @@ extern "C" {
 
  
 void fn_80011280(GLightSet* s);
+}
+extern "C" {
+/* GLight_ResetDir: pool-order helper, not needed in the TU */
+}
+extern "C" {
+/* GLightSet_InitFlat: pool-order helper, not needed in the TU */
+}
+extern "C" {
+ 
+void fn_80011680(void);
 }
 extern "C" {
 extern s8 lbl_804CA048;

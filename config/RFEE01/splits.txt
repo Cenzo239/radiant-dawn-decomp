@@ -93,7 +93,7 @@ tu/game/rA_800068A0/tu_8000F484.c:
 
 tu/game/rA_800068A0/tu_8000F48C.cpp:
 	.text       start:0x8000F48C end:0x80011D50
-	.rodata     start:0x80360BB0 end:0x80360BC8
+	.rodata     start:0x80360BB0 end:0x80360BEC
 	.sdata2     start:0x804CCAC8 end:0x804CCB20
 
 tu/game/rA_800068A0/tu_80011D50.cpp:
@@ -158,7 +158,7 @@ tu/game/rA_800068A0/tu_800180F0.c:
 
 tu/game/rA_800068A0/tu_80018208.cpp:
 	.text       start:0x80018208 end:0x8001C8EC
-	.rodata     start:0x80360E48 end:0x80360E68
+	.rodata     start:0x80360E30 end:0x80360EEC
 	.sdata2     start:0x804CCB90 end:0x804CCBE8
 
 tu/game/rA_800068A0/tu_8001C8EC.c:
@@ -199,101 +199,11 @@ tu/game/rA_800068A0/tu_8001D424.c:
 	.text       start:0x8001D424 end:0x8001D44C
 
 tu/game/rA_800068A0/tu_8001D44C.cpp:
-	.text       start:0x8001D44C end:0x80021754
+	.text       start:0x8001D44C end:0x80022698
 	.rodata     start:0x80360FC0 end:0x80361008
 	.data       start:0x803788C0 end:0x80378918
-	.sdata2     start:0x804CCBF8 end:0x804CCC5C
-
-tu/game/rA_800068A0/tu_80021754.c:
-	.text       start:0x80021754 end:0x8002177C
-
-tu/game/rA_800068A0/tu_8002177C.c:
-	.text       start:0x8002177C end:0x80021784
-
-tu/game/rA_800068A0/tu_80021784.c:
-	.text       start:0x80021784 end:0x800217C0
-
-tu/game/rA_800068A0/tu_800217C0.c:
-	.text       start:0x800217C0 end:0x800217CC
-
-tu/game/rA_800068A0/tu_800217CC.c:
-	.text       start:0x800217CC end:0x80021808
-
-tu/game/rA_800068A0/tu_80021808.c:
-	.text       start:0x80021808 end:0x80021860
-
-tu/game/rA_800068A0/tu_80021860.c:
-	.text       start:0x80021860 end:0x800218A8
-
-tu/game/rA_800068A0/tu_800218A8.c:
-	.text       start:0x800218A8 end:0x80021958
-
-tu/game/rA_800068A0/tu_80021958.c:
-	.text       start:0x80021958 end:0x80021A08
-
-tu/game/rA_800068A0/tu_80021A08.c:
-	.text       start:0x80021A08 end:0x80021B2C
-
-tu/game/rA_800068A0/tu_80021B2C.c:
-	.text       start:0x80021B2C end:0x80021B68
-
-tu/game/rA_800068A0/tu_80021B68.c:
-	.text       start:0x80021B68 end:0x80021BA4
-
-tu/game/rA_800068A0/tu_80021BA4.c:
-	.text       start:0x80021BA4 end:0x80021BF4
-
-tu/game/rA_800068A0/tu_80021BF4.c:
-	.text       start:0x80021BF4 end:0x80021C34
-
-tu/game/rA_800068A0/tu_80021C34.c:
-	.text       start:0x80021C34 end:0x80021C74
-
-tu/game/rA_800068A0/tu_80021C74.c:
-	.text       start:0x80021C74 end:0x80021CB4
-
-tu/game/rA_800068A0/tu_80021CB4.c:
-	.text       start:0x80021CB4 end:0x80021D18
-
-tu/game/rA_800068A0/tu_80021D18.c:
-	.text       start:0x80021D18 end:0x80021D9C
-
-tu/game/rA_800068A0/tu_80021D9C.c:
-	.text       start:0x80021D9C end:0x80021E20
-
-tu/game/rA_800068A0/tu_80021E20.c:
-	.text       start:0x80021E20 end:0x80021E8C
-
-tu/game/rA_800068A0/tu_80021E8C.c:
-	.text       start:0x80021E8C end:0x80021EF8
-
-tu/game/rA_800068A0/tu_80021EF8.cpp:
-	.text       start:0x80021EF8 end:0x80021F7C
 	.bss        start:0x803B7878 end:0x803BFBD8
-
-tu/game/rA_800068A0/tu_80021F7C.c:
-	.text       start:0x80021F7C end:0x80021FE8
-
-tu/game/rA_800068A0/tu_80021FE8.c:
-	.text       start:0x80021FE8 end:0x80021FEC
-
-tu/game/rA_800068A0/tu_80021FEC.c:
-	.text       start:0x80021FEC end:0x80021FF0
-
-tu/game/rA_800068A0/tu_80021FF0.c:
-	.text       start:0x80021FF0 end:0x80022050
-
-tu/game/rA_800068A0/tu_80022050.c:
-	.text       start:0x80022050 end:0x800220B0
-
-tu/game/rA_800068A0/tu_80022158.c:
-	.text       start:0x80022158 end:0x800221BC
-
-tu/game/rA_800068A0/tu_800221BC.c:
-	.text       start:0x800221BC end:0x80022254
-
-tu/game/rA_800068A0/tu_80022254.c:
-	.text       start:0x80022254 end:0x8002230C
+	.sdata2     start:0x804CCBF8 end:0x804CCC68
 
 tu/game/rA_800068A0/tu_80022698.c:
 	.text       start:0x80022698 end:0x800226A0
@@ -319,9 +229,12 @@ tu/game/rA_800068A0/tu_8002277C.c:
 tu/game/rA_800068A0/tu_800227BC.c:
 	.text       start:0x800227BC end:0x800227D4
 
-tu/game/rA_800068A0/tu_800227D4.c:
+tu/game/rA_800068A0/tu_800227D4.cpp:
 	.text       start:0x800227D4 end:0x80023170
-	.sdata2     start:0x804CCC78 end:0x804CCC7C
+	.rodata     start:0x80361008 end:0x80361098
+	.data       start:0x80378918 end:0x80378968
+	.bss        start:0x803BFBE0 end:0x803C7D28
+	.sdata2     start:0x804CCC68 end:0x804CCC90
 
 tu/game/rA_800068A0/tu_80023170.cpp:
 	.text       start:0x80023170 end:0x800231C0
@@ -340,6 +253,7 @@ tu/game/rA_800068A0/tu_800232FC.cpp:
 
 tu/game/rA_800068A0/tu_80023360.cpp:
 	.text       start:0x80023360 end:0x80025388
+	.rodata     start:0x80361118 end:0x80361260
 	.sdata2     start:0x804CCC98 end:0x804CCCB0
 
 tu/game/rA_800068A0/tu_80025388.cpp:
@@ -466,66 +380,12 @@ tu/game/rA_800068A0/tu_80026778.cpp:
 	.text       start:0x80026778 end:0x80026898
 	.ctors      start:0x803609A8 end:0x803609AC
 
-tu/game/rT_80026898/tu_80026898.c:
-	.text       start:0x80026898 end:0x80026950
-
-tu/game/rT_80026898/tu_80026950.cpp:
-	.text       start:0x80026950 end:0x8002697C
-
-tu/game/rT_80026898/tu_8002697C.c:
-	.text       start:0x8002697C end:0x800269E4
-
-tu/game/rT_80026898/tu_800269E4.cpp:
-	.text       start:0x800269E4 end:0x80026C44
-
-tu/game/rT_80026898/tu_80026E64.c:
-	.text       start:0x80026E64 end:0x80026EE8
-
-tu/game/rT_80026898/tu_80026EE8.cpp:
-	.text       start:0x80026EE8 end:0x80027088
-
-tu/game/rT_80026898/tu_8002742C.cpp:
-	.text       start:0x8002742C end:0x800275C4
-
-tu/game/rT_80026898/tu_800275C4.cpp:
-	.text       start:0x800275C4 end:0x80027AE0
-
-tu/game/rT_80026898/tu_80027AE0.cpp:
-	.text       start:0x80027AE0 end:0x80027D9C
-	.data       start:0x803793E8 end:0x80379438
-
-tu/game/rT_80026898/tu_80027D9C.cpp:
-	.text       start:0x80027D9C end:0x800282A0
-
-tu/game/rT_80026898/tu_800282A0.cpp:
-	.text       start:0x800282A0 end:0x800285CC
-
-tu/game/rT_80026898/tu_800285CC.cpp:
-	.text       start:0x800285CC end:0x8002ABE0
-	.sdata2     start:0x804CCCC8 end:0x804CCCD8
-
-tu/game/rT_80026898/tu_8002ABE0.cpp:
-	.text       start:0x8002ABE0 end:0x8002D218
-	.sdata2     start:0x804CCCD8 end:0x804CCCE8
-
-tu/game/rT_80026898/tu_8002D218.cpp:
-	.text       start:0x8002D218 end:0x8002D348
-
-tu/game/rT_80026898/tu_8002D348.cpp:
-	.text       start:0x8002D348 end:0x8002D430
-
-tu/game/rT_80026898/tu_8002D430.cpp:
-	.text       start:0x8002D430 end:0x8002D8D8
-
-tu/game/rT_80026898/tu_8002D8D8.cpp:
-	.text       start:0x8002D8D8 end:0x8002DBA0
-
-tu/game/rT_80026898/tu_8002DD1C.cpp:
-	.text       start:0x8002DD1C end:0x8002DDD4
-
-tu/game/rT_80026898/tu_8002DDD4.cpp:
-	.text       start:0x8002DDD4 end:0x8002E1C4
+tu/game/rT_80026898/tu_80026898.cpp:
+	.text       start:0x80026898 end:0x8002E1C4
 	.ctors      start:0x803609AC end:0x803609B0
+	.rodata     start:0x80361308 end:0x80361338
+	.data       start:0x803793E8 end:0x80379438
+	.sdata2     start:0x804CCCC8 end:0x804CCCE8
 
 tu/game/rB_8002E1C4/tu_8002E1C4.c:
 	.text       start:0x8002E1C4 end:0x8002E1D8
@@ -887,6 +747,30 @@ tu/game/rB_8002E1C4/tu_8003CA18.c:
 tu/game/rB_8002E1C4/tu_8003CA1C.c:
 	.text       start:0x8003CA1C end:0x8003CA20
 
+tu/game/rB_8002E1C4/tu_8003CA20.c:
+	.text       start:0x8003CA20 end:0x8003CA88
+
+tu/game/rB_8002E1C4/tu_8003CA88.c:
+	.text       start:0x8003CA88 end:0x8003CAF0
+
+tu/game/rB_8002E1C4/tu_8003CAF0.c:
+	.text       start:0x8003CAF0 end:0x8003CB54
+
+tu/game/rB_8002E1C4/tu_8003CB54.c:
+	.text       start:0x8003CB54 end:0x8003CBB8
+
+tu/game/rB_8002E1C4/tu_8003CBB8.c:
+	.text       start:0x8003CBB8 end:0x8003CC1C
+
+tu/game/rB_8002E1C4/tu_8003CC1C.c:
+	.text       start:0x8003CC1C end:0x8003CC80
+
+tu/game/rB_8002E1C4/tu_8003CC80.c:
+	.text       start:0x8003CC80 end:0x8003CCE4
+
+tu/game/rB_8002E1C4/tu_8003CCE4.c:
+	.text       start:0x8003CCE4 end:0x8003CD54
+
 tu/game/rB_8002E1C4/tu_8003CD54.cpp:
 	.text       start:0x8003CD54 end:0x80042AC4
 	.ctors      start:0x803609B0 end:0x803609B4
@@ -917,7 +801,7 @@ tu/game/rB_8002E1C4/tu_80042C84.cpp:
 
 tu/game/rB_8002E1C4/tu_80042D38.cpp:
 	.text       start:0x80042D38 end:0x80044B28
-	.data       start:0x80379FA8 end:0x8037A1B0
+	.data       start:0x80379F58 end:0x8037A1B0
 	.sdata2     start:0x804CCDE8 end:0x804CCE30
 
 tu/game/rB_8002E1C4/tu_80044B28.cpp:
@@ -1001,8 +885,10 @@ tu/game/rB_8002E1C4/tu_8004559C.cpp:
 
 tu/game/rB_8002E1C4/tu_8004564C.cpp:
 	.text       start:0x8004564C end:0x8004A3EC
-	.data       start:0x8037ACA0 end:0x8037AE48
-	.sdata2     start:0x804CCE78 end:0x804CCE88
+	.rodata     start:0x80361900 end:0x80361920
+	.data       start:0x8037AB10 end:0x8037AE18
+	.bss        start:0x803CA870 end:0x803CA9A0
+	.sdata2     start:0x804CCE58 end:0x804CCEA0
 
 tu/game/rB_8002E1C4/tu_8004A3EC.c:
 	.text       start:0x8004A3EC end:0x8004A424
@@ -1062,6 +948,9 @@ tu/game/rB_8002E1C4/tu_8004AB40.cpp:
 tu/game/rB_8002E1C4/tu_8004AB54.c:
 	.text       start:0x8004AB54 end:0x8004AB98
 
+tu/game/rB_8002E1C4/tu_8004AB98.cpp:
+	.text       start:0x8004AB98 end:0x8004AC78
+
 tu/game/rB_8002E1C4/tu_8004AC78.c:
 	.text       start:0x8004AC78 end:0x8004AC84
 
@@ -1070,6 +959,12 @@ tu/game/rB_8002E1C4/tu_8004AC84.c:
 
 tu/game/rB_8002E1C4/tu_8004ACD8.c:
 	.text       start:0x8004ACD8 end:0x8004AD18
+
+tu/game/rB_8002E1C4/tu_8004AD18.cpp:
+	.text       start:0x8004AD18 end:0x8004AED0
+
+tu/game/rB_8002E1C4/tu_8004AED0.cpp:
+	.text       start:0x8004AED0 end:0x8004AEF0
 
 tu/game/rB_8002E1C4/tu_8004AEF0.c:
 	.text       start:0x8004AEF0 end:0x8004AF00
@@ -1116,7 +1011,7 @@ tu/game/rB_8002E1C4/tu_8004B450.c:
 tu/game/rB_8002E1C4/tu_8004B45C.c:
 	.text       start:0x8004B45C end:0x8004B464
 
-tu/game/rB_8002E1C4/tu_8004B464.c:
+tu/game/rB_8002E1C4/tu_8004B464.cpp:
 	.text       start:0x8004B464 end:0x8004B568
 
 tu/game/rB_8002E1C4/tu_8004B568.c:
@@ -1461,7 +1356,7 @@ tu/game/rC2_8005259C/tu_80053DBC.cpp:
 
 tu/game/rC2_8005259C/tu_80053E7C.cpp:
 	.text       start:0x80053E7C end:0x8005628C
-	.rodata     start:0x80361C90 end:0x80361CB0
+	.rodata     start:0x80361C90 end:0x80361D20
 	.sdata2     start:0x804CCEC8 end:0x804CCED0
 
 tu/game/rC2_8005259C/tu_8005628C.cpp:
@@ -1602,8 +1497,7 @@ tu/game/rC2_8005259C/tu_80063C30.cpp:
 tu/game/rC2_8005259C/tu_80063DFC.cpp:
 	.text       start:0x80063DFC end:0x80065D0C
 	.rodata     start:0x80362168 end:0x80362198
-	.data       start:0x8037F8F8 end:0x8037F930
-	.sdata2     start:0x804CCF50 end:0x804CCF80
+	.sdata2     start:0x804CCF50 end:0x804CCF90
 
 tu/game/rC2_8005259C/tu_80065D0C.c:
 	.text       start:0x80065D0C end:0x80065D64
@@ -1723,20 +1617,11 @@ tu/game/rO_80065D64/tu_80068E84.cpp:
 	.text       start:0x80068E84 end:0x80068EC4
 
 tu/game/rO_80065D64/tu_80068EC4.cpp:
-	.text       start:0x80068EC4 end:0x8006C17C
-	.sdata2     start:0x804CCFB0 end:0x804CD008
-
-tu/game/rO_80065D64/tu_8006C17C.cpp:
-	.text       start:0x8006C17C end:0x8006C18C
-
-tu/game/rO_80065D64/tu_8006C18C.cpp:
-	.text       start:0x8006C18C end:0x8006C19C
-
-tu/game/rO_80065D64/tu_8006C19C.cpp:
-	.text       start:0x8006C19C end:0x8006C2D0
+	.text       start:0x80068EC4 end:0x8006C2D0
 	.ctors      start:0x803609C8 end:0x803609CC
 	.data       start:0x8037FA70 end:0x8037FF08
 	.bss        start:0x803CB7B8 end:0x803CB860
+	.sdata2     start:0x804CCFB0 end:0x804CD008
 
 tu/game/rO_80065D64/tu_8006C2D0.cpp:
 	.text       start:0x8006C2D0 end:0x8006C2E4
@@ -2101,29 +1986,10 @@ tu/game/rJ_800799AC/tu_8007A4FC.cpp:
 tu/game/rJ_800799AC/tu_8007A504.cpp:
 	.text       start:0x8007A504 end:0x8007A528
 
-tu/game/rJ_800799AC/tu_8007A6A8.cpp:
-	.text       start:0x8007A6A8 end:0x8007A71C
-
-tu/game/rJ_800799AC/tu_8007A71C.cpp:
-	.text       start:0x8007A71C end:0x8007A724
-
-tu/game/rJ_800799AC/tu_8007A724.cpp:
-	.text       start:0x8007A724 end:0x8007A72C
-
-tu/game/rJ_800799AC/tu_8007A72C.cpp:
-	.text       start:0x8007A72C end:0x8007A734
-
-tu/game/rJ_800799AC/tu_8007A734.cpp:
-	.text       start:0x8007A734 end:0x8007A83C
-
-tu/game/rJ_800799AC/tu_8007A83C.cpp:
-	.text       start:0x8007A83C end:0x8007A84C
-
-tu/game/rJ_800799AC/tu_8007A84C.cpp:
-	.text       start:0x8007A84C end:0x8007A85C
-
-tu/game/rJ_800799AC/tu_8007A85C.cpp:
-	.text       start:0x8007A85C end:0x8007A868
+tu/game/rJ_800799AC/tu_8007A528.cpp:
+	.text       start:0x8007A528 end:0x8007B594
+	.data       start:0x80380958 end:0x80380978
+	.bss        start:0x803D7918 end:0x803D9A58
 
 tu/game/rJ_800799AC/tu_8007B594.cpp:
 	.text       start:0x8007B594 end:0x8007B5A8
@@ -2593,6 +2459,7 @@ tu/game/rJ_800799AC/tu_8008BDDC.cpp:
 	.text       start:0x8008BDDC end:0x8008D6E8
 	.rodata     start:0x803631B0 end:0x803631E0
 	.data       start:0x803811D0 end:0x80381300
+	.sdata      start:0x804CA3D8 end:0x804CA440
 	.sdata2     start:0x804CD160 end:0x804CD1A8
 
 tu/game/rJ_800799AC/tu_8008D6E8.cpp:
@@ -2655,7 +2522,8 @@ tu/game/rD_8008E3B4/tu_80093254.cpp:
 
 tu/game/rD_8008E3B4/tu_80093328.cpp:
 	.text       start:0x80093328 end:0x8009C454
-	.sdata2     start:0x804CD1C8 end:0x804CD1FC
+	.data       start:0x803817B8 end:0x80381890
+	.sdata2     start:0x804CD1C8 end:0x804CD210
 
 tu/game/rD_8008E3B4/tu_8009C454.c:
 	.text       start:0x8009C454 end:0x8009C45C
@@ -2671,17 +2539,15 @@ tu/game/rD_8008E3B4/tu_8009C464.cpp:
 
 tu/game/rD_8008E3B4/tu_8009C76C.cpp:
 	.text       start:0x8009C76C end:0x8009CF5C
-	.sdata2     start:0x804CD230 end:0x804CD238
+	.rodata     start:0x803649B0 end:0x80364A70
+	.data       start:0x80381A18 end:0x80381A50
+	.sdata2     start:0x804CD220 end:0x804CD240
 
-tu/game/rD_8008E3B4/tu_8009CF5C.c:
-	.text       start:0x8009CF5C end:0x8009DBE4
-	.rodata     start:0x80364A70 end:0x80364B08
-
-tu/game/rD_8008E3B4/tu_8009DBE4.cpp:
-	.text       start:0x8009DBE4 end:0x8009DF28
-
-tu/game/rD_8008E3B4/tu_8009DF28.cpp:
-	.text       start:0x8009DF28 end:0x800A20F4
+tu/game/rD_8008E3B4/tu_8009CF5C.cpp:
+	.text       start:0x8009CF5C end:0x800A20F4
+	.data       start:0x80381A50 end:0x80381B58
+	.bss        start:0x803E5040 end:0x803E50B0
+	.sdata2     start:0x804CD240 end:0x804CD250
 
 tu/game/rD_8008E3B4/tu_800A20F4.cpp:
 	.text       start:0x800A20F4 end:0x800A2200
@@ -2690,7 +2556,7 @@ tu/game/rD_8008E3B4/tu_800A2200.cpp:
 	.text       start:0x800A2200 end:0x800A4420
 	.ctors      start:0x803609E4 end:0x803609E8
 	.data       start:0x80381C30 end:0x80381DB0
-	.sdata2     start:0x804CD278 end:0x804CD280
+	.sdata2     start:0x804CD258 end:0x804CD280
 
 tu/game/rG_800A3D88/tu_800A4420.cpp:
 	.text       start:0x800A4420 end:0x800A64AC

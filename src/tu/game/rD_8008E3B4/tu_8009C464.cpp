@@ -153,15 +153,6 @@ extern "C" {
 extern u8 lbl_803819D8[];
 }
 extern "C" {
-extern u8 lbl_80381A18[];
-}
-extern "C" {
-extern u8 lbl_80381A3C[];
-}
-extern "C" {
-extern char lbl_803649D4[];
-}
-extern "C" {
 void* fn_8009E554(void* cls, void* parent);
 }
 extern "C" {

@@ -13,10 +13,8 @@
 namespace tu_f0 {
 #pragma push
 #pragma use_lmw_stmw on
-extern "C" void fn_800561AC(void);
-extern "C" void fn_80056208(void);
-extern "C" void fn_80056278(void);
-extern "C" void fn_8005627C(void* parent);
+/* Visitor method of the class with vtable lbl_8037E0F8 (used by fn_800542D8). It is a link unit of its own:
+ * defined first, so that unit's source does not take the name string below. */
 typedef struct UnitCtx4 {
     u32 f0;
     Unit2* u;

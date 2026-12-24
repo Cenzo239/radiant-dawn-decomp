@@ -28,8 +28,23 @@ namespace tu_f0 {
  * lbl_80361260 are the file's string pools. */
 
 typedef unsigned long long u64;
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
 extern "C" {
-extern char lbl_80361118[];
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_800235B8: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
 }
 extern "C" {
 extern char lbl_80361260[];
@@ -170,7 +185,7 @@ static void fn_8002386C(void) {
     (fn_801856C8)();
     (fn_801930DC)();
     (fn_80280EE0)();
-    x = (fn_800D4228)(lbl_80361118 + 1);
+    x = (fn_800D4228)("RID_SALLY_BGMASK");
     if (x != 0) {
         (fn_800D3C90)(x, 4);
     }
@@ -247,18 +262,18 @@ extern "C" {
 #pragma push
 #pragma force_active off
 static void fn_80024090(void* p) {
-    X28* x = (X28*)(fn_800D4228)(lbl_80361118 + 1);
+    X28* x = (X28*)(fn_800D4228)("RID_SALLY_BGMASK");
     Y24* y;
     const char* s;
     Z64* z;
     if (x == 0 || x->s28 >= 0) {
-        (fn_800D3BCC)((fn_800D4188)(lbl_80361118 + 1, p), 4);
+        (fn_800D3BCC)((fn_800D4188)("RID_SALLY_BGMASK", p), 4);
     }
     (fn_8012FCB0)();
     y = (fn_801DFF2C)((fn_800D0864)(lbl_80378EA8));
     y->b24 = 1;
     (fn_800D5448)(y, p, 0);
-    s = lbl_80361118 + 0xDC;
+    s = "MESS_COMMON_HELP00";
     z = (Z64*)(fn_801E5640)(p, -0x1000, 0);
     if (z != 0) {
         z->s64 = s;
@@ -508,6 +523,11 @@ namespace tu_f0 {
 #define fn_800249E8 fn_800249E8__tu_inl
 #undef fn_80024E80
 #define fn_80024E80 fn_80024E80__tu_inl
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 struct Cfg { u8 pad[0x11]; u8 b11; };
 }
@@ -606,9 +626,6 @@ extern void fn_801E5448(void*, void*, int);
 }
 extern "C" {
 extern void fn_800893AC(void*);
-}
-extern "C" {
-/* mnuAdd: pool-order helper, not needed in the TU */
 }
 extern "C" {
 void fn_80023E2C(Mnu* p);
@@ -758,11 +775,11 @@ static void fn_800236AC(void* p) {
     }
     (fn_800453B4)(lbl_803CA870, 0);
     (fn_800D5448)(&lbl_804CB138, p, 0);
-    x = (X28*)(fn_800D4228)(lbl_80361118 + 1);
+    x = (X28*)(fn_800D4228)("RID_SALLY_BGMASK");
     if (x == 0 || x->s28 >= 0) {
-        (fn_800D3BCC)((fn_800D4188)(lbl_80361118 + 1, p), 4);
+        (fn_800D3BCC)((fn_800D4188)("RID_SALLY_BGMASK", p), 4);
     }
-    s = lbl_80361118 + 0x12;
+    s = "MESS_AUXILIARY_HELP00";
     z = (Z64*)(fn_801E5640)(p, -0x1000, 0);
     if (z != 0) {
         z->s64 = s;
@@ -1018,6 +1035,11 @@ namespace tu_f0 {
 #define LAZY(g, o, v) if (!g) { g = 1; o = v; }
 #undef fn_800236AC
 #define fn_800236AC fn_800236AC__tu_inl
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 void fn_8002573C(Fm* p) {
     if ((fn_80060728)(lbl_803CAB38)->b11 == 2) {
@@ -1270,6 +1292,11 @@ namespace tu_f0 {
 #define LAZY(g, o, v) if (!g) { g = 1; o = v; }
 #undef fn_800236AC
 #define fn_800236AC fn_800236AC__tu_inl
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 void fn_80025830(void* p) {
     switch ((fn_80060728)(lbl_803CAB38)->b11) {
@@ -1287,6 +1314,11 @@ void fn_80025830(void* p) {
 /* ---- fn_80025894 from src/game/rA_800068A0/fn_800235B8.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 void fn_80025894(void) {
     (fn_80252984)(3000.0f);
@@ -1387,6 +1419,11 @@ namespace tu_f0 {
 #define LAZY(g, o, v) if (!g) { g = 1; o = v; }
 #undef fn_800236AC
 #define fn_800236AC fn_800236AC__tu_inl
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+#pragma push
+#pragma force_active off
+#pragma pop
 extern "C" {
 void fn_80025990(void) {
     void* x;
