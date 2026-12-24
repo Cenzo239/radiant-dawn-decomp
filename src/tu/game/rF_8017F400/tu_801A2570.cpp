@@ -13,6 +13,23 @@
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036CA00) */
+extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings the TU's earlier functions use. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801A1A80: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 /* help window (lbl_8041EB20, 0x124 bytes used) */
 typedef struct HelpWin {
@@ -83,9 +100,6 @@ extern u8 lbl_80388A70[0x20];
 }
 extern "C" {
 extern u8 lbl_80388A90[0x10];
-}
-extern "C" {
-extern const char lbl_8036CA00[0xC0];
 }
 extern "C" {
 extern void fn_80006A2C(void* handle);

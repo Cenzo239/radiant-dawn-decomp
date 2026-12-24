@@ -711,9 +711,6 @@ extern "C" {
 bool fn_8021D964(const S4C2* o);
 }
 extern "C" {
-extern "C" double __fabs(double);
-}
-extern "C" {
 struct S48 { u8 p[0x40]; f32 a40; u8* a44; };
 }
 extern "C" {

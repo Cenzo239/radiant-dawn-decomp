@@ -19,9 +19,6 @@ extern "C" {
 extern char lbl_803653B8[];
 }
 extern "C" {
-extern const f32 lbl_804CD318;
-}
-extern "C" {
 extern const f32 lbl_804CD328;
 }
 extern "C" {

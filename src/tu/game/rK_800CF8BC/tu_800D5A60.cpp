@@ -42,8 +42,6 @@ extern int lbl_804CB72C;
 /* k0b: only used by asm functions */
 /* k0c: only used by asm functions */
 /* k0d: only used by asm functions */
-/* k1a: only used by asm functions */
-/* k1b: only used by asm functions */
 extern "C" {
 int fn_801A2224(HelpWin*);
 }

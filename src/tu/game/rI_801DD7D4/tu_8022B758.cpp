@@ -16,6 +16,9 @@ extern "C" {
 #pragma pool_strings on
 }
 extern "C" {
+#pragma readonly_strings on /* the pool is .rodata (lbl_80371FA0: "#X%02X", "#x", the cursor sound) */
+}
+extern "C" {
 void* memset(void*, int, u32);
 }
 extern "C" {

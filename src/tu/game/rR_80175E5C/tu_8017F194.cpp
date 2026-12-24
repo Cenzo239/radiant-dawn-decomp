@@ -5,9 +5,8 @@
  * Sources:
  *   src/game/rR_80175E5C/fn_8017A188.cpp
  */
-#define StringPool StringPool__tu_fn_8017F194
 #pragma force_active off
-#include "game/rR_80175E5C/strpool.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #pragma force_active on
 
 /* ---- fn_8017F194 from src/game/rR_80175E5C/fn_8017A188.cpp */

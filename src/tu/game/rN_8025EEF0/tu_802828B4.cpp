@@ -12,7 +12,6 @@
  */
 #pragma force_active off
 #include "game/rN_8025EEF0/confirm_dialog.h"
-#include "game/rN_8025EEF0/prim2d.h"
 #include "game/rN_8025EEF0/calls.h"
 #pragma force_active on
 
@@ -157,68 +156,14 @@ void fn_802828B4(Dlg* d, char** msg, int icon, s16 sel) {
 namespace tu_f1 {
 #pragma push
 extern "C" {
-/* Confirm dialog: per-frame update and draw */
+/* Confirm dialog: per-frame update */
 }
 #pragma inline_max_size(4000)
 extern "C" {
 extern char lbl_80373AA0[];
 }
 extern "C" {
-extern void* lbl_804CB58C;
-}
-extern "C" {
-f32 fn_8017F68C(f32 a, f32 b, f32 c, f32 d, int e);
-}
-extern "C" {
 int fn_800CA3DC(const char* s, int a, f32 v);
-}
-extern "C" {
-void fn_801BCA5C(f32 v);
-}
-extern "C" {
-void fn_801BCA94(void);
-}
-extern "C" {
-void fn_8006FE30(f32 a, f32 b, f32 c, f32 d, int e);
-}
-extern "C" {
-u16** fn_80006A0C(void* tex, int i);
-}
-extern "C" {
-void fn_80080348(f32 a, f32 b, f32 c, f32 d);
-}
-extern "C" {
-void fn_80080368(f32 a, f32 b, f32 c, f32 d);
-}
-extern "C" {
-void fn_800CB3A8(int x, int y, int a, int b, int c, f32 s, f32 t, const char* f, ...);
-}
-extern "C" {
-void fn_800712E8(int x, int y, int a);
-}
-extern "C" {
-struct Dlg {
-    s16 fl;
-    s16 cx, cy, m6, m8, mA, mC;
-    s16 cnt, max;
-    s16 st, state, sel, dx, dy, w, h;
-    s16 m20, m22, m24, m26;
-    s16 fr;
-    char line[7][0x41];
-    char sub[7][0x41];
-    s8 nline, nsub;
-};
-}
-extern "C" {
-enum WinKind { WK_3B = 0x3B, WK_3C = 0x3C };
-}
-extern "C" {
-#undef YF
-#define YF(v) (s16)((off + y) + (v - p->dy) + 4)
-}
-extern "C" {
-#undef XF
-#define XF(v) (s16)(x + v - p->dx)
 }
 extern "C" {
 void fn_80282D00(Dlg* p) {
@@ -272,17 +217,13 @@ yi = (0x1E0 - p->h) / 2;
 p->dy = yi;
 q = (p->w - a - b) / 3;
 p->m20 = xi + q;
-c = yi + k + 0x12 + p->nline * 0x14;
+c = yi + k + 0x12 + p->nline[0] * 0x14;
 p->m24 = xi + a + q * 2;
 p->m22 = c;
 p->m26 = c;
             break;
     }
-    if ((p->fl & 1) && p->cnt > 0) {
-        p->cnt--;
-        p->cx = (fn_8017F68C)(p->m6, p->mA, p->max - p->cnt, p->max, 4);
-        p->cy = (fn_8017F68C)(p->m8, p->mC, p->max - p->cnt, p->max, 4);
-    }
+    slideCursor(p);
 }
 }
 #pragma pop

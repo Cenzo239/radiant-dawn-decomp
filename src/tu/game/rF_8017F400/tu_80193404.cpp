@@ -12,6 +12,7 @@
 /* ---- fn_80193404 from src/game/rF_8017F400/fn_80193198.cpp */
 namespace tu_f0 {
 #pragma push
+#pragma readonly_strings on /* the strings are .rodata (0x8036C3D8..0x8036C478) */
 extern "C" {
 /* battle combatant (0x4A0 bytes), three of them at lbl_803C8E80 */
 typedef struct BFaction {
@@ -231,10 +232,10 @@ extern "C" {
 extern Pad* lbl_804CB5B8;
 }
 extern "C" {
-extern u8 lbl_8038862C[0x74];
+extern void* lbl_8038862C[29];
 }
 extern "C" {
-extern u8 lbl_803886A0[0x38];
+extern void* lbl_803886A0[14];
 }
 extern "C" {
 extern SoundChan* fn_8024F3FC(s8 ch);

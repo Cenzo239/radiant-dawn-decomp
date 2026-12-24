@@ -13,6 +13,23 @@
 namespace tu_f0 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+extern "C" {
+/* Scaffolding, not game code: the string pool of fn_801ABC34..fn_801AD11C in its original order. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801AD0D0: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 /* letterbox process: 0x5C+ bytes */
 typedef struct LBox {
@@ -47,9 +64,6 @@ typedef struct TText {
     u8 pad40[4];
     u32 text;     /* 0x44 */
 } TText;
-}
-extern "C" {
-extern char lbl_8036D57C[];
 }
 extern "C" {
 extern u8 lbl_803891A4[];

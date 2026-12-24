@@ -35,12 +35,6 @@ extern "C" {
 extern u32 lbl_804CB700;
 }
 extern "C" {
-extern const f32 lbl_804CD560;
-}
-extern "C" {
-extern const f32 lbl_804CD588;
-}
-extern "C" {
 f32 fn_8017F68C(int, f32, f32, f32, f32);
 }
 extern "C" {

@@ -29,10 +29,10 @@ extern "C" {
 extern u8 lbl_803664C4[];
 }
 extern "C" {
-extern u8 lbl_80383D68[];
+extern void* lbl_80383D68[];
 }
 extern "C" {
-extern u8 lbl_80383DD4[];
+extern void* lbl_80383DD4[];
 }
 extern "C" {
 extern u8 lbl_80383E1C[];

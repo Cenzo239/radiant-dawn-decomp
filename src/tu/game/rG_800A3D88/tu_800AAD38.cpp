@@ -22,9 +22,6 @@ extern "C" {
 extern const f32 lbl_804CD348;
 }
 extern "C" {
-extern const f32 lbl_804CD350;
-}
-extern "C" {
 extern u8 lbl_803821F8[];
 }
 extern "C" {

@@ -13,23 +13,10 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Fog layer process and message-log text ring, 8014EABC..8014FC6C. */
+/* End of the fog layer process and message-log text ring, 8014EABC..80150990. */
 }
 struct Color {
     u8 r, g, b, a;
-};
-struct Layer {
-    s16 x;   /* +0 */
-    s16 y;   /* +2 */
-    s16 vx;  /* +4 */
-    s16 vy;  /* +6 */
-    u8 a0;   /* +8 */
-    u8 a1;   /* +9 */
-};
-struct Fog : Proc {
-    Layer l[2];     /* 0x30 */
-    u8 pad44[0];
-    f32 z;          /* 0x44 */
 };
 struct Msg {
     char names[0x10][0x20]; /* 0x0000 */
@@ -184,24 +171,6 @@ extern "C" {
 extern u8* lbl_804CB888;
 }
 extern "C" {
-extern char lbl_80369C30[];
-}
-extern "C" {
-extern u8 lbl_80386D20[];
-}
-extern "C" {
-extern Color lbl_804CE218;
-}
-extern "C" {
-extern Color lbl_804CE21C;
-}
-extern "C" {
-extern Color lbl_804CE220;
-}
-extern "C" {
-extern Color lbl_804CE224;
-}
-extern "C" {
 extern char lbl_80369FE8[];
 }
 extern "C" {
@@ -259,10 +228,7 @@ extern "C" {
 void fn_8014EABC(void);
 }
 extern "C" {
-void fn_8014ECD4(f32 z, void* parent);
-}
-extern "C" {
-void fn_8014ED80(f32 z, void* parent);
+/* fn_8014EAC4, fn_8014ECD4 and fn_8014ED80 (fog layers) are in fn_8014EAC4.cpp */
 }
 extern "C" {
 #define LINE(m, n) ((m)->lines[((n) + 0x100) & 0xFF])

@@ -113,7 +113,10 @@ void fn_8007E720(f32 v);
 extern "C" {
 void fn_80006A64(void* tex, void* out, int idx);
 }
-/* #line 2 "fn_80175E7C.cpp" */	/* stack depth 0 */
+extern "C" {
+extern const char lbl_8036B4C8[];
+}
+/* #line 3 "fn_80175E7C.cpp" */	/* stack depth 0 */
 class Pad {
 public:
 virtual int v08(int);
@@ -139,9 +142,6 @@ extern Pad* lbl_804CB5B8;
 }
 extern "C" {
 extern u8 lbl_803879F8[], lbl_80387A10[], lbl_80387A40[], lbl_80387AC8[], lbl_80387C60[];
-}
-extern "C" {
-extern char lbl_8036B4C8[];
 }
 extern "C" {
 void* fn_80081050(void*, void*);
@@ -278,12 +278,6 @@ void fn_800E56B8(void*);
 }
 extern "C" {
 void* fn_800E4060(const char*, int);
-}
-extern "C" {
-extern u8 lbl_804CE4B8[4];
-}
-extern "C" {
-extern u8 lbl_804CE4C0[8];
 }
 extern "C" {
 extern char lbl_804CA440[8];

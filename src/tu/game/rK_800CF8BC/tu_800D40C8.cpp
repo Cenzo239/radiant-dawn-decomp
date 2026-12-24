@@ -29,10 +29,10 @@ extern "C" {
 extern u8 lbl_803664C4[];
 }
 extern "C" {
-extern u8 lbl_80383D68[];
+extern void* lbl_80383D68[];
 }
 extern "C" {
-extern u8 lbl_80383DD4[];
+extern void* lbl_80383DD4[];
 }
 extern "C" {
 extern u8 lbl_80383E1C[];
@@ -513,6 +513,8 @@ extern "C" {
 void fn_800D3BCC(WinProc* w, int d);
 }
 extern "C" {
+ 
+
 void fn_800D3C30(WinProc* w, int d);
 }
 extern "C" {
@@ -537,6 +539,8 @@ extern "C" {
 void fn_800D3EE0(WinProc* w, int k, int type, f32 from, f32 to, f32 dur);
 }
 extern "C" {
+/* at the end of this file */
+
 void fn_800D40C8(WinProc* p) {
     p->cur += p->rate;
     if (p->cur >= p->frames) {

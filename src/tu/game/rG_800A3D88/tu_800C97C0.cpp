@@ -17,24 +17,6 @@ extern "C" {
 }
 #pragma auto_inline off
 extern "C" {
-extern const f32 lbl_804CD59C;
-}
-extern "C" {
-extern const f32 lbl_804CD5A0;
-}
-extern "C" {
-extern const f32 lbl_804CD5A4;
-}
-extern "C" {
-extern const f32 lbl_804CD5A8;
-}
-extern "C" {
-extern const f32 lbl_804CD5C8;
-}
-extern "C" {
-extern const f32 lbl_804CD600;
-}
-extern "C" {
 extern u8 lbl_80382930[];
 }
 extern "C" {

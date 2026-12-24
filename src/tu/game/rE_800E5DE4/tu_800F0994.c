@@ -25,8 +25,6 @@ void fn_800EFD74(GaugeProc* g);
 int fn_800EFE88(GaugeProc* g, Handle* key);
 BOOL fn_800EFFE8(void);
 void fn_800F001C(void);
- 
-char* fn_800F08DC(u32 type);
 /* Looks a name up in the (data-file) name table; returns index or -1. */
 int fn_800F0994(char* name) {
     u16 n;

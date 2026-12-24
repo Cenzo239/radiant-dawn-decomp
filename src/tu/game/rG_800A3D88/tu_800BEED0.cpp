@@ -38,24 +38,6 @@ extern "C" {
 extern u8 lbl_80382790[];
 }
 extern "C" {
-extern u8 lbl_804CD45C[4];
-}
-extern "C" {
-extern const f32 lbl_804CD3B8;
-}
-extern "C" {
-extern const f32 lbl_804CD460;
-}
-extern "C" {
-extern const f32 lbl_804CD470;
-}
-extern "C" {
-extern const f32 lbl_804CD4B0;
-}
-extern "C" {
-extern const f32 lbl_804CD4B8;
-}
-extern "C" {
 void fn_800E4904(void*, int, void*);
 }
 extern "C" {

@@ -25,10 +25,6 @@ extern const char lbl_8036BCAC[];
 }
 extern "C" {
 /* "BGM_EVT_CLASS_CH..." */
-extern const f32 lbl_804CE768;
-}
-extern "C" {
-/* 0.0f */
 extern void fn_8023FC00(void);
 }
 extern "C" {

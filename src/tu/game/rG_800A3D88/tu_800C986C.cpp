@@ -70,9 +70,6 @@ extern "C" {
 extern char lbl_80365B64[];
 }
 extern "C" {
-extern const f32 lbl_804CD470;
-}
-extern "C" {
 void fn_800829CC(Ef*, void*);
 }
 extern "C" {

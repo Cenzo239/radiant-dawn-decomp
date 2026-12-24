@@ -35,11 +35,6 @@ extern "C" int fn_8010E398(void*, void*);
 }
 /* SameT: pool-order helper, not needed in the TU */
 struct Bf110 { u8 pad[0x110]; u16 a : 9; u16 s : 3; };
-class Pad5B8 {
-public:
-    virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual u32 v34();
-};
 struct Filt {
     void* vt;
     Unit* u;
@@ -50,16 +45,10 @@ extern "C" {
 extern Side* lbl_804CB814;
 }
 extern "C" {
-extern Pad5B8* lbl_804CB5B8;
-}
-extern "C" {
 extern Tb lbl_80387768[];
 }
 extern "C" {
 extern u8 lbl_80387338[];
-}
-extern "C" {
-void fn_80133034(void);
 }
 extern "C" {
 void fn_8004564C(AiAct*, void*);
@@ -108,9 +97,6 @@ extern int lbl_804CA7B0;
 }
 extern "C" {
 extern SkillAct lbl_80387690[];
-}
-extern "C" {
-extern u8 lbl_80387468[];
 }
 extern "C" {
 extern s16 lbl_8036B218[];
@@ -168,9 +154,6 @@ int fn_8012BB48(Unit*, void*);
 }
 extern "C" {
 void fn_80081194_(void);
-}
-extern "C" {
-void fn_80053A7C(void);
 }
 extern "C" {
 int fn_8015804C(Unit*, int, int);
@@ -231,9 +214,6 @@ extern "C" {
 void fn_80169510(void);
 }
 extern "C" {
-void fn_80168BC0(void* parent);
-}
-extern "C" {
 void fn_80168A90_unused(void);
 }
 extern "C" {
@@ -250,9 +230,6 @@ BOOL fn_80169B20(Unit* u, u16 lim, s16 x, s16 y, Filter* f, s16* ox, s16* oy);
 }
 extern "C" {
 void fn_80169C70(Unit* u, Filter* f);
-}
-extern "C" {
-void fn_80168B54(u8* p);
 }
 extern "C" {
 void fn_80169254(u8* p);

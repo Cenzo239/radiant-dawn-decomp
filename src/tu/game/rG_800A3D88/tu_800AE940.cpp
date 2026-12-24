@@ -786,9 +786,6 @@ extern "C" {
 extern const f32 lbl_804CD3B0;
 }
 extern "C" {
-extern const f32 lbl_804CD3B8;
-}
-extern "C" {
 struct Vec {
     f32 x, y, z;
 };

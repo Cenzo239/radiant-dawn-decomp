@@ -259,6 +259,23 @@ void fn_801ADED4(void* proc) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+extern "C" {
+/* Scaffolding, not game code: the string pool of fn_801ABC34..fn_801AD11C in its original order. */
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+/* StringPool_801AD0D0: pool-order helper, not needed in the TU */
+}
+extern "C" {
+#pragma pop
+}
 extern "C" {
 /* letterbox process: 0x5C+ bytes */
 typedef struct LBox {
@@ -293,9 +310,6 @@ typedef struct TText {
     u8 pad40[4];
     u32 text;     /* 0x44 */
 } TText;
-}
-extern "C" {
-extern char lbl_8036D57C[];
 }
 extern "C" {
 extern u8 lbl_803891A4[];
@@ -680,6 +694,11 @@ void fn_801AEB78(CProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 extern "C" {
@@ -765,6 +784,11 @@ void fn_801AEDC4(CProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -819,6 +843,11 @@ void fn_801AEE9C(CProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -836,6 +865,11 @@ void fn_801AF040(CProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1133,6 +1167,11 @@ void fn_801AF2A8(PData* d, f32 x, f32 y) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1159,6 +1198,11 @@ void fn_801AFEB0(PProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1186,6 +1230,11 @@ void fn_801AFF0C(PProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1227,6 +1276,11 @@ void fn_801AFF9C(PProc* p) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop
@@ -1243,6 +1297,11 @@ void fn_801B0000(void* parent) {
 namespace tu_f1 {
 #pragma push
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
+#pragma push
+#pragma force_active off
+#pragma pop
 #pragma push
 #pragma use_lmw_stmw on
 #pragma pop

@@ -38,24 +38,6 @@ extern "C" {
 extern u8 lbl_80382790[];
 }
 extern "C" {
-extern u8 lbl_804CD45C[4];
-}
-extern "C" {
-extern const f32 lbl_804CD3B8;
-}
-extern "C" {
-extern const f32 lbl_804CD460;
-}
-extern "C" {
-extern const f32 lbl_804CD470;
-}
-extern "C" {
-extern const f32 lbl_804CD4B0;
-}
-extern "C" {
-extern const f32 lbl_804CD4B8;
-}
-extern "C" {
 void fn_800E4904(void*, int, void*);
 }
 extern "C" {
@@ -303,9 +285,6 @@ extern "C" {
 void fn_80079210(void*);
 }
 extern "C" {
-void* fn_80079150(u32);
-}
-extern "C" {
 void fn_800B2710(Chr*);
 }
 extern "C" {
@@ -340,9 +319,6 @@ struct ChrB {
     Blend* m94;
     void* m98;
 };
-}
-extern "C" {
-/* NewBlend: pool-order helper, not needed in the TU */
 }
 extern "C" {
 void fn_800BED98(ChrB* c);

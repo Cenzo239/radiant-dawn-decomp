@@ -759,8 +759,7 @@ typedef struct FlagBits0 {
 } FlagBits0;
 }
 extern "C" {
-typedef u8 tu_T_lbl_803CAB38_15[];
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
+extern u8 lbl_803CAB38[];
 }
 extern "C" {
 extern u8 lbl_80381BF0[];
@@ -860,14 +859,12 @@ int fn_800A2ACC(void* x)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A2B08 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 int fn_800A2B08(void)
 {
@@ -876,7 +873,6 @@ int fn_800A2B08(void)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -905,7 +901,6 @@ s32 fn_800A2B74(s32 arg0) {
 /* ---- fn_800A2B98 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 int fn_800A2B98(void* res, const char* name)
 {
@@ -920,14 +915,12 @@ int fn_800A2B98(void* res, const char* name)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A2C44 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 int fn_800A2C44(const char* name)
 {
@@ -945,7 +938,6 @@ int fn_800A2C44(const char* name)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -994,7 +986,6 @@ s32 fn_800A2D3C(void) {
 /* ---- fn_800A2D6C from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 #undef BITSET_BODY
 #define BITSET_BODY(n)                               \
@@ -1013,14 +1004,12 @@ int fn_800A2D6C(u32 n)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A2E04 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 int fn_800A2E04(u32 n)
 {
@@ -1029,14 +1018,12 @@ int fn_800A2E04(u32 n)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A2E9C from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 #undef BITSET_BODY2
 #define BITSET_BODY2(n)                              \
@@ -1055,14 +1042,12 @@ int fn_800A2E9C(u32 n)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A2F34 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 int fn_800A2F34(u32 n)
 {
@@ -1071,7 +1056,6 @@ int fn_800A2F34(u32 n)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -1166,7 +1150,6 @@ namespace tu_f15 {
         q -= 32;                                     \
         p++;                                         \
     }
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 extern "C" {
 /* .sdata2 of this translation unit, in the original order: after the 300.0f of fn_800A230C and
    fn_800A2348 come the name of the process class lbl_80381C1C (.data, started by fn_800A25CC)
@@ -1216,14 +1199,12 @@ void* fn_800A30AC(void* parent)
     return q;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A31C8 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1245,14 +1226,12 @@ void fn_800A31C8(void* proc)
     (fn_80083B78)(proc);
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A3274 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1264,14 +1243,12 @@ int fn_800A3274(void)
     return 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A32B4 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1302,14 +1279,12 @@ void fn_800A32B4(void)
     b->b11 = 1;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A3344 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1324,14 +1299,12 @@ void fn_800A3344(int v)
     }
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A33A0 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1346,14 +1319,12 @@ void fn_800A33A0(int v)
     }
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A33F0 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1368,14 +1339,12 @@ void fn_800A33F0(int v)
     }
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A3448 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1390,14 +1359,12 @@ void fn_800A3448(int v)
     }
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A34A0 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1407,7 +1374,6 @@ void fn_800A34A0(u8 v)
     (fn_80060728)(lbl_803CAB38)->b20 = v;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -1470,7 +1436,6 @@ namespace tu_f15 {
         q -= 32;                                     \
         p++;                                         \
     }
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1486,7 +1451,6 @@ int fn_800A3584(int v)
     return 0;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -1808,7 +1772,6 @@ namespace tu_f15 {
         q -= 32;                                     \
         p++;                                         \
     }
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1819,14 +1782,12 @@ int fn_800A3CE4(void)
     return 9;
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
 /* ---- fn_800A3D14 from src/game/rD_8008E3B4/fn_800A2ACC.cpp */
 namespace tu_f15 {
 #pragma push
-#define lbl_803CAB38 (*(tu_T_lbl_803CAB38_15*)&::lbl_803CAB38)
 #pragma push
 #pragma force_active off
 #pragma pop
@@ -1844,7 +1805,6 @@ void fn_800A3D14(Vt3* o)
     o->v20();
 }
 }
-#undef lbl_803CAB38
 #pragma pop
 } /* namespace tu_f15 */
 
@@ -1989,10 +1949,6 @@ void fn_8007E720(f32);
 extern "C" {
 void fn_8007E164();
 }
-#pragma push
-#pragma force_active off
-extern "C" { void tu_ord_fn_800A3D88(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 1.0f; tu_d = tu_i; } }
-#pragma pop
 extern "C" {
 void fn_800A3D88(Txt* t, Par* p, Box* b) {
     s16 h = p->m3c->v21();
@@ -2019,24 +1975,6 @@ namespace tu_f42 {
 #pragma push
 extern "C" {
 extern u8 lbl_804CB630;
-}
-extern "C" {
-extern const f32 lbl_804CD264;
-}
-extern "C" {
-extern const f32 lbl_804CD270;
-}
-extern "C" {
-extern const f32 lbl_804CD284;
-}
-extern "C" {
-extern const f32 lbl_804CD288;
-}
-extern "C" {
-extern const f32 lbl_804CD28C;
-}
-extern "C" {
-extern const f32 lbl_804CD298;
 }
 extern "C" {
 extern u8 lbl_80381E58[];
@@ -2145,7 +2083,7 @@ extern "C" {
 s32 fn_800A3EFC(void* self, Holder* h, Arg3A* a) {
     lbl_804CB630 = a->b;
     if (h->obj->getModel()) {
-        (fn_80253EE4)(h->obj->getModel(), (0.0f));
+        (fn_80253EE4)(h->obj->getModel(), 0.0f);
     }
     return 5;
 }
@@ -2212,24 +2150,6 @@ extern "C" {
 }
 extern "C" {
 extern u8 lbl_804CB630;
-}
-extern "C" {
-extern const f32 lbl_804CD264;
-}
-extern "C" {
-extern const f32 lbl_804CD270;
-}
-extern "C" {
-extern const f32 lbl_804CD284;
-}
-extern "C" {
-extern const f32 lbl_804CD288;
-}
-extern "C" {
-extern const f32 lbl_804CD28C;
-}
-extern "C" {
-extern const f32 lbl_804CD298;
 }
 extern "C" {
 extern u8 lbl_80381E58[];
@@ -2401,7 +2321,7 @@ void fn_800A3FA4(WobbleProc* p) {
     f32 s;
     r = (f32)(fn_8017F990)(0, p->period);
     d = (f32)p->period;
-    s = (fn_80295940)((3.1415927410125732f) * (r / d));
+    s = (fn_80295940)(3.1415927f * (r / d));
     a = p->amp * s;
     y = p->y + a;
     x = p->x;
@@ -2486,9 +2406,6 @@ int fn_8017F990(int, int);
 }
 extern "C" {
 f64 fn_80295940(f64);
-}
-extern "C" {
-extern const f32 lbl_804CD270, lbl_804CD280;
 }
 extern "C" {
 struct T18 { u8 p[0x40]; f32 x, y; };
@@ -2597,8 +2514,8 @@ void fn_800A40B4(WC* w) {
     f32 y;
     r = (f32)(fn_8017F990)(0, w->m38);
     d = (f32)w->m38;
-    s = (fn_80295940)((3.1415927410125732f) * (r / d));
-    a = w->m3c * s - lbl_804CD280 * w->m3c;
+    s = (fn_80295940)(3.1415927f * (r / d));
+    a = w->m3c * s - 0.5f * w->m3c;
     y = a * ny + w->m34;
     x = a * nx + w->m30;
     t->x = x;
@@ -2657,8 +2574,8 @@ void fn_800A4298(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)(fn_80081050)(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD284;
-        p->d = lbl_804CD284;
+        p->c = 3.0f;
+        p->d = 3.0f;
     }
 }
 }
@@ -2675,8 +2592,8 @@ void fn_800A4318(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)(fn_80081050)(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD288;
-        p->d = (0.0f);
+        p->c = -1.0f;
+        p->d = 0.0f;
     }
 }
 }
@@ -2693,8 +2610,8 @@ void fn_800A439C(void* x, s32 a, s32 b) {
         WobbleProc2* p = (WobbleProc2*)(fn_80081050)(lbl_80381E80, o);
         p->a = a;
         p->b = b;
-        p->c = lbl_804CD284;
-        p->d = lbl_804CD28C;
+        p->c = 3.0f;
+        p->d = -3.0f;
     }
 }
 }
