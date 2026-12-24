@@ -890,6 +890,10 @@
 #define fn_802BC0CC IsStarted__Q44nw4r3snd6detail9WsdPlayerCFv
 #define fn_802BC0E0 IsActive__Q44nw4r3snd6detail9WsdPlayerCFv
 #define fn_802BC124 DecodeDspAdpcm__Q34nw4r3snd6detailFP10_AXPBADPCMUc
+#define fn_802BC1B0 List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs
+#define fn_802BC1C8 List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv
+#define fn_802BC238 List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv
+#define fn_802BC2A4 List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv
 #define fn_802BC2C4 __dt__Q44nw4r2ut6detail12LinkListImplFv
 #define fn_802BC348 Erase__Q44nw4r2ut6detail12LinkListImplFQ54nw4r2ut6detail12LinkListImpl8Iterator
 #define fn_802BC390 Clear__Q44nw4r2ut6detail12LinkListImplFv
@@ -2976,7 +2980,7 @@
 #define fn_80352474 DrawLine__Q36nw4hbm3lyt6detailFRCQ36nw4hbm4math4VEC2RCQ36nw4hbm3lyt4SizeQ36nw4hbm2ut5Color
 #define fn_80352624 InitGXTexObjFromTPL__Q36nw4hbm3lyt6detailFP9_GXTexObjP10TPLPaletteUl
 #define fn_80352764 __ct__Q36nw4hbm3lyt8DrawInfoFv
-#define fn_803527E0 __dt__Q36nw4hbm2ut12LinkListNodeFv
+#define fn_803527E0 __dt__Q36nw4hbm3lyt8DrawInfoFv
 #define fn_80352820 __ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane
 #define fn_8035292C __dt__Q36nw4hbm3lyt5GroupFv
 #define fn_803529D4 __dt__Q36nw4hbm3lyt14GroupContainerFv
@@ -3163,8 +3167,15 @@
 #define fn_8035E55C GetEncoding__Q46nw4hbm2ut6detail11ResFontBaseCFv
 #define fn_8035E568 FindGlyphIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPCQ36nw4hbm2ut11FontCodeMapUs
 #define fn_8035E63C GetGlyphFromIndex__Q46nw4hbm2ut6detail11ResFontBaseCFPQ36nw4hbm2ut5GlyphUs
+#define lbl_803741A8 __ptmf_null
 #define lbl_803741B8 __constants
 #define lbl_803741D0 fix_pool_sizes
+#define lbl_803742C8 __ctype_mapC
+#define lbl_803744C8 __lower_mapC
+#define lbl_803745C8 __upper_mapC
+#define lbl_80374800 __wctype_mapC
+#define lbl_80374A00 __wlower_mapC
+#define lbl_80374C00 __wupper_mapC
 #define lbl_80374E00 Zero
 #define lbl_80374E40 two_over_pi
 #define lbl_80374F48 npio2_hw
@@ -3182,6 +3193,11 @@
 #define lbl_803775D8 RemoteFilterCoefTable__Q44nw4r3snd6detail4Util
 #define lbl_80377AD8 hcisu_h2
 #define lbl_80377AF0 bta_dm_cfg
+#define lbl_80377AFC bta_dm_rm_cfg
+#define lbl_80377B08 bta_dm_compress_cfg
+#define lbl_80377B1C bta_dm_pm_spec
+#define lbl_80377B68 bta_dm_pm_md
+#define lbl_80377B80 bta_hh_cfg
 #define lbl_80377B90 bta_service_id_to_uuid_lkup_tbl
 #define lbl_80377BC0 bta_service_id_to_btm_srv_id_lkup_tbl
 #define lbl_80377C20 bta_security
@@ -3241,6 +3257,12 @@
 #define lbl_80390F30 __vt__Q25tu_f38ConvItem
 #define lbl_80390F54 __vt__Q26tu_f137Strip40
 #define lbl_80393578 __lconv
+#define lbl_803935B0 _loc_ctyp_C
+#define lbl_803935D8 char_coll_tableC
+#define lbl_80393698 _loc_coll_C
+#define lbl_803936B4 _loc_mon_C
+#define lbl_803936E8 _loc_num_C
+#define lbl_80393700 _loc_tim_C
 #define lbl_80393728 _current_locale
 #define lbl_80393BC8 __vt__Q44nw4r3snd6detail11BasicPlayer
 #define lbl_80393BF0 __vt__Q44nw4r3snd6detail10BasicSound
@@ -3337,6 +3359,7 @@
 #define lbl_803B4F68 __RTTI__Q36nw4hbm3lyt4Pane
 #define lbl_803B4F90 __RTTI__Q46nw4hbm3lyt6detail8PaneBase
 #define lbl_803B4F98 __vt__Q36nw4hbm3lyt8DrawInfo
+#define lbl_803B4FC0 __RTTI__Q36nw4hbm3lyt8DrawInfo
 #define lbl_803B4FC8 __vt__Q36nw4hbm3lyt5Group
 #define lbl_803B4FE8 __RTTI__Q36nw4hbm3lyt5Group
 #define lbl_803B4FF0 __vt__Q36nw4hbm3lyt6Layout
@@ -3507,6 +3530,7 @@
 #define lbl_804CAC28 p_bta_dm_pm_cfg
 #define lbl_804CAC2C p_bta_dm_pm_spec
 #define lbl_804CAC30 p_bta_dm_pm_md
+#define lbl_804CAC38 p_devt_list
 #define lbl_804CAC40 p_bta_hh_cfg
 #define lbl_804CAC48 p_bta_sys_cfg
 #define lbl_804CAC58 bte_hcisu_h2_cfg
@@ -3861,6 +3885,7 @@
 #define lbl_804CCA51 _discNumResps
 #define lbl_804D14E0 hcisu_preamble_table
 #define lbl_804D14E8 hcisu_msg_evt_table
+#define lbl_804D14F0 bta_sys_cfg
 #define lbl_804D1500 bta_dm_reg
 #define lbl_804D1508 bta_dm_search_reg
 #define lbl_804D1510 bta_hh_reg
@@ -3870,5 +3895,6 @@
 #define lbl_804D1524 btm_pm_mode_msk
 #define lbl_804D1530 BT_BD_ANY
 #define lbl_804D1540 __EXIFreq
+#define lbl_804D1848 bta_dm_pm_cfg
 #define lbl_804D1850 bd_addr_null
 #endif

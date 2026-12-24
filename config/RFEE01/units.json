@@ -14,6 +14,10 @@
     ".text": [
      "0x802C2954",
      "0x802C2960"
+    ],
+    ".data": [
+     "0x80397700",
+     "0x80397900"
     ]
    },
    "status": "Matching"
@@ -829,7 +833,6 @@
     "fn_80348F08": "__dt__Q36nw4hbm3lyt19ArcResourceAccessorFv",
     "fn_802BE938": "AXGetAuxACallback",
     "fn_803580D8": "__dt__Q36nw4hbm3lyt16ResourceAccessorFv",
-    "fn_8035DD0C": "List_Init__Q26nw4hbm2utFPQ36nw4hbm2ut4ListUs",
     "lbl_803B40C8": "__HBMVersion",
     "lbl_803B4128": "scCursorPaneName__Q210homebutton10HomeButton",
     "lbl_803B4168": "scBtnName__Q210homebutton10HomeButton",
@@ -4033,6 +4036,26 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/nw4r/ut/ut_list.cpp",
+   "kind": "lib",
+   "lib_source": "ogws/src/nw4r/ut/ut_list.cpp",
+   "group": "ogws",
+   "functions": 4,
+   "renames": {
+    "fn_802BC1B0": "List_Init__Q24nw4r2utFPQ34nw4r2ut4ListUs",
+    "fn_802BC1C8": "List_Append__Q24nw4r2utFPQ34nw4r2ut4ListPv",
+    "fn_802BC238": "List_Remove__Q24nw4r2utFPQ34nw4r2ut4ListPv",
+    "fn_802BC2A4": "List_GetNext__Q24nw4r2utFPCQ34nw4r2ut4ListPCv"
+   },
+   "ranges": {
+    ".text": [
+     "0x802BC1B0",
+     "0x802BC2C4"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/AI/ai.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/AI/ai.c",
@@ -4413,6 +4436,25 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/AX/DSPCode.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/AX/DSPCode.c",
+   "group": "ogws",
+   "functions": 0,
+   "renames": {
+    "lbl_804CABF0": "axDspInitVector",
+    "lbl_804CABF2": "axDspResumeVector",
+    "lbl_804CABF4": "axDspSlaveLength"
+   },
+   "ranges": {
+    ".sdata": [
+     "0x804CABF0",
+     "0x804CABF8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/AXFX/AXFXHooks.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/AXFX/AXFXHooks.c",
@@ -4623,6 +4665,63 @@
     ".sbss": [
      "0x804CC418",
      "0x804CC430"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/ogws/src/revolution/DVD/dvd.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/DVD/dvd.c",
+   "group": "ogws",
+   "functions": 54,
+   "renames": {
+    "fn_802F6E18": "StampCommand",
+    "fn_802FA800": "DVDReadAbsAsyncPrio",
+    "fn_802FA9BC": "DVDGetCommandBlockStatus",
+    "fn_802FAA84": "DVDGetDriveStatus",
+    "fn_802FAB30": "DVDResume",
+    "fn_802FAB80": "DVDCancelAsync",
+    "fn_802FAED4": "DVDCancel",
+    "fn_802FB0FC": "__DVDGetCoverStatus",
+    "fn_802FB400": "__DVDPrepareResetAsync",
+    "fn_802FB528": "__DVDPrepareReset",
+    "fn_802FB65C": "__DVDTestAlarm",
+    "fn_802FB67C": "__DVDStopMotorAsync",
+    "fn_802FB684": "__DVDRestartMotor",
+    "fn_802FAFA8": "DVDCancelAll",
+    "fn_802FAB20": "DVDSetAutoInvalidation",
+    "fn_802FB1C4": "DVDCheckDiskAsync",
+    "lbl_804CC4D4": "LastState",
+    "lbl_804A03B0": "__DVDStopMotorCommandBlock"
+   },
+   "dead_stripped": [
+    "FORCEACTIVEdvd_c257",
+    "DVDPause",
+    "DVDCancelAllAsync",
+    "DVDGetCurrentDiskID",
+    "__DVDLowBreak"
+   ],
+   "ranges": {
+    ".text": [
+     "0x802F6E18",
+     "0x802FB688"
+    ],
+    ".data": [
+     "0x8039EBA0",
+     "0x8039EE68"
+    ],
+    ".bss": [
+     "0x8049B840",
+     "0x804A0410"
+    ],
+    ".sdata": [
+     "0x804CACE0",
+     "0x804CACF8"
+    ],
+    ".sbss": [
+     "0x804CC450",
+     "0x804CC4D8"
     ]
    },
    "status": "Matching"
@@ -5238,11 +5337,7 @@
    "functions": 3,
    "renames": {
     "fn_8030DA58": "MEMiInitHeapHead",
-    "fn_8030DC18": "MEMiFinalizeHeap",
-    "fn_8030ED14": "MEMInitList",
-    "fn_8030ED2C": "MEMAppendListObject",
-    "fn_8030ED9C": "MEMRemoveListObject",
-    "fn_8030EE08": "MEMGetNextListObject"
+    "fn_8030DC18": "MEMiFinalizeHeap"
    },
    "dead_stripped": [
     "MEMFindContainHeap"
@@ -5970,6 +6065,37 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/OS/OSNet.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/OS/OSNet.c",
+   "group": "ogws",
+   "functions": 8,
+   "renames": {},
+   "ranges": {
+    ".text": [
+     "0x80321CBC",
+     "0x80322250"
+    ],
+    ".data": [
+     "0x803AEE10",
+     "0x803AEF78"
+    ],
+    ".bss": [
+     "0x804B88C0",
+     "0x804B8980"
+    ],
+    ".sdata": [
+     "0x804CAEC0",
+     "0x804CAEC8"
+    ],
+    ".sbss": [
+     "0x804CC750",
+     "0x804CC768"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/OS/OSPlayRecord.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/OS/OSPlayRecord.c",
@@ -6522,6 +6648,26 @@
    "status": "Matching"
   },
   {
+   "name": "lib/ogws/src/revolution/WPAD/WPADMem.c",
+   "kind": "lib",
+   "lib_source": "ogws/src/revolution/WPAD/WPADMem.c",
+   "group": "ogws",
+   "functions": 0,
+   "renames": {
+    "lbl_804C7F60": "_wmb"
+   },
+   "symbol_sizes": {
+    "lbl_804C7F60": "0x50"
+   },
+   "ranges": {
+    ".bss": [
+     "0x804C7F60",
+     "0x804C7FB0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/ogws/src/revolution/WPAD/debug_msg.c",
    "kind": "lib",
    "lib_source": "ogws/src/revolution/WPAD/debug_msg.c",
@@ -6758,15 +6904,17 @@
    "functions": 2,
    "renames": {
     "fn_8028C148": "__ptmf_test",
-    "fn_8028C178": "__ptmf_scall"
+    "fn_8028C178": "__ptmf_scall",
+    "lbl_803741A8": "__ptmf_null"
    },
-   "dead_stripped": [
-    "__ptmf_null"
-   ],
    "ranges": {
     ".text": [
      "0x8028C148",
      "0x8028C1A0"
+    ],
+    ".rodata": [
+     "0x803741A8",
+     "0x803741B8"
     ]
    },
    "status": "Matching"
@@ -7166,6 +7314,10 @@
     ".bss": [
      "0x80434C58",
      "0x80434C70"
+    ],
+    ".sbss": [
+     "0x804CC148",
+     "0x804CC150"
     ]
    },
    "status": "Matching"
@@ -7509,6 +7661,44 @@
    "status": "Matching"
   },
   {
+   "name": "lib/petari/src/RVL_SDK/bte/bta_dm_cfg.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/bte/bta_dm_cfg.c",
+   "group": "petari",
+   "functions": 0,
+   "renames": {
+    "lbl_80377AF0": "bta_dm_cfg",
+    "lbl_804CAC20": "p_bta_dm_rm_cfg",
+    "lbl_804CAC24": "p_bta_dm_compress_cfg",
+    "lbl_804CAC28": "p_bta_dm_pm_cfg",
+    "lbl_804CAC2C": "p_bta_dm_pm_spec",
+    "lbl_804CAC30": "p_bta_dm_pm_md",
+    "lbl_80377AFC": "bta_dm_rm_cfg",
+    "lbl_80377B08": "bta_dm_compress_cfg",
+    "lbl_80377B1C": "bta_dm_pm_spec",
+    "lbl_80377B68": "bta_dm_pm_md",
+    "lbl_804D1848": "bta_dm_pm_cfg"
+   },
+   "dead_stripped": [
+    "p_bta_dm_cfg"
+   ],
+   "ranges": {
+    ".rodata": [
+     "0x80377AF0",
+     "0x80377B80"
+    ],
+    ".sdata": [
+     "0x804CAC20",
+     "0x804CAC38"
+    ],
+    ".sbss2": [
+     "0x804D1848",
+     "0x804D1850"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/petari/src/RVL_SDK/bte/bta_dm_main.c",
    "kind": "lib",
    "lib_source": "petari/src/RVL_SDK/bte/bta_dm_main.c",
@@ -7658,6 +7848,29 @@
    "status": "Matching"
   },
   {
+   "name": "lib/petari/src/RVL_SDK/bte/bta_hh_cfg.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/bte/bta_hh_cfg.c",
+   "group": "petari",
+   "functions": 0,
+   "renames": {
+    "lbl_804CAC40": "p_bta_hh_cfg",
+    "lbl_80377B80": "bta_hh_cfg",
+    "lbl_804CAC38": "p_devt_list"
+   },
+   "ranges": {
+    ".rodata": [
+     "0x80377B80",
+     "0x80377B90"
+    ],
+    ".sdata": [
+     "0x804CAC38",
+     "0x804CAC48"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/petari/src/RVL_SDK/bte/bta_hh_main.c",
    "kind": "lib",
    "lib_source": "petari/src/RVL_SDK/bte/bta_hh_main.c",
@@ -7720,6 +7933,28 @@
     ".data": [
      "0x80399A08",
      "0x80399CC8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/petari/src/RVL_SDK/bte/bta_sys_cfg.c",
+   "kind": "lib",
+   "lib_source": "petari/src/RVL_SDK/bte/bta_sys_cfg.c",
+   "group": "petari",
+   "functions": 0,
+   "renames": {
+    "lbl_804CAC48": "p_bta_sys_cfg",
+    "lbl_804D14F0": "bta_sys_cfg"
+   },
+   "ranges": {
+    ".sdata": [
+     "0x804CAC48",
+     "0x804CAC50"
+    ],
+    ".sdata2": [
+     "0x804D14F0",
+     "0x804D14F8"
     ]
    },
    "status": "Matching"
@@ -9879,14 +10114,19 @@
    "kind": "lib",
    "lib_source": "petari/src/RVL_SDK/os/OSReboot.c",
    "group": "petari",
-   "functions": 1,
+   "functions": 2,
    "renames": {
-    "fn_8031E010": "__OSReboot"
+    "fn_8031E010": "__OSReboot",
+    "fn_8031E070": "OSGetSaveRegion"
    },
    "ranges": {
     ".text": [
      "0x8031E010",
-     "0x8031E070"
+     "0x8031E084"
+    ],
+    ".sbss": [
+     "0x804CC6D8",
+     "0x804CC6E0"
     ]
    },
    "status": "Matching"
@@ -10232,6 +10472,91 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/ctype.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/ctype.c",
+   "group": "wii-ipl",
+   "functions": 0,
+   "renames": {
+    "lbl_803742C8": "__ctype_mapC",
+    "lbl_803744C8": "__lower_mapC",
+    "lbl_803745C8": "__upper_mapC"
+   },
+   "ranges": {
+    ".rodata": [
+     "0x803742C8",
+     "0x803746C8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/errno.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/errno.c",
+   "group": "wii-ipl",
+   "functions": 0,
+   "renames": {
+    "lbl_804CC120": "errno"
+   },
+   "ranges": {
+    ".sbss": [
+     "0x804CC120",
+     "0x804CC128"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/float.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/float.c",
+   "group": "wii-ipl",
+   "functions": 0,
+   "renames": {
+    "lbl_804CABA0": "__float_nan"
+   },
+   "ranges": {
+    ".sdata": [
+     "0x804CABA0",
+     "0x804CABA8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/locale.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/locale.c",
+   "group": "wii-ipl",
+   "functions": 0,
+   "renames": {
+    "lbl_80393728": "_current_locale",
+    "lbl_80393578": "__lconv",
+    "lbl_803935B0": "_loc_ctyp_C",
+    "lbl_803935D8": "char_coll_tableC",
+    "lbl_80393698": "_loc_coll_C",
+    "lbl_803936B4": "_loc_mon_C",
+    "lbl_803936E8": "_loc_num_C",
+    "lbl_80393700": "_loc_tim_C"
+   },
+   "ranges": {
+    ".rodata": [
+     "0x803746C8",
+     "0x803747D0"
+    ],
+    ".data": [
+     "0x80393578",
+     "0x80393770"
+    ],
+    ".sdata2": [
+     "0x804D0BE8",
+     "0x804D0C00"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/math_api.c",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/math_api.c",
@@ -10332,6 +10657,25 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/MSL/src/MSL_Common/wctype.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MSL/src/MSL_Common/wctype.c",
+   "group": "wii-ipl",
+   "functions": 0,
+   "renames": {
+    "lbl_80374800": "__wctype_mapC",
+    "lbl_80374A00": "__wlower_mapC",
+    "lbl_80374C00": "__wupper_mapC"
+   },
+   "ranges": {
+    ".rodata": [
+     "0x80374800",
+     "0x80374E00"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/MSL/src/MSL_Common_Embedded/Math/e_log.c",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/MSL/src/MSL_Common_Embedded/Math/e_log.c",
@@ -10412,6 +10756,44 @@
     ".sbss": [
      "0x804CC128",
      "0x804CC130"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MetroTRK/src/Export/mslsupp.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MetroTRK/src/Export/mslsupp.c",
+   "group": "wii-ipl",
+   "functions": 2,
+   "renames": {
+    "fn_8029A53C": "__read_console",
+    "fn_8029A480": "__TRK_write_console"
+   },
+   "ranges": {
+    ".text": [
+     "0x8029A480",
+     "0x8029A5F8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wii-ipl/libs/MetroTRK/src/Export/targsupp.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/MetroTRK/src/Export/targsupp.c",
+   "group": "wii-ipl",
+   "functions": 4,
+   "renames": {
+    "fn_8029A0F0": "TRKAccessFile",
+    "fn_8029A0F8": "TRKOpenFile",
+    "fn_8029A100": "TRKCloseFile",
+    "fn_8029A108": "TRKPositionFile"
+   },
+   "ranges": {
+    ".text": [
+     "0x8029A0F0",
+     "0x8029A110"
     ]
    },
    "status": "Matching"
@@ -10564,13 +10946,43 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_drawinfo.cpp",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_drawinfo.cpp",
+   "group": "wii-ipl",
+   "functions": 2,
+   "renames": {
+    "fn_80352764": "__ct__Q36nw4hbm3lyt8DrawInfoFv",
+    "fn_803527E0": "__dt__Q36nw4hbm3lyt8DrawInfoFv",
+    "lbl_803B4F98": "__vt__Q36nw4hbm3lyt8DrawInfo",
+    "lbl_803B4FC0": "__RTTI__Q36nw4hbm3lyt8DrawInfo"
+   },
+   "dead_stripped": [
+    "__dt__Q36nw4hbm2ut4RectFv"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80352764",
+     "0x80352820"
+    ],
+    ".rodata": [
+     "0x80378618",
+     "0x80378620"
+    ],
+    ".data": [
+     "0x803B4F98",
+     "0x803B4FC8"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp",
    "group": "wii-ipl",
-   "functions": 6,
+   "functions": 5,
    "renames": {
-    "fn_803527E0": "__dt__Q36nw4hbm2ut12LinkListNodeFv",
     "fn_80352820": "__ct__Q36nw4hbm3lyt5GroupFPCQ46nw4hbm3lyt3res5GroupPQ36nw4hbm3lyt4Pane",
     "fn_8035292C": "__dt__Q36nw4hbm3lyt5GroupFv",
     "fn_803529D4": "__dt__Q36nw4hbm3lyt14GroupContainerFv",
@@ -10582,13 +10994,14 @@
    "dead_stripped": [
     "__ct__Q36nw4hbm3lyt5GroupFv",
     "__dt__Q36nw4hbm2ut11NonCopyableFv",
+    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
     "__dt__Q36nw4hbm2ut41LinkList<Q46nw4hbm3lyt6detail8PaneLink,0>Fv",
     "Init__Q36nw4hbm3lyt5GroupFv",
     "AppendPane__Q36nw4hbm3lyt5GroupFPQ36nw4hbm3lyt4Pane"
    ],
    "ranges": {
     ".text": [
-     "0x803527E0",
+     "0x80352820",
      "0x80352B4C"
     ],
     ".data": [
@@ -10719,7 +11132,6 @@
     "SetTexture__Q36nw4hbm3lyt8MaterialFUcP10TPLPalette"
    ],
    "drop_functions": [
-    "__dt__Q36nw4hbm2ut12LinkListNodeFv",
     "__dt__Q36nw4hbm2ut5ColorFv"
    ],
    "ranges": {
@@ -12566,6 +12978,53 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wii-ipl/libs/RVL_SDK/src/gx/GXFifo.c",
+   "kind": "lib",
+   "lib_source": "wii-ipl/libs/RVL_SDK/src/gx/GXFifo.c",
+   "group": "wii-ipl",
+   "functions": 14,
+   "renames": {
+    "fn_80301FD4": "GXCPInterruptHandler",
+    "fn_803021C0": "CPGPLinkCheck",
+    "fn_80302828": "__GXIsGPFifoReady",
+    "fn_80302830": "GXGetCPUFifo",
+    "fn_803028C4": "GXGetFifoCount",
+    "fn_803028CC": "GXGetFifoWrap",
+    "fn_803028D4": "GXSetBreakPtCallback",
+    "fn_80302994": "__GXCleanGPFifo",
+    "fn_80302B34": "GXSetCurrentGXThread",
+    "lbl_804CC57C": "__GXOverflowCount",
+    "lbl_804A0EC0": "GPFifo",
+    "lbl_804A0EE4": "CPUFifo",
+    "lbl_804CC580": "__GXCurrentBP"
+   },
+   "dead_stripped": [
+    "GXInitFifoPtrs",
+    "GXInitFifoLimits",
+    "GXGetGPStatus",
+    "GXGetGPFifo"
+   ],
+   "ranges": {
+    ".text": [
+     "0x80301FD4",
+     "0x80302B80"
+    ],
+    ".data": [
+     "0x803A0200",
+     "0x803A0230"
+    ],
+    ".bss": [
+     "0x804A0EC0",
+     "0x804A0F08"
+    ],
+    ".sbss": [
+     "0x804CC578",
+     "0x804CC598"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wii-ipl/libs/RVL_SDK/src/gx/GXFrameBuf.c",
    "kind": "lib",
    "lib_source": "wii-ipl/libs/RVL_SDK/src/gx/GXFrameBuf.c",
@@ -13116,6 +13575,73 @@
     "extabindex": [
      "0x800066B4",
      "0x800066CC"
+    ],
+    ".data": [
+     "0x80393310",
+     "0x80393450"
+    ],
+    ".bss": [
+     "0x80432F58",
+     "0x80433258"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wiiplay/src/MSL/ansi_fp.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/ansi_fp.c",
+   "group": "wiiplay",
+   "functions": 6,
+   "renames": {
+    "fn_8028D084": "__ull2dec",
+    "fn_8028D160": "__timesdec",
+    "fn_8028D3E8": "__str2dec",
+    "fn_8028D4D4": "__two_exp",
+    "fn_8028D840": "__num2dec_internal",
+    "fn_8028D9A4": "__num2dec"
+   },
+   "dead_stripped": [
+    "@607",
+    "@868",
+    "@608",
+    "@869",
+    "pow_10$719",
+    "@859",
+    "@860",
+    "@861",
+    "@862",
+    "@866",
+    "@867",
+    "__equals_dec",
+    "__less_dec",
+    "__minus_dec",
+    "__dec2num"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8028D084",
+     "0x8028DB44"
+    ],
+    "extab": [
+     "0x80006548",
+     "0x80006570"
+    ],
+    "extabindex": [
+     "0x800066CC",
+     "0x80006708"
+    ],
+    ".rodata": [
+     "0x803741E8",
+     "0x803742C8"
+    ],
+    ".data": [
+     "0x80393450",
+     "0x80393578"
+    ],
+    ".sdata2": [
+     "0x804D0BE0",
+     "0x804D0BE8"
     ]
    },
    "status": "Matching"
@@ -13165,6 +13691,24 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wiiplay/src/MSL/extras.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/extras.c",
+   "group": "wiiplay",
+   "functions": 2,
+   "renames": {
+    "fn_80291C44": "stricmp",
+    "fn_80291CEC": "itoa"
+   },
+   "ranges": {
+    ".text": [
+     "0x80291C44",
+     "0x80291CF0"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wiiplay/src/MSL/file_io.c",
    "kind": "lib",
    "lib_source": "wiiplay/src/MSL/file_io.c",
@@ -13194,6 +13738,31 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wiiplay/src/MSL/itoa.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/itoa.c",
+   "group": "wiiplay",
+   "functions": 1,
+   "renames": {
+    "fn_8028E13C": "__msl_itoa"
+   },
+   "ranges": {
+    ".text": [
+     "0x8028E13C",
+     "0x8028E22C"
+    ],
+    "extab": [
+     "0x80006590",
+     "0x80006598"
+    ],
+    "extabindex": [
+     "0x80006738",
+     "0x80006744"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wiiplay/src/MSL/math_sun.c",
    "kind": "lib",
    "lib_source": "wiiplay/src/MSL/math_sun.c",
@@ -13217,6 +13786,32 @@
     "extabindex": [
      "0x80006858",
      "0x80006864"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wiiplay/src/MSL/mbstring.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/mbstring.c",
+   "group": "wiiplay",
+   "functions": 3,
+   "renames": {
+    "fn_8028E49C": "__mbtowc_noconv",
+    "fn_8028E4E8": "__wctomb_noconv"
+   },
+   "ranges": {
+    ".text": [
+     "0x8028E49C",
+     "0x8028E5BC"
+    ],
+    "extab": [
+     "0x800065A0",
+     "0x800065A8"
+    ],
+    "extabindex": [
+     "0x80006750",
+     "0x8000675C"
     ]
    },
    "status": "Matching"
@@ -13255,6 +13850,23 @@
    "status": "Matching"
   },
   {
+   "name": "lib/wiiplay/src/MSL/scanf.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/scanf.c",
+   "group": "wiiplay",
+   "functions": 1,
+   "renames": {
+    "fn_80290ECC": "__StringRead"
+   },
+   "ranges": {
+    ".text": [
+     "0x80290ECC",
+     "0x80290F5C"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "lib/wiiplay/src/MSL/signal.c",
    "kind": "lib",
    "lib_source": "wiiplay/src/MSL/signal.c",
@@ -13283,6 +13895,46 @@
     ".bss": [
      "0x80433258",
      "0x80433278"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
+   "name": "lib/wiiplay/src/MSL/string.c",
+   "kind": "lib",
+   "lib_source": "wiiplay/src/MSL/string.c",
+   "group": "wiiplay",
+   "functions": 10,
+   "renames": {
+    "fn_802910CC": "strncpy",
+    "fn_80291110": "strcat",
+    "fn_8029113C": "strncat",
+    "fn_80291188": "strcmp",
+    "fn_802912A4": "strncmp",
+    "fn_80291314": "strrchr",
+    "fn_8029135C": "strtok",
+    "fn_80291480": "strstr"
+   },
+   "ranges": {
+    ".text": [
+     "0x8029100C",
+     "0x802914EC"
+    ],
+    "extab": [
+     "0x80006628",
+     "0x80006630"
+    ],
+    "extabindex": [
+     "0x8000681C",
+     "0x80006828"
+    ],
+    ".sdata": [
+     "0x804CAB98",
+     "0x804CABA0"
+    ],
+    ".sdata2": [
+     "0x804D0C08",
+     "0x804D0C10"
     ]
    },
    "status": "Matching"
@@ -13365,8 +14017,7 @@
    "group": "wiiplay",
    "functions": 9,
    "renames": {
-    "fn_80290ADC": "__StringWrite",
-    "lbl_80393578": "__lconv"
+    "fn_80290ADC": "__StringWrite"
    },
    "extra_cflags": [
     "-Cpp_exceptions on"

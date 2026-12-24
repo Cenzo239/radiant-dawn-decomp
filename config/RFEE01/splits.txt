@@ -6869,6 +6869,7 @@ lib/wii-ipl/libs/Runtime/src/NMWException.cpp:
 
 lib/ogws/src/runtime/ptmf.c:
 	.text       start:0x8028C148 end:0x8028C1A0
+	.rodata     start:0x803741A8 end:0x803741B8
 
 lib/wii-ipl/libs/Runtime/src/runtime.c:
 	.text       start:0x8028C1A0 end:0x8028C98C
@@ -6893,10 +6894,31 @@ lib/wii-ipl/libs/MSL/src/MSL_Common/alloc.c:
 	.bss        start:0x80432F20 end:0x80432F58
 	.sbss       start:0x804CC118 end:0x804CC120
 
+lib/wii-ipl/libs/MSL/src/MSL_Common/errno.c:
+	.sbss       start:0x804CC120 end:0x804CC128
+
 lib/wiiplay/src/MSL/ansi_files.c:
 	extab       start:0x80006538 end:0x80006548
 	extabindex  start:0x800066B4 end:0x800066CC
 	.text       start:0x8028CF74 end:0x8028D084
+	.data       start:0x80393310 end:0x80393450
+	.bss        start:0x80432F58 end:0x80433258
+
+lib/wiiplay/src/MSL/ansi_fp.c:
+	extab       start:0x80006548 end:0x80006570
+	extabindex  start:0x800066CC end:0x80006708
+	.text       start:0x8028D084 end:0x8028DB44
+	.rodata     start:0x803741E8 end:0x803742C8
+	.data       start:0x80393450 end:0x80393578
+	.sdata2     start:0x804D0BE0 end:0x804D0BE8
+
+lib/wii-ipl/libs/MSL/src/MSL_Common/ctype.c:
+	.rodata     start:0x803742C8 end:0x803746C8
+
+lib/wii-ipl/libs/MSL/src/MSL_Common/locale.c:
+	.rodata     start:0x803746C8 end:0x803747D0
+	.data       start:0x80393578 end:0x80393770
+	.sdata2     start:0x804D0BE8 end:0x804D0C00
 
 lib/wiiplay/src/MSL/arith.c:
 	.text       start:0x8028DB44 end:0x8028DB64
@@ -6916,10 +6938,20 @@ lib/wiiplay/src/MSL/file_io.c:
 	extabindex  start:0x80006720 end:0x80006738
 	.text       start:0x8028DF4C end:0x8028E13C
 
+lib/wiiplay/src/MSL/itoa.c:
+	extab       start:0x80006590 end:0x80006598
+	extabindex  start:0x80006738 end:0x80006744
+	.text       start:0x8028E13C end:0x8028E22C
+
 lib/wiiplay/src/MSL/FILE_POS.c:
 	extab       start:0x80006598 end:0x800065A0
 	extabindex  start:0x80006744 end:0x80006750
 	.text       start:0x8028E22C end:0x8028E49C
+
+lib/wiiplay/src/MSL/mbstring.c:
+	extab       start:0x800065A0 end:0x800065A8
+	extabindex  start:0x80006750 end:0x8000675C
+	.text       start:0x8028E49C end:0x8028E5BC
 
 lib/wii-ipl/libs/MSL/src/MSL_Common/mem.c:
 	extab       start:0x800065A8 end:0x800065B0
@@ -6946,6 +6978,9 @@ lib/wiiplay/src/MSL_C/printf.c:
 	.sdata      start:0x804CAB88 end:0x804CAB90
 	.sdata2     start:0x804D0C00 end:0x804D0C08
 
+lib/wii-ipl/libs/MSL/src/MSL_Common/wctype.c:
+	.rodata     start:0x80374800 end:0x80374E00
+
 lib/wiiplay/src/MSL/printf.c:
 	extab       start:0x800065F8 end:0x80006620
 	extabindex  start:0x800067D4 end:0x80006810
@@ -6955,11 +6990,24 @@ lib/wii-ipl/libs/MSL/src/MSL_Common/rand.c:
 	.text       start:0x80290EAC end:0x80290ECC
 	.sdata      start:0x804CAB90 end:0x804CAB98
 
+lib/wiiplay/src/MSL/scanf.c:
+	.text       start:0x80290ECC end:0x80290F5C
+
 lib/wiiplay/src/MSL/signal.c:
 	extab       start:0x80006620 end:0x80006628
 	extabindex  start:0x80006810 end:0x8000681C
 	.text       start:0x80290F5C end:0x8029100C
 	.bss        start:0x80433258 end:0x80433278
+
+lib/wiiplay/src/MSL/string.c:
+	extab       start:0x80006628 end:0x80006630
+	extabindex  start:0x8000681C end:0x80006828
+	.text       start:0x8029100C end:0x802914EC
+	.sdata      start:0x804CAB98 end:0x804CABA0
+	.sdata2     start:0x804D0C08 end:0x804D0C10
+
+lib/wii-ipl/libs/MSL/src/MSL_Common/float.c:
+	.sdata      start:0x804CABA0 end:0x804CABA8
 
 lib/wiiplay/src/MSL/strtoul.c:
 	extab       start:0x80006630 end:0x80006640
@@ -6989,6 +7037,9 @@ lib/wiiplay/src/MSL/math_sun.c:
 	extab       start:0x80006650 end:0x80006658
 	extabindex  start:0x80006858 end:0x80006864
 	.text       start:0x80291C04 end:0x80291C44
+
+lib/wiiplay/src/MSL/extras.c:
+	.text       start:0x80291C44 end:0x80291CF0
 
 lib/ogws/src/MSL/e_acos.c:
 	.text       start:0x80291CF0 end:0x80291FB4
@@ -7124,6 +7175,7 @@ lib/ogws/src/MetroTRK/debugger/Portable/msgbuf.c:
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/serpoll.c:
 	.text       start:0x80296A00 end:0x80296BAC
 	.bss        start:0x80434C58 end:0x80434C70
+	.sbss       start:0x804CC148 end:0x804CC150
 
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/usr_put.c:
 	.text       start:0x80296BAC end:0x80296C38
@@ -7163,8 +7215,14 @@ lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/targimp
 	.data       start:0x80393AB0 end:0x80393AE0
 	.bss        start:0x80434C78 end:0x804351F8
 
+lib/wii-ipl/libs/MetroTRK/src/Export/targsupp.c:
+	.text       start:0x8029A0F0 end:0x8029A110
+
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx_603e.c:
 	.text       start:0x8029A110 end:0x8029A480
+
+lib/wii-ipl/libs/MetroTRK/src/Export/mslsupp.c:
+	.text       start:0x8029A480 end:0x8029A5F8
 
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c:
 	.init       start:0x800060BC end:0x800060E8
@@ -7520,6 +7578,9 @@ lib/ogws/src/nw4r/snd/snd_WsdPlayer.cpp:
 lib/ogws/src/nw4r/snd/snd_adpcm.cpp:
 	.text       start:0x802BC124 end:0x802BC1B0
 
+lib/ogws/src/nw4r/ut/ut_list.cpp:
+	.text       start:0x802BC1B0 end:0x802BC2C4
+
 lib/ogws/src/nw4r/ut/ut_LinkList.cpp:
 	.text       start:0x802BC2C4 end:0x802BC430
 
@@ -7562,6 +7623,9 @@ lib/ogws/src/revolution/AX/AX.c:
 	.data       start:0x803944B8 end:0x80394500
 	.sdata      start:0x804CABE8 end:0x804CABF0
 	.sbss       start:0x804CC290 end:0x804CC298
+
+lib/ogws/src/revolution/AX/DSPCode.c:
+	.sdata      start:0x804CABF0 end:0x804CABF8
 
 lib/ogws/src/revolution/AX/AXAlloc.c:
 	.text       start:0x802BDCA4 end:0x802BE15C
@@ -7614,6 +7678,7 @@ lib/wii-ipl/libs/RVL_SDK/src/axfx/AXFXChorusExp.c:
 
 lib/donor/src/axfx/AXFXLfoTable.c:
 	.text       start:0x802C2954 end:0x802C2960
+	.data       start:0x80397700 end:0x80397900
 
 lib/ogws/src/revolution/AXFX/AXFXSrcCoef.c:
 	.text       start:0x802C2960 end:0x802C2974
@@ -7651,6 +7716,19 @@ lib/wii-ipl/libs/RVL_SDK/src/bte/uusb_ppc.c:
 	.bss        start:0x8048F520 end:0x80491580
 	.sdata      start:0x804CAC00 end:0x804CAC20
 	.sbss       start:0x804CC3C8 end:0x804CC3E0
+
+lib/petari/src/RVL_SDK/bte/bta_dm_cfg.c:
+	.rodata     start:0x80377AF0 end:0x80377B80
+	.sdata      start:0x804CAC20 end:0x804CAC38
+	.sbss2      start:0x804D1848 end:0x804D1850
+
+lib/petari/src/RVL_SDK/bte/bta_hh_cfg.c:
+	.rodata     start:0x80377B80 end:0x80377B90
+	.sdata      start:0x804CAC38 end:0x804CAC48
+
+lib/petari/src/RVL_SDK/bte/bta_sys_cfg.c:
+	.sdata      start:0x804CAC48 end:0x804CAC50
+	.sdata2     start:0x804D14F0 end:0x804D14F8
 
 lib/petari/src/RVL_SDK/bte/bte_hcisu.c:
 	.text       start:0x802C62C0 end:0x802C6378
@@ -7980,6 +8058,13 @@ lib/petari/src/RVL_SDK/dvd/dvdfs.c:
 	.sdata      start:0x804CACD0 end:0x804CACE0
 	.sbss       start:0x804CC430 end:0x804CC450
 
+lib/ogws/src/revolution/DVD/dvd.c:
+	.text       start:0x802F6E18 end:0x802FB688
+	.data       start:0x8039EBA0 end:0x8039EE68
+	.bss        start:0x8049B840 end:0x804A0410
+	.sdata      start:0x804CACE0 end:0x804CACF8
+	.sbss       start:0x804CC450 end:0x804CC4D8
+
 lib/ogws/src/revolution/DVD/dvdqueue.c:
 	.text       start:0x802FB688 end:0x802FB8E0
 	.bss        start:0x804A0410 end:0x804A0430
@@ -8039,6 +8124,12 @@ lib/petari/src/RVL_SDK/gx/GXInit.c:
 	.sdata      start:0x804CAD20 end:0x804CAD28
 	.sbss       start:0x804CC550 end:0x804CC578
 	.sdata2     start:0x804D1548 end:0x804D1570
+
+lib/wii-ipl/libs/RVL_SDK/src/gx/GXFifo.c:
+	.text       start:0x80301FD4 end:0x80302B80
+	.data       start:0x803A0200 end:0x803A0230
+	.bss        start:0x804A0EC0 end:0x804A0F08
+	.sbss       start:0x804CC578 end:0x804CC598
 
 lib/ogws/src/revolution/GX/GXAttr.c:
 	.text       start:0x80302B80 end:0x80303880
@@ -8273,7 +8364,8 @@ lib/ogws/src/revolution/OS/OSMutex.c:
 	.text       start:0x8031DD0C end:0x8031E010
 
 lib/petari/src/RVL_SDK/os/OSReboot.c:
-	.text       start:0x8031E010 end:0x8031E070
+	.text       start:0x8031E010 end:0x8031E084
+	.sbss       start:0x804CC6D8 end:0x804CC6E0
 
 lib/ogws/src/revolution/OS/OSReset.c:
 	.text       start:0x8031E084 end:0x8031E7D0
@@ -8329,6 +8421,13 @@ lib/ogws/src/revolution/OS/OSStateFlags.c:
 	.text       start:0x80321AB0 end:0x80321CBC
 	.data       start:0x803AEDE8 end:0x803AEE10
 	.bss        start:0x804B88A0 end:0x804B88C0
+
+lib/ogws/src/revolution/OS/OSNet.c:
+	.text       start:0x80321CBC end:0x80322250
+	.data       start:0x803AEE10 end:0x803AEF78
+	.bss        start:0x804B88C0 end:0x804B8980
+	.sdata      start:0x804CAEC0 end:0x804CAEC8
+	.sbss       start:0x804CC750 end:0x804CC768
 
 lib/wii-ipl/libs/RVL_SDK/src/os/OSNandbootInfo.c:
 	.text       start:0x80322250 end:0x80322540
@@ -8480,6 +8579,9 @@ lib/wiiplay/src/revolution/WPAD/WPADHIDParser.c:
 	.sbss       start:0x804CCA18 end:0x804CCA30
 	.sdata2     start:0x804D1800 end:0x804D1828
 
+lib/ogws/src/revolution/WPAD/WPADMem.c:
+	.bss        start:0x804C7F60 end:0x804C7FB0
+
 lib/petari/src/RVL_SDK/wpad/WPADEncrypt.c:
 	.text       start:0x8033FB88 end:0x80340C30
 	.data       start:0x803B1620 end:0x803B2948
@@ -8559,8 +8661,13 @@ lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_common.cpp:
 	.rodata     start:0x80378608 end:0x80378618
 	.bss        start:0x804C9F88 end:0x804C9FB0
 
+lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_drawinfo.cpp:
+	.text       start:0x80352764 end:0x80352820
+	.rodata     start:0x80378618 end:0x80378620
+	.data       start:0x803B4F98 end:0x803B4FC8
+
 lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp:
-	.text       start:0x803527E0 end:0x80352B4C
+	.text       start:0x80352820 end:0x80352B4C
 	.data       start:0x803B4FC8 end:0x803B4FF0
 
 lib/wii-ipl/libs/NW4R/src/lyt_hbm/lyt_layout.cpp:
