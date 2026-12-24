@@ -2,9 +2,8 @@
 #include "game/rQ_80163178/common.h"
 struct Mk { u8 pad[0x30]; f32 x, y; u8 pad38[0x60 - 0x38]; int w60, w64; };
 extern "C" {
-extern u8 lbl_80387438[];
+extern void* lbl_80387438[12]; /* script of the cursor process, fn_80168BF0.cpp */
 void fn_800454A8(AiAct*, int, int);
-
 
 void fn_80169118(void* p) {
     AiAct* a = &lbl_803CA870;

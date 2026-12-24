@@ -1,7 +1,39 @@
-/* AI: pick the best attack over items and targets; 80152C20, 80153070, 801534C0. */
-#include "game/rM_8014C9F8/ai.h"
+/* AI: pick the best attack over items and targets (80152C20, 80153070, 801534C0), the visitors that look for targets with
+ * their vtables, and ratings of tiles and classes. The .data of the original file is defined here. */
+#include "game/rM_8014C9F8/u_80152274.h"
+
+struct Reach;
+struct Vis;
 
 extern "C" {
+
+void fn_80153FBC(Reach* r, Unit* v);
+void fn_80155A80(Vis* p, Unit* v);
+void fn_80155B20(Vis* p, s8 x, s8 y);
+void fn_80155BCC(Vis* p, Unit* v);
+void fn_80155CA0(Vis* p, Unit* v);
+void fn_8003CA1C(void* self, s8 x, s8 y); /* visitTile of the base class: does nothing */
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The visitors, in the reverse order of their classes */
+/* fn_80154678: all units in reach, of the enemies only those that the filter takes */
+VisitorVt lbl_80386EA0[1] = {{0, 0, (VisitUnit)fn_80155A80, fn_8003CA1C}};
+/* fn_801540B0: rates a shot at a tile by the units on and beside it, enemies for it and the others against it */
+VisitorVt lbl_80386EB0[1] = {{0, 0, (VisitUnit)fn_80153FBC, fn_8003CA1C}};
+/* fn_801540B0: the tiles with targets on or beside them, and how many */
+VisitorVt lbl_80386EC0[1] = {{0, 0, (VisitUnit)fn_80155BCC, (VisitTile)fn_80155B20}};
+/* fn_80153A74: the targets in reach that the filter takes */
+VisitorVt lbl_80386ED0[1] = {{0, 0, (VisitUnit)fn_80155CA0, fn_8003CA1C}};
+
+Spec lbl_80386EE0 = {NULL, 0, 0, 0, 0, NULL, 1};
+Spec lbl_80386EF0 = {NULL, 0, 0, 0, 0, NULL, 1};
+Spec lbl_80386F00 = {NULL, 0, 0, 0, 0, NULL, 1};
+Spec lbl_80386F10 = {NULL, 0, 0, 0, 0, NULL, 1};
+Spec lbl_80386F20 = {NULL, 0, 0, -1, 1, NULL, 1};
+Spec lbl_80386F30 = {NULL, 0, 0, -1, 1, NULL, 1};
+Spec lbl_80386F40 = {NULL, 0, 0, -1, 1, NULL, 1};
+Spec lbl_80386F50 = {NULL, 0, 0, 0, 1, NULL, 1};
+#endif
 
 extern int fn_8010E398(void*, void*);
 extern int fn_80155D2C(Unit*, AiBest*, void*);
@@ -391,7 +423,6 @@ extern int fn_8011B77C(void*, void*);
 extern char* lbl_804CA500;
 extern int fn_801676D8(int, int);
 extern int fn_80158208(Unit*, int, int, int);
-extern s8 lbl_8036A090[];
 static inline u32 IsFoeT(Unit* a, Unit* b) { return (u8)fn_8010E398(a->team, b->team) == 1; }
 
 static inline int Terrain(Unit* u, u8* t) {
@@ -417,9 +448,10 @@ int fn_8015814C(Unit* u, s8 x, s8 y) {
     return h;
 }
 
-/* from fn_80152C20.cpp */
-extern s8 lbl_8036A090[];
-extern s8 lbl_8036A0DC[];
+extern const NearTile lbl_8036A090[25];
+#if !TARGET_PC
+extern const NearTile lbl_8036A090[25] = NEAR_TILES;
+#endif
 extern void fn_800392FC(void*, int, int);
 #if TARGET_PC
 extern FE10_PROTO int fn_80158354(Unit*, Unit*, ptr32<const void>, int);
@@ -430,27 +462,26 @@ static inline int TerrainH(Unit* u, u8* t) { return Terrain(u, t) >> 1; }
 #pragma use_lmw_stmw on
 int fn_80158208(Unit* u, int x, int y, int k) {
     int r = 0;
-    s8* p;
-    for (p = lbl_8036A090; *p != 0x7F; p += 3) {
+    const NearTile* p;
+    for (p = lbl_8036A090; p->dx != 0x7F; p++) {
         BOOL out;
-        s16 tx = x + p[0];
+        s16 tx = x + p->dx;
         out = 0;
-        s16 ty = y + p[1];
+        s16 ty = y + p->dy;
         if (tx < lbl_803EC898.x0 || lbl_803EC898.x1 - 1 < tx || ty < lbl_803EC898.y0 || lbl_803EC898.y1 - 1 < ty) {
             out = 1;
         }
         if (!out && lbl_803EC898.ter[0][(s8)tx + (s8)ty * 0x40] != 0) {
             if (IsFoeT(u, UnitGet(lbl_803EC898.ter[0][(s8)tx + (s8)ty * 0x40])) == 1) {
-                r -= p[2];
+                r -= p->weight;
             } else {
-                r += p[2];
+                r += p->weight;
             }
         }
     }
     return r;
 }
 extern u8 lbl_803C8E80[];
-extern s8 lbl_8036A0DC[];
 extern char* lbl_804CA4D8;
 extern void fn_800392FC(void*, int, int);
 #if TARGET_PC

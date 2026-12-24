@@ -8,7 +8,7 @@
  * after the search instead of being kept; Unit 0x3BB is a u8 converted to s8 (lbz r0 / extsb r29,r0);
  * and the last block goes through a named AiCfg pointer, declared right after s, which gives the
  * saved registers together with the declaration order x, y, fl, d. */
-#include "game/rM_8014C9F8/types.h"
+#include "game/rM_8014C9F8/u_80158C8C.h"
 #pragma auto_inline off
 
 struct Unit {
@@ -21,17 +21,6 @@ struct Unit {
     u32 w3B4;       /* 0x3B4 */
     u8 pad3B8[3];
     u8 b3BB;        /* 0x3BB: a move value read as s8; u8 in rH_80112B48/unit.h too */
-};
-
-/* The current script command, lbl_804CB8B8. */
-struct AiCmd {
-    int op;      /* 0x00 */
-    int a;       /* 0x04 */
-    int b;       /* 0x08 */
-    int c;       /* 0x0C */
-    int d;       /* 0x10 */
-    u32 fl;      /* 0x14 */
-    int x;       /* 0x18 */
 };
 
 /* lbl_803CA870: the action the AI will take. */
@@ -91,7 +80,6 @@ static inline void Fn4Set(Fn4* f, void* vt, Unit* u, int x, u8 k) {
 }
 
 extern "C" {
-extern AiCmd* lbl_804CB8B8;
 extern int lbl_804CB8B4;
 extern AiAct lbl_803CA870;
 extern AiCfg lbl_804183F0;

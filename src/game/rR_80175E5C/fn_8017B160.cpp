@@ -28,9 +28,6 @@ struct Filter {
 };
 
 extern "C" {
-extern char lbl_804CB8CA;
-extern void* lbl_804CB8CC;
-extern u8 lbl_80387B88[], lbl_80387BB0[], lbl_80387C38[];
 void fn_803031CC();
 void fn_80302B80(int, int);
 void fn_80303200(int, int, int, int, int);
@@ -210,7 +207,7 @@ void fn_8017C2F4(void* a) {
         if (lbl_804CB8CA++ == 0) {
             fn_80020E7C(fn_8030585C(0x260, 0x1C0, 4, 0, 0));
             int size = fn_8030585C(0x20, 0x20, 3, 0, 0);
-            lbl_804CB8CC = fn_80078D9C(size, STR_EMPTY, 0);
+            lbl_804CB8CC = (u8*)fn_80078D9C(size, STR_EMPTY, 0);
             DCFlushRange(lbl_804CB8CC, size);
             fn_8017F464(lbl_804CB8CC, 0x80808080, size);
         }
@@ -319,6 +316,23 @@ void fn_8017D1DC(u8* o) {
     fn_80014E24(fn_80007F3C(F(o, void*, 0x30)), STR_WAVEB, fn_8017D84C, 2);
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8017D7D8(int);
+void fn_8017D7E0(void*);
+void fn_8017D7DC(int);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387B88[10] = {
+    (void*)0x2003, (void*)"E_WaveShader",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_8017D7D8, /* fn_8017D1DC: buffers, random speeds */
+    (void*)0x2004, (void*)fn_8017D7E0,
+    (void*)0x201A, (void*)fn_8017D7DC, /* fn_8017D428: one step of the ripples */
+    0,
+};
+#pragma pop
+#endif
+
 void fn_8017D84C(void* a) {
     f32 s[3][4];
     u8 m[0x18];
@@ -345,6 +359,21 @@ void fn_8017D84C(void* a) {
         fn_80306B6C(0, ind, 1, 0, 2);
     }
 }
+
+#if !TARGET_PC
+void fn_8017DA54(void*);
+void fn_8017DA68(void*);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387BB0[8] = {
+    (void*)0x2003, (void*)"E_PreLoad",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_8017DA54, /* asks for the file */
+    (void*)0x201A, (void*)fn_8017DA68, /* until it is there, three minutes at most */
+    0,
+};
+#pragma pop
+#endif
 
 void fn_8017DAD4(const char* name, int a, void* parent, int b) {
     u8* p = (u8*)fn_80081194(lbl_80387BB0, parent);

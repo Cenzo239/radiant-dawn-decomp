@@ -64,7 +64,14 @@ struct AiCfg {
     int res[0x87]; /* 0x10 */
 
     u8 done;     /* 0x22C */
-    u8 pad22D[0x250 - 0x22D];
+    /* fn_80163014 keeps b1 and the script state of a unit here, fn_80163080 puts them back */
+    u8 saveB1;       /* 0x22D */
+    u8 pad22E[2];
+    u32 save394[5];  /* 0x230: Unit 0x394 */
+    u32 save3B4;     /* 0x244 */
+    u16 save3B8;     /* 0x248 */
+    u8 save3B0[4];   /* 0x24A */
+    u8 pad24E[2];
 };
 
 /* The battle map, lbl_803EC898; layout from rH_80112B48/map.h. */
@@ -115,6 +122,17 @@ public:
     virtual int check(Unit*);
 };
 
+/* The vtable of a filter class, written as data: no RTTI (two zero words), then the two tests. The tables, one for each
+ * class, are in fn_80161E04.cpp; code that makes a filter stores the address of one in `vt`. */
+typedef int (*FilterCheck)(const void* f, Unit* v);            /* may unit v be a target? */
+typedef int (*FilterAt)(const void* f, Unit* v, int x, int y); /* may one be attacked from tile x, y? (v is not used) */
+struct FilterVt {
+    void* rtti;
+    int offset;
+    FilterCheck check;
+    FilterAt at;
+};
+
 struct Fn2 {
     void* vt;
     Unit* u;
@@ -146,11 +164,11 @@ void fn_80114888(Map*, int);
 void fn_80165F94(Unit*, int, int);
 extern AiAct lbl_803CA870;
 extern AiCfg lbl_804183F0;
-extern u8 lbl_80387228[];
-extern u8 lbl_80387238[];
-extern u8 lbl_80387248[];
-extern u8 lbl_80387308[];
-extern u8 lbl_80387338[];
+extern FilterVt lbl_80387228[1];
+extern FilterVt lbl_80387238[1];
+extern FilterVt lbl_80387248[1];
+extern FilterVt lbl_80387308[1];
+extern FilterVt lbl_80387338[1];
 #if TARGET_PC
 FE10_PROTO ptr32<void> fn_80106F54(void*);
 #else

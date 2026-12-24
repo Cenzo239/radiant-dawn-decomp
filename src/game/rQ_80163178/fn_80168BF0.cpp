@@ -1,5 +1,5 @@
-/* AI: the process that shows the action the AI chose ("E_CP_Perform"): its class, its start and its first
-   step, with the last step of the cursor process ("E_CpPutCorsorProc", lbl_80387438) in front.
+/* AI: the process that shows the action the AI chose ("E_CP_Perform"): its script, its start and its first
+   step, with the last step and the script of the cursor process ("E_CpPutCorsorProc") in front.
    fn_80168B54 has to stay ahead of fn_80168BF0: the compiler breaks one scheduling tie of fn_80168BF0
    (`li r0,1` against `addi r9,r9,lbl_803EC898@l`) the other way as long as no earlier function of the
    file contains an arithmetic or memory expression. */
@@ -14,7 +14,6 @@ public:
 extern "C" {
 
 extern Pad5B8* lbl_804CB5B8;
-extern void* lbl_80387468[41];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_804CB830;
 void fn_80053A7C(void);
@@ -32,34 +31,72 @@ void fn_80168B54(u8* p) {
     }
 }
 
-/* lbl_80387468: class of the process. The original TU defines it here, ahead of the jump table of fn_80169118. */
-extern char lbl_8036B11C[]; /* "E_CP_Perform" */
-extern char lbl_8036B12C[]; /* "E_TaikiToken" */
+void fn_801689C8(f32* p);
+void fn_80168A90(f32* p);
 void fn_80168BF0(u8* p);
 void fn_80168D88(void* p);
 void fn_80169118(void* p);
-void fn_80169254(u8* p);
-void fn_80169294(s8* p);
-void fn_801692E8(s32 p);
+void fn_80169254(void* p);
+void fn_80169294(void* p);
+void fn_801692E8(void* p);
 void fn_8016935C(void);
 void fn_80169500(void);
 void fn_80280E68(void);
 void fn_80280EA4(void);
-s32 fn_8009F958(s32 p);
-s32 fn_8009FB28(s32 p);
+int fn_8009F958(void* p); /* map events of the kinds 4, 7, 2 and 1 */
+int fn_8009FB28(void* p);
 int fn_8009F1A8(void* p);
 int fn_8009EEEC(void* p);
-int fn_800A1D40(void);
+int fn_800A1D40(void); /* game over */
+
+extern void* lbl_80387438[12];
+extern void* lbl_80387468[41];
+
+/* The two scripts lie here in the original, in front of the jump table of fn_80169118. Low half of a word: opcode; high
+ * half: its argument. 2003 name, 1001 label, 100A wait a frame (or for the child processes), 1206 wait for the camera,
+ * 200F call, 2012 call and wait a frame if it returns 0, 201A call every frame, 2025 end the process of that name. */
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-void* lbl_80387468[41] = {
-    (void*)0x2003, lbl_8036B11C, (void*)0x200F, (void*)fn_80280E68, (void*)0x200F, (void*)fn_80168BF0,
-    (void*)0x1206, (void*)0x200F, (void*)fn_80168D88, (void*)0x100A, (void*)0x200F, (void*)fn_80169118,
-    (void*)0x200F, (void*)fn_80280EA4, (void*)0x200F, (void*)fn_80169254, (void*)0x100A,
-    (void*)0x201A, (void*)fn_80169294, (void*)0x200F, (void*)fn_801692E8, (void*)0x200F, (void*)fn_8016935C,
-    (void*)0x200F, (void*)fn_80169500, (void*)0x200F, (void*)fn_80280E68, (void*)0x2025, lbl_8036B12C,
-    (void*)0x2012, (void*)fn_8009F958, (void*)0x2012, (void*)fn_8009FB28, (void*)0x2012, (void*)fn_8009F1A8,
-    (void*)0x2012, (void*)fn_8009EEEC, (void*)0x2012, (void*)fn_800A1D40, (void*)0x100A, 0,
+#pragma push
+#pragma readonly_strings on /* the names are .rodata (lbl_8036B108, lbl_8036B11C, lbl_8036B12C) */
+/* the process that points the cursor at the target of the action; fn_80169118 starts it */
+void* lbl_80387438[12] = {
+    (void*)0x2003, (void*)"E_CpPutCorsorProc",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801689C8,
+    (void*)0x200F, (void*)fn_80168A90, /* to label 99 when fog hides the tile */
+    (void*)0x1206,
+    (void*)0x201A, (void*)fn_80168B54,
+    (void*)0x631001, /* 99 */
+    0,
 };
+
+/* the process that shows the action; fn_80168BC0 starts it */
+void* lbl_80387468[41] = {
+    (void*)0x2003, (void*)"E_CP_Perform",
+    (void*)0x200F, (void*)fn_80280E68,
+    (void*)0x200F, (void*)fn_80168BF0, /* camera to the unit */
+    (void*)0x1206,
+    (void*)0x200F, (void*)fn_80168D88, /* the unit moves */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80169118, /* cursor on the target */
+    (void*)0x200F, (void*)fn_80280EA4,
+    (void*)0x200F, (void*)fn_80169254, /* the action starts */
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_80169294, /* and ends */
+    (void*)0x200F, (void*)fn_801692E8,
+    (void*)0x200F, (void*)fn_8016935C,
+    (void*)0x200F, (void*)fn_80169500,
+    (void*)0x200F, (void*)fn_80280E68,
+    (void*)0x2025, (void*)"E_TaikiToken",
+    (void*)0x2012, (void*)fn_8009F958,
+    (void*)0x2012, (void*)fn_8009FB28,
+    (void*)0x2012, (void*)fn_8009F1A8,
+    (void*)0x2012, (void*)fn_8009EEEC,
+    (void*)0x2012, (void*)fn_800A1D40,
+    (void*)0x100A,
+    0,
+};
+#pragma pop
 #endif
 
 void fn_80168BC0(void* parent) {

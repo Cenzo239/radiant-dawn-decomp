@@ -1,11 +1,9 @@
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw on
 extern "C" {
 struct Clr { u8 r, g, b, a; };
 struct Fog { u8 mode, r, g, b; f32 start, end; };
-extern u8 lbl_804CB830, lbl_804CB834, lbl_804CB839;
-extern s8 lbl_804CB83A, lbl_804CB83B;
-extern u8 lbl_804CB83C, lbl_804CB83D, lbl_804CB83E, lbl_804CB83F;
 #if TARGET_PC
 extern FE10_PROTO void fn_80010968(p32arg);
 #else
@@ -33,29 +31,21 @@ static inline void FogSet(Fog* f, u8 mode, f32 s, f32 e, u8 r, u8 g, u8 b, u8 a)
 #pragma auto_inline on
 static inline void Upd(MapModel* mm) {
     Fog* f;
-    Clr c;
     fn_80010968(0);
     f = fn_80010960();
     fn_80010AB8();
     {
-        u8 r = lbl_804CB83C;
-        u8 g = lbl_804CB83D;
-        u8 b = lbl_804CB83E;
-        u8 a = lbl_804CB83F;
+        Color c = lbl_804CB83C;
         f->mode = lbl_804CB839;
-        *(u8*)&c.r = r;
-        *(u8*)&c.g = g;
-        *(u8*)&c.b = b;
-        *(u8*)&c.a = a;
         f32 s;
         f32 k = 5.0f;
         s = k * mm->scale;
         f->start = (f32)lbl_804CB83A * s;
         k = k * mm->scale;
         f->end = (f32)lbl_804CB83B * k;
-        f->r = r;
-        f->g = g;
-        f->b = b;
+        f->r = c.r;
+        f->g = c.g;
+        f->b = c.b;
     }
     fn_80010AE4();
 }
@@ -92,7 +82,7 @@ void fn_8013A638(MapModel* mm) {
     {
         u8* w = ((H18*)mm)->w;
         if (w) {
-            int k = lbl_804CB834; if (k != (int)w[0x31]) fn_80146BAC(w, k);
+            int k = lbl_804CB834[0]; if (k != (int)w[0x31]) fn_80146BAC(w, k);
             fn_80146B40(w);
         }
     }
@@ -102,8 +92,6 @@ void fn_8013A638(MapModel* mm) {
 extern u8 lbl_803EC898[];
 extern u8 lbl_803CB770[];
 extern u8 lbl_803CAB38[];
-extern MapModel* lbl_804CB860;
-extern char lbl_803694D4[];
 extern void fn_80010788(int, int, void*, void*);
 #if TARGET_PC
 extern FE10_PROTO void fn_801384E4(void *);
@@ -153,21 +141,21 @@ int fn_80139964(const char* name, int kind, void* out) {
     case 4:
         break;
     case 0:
-        dir = lbl_803694D4 + 0x155;
-        ext = lbl_803694D4 + 0x15B;
+        dir = STR_ZMAP_DIR;
+        ext = STR_ZMAP_FILE;
         break;
     case 1:
     case 2:
     case 3:
-        dir = lbl_803694D4 + 0x15F;
-        ext = lbl_803694D4 + 0x164;
+        dir = STR_ZBG_DIR;
+        ext = STR_ZBG_FILE;
         break;
     }
     if (dir == 0) return 0;
     {
-        fn_80290DDC(path, lbl_803694D4 + 0x167, dir, name);
-        f = fn_8017F37C(path, ext, lbl_803694D4 + 0x16D);
-        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(path, ext, lbl_803694D4 + 0x172);
+        fn_80290DDC(path, STR_MODEL_DIR, dir, name);
+        f = fn_8017F37C(path, ext, STR_CMP);
+        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(path, ext, STR_PAK);
         if (fn_8023F9F4(f) == 0x40000) return 0;
         fn_8023F1A0(f, out);
         return 1;
@@ -287,7 +275,6 @@ extern int fn_80011FBC(void);
 extern void fn_80021C34(u8);
 extern void fn_80307B58(void*, int);
 extern void fn_80011838(int);
-extern u8 lbl_804CB838;
 struct MS { u8 pad[0xB8]; Clr c; void* xbc; int xc0; };
 static inline BOOL Dirty(MapModel* m) { return (*(volatile u32*)&m->flags & 1) != 0; }
 void fn_80137724(MapModel* mm) {

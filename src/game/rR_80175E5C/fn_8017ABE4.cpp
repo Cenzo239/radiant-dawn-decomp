@@ -30,7 +30,15 @@ struct Panel {
 };
 
 extern "C" {
-extern char lbl_804CA7C8[4];
+/* The empty file name that the filter's operator new (inline) hands to the allocator. MWCC does not pool the strings of
+ * inline members: they are writable objects of their own. */
+extern char lbl_804CA7C8[1];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma explicit_zero_data on /* zeros, but initialised: .sdata, not .sbss */
+char lbl_804CA7C8[1] = "";
+#pragma pop
+#endif
 void* fn_80078CCC(int, const char*, int);
 int fn_8030585C(int, int, int, int, int);
 void fn_80079978(void*);

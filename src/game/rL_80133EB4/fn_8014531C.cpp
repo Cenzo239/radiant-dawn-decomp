@@ -1,5 +1,7 @@
 #include "game/rL_80133EB4/map3d.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369AF8) */
 extern "C" {
 extern u8 lbl_80386540[];
 extern u8 lbl_803864B4[];
@@ -23,23 +25,71 @@ struct Layer {
     f32 x34;
     void* x38;
 };
+extern void* fn_80078CCC(int, const char*, int);
+extern void DCFlushRange(void*, u32);
+
 struct Particle { void* n; void* p; u8 pad[0x18]; };
-struct ParticleList { Particle* a; Particle** b; Particle** c; void* d; void* e; int f; int g; };
+
+/* The particles of a process: an array, a stack of the free ones and a list of those in use. The empty names for the
+ * allocator (.sdata 0x804CA724-0x804CA730) are literals of these inline members: MWCC does not pool those, it makes a
+ * writable object of each, member by member and the last one of a member first. */
+class WeatherParticles {
+public:
+    Particle* a;  /* 0x00: the array */
+    Particle** b; /* 0x04: the stack, closed by 0 */
+    Particle** c; /* 0x08: its top */
+    void* d;      /* 0x0C: first in use */
+    void* e;      /* 0x10: last */
+    int f;        /* 0x14: how many in use */
+    int g;        /* 0x18: how many there are */
+
+    WeatherParticles() {
+        a = 0;
+        b = 0;
+        c = 0;
+        f = 0;
+        d = 0;
+        e = 0;
+    }
+    void init(int n) {
+        g = n;
+        int sz = g * sizeof(Particle);
+        a = (Particle*)fn_80078CCC(sz, "", 0);
+        b = (Particle**)fn_80078CCC(n * 4 + 4, "", 0);
+        DCFlushRange(a, sz);
+        DCFlushRange(b, n * 4 + 4);
+        f = 0;
+        {
+            int i;
+            for (i = 0; i < g; i++) {
+                Particle* q = a + i;
+                q->n = 0;
+                q->p = 0;
+                b[i] = &a[i];
+            }
+        }
+        c = b;
+        b[g] = 0;
+        d = 0;
+        e = 0;
+    }
+#if TARGET_PC
+    /* Host: size_t is 64-bit */
+    void* operator new(__SIZE_TYPE__ size) { return fn_80078CCC(size, "", 0); }
+#else
+    void* operator new(unsigned long size) { return fn_80078CCC(size, "", 0); }
+#endif
+};
 struct RainP {
     u8 pad0[0x30];
     u8 x30; s8 x31; u8 x32, pad33;
     f32 x34;
     void* x38;
-    ParticleList* x3c;
+    WeatherParticles* x3c;
 };
-extern u8 lbl_80369AF8[];
-extern char lbl_80369B0D[];
-extern char lbl_804CA72C[8];
-extern char lbl_804CA728[4];
-extern char lbl_804CA724[4];
 extern void* fn_80083B84(void*);
 extern void* fn_80081050(void*, void*);
-extern void* fn_8001D3B4(void*);
+extern void* fn_8001D3B4(const char* path); /* read a texture file */
 extern void fn_80082230(void*);
 extern MapModel* fn_8013B9A8(void);
 #if TARGET_PC
@@ -53,8 +103,6 @@ extern void fn_8014531C(RainP*);
 extern void fn_80144888(void*);
 extern void* fn_800E4060(const char*, void*);
 extern int fn_8013B664(MapModel*);
-extern void* fn_80078CCC(int, const char*, int);
-extern void DCFlushRange(void*, u32);
 extern void fn_803134A8(f32, Vec*, Vec*);
 
 struct W1 { u8 pad0[0x30]; f32 x30; f32 x34; void* x38; };
@@ -62,47 +110,12 @@ struct WD { u8 pad0[0x30]; u8 x30; };
 struct WF { u8 pad0[0x30]; u8* x30; };
 
 
-/* fn_8014531C: only lis r28,1 hoist is missing */
-static inline ParticleList* NewPL(void) {
-    ParticleList* l = (ParticleList*)fn_80078CCC(0x1C, lbl_804CA72C, 0);
-    if (l) {
-        l->a = 0;
-        l->b = 0;
-        l->c = 0;
-        l->f = 0;
-        l->d = 0;
-        l->e = 0;
-    }
-    return l;
-}
-static inline void InitPL(ParticleList* l, int n) {
-    l->g = n;
-    int sz = l->g * sizeof(Particle);
-    l->a = (Particle*)fn_80078CCC(sz, lbl_804CA728, 0);
-    l->b = (Particle**)fn_80078CCC(n * 4 + 4, lbl_804CA724, 0);
-    DCFlushRange(l->a, sz);
-    DCFlushRange(l->b, n * 4 + 4);
-    l->f = 0;
-    {
-        int i;
-        for (i = 0; i < l->g; i++) {
-            Particle* e = l->a + i;
-            e->n = 0;
-            e->p = 0;
-            l->b[i] = &l->a[i];
-        }
-    }
-    l->c = l->b;
-    l->b[l->g] = 0;
-    l->d = 0;
-    l->e = 0;
-}
 void fn_8014531C(RainP* r) {
     WeatherP* w = (WeatherP*)fn_80083B84(lbl_80386540);
-    r->x38 = fn_8001D3B4(lbl_80369AF8);
-    ParticleList* l = NewPL();
+    r->x38 = fn_8001D3B4("zmap/common.tpl");
+    WeatherParticles* l = new WeatherParticles;
     r->x3c = l;
-    InitPL(l, 0x800);
+    l->init(0x800);
     r->x32 = 1;
     r->x31 = -1;
     switch (r->x30) {

@@ -6,6 +6,7 @@
  * the global. The cast gets the hoisted register; `m` is the value that finds no saved register, and being a constant
  * address it is rebuilt with lis/addi at each use instead of living on the stack. */
 #include "game/rQ_80163178/common.h"
+#include "game/rQ_80163178/u_8016D070.h"
 /* tile test functor of lbl_803877D0 */
 struct KindTest {
     void* vt;
@@ -19,9 +20,7 @@ struct KindTest {
 };
 extern "C" {
 extern ListHdr lbl_803E7320[];
-extern s16 lbl_8036B278[]; /* x, y offsets of the neighbour tiles, 0x7FFF ends the list */
 extern u8 lbl_80387308[];  /* vtable of the unit filter */
-extern u8 lbl_803877D0[];  /* vtable of KindTest */
 void fn_80165F94(Unit*, int, int);
 void fn_80165E18(Unit*, int, int);
 void fn_80166110(Unit*, int, int);
@@ -40,7 +39,7 @@ static inline u8 T0(Map* m, int x, int y) { return m->ter[0][(s8)x + (s8)y * 0x4
 /* number of units around the tile that pass the filter */
 static inline int Cnt(Unit* u, s16 y, s16 x, Filt& g) {
     int n = 0;
-    s16* d;
+    const s16* d;
     g.u = u;
     g.vt = lbl_80387308;
     for (d = lbl_8036B278; *d != 0x7FFF; d += 2) {

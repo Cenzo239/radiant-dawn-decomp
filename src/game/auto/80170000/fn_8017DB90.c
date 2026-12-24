@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #if TARGET_PC
 FE10_PROTO void fn_800620A8(void *, float, float);
 FE10_PROTO void * fn_80081194(void *, void *);
@@ -6,8 +7,20 @@ FE10_PROTO void * fn_80081194(void *, void *);
 M2C_UNK fn_800620A8();
 s8 * fn_80081194();
 #endif
-extern u8 lbl_80387BD0[0x18];
 extern u8 lbl_803CAB38[0x988];
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8017DB38(s8 *);
+#pragma push
+#pragma pool_strings off
+void *lbl_80387BD0[6] = {
+    (void *)0x2003, (void *)"E_FocusProc",
+    (void *)0x100A,
+    (void *)0x201A, (void *)fn_8017DB38,
+    0,
+};
+#pragma pop
+#endif
 
 void fn_8017DB90(
 #if TARGET_PC

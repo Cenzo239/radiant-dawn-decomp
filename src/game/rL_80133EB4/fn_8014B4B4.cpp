@@ -1,4 +1,5 @@
-#include "game/rL_80133EB4/talk.h"
+/* Talk window: screen fade out, going on after a pause, the process E_TalkAway. */
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma auto_inline off
 extern "C" {
 static inline void B4(Talk* t) {
@@ -8,23 +9,23 @@ static inline void B4(Talk* t) {
     } else if (fn_800C7FE8() & 8) {
         t->x1f2 = 5;
     } else {
-        if (!(lbl_804CB878 & 0x80)) t->x1f2 = 0;
+        if (!(lbl_804CB878.f & 0x80)) t->x1f2 = 0;
         fn_800C835C(3, lbl_804181AC.x204);
     }
 }
 void fn_8014B4B4(void) { B4(&lbl_804181AC); }
-static inline void Adv(Talk* t) { lbl_804CB878 &= ~0x30; t->cur = t->cur + 2; }
-static inline void Adv2(Talk* t) { char* c = t->cur; lbl_804CB878 &= ~0x30; t->cur = c + 2; }
+static inline void Adv(Talk* t) { lbl_804CB878.f &= ~0x30; t->cur = t->cur + 2; }
+static inline void Adv2(Talk* t) { char* c = t->cur; lbl_804CB878.f &= ~0x30; t->cur = c + 2; }
 void fn_8014C59C(void) {
     if (lbl_804181AC.proc == 0 || fn_80083B84(lbl_80386A98) == 0) return;
-    fn_8014D350(&lbl_804CB878);
+    fn_8014D350(&lbl_804CB878.f);
     fn_80083174(lbl_804181AC.proc);
     {
         Talk* t = &lbl_804181AC;
-        t->cur += 2; lbl_804CB878 &= ~0x30;
+        t->cur += 2; lbl_804CB878.f &= ~0x30;
         fn_80083DC4(lbl_804181AC.proc, 0);
     }
-    fn_8014D220(&lbl_804CB878);
+    fn_8014D220(&lbl_804CB878.f);
     if (lbl_804CB700 & 1) {
         fn_8014B650(lbl_804181AC.proc);
     } else {
@@ -41,7 +42,7 @@ void fn_8014C8AC(PT* p) {
     int i2;
 /*E*/
     t = p->t;
-    if (t->x1e9 != 0 || (lbl_804CB878 & 0x8000)) {
+    if (t->x1e9 != 0 || (lbl_804CB878.f & 0x8000)) {
         fn_800C900C(3, 0x85);
         fn_80083B78(p);
     } else {

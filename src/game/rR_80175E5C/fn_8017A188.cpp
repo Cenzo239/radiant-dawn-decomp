@@ -41,10 +41,8 @@ struct Panel {
 
 struct Tag { Tag() {} char c; };
 extern "C" {
-extern u8 lbl_804CA7C4;
 int strlen(const char*);
 void fn_800250B0(Str*, int, u32, const char*, const char*, Tag);
-extern u8 lbl_80387C38[];
 void* fn_80083B84(void*);
 void* fn_80081050(void*, void*);
 void fn_80010960();
@@ -167,6 +165,11 @@ void fn_8017A968(Panel* p, const char* name) {
     }
 }
 
+extern C4 lbl_804CA7C4; /* colour of the panel */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+C4 lbl_804CA7C4 = {0x00, 0x00, 0x00, 0xFF};
+#endif
+
 Panel* fn_8017AA08(Panel* p) {
     p->s0.h.cap = 0;
     p->s0.h.len = 0;
@@ -178,7 +181,7 @@ Panel* fn_8017AA08(Panel* p) {
     p->g = 400.0f;
     p->b = 100.0f;
     p->x3 = 0xFF;
-    C4 c = *(C4*)&lbl_804CA7C4;
+    C4 c = lbl_804CA7C4;
     p->col.r = c.r;
     p->col.g = c.g;
     p->col.b = c.b;
@@ -226,6 +229,23 @@ static inline void Scale(Fade* o, int pct, int dur, s16 mode) {
     c.b = b > 0xFF ? 0xFF : b;
     Start(o, c, dur, mode);
 }
+
+#if !TARGET_PC
+void fn_8017F13C(u8*);
+void fn_8017F138(int);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387C38[10] = {
+    (void*)0x2003, (void*)"E_FogChange",
+    (void*)0x2004, (void*)fn_8017F13C, /* puts the colour back */
+    (void*)0x100A,
+    (void*)0x1001, /* label 0: a new fade */
+    (void*)0x201A, (void*)fn_8017F138,
+    (void*)0x100B,
+    0,
+};
+#pragma pop
+#endif
 
 #pragma use_lmw_stmw on
 Fade* fn_8017F194(int pct, int dur, s16 mode, void* parent) {

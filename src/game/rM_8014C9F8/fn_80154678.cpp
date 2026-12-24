@@ -1,5 +1,5 @@
 /* AI: best tile by counting units in range of a trap, fn_80154678. */
-#include "game/rM_8014C9F8/ai.h"
+#include "game/rM_8014C9F8/u_80152274.h"
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 class TF {
 public:
@@ -10,20 +10,17 @@ struct Vis { void* vt; void* arg; };
 extern "C" {
 extern u8 lbl_803CB770[];
 extern u8 lbl_803E7320[];
-extern u8 lbl_80386ED0[];
 extern void* lbl_804CA510;
 extern int fn_8011B77C(void*, void*);
 extern int fn_801658E4(Unit*, int, int);
 extern u16 fn_801676D8(int, int);
 extern int fn_8016D11C(Unit*);
 extern u8* fn_80066130(void*, int, int, int);
-extern void* fn_80066D18(u8*);
 extern u32* fn_801116B8(void*);
 extern void fn_800CFB34(void*);
 extern u8* fn_8010B204(int);
 extern void fn_80117E30(Map*, int, int, int);
 extern void fn_80039800(Vis*, int);
-extern u8 lbl_80386EA0[];
 extern int fn_8011EF78(Unit*);
 extern void* fn_80065E10(void*);
 extern void fn_801662AC(int, int, void*, int, int);

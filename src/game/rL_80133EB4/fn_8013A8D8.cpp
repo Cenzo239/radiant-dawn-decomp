@@ -1,10 +1,9 @@
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw on
 extern "C" {
-extern u8 lbl_804CB830;
 extern u8 lbl_803EC898[];
 extern u32 lbl_804CB5F4;
-extern MapModel* lbl_804CB860;
 
 extern void fn_8013450C(QTNode*, QTNode*);
 extern void fn_80134F90(MapModel*);
@@ -29,9 +28,6 @@ extern u8* fn_80010BB0(int);
 extern u8* fn_80010DA4(u8*,int);
 extern f32 fn_8001EF30(f32,f32,f32,f32);
 
-struct Color{u8 r,g,b,a;};
-extern Color lbl_80413BF8[];
-extern Color lbl_80413BE8[];
 struct Env { u8 pad[0x6a]; u8 x6a,x6b; f32 x6c,x70,x74; };
 
 static inline f32 Lerp(u8 a,u8 b,int p){ return fn_8001EF30(a,b,100.0f,p); }
@@ -68,78 +64,8 @@ extern int fn_80076F54(const char*);
 #endif
 extern int* fn_80077064(const char*);
 extern int fn_80291188(const char*, const char*);
-extern char lbl_803694D4[];
-extern char lbl_8036969B[];
-extern char lbl_803696A2[];
-extern char lbl_80369673[];
 struct SndMap { char* name; u8 a, b; u8 pad[2]; f32 x, y, z; };
 struct Env2 { u8 pad[0x6A]; u8 a, b; f32 x, y, z; };
-extern MapModel* fn_8013B9A8(void);
-extern int fn_801CA1E8(Mesh*);
-extern int fn_801CA228(Mesh*);
-extern int fn_801CA218(Mesh*);
-extern int fn_801CA260(Mesh*);
-extern void fn_801379F8(MapModel*, int);
-void fn_8013BC74(void* a, int all) {
-    Mesh* list[66];
-    MapModel* mm = fn_8013B9A8();
-    if (mm) {
-        int n = 0;
-        int i;
-        for (i = 0; i < mm->nMesh; i++) {
-            Mesh* m = MeshAt(mm, i);
-            if (fn_801CA1E8(m) && fn_801CA228(m) == 0 && (all || fn_801CA218(m) == 0) && fn_801CA260(m)) {
-                list[n++] = m;
-                m->flags |= 8;
-            }
-        }
-        fn_801379F8(mm, 0);
-        for (i = 0; i < n; i++) list[i]->flags &= ~8;
-    }
-}
-class QO;
-struct Quake { u8 pad[0x30]; int x30, x34, x38, x3c; f32 x40; QO* x44; };
-struct QB { u8 pad[0x6C]; };
-class QO : public QB { public: virtual void v08(Vec*); };
-extern Vec lbl_803696C0;
-extern f64 fn_80295940(f32);
-extern void fn_803134A8(f32, Vec*, Vec*);
-extern void fn_80312654(void*, int, f32);
-extern void fn_80312DB4(void*, Vec*, Vec*);
-extern void* fn_8000FB88(void);
-extern void fn_80312444(void*, void*);
-extern u32 fn_80089ED0(void);
-extern void fn_80083B78(void*);
-extern f32 fn_8001EF30(f32, f32, f32, f32);
-/* Named literals: the build copies fn_8013BEE4 into the TU of the functions
- * below (inline copy); fresh literals there would shift that unit's pool. */
-extern const f32 lbl_804CDEF8; /* 6.2831855f */
-extern const f32 lbl_804CDEFC; /* 0.017453292f */
-void fn_8013BEE4(Quake* q) {
-    u8 m0[0x30];
-    u8 m1[0x30];
-    Vec v = lbl_803696C0;
-    q->x3c++;
-    f32 s = fn_80295940(fn_8001EF30(0.0f, lbl_804CDEF8, q->x38, q->x3c));
-    fn_803134A8(s * q->x40, &v, &v);
-    fn_80312654(m0, 0x7A, lbl_804CDEFC * q->x34);
-    fn_80312DB4(m0, &v, &v);
-    fn_80312444(fn_8000FB88(), m1);
-    fn_80312DB4(m1, &v, &v);
-    {
-        Vec t = v;
-        q->x44->v08(&t);
-    }
-    if (q->x3c >= q->x38) {
-        q->x3c = 0;
-        if (q->x30 > 0) q->x30--;
-        if (q->x30 == 0) {
-            fn_80083B78(q);
-        } else {
-            q->x34 = fn_80089ED0() % 360;
-        }
-    }
-}
 
 struct SndEnv { void* name; char* snd; u8 a, b; u8 pad[2]; Vec pos; };
 #if TARGET_PC
@@ -173,7 +99,7 @@ void fn_8013A8D8(MapModel* mm, void* arg) {
     if (name && mm->xb1 != 3) {
         w = found;
         n = 0;
-        f = lbl_803694D4 + 0x19F;
+        f = STR_SND_ENV_DATA;
         if (fn_80076F54(f)) {
             int* d = fn_80077064(f);
             c = *d;
@@ -196,7 +122,7 @@ void fn_8013A8D8(MapModel* mm, void* arg) {
             b = e2->b;
             if (e2->snd && fn_80076F54(e2->snd)) {
                 s = e2->snd;
-                if ((char*)fn_80291480(s, lbl_803694D4 + 0x1AC) == s) {
+                if ((char*)fn_80291480(s, STR_SFX_ENV_FIRE) == s) {
                     m = fn_80135934(mm, fire++, 0x10000000, 0x10);
                     if (m == 0) continue;
                     vol = 0.0f;

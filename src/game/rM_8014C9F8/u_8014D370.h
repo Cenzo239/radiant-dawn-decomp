@@ -82,6 +82,19 @@ int lbl_804CB89C;
 u8 lbl_804CB8A0;
 u8 lbl_804CB8A1;
 }
+
+/* The string pool of the original file (.rodata lbl_80369C30). The second string belongs to a function that the link
+ * dropped. This is scaffolding, not game code: it only puts the strings in their original order. Nothing calls it, so
+ * the linker drops it too. */
+#pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
+#pragma force_active off
+void SnowStringPool(const char** p) {
+    p[0] = "zmap/common.tpl";   /* 0x00 */
+    p[1] = "gmap/tpl/gmap.tpl"; /* 0x10 */
+}
+#pragma pop
 #endif
 
 #endif

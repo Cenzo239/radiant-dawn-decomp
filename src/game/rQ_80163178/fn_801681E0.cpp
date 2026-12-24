@@ -10,8 +10,13 @@ typedef int (*CmpF)(u32, u32);
 struct Cmp { CmpF f; };
 
 extern "C" {
-extern int lbl_804CA7B4;
-extern int lbl_804CA7B8;
+/* where each instance of the quicksort looks for its pivot next, -4 to 4 (a static of the template) */
+extern int lbl_804CA7B4; /* fn_801681E0 */
+extern int lbl_804CA7B8; /* fn_80168558 */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+int lbl_804CA7B4 = -4;
+int lbl_804CA7B8 = -4;
+#endif
 void fn_801688D0(u32* a, u32* b, u32* c, Cmp* f);
 void fn_80168558(u32* first, u32* last, Cmp* comp);
 }

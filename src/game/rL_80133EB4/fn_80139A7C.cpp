@@ -15,6 +15,7 @@
  *   leaves r27 and r28 for `name` and `heap`.
  * - LoadGroups is an inline with its own buffer: d, g and i are coloured before `f`. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
 
 struct QTNode {
@@ -75,9 +76,7 @@ struct Camera {
 };
 
 extern "C" {
-extern u8 lbl_80386148[];
 extern Map lbl_803EC898;
-extern const char lbl_803694D4[]; /* string pool */
 
 extern long long OSGetTime(void);
 extern char* strcpy(char*, const char*);
@@ -112,7 +111,7 @@ extern u32 fn_8023F9F4(void*);
 
 static inline void LoadGroups(MapModel* mm, const char* dir) {
     char desc[0x40];
-    fn_80290DDC(desc, lbl_803694D4 + 0x99, mm->name);
+    fn_80290DDC(desc, STR_MAPDESC, mm->name);
     if (fn_80076F54(desc)) {
         void* d = fn_80077064(desc);
         if (mm->nGroup > 0) mm->group = (MapGroup*)fn_800791B0(mm->nGroup * sizeof(MapGroup));
@@ -185,6 +184,22 @@ static inline void CreateQuadtree(MapModel* mm) {
     mm->quad = CreateNode3(mm);
 }
 
+/* E_MapDisp, the parent of the processes that draw the effects and the weather of the map. It does nothing itself:
+ * 0x2003 name, 0x100B wait for the end, 0 end. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_80386148[4] = {
+    (void*)0x2003, (void*)"E_MapDisp",
+    (void*)0x100B,
+    0
+};
+#pragma pop
+#else
+extern void* lbl_80386148[4];
+#endif
+
 int fn_80139A7C(MapModel* mm, const char* name, void* heap) {
     char dir[0x40];
     void* f;
@@ -194,12 +209,12 @@ int fn_80139A7C(MapModel* mm, const char* name, void* heap) {
     strcpy(mm->name, name);
     switch (mm->kind) {
     case 0:
-        fn_80290DDC(dir, lbl_803694D4 + 0x167, lbl_803694D4 + 0x155, name);
-        f = fn_8017F37C(dir, lbl_803694D4 + 0x15B, lbl_803694D4 + 0x16D);
-        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(dir, lbl_803694D4 + 0x15B, lbl_803694D4 + 0x172);
+        fn_80290DDC(dir, STR_MODEL_DIR, STR_ZMAP_DIR, name);
+        f = fn_8017F37C(dir, STR_ZMAP_FILE, STR_CMP);
+        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(dir, STR_ZMAP_FILE, STR_PAK);
         if (fn_8023F9F4(f) == 0x40000) return 0;
         mm->pack = fn_8023F1A4(f, heap);
-        mm->bin = fn_80075D78(fn_8017F37C(dir, lbl_803694D4 + 0x177, 0));
+        mm->bin = fn_80075D78(fn_8017F37C(dir, STR_MAP_BIN, 0));
         mm->scale = 0.2f;
         fn_8010DB48(mm->name);
         fn_80136164(mm);
@@ -216,12 +231,12 @@ int fn_80139A7C(MapModel* mm, const char* name, void* heap) {
     case 1:
     case 2:
     case 3:
-        fn_80290DDC(dir, lbl_803694D4 + 0x167, lbl_803694D4 + 0x15F, name);
-        f = fn_8017F37C(dir, lbl_803694D4 + 0x164, lbl_803694D4 + 0x16D);
-        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(dir, lbl_803694D4 + 0x164, lbl_803694D4 + 0x172);
+        fn_80290DDC(dir, STR_MODEL_DIR, STR_ZBG_DIR, name);
+        f = fn_8017F37C(dir, STR_ZBG_FILE, STR_CMP);
+        if (fn_8023F9F4(f) == 0x40000) f = fn_8017F37C(dir, STR_ZBG_FILE, STR_PAK);
         if (fn_8023F9F4(f) == 0x40000) return 0;
         mm->pack = fn_8023F1A4(f, heap);
-        mm->bin = fn_80075D78(fn_8017F37C(dir, lbl_803694D4 + 0x177, 0));
+        mm->bin = fn_80075D78(fn_8017F37C(dir, STR_MAP_BIN, 0));
         mm->scale = 3.0f;
         fn_80136164(mm);
         fn_80136348(mm);
@@ -248,8 +263,8 @@ int fn_80139A7C(MapModel* mm, const char* name, void* heap) {
     c->x14c = 30.0f;
     c->x148 = c->xc / c->x10;
     fn_8000FA18(0, 2.0f, 2000.0f);
-    fn_8023F1A4(lbl_803694D4 + 0x17F, 0);
-    mm->commonTex = fn_8001D3B4(lbl_803694D4 + 0x18F);
+    fn_8023F1A4(STR_COMMON_CMP, 0);
+    mm->commonTex = fn_8001D3B4(STR_COMMON_TPL);
     mm->x14 = fn_801436DC(mm->x10);
     mm->x18 = fn_80146A4C(mm->x10);
     fn_8013A638(mm);

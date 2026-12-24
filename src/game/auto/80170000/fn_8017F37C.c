@@ -5,7 +5,10 @@ FE10_PROTO char * fn_80291110(char *, char *);
 M2C_UNK fn_80291110();
 #endif
 M2C_UNK strcpy();
-extern u8 lbl_80418640[0x40];
+extern char lbl_80418640[0x40]; /* the path the function returns: arg0 + arg1 + arg2 */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+char lbl_80418640[0x40];
+#endif
 
 M2C_UNK *fn_8017F37C(
 #if TARGET_PC

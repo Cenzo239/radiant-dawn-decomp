@@ -13,8 +13,8 @@ struct Terrain {
     u8* attr; /* 0x8: byte 6 != 0 for a shelter tile, byte 7 holds flag 0x40 */
 };
 extern "C" {
-extern s16 lbl_8036B060[][2]; /* x, y offsets of the four neighbours */
-extern u8 lbl_80387308[];     /* vtable of the tile filter */
+extern const s16 lbl_8036B060[4][2]; /* x, y offsets of the four neighbours */
+extern u8 lbl_80387308[];            /* vtable of the tile filter */
 void fn_80165F94(Unit*, int, int);
 int fn_801658E4(Unit*, s8, s8);
 u16 fn_801676D8(int, int);
@@ -25,6 +25,10 @@ int fn_8011799C(Map*, int, int);
 u8 fn_80118098(Map*, int, int);
 Terrain* fn_801181E8(Map*, int, int);
 Terrain* fn_8010B240(u8);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+const s16 lbl_8036B060[4][2] = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 } };
+#endif
 }
 static inline u8 UnitId(Unit* u) { return u->tid; }
 /* terrain of the first neighbour that has flag 0x40, 0 when there is none */

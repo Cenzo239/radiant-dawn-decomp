@@ -7,7 +7,7 @@
  * What made it exact: the movement is set through a ternary (k < 0 ? range : k), which keeps the sign
  * extension at the join (extsb r0 / extsh r23,r0; an if that assigns k folds it), and |v| is an inline
  * ternary instead of the __abs intrinsic. */
-#include "game/rM_8014C9F8/types.h"
+#include "game/rM_8014C9F8/u_80158C8C.h"
 #pragma auto_inline off
 
 struct Unit {
@@ -19,17 +19,6 @@ struct Unit {
     u16 step;       /* 0x3B8: next point of the patrol route */
     u8 pad3BA[0x3D0 - 0x3BA];
     u8 path[0x20];  /* 0x3D0: moves, ended by 0x40 */
-};
-
-/* The current script command, lbl_804CB8B8. */
-struct AiCmd {
-    int op;      /* 0x00 */
-    int a;       /* 0x04 */
-    int b;       /* 0x08 */
-    int c;       /* 0x0C */
-    int d;       /* 0x10 */
-    u32 fl;      /* 0x14 */
-    s16* x;      /* 0x18 */
 };
 
 /* lbl_803CA870: the action the AI will take. */
@@ -67,7 +56,6 @@ struct Map {
 static inline int Abs(int v) { return v < 0 ? -v : v; }
 
 extern "C" {
-extern AiCmd* lbl_804CB8B8;
 extern int lbl_804CB8B4;
 extern AiAct lbl_803CA870;
 extern AiCfg lbl_804183F0;
@@ -95,7 +83,7 @@ void fn_8015CC24(Unit* u) {
     int ty;
     if (!(lbl_804183F0.flags & 2) && !(u->w3B4 & 0x7000000)) {
         path = u->path;
-        pts = c->x;
+        pts = (s16*)c->x;
         s16 k = c->c;
         mv = k < 0 ? fn_8012408C(u) : k;
         moved = 0;

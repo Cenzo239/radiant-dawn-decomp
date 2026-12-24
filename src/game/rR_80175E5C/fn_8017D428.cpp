@@ -23,7 +23,6 @@ struct WaveB {
 };
 
 extern "C" {
-extern const WVec lbl_8036B468;
 int fn_80007630(void*, const char*);
 u8* fn_800080B8(void*);
 void fn_80312DB4(void*, WVec*, WVec*);
@@ -47,7 +46,7 @@ void fn_8017D428(WaveB* o) {
     int y;
     int n = fn_80007630(o->model, STR_WAVEB);
     if (n >= 0) {
-        WVec v = lbl_8036B468;
+        WVec v = {1.0f, 1.0f, 1.0f};
         fn_80312DB4(fn_800080B8(o->model) + n * 0x30, &v, &v);
         o->scale = (int)v.x;
         o->tile = 32.0f * v.y;

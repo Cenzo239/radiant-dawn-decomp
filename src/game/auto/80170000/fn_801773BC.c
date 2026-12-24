@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO void * fn_80081050(void *, void *);
@@ -7,7 +8,20 @@ FE10_PROTO void * fn_8008580C(void *, void *);
 s8 * fn_80081050();
 s32 fn_8008580C();
 #endif
-extern u8 lbl_80387A58[0x20];
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_80177390(s32);
+void fn_801773A8(u8 *);
+#pragma push
+#pragma pool_strings off
+void *lbl_80387A58[7] = {
+    (void *)0x2003, (void *)"E_TreeProc",
+    (void *)0x2004, (void *)fn_80177390, /* ends the parents of the leaves that are left */
+    (void *)0x201A, (void *)fn_801773A8,
+    0,
+};
+#pragma pop
+#endif
 
 void
 #if TARGET_PC

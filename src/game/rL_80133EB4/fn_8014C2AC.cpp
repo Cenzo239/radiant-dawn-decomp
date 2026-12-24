@@ -1,5 +1,5 @@
 /* Talk teardown (restart/close paths). */
-#include "game/rL_80133EB4/talk.h"
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -47,12 +47,12 @@ void fn_8014C64C(void) {
         lbl_804181AC.proc = 0;
         lbl_804181AC.cur = 0;
         fn_8014CFEC();
-        if (lbl_804CB878 & 0x80) {
+        if (lbl_804CB878.f & 0x80) {
             fn_80068C08();
-            lbl_804CB878 &= ~0x80;
+            lbl_804CB878.f &= ~0x80;
         }
         lbl_804CB700 &= ~0x8002;
-        fn_8014D364(&lbl_804CB878);
+        fn_8014D364(&lbl_804CB878.f);
         {
             t3 = &lbl_804181AC;
             for (i3 = 0; i3 < 8; i3++, t3 = (Talk*)((u8*)t3 + 4)) {
@@ -77,7 +77,7 @@ void fn_8014C2AC(void* a) {
     void* p;
     const char* s;
     u32 n;
-    if (lbl_804CB878 & 0x100) {
+    if (lbl_804CB878.f & 0x100) {
         p = fn_80083B84(lbl_80386A98);
         if (p) {
     if (lbl_804181AC.proc) {
@@ -111,12 +111,12 @@ void fn_8014C2AC(void* a) {
         lbl_804181AC.proc = 0;
         lbl_804181AC.cur = 0;
         fn_8014CFEC();
-        if (lbl_804CB878 & 0x80) {
+        if (lbl_804CB878.f & 0x80) {
             fn_80068C08();
-            lbl_804CB878 &= ~0x80;
+            lbl_804CB878.f &= ~0x80;
         }
         lbl_804CB700 &= ~0x8002;
-        fn_8014D364(&lbl_804CB878);
+        fn_8014D364(&lbl_804CB878.f);
         {
             t3 = &lbl_804181AC;
             for (i3 = 0; i3 < 8; i3++, t3 = (Talk*)((u8*)t3 + 4)) {
@@ -136,9 +136,9 @@ void fn_8014C2AC(void* a) {
     if ((t->str0 >> 31) == 0) n = *(u8*)&t->str0 & 0x7F; else n = t->str1;
     fn_800250B0(&lbl_804181AC.str0, 0, n, s, s + strlen(s), Empty());
     lbl_804181AC.cur = (lbl_804181AC.str0 >> 31) == 0 ? (char*)&lbl_804181AC.str0 + 1 : lbl_804181AC.strp;
-    lbl_804CB878 &= ~0x30;
+    lbl_804CB878.f &= ~0x30;
     fn_80083DC4(lbl_804181AC.proc, 0);
-    fn_8014D220(&lbl_804CB878);
+    fn_8014D220(&lbl_804CB878.f);
     if (lbl_804CB700 & 1) {
         fn_8014B650(lbl_804181AC.proc);
     } else {

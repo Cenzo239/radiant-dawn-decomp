@@ -1,16 +1,17 @@
-/* AI: pick a tile to move to from a list, fn_8015DE48 and fn_8015E238. */
+/* AI scripts: CP_RANDOMREWARPMOVE (fn_8015DE48) and CP_SAFETYREWARPMOVE (fn_8015E238): the unit goes with its rewarp staff to
+ * a tile in reach, a random one or the one that costs least. Argument x: list of tiles to choose from, NULL for all. */
 #define fn_8012A088 fn_8012A088_u16
 #include "game/rM_8014C9F8/ai.h"
 #undef fn_8012A088
+#include "game/rM_8014C9F8/u_80158C8C.h"
 extern "C" void fn_8012A088(Unit*, int);
 #define ABS(a) ((a) < 0 ? -(a) : (a))
-struct Cmd { int op, a, b, c, d; u32 fl; s16* x; u32 y; u32 z; };
 struct Pt { s8 x, y; };
 extern "C" {
-extern Cmd* lbl_804CB8B8;
+#if TARGET_PC
 extern void* lbl_804CB8B4;
+#endif
 extern u8 lbl_803E7320[];
-extern char lbl_8036AB58[];
 extern int fn_80089C88(int);
 extern void* fn_8010B228(const char*);
 extern s8 fn_8012C9BC(Unit*, void*);
@@ -30,7 +31,7 @@ extern Pt* fn_800CFD18(void*, int);
 #if TARGET_PC
 extern FE10_PROTO void fn_80129550(Unit*, ptr32<const void>);
 #else
-extern void fn_80129550(Unit*, void*);
+extern void fn_80129550(Unit*, int);
 #endif
 
 static inline BOOL InList(s16* p, s16 y, s16 x) {
@@ -43,6 +44,8 @@ static inline BOOL InList(s16* p, s16 y, s16 x) {
     }
     return r;
 }
+#pragma pool_strings on
+#pragma readonly_strings on /* lbl_8036AB58, the string pool of the original file */
 #pragma use_lmw_stmw on
 void fn_8015DE48(Unit* u) {
     
@@ -53,7 +56,7 @@ void fn_8015DE48(Unit* u) {
     int uy;
     int x1;
     int y;
-    Cmd* c;
+    AiCmd* c;
     int x;
     int sl;
     AiCfg* cfg;
@@ -66,11 +69,11 @@ void fn_8015DE48(Unit* u) {
     c = lbl_804CB8B8;
     cfg->res[c->a] = 0;
     if (c->a > fn_80089C88(100)) {
-        it = fn_8010B228(lbl_8036AB58);
+        it = fn_8010B228("IID_REWARP");
         sl = fn_8012C9BC(u, it);
         if (sl >= 0 && fn_8012BB48(u, it)) {
             rng = 0;
-            list = c->x;
+            list = (s16*)c->x;
             if ((lbl_804183F0.flags & 2) || (u->w3B4 & 0x7000000)) {
                 fn_80114B44(m, 6, -1);
                 fn_80114888(m, 6);
@@ -146,7 +149,7 @@ void fn_8015E238(Unit* u) {
     int x1;
     void* it;
     int y;
-    Cmd* c;
+    AiCmd* c;
     int x;
     AiCfg* cfg;
     Map* m;
@@ -160,11 +163,11 @@ void fn_8015E238(Unit* u) {
     c = lbl_804CB8B8;
     cfg->res[c->a] = 0;
     if (c->a > fn_80089C88(100)) {
-        it = fn_8010B228(lbl_8036AB58);
+        it = fn_8010B228("IID_REWARP");
         sl = fn_8012C9BC(u, it);
         if (sl >= 0 && fn_8012BB48(u, it)) {
             rng = 0;
-            list = c->x;
+            list = (s16*)c->x;
             if ((lbl_804183F0.flags & 2) || (u->w3B4 & 0x7000000)) {
                 fn_80114B44(m, 6, -1);
                 fn_80114888(m, 6);

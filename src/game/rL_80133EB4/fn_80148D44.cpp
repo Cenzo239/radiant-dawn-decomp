@@ -1,20 +1,14 @@
-/* fn_80148D44: exact (round m5). Talk per-frame step. The retry counter is a u16 field of the flag word lbl_804CB878, declared here as a struct and accessed as lbl_804CB878.ctr: that makes the compiler hoist its sda address last. */
-
-/* talk.h declares lbl_804CB878 as u32; here it is the flag word plus the u16 retry counter. */
-#define lbl_804CB878 lbl_804CB878_u32
-#include "game/rL_80133EB4/talk.h"
-#undef lbl_804CB878
+/* fn_80148D44: exact (round m5). Talk per-frame step. The counter is accessed as a field of the state struct
+ * (lbl_804CB878.ctr): that makes the compiler hoist its sda address last. */
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
 struct SB { u8 l : 1; u8 n : 7; };
 static inline void F18(Talk* t) { if (t->x18) { fn_800D42A0(t->x18); t->x18 = 0; } }
 static inline void F14(Talk* t) { if (t->x14) { fn_80081A90(t->x14); t->x14 = 0; } }
-extern u8 lbl_80413F10[];
 extern void fn_8014B244(Talk*);
 
-struct TF { u32 f; u16 ctr; };
-extern TF lbl_804CB878;
 #define CUR (*(u8**)&lbl_804181AC.cur)
 static inline BOOL IsSjisB(u8 c, const u8* p) {
     if ((c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC)) {
@@ -23,9 +17,7 @@ static inline BOOL IsSjisB(u8 c, const u8* p) {
     }
     return 0;
 }
-extern u8 lbl_80386B70[], lbl_80386B64[];
 extern int fn_80149434(Talk*, char**);
-extern int fn_80085708(void*);
 extern int fn_801513E4(void*);
 extern void fn_80151818(void*, void*);
 extern void fn_80151CC4(void*, void*);
@@ -43,23 +35,22 @@ static inline u8* CurP(Talk* t) {
 
 struct SF { u32 a : 3; u32 b : 2; u32 c : 21; u32 d : 1; u32 e : 5; };
 extern u8 lbl_803CAB38[];
-extern u8 lbl_80386B30[];
-extern u8 lbl_80386C3C[], lbl_80386C4C[], lbl_80386C5C[], lbl_80386C6C[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u32 lbl_804CA738;
+#else
+u32 lbl_804CA738 = 0xFFFFFFFF; /* the retrace of the last text sound: not two of them in a row */
+#endif
 extern u32 fn_80331194(void);
 extern SF* fn_80060728(void*);
 extern int fn_800C7F90(void);
 extern int fn_80148634(void);
 extern void fn_8014D220(u32*);
 extern u8* fn_80081194(void*, void*);
-extern void fn_80253EE4(void*, f32);
 extern void fn_800C642C(void*);
 extern void fn_800C63F0(void*, int);
 #define U1EC (*(u16*)&t->x1ec)
 #define U1EE (*(u16*)&t->x1ee)
 #define U1F0 (*(u16*)&t->x1f0)
-static inline void Inc() { ((TF*)&lbl_804CB878)->ctr = ((TF*)&lbl_804CB878)->ctr + 1; }
-static inline void Inc3(TF* f) { f->ctr = f->ctr + 1; }
 static inline int Step(void) {
     int n;
     int i;
@@ -76,7 +67,7 @@ retry:
     default:
         break;
     }
-    if (fn_80085708(lbl_80386B70) || fn_80085708(lbl_80386B64)) return 2;
+    if (TalkScrolls() || TalkFades()) return 2;
     if (fn_801513E4(CurP(&lbl_804181AC))) {
         fn_80151818(CurP(&lbl_804181AC), lbl_804181AC.proc);
         return 2;
@@ -91,19 +82,19 @@ retry:
         if ((s32)c == 0x23) {
             n = fn_800CAB40(CUR);
             for (i = 0; i < n; i++) {
-                fn_8014EE28(lbl_80413F10, (s8)*CUR);
+                fn_8014EE28(&lbl_80413F10, (s8)*CUR);
                 fn_80151360(CurP(&lbl_804181AC), (s8)*CUR++);
             }
             goto retry;
         } else {
             if (!IsSjisB(c, CUR)) {
                 fn_80151360(CurP(&lbl_804181AC), (s8)c);
-                fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
             } else {
                 fn_80151360(CurP(&lbl_804181AC), (s8)c);
-                fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
                 fn_80151360(CurP(&lbl_804181AC), (s8)*CUR);
-                fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
             }
             *(u16*)&lbl_804181AC.x1ec = *(u16*)&lbl_804181AC.x1f0;
         }
@@ -201,13 +192,7 @@ void fn_80148D44(void) {
         if (U1EC == 0 && !(lbl_804CB878.f & 0x10000) && lbl_804CA738 != fn_80331194() - 1) {
             lbl_804CA738 = fn_80331194();
             if (fn_80060728(lbl_803CAB38)->d == 0) {
-                switch (t->x1f3) {
-                case 0: break;
-                case 1: fn_80253EE4(lbl_80386C6C, 0.0f); break;
-                case 2: fn_80253EE4(lbl_80386C5C, 0.0f); break;
-                case 3: fn_80253EE4(lbl_80386C4C, 0.0f); break;
-                case 4: fn_80253EE4(lbl_80386C3C, 0.0f); break;
-                }
+                TalkSound(t->x1f3);
             }
         }
 #undef t

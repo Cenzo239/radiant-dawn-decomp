@@ -7,10 +7,10 @@
  * compiler's own strength-reduced temporary. `v` is set through a reference (as an inline's result it would be coloured
  * after `b`). buf[idx] and *q are read twice, which makes the address and the value compiler temporaries. */
 #include "game/rQ_80163178/common.h"
+#include "game/rQ_80163178/u_801658E4.h"
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 struct ItemInfo { u32 w0; u32 flags; };
 extern "C" {
-extern char lbl_8036B100[]; /* allocation name */
 void fn_80114B44(Map*, int, int);
 void* fn_80078CCC(int, const char*, int);
 void DCZeroRange(void*, u32);
@@ -102,7 +102,7 @@ extern "C" void fn_80167704(u8* team) {
     int i;
     fn_80114B44(m, 8, 0);
     size = ((s16)(lbl_803EC898.w * m->h) + 0x1F) & ~0x1F;
-    buf = (u8*)fn_80078CCC(size, lbl_8036B100, 0);
+    buf = (u8*)fn_80078CCC(size, "", 0);
     DCZeroRange(buf, size);
     dirty = 0;
     for (y = m->y0; y <= m->y1 - 1; y++) {

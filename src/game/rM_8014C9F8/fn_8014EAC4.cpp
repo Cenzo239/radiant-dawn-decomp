@@ -3,6 +3,8 @@
  * In fn_8014EAC4 the loop walks a Fog* that steps by sizeof(Layer) and reads l->l[0] (the original's
  * strength-reduced pointer starts as a copy of p, offsets 0x30..), which puts the counter's li before the copy. */
 #include "game/rM_8014C9F8/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 
 struct Color {
     u8 r, g, b, a;
@@ -25,7 +27,6 @@ struct Fog : Proc {
 extern "C" {
 
 extern u8* lbl_804CB888;
-extern char lbl_80369C30[];
 
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -41,7 +42,7 @@ extern void fn_800803C8(f32, f32, f32, f32);
 extern void fn_80080308(void);
 extern void fn_80080578(int);
 extern void fn_80080940(Color, Color, Color, Color);
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*);
 
 #define WHITE(al) ((Color){0xFF, 0xFF, 0xFF, (al)})
 
@@ -73,7 +74,7 @@ extern u8 lbl_80386D20[];
 /* script of the process: name, free the texture at the end, draw every frame. Its short name string is .sdata2
    (lbl_804CE228), after the colour templates of fn_8014EAC4. */
 #pragma push
-#pragma readonly_strings on
+#pragma pool_strings off
 void* lbl_80386D20[] = {(void*)0x2003, (void*)"E_Sand", (void*)0x1007, (void*)0x2004, (void*)fn_8014EABC,
                         (void*)0x201A, (void*)fn_8014EAC4, 0};
 #pragma pop
@@ -96,7 +97,7 @@ void fn_8014ECD4(f32 z, void* parent) {
     p->l[1].vy = 0;
     p->l[1].a0 = 0x20;
     p->l[1].a1 = 0x60;
-    fn_800068A0(&lbl_804CB888, lbl_80369C30);
+    fn_800068A0(&lbl_804CB888, "zmap/common.tpl");
 }
 
 void fn_8014ED80(f32 z, void* parent) {
@@ -116,7 +117,7 @@ void fn_8014ED80(f32 z, void* parent) {
     p->l[1].vy = 0;
     p->l[1].a0 = 0;
     p->l[1].a1 = 0x80;
-    fn_800068A0(&lbl_804CB888, lbl_80369C30);
+    fn_800068A0(&lbl_804CB888, "zmap/common.tpl");
 }
 
 }

@@ -6,26 +6,12 @@
  * What made it exact: cx, cy and r are s16 (an int cx is coloured after the loops' temporaries), and
  * the chosen tile is read into two int locals, y first, shared by the distance test and the call. */
 #include "game/rM_8014C9F8/ai.h"
+#include "game/rM_8014C9F8/u_80158C8C.h"
 #pragma auto_inline off
 
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 
-/* The current script command, lbl_804CB8B8. */
-struct AiCmd {
-    int op;      /* 0x00 */
-    int a;       /* 0x04 */
-    int b;       /* 0x08 */
-    int c;       /* 0x0C */
-    int d;       /* 0x10 */
-    u32 fl;      /* 0x14 */
-    u32 x;       /* 0x18 */
-    u32 y;       /* 0x1C */
-    u32 z;       /* 0x20 */
-    u32 w;       /* 0x24 */
-};
-
 extern "C" {
-extern AiCmd* lbl_804CB8B8;
 extern int lbl_804CB8B4;
 extern void fn_80129550(Unit*, int);
 extern int fn_801658E4(Unit*, s8, s8);

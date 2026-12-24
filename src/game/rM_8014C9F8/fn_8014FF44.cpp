@@ -1,34 +1,41 @@
-/* Message log draw, fn_8014FF44. */
-/* Message log: load a script into the text ring, fn_8014F288. */
-#include "game/rM_8014C9F8/types.h"
-struct Color { u8 r,g,b,a; };
-struct Msg {
-    char names[0x10][0x20]; /* 0x0000 */
-    char lines[0x100][0x40]; /* 0x0200 */
-    int who;        /* 0x4200 */
-    int last;       /* 0x4204 */
-    char cur[0x18]; /* 0x4208 */
-    u8 pad4220[0xC];
-    int cnt;        /* 0x422C */
-    int line;       /* 0x4230 */
-    int col;        /* 0x4234 */
-    u8 fresh;       /* 0x4238 */
-    u8 pad4239;
-    s16 h423A;      /* 0x423A */
-    s16 scroll;     /* 0x423C */
-    s8 dir;         /* 0x423E */
-    s8 speed;       /* 0x423F */
-    s16 alpha;      /* 0x4240 */
-    s16 dalpha;     /* 0x4242 */
-    void* obj;      /* 0x4244 */
-    u8 b4248;       /* 0x4248 */
-};
-struct CE { const char* key; int col; };
-struct CT { CE e[0x2F]; };
+/* Message log: draw a yell (Msg.b4248), fn_8014FF44: the faces and names of its speakers and the text in their
+   colours. fn_8014FC6C draws the log of the talks. */
+#include "game/rM_8014C9F8/u_8014EE28.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369FE8) */
+
+/* Scaffolding, not game code: the strings that the functions before this one put in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_8014FA18(const char** p) {
+    p[0] = "-F*\x81\x40";
+    p[1] = "-F*";
+    p[2] = " ";
+    p[3] = "FID_";
+}
+#pragma pop
+
 extern "C" {
-extern char lbl_80369FE8[];
-extern CT lbl_80369E70;
+extern YellFaces lbl_80369E70; /* .rodata; not declared const, see u_8014EE28.h */
+
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern Color lbl_80386D90[];
+#else
+/* Text colours. The first character of a line of a yell is the digit of its colour. */
+Color lbl_80386D90[10] = {
+    {0xAF, 0xAF, 0xAF, 0xFF},
+    {0xAF, 0xAF, 0xFF, 0xFF},
+    {0xFF, 0xAF, 0xAF, 0xFF},
+    {0xFF, 0xAF, 0xFF, 0xFF},
+    {0xAF, 0xFF, 0xAF, 0xFF},
+    {0xAF, 0xFF, 0xFF, 0xFF},
+    {0xFF, 0xFF, 0xAF, 0xFF},
+    {0xFF, 0xFF, 0xFF, 0xFF},
+    {0xFF, 0xD7, 0xAF, 0xFF},
+    {0xEB, 0xC3, 0x9B, 0xFF},
+};
+#endif
+
 extern void fn_8014FC58(void);
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -66,11 +73,11 @@ extern int fn_800CA3DC(const char*, int, f32);
 extern void fn_80080A94(f32);
 #define LINE(m, n) ((m)->lines[((n) + 0x100) & 0xFF])
 
-static inline int FindCol(CT& t, const char* s) {
+static inline int FindCol(YellFaces& t, const char* s) {
     if (s == 0) {
         return -1;
     }
-    CE* e;
+    YellFace* e;
     for (e = t.e; e->key; e++) {
         if (fn_80291188(s, e->key) == 0) {
             return e - t.e;
@@ -118,7 +125,7 @@ void fn_8014FF44(Msg* m) {
         y = m->scroll % 25 + (0x191 - i * 25);
         if (s[0] == '-') {
             if (s[1] == 'F') {
-                CT t = lbl_80369E70;
+                YellFaces t = lbl_80369E70;
                 char buf[0x1C];
                 k = FindCol(t, s + 3);
                 if (k >= 0) {
@@ -132,7 +139,7 @@ void fn_8014FF44(Msg* m) {
                     fn_8007E174(NULL, 0x13);
                     fn_8007E164();
                 }
-                fn_80290DDC(buf, lbl_80369FE8 + 0x11, fn_80291314(s, '*') + 1);
+                fn_80290DDC(buf, "%s", fn_80291314(s, '*') + 1);
                 w = 0.4f * (f32)fn_800CA3DC(fn_800C4058(buf), -1, 1.0f);
                 fn_800800D4(5);
                 fn_80080330(80.0f - w, y + 0x56);

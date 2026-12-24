@@ -12,6 +12,7 @@
  * The free-tile test has to be a macro. The last pass reads the bounds through the global, except for the first row,
  * and has the trap's damage in a variable of its own. */
 #include "game/rQ_80163178/common.h"
+#include "game/rQ_80163178/u_801658E4.h"
 #pragma use_lmw_stmw off /* _savegpr_14 here, unlike the rest of the region */
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 /* one side of a battle */
@@ -34,7 +35,6 @@ struct Trap {
     u8 d[4]; /* 0x4: type 0xE: period in turns, then two factors, product / 100 is the damage */
 };
 extern "C" {
-extern char lbl_8036B100[]; /* allocation name */
 extern u8 lbl_803C8E80[];   /* battle context, one side every 0x4A0 bytes */
 extern u8 lbl_803CB770[];   /* trap list */
 extern u8 lbl_803CAB38[];   /* 0x12: current turn */
@@ -169,8 +169,8 @@ extern "C" void fn_80166720(Unit* u) {
     u16 rangedDmg;
     fn_80114B44(m, 8, 0);
     size = ((s16)(lbl_803EC898.w * m->h) + 0x1F) & ~0x1F;
-    buf = (u8*)fn_80078CCC(size, lbl_8036B100, 0);
-    save = (u16*)fn_80078CCC(fn_801148D8(m, 6), lbl_8036B100, 0);
+    buf = (u8*)fn_80078CCC(size, "", 0);
+    save = (u16*)fn_80078CCC(fn_801148D8(m, 6), "", 0);
     DCZeroRange(buf, size);
     uy = u->y;
     ux = u->x;

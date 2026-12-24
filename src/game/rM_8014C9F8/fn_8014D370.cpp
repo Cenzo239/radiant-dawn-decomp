@@ -1,9 +1,9 @@
 /* Snow particles: three flakes per process, 8014D370..8014DC50. */
 #include "game/rM_8014C9F8/u_8014D370.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369C30) */
 
 extern "C" {
-
-extern char lbl_80369C30[];
 
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -18,7 +18,7 @@ extern void fn_800800D4(int);
 extern void fn_80080388(f32, f32, f32, f32);
 extern void fn_800804F4(u8);
 extern void fn_80080308(void);
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*);
 extern void fn_80006A2C(void*);
 extern void fn_80079474(void*);
 
@@ -74,10 +74,10 @@ void fn_8014D370(FlakeProc* p) {
     }
 }
 
-void fn_8014D7F0(void) { fn_800068A0(&lbl_804CB888, lbl_80369C30); }
+void fn_8014D7F0(void) { fn_800068A0(&lbl_804CB888, "zmap/common.tpl"); }
 void fn_8014D800(void) { fn_80006A2C(&lbl_804CB888); }
 
-void fn_8014DC08(void) { fn_800068A0(&lbl_804CB888, lbl_80369C30); }
+void fn_8014DC08(void) { fn_800068A0(&lbl_804CB888, "zmap/common.tpl"); }
 
 void fn_8014DC18(Proc* p) {
     fn_80006A2C(&lbl_804CB888);

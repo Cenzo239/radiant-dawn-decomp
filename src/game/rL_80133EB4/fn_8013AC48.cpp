@@ -1,12 +1,12 @@
 /* Looks the map up in the environment sound table and copies its parameters. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
 struct SndMap { const char* name; u8 a, b; u8 pad[2]; f32 x, y, z; };
 struct Env2 { u8 pad[0x6A]; u8 a, b; f32 x, y, z; };
 struct MA2 { u8 pad0[0x8A]; char name[0x27]; u8 xb1; };
 #define MapModel MA2
 extern "C" {
-extern char lbl_803694D4[];
 #if TARGET_PC
 extern FE10_PROTO void * fn_80076F54(const char*);
 #else
@@ -22,7 +22,7 @@ static inline SndMap* FindA(const char* const& name) {
     SndMap* e;
     int i;
 /*E*/
-    f = lbl_803694D4 + 0x1BA;
+    f = STR_SND_MAP_DATA;
     if (fn_80076F54(f)) {
         d = fn_80077064(f);
         n = *d;
@@ -41,7 +41,7 @@ static inline SndMap* FindB(const char* const& name) {
     SndMap* e;
     int* d;
 /*E*/
-    f = lbl_803694D4 + 0x1BA;
+    f = STR_SND_MAP_DATA;
     if (fn_80076F54(f)) {
         d = fn_80077064(f);
         n = *d;
@@ -61,7 +61,7 @@ static inline SndMap* FindC(const char* const& name) {
     SndMap* e;
     int i;
 /*E*/
-    f = lbl_803694D4 + 0x1BA;
+    f = STR_SND_MAP_DATA;
     if (fn_80076F54(f)) {
         d = fn_80077064(f);
         n = *d;
@@ -80,13 +80,13 @@ void fn_8013AC48(MapModel* mm) {
         if (e == 0) {
             switch (mm->xb1) {
             case 0:
-                { const char* nb = lbl_803694D4 + 0x1C7; e = FindB2(nb); }
+                { const char* nb = STR_SND_MAP; e = FindB2(nb); }
                 break;
             case 1:
             case 2:
             case 3:
             case 4:
-                { const char* nc = lbl_803694D4 + 0x1CE; e = FindC(nc); }
+                { const char* nc = STR_SND_BATTLE; e = FindC(nc); }
                 break;
             }
         }

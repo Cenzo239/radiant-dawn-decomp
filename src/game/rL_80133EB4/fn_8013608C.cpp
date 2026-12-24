@@ -1,34 +1,13 @@
 /* Map model: loading of the per-map data files (.mapinst, .mapdata, .maplight, .mapfog, .mapshader, .maplink). */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 
 extern "C" {
 
-struct Color { u8 r, g, b, a; };
-
-extern char lbl_803694D4[];
 extern u8 lbl_803EC898[];
-extern u8 lbl_804CB830;
-extern u8 lbl_804CB838;
-extern u8 lbl_804CB839;
-extern u8 lbl_804CB83A;
-extern u8 lbl_804CB83B;
-extern Color lbl_804CB83C;
-extern u8 lbl_804CB83D;
-extern u8 lbl_804CB83E;
-extern u8 lbl_804CB83F;
-extern s16 lbl_804CB840;
-extern s16 lbl_804CB842;
-extern s16 lbl_804CB844;
-extern u8 lbl_804CB84C;
-extern u8 lbl_804CB84F;
-extern u8 lbl_804CB850;
-extern u8 lbl_804CB851;
-extern u8 lbl_804CB852;
 extern u8 lbl_804CA734;
-extern Color lbl_80413BE8[4];
-extern Color lbl_80413BF8[4];
 
 extern void fn_80290DDC(char*, const char*, ...);
 #if TARGET_PC
@@ -57,7 +36,7 @@ int fn_8013608C(MapModel* mm) {
     u8* p;
     Mesh* m;
     int i;
-    fn_80290DDC(path, lbl_803694D4 + 0xA4, mm->name);
+    fn_80290DDC(path, STR_MAPINST, mm->name);
     if (fn_80076F54(path) == 0) return 0;
     p = fn_80077064(path);
     if (mm->nMesh > 0) {
@@ -76,7 +55,7 @@ void fn_80136164(MapModel* mm) {
     char path[0x48];
     u8* r;
     u8 ver;
-    fn_80290DDC(path, lbl_803694D4 + 0xAF, mm->name);
+    fn_80290DDC(path, STR_MAPDATA, mm->name);
     if (fn_80076F54(path)) {
         r = fn_80077064(path);
         mm->version = ver = fn_80109A18(&r);
@@ -124,7 +103,7 @@ void fn_80136348(MapModel* mm) {
     Color c;
     u8* r;
     int i;
-    fn_80290DDC(path, lbl_803694D4 + 0xBA, mm->name);
+    fn_80290DDC(path, STR_MAPLIGHT, mm->name);
     if (fn_80076F54(path)) {
         r = fn_80077064(path);
         fn_80109A18(&r);
@@ -155,7 +134,7 @@ static inline void SetFog(u8 mode, u8 start, u8 end, Color c) {
 void fn_8013677C(MapModel* mm) {
     char path[0x48];
     u8* r;
-    fn_80290DDC(path, lbl_803694D4 + 0xC6, mm->name);
+    fn_80290DDC(path, STR_MAPFOG, mm->name);
     if (fn_80076F54(path)) {
         u8 on;
         u8 mode;

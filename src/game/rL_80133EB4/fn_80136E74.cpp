@@ -9,6 +9,7 @@
  * with `mr` only because an earlier block already read a field through it. Both walks share one x/y pair, which
  * colours the second walk's x and y before `b` and the first walk's after it. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
 
 struct Terrain {
@@ -34,9 +35,8 @@ struct MapModel {
 
 extern "C" {
 extern Map lbl_803EC898;
-extern char lbl_803694D4[]; /* string pool; the allocation name is at +0x103 */
-extern void* fn_80078D9C(int, char*, int);
-extern void* fn_80078CCC(u32, char*, int);
+extern void* fn_80078D9C(int, const char*, int);
+extern void* fn_80078CCC(u32, const char*, int);
 extern void fn_80078E24(void*);
 extern TerrainRef* fn_801181E8(Map*, s8, s8);
 extern f32 fn_801146A8(Map*, s8, s8, int); /* corner height: 0 top left, 1 top right, 2 bottom left, 3 bottom right */
@@ -62,7 +62,7 @@ static inline s16 Cost(Terrain* t, int cls) {
 #define HEIGHT(x, y, corner) fn_801146A8(&lbl_803EC898, x, y, corner)
 
 void fn_80136E74(MapModel* mm) {
-    u8* b = (u8*)fn_80078D9C(-0x4000, lbl_803694D4 + 0x103, 0);
+    u8* b = (u8*)fn_80078D9C(-0x4000, STR_NO_NAME, 0);
     int x, y;
     for (y = lbl_803EC898.y0; y < lbl_803EC898.y1; y++) {
         for (x = lbl_803EC898.x0; x < lbl_803EC898.x1; x++) {
@@ -95,7 +95,7 @@ void fn_80136E74(MapModel* mm) {
             }
         }
     }
-    u8* list = (u8*)fn_80078D9C(-0x40000, lbl_803694D4 + 0x103, 0);
+    u8* list = (u8*)fn_80078D9C(-0x40000, STR_NO_NAME, 0);
     DCInvalidateRange(list, 0x40000);
     fn_803079FC(list, 0x40000);
     for (y = lbl_803EC898.y0; y < lbl_803EC898.y1; y++) {
@@ -138,7 +138,7 @@ void fn_80136E74(MapModel* mm) {
         fn_80078E24(mm->gridList);
         mm->gridList = 0;
     }
-    mm->gridList = fn_80078CCC(size, lbl_803694D4 + 0x103, 0);
+    mm->gridList = fn_80078CCC(size, STR_NO_NAME, 0);
     mm->gridListSize = size;
     DCFlushRange(mm->gridList, size);
     memcpy(mm->gridList, list, size);

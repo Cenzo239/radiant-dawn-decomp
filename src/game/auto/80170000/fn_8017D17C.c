@@ -9,7 +9,6 @@ s32 fn_80007630();
 M2C_UNK fn_800106AC();
 #endif
 extern u8 fn_8017CD80[0x3fc];
-extern u8 lbl_804CB8CA;
 
 void fn_8017D17C(
 #if TARGET_PC

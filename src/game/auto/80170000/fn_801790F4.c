@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO s32 fn_80007630(void *, char *);
@@ -9,7 +10,6 @@ s32 fn_80007630(s32, s32);
 s32 fn_80081050();
 M2C_UNK fn_8017794C();
 #endif
-extern u8 lbl_80387AC8[0x38];
 
 s32
 #if TARGET_PC

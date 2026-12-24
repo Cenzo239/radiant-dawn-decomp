@@ -1,21 +1,8 @@
 /* Title-card banner draw, fn_8014CBC8. */
-#include "game/rM_8014C9F8/types.h"
-struct Banner : Proc {
-    char str[0x20];  /* 0x30 */
-    u32 id;          /* 0x50 */
-    s16 x;           /* 0x54 */
-    s16 y;           /* 0x56 */
-    u8 fadeFrom;     /* 0x58 */
-    u8 fadeTo;       /* 0x59 */
-    u8 fadeCur;      /* 0x5A */
-    u8 fadeLen;      /* 0x5B */
-    u8 alpha;        /* 0x5C */
-    u8 width;        /* 0x5D */
-};
+#include "game/rM_8014C9F8/u_8014CAEC.h"
 struct Color { u8 r, g, b, a; };
 struct Tx { u8 obj[0x20]; u16 w; u16 h; };
 extern "C" {
-extern u32 lbl_804CB700;
 extern f32 fn_8017F68C(int, f32, f32, f32, f32);
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);

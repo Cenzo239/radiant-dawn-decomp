@@ -1,13 +1,10 @@
 #include "game/rL_80133EB4/types.h"
-struct Color { u8 r, g, b, a; };
+#include "game/rL_80133EB4/u_80134140.h"
 struct Lit2 { u8 pad[4]; Color c; u8 pad8[0x14 - 8]; Vec dir; };
 struct Li { u8 pad[2]; Color c; };
 struct MM { u8 pad[0xE4]; u8 xe4[0x30]; };
 struct Mtx { f32 m[12]; };
 extern "C" {
-extern Color lbl_80413BF8[4];
-extern Color lbl_80413BE8[4];
-extern s16 lbl_804CB840, lbl_804CB842, lbl_804CB844;
 extern void fn_80011680(void);
 extern void fn_8001E6D0(void*, void*);
 extern Li* fn_80010BB0(int);

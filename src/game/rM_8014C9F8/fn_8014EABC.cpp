@@ -1,31 +1,5 @@
 /* End of the fog layer process and message-log text ring, 8014EABC..80150990. */
-#include "game/rM_8014C9F8/types.h"
-
-struct Color {
-    u8 r, g, b, a;
-};
-
-struct Msg {
-    char names[0x10][0x20]; /* 0x0000 */
-    char lines[0x100][0x40]; /* 0x0200 */
-    int who;        /* 0x4200 */
-    int last;       /* 0x4204 */
-    char cur[0x18]; /* 0x4208 */
-    u8 pad4220[0xC];
-    int cnt;        /* 0x422C */
-    int line;       /* 0x4230 */
-    int col;        /* 0x4234 */
-    u8 fresh;       /* 0x4238 */
-    u8 pad4239;
-    s16 h423A;      /* 0x423A */
-    s16 scroll;     /* 0x423C */
-    s8 dir;         /* 0x423E */
-    s8 speed;       /* 0x423F */
-    s16 alpha;      /* 0x4240 */
-    s16 dalpha;     /* 0x4242 */
-    void* obj;      /* 0x4244 */
-    u8 b4248;       /* 0x4248 */
-};
+#include "game/rM_8014C9F8/u_8014EE28.h"
 
 extern "C" {
 
@@ -50,8 +24,6 @@ public:
     virtual ~Del();
 };
 extern Msg lbl_80413F10;
-extern u8 lbl_80386DB8[];
-extern char lbl_804CA798[8];
 extern void fn_803080DC(int, int, int, int);
 extern void* fn_80078CCC(int, char*, int);
 extern void* fn_80179660(void*);
@@ -88,11 +60,9 @@ extern FE10_PROTO char * fn_8009283C(void*);
 #else
 extern int fn_8009283C(void*);
 #endif
-extern u8 lbl_803CAB38[];
 extern void fn_8014FF44(Msg*);
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB888;
-extern char lbl_80369FE8[];
 
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -108,7 +78,7 @@ extern void fn_800803C8(f32, f32, f32, f32);
 extern void fn_80080308(void);
 extern void fn_80080578(int);
 extern void fn_80080940(Color, Color, Color, Color);
-extern void fn_800068A0(void*, char*);
+extern void fn_800068A0(void*, const char*); /* load a file */
 extern void fn_80006A2C(void*);
 extern int fn_80291188(const char*, const char*);
 extern char* fn_802910CC(char*, const char*, u32);
@@ -123,7 +93,10 @@ static inline int Min(int a, int b) { return a < b ? a : b; }
 
 void fn_8014EABC(void) { fn_80006A2C(&lbl_804CB888); }
 
-/* fn_8014EAC4, fn_8014ECD4 and fn_8014ED80 (fog layers) are in fn_8014EAC4.cpp */
+/* fn_8014EAC4, fn_8014ECD4 and fn_8014ED80 (fog layers) are in fn_8014EAC4.cpp. From here on the file is the message log,
+   another link unit: its pragmas and data must stay behind fn_8014EABC. */
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool of the log is .rodata (lbl_80369FE8) */
 
 #define LINE(m, n) ((m)->lines[((n) + 0x100) & 0xFF])
 
@@ -187,16 +160,77 @@ void fn_8014EFBC(Msg* m, const char* s) {
     if (s != NULL && fn_80291188(s, m->cur) != 0) {
         fn_802910CC(m->cur, s, 0x18);
         if (*s == 'G') {
-            MsgPuts(m, lbl_80369FE8);
+            MsgPuts(m, "-F*\x81\x40"); /* a full-width space instead of a name */
             MsgEol(m);
         } else {
-            MsgPuts(m, lbl_80369FE8 + 6);
+            MsgPuts(m, "-F*");
             MsgPuts(m, fn_800C4058(s));
             MsgEol(m);
         }
     }
 }
 
+/* Scaffolding, not game code: the string of fn_8014F288 (in a file of its own) comes next in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_8014F288(const char** p) { p[0] = " "; }
+#pragma pop
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The names are objects of their own in front of the table; those of up to 8 bytes are .sdata2 (lbl_804CE230..). */
+#pragma push
+#pragma pool_strings off
+extern const YellFaces lbl_80369E70 = {{
+    {"FID_IKE", 1},
+    {"FID_TIAMAT", 2},
+    {"FID_ZIHARK", 0},
+    {"FID_SENERIO", 0},
+    {"FID_MARCIA", 3},
+    {"FID_LOFA", 4},
+    {"FID_RETHE", 8},
+    {"FID_KILROY", 7},
+    {"FID_MORDY", 5},
+    {"FID_LAY", 8},
+    {"FID_MIST", 6},
+    {"FID_BOLE", 9},
+    {"FID_ERINCIA", 4},
+    {"FID_ENA", 1},
+    {"FID_NASIR", 5},
+    {"FID_JILL", 2},
+    {"FID_HAAR", 0},
+    {"FID_GATRIE", 1},
+    {"FID_CHINON", 2},
+    {"FID_OSCAR", 4},
+    {"FID_KEVIN", 2},
+    {"FID_WAYU", 3},
+    {"FID_NEPHENEE", 1},
+    {"FID_CHAP", 9},
+    {"FID_VOLKE", 0},
+    {"FID_STELLA", 0},
+    {"FID_MAKAROV", 3},
+    {"FID_ELAICE", 7},
+    {"FID_LUCHINO", 5},
+    {"FID_GEOFFRAY", 5},
+    {"FID_ULYSSES", 6},
+    {"FID_LARGO", 9},
+    {"FID_CALILL", 6},
+    {"FID_DALAHOWE", 9},
+    {"FID_TAURONEO", 7},
+    {"FID_SOTHE", 4},
+    {"FID_SOANEVALCKE", 4},
+    {"FID_TOPUCK", 2},
+    {"FID_MWARIM", 5},
+    {"FID_JANAFF", 8},
+    {"FID_VULCI", 9},
+    {"FID_LEARNE", 7},
+    {"FID_RIEUSION", 7},
+    {"FID_TANIS", 0},
+    {"FID_CRIMEA1", 0},
+    {"FID_?", 0},
+    {0, 0},
+}};
+#pragma pop
+#endif
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -231,7 +265,7 @@ int fn_8014FA18(Msg* m, u8** pp) {
                 if (n == NULL) {
                     break;
                 }
-                strcpy(buf, lbl_80369FE8 + 0xC);
+                strcpy(buf, "FID_");
                 fn_80291110(buf, n);
                 fn_802910CC(m->names[i], buf, 0x20);
             }
@@ -304,7 +338,7 @@ void fn_8014FC6C(Msg* m) {
                 fn_800800D4(5);
                 fn_80080330(48.0f, y + 6);
                 fn_80080508(*fn_800CD204(0xD));
-                fn_80290DDC(buf, lbl_80369FE8 + 0x11, fn_80291314(s, '*') + 1);
+                fn_80290DDC(buf, "%s", fn_80291314(s, '*') + 1);
                 fn_80080C24(buf);
                 fn_80080308();
             }
@@ -377,6 +411,17 @@ void fn_801503AC(Msg* m) {
     }
 }
 
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern char lbl_804CA798[8];
+#else
+/* Second argument of the allocator wherever a scroll bar (0x2C bytes, fn_80179660) is made; the allocator does not read
+   it. Guessed: the source file name of an operator new, empty in this build. The other users reach it by this label. */
+#pragma push
+#pragma explicit_zero_data on /* .sdata, not .sbss */
+char lbl_804CA798[8] = "";
+#pragma pop
+#endif
+
 void fn_8015055C(Msg* m) {
     m->alpha = 0;
     m->dalpha = 0x20;
@@ -388,7 +433,7 @@ void fn_8015055C(Msg* m) {
         m->h423A = 0;
     }
     if (m->b4248 != 0) {
-        fn_800068A0(m->pad4220 + 8, lbl_80369FE8 + 0x14);
+        fn_800068A0(m->pad4220 + 8, "window/FE8Yell.tpl");
         m->scroll = m->h423A;
     }
     if (m->h423A != 0) {
@@ -436,6 +481,20 @@ void fn_8015071C(void) {
     }
     lbl_80413F10.obj = NULL;
 }
+
+#if TARGET_PC
+extern u8 lbl_80386DB8[];
+#else
+/* The log on the screen: name, a label no goto uses, draw every frame (0x2005), free at the end, set up, sleep 2 frames,
+   scroll until fn_80150684 breaks, then stay for the 8 frames of the fade-out that it left in Proc.sleep. The other
+   words are explained in u_80150AC0.h. The short name is .sdata2 (lbl_804CE298). */
+#pragma push
+#pragma pool_strings off
+void* lbl_80386DB8[] = {(void*)0x2003, (void*)"E_LogV", (void*)0x54911001, (void*)0x2005, (void*)fn_80150668,
+                        (void*)0x2004, (void*)fn_8015071C, (void*)0x200F, (void*)fn_80150710, (void*)0x2100A,
+                        (void*)0x201A, (void*)fn_80150684, (void*)0x100B, 0};
+#pragma pop
+#endif
 
 void fn_80150790(void* parent) { fn_80081194(lbl_80386DB8, parent); }
 

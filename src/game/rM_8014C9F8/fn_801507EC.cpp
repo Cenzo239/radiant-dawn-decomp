@@ -4,29 +4,22 @@
  * The flag word is tested through a member function, as in win.h. That is why the original loads it twice in a
  * row (once for the two tests outside the loop, once for the test inside it): reads of a plain u32 are merged
  * into one load. */
-#include "game/rM_8014C9F8/types.h"
+#include "game/rM_8014C9F8/u_8014EE28.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369FE8) */
 
-struct Msg {
-    char names[0x10][0x20]; /* 0x0000 */
-    char lines[0x100][0x40]; /* 0x0200 */
-    int who;        /* 0x4200 */
-    int last;       /* 0x4204 */
-    char cur[0x18]; /* 0x4208 */
-    u8 pad4220[0xC];
-    int cnt;        /* 0x422C */
-    int line;       /* 0x4230 */
-    int col;        /* 0x4234 */
-    u8 fresh;       /* 0x4238 */
-    u8 pad4239;
-    s16 h423A;      /* 0x423A */
-    s16 scroll;     /* 0x423C */
-    s8 dir;         /* 0x423E */
-    s8 speed;       /* 0x423F */
-    s16 alpha;      /* 0x4240 */
-    s16 dalpha;     /* 0x4242 */
-    void* obj;      /* 0x4244 */
-    u8 b4248;       /* 0x4248 */
-};
+/* Scaffolding, not game code: the strings that the functions before this one put in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_8015055C(const char** p) {
+    p[0] = "-F*\x81\x40";
+    p[1] = "-F*";
+    p[2] = " ";
+    p[3] = "FID_";
+    p[4] = "%s";
+    p[5] = "window/FE8Yell.tpl";
+}
+#pragma pop
 
 struct Flags {
     u32 w;
@@ -38,7 +31,6 @@ extern "C" {
 extern Msg lbl_80413F10;
 extern Flags lbl_804CB700; /* 0x800: message log off */
 extern u8 lbl_803CAB38[];
-extern char lbl_80369FE8[]; /* string pool; +0x27: title line with a %s */
 
 extern int fn_80290DDC(char*, const char*, ...); /* sprintf */
 extern void* fn_8006074C(void*);
@@ -82,7 +74,8 @@ extern "C" {
 
 void fn_801507EC(void) {
     char buf[0x50];
-    fn_80290DDC(buf, lbl_80369FE8 + 0x27, fn_8009283C(fn_8006074C(lbl_803CAB38)));
+    /* full-width waves and spaces around the title */
+    fn_80290DDC(buf, "-F*\x81\x60\x81\x60\x81\x40%s\x81\x40\x81\x60\x81\x60", fn_8009283C(fn_8006074C(lbl_803CAB38)));
     MsgPutc(&lbl_80413F10, ' ');
     MsgEol(&lbl_80413F10);
     MsgPuts(&lbl_80413F10, buf);

@@ -3,6 +3,7 @@
  * (x0, y0)-(x1, y1) it writes the panel's terrain and its four corner heights to the battle map, and with `both`
  * also to the map's second height layer. fn_80137BC8 loads the whole map from the same kind of files. */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 
 /* One entry of a panel file; the index file holds one panel number per tile. */
 struct Panel {
@@ -21,7 +22,6 @@ struct BattleMap {
 };
 
 extern "C" {
-extern const char lbl_803694D4[];  /* this file's strings: +0x13B roof panel file, +0x148 roof index file */
 extern BattleMap lbl_803EC898;
 extern void fn_80290DDC(char*, const char*, ...);  /* sprintf */
 extern int fn_80076F54(char*);                     /* does the file exist */
@@ -36,10 +36,10 @@ static inline void SetHeight(s8 x, s8 y, int corner, s16 h, int both) {
 #pragma use_lmw_stmw on
 void fn_80138000(MapModel* mm, int x0, int y0, int x1, int y1, int both) {
     char path[0x40];
-    fn_80290DDC(path, lbl_803694D4 + 0x13B, mm->name);
+    fn_80290DDC(path, STR_ROOFPANEL, mm->name);
     if (fn_80076F54(path)) {
         Panel* panels = (Panel*)fn_80077064(path);
-        fn_80290DDC(path, lbl_803694D4 + 0x148, mm->name);
+        fn_80290DDC(path, STR_ROOFINDEX, mm->name);
         u16* ids = (u16*)fn_80077064(path);
         for (; y0 <= y1; y0++) {
             u16* id = &ids[x0 + y0 * mm->x4c];
