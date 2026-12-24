@@ -1,4 +1,5 @@
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/forge_shop.h"
 extern "C" {
 typedef struct C4 { u8 r, g, b, a; } C4;
 void* fn_801E5640(void*, int, int);
@@ -21,7 +22,6 @@ void* fn_802172F8(void*);
 void fn_802167C8(void*, int, int, int, int, int, int);
 void fn_80111B34(void*);
 void fn_801E5448(void*, void*);
-extern char lbl_80390AE8[];
 extern u8 lbl_80390AB0[], lbl_8038F9A0[];
 struct PS { u8 p[0x30]; s8 x30; u8 x31, x32, x33, x34; u8 p2[3]; void* x38; void* x3c; };
 void* fn_80232428(void* o) {
@@ -62,8 +62,6 @@ void fn_8022EF60(PO* o) {
     fn_801E5448(o, o->x6c);
 }
 
-extern char lbl_80372600[]; /* string pool of the shop scene */
-void* fn_8010B228(const char*);
 extern void** lbl_804CB814;
 extern u8 lbl_803CAB38[];
 #if TARGET_PC
@@ -83,7 +81,7 @@ void fn_802319E8(void) {
     void* k;
     int i;
     Un* u;
-    k = fn_8010B228(lbl_80372600 + 0x62); /* "IID_COIN" */
+    k = (void*)fn_8010B228("IID_COIN");
     for (u = (Un*)lbl_804CB814[0]; u; u = nx) {
         nx = u->next;
         if (fn_80231968(u, k)) return;

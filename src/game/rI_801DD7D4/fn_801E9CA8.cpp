@@ -28,6 +28,35 @@ class Inv { public:
     int rc; s16 id; s16 x0, y0, x1, y1; s16 ix0, iy0, ix1, iy1; s16 a1a, a1c, tx, ty; u8 c[4]; s16 a26, a28; u8 p2a[2];
     f32 sx, sy, sz; u32 flags; void* parent; u8 p40[0xe]; u8 a4e; u8 p4f[9]; s16 a58; u8 p5a[2]; Unit* a5c; u8 p60[8]; u8 a68; u8 p69; s16 a6a, a6c, a6e, a70;
 };
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .data 0x8038CDE8: virtual table of the inventory panel (class Inv above; its base is the window group of
+   lbl_8038CAF0). The code that builds a panel stores it by label (fn_801F19A0, fn_801F2954, fn_80208C98, ...).
+   Of the functions named here only the addresses matter. */
+extern "C" {
+void fn_801E9868(void); void fn_801E30C8(void); void fn_801E31D4(void); void fn_801E2424(void); void fn_801E2924(void);
+void fn_801E9CA8(Inv* o, void* c); void fn_801E9F38(void); void fn_801EA17C(void); void fn_801EA48C(void);
+void fn_801E98C0(void); void fn_801E9AC4(void); void fn_801E9B58(void); void fn_801E9C08(void); void fn_801E9C64(void);
+void fn_801E9C7C(void);
+void* lbl_8038CDE8[17] = {
+    0, 0,
+    (void*)fn_801E9868, /* 08 destructor */
+    (void*)fn_801E30C8, /* 0C, 10: remove and find a child (window group) */
+    (void*)fn_801E31D4,
+    (void*)fn_801E2424, /* 14, 18: drawing state of the window (transform, alpha, shade) */
+    (void*)fn_801E2924,
+    (void*)fn_801E9CA8, /* 1C draw */
+    (void*)fn_801E9F38, /* 20 draw the cursor */
+    (void*)fn_801EA17C, /* 24 input */
+    (void*)fn_801EA48C, /* 28 input of the active window: calls slot 24 */
+    (void*)fn_801E98C0, /* 2C set the inner rectangle */
+    (void*)fn_801E9AC4, /* 30 screen position of the cursor */
+    (void*)fn_801E9B58, /* 34 set the unit */
+    (void*)fn_801E9C08, /* 38 can the item be picked? */
+    (void*)fn_801E9C64, /* 3C draw one item */
+    (void*)fn_801E9C7C, /* 40 highlight of the selected row */
+};
+}
+#endif
 static inline void setR(Inv* o, s16 a, s16 b, s16 c, s16 d) { o->a6a = a; o->a6c = b; o->a6e = c; o->a70 = d; }
 static inline int lti(s16 a, s16 b) { return a < b; }
 static inline void setFlip(Spr* p, s16 v) { p->x48 &= ~1; p->x48 |= v; }

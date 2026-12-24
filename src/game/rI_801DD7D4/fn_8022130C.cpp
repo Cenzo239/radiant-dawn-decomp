@@ -3,15 +3,12 @@
  * (0x82 at 0x4c, 0x83 at 0x50) and a 0x114 panel with four arrows (0x84, at 0x58). Every widget starts with
  * sy = 0 for the opening animation.
  *
- * The title's message id is "MESS_EDU_EXP_ASSIGN" (lbl_80371CCC + 0x75). The original's registers are those of a
- * string literal passed to an inline setter: the compiler keeps a literal in the setter's parameter, but folds the
- * address of an extern array into the store. The file refers to the pool by its label, so SetMess copies the
- * pointer through a u32 to keep it a variable; with the literal itself (and the rest of the string pool in front of
- * it) a plain `w->a40 = m;` gives the same code.
+ * The title's message id goes through an inline setter: the compiler keeps the literal in the setter's parameter.
  *
  * Constructors are inlines over plain structs with vtable stores by label (fn_wf.h); the real code is a class
  * hierarchy with `new`. Field names are guesses. */
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_exp_str.h"
 #pragma auto_inline off
 #pragma inline_max_size(20000)
 #pragma inline_depth(16)
@@ -22,7 +19,6 @@ void fn_801E5558(void*, void*, int);
 int fn_8021FEC8(void* p);
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803CA870[0x130];
-extern char lbl_80371CCC[];
 extern u8 lbl_8038FC08[], lbl_8038CD98[], lbl_8038CE68[], lbl_8038CE30[], lbl_8038CA50[], lbl_8038CA18[];
 
 struct Col { u8 r, g, b, a; Col() {} Col(u8 x, u8 y, u8 z, u8 w) { r = x; g = y; b = z; a = w; } Col& operator=(const Col& o) { if (this != &o) { r = o.r; g = o.g; b = o.b; a = o.a; } return *this; } };
@@ -140,8 +136,7 @@ static inline K50* newK50(void) {
     return o;
 }
 static inline void addAll(Lst* l, u8* u) { for (; u != NULL; u = *(u8**)(u + 0xe8)) l->v30(u); }
-/* See the header comment for the u32 round trip. */
-static inline void SetMess(WA* w, const char* m) { m = (const char*)(u32)m; w->a40 = m; }
+static inline void SetMess(WA* w, const char* m) { w->a40 = m; }
 
 void fn_8022130C(S15* s) {
     void* g = *(void**)lbl_803CA870;
@@ -157,7 +152,7 @@ void fn_8022130C(S15* s) {
     s->a54->w.id = 0x80;
     s->a54->w.a28 = 8;
     s->a54->w.sy = 0.0f;
-    SetMess(s->a54, lbl_80371CCC + 0x75);
+    SetMess(s->a54, "MESS_EDU_EXP_ASSIGN");
     {
         L84* r = newK84();
         s->a48 = r;

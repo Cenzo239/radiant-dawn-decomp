@@ -19,6 +19,27 @@ static inline void dec(Sl* o) { o->x14--; }
 static inline f32 ez(f32 w, f32 t) { return fn_8001EBC8(2, 0.0f, w, 30.0f, t); }
 static inline f32 ez2(s16 w, s16 t) { return fn_8001EBC8(2, 0.0f, w, 30.0f, t); }
 static inline f32 ez3(int w, int t) { return fn_8001EBC8(2, 0.0f, w, 30.0f, t); }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+void fn_8008D6E8(void); void fn_801DD7D4(void); void fn_801DD830(void); void fn_801DDA8C(void);
+void fn_801DDBAC(void); void fn_801DDC0C(void); void fn_801DDC14(void); void fn_801DDC1C(void);
+void fn_801DDCBC(void); void fn_801DDCC4(void); void fn_801DDCCC(void); void fn_801DDD6C(void);
+void fn_801DDD74(void); void fn_801DDD7C(void);
+void fn_801DD844(Sl* o, void* a);
+/* virtual tables of the two arrow classes: the 0x16 x 0x16 arrow (EID_ARROW3, loaded by fn_801DDBAC) and its base class,
+   the 0x20 x 0x10 one (EID_ARROW1, fn_801DD7D4), from which the scroll bars' arrows (lbl_8038CD98) derive too */
+void* lbl_8038C260[13] = {
+    0, 0, (void*)fn_801DDD7C, (void*)fn_801DDBAC, (void*)fn_801DD830, (void*)fn_801DDC14, (void*)fn_801DDD74,
+    (void*)fn_801DDD6C, (void*)fn_801DDCCC, (void*)fn_801DDC1C, (void*)fn_801DDC0C, (void*)fn_801DD844,
+    (void*)fn_801DDA8C,
+};
+void* lbl_8038C294[13] = {
+    0, 0, (void*)fn_8008D6E8, (void*)fn_801DD7D4, (void*)fn_801DD830, (void*)fn_801DDC14, (void*)fn_801DDCC4,
+    (void*)fn_801DDCBC, (void*)fn_801DDCCC, (void*)fn_801DDC1C, (void*)fn_801DDC0C, (void*)fn_801DD844,
+    (void*)fn_801DDA8C,
+};
+}
+#endif
 extern "C" void fn_801DD844(Sl* o, void* a) {
     f32 sv;
     Vec v;

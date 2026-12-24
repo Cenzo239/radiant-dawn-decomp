@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rI_801DD7D4/forge_shop.h"
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO void * fn_801E5640(void *, int, int);
@@ -7,15 +8,13 @@ FE10_PROTO int fn_80253EE4(char *, float);
 #else
 s8 * fn_801E5640();
 M2C_UNK fn_8021C278();
-M2C_UNK fn_80253EE4(u8 *, f32);
+M2C_UNK fn_80253EE4(char *, f32);
 #endif
-extern u8 lbl_80372600[0xa8];
 
 void fn_80231BE0(s32 arg0) {
     s8 *temp_r3;
 
     temp_r3 = fn_801E5640(arg0, 0xC, 0);
     fn_8021C278(M2C_FIELD((temp_r3 + (M2C_FIELD(temp_r3, s16 *, 0x6A) * 4)), s32 *, 0x4C), 2, 0x78, arg0, 1);
-    fn_80253EE4(lbl_80372600 + 0x8F, 0.0f);
+    fn_80253EE4("SFX_SYS_CARD_TURN2", 0.0f);
 }
-

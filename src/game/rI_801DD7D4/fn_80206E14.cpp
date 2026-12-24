@@ -1,6 +1,9 @@
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 extern "C" {
 #include "game/rI_801DD7D4/fn_shop.h"
+#undef SND /* fn_shop.h's names the pool by its label */
+#define SND(name) fn_80253EE4(name, 0.0f)
 #define BODY_fn_80206E14(FN, AT) \
 void FN(Sc* o) { \
     VL* w; \
@@ -32,13 +35,13 @@ void FN(Sc* o) { \
             it = (int)*p; \
             pr = PRICE(o, it); \
             if (pr > fn_800626E0(lbl_803CAB38)) { \
-                SND(0x74); \
+                SND("SFX_SYS_MISS1"); \
                 fn_8014C2AC(o->x64->x34); \
                 HELP(o, x74); \
                 o->x5e = 4; \
                 fn_80083DC4(o, 0x13); \
             } else { \
-                SND(0x82); \
+                SND("SFX_SYS_SELECT1"); \
                 if (((Item*)it)->x26 == 0xff) { \
                     fn_80083DC4(o, 7); \
                 } else { \
@@ -55,7 +58,7 @@ void FN(Sc* o) { \
             ((W*)w)->x51 = 0; \
             mvx(o, h, 0x1a2); \
             fn_80083DC4(o, 0x1a); \
-            SND(0x92); \
+            SND("SFX_SYS_CANCEL1"); \
         } \
     } \
 }

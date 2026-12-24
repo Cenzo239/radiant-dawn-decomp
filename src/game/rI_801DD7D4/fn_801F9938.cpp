@@ -191,7 +191,7 @@ extern char lbl_8038DFD4[];
 extern char lbl_8038DFC8[];
 extern char lbl_8038DF94[];
 extern char lbl_8038DF88[];
-extern void* lbl_804CBEF8;
+extern int lbl_804CBEF8;
 
 void fn_801FD3FC(void) {
     fn_8007E154();
@@ -271,9 +271,9 @@ public:
 };
 
 void* fn_801FE5C8(u8* o) { return *(void**)(*(u8**)(o + 0x138) + 0x40); }
-void fn_801FE5D4(Win2* o) { o->v30(lbl_804CBEF8); }
-void fn_801FE5E8(u8* o, void* v) {
-    *(void**)(*(u8**)(o + 0x138) + 0x40) = v;
+void fn_801FE5D4(Win2* o) { o->v30((void*)lbl_804CBEF8); }
+void fn_801FE5E8(u8* o, int v) {
+    *(int*)(*(u8**)(o + 0x138) + 0x40) = v;
     lbl_804CBEF8 = v;
 }
 
@@ -304,7 +304,6 @@ void fn_801FF00C(Win2* o) {
     fn_801D870C(0, 0, (s16)(o->xe - o->xa), 0x10);
 }
 
-void fn_801FFE80(Win2* o) { o->v18(); }
 void fn_80200008(Win2* o) { o->v24(); }
 
 typedef struct Tgt { u8 pad[0x50]; u8 x50; u8 pad51[0x94 - 0x51]; s16 x94, x96; } Tgt;

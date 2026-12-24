@@ -1,8 +1,10 @@
+/* The character grid of the name entry window (made by fn_8022A5F8, drawn by fn_8022A8A0): its layout (fn_8022A6E4),
+ * the id of its help text (fn_8022A7C0), its input (fn_8022B07C) and its vtable. The two strings of the unit are literals
+ * here; the compiler pools them (lbl_80371F70). */
 #include "game/rI_801DD7D4/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
-/* the TU's string pool: "MH_BCHAR" (returned by fn_8022A7C0), then "SFX_SYS_NAME_WINDOW_MOVE2" at 9. By label
-   like fn_80226BF0.cpp, the other file of the unit that names it: the pool then has one definition. */
-extern char lbl_80371F70[];
 #if TARGET_PC
 FE10_PROTO const char* fn_8022B6DC(ptr32<const void>, int, int);
 #else
@@ -23,7 +25,6 @@ FE10_PROTO int fn_8022B6A0(ptr32<const void>);
 #else
 int fn_8022B6A0(void*);
 #endif
-extern s16 lbl_804CAA78[4];
 struct TW { u8 p[0xa]; s16 x0a, x0c, x0e, x10, x12, x14, x16, x18, x1a, x1c, x1e, x20; u8 p2[0x1e]; void* x40; s16 x44, x46, x48; };
 static inline const s16& mn(const s16& a, const s16& b) { return b < a ? b : a; }
 static inline void teSet(TW* o, s16 w, s16 h) {
@@ -34,16 +35,46 @@ static inline void teSet(TW* o, s16 w, s16 h) {
     o->x16 = w;
     o->x18 = h;
 }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+struct TB;
+void fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void);
+void fn_8022A6E4(TW*), fn_8022A7CC(void), fn_8022A890(void), fn_8022A8A0(void), fn_8022ADF0(void), fn_8022B07C(TB*);
+const char* fn_8022A7C0(void);
+void fn_8022B5A0(void), fn_8022B5B0(void), fn_8022B5B8(void), fn_8022B5C0(void), fn_8022B5C8(void), fn_8022B5D0(void);
+void fn_8022B5D8(void), fn_8022B5E0(void);
+/* vtable of the grid; the slots are named as in fn_8022A8A0.c */
+void* lbl_80390258[21] = {
+    0, 0,
+    (void*)fn_8022B5E0, /* 0x08 destructor */
+    (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8022A8A0, /* 0x1C draw */
+    (void*)fn_8022ADF0, /* 0x20 draw the cursor */
+    (void*)fn_8022B07C, /* 0x24 input */
+    (void*)fn_8022B5A0, /* 0x28 the same as 0x24 */
+    (void*)fn_8022A6E4, /* 0x2C layout */
+    (void*)fn_8022B5B0, /* 0x30 cellW */
+    (void*)fn_8022B5B8, /* 0x34 cellH */
+    (void*)fn_8022B5C0, /* 0x38 firstRow */
+    (void*)fn_8022B5D8, /* 0x3C rowsShown */
+    (void*)fn_8022B5C8, /* 0x40 columns */
+    (void*)fn_8022B5D0, /* 0x44 rows */
+    (void*)fn_8022A7C0, /* 0x48 id of the help text */
+    (void*)fn_8022A7CC, /* 0x4C position of the cursor */
+    (void*)fn_8022A890, /* 0x50 before drawing */
+};
+#endif
 void fn_8022A6E4(TW* o) {
     s16 w;
     s16 n = fn_8022B620(o->x40);
     int m = fn_8022B6A0(o->x40);
     o->x44 = n;
-    o->x46 = mn(lbl_804CAA78[0], n);
+    o->x46 = mn(7, n); /* the object of the 7 is lbl_804CAA78 */
     o->x48 = m;
     w = o->x48 * ((VT2*)o)->v30();
     teSet(o, w, o->x46 * ((VT2*)o)->v34());
 }
+
+const char* fn_8022A7C0(void) { return "MH_BCHAR"; }
 
 struct TB { u8 p[0x40]; void* x40; s16 x44, x46, x48, x4a, x4c, x4e, x50, x52; u8 p2[8]; f32 x5c; };
 static inline int flg(u32 v, u32 m) { return v & m; }
@@ -164,7 +195,7 @@ void fn_8022B07C(TB* o) {
         }
     }
     if (ox != o->x4c || oy != o->x4e || oz != o->x4a) {
-        fn_80253EE4(lbl_80371F70 + 9, 0.0f); /* "SFX_SYS_NAME_WINDOW_MOVE2" */
+        fn_80253EE4("SFX_SYS_NAME_WINDOW_MOVE2", 0.0f);
     }
 }
 }

@@ -1,5 +1,8 @@
+/* fn_8022CB28 (0x444): draws the window of the on-screen string editor: the names of its four commands, the scroll bar's
+ * range and the children. The file also has the two tables of the commands. Exact; names and fields are guesses. */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/string_editor.h"
 #pragma auto_inline off
 extern "C" {
 void fn_8007E154(void);
@@ -11,11 +14,17 @@ FE10_PROTO void fn_8007E174(p32arg, u32);
 void fn_8007E174(int, u32);
 #endif
 int fn_800CB0FC(f32, int);
-typedef void (RObj::*MF)(void*);
+/* A child of the window, for the member pointer: the virtual function at +0x1C draws it. */
+class Child {
+public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
+    virtual void v1C(void*);
+};
+typedef void (Child::*MF)(void*);
 struct FnT { MF f; void* arg; };
 static inline FnT forEach2(LNode* n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        (((Child*)n->val)->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -37,16 +46,16 @@ void fe10_pool_order_8022CB28(volatile f32* f, int i) {
     *f = i;
 }
 #pragma pop
+/* The commands of the string editor (characters, delete, back, decide): help texts, for fn_8022C99C, and names. These
+   strings are not part of the pool. */
 #pragma push
-#pragma readonly_strings on /* lbl_80371FF8, lbl_80372004 and lbl_80372010 are .rodata */
-/* command names of the string editor: characters, delete, back, decide */
+#pragma pool_strings off
+const char* lbl_80390498[4] = { "MH_BEISU", "MH_BDELC", "MH_BUNDO", "MH_BIEND" };
 const char* lbl_803904A8[4] = { "MMM_EISUUJI", "MMM_DEL", "MMM_BACK", "MMM_DECIDE" };
 #pragma pop
 #else
 extern const char* lbl_803904A8[];
 #endif
-extern char lbl_80372034[];
-extern MF lbl_803904B8;
 struct KVX { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual int v34(); virtual int v38(); virtual int v3c(); virtual void v40(); virtual int v44(); };
 struct KV { virtual void v08(); virtual void v0c(); virtual KVX* v10(int, int); virtual void v14(); virtual void v18(void*); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual int v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(void*); };
 struct KL { u8 p[0x40]; s16 x40, x42, x44; };
@@ -98,7 +107,7 @@ void fn_8022CB28(KB* o, void* a) {
             }
             FLAGS(o)
             SCALE(-0.5f)
-            fn_800CB278((s16)(x + ((0x5f - w) >> 1)), (s16)(ly + yo), col, lbl_80372034, s);
+            fn_800CB278((s16)(x + ((0x5f - w) >> 1)), (s16)(ly + yo), col, "#E%s", s);
             SCALE(0.5f)
             ly = (s16)(ly + 0x1c);
         } else {
@@ -111,7 +120,7 @@ void fn_8022CB28(KB* o, void* a) {
                 fn_801DA230((s16)x, 0x78, 0x10);
                 FLAGS(o)
                 SCALE(-0.5f)
-                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y0, 1, lbl_80372034, s2);
+                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y0, 1, "#E%s", s2);
                 SCALE(0.5f)
                 break;
             case 2:
@@ -119,7 +128,7 @@ void fn_8022CB28(KB* o, void* a) {
                 fn_801DA230((s16)x, 0x99, 0x10);
                 FLAGS(o)
                 SCALE(-0.5f)
-                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y1, 1, lbl_80372034, s2);
+                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y1, 1, "#E%s", s2);
                 SCALE(0.5f)
                 break;
             case 3:
@@ -127,7 +136,7 @@ void fn_8022CB28(KB* o, void* a) {
                 fn_801DA2C0((s16)x, 0xba, 0x10);
                 FLAGS(o)
                 SCALE(-0.5f)
-                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y2, 6, lbl_80372034, s2);
+                fn_800CB278((s16)(x + ((0x66 - w2) >> 1)), (s16)y2, 6, "#E%s", s2);
                 SCALE(0.5f)
                 break;
             }
@@ -150,7 +159,7 @@ void fn_8022CB28(KB* o, void* a) {
     }
     {
         FnT ft;
-        ft.f = lbl_803904B8;
+        ft.f = &Child::v1C; /* the constant is lbl_803904B8 */
         ft.arg = a;
         forEach2(o->x44.next, &o->x44, ft);
     }

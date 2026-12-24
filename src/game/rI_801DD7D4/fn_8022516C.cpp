@@ -3,15 +3,13 @@
    Exact (check_func.py --symbol-map fn_8022516C.symbols.json --strict-references): help bar via game/helpbar.h. */
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_skill.h"
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_8038CA50[], lbl_8038CA18[];
 int fn_80058718(void);
 int fn_8002460C(void);
 void* fn_801E5640(void*, int, int);
-extern char lbl_80371CCC[];
-extern char lbl_80371E1C[];
-extern char lbl_803712F8[];
 }
 struct WA { WF w; const char* a40; s16 a44; u8 a46; };
 struct Sc { u8 p[0x5c]; WA* a5c; };
@@ -42,14 +40,14 @@ void fn_8022516C(Sc* s) {
     }
     s->a5c->w.id = 0x80;
     s->a5c->w.a28 = 8;
-    s->a5c->a40 = lbl_80371E1C;
+    s->a5c->a40 = "MESS_EDU_SKL_SELECTUNIT";
     fn_801E5448(s, s->a5c);
     {
         HbHelpBar* b = new HbHelpBar;
         int one = 1;
         b->id = -0x1000;
         b->s.w[3] = one;
-        b->a64 = lbl_80371E1C + 0x18;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;
@@ -59,6 +57,6 @@ void fn_8022516C(Sc* s) {
             if (h != NULL) h->a60 = one;
         }
     }
-    setHelp(s, lbl_80371E1C + 0x19);
+    setHelp(s, "MESS_EDU_SKL_HELP00");
 }
 }

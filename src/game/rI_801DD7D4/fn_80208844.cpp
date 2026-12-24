@@ -1,10 +1,10 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 
 extern "C" {
 
-extern char lbl_803711E8[];
 extern char lbl_803CAB38[];
 extern u8 lbl_803CA870[];
 extern VO0N* lbl_804CB5B8;
@@ -243,7 +243,7 @@ void fn_801E6C44(int, void*, int);
 void fn_801E6D50(int, void*);
 #endif
 #define HELP(o, fld) {     const char* s = o->x64->fld;     W* p = fn_801E5640(o, -0x1000, 0);     if (p != NULL) {         p->x64 = s;     } }
-#define SND(k) fn_80253EE4(lbl_803711E8 + k, 0.0f)
+#define SND(name) fn_80253EE4(name, 0.0f)
 #define RELEASE(o) {     RO* r = o->x58;     if (r != NULL) {         if (--r->rc == 0) {             if (r != NULL) {                 r->destroy(1);             }         }         o->x58 = NULL;     } }
 class VS { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual u32 v30(); virtual int v34(int); virtual int v38(); virtual int v3C(); virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C(); virtual int v50(int); };
 struct Ps { s16 x, y; };
@@ -265,13 +265,13 @@ void fn(Sc* o) { \
             s16 n = a->x48; \
             int pr = PRICE(o, it); \
             if (pr * n > fn_800626E0(lbl_803CAB38)) { \
-                SND(0x74); \
+                SND("SFX_SYS_MISS1"); \
                 fn_8014C2AC(o->x64->x34); \
                 HELP(o, x74); \
                 o->x5e = 8; \
                 fn_80083DC4(o, 0x13); \
             } else { \
-                SND(0x82); \
+                SND("SFX_SYS_SELECT1"); \
                 fn_801E4F50(o, o->x58, 0); \
                 { \
                     s16 n2 = ((W*)o->x58)->x48; \
@@ -294,7 +294,7 @@ void fn(Sc* o) { \
             fn_8014C2AC(o->x64->xc); \
             HELP(o, x7c); \
             fn_80083DC4(o, 5); \
-            SND(0x92); \
+            SND("SFX_SYS_CANCEL1"); \
         } \
     } \
 }
@@ -441,9 +441,21 @@ SDTOR(fn_80210808)
 
 typedef struct Un { u8 pad[0xec]; int xec; u8 p0[4]; struct { u8 pad[8]; u8 x8; }* xf4; u8 pad2[0x3f0 - 0xf8]; } Un;
 extern Un* lbl_804CB810;
-extern int lbl_804CAA08[1];
-extern u8 lbl_804CAA10[3]; /* {0, 5, 0xff} for the second screen */
-extern u8 lbl_804CAA14[3]; /* {0, 5, 0xff} for the first */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern int lbl_804CAA08;
+extern u8 lbl_804CAA10[3];
+extern u8 lbl_804CAA14[3];
+#else
+/* The variables of the unit, in address order (.sdata 0x804CAA08..0x804CAA18); the strings of fn_802114BC.cpp follow. */
+#pragma push
+#pragma explicit_zero_data on /* zero, but initialised: .sdata, not .sbss */
+int lbl_804CAA08 = 0; /* what canAny clears its table with */
+#pragma pop
+s16 lbl_804CAA0C = 99; /* the most that can be bought at once (fn_80207670.cpp) */
+/* The kinds of unit that can carry what is bought (+8 of the block at +0xF4 of the unit), up to 0xff */
+u8 lbl_804CAA10[3] = { 0, 5, 0xff }; /* weapon shop, fn_8020B724 and fn_8020FEF4 */
+u8 lbl_804CAA14[3] = { 0, 5, 0xff }; /* item shop, fn_8020616C and fn_8020A93C */
+#endif
 struct K3 { u8 v[3]; };
 void* memset(void*, int, unsigned int);
 int fn_80129A8C(Un*);
@@ -456,7 +468,7 @@ static inline int canAny(u8* init) {
     int found = 0;
     K3 kinds = *(K3*)init;
     u8 mask[0xb];
-    memset(mask, (u8)lbl_804CAA08[0], 0xb);
+    memset(mask, (u8)lbl_804CAA08, 0xb);
     {
         u8* k = kinds.v;
         while (*k != 0xff) {
@@ -578,8 +590,8 @@ void fn(Sc* o) { \
         fn_80083B78(o); \
     } \
 }
-BLK(fn_8020AE94, fn_801E5734(o, fn_801E5640(o, 3, 0)); fn_8014C2AC(o->x64->x50); SND(0xb5);)
-BLK(fn_8020AF5C, fn_8014C2AC(o->x64->x5c); SND(0xb5); setHf(o, o->x64->x78);)
+BLK(fn_8020AE94, fn_801E5734(o, fn_801E5640(o, 3, 0)); fn_8014C2AC(o->x64->x50); SND("SFX_SYS_MSG_OK1");)
+BLK(fn_8020AF5C, fn_8014C2AC(o->x64->x5c); SND("SFX_SYS_MSG_OK1"); setHf(o, o->x64->x78);)
 void fn_8020B0CC(Sc* o) {
     W* a = fn_801E5640(o, 3, 0);
     W* b = fn_801E5640(o, 4, 0);

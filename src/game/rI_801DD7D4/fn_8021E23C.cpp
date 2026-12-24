@@ -1,10 +1,10 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/exp_panel_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 extern VO0N* lbl_804CB5B8;
-extern char lbl_80371B80[];
 extern u8 lbl_803CAB38[];
 int fn_80120378(void*);
 f32 fn_80120524(void*, int);
@@ -55,7 +55,7 @@ static inline BOOL canUp(BO* o) {
     if (b) b = fn_80062850(lbl_803CAB38) >= cost(o->a40, o->a48 + 1);
     return b;
 }
-static inline void sfx(void) { fn_80253EE4(lbl_80371B80 + 0x95, 0.0f); }
+static inline void sfx(void) { fn_80253EE4("SFX_SYS_ALLOT_EVENT_EXP1", 0.0f); }
 static inline int lvSum(BO* o, Un* u) { int n = o->a48; int k = fn_80126B0C(u); return k + n; }
 static inline void upLoop(BO* o) {
     while (canUp(o)) {

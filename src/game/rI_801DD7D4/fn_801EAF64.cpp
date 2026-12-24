@@ -1,3 +1,4 @@
+#include "game/rI_801DD7D4/u_801EA49C.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -60,7 +61,6 @@ class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 
 extern "C" {
-extern char lbl_8036EF28[];
 int fn_8012386C(void*);
 int fn_80122770(void*);
 int fn_801224BC(void*);
@@ -90,7 +90,6 @@ class WO { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 extern "C" void fn_801EAF64(WO* o, void* a) {
 /*P*/
     int c;
-    const char* base;
     int hh;
     UO* u;
     int y;
@@ -122,41 +121,40 @@ extern "C" void fn_801EAF64(WO* o, void* a) {
     y = o->x20;
     w = (s16)(o->x16 - o->x12) - x * 2;
     hh = o->v30();
-    base = lbl_8036EF28;
     e = fn_8012386C(u);
     b = fn_80122770(u);
     c = fn_801224BC(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x1e, (s16)c, (s16)b, (s16)e, u->xf0->s[0]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_STR", (s16)c, (s16)b, (s16)e, u->xf0->s[0]);
     y += hh;
     e = fn_80123998(u);
     b = fn_80122880(u);
     c = fn_8012250C(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x25, (s16)c, (s16)b, (s16)e, u->xf0->s[1]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_MPOW", (s16)c, (s16)b, (s16)e, u->xf0->s[1]);
     y += hh;
     e = fn_80123AC4(u);
     b = fn_80122990(u);
     c = fn_8012255C(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x2d, (s16)c, (s16)b, (s16)e, u->xf0->s[2]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_TECH", (s16)c, (s16)b, (s16)e, u->xf0->s[2]);
     y += hh;
     e = fn_80123BF0(u);
     b = fn_80122AA0(u);
     c = fn_801225AC(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x35, (s16)c, (s16)b, (s16)e, u->xf0->s[3]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_QUICK", (s16)c, (s16)b, (s16)e, u->xf0->s[3]);
     y += hh;
     e = fn_80123D1C(u);
     b = fn_80122BB0(u);
     c = fn_801225FC(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x3e, (s16)c, (s16)b, (s16)e, u->xf0->s[4]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_LUCK", (s16)c, (s16)b, (s16)e, u->xf0->s[4]);
     y += hh;
     e = fn_80123DC4(u);
     b = fn_80122C20(u);
     c = fn_8012264C(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x46, (s16)c, (s16)b, (s16)e, u->xf0->s[5]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_DEF", (s16)c, (s16)b, (s16)e, u->xf0->s[5]);
     y += hh;
     a2 = fn_80123EF0(u);
     b2 = fn_80122D30(u);
     c = fn_8012269C(u);
-    o->v38(a, x, (s16)y, w, (s16)hh, base + 0x4d, (s16)c, (s16)b2, (s16)a2, u->xf0->s[6]);
+    o->v38(a, x, (s16)y, w, (s16)hh, "MP_MDEF", (s16)c, (s16)b2, (s16)a2, u->xf0->s[6]);
     ALPHA(1.0f);
     fn_8007E154();
     fn_8007E7B4();

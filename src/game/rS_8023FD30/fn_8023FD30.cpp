@@ -1,6 +1,9 @@
 #include "game/rS_8023FD30/types.h"
 
-/* Window/menu condition handlers working on the global at lbl_803CA870. */
+/* The virtual functions of the five entries of the galdr menu (class tables and menu in rI_801DD7D4/fn_8023FC50.cpp),
+ * inline in the original. An entry has four of its own: the effect of the A button (it selects the range state of the
+ * song and returns menu flags), the usability (3 hidden, 0 usable: some unit is in range), the help and the text.
+ * fn_80240140 and fn_8024016C belong to a list of up to seven names. */
 struct MenuState {
     s32 unit;
     u8 pad04[0x12];
@@ -48,6 +51,24 @@ void fn_8003B148(s32);
 void fn_8003B0F4(s32);
 #endif
 void fn_800453B4(MenuState*, u8);
+const char* fn_800D0864(const char* id); /* text of a message */
+
+/* Ids of the texts, behind the class tables of the entries: MMM_ is the text of an entry, MH_ its help */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern char lbl_80390E60[], lbl_80390E70[], lbl_80390E84[], lbl_80390E90[], lbl_80390EA0[];
+extern char lbl_80390EAC[], lbl_80390EB8[], lbl_80390EC4[], lbl_80390ED0[], lbl_80390EDC[];
+#else
+char lbl_80390E60[] = "MMM_FULLRECOVER";
+char lbl_80390E70[] = "MH_MMFULLRECOVER";
+char lbl_80390E84[] = "MMM_VALIANT";
+char lbl_80390E90[] = "MH_MMVALIANT";
+char lbl_80390EA0[] = "MMM_SORROW";
+char lbl_80390EAC[] = "MH_MMSORROW";
+char lbl_80390EB8[] = "MMM_BLISS";
+char lbl_80390EC4[] = "MH_MMBLISS";
+char lbl_80390ED0[] = "MMM_CHANT";
+char lbl_80390EDC[] = "MH_MMCHANT";
+#endif
 
 #define OPEN(addr, query) \
     int fn_##addr(void) { \
@@ -74,14 +95,28 @@ void fn_800453B4(MenuState*, u8);
 
 OPEN(8023FD30, fn_801212C0)
 COND(8023FD70, fn_80120E0C, fn_8003B244)
+const char* fn_8023FDE8(void) { return fn_800D0864(lbl_80390E70); }
+const char* fn_8023FDF4(void) { return fn_800D0864(lbl_80390E60); }
+
 OPEN(8023FE00, fn_801211B0)
 COND(8023FE40, fn_80120DAC, fn_8003B1F0)
+const char* fn_8023FEB8(void) { return fn_800D0864(lbl_80390E90); }
+const char* fn_8023FEC4(void) { return fn_800D0864(lbl_80390E84); }
+
 OPEN(8023FED0, fn_80121080)
 COND(8023FF10, fn_80120D2C, fn_8003B19C)
+const char* fn_8023FF88(void) { return fn_800D0864(lbl_80390EAC); }
+const char* fn_8023FF94(void) { return fn_800D0864(lbl_80390EA0); }
+
 OPEN(8023FFA0, fn_80120F50)
 COND(8023FFE0, fn_80120CAC, fn_8003B148)
+const char* fn_80240058(void) { return fn_800D0864(lbl_80390EC4); }
+const char* fn_80240064(void) { return fn_800D0864(lbl_80390EB8); }
+
 OPEN(80240070, fn_80120E6C)
 COND(802400B0, fn_80120CA0, fn_8003B0F4)
+const char* fn_80240128(void) { return fn_800D0864(lbl_80390EDC); }
+const char* fn_80240134(void) { return fn_800D0864(lbl_80390ED0); }
 
 int fn_80240140(u8* p) {
     s32* q = (s32*)(p + 0x10);

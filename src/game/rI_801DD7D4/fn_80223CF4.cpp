@@ -16,9 +16,12 @@ u32* fn_801E2204(void*, s16*, s16*);
 void fn_801E2104(void* p, void* arg);
 }
 typedef struct LN { struct LN* prev; struct LN* next; int val; } LN;
-typedef void (RObj::*MF)(void*);
+/* a child widget, by the slots of its virtual table: 1C draws it */
+class Wid { public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(void*);
+};
+typedef void (Wid::*MF)(void*);
 typedef struct FnT { MF f; void* arg; } FnT;
-extern "C" MF lbl_8038FEA8;
 struct Child { u8 pad[0x40]; s16 x40, x42, x44; };
 class GL { public:
     virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(void*); virtual int v1C();
@@ -42,7 +45,7 @@ static inline LN* adv(LN* it, s16 n) {
 static inline int sgn(s16 v) { if (v < 0) return -1; return v > 0; }
 static inline FnT forEach(LNode*& n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        ((Wid*)n->val->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -116,7 +119,7 @@ done:
     fn_8007E164();
     setC(o->a4c, rowH * ((cols + o->count - 1) / cols), rows * rowH, rowH * o->top - t);
     {
-        ft.f = lbl_8038FEA8;
+        ft.f = &Wid::v1C; /* the constant is lbl_8038FEA8, the first object of the .data of this translation unit */
         ft.arg = c;
         sent = (LNode*)&o->a44;
         forEach((n = o->a48), sent, ft);

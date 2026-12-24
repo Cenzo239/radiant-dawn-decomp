@@ -6,6 +6,8 @@
    The flag at the end is a switch because `extra ? 0 : 1` and if/else compile to cntlzw/srwi,
    while the original branches; the original spelling is unknown. */
 #include "game/rI_801DD7D4/thp_player.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool, only "THP", is .rodata (lbl_80372750) */
 extern "C" {
 void* memcpy(void*, const void*, u32);
 void* memset(void*, int, u32);
@@ -13,8 +15,6 @@ int fn_802F6718(const char*, void*);                 /* DVDOpen */
 int fn_802F6C90(void*, void*, int, int, int);        /* DVDReadPrio */
 int fn_802F69C4(void*);                              /* DVDClose */
 int fn_80291188(const char*, const char*);           /* strcmp */
-extern int lbl_804CBF50;                             /* Initialized */
-extern const char lbl_80372750[];                    /* "THP" */
 #define DVDRead(file, addr, size, offset) fn_802F6C90((file), (addr), (size), (offset), 2)
 
 BOOL fn_80236384(const char* fileName, BOOL onMemory, int extra) {
@@ -22,7 +22,7 @@ BOOL fn_80236384(const char* fileName, BOOL onMemory, int extra) {
     u32 i;
     s32 flag;
 
-    if (!lbl_804CBF50) {
+    if (!Initialized) {
         return FALSE;
     }
     if (ActivePlayer.open) {
@@ -41,7 +41,7 @@ BOOL fn_80236384(const char* fileName, BOOL onMemory, int extra) {
     }
     memcpy(&ActivePlayer.header, WorkBuffer, sizeof(ActivePlayer.header));
 
-    if (fn_80291188(ActivePlayer.header.magic, lbl_80372750) != 0) {
+    if (fn_80291188(ActivePlayer.header.magic, "THP") != 0) {
         fn_802F69C4(&ActivePlayer.fileInfo);
         return FALSE;
     }

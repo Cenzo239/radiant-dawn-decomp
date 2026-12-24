@@ -23,7 +23,6 @@ void fn_801053DC(void*, int);
 void* memset(void*, int, u32);
 extern u8 lbl_803CA870[];
 extern u8 lbl_803CAB38[];
-extern int lbl_804CAA70;
 extern u8* lbl_804CB810;
 struct S { u8 p[0x4c]; void* a4c; };
 struct J { u8 p[8]; u8 cls; };
@@ -31,6 +30,8 @@ struct Un { u8 p[0xec]; void* aec; u8 pf0[4]; J* af4; };
 struct Rv { u8 c[3]; };
 static inline Un* unitAt(u8 id) { if (id != 0) return (Un*)(lbl_804CB810 + (id - 1) * 0x3f0); return NULL; }
 static inline void mk(u8* buf, u8* t) { for (u8* q = t; *q != 0xff; q++) buf[*q] = 1; }
+/* std::fill_n: the value is a reference, so the compiler makes an object of the 0 the call passes (lbl_804CAA70, .sdata). */
+static inline void fillN(u8* p, int n, const int& v) { memset(p, (u8)v, n); }
 static inline void useK(int k) { fn_801053DC(fn_801059B0(), k); }
 void fn_801053DC2(int);
 void fn_8022776C(S* s) {
@@ -60,7 +61,7 @@ void fn_8022776C(S* s) {
     }
     {
         u8 t[3] = {0, 5, 0xff};
-        memset(buf, (u8)lbl_804CAA70, 0xb);
+        fillN(buf, 0xb, 0);
         u8 kk; q = t; while ((kk = *q) != 0xff) { buf[kk] = 1; q++; }
     }
     for (i = 1; i <= 0xfe; i++) {

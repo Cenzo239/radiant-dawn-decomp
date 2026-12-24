@@ -9,12 +9,12 @@
  * earlier code of the block; with the slot read through an accessor (SlotItem), the inline's own parameter keeps
  * the two arms as real blocks and the null stays in its arm. */
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_skill.h"
 #pragma auto_inline off
 extern "C" {
 void* fn_801E5640(void*, int, int);
 void fn_801E5734(void*, void*);
 void fn_801E41E4(void*, void*, void*, int);
-extern char lbl_80371E1C[];
 extern u8 lbl_8038FBD0[];
 
 struct XY { s16 x, y; };
@@ -91,10 +91,9 @@ void fn_80227DFC(Win* s) {
     }
     {
         Caption* t = (Caption*)fn_801E5640(s, 0x80, 0);
-        const char* text = lbl_80371E1C;
-        t->text = text + 0x8a;
+        t->text = "MESS_EDU_SKL_SELECTSKILL";
         fn_801E5734(s, list);
-        SetHelp(s, text + 0x76);
+        SetHelp(s, "MESS_EDU_SKL_HELP01");
     }
 }
 }

@@ -1,12 +1,11 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
-#include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 
 extern "C" {
 
 extern VO0N* lbl_804CB5B8;
-extern char lbl_803711E8[];
 void* fn_801E5640(void*, int, int);
 void fn_801E5734(void*, void*);
 void fn_8014C2AC(void*);
@@ -48,7 +47,7 @@ void fn_802102C8(Proc* o) {
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_801E5734(o, fn_801E5640(o, 3, 0));
         fn_8014C2AC(o->x64->x44);
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
@@ -57,7 +56,7 @@ void fn_80210390(Proc* o) {
     fn_801E5734(o, fn_801E5640(o, -0x1000, 0));
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_801E5734(o, fn_801E5640(o, 3, 0));
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
@@ -67,7 +66,7 @@ void fn_8021044C(Proc* o) {
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_801E5734(o, fn_801E5640(o, 3, 0));
         fn_8014C2AC(o->x64->x50);
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
@@ -76,7 +75,7 @@ void fn_80210514(Proc* o) {
     fn_801E5734(o, fn_801E5640(o, -0x1000, 0));
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_8014C2AC(o->x64->x5c);
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         {
             const char* s = o->x64->x78;
             LM* p = (LM*)fn_801E5640(o, -0x1000, 0);
@@ -134,12 +133,18 @@ void fn_80210728(Proc* o) {
 
 void fn_80210780(void* o) {
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
 
 void fn_802109BC(void* o) { fn_801E58A0(o); }
+
+/* The category lists of the two item lists (std::list, 0xC bytes; ItemShopCatList and WeaponShopCatList in shop_lists.h):
+   constructors fn_802109C0 and fn_802109D8, clear functions fn_802109F0 and fn_80210A78. */
+typedef struct LNode { struct LNode* prev; struct LNode* next; void* val; } LNode;
+typedef struct RList { int size; LNode* prev; LNode* next; } RList;
+void fn_80079210(void*);
 
 void fn_802109C0(RList* l) {
     LNode* e = (LNode*)&l->prev;

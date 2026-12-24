@@ -61,7 +61,6 @@ static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); 
 
 extern "C" {
 extern char lbl_8036F03C[];
-extern const f32 lbl_804CFA08;
 struct Ps { s16 x, y; };
 struct W;
 W* fn_801E5640(void*, int, int);

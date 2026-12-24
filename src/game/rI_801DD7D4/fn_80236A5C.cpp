@@ -22,7 +22,6 @@ void fn_80237B20(void);                              /* ReadThreadStart */
 void fn_80236E18(void);                              /* PlayControl */
 typedef void (*VIRetraceCallback)(void);
 VIRetraceCallback fn_8032F774(VIRetraceCallback);    /* VISetPostRetraceCallback */
-extern VIRetraceCallback lbl_804CBF58;               /* OldVIPostCallback */
 #define DVDRead(file, addr, size, offset) fn_802F6C90((file), (addr), (size), (offset), 2)
 
 static inline BOOL WaitUntilPrepare(void) {
@@ -114,7 +113,7 @@ BOOL fn_80236A5C(s32 frameNum, s32 playFlag, s32 audioTrack) {
         ActivePlayer.internalState = 0;
         ActivePlayer.dispTextureSet = NULL;
         ActivePlayer.playAudioBuffer = NULL;
-        lbl_804CBF58 = fn_8032F774(fn_80236E18);
+        OldVIPostCallback = fn_8032F774(fn_80236E18);
         return TRUE;
     }
     return FALSE;

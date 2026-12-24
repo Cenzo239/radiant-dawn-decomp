@@ -1,6 +1,7 @@
-/* The movie player's state: the types and the .bss of THPPlayer.c of the DolphinSDK THPPlayer sample
-   (0x80420420..0x804209C0), for the functions that address the whole block through one pooled base
-   (fn_80236218, fn_80236A5C) or need the player to be an object of their own file (fn_80236384).
+/* The movie player's state: the types, the .bss (0x80420420..0x804209C0) and the .sbss (0x804CBF50..0x804CBF70)
+   of THPPlayer.c of the DolphinSDK THPPlayer sample, for the functions that address the whole .bss
+   through one pooled base (fn_80236218, fn_80236A5C) or need the player to be an object of their own
+   file (fn_80236384).
    Defined once, in the original's order and under the lbl_ names the other files use; the names in
    the macros and comments are the sample's. The namespace keeps the types and lbl_80420420 apart
    from fn_thp.h, which declares them its own way at global scope. */
@@ -87,8 +88,25 @@ OSMessageQueue lbl_80420660;
 OSMessageQueue lbl_80420680;
 #endif
 static void* UsedTextureSetMessage[3]; /* lbl_80420680 + 0x20 */
-#if !TARGET_PC
+#if TARGET_PC
+extern BOOL lbl_804CBF50;
+extern void* lbl_804CBF54;
+extern void (*lbl_804CBF58)(void);
+extern s32 lbl_804CBF5C;
+extern void (*lbl_804CBF60)(void);
+extern s16* lbl_804CBF64;
+extern s16* lbl_804CBF68;
+extern s32 lbl_804CBF6C;
+#else
 u8 lbl_804206C0[2][0x180] __attribute__((aligned(32)));
+BOOL lbl_804CBF50;
+void* lbl_804CBF54;
+void (*lbl_804CBF58)(void);
+s32 lbl_804CBF5C;
+void (*lbl_804CBF60)(void);
+s16* lbl_804CBF64;
+s16* lbl_804CBF68;
+s32 lbl_804CBF6C; /* 0: only the movie's sound; 1, 2: mixed with the game's */
 #endif
 }
 #pragma pop
@@ -98,5 +116,13 @@ u8 lbl_804206C0[2][0x180] __attribute__((aligned(32)));
 #define PrepareReadyQueue thpplayer::lbl_80420660
 #define UsedTextureSetQueue thpplayer::lbl_80420680
 #define SoundBuffer thpplayer::lbl_804206C0
+#define Initialized thpplayer::lbl_804CBF50
+#define PrepareReadyMessage thpplayer::lbl_804CBF54
+#define OldVIPostCallback thpplayer::lbl_804CBF58
+#define SoundBufferIndex thpplayer::lbl_804CBF5C
+#define OldAIDMACallback thpplayer::lbl_804CBF60
+#define LastAudioBuffer thpplayer::lbl_804CBF64
+#define CurAudioBuffer thpplayer::lbl_804CBF68
+#define AudioSystem thpplayer::lbl_804CBF6C
 
 #endif

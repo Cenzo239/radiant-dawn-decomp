@@ -6,8 +6,6 @@
 extern "C" {
 void fn_80237E24(void*);
 void fn_80237EF0(void*);
-extern int lbl_804CBF78;
-extern int lbl_804CBF7C;
 struct RB { int* ptr; int frame; };
 #if TARGET_PC
 FE10_PROTO ptr32<RB> fn_80237C68(void);

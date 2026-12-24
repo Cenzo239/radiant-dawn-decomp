@@ -222,24 +222,8 @@ void fn_801E5558(void*, void*, int);
 void fn_80083DC4(void*, int);
 void fn_80083B78(void*);
 extern u8 lbl_803CA870[0x130];
-extern char lbl_80371CCC[];
 struct Sc2 { u8 p[0x40]; u8 a40; u8 p41[3]; int a44; void* a48; void* a4c; void* a50; void* a54; struct { u8 p[0x40]; void* a40; f32 a44; int a48; }* a58; };
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
-static inline void setHelp(void* s, const char* const& str) { Wi* h = (Wi*)fn_801E5640(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
-
-void fn_80220DA4(Sc2* s) {
-    Wi* t = (Wi*)fn_801E5640(s, 0x80, 0);
-    fn_800D0AE4(0, s->a58->a48);
-    t->a40 = lbl_80371CCC + 0xaf;
-    {
-        u8* m = (u8*)fn_801E041C(0, 0);
-        *(s16*)(m + 8) = 0x180;
-        *(s16*)(m + 0xa) = 0x1b;
-        m[0x24] = 1;
-        fn_800D5448(m, s, 0);
-    }
-    setHelp(s, lbl_80371CCC + 0xcb);
-}
 void fn_80220E5C(Sc2* s) {
     switch (lbl_803CA870[0xc]) {
     case 0x81:

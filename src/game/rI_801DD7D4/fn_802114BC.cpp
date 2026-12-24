@@ -1,6 +1,5 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
-#include "game/rI_801DD7D4/rlist.h"
 #pragma auto_inline off
 extern "C" {
 void fn_8007E154(void);
@@ -17,6 +16,7 @@ void fn_800CB3A8(s16, s16, int, int, int, const char*, f32, f32, ...);
 const char* fn_800D0864(const char*);
 void fn_801D820C(s16, s16, int, int, int, int);
 void fn_801D855C(s16, s16, s16, int);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern char lbl_8038F4B0[];
 extern char lbl_804CAA18[4];
 extern char lbl_804CAA20[7];
@@ -28,6 +28,32 @@ extern char lbl_804CAA44[7];
 extern char lbl_804CAA4C[7];
 extern char lbl_804CAA54[7];
 extern char lbl_804CAA5C[7];
+#else
+/* The strings of the unit's inline and template functions. The compiler makes them writable objects of their own (equal
+   ones are not merged), after everything else and, within a function, the last one first. Those of more than eight bytes
+   are in .data, the others in .sdata. */
+char lbl_8038F458[] = "IID_SILVERCARD"; /* fn_80205E50 */
+char lbl_8038F468[] = "IID_SILVERCARD"; /* fn_8020B408 */
+char lbl_8038F478[] = "Memory allocation failure"; /* fn_80205778 and fn_80205AE4 */
+char lbl_8038F494[] = "MESS_TRANSPORT_WAREHOUSE"; /* fn_80208C98, fn_8020E250 and, in another unit, fn_8022DFE0 */
+/* names of the tabs: item shop (fn_802114BC), then weapon shop (fn_802117F8) */
+#pragma push
+#pragma explicit_zero_data on /* keeps the two "" in .sdata */
+char lbl_804CAA18[] = "";
+char lbl_8038F4B0[] = "MIK_RITM";
+char lbl_804CAA20[] = "MIK_ITM";
+char lbl_804CAA28[] = "MIK_RD";
+char lbl_804CAA30[] = "";
+#pragma pop
+char lbl_804CAA34[] = "MIK_MG";
+char lbl_804CAA3C[] = "MIK_KN";
+char lbl_804CAA44[] = "MIK_BW";
+char lbl_804CAA4C[] = "MIK_AX";
+char lbl_804CAA54[] = "MIK_LA";
+char lbl_804CAA5C[] = "MIK_SW";
+#endif
+typedef struct LNode { struct LNode* prev; struct LNode* next; void* val; } LNode; /* std::list */
+typedef struct RList { int size; LNode* prev; LNode* next; } RList;
 typedef struct KB { u8 pad[0x2d]; u8 x2d; u8 x2e; u8 pad2f[5]; RList l; } KB;
 class Wd {
 public:

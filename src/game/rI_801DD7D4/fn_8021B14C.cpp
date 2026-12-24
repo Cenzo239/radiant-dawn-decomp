@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -61,7 +62,6 @@ FE10_PROTO void fn_8021BB04(void* p, void* a, ptr32<const void>, ptr32<const voi
 #else
 void fn_8021BB04(void* p, void* a, void* b, void* c, f32 t);
 #endif
-extern char lbl_80371974[];
 struct MP { void* vt; int rc; s16 id; s16 x0, y0, x1, y1; s16 ix0, iy0, ix1, iy1; s16 a1a, a1c, tx, ty; u8 c[4]; s16 a26; u8 p28[0x1c]; int* a44; u8 a48; u8 p49[3]; f32 a4c; };
 static inline s16 mW(MP* o) { return o->ix1 - o->ix0; }
 static inline void setC(Ms* m, C4 t) { m->c.r = t.r; m->c.g = t.g; m->c.b = t.b; m->c.a = t.a; }
@@ -98,7 +98,7 @@ void fn_8021B14C(MP* o, s8 d) {
                 tx = x + w - 8 - (sw >> 1);
                 ty = y + 0x46;
                 {
-                    Ef* e = fn_800E3C04(lbl_80371974 + 0x121, 4);
+                    Ef* e = fn_800E3C04("EID_STATUS", 4);
                     XY in;
                     XY out;
                     in.x = tx;
@@ -108,7 +108,7 @@ void fn_8021B14C(MP* o, s8 d) {
                     e->a30->a8 = o->a26 - 3.0f;
                 }
                 {
-                    Ef* e = fn_800E3C04(lbl_80371974 + 0x12c, 4);
+                    Ef* e = fn_800E3C04("EID_ARROW2", 4);
                     XY in;
                     XY out;
                     XY in2;

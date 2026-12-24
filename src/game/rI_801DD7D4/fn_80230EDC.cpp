@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_shop.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -16,7 +17,6 @@ void fn_801E4F50(void*, void*, int);
 extern VO0N* lbl_804CB5B8;
 extern u8 lbl_803CA870[0x130];
 extern u8 lbl_803CAB38[0x988];
-extern char lbl_80372600[];
 struct XY { s16 x, y; };
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 struct WY { u8 p[0xa]; s16 x, y; };
@@ -29,7 +29,7 @@ void name(Sm* s) { \
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) { \
         fn_801E5734(s, fn_801E5640(s, 0, 0)); \
         fn_8014C2AC(*(void**)(s->a88 + off)); \
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f); \
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f); \
         fn_80083B78(s); \
     } \
 }
@@ -39,30 +39,13 @@ void fn_801E6120(void*, void*, void*, int);
 struct RW { u8 p[0xa]; s16 x0, y0, x1, y1; u8 p12[0x16]; s16 a28; };
 struct Roll { u8 p[0x28]; s16 a28; u8 p2a[6]; u8 a30; s8 a31; s8 a32; u8 p33[5]; u8* a38; };
 void fn_801E59A8(void*, void*, void*, int);
-extern char lbl_80390B28[];
-extern char lbl_80390B14[];
-extern char lbl_80390B00[];
-void fn_802319E8(void);
-struct LV { VO0N* v; };
-void fn_8021A47C(void*, int, int);
-void fn_8021B14C(void*, int);
-extern char lbl_80390AE8[];
-struct Ct { u8 p[0x30]; s8 a30; u8 a31, a32, a33, a34; u8 p35[3]; void* a38; void* a3c; };
-#if TARGET_PC
-FE10_PROTO ptr32<u8> fn_8021CD58(void*);
-#else
-u8* fn_8021CD58(void*);
-#endif
-void* fn_80081194(void*, void*);
-extern u8 lbl_80390AB0[];
-struct C4 { u8 a, b, c, d; C4& operator=(const C4& q) { a = q.a; b = q.b; c = q.c; d = q.d; return *this; } };
 FINI1(fn_80233DB4, 0x54)
 FINI1(fn_80233E7C, 0x5c)
 void fn_80233F44(Sm* s) {
     fn_801E5734(s, fn_801E5640(s, -0x1000, 0));
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_801E5734(s, fn_801E5640(s, 1, 0));
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(s);
     }
 }
@@ -73,7 +56,7 @@ void fn_80234000(Sm70* s) {
     b = lbl_804CB5B8->v48();
     if (!inputBlocked() && (b & 0xC00)) {
         fn_801E5734(s, s->a70);
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(s);
     }
 }
@@ -84,7 +67,7 @@ void name(Sm* s) { \
         fn_801E5734(s, fn_801E5640(s, 6, 0)); \
         fn_8014C2AC(*(void**)(s->a88 + off)); \
         setHelpV(s, *(const char**)(s->a88 + 0x90)); \
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f); \
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f); \
         fn_80083B78(s); \
     } \
 }
@@ -94,7 +77,7 @@ void fn_802341A0(Sm* s) {
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_801E5734(s, fn_801E5640(s, 6, 0));
         setHelpV(s, *(const char**)(s->a88 + 0x90));
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(s);
     }
 }
@@ -103,7 +86,7 @@ void fn_8023437C(Sm* s) {
     fn_801E5734(s, fn_801E5640(s, -0x1000, 0));
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) {
         fn_8014C2AC(*(void**)(s->a88 + 0x74));
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         setHelpV(s, *(const char**)(s->a88 + 0xa8));
         fn_80083B78(s);
     }
@@ -197,9 +180,11 @@ int fn_80231968(u8* u, u32 id) {
     }
     return r;
 }
-void fn_80231130(Roll* o) {
-    u8* t = o->a38;
+/* Every card but the chosen one goes to the middle column (process "BaseForgeSlideCardProc", lbl_80390A38). An inline
+   method in the original: the sound name is an object of its own (lbl_80390B14, see forge_shop.h). */
+inline void slideCardsClose(Roll* o) {
     int i;
+    u8* t = o->a38;
     for (i = 0; i < 5; i++, t += 4) {
         RW* w = *(RW**)(t + 0x4c);
         if (i != o->a32) {
@@ -210,13 +195,15 @@ void fn_80231130(Roll* o) {
             fn_801E59A8(o, w, &p, 0);
         }
     }
-    fn_80253EE4(lbl_80390B14, 0.0f);
+    fn_80253EE4("SFX_SYS_CARD_CLOSE1", 0.0f);
     o->a28 = 0x1e;
 }
+void fn_80231130(Roll* o) { slideCardsClose(o); }
 void fn_8021C278(void*, int, int, void*, int);
-void fn_802311CC(Roll* o) {
-    u8* t = o->a38;
+/* Turns every card but the chosen one over; inline like the one before (its sound name is lbl_80390B00). */
+inline void turnCardsDown(Roll* o) {
     int i;
+    u8* t = o->a38;
     for (i = 0; i < 5; i++, t += 4) {
         RW* w = *(RW**)(t + 0x4c);
         if (i != o->a32) {
@@ -224,7 +211,8 @@ void fn_802311CC(Roll* o) {
             fn_8021C278(w, 0, 0x1e, o, 0);
         }
     }
-    fn_80253EE4(lbl_80390B00, 0.0f);
+    fn_80253EE4("SFX_SYS_CARD_TURN1", 0.0f);
     o->a28 = 0x1e;
 }
+void fn_802311CC(Roll* o) { turnCardsDown(o); }
 }

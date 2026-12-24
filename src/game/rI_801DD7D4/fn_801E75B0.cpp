@@ -117,7 +117,6 @@ void fn_801E8D60(HList* l, Eq e) {
         it = it->next;
     }
 }
-extern char lbl_8036EE94[];
 void* fn_8024BC94(void);
 #if TARGET_PC
 FE10_PROTO void fn_8024519C(void*, p32arg);
@@ -125,6 +124,16 @@ FE10_PROTO void fn_8024519C(void*, p32arg);
 void fn_8024519C(void*, int);
 #endif
 void* fn_80076F54(const char*);
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EE94) */
+#if !TARGET_PC
+/* Scaffolding, not game code (dead-stripped at link time): the pool starts with the name of the entry with the shopkeepers of a
+   chapter (fn_801E7024 and the four after it), so that the two names of fn_801E74CC have their original offsets here too. */
+#pragma push
+#pragma force_active off
+void fe10_pool_order_801E74CC(const char** p) { *p = "SHOP_PERSON_%s"; }
+#pragma pop
+#endif
 void fn_801E74CC(void) {
     
     u8* e;
@@ -136,7 +145,7 @@ void fn_801E74CC(void) {
     u32 i2;
 
     s = fn_8024BC94();
-    p = (int*)fn_80076F54(lbl_8036EE94 + 0xf);
+    p = (int*)fn_80076F54("CONV_INFO_DATA");
     if (p != NULL) {
         n = *p;
         e = (u8*)(p + 1);
@@ -144,7 +153,7 @@ void fn_801E74CC(void) {
             fn_8024519C(s, *(int*)(e + 0xc));
         }
     }
-    p = (int*)fn_80076F54(lbl_8036EE94 + 0x1e);
+    p = (int*)fn_80076F54("CONVERSATION_FE8_YELL_DATA");
     if (p != NULL) {
         n2 = *p;
         e = (u8*)(p + 1);

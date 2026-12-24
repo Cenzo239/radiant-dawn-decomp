@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/exp_panel_tu.h"
 #pragma auto_inline off
 extern "C" {
 int fn_800CB0FC(f32, int);
@@ -23,7 +24,6 @@ const char* fn_8011A100(void*);
 char* strcpy(char*, const char*);
 unsigned long strlen(const char*);
 char* fn_8029135C(char*, const char*);
-extern char lbl_80371B80[];
 struct XY { s16 x, y; };
 struct OE { void* vt; int rc; s16 id; s16 pa; u8 pc[6]; s16 a12, a14, a16, a18; u8 p1a[4]; s16 a1e, a20; u8 p22[0x16]; u32 flags; u8 p3c[4]; void* a40; XY a44; XY a48; };
 static inline void setR(OE* o, s16 a, s16 b, s16 c, s16 d) { o->a44.x = a; o->a44.y = b; o->a48.x = c; o->a48.y = d; }
@@ -48,12 +48,12 @@ void fn_8021E734(OE* o) {
     src = fn_8011A100(o->a40);
     buf = (char*)__alloca(strlen(src) + 1);
     strcpy(buf, src);
-    p = fn_8029135C(buf, lbl_80371B80 + 0xae);
+    p = fn_8029135C(buf, "\n");
     ty += 0x31;
     while (p != NULL) {
         fn_800CB278(y, (s16)ty, 1, p);
         ty += 0x1a;
-        p = fn_8029135C(NULL, lbl_80371B80 + 0xae);
+        p = fn_8029135C(NULL, "\n");
     }
     fn_8007E154();
     fn_8007E7B4();

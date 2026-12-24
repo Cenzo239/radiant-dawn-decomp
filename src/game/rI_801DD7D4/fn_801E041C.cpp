@@ -34,7 +34,6 @@ extern char lbl_8038C7B8[];
 extern char lbl_8038C740[];
 extern char lbl_8038C8A8[];
 extern char lbl_8038C668[], lbl_8038C594[], lbl_8038C4C0[], lbl_8038C448[], lbl_8038C3D0[], lbl_8038C2F8[];
-extern char lbl_804CA930[8], lbl_804CA938[8];
 
 typedef struct Win {
     class KB** items; /* NULL-terminated */
@@ -74,13 +73,16 @@ public:
     KC(const char* s) : KB(s, 0x1f, 4) { vt = lbl_8038C740; }
 };
 
-class KD : public KB {
-public:
-    KD(const char* s) : KB(s, 0x1f, 4) { vt = lbl_8038C448; }
-};
+/* These two have their label in the inline constructor: a literal of a (non-static) inline function is an object of its
+   own, writable and outside the string pool (lbl_804CA930, lbl_804CA938). The compiler lays such strings out last to
+   first, so "no" was declared before "yes". */
 class KE : public KB {
 public:
-    KE(const char* s) : KB(s, 0x1f, 4) { vt = lbl_8038C3D0; }
+    KE() : KB("M_ASK_N", 0x1f, 4) { vt = lbl_8038C3D0; }
+};
+class KD : public KB {
+public:
+    KD() : KB("M_ASK_Y", 0x1f, 4) { vt = lbl_8038C448; }
 };
 class VK { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C();
     virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); virtual int v3C();
@@ -88,8 +90,8 @@ class VK { public: virtual int v08(); virtual int v0C(); virtual int v10(); virt
     virtual int v60(int); virtual int v64(); virtual int v68(int); virtual int v6C(); virtual int v70(); virtual int v74(const char*); };
 Win* fn_801E041C(const char* s1, const char* s2) {
     Win* w;
-    static KD sa(lbl_804CA930);
-    static KE sc(lbl_804CA938);
+    static KD sa;
+    static KE sc;
     static KB* items[] = { &sa, &sc, NULL }; /* lbl_8038C2EC */
     ((VK*)&sa)->v58(0);
     ((VK*)&sc)->v58(0);

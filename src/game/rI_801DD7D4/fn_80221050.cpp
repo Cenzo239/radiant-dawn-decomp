@@ -4,9 +4,9 @@
    Exact (check_func.py --symbol-map fn_80221050.symbols.json --strict-references): help bar via game/helpbar.h. */
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_exp_str.h"
 #pragma auto_inline off
 extern "C" {
-extern char lbl_80371CCC[];
 extern int lbl_803CA870[];
 int fn_80058718(void);
 int fn_8002460C(void);
@@ -44,7 +44,7 @@ extern "C" void fn_80221050(Sc* s) {
         int one = 1;
         b->id = -0x1000;
         b->s.w[3] = one;
-        b->a64 = lbl_80371CCC + 0x18;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;
@@ -65,7 +65,7 @@ extern "C" void fn_80221050(Sc* s) {
         fn_801E4D1C(s, s->a50, 0);
         if (fn_8021D964(s->a58) == 0) {
             release(s->a58);
-            fn_80253EE4(lbl_80371CCC + 0x65, 0.0f);
+            fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
             fn_80083DC4(s, 4);
         }
     }

@@ -1,6 +1,8 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED78) */
 
 extern "C" {
 
@@ -41,7 +43,6 @@ extern char lbl_8038C960[];
 extern char lbl_8038C9A8[];
 extern char lbl_8038C98C[];
 extern char lbl_8038C970[];
-extern char lbl_8036ED78[];
 extern char lbl_8038C294[];
 
 typedef struct GXColor { u8 r, g, b, a; } GXColor;
@@ -148,7 +149,7 @@ const char* fn_801E159C(VO0* o) {
     if (o->v3C()) {
         return (const char*)fn_800D0864(o->v3C());
     }
-    return lbl_8036ED78;
+    return "";
 }
 
 void fn_801E1600(VO0* o) {
@@ -255,6 +256,16 @@ void* fn_801E1F38(u8* p, int del) {
     return p;
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_801D5884(void); void fn_801D588C(void); void* fn_801E20C4(void* p, int del); void fn_801E2424(void);
+void fn_801E2924(void); void fn_801E2DF4(void); void fn_801E2DF8(void); void fn_801E2DFC(void);
+void fn_801E1FE0(Lbl* o);
+/* virtual table of the plain coloured rectangle (built by fn_8021876C) */
+void* lbl_8038CAC0[11] = {
+    0, 0, (void*)fn_801E20C4, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E1FE0, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC,
+};
+#endif
 void fn_801E1FE0(Lbl* o) {
     o->v18();
     fn_8007E154();
@@ -282,10 +293,5 @@ static inline s16 clampRect(s16 v) {
     if (v > 0x7ff) return 0x7ff;
     return v;
 }
-
-void fn_801E2DF0(void) {}
-void fn_801E2DF4(void) {}
-void fn_801E2DF8(void) {}
-void fn_801E2DFC(void) {}
 
 }

@@ -1,10 +1,11 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED48) */
 
 extern "C" {
 
-extern char lbl_8036ED48[];
 #if TARGET_PC
 FE10_PROTO void* fn_800E4060(const char*, p32arg);
 #else
@@ -55,7 +56,7 @@ public:
 
 void fn_801DD7D4(EffObj* e) {
     e->init();
-    e->x4 = (Pfx*)fn_800E4060(lbl_8036ED48, 4);
+    e->x4 = (Pfx*)fn_800E4060("EID_ARROW1", 4);
     e->x4->x30->x18 |= 0x101c;
 }
 
@@ -98,7 +99,7 @@ void fn_801DDA8C(EffObj* e, f32 a, f32 b, f32 c) {
 
 void fn_801DDBAC(EffObj* e) {
     e->init();
-    e->x4 = (Pfx*)fn_800E4060(lbl_8036ED48 + 0xb, 4);
+    e->x4 = (Pfx*)fn_800E4060("EID_ARROW3", 4);
     e->x4->x30->x18 |= 0x101c;
 }
 

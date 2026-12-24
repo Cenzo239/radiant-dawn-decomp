@@ -190,13 +190,4 @@ void fn_801F2228(SC* o) {
         }
     }
 }
-
-extern char lbl_8036FBC0[];
-void fn_80083B78(void*);
-void fn_80204174(void* o) {
-    if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xc00)) {
-        fn_80253EE4(lbl_8036FBC0 + 0x58, 0.0f);
-        fn_80083B78(o);
-    }
-}
 }

@@ -4,6 +4,7 @@
    which only keeps the blue clamp from being folded into the call's argument list (the original source
    form is unknown), and the clampD/clampE wrappers only order the clamp temporaries on the stack. */
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/u_801EA49C.h"
 #pragma auto_inline off
 extern "C" {
 void fn_801D8CB4(int, int, int);
@@ -40,7 +41,6 @@ void fn_80080910(void*, void*);
 void fn_80080308(void);
 void fn_8001A4DC(void* p);
 void fn_801E6D88(void);
-extern char lbl_8036EF28[];
 }
 struct Vec { f32 x, y, z; };
 struct Unit { u8 p[0xec]; void* xec; void* xf0; u8 pf4[0xa]; s8 xfe; u8 pff[0x15]; s8 x114; };
@@ -69,6 +69,48 @@ static inline int clampD(u8 c, f32 k) { return clampC(c, k); }
 static inline int clampE(u8 c, f32 k) { return clampD(c, k); }
 struct C3 { u8 r, g, b; C3(u8 r_, u8 g_, u8 b_) : r(r_), g(g_), b(b_) {} };
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .data 0x8038CE30..0x8038CED8: virtual tables of the three panels with the values of a unit, all derived from the
+   widget of lbl_8038CB1C. The code that builds the panels stores them by label (fn_801F19A0, fn_801F7CCC,
+   fn_801F8798, ...). Of the functions named here only the addresses matter. */
+extern "C" {
+void fn_801D588C(void); void fn_801D5884(void); void fn_801E2424(void); void fn_801E2924(void); void fn_801E2DF4(void);
+void fn_801E2DF8(void); void fn_801E2DFC(void); void fn_801EA49C(void); void fn_801EA518(void);
+void fn_801EA5E4(MV* o, void* c); void fn_801EAC6C(void); void fn_801EACE8(void); void fn_801EAF64(void);
+void fn_801EB3DC(void); void fn_801EB490(void); void fn_801EB904(void); void fn_801EB90C(void); void fn_801EB914(void);
+void fn_801EB968(void); void fn_801EB9A8(void); void fn_801EB9FC(void);
+/* weapon levels, build, weight and movement */
+void* lbl_8038CE30[14] = {
+    0, 0,
+    (void*)fn_801EB968, /* 08 destructor */
+    (void*)fn_801D588C, /* 0C, 10: a widget has no children to remove or find */
+    (void*)fn_801D5884,
+    (void*)fn_801E2424, /* 14, 18: drawing state of the widget (transform, alpha, shade) */
+    (void*)fn_801E2924,
+    (void*)fn_801EB490, /* 1C draw */
+    (void*)fn_801E2DF4, /* 20, 24, 28: nothing to select */
+    (void*)fn_801E2DF8,
+    (void*)fn_801E2DFC,
+    (void*)fn_801EB914, /* 2C set the inner rectangle */
+    (void*)fn_801EB90C, /* 30 height of a row */
+    (void*)fn_801EB3DC, /* 34 draw the window behind the values */
+};
+/* the seven strengths */
+void* lbl_8038CE68[15] = {
+    0, 0,
+    (void*)fn_801EB9FC, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801EAF64, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_801EB9A8,
+    (void*)fn_801EB904, (void*)fn_801EAC6C,
+    (void*)fn_801EACE8, /* 38 draw one row */
+};
+/* summary: portrait, name, class, level and hit points */
+void* lbl_8038CEA8[12] = {
+    0, 0,
+    (void*)fn_801EA49C, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801EA5E4, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_801EA518,
+};
+}
+#endif
 extern "C" void fn_801EA5E4(MV* o, void* c) {
     f32 a, b, d, e;
     Unit* u;
@@ -93,14 +135,14 @@ extern "C" void fn_801EA5E4(MV* o, void* c) {
     }
     s = fn_80118F00(u->xf0);
     fn_801E6DA0((s16)(0xc0 - ((s16)fn_800CA3DC(1.0f, s, -1) >> 1)), 0x18, 0x1f, s);
-    fn_801E6DA0(0x9c, 0x36, 0x1f, lbl_8036EF28 + 5, u->xfe);
+    fn_801E6DA0(0x9c, 0x36, 0x1f, "%2d", u->xfe);
     if ((u8)fn_80126B0C(u) != 0xff) {
-        fn_801E6DA0(0xea, 0x36, 0x1f, lbl_8036EF28 + 5, (u8)fn_80126B0C(u));
+        fn_801E6DA0(0xea, 0x36, 0x1f, "%2d", (u8)fn_80126B0C(u));
     } else {
-        fn_801E6DA0(0xea, 0x36, 0x1f, lbl_8036EF28 + 9);
+        fn_801E6DA0(0xea, 0x36, 0x1f, "\x81|\x81|");
     }
-    fn_801E6DA0(0x9c, 0x52, 0x1f, lbl_8036EF28 + 0xe, u->x114);
-    fn_801E6DA0(0xd6, 0x52, 0xc, lbl_8036EF28 + 0x14, (s16)fn_801237EC(u));
+    fn_801E6DA0(0x9c, 0x52, 0x1f, "%3d /", u->x114);
+    fn_801E6DA0(0xd6, 0x52, 0xc, "%3d", (s16)fn_801237EC(u));
     fn_8007E154();
     fn_8007E7B4();
     fn_8007E164();

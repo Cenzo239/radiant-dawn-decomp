@@ -1,5 +1,4 @@
 /* fn_801E2924: exact. Matched with decompdecomp agents. */
-extern float lbl_804CF8E0, lbl_804CF8E4, lbl_804CF8E8;
 float fn_801E3300(char *);
 float fn_801E33B4(char *);
 void fn_8007E154(void);
@@ -131,7 +130,7 @@ scaleY1 *= scaleY2;
 } }
 sy *= scaleY1;
 } }
-fn_8007E5C0(origin.x, y, *(short *)(self + 0x26), cx, cy, sx, sy, lbl_804CF8E0);
+fn_8007E5C0(origin.x, y, *(short *)(self + 0x26), cx, cy, sx, sy, 0.0f);
 fn_8007E174(0,(unsigned short)(*(unsigned *)(self+0x38)|2));
 float alpha = *(float *)(self + 48);
 { char *p1 = *(char **)(self + 0x3c);
@@ -153,7 +152,7 @@ v1 *= v2;
 } }
 alpha *= v1;
 } }
-fn_8007E7DC((unsigned char)(int)(lbl_804CF8E4 * alpha));
+fn_8007E7DC((unsigned char)(int)(255.99f * alpha));
 float shade = *(float *)(self + 52);
 { char *p1 = *(char **)(self + 0x3c);
 if (p1) {
@@ -174,6 +173,6 @@ v1 *= v2;
 } }
 shade *= v1;
 } }
-fn_8007E7E8((unsigned char)(int)(lbl_804CF8E8 * shade));
+fn_8007E7E8((unsigned char)(int)(128.99f * shade));
 fn_8007E164();
 }

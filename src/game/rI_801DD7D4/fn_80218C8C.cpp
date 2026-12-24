@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -28,8 +29,12 @@ void fn_801D9E24(int, int, int, int);
 void fn_801D8ADC(int, int, int, int);
 int fn_8028DB44(int);
 void fn_800712E8(int, int, int);
-extern char lbl_80371974[];
+/* the highest value a line shows */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern int lbl_804CAA68;
+#else
+static int lbl_804CAA68 = 0xff;
+#endif
 class LW { public:
     virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(void*); virtual int v1C();
     virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(int); virtual int v30(); virtual s16 v34(); virtual int v38(); virtual int v3C();
@@ -38,14 +43,6 @@ class LW { public:
 };
 struct Ctx { u8 p[0x2d]; u8 a2d; u8 a2e; u8 p2f[5]; int a34; struct { u8 p[8]; void* a8; }* a38; };
 static inline int mn(const int& a, const int& b) { return *(b < a ? &b : &a); }
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* The 8-byte strings of fn_80218B38's table lbl_8038F788, in the TU's .sdata2 before this function's 0.1f (the longer
-   ones are in .rodata, from lbl_80371908). */
-extern const char lbl_804CFBE0[] = "MH_BATK";
-extern const char lbl_804CFBE8[] = "MH_BHIT";
-extern const char lbl_804CFBF0[] = "MH_BWGT";
-extern const char lbl_804CFBF8[] = "MH_BCOL";
-#endif
 void fn_80218C8C(LW* o, int x, int y, s8 k, const char* name, int n, int d, int e) {
 /*P*/
     s16 w;
@@ -59,7 +56,7 @@ void fn_80218C8C(LW* o, int x, int y, s8 k, const char* name, int n, int d, int 
     w = o->ix1 - o->ix0;
     h = o->rowH;
     off = (h - fn_800CB0FC(1.0f, -1)) >> 1;
-    s = fn_800D0864(lbl_80371974 + 0xce);
+    s = fn_800D0864("MESS_SHOPINFO_GOLD");
     sw = fn_800CA3DC(1.0f, s, -1);
     fn_8007E154();
     fn_8007E174(0, (u16)(o->flags | 3));

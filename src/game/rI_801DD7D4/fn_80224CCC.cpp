@@ -17,6 +17,29 @@ public:
 
 extern "C" void fn_801E2F40(void*, void*);
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+void fn_801E2424(void); void fn_801E2924(void); void fn_801E30C8(void); void fn_801E31D4(void); void fn_80223708(void);
+void fn_802237FC(void); void fn_80223870(void); void fn_80223900(void); void fn_80223B30(void); void fn_80223B80(void);
+void fn_80223C60(void); void fn_80223C8C(void); void fn_80223CF4(void); void fn_802241A8(void); void fn_802243D0(void);
+void fn_80224554(void); void fn_802248A4(void); void fn_80224C9C(void); void fn_80224CA4(void); void fn_80224CC4(void);
+void fn_80224CC8(void); void fn_802250A0(void);
+void fn_80224CCC(SbOwner* s);
+/* virtual table of the list of skills that can be learned (class SbOwner here; fn_802267D8 builds one): destructor, contains
+   and find (rlist.h) of a widget that holds others, two functions of the widget base class, then its own: draw
+   (fn_80223CF4), draw of the cursor (fn_802241A8), input (fn_80224554), fn_802248A4, layout (this function), append
+   (fn_80223708), remove (fn_802237FC) and clear, place of the cursor (fn_80223900), two empty functions around the
+   width of a column (fn_80224CA4), the number of rows in the window, test and draw of an entry (fn_80223B30,
+   fn_80223B80), the bar behind the selected row, the frame and the cursor alone (fn_802243D0) */
+void* lbl_8038FEB4[25] = {
+    0, 0, (void*)fn_802250A0, (void*)fn_801E30C8, (void*)fn_801E31D4, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_80223CF4, (void*)fn_802241A8, (void*)fn_80224554, (void*)fn_802248A4, (void*)fn_80224CCC,
+    (void*)fn_80223708, (void*)fn_802237FC, (void*)fn_80223870, (void*)fn_80223900, (void*)fn_80224CC8,
+    (void*)fn_80224CA4, (void*)fn_80224CC4, (void*)fn_80224C9C, (void*)fn_80223B30, (void*)fn_80223B80,
+    (void*)fn_80223C60, (void*)fn_80223C8C, (void*)fn_802243D0,
+};
+}
+#endif
 extern "C" void fn_80224CCC(SbOwner* s) {
     s->setI(3, 6, s->ow() - 3, s->oh() - 6);
     s->tx = 0x18;

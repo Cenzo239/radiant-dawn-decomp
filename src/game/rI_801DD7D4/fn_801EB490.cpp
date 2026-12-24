@@ -4,6 +4,7 @@
    declaration order, and the statement order e, rx, ry in the loop. The unit pointer is read through a
    one-word handle assigned from a temporary (the struct copy schedules the load before the copy of `a` in the
    prologue) and then kept in a plain local (which keeps its saved register). The handle is a guess. */
+#include "game/rI_801DD7D4/u_801EA49C.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -61,7 +62,6 @@ extern "C" {
 void fn_80080508(C4);
 }
 extern "C" {
-extern char lbl_8036EF28[];
 extern const C4 lbl_804CF9CC;
 s8 fn_8012401C(void*);
 s8 fn_80124144(void*);
@@ -78,7 +78,8 @@ static inline void ZS(WO* o) { fn_8007E154(); fn_8007E174(0, (u16)(o->x38 | 3));
 /* One-word handle around the unit pointer. */
 struct UnitRef { UO* p; UnitRef() {} UnitRef(UO* q) : p(q) {} };
 #define TXT(x, y, s) fn_800CB3A8(1.0f, 0.0f, (s16)(x), (s16)(y), 0x1d, 1, 0, fn_800D0864(s))
-static inline void row(s16 x, int y0, const char* s, s8 (*f)(void*), UO* u) {
+/* one stat row: name and value. The name goes by reference: its address is then computed at the call. */
+static inline void row(s16 x, int y0, const char* const& s, s8 (*f)(void*), UO* u) {
     int y = y0 - 2;
     TXT(x + 0x8e, y, s);
     fn_800800D4(5);
@@ -109,7 +110,6 @@ extern "C" void fn_801EB490(WO* o, void* a) {
     int n;
     int i;
     int y1;
-    const char* base;
     s16 rx;
     s16 ry;
     ref = UnitRef(o->x40);
@@ -141,14 +141,13 @@ extern "C" void fn_801EB490(WO* o, void* a) {
     fn_80080330(x, y1);
     fn_80080508(lbl_804CF9CC);
     fn_80080ABC(1, 2.0f);
-    base = lbl_8036EF28;
-    fn_80080C24(fn_800D0864(base + 0x55));
+    fn_80080C24(fn_800D0864("MD_WLV_E"));
     fn_80080308();
-    row(x, y1, base + 0x5e, fn_8012401C, u);
+    row(x, y1, "MP_BUILD", fn_8012401C, u);
     yy = yb + h;
-    row(x, (s16)yy + dy, base + 0x67, fn_80124144, u);
+    row(x, (s16)yy + dy, "MP_WGT", fn_80124144, u);
     yy += h;
-    row(x, (s16)yy + dy, base + 0x6e, fn_8012408C, u);
+    row(x, (s16)yy + dy, "MP_IDO", fn_8012408C, u);
     yl = h + o->x20;
     n = 0;
     for (i = 0; i < 12; i++) {

@@ -5,17 +5,17 @@
    inputBlocked() inline expanded with function-level f1/f2/bb, `cr = o->cur; row = cr / cols; col = cr % cols;`,
    `o->cur = c = o->cur - cols;`, and the top clamp `(rows - (s16)vis) > 0 ? (rows - (s16)vis) : 0` without a local. */
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/u_801E7C10.h"
 #pragma auto_inline off
 extern "C" {
 void fn_80253EE4(const char*, f32);
 void fn_801E1CC0(void*, int);
-extern char lbl_8036EEE0[];
 }
 class Pad { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual int v3C(); virtual void v40(); virtual void v44(); virtual int v48(); };
 extern "C" Pad* lbl_804CB5B8;
 class Grid { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual int v4C();
     u8 p4[0x48]; void* bar; u8 p50[2]; s16 cur; u8 p54[6]; s16 top; s16 cols; s16 rowH; f32 scroll; u8 p64[0xc]; int n; };
-#define SND fn_80253EE4(lbl_8036EEE0 + 0xa, 0.0f)
+#define SND fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f)
 extern "C" void fn_801E8680(Grid* o) {
         s16 col;
     BOOL bb;

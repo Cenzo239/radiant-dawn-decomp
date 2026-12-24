@@ -47,53 +47,6 @@ extern void* lbl_804CBF30, *lbl_804CBF34, *lbl_804CBF38;
 struct RB { void* ptr; int frame; };
 struct AB { void* a0; void* a4; u32 a8; };
 extern "C" {
-void fn_802355D4(void) {
-    void* n;
-    fn_80021860(1, 3, 1);
-    fn_80021FEC(1);
-    fn_80304EE4(lbl_804CBF38, 1);
-    fn_80303CB4();
-    if (lbl_804CB5F0 != fn_80331194() && !(lbl_804CB5F4 & 8)) {
-        lbl_804CB5F4 |= 4;
-    }
-    fn_803310B0(lbl_804CBF38);
-    if (lbl_804CAA90 != 0) {
-        fn_8033111C(0);
-        lbl_804CAA90 = 0;
-    }
-    fn_80330F9C();
-    if (lbl_804CB5F4 & 1) {
-        if (!(lbl_804CB5F4 & 4)) {
-            fn_80330018();
-        }
-        lbl_804CB5F4 &= ~4;
-    }
-    fn_80330018();
-    n = lbl_804CBF30;
-    if (lbl_804CBF38 == lbl_804CBF30) {
-        n = lbl_804CBF34;
-    }
-    lbl_804CBF38 = n;
-}
-static inline AB* popAB(void) { AB* m; fn_8031D34C(lbl_804203A8, &m, 1); return m; }
-void fn_802358B8(RB* rb) {
-    AB* m; u32 i;
-    u32* sizes = (u32*)((u8*)rb->ptr + 8);
-    u8* ptr = (u8*)rb->ptr + T.a6c * 4 + 8;
-    m = popAB();
-    for (i = 0; i < T.a6c; i++) {
-        switch (T.a70[i]) {
-        case 1: {
-            AB* msg = m;
-            msg->a8 = fn_8032D644(msg->a0, (u32)ptr + *sizes * T.ec, 0);
-            msg->a4 = msg->a0;
-            fn_8031D284(lbl_804203C8, msg, 1);
-            return; }
-        }
-        ptr += *sizes;
-        sizes++;
-    }
-}
 #pragma push
 #pragma use_lmw_stmw on
 int fn_8023721C(
