@@ -1,5 +1,10 @@
 # Region rP (0x80105B04..0x80106B84 and 0x80106CA8..0x80112B00)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 42 source files in
+> this folder define 168 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 154 functions match byte for byte, 0x91A0 (37,280) bytes. None is in `build/m2c/matched_names.txt`. Each file prints `MATCH` with `python3 -I tools/check_func.py <file> -v`.
 
 When work started, 167 of the 246 functions (47,564 bytes) had no match. 14 functions (10,576 bytes) are still open.
@@ -60,6 +65,8 @@ Shared headers: `rp.h` (includes the `rH` basic types) and `slot.h` (`Slot`, `It
 - All prototypes of functions outside the region are guessed from call sites.
 
 ## Near misses
+
+*History: all of these functions match now.*
 
 `wip/near.cpp` and `wip/fn_8010A2FC.cpp` are older and aren't compiled. Entries in `near.cpp` for `fn_8010D018`, `fn_80105EB0`, `fn_80107AE0`, `fn_80111FE4`, `fn_8010CDB4`, `fn_8010D4E8`, `fn_8010D684` and `fn_8010D770` are stale: those functions now match in the files above.
 

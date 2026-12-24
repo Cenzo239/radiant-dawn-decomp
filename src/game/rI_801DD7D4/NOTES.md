@@ -1,5 +1,10 @@
 # Region 0x801DD7D4..0x8023FC24 notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 281 source files in
+> this folder define 1136 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 546 of 1204 functions match (0xC5EC of 0x62450 bytes, about 12.6%). 131 of them are 0x80 bytes or larger; the rest are small accessors, destructors and draw helpers. `python3 -I tools/check_func.py <file> -v` prints MATCH for every `fn_*.cpp` below. The non-matching attempts are in `wip/`.
 
 ## Resume point
@@ -89,6 +94,8 @@ struct RList { int size; LNode* prev; LNode* next; }; /* prev/next double as the
 - `fn_8031D284`/`fn_8031D34C` wrappers have only guessed names. Their globals are declared as plain `char` arrays.
 
 ## Near misses in wip/
+
+*History: all of these functions match now.*
 
 Each `wip/` file is a full snapshot of its batch at the time it was pruned, with the misses listed at the top. Some predate `inputBlocked()` moving to `types.h`, so they may need the local copy removed to compile.
 

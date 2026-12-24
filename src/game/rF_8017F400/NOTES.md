@@ -1,5 +1,10 @@
 # Region 0x8017F400..0x801D09F8 notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 203 source files in
+> this folder define 746 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 570 functions match: 124 from round 1, 114 from round 2, 196 from round 3, 109 from round 6, 20 from round 7 and 7 from round 8 (`python3 -I tools/check_func.py <file> -v` prints MATCH for every file below).
 Round 1 went in address order from 0x8017F400 to 0x8019315C, and round 2 from 0x80193198 to 0x801A4614. Round 3 took the tractable functions between 0x801A77A0 and 0x801CA434, without covering everything in that range. Paired-single functions were skipped, along
 with a few large ones (fn_80181470, fn_80183FE8, fn_80186768, fn_8018708C and others).
@@ -105,7 +110,7 @@ Skipped as paired-single: fn_80193774, fn_8019467C, fn_801959A0, fn_8019846C, fn
 |---|---|
 | fn_8017F400.c | 8017F400 8017F408 8017F410 8017F418* 8017F44C* 8017F464* 8017F480* 8017F4A0* 8017F658 |
 | fn_8017F990.cpp | 8017F990 8017FA1C 8017FA24 8017FA40 8017FA84 8017FB24 8017FB88 8017FBCC 8017FC60 8017FCE0 |
-| fn_8017FDC8.c | 8017FDC8 |
+| fn_8017FDC8.cpp | 8017FDC8 |
 | fn_80180444.cpp | 80180444 801804F8 80180598 801805D4 |
 | fn_80180C90.cpp | 80180C90 80180C98 80180CBC 80180D0C 80180D24 |
 | fn_80180E40.cpp | 80180E40 80180E9C 80180FB8 80180FC4 80181104 80181168 80181190 801811B4 801811F4 80181268 801812B8 80181318 |

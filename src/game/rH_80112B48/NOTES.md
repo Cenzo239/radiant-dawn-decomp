@@ -1,5 +1,10 @@
 # Region rH_80112B48 (0x80112B48..0x8013157C)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 153 source files in
+> this folder define 480 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 424 of 462 functions match byte for byte, about 79% of the region's code by bytes (about 26 KB left in 38 functions). They are in 100 `.cpp` files, and each file prints `MATCH` with `python3 -I tools/check_func.py <file>`. Near misses are in `wip/r14_*` (newest), `wip/r10_*`, `wip/near.cpp` and `wip/r7_*`, each with a comment saying what is left. Some `near.cpp` and `r7_*` entries are now solved, so check the list of matched functions first. Nothing in `wip/` is compiled, and its externs aren't complete.
 
 Shared headers: `types.h` (basic types, `Vec`), `map.h` (`Map`, `MapNode`), `unit.h` (`Person`, `Job`, `Inv`, `Unit`, `UnitGet`).

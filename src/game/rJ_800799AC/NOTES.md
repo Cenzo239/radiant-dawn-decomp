@@ -1,5 +1,10 @@
 # Region 0x800799AC..0x80089494 notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 51 source files in
+> this folder define 342 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 ## Status
 
 271 of 276 functions match, 0xE190 of 0xFAE8 bytes (90%), plus fn_80077D44 outside the region. Each file below
@@ -55,12 +60,14 @@ defined before its caller.
 
 ## Near misses in `wip/`
 
+*History: all of these functions match now.*
+
 | Function | File | Words differing | Cause |
 |---|---|---|---|
 | fn_8008A868 | `fn_8008A868.cpp` | 5 of 400 | hoisted &tree.root and 0 swap (r25/r26) |
-| fn_80085FC4 | `fn_80085FC4_pm.cpp`, `fn_80082230.cpp` | 56 scored | p should be r29, inlined prev r28 |
-| fn_80087F78 | `fn_80085FC4_pm.cpp`, `fn_80082230.cpp` | 47 scored | q should be r24, i r25 |
-| fn_80088948 | `fn_80085FC4_pm.cpp`, `fn_80082230.cpp` | 40 scored | returned process should be r29 |
+| fn_80085FC4 | `fn_80085FC4.cpp`, `fn_80082230.cpp` | 56 scored | p should be r29, inlined prev r28 |
+| fn_80087F78 | `fn_80085FC4.cpp`, `fn_80082230.cpp` | 47 scored | q should be r24, i r25 |
+| fn_80088948 | `fn_80085FC4.cpp`, `fn_80082230.cpp` | 40 scored | returned process should be r29 |
 | fn_80079D90, fn_8007A1CC | `fn_80079D90.cpp` | 2 of 18, 9 of 69 | epilogue order; base register |
 | fn_800785FC | `fn_800785FC.cpp` | 8 of 122 | the 0 and h+0x20 temporaries swap |
 | fn_800787E4 | `fn_800785FC.cpp` | 84 of 274 | first key should be r8, counter r3 |
@@ -198,7 +205,7 @@ The goal changed: besides exact matches, a function counts when `tools/check_reg
 | File | Bytes | Contents |
 |---|---|---|
 | `fn_8008BDDC.cpp` (+ `.symbols.json`) | 0x524 | video.cpp `DisplayInit`: render mode from TV format, reset code and console settings |
-| `fn_8008C594.cpp` | 0x4FC | Screen position / width adjust menu: draw |
+| `fn_8008C300.cpp` | 0x4FC | Screen position / width adjust menu: draw |
 | `fn_8008B19C.cpp` | 0x45C | Draw a string with the cached 24x24 glyphs |
 | `fn_8008B9B8.cpp` | 0x384 | Red-black tree: rebalance after insert |
 | `fn_8008C300.cpp` | 0x294 | Adjust menu: input step |

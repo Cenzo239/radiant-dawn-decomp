@@ -1,5 +1,10 @@
 # Region 0x800A3D88..0x800CCEEC notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 156 source files in
+> this folder define 547 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 505 of the 538 functions match, covering about 145 KB of the region's 168 KB (about 86%). 33 functions and about 23 KB are left. This count is `build/m2c/matched_names.txt` at the start of the latest round plus the 11 functions that round added, each confirmed with the checker.
 Each file below prints MATCH with `python3 -I tools/check_func.py <file> -v`. Paths are relative to this folder.
 
@@ -55,7 +60,7 @@ Paired-single: none of the region's functions tagged PS that were checked have `
 | fn_800BCF10.cpp | 2 | 800BEF58 800BCF10 |
 | fn_800BE2BC.cpp | 1 | 800BE2BC |
 | fn_800C0BD0.cpp | 2 | 800C0BD0 800C0D4C |
-| fn_800C48A8.cpp | 3 | 800C48A8 800C4AAC 800C4C3C |
+| fn_800C3CF0.cpp | 3 | 800C48A8 800C4AAC 800C4C3C |
 | fn_800C6210.cpp | 2 | 800C6634 800C6210 |
 | fn_800C9230.cpp | 5 | 800C9230 800C9EC0 800C9F0C 800CAB40 800C92CC |
 | fn_800CABA0.cpp | 7 | 800CABA0 800CB0FC 800CAD6C 800CAF38 800CB278 800CB3A8 800CB520 |
@@ -122,7 +127,7 @@ Paired-single: none of the region's functions tagged PS that were checked have `
 | fn_800CA3DC.cpp | 1 | 800CA3DC |
 | fn_800B2710.cpp | 1 | 800B2710 |
 | fn_800BEC84.cpp | 1 | 800BEC84 |
-| fn_800C99DC.cpp | 1 | 800C99DC |
+| fn_800C9918.cpp | 1 | 800C99DC |
 | fn_800A79A4.cpp | 1 | 800A79A4 |
 | fn_800AB41C.cpp | 1 | 800AB41C |
 | fn_800C18A4.cpp | 1 | 800C18A4 |
@@ -298,7 +303,7 @@ Functionally equal (8 functions, 2,308 bytes):
 
 | File | Class | Bytes | Source |
 |---|---|---|---|
-| `equiv/fn_800C5EA4.cpp` | renamed | 0x274 | `wip/fn_800C6210.cpp`, plus a missing `f->m30 = NULL` at the end of the second branch and a separate `return f` in the first. The old draft was one instruction short because of that missing store, so it was a real difference, not a register miss. |
+| `equiv/fn_800C3CF0.cpp` | renamed | 0x274 | `wip/fn_800C6210.cpp`, plus a missing `f->m30 = NULL` at the end of the second branch and a separate `return f` in the first. The old draft was one instruction short because of that missing store, so it was a real difference, not a register miss. |
 | `equiv/fn_800A75E8.cpp` | regs | 0x188 | `wip/fn_800A6DE4.cpp`, NULL return moved last, rule lookup in an inline (`GetRule`) |
 | `equiv/fn_800A6DE4.cpp` | regs | 0x150 | `wip/fn_800A6DE4.cpp` with the path buffer at 0x44 bytes |
 | `equiv/fn_800A84A4.cpp` | regs | 0x128 | `wip/fn_800A84A4.cpp` with a wrapper around `Index69C` |
@@ -384,7 +389,7 @@ Totals: exact 5 functions / 984 bytes, regs 1 / 920.
 
 Pool layout of `lbl_80382930` (.data): +0x00 E_Fade script, +0x18 jump table of fn_800C8000, +0x40 E_Flash, +0x58 E_Wipe, +0x70 the grab script (`lbl_803829A0`), +0x80 E_ForceFade. Data objects are laid out in definition order with a function's jump table at the place of the function.
 
-Prototype problem in a matched file: `fn_800C4A58.cpp` declares `fn_800C5EA4` with six parameters; the function takes seven (`int slot, const char* name, int x, int y, u32 flags, int z, int parent`, as in `equiv/fn_800C5EA4.cpp`). A port must use the seven-parameter form.
+Prototype problem in a matched file: `fn_800C4A58.cpp` declares `fn_800C5EA4` with six parameters; the function takes seven (`int slot, const char* name, int x, int y, u32 flags, int z, int parent`, as in `equiv/fn_800C3CF0.cpp`). A port must use the seven-parameter form.
 
 Not done: 800CB69C (another session's draft is in `wip/r21_fn_800CB69C.cpp`).
 

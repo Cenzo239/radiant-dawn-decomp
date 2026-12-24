@@ -1,5 +1,10 @@
 # Region rO (0x80065D64..0x8006C19C, 0x8006C2D0..0x800772EC)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 43 source files in
+> this folder define 242 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 211 of 238 functions match, 0xDFE4 of 0x11454 bytes (81%). Each file below prints MATCH with
 `python3 -I tools/check_func.py <file> -v`. All names are proposed, from behaviour. Prototypes of
 functions outside the region are guessed from call sites.

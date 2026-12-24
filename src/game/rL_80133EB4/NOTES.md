@@ -1,5 +1,10 @@
 # Region rL_80133EB4 (0x80133EB4..0x8014C9C8)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 75 source files in
+> this folder define 301 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 265 of 288 functions match, 0x12D1C of 0x18B14 bytes (76.1%). Each file below prints `MATCH` with
 `python3 -I tools/check_func.py <file> -v`. Near misses are in `wip/near4.cpp` (newest), `wip/near3.cpp`, `wip/near2.cpp` and `wip/near.cpp`
 (older, and some entries in both are now solved). Neither is compiled and their externs aren't complete.
@@ -12,20 +17,20 @@ Shared headers: `types.h` (basic types, `Vec`), `map3d.h` (`Mesh`, `MapGroup`, `
 | `fn_801368DC.cpp` | 7 | Fog from globals, map environment step (`fn_8013A638`), minimap render, shadow draw, file open, roof percent, tile refresh |
 | `fn_80138E6C.cpp` | 1 | `MapModel` reset |
 | `fn_8013A8D8.cpp` | 4 | Environment sounds, roof fade colours (`fn_8013B2B8`), mesh refresh, camera quake |
-| `fn_8013CCA4.cpp` | 6 | Rolling stone (start, step, draw, stop) and door open start |
-| `fn_8013E34C.cpp` | 3 | Fire on and off at a tile, overlay GX setup |
+| `fn_8013C20C.cpp` | 6 | Rolling stone (start, step, draw, stop) and door open start |
+| `fn_8013C20C.cpp` | 3 | Fire on and off at a tile, overlay GX setup |
 | `fn_8013F238.cpp` | 5 | Unit path buffer: add step, cost, route rebuild (`fn_8013FCE8`), and GX setup |
-| `fn_80143D88.cpp` | 1 | Binds map render callbacks to mesh groups by material name |
+| `fn_801435E0.cpp` | 1 | Binds map render callbacks to mesh groups by material name |
 | `fn_80146BAC.cpp` | 6 | Weather switch (`fn_80146BAC`), snow setup, rain update, water and wave GX |
-| `fn_801476E8.cpp` | 5 | Shadow texture blending and GX, phase banner start, unit fade |
+| `fn_801475F4.cpp` | 5 | Shadow texture blending and GX, phase banner start, unit fade |
 | `fn_80148B90.cpp` | 9 | Talk teardown, script setup and token commands, active speaker |
 | `fn_8014C2AC.cpp` | 2 | Talk close and restart |
 | `fn_801369BC.cpp` | 1 | `.mapshader` loader |
 | `fn_801364AC.cpp` | 1 | Map lights from the render settings |
 | `fn_8013B74C.cpp` | 2 | Roof opening percent (`fn_8013B74C`), rain texture and offset table setup (`fn_801436EC`) |
 | `fn_8013B8D0.cpp` | 2 | Weather refresh wrapper, door virtual call |
-| `fn_8013F3D8.cpp` | 1 | Draws marked tiles over the terrain |
-| `fn_801402B8.cpp` | 1 | Draws the unit path |
+| `fn_8013E7FC.cpp` | 1 | Draws marked tiles over the terrain |
+| `fn_8013F820.cpp` | 1 | Draws the unit path |
 | `fn_80140954.cpp` | 2 | Place markers at unit tiles, reflection matrix |
 | `fn_80140E68.cpp` | 1 | Water reflection render pass |
 | `fn_80141DCC.cpp` | 2 | Top-down light projection setups for the shadow texture |
@@ -40,22 +45,22 @@ Shared headers: `types.h` (basic types, `Vec`), `map3d.h` (`Mesh`, `MapGroup`, `
 | `fn_8013608C.cpp` | 5 | `.mapinst`, `.mapdata`, `.maplight` and `.mapfog` loaders; relink after map changes |
 | `fn_80138000.cpp` | 3 | Tile test, map render flags switch (`fn_8013A35C`), map teardown (`fn_8013A054`) |
 | `fn_801386AC.cpp` | 11 | Minimap render target, global model create and free, positional sound helpers |
-| `fn_8013C094.cpp` | 23 | Map events: quake, doors, pitfall, breakable blocks, treasure effect, fade processes |
-| `fn_8013F13C.cpp` | 4 | Fade step, path to direction bytes (`fn_8014021C`), marking effects |
+| `fn_8013BC74.cpp` | 23 | Map events: quake, doors, pitfall, breakable blocks, treasure effect, fade processes |
+| `fn_8013E7FC.cpp` | 4 | Fade step, path to direction bytes (`fn_8014021C`), marking effects |
 | `fn_8014348C.cpp` | 7 | GX setup for screen effects, screen capture textures, weather overlay start |
-| `fn_801435E4.cpp` | 20 | Process callbacks: weather, phase banner, capture fade |
+| `fn_801435E0.cpp` | 20 | Process callbacks: weather, phase banner, capture fade |
 | `fn_80148634.cpp` | 14 | Talk system: skip input, script tokenizer, actor lookup, start (`fn_8014BC80`) and restart (`fn_8014C148`) |
 | `fn_80149434.cpp` | 1 | Talk script control-code interpreter (four jump tables) |
 | `fn_8014A6CC.cpp` | 1 | Talk: opens a text box slot, measures the widest script line |
 | `fn_8013826C.cpp` | 1 | Quadtree rebuild |
 | `fn_80146554.cpp` | 1 | Weather particles: scatter, then queue the draw callback |
-| `fn_8013EA08.cpp` | 1 | One coloured map tile (quad or fan) |
+| `fn_8013E7FC.cpp` | 1 | One coloured map tile (quad or fan) |
 | `fn_80138A78.cpp` | 1 | Minimap start |
 | `fn_801384E4.cpp` | 2 | Minimap camera setup, map view rectangle scroll (`fn_8013531C`) |
 | `fn_801445E8.cpp` | 1 | Cloud shadow layer draw |
 | `fn_8013AF10.cpp` | 2 | Environment audio parameters (`fn_8013AE18`), map matrix setup |
 | `fn_80143374.cpp` | 1 | Scroll offset for the map view |
-| `fn_8013C4A4.cpp` | 1 | Door falling apart |
+| `fn_8013C20C.cpp` | 1 | Door falling apart |
 | `fn_80144938.cpp` | 1 | Cloud layer scroll step |
 | `fn_8013AC48.cpp` | 1 | Round 16: environment sound parameters for the map |
 
@@ -105,7 +110,7 @@ Shared headers: `types.h` (basic types, `Vec`), `map3d.h` (`Mesh`, `MapGroup`, `
 - **Placeholder statics (matters for the port):** `fn_80146BAC.cpp` declares `s80386490`..`s80386540` as zero-filled statics, and the originals are process script data in
   `.data` starting at `lbl_80386490`. The code matches because the offsets are right, but the data must come from the real tables before this file can link usefully.
   The checker doesn't verify these references: it only reports `...bss.0` and `s80386540`. I confirmed the offsets by reading the asm.
-- **Dummy function:** `fn_dummy_names` in `fn_8013CCA4.cpp` only keeps `sNames` alive so the `sAxis*` constants land at `.rodata` offset 0x30, as in the original.
+- **Dummy function:** `fn_dummy_names` in `fn_8013C20C.cpp` only keeps `sNames` alive so the `sAxis*` constants land at `.rodata` offset 0x30, as in the original.
 - **Declaration orders found by search:** `fn_8013A8D8`, `fn_8014C64C`, `fn_8014C2AC`, `fn_80143D88`, `fn_8013B9EC`, `fn_80135554`, `fn_8013D404` and others have function-level
   locals split per loop, in an order chosen by `sw`, a random search or brute force. The orders say nothing about the source.
 - **Explicit stepped pointers:** `t = (Talk*)((u8*)t + 4)` in the talk loops and `off` in `fn_80143D88` stand in for compiler-made induction variables.
