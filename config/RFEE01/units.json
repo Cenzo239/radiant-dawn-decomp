@@ -20323,6 +20323,34 @@
    "status": "Matching"
   },
   {
+   "name": "tu/game/rB_8002E1C4/tu_8004B870.cpp",
+   "kind": "game",
+   "cc": "GC/3.0a5.2",
+   "functions": 1,
+   "sources": [
+    "src/game/rB_8002E1C4/fn_8004B870.cpp"
+   ],
+   "ranges": {
+    ".text": [
+     "0x8004B870",
+     "0x8004BE18"
+    ],
+    ".ctors": [
+     "0x803609B8",
+     "0x803609BC"
+    ],
+    ".data": [
+     "0x8037B268",
+     "0x8037B4CC"
+    ],
+    ".bss": [
+     "0x803CAA20",
+     "0x803CAB38"
+    ]
+   },
+   "status": "Matching"
+  },
+  {
    "name": "tu/game/rC_8004BE18/tu_8004BE18.cpp",
    "kind": "game",
    "cc": "GC/3.0a5.2",

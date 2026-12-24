@@ -602,7 +602,7 @@ void fn_80283A58(void);
 }
 #pragma push
 #pragma force_active off
-extern "C" { void tu_ord_fn_80280A00(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 556.0f; tu_f = 8.0f; } }
+extern "C" { void tu_ord_fn_80280A00(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 556.0f; tu_f = 8.0f; tu_f = 63.0f; } }
 #pragma pop
 extern "C" {
 void fn_80280A00(void) {

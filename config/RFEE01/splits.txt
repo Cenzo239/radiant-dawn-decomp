@@ -1089,6 +1089,12 @@ tu/game/rB_8002E1C4/tu_8004B7F8.c:
 tu/game/rB_8002E1C4/tu_8004B800.c:
 	.text       start:0x8004B800 end:0x8004B870
 
+tu/game/rB_8002E1C4/tu_8004B870.cpp:
+	.text       start:0x8004B870 end:0x8004BE18
+	.ctors      start:0x803609B8 end:0x803609BC
+	.data       start:0x8037B268 end:0x8037B4CC
+	.bss        start:0x803CAA20 end:0x803CAB38
+
 tu/game/rC_8004BE18/tu_8004BE18.cpp:
 	.text       start:0x8004BE18 end:0x8004BE20
 
