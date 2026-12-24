@@ -2392,16 +2392,16 @@ extern "C" {
 /* sLock: only used by asm functions */
 }
 extern "C" {
-/* sQ1: only used by asm functions */
+static u8 sQ1[0x20];
 }
 extern "C" {
-/* sQ2: only used by asm functions */
+static u8 sQ2[0x20];
 }
 extern "C" {
-/* sThread: only used by asm functions */
+static u8 sThread[0x318];
 }
 extern "C" {
-/* sStack: only used by asm functions */
+static u8 sStack[0x2000];
 }
 extern "C" {
 extern u8 lbl_804CBF98;
@@ -2419,7 +2419,28 @@ extern "C" {
 void fn_80238FB8(void*);
 }
 extern "C" {
-void fn_802383F4(void);
+#undef fn_802383F4
+#define fn_802383F4 fn_802383F4__tu_inl
+#pragma push
+#pragma force_active off
+static void fn_802383F4(void) {
+    int off;
+    int i;
+    if (lbl_804CBF98 == 0) {
+        lbl_804CBF9C = (fn_80079940)(0xc00, 0x40);
+        lbl_804CBFA0 = (fn_80079940)(0x400, 0x40);
+        lbl_804CBFA4 = (fn_80079940)(0x400, 0x40);
+        (fn_8031D224)(sQ1, lbl_804CBFA0, 0x100);
+        (fn_8031D224)(sQ2, lbl_804CBFA4, 0x100);
+        for (i = 0, off = 0; i < 0x100; i++, off += 0xc) {
+            (fn_8031D284)(sQ2, (u8*)lbl_804CBF9C + off, 1);
+        }
+        (fn_8031FC48)(sThread, fn_80238FB8, 0, sStack + 0x2000, 0x2000, 0x10, 1);
+        (fn_803202B0)(sThread);
+        lbl_804CBF98 = 1;
+    }
+}
+#pragma pop
 }
 extern "C" {
 struct Loc { u8 p[8]; u16* cls; u8 pc[4]; u8* lower; };
@@ -2979,6 +3000,7 @@ asm void fn_8023BB70(void) {
 
 /* ---- fn_8023BD70 from src/game/auto/80230000/fn_8023BD70.c */
 #pragma push
+#undef fn_802383F4
 #pragma cplusplus off
 M2C_UNK fn_8031D284();
 M2C_UNK fn_8031D34C();

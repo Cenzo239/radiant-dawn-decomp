@@ -3204,6 +3204,8 @@
 #define lbl_8038CB1C __vt__8HbWidget
 #define lbl_8038CD64 __vt__6SbBase
 #define lbl_8038E070 __vt__Q25tu_f011HbInfoPanel
+#define lbl_8038F868 __vt__5CardW
+#define lbl_80390468 __vt__5Tab80
 #define lbl_80390F30 __vt__Q25tu_f38ConvItem
 #define lbl_80390F54 __vt__Q26tu_f137Strip40
 #define lbl_80393728 _current_locale
