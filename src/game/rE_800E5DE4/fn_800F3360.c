@@ -1237,15 +1237,3 @@ void fn_800FB904(s16 id, f32 x, f32 y) {
         n->timer = 0;
     }
 }
-
-void fn_800FC550(MUProc* q) {
-    if (!(q->flags40 & 0x100)) {
-        fn_80008B50(q->unit->model);
-    }
-}
-
-void fn_800FC56C(MUProc* q) {
-    if (fn_800FAE98(q->unit)) {
-        fn_80083B78(q);
-    }
-}
