@@ -1,4 +1,5 @@
 /* EXACT (round 23a): fn_80201110, from equiv/fn_80201110.cpp; dy and fw declared s16 (both only feed s16 sums) */
+#include "game/rI_801DD7D4/shopinfo_str.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -60,7 +61,6 @@ public:
 class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual int v30(); virtual int v34(); };
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 extern "C" {
-extern char lbl_8036F328[];
 int fn_800CA3DC(const char*, f32, int);
 void fn_801E6DA0(int, int, int, const char*, ...);
 void fn_80080B00(int, void*, f32);
@@ -95,7 +95,7 @@ extern "C" void fn_80201110(WU* o) {
     fw = (s16)FONT->v4C();
     dy = (0x20 - fn_800CB0FC(-1, 1.0f)) >> 1;
     fn_801E6DA0((s16)(x + fw), (s16)(y + dy), col, fn_80110F08(o->x44));
-    s = fn_800D0864(lbl_8036F328);
+    s = fn_800D0864("MESS_SHOPINFO_NUM");
     ww = (s16)((s16)(o->x16 - o->x12) - (s16)fn_800CA3DC(s, 1.0f, -1));
     dd = (0x20 - fn_800CB0FC(-1, 1.0f)) >> 1;
     xx = x + ww;

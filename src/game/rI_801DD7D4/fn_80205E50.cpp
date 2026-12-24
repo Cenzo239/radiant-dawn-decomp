@@ -3,10 +3,10 @@
    Exact (check_func.py --symbol-map fn_80205E50.symbols.json --strict-references): help bar via game/helpbar.h. */
 #include "game/helpbar.h"
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_8038E070[];
-extern char lbl_803711E8[];
 extern char lbl_8038F458[];
 void* fn_801E5640(void*, int, int);
 const char* fn_800D0864(const char*);
@@ -58,7 +58,7 @@ extern "C" void fn_80205E50(Sc* s) {
         HbHelpBar* b = new HbHelpBar;
         b->id = -0x1000;
         b->s.w[3] = 1;
-        b->a64 = lbl_803711E8 + 0x45;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;
@@ -72,9 +72,9 @@ extern "C" void fn_80205E50(Sc* s) {
     s->a50->w.id = 2;
     s->a50->w.a28 = 8;
     if (s->a5c == 0) {
-        s->a50->a40 = fn_800D0864(lbl_803711E8 + 0x46);
+        s->a50->a40 = fn_800D0864("MJID_WSHOP");
     } else {
-        s->a50->a40 = fn_800D0864(lbl_803711E8 + 0x51);
+        s->a50->a40 = fn_800D0864("MJID_ISHOP");
     }
     s->a50->a44 = fn_801E7204(s->a5d);
     fn_801E5448(s, s->a50);

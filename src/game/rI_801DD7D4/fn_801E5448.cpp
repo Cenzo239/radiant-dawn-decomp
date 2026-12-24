@@ -14,6 +14,7 @@ typedef struct Seq {
 
 #pragma auto_inline off
 extern s8 lbl_804CBE30;
+#if TARGET_PC
 extern char lbl_804CA958[8];
 extern char lbl_804CA960[8];
 extern char lbl_804CA950[8];
@@ -22,6 +23,7 @@ extern char lbl_8038CBC8[];
 extern char lbl_8038CBE8[];
 extern char lbl_8038CC18[];
 extern char lbl_8038CC80[];
+#endif
 extern char lbl_803CAB38[];
 extern VO0N* lbl_804CB5B8;
 typedef struct HelpWin { u32 flags; u8 pad[0xd8 - 4]; s16 xd8; } HelpWin;
@@ -144,6 +146,60 @@ static inline void helpOpen(HelpWin* h, void* parent, void* c, f32 a, f32 b) {
     helpSet(h);
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The data of the original file 0x801E6A88..0x801E75B0. It stands behind the functions of this file that belong to the
+   original file before it (up to fn_801E5954), because the generator copies what precedes a function into its unit. */
+struct ProcA;
+void fn_801E6A88(void);
+void fn_801E6AE0(void* p);
+void fn_801E6BBC(struct ProcA* p);
+void fn_801E6C0C(void);
+void fn_801E6C10(void);
+void fn_801E6C8C(void);
+void fn_801E6CC0(struct ProcA* o);
+void fn_801E6D0C(void);
+void fn_801E6D40(void);
+/* Commands of the process scripts: the opcode is in the lower half of a word, an argument in the upper half; operands
+   follow. The names are guesses. */
+#define PS_CMD(op, arg) ((void*)(((arg) << 16) | (op)))
+#define PS_NAME(s) PS_CMD(0x2003, 0), (void*)(s)
+#define PS_ON_END(f) PS_CMD(0x2004, 0), (void*)(f)          /* called when the process ends */
+#define PS_LABEL(n) PS_CMD(0x1001, n)
+#define PS_YIELD(n) PS_CMD(0x100A, n)                       /* waits n frames; 0: one frame, or for the blocking children */
+#define PS_CALL(f) PS_CMD(0x200F, 0), (void*)(f)
+#define PS_LOOP(f) PS_CMD(0x201A, 0), (void*)(f)            /* calls f every frame until fn_80083B78 */
+#define PS_FADE(mode, ms) PS_CMD(0x2102, mode), (void*)(ms) /* starts a screen fade (fn_800C835C) */
+#define PS_FADE2(mode, ms) PS_CMD(0x2103, mode), (void*)(ms) /* the same; they differ only in mode 7 */
+#define PS_WAIT_FADE PS_CMD(0x1104, 0)
+#define PS_END 0
+#pragma push
+#pragma pool_strings off /* the names are objects of their own, in front of the pool of the functions */
+#pragma readonly_strings on /* .rodata, the empty one .sdata2 */
+#pragma explicit_zero_data on /* keeps the empty name out of .sbss2 */
+/* a help window over a base screen, until a key is pressed (fn_801E6B64) */
+void* lbl_8038CBC8[8] = { PS_NAME("E_BasePopupHelp"), PS_YIELD(1), PS_CALL(fn_801E6A88), PS_LOOP(fn_801E6AE0), PS_END };
+/* the screen of a unit, opened from a base screen (fn_801E6C44); label 0x5491 is not used, here and below */
+void* lbl_8038CBE8[12] = {
+    PS_NAME("BaseXinfoProc"), PS_LABEL(0x5491), PS_ON_END(fn_801E6C10), PS_YIELD(0), PS_CALL(fn_801E6C0C), PS_YIELD(0),
+    PS_CALL(fn_801E6BBC), PS_END,
+};
+/* the unit list, opened from a base screen (fn_801E6D50) */
+void* lbl_8038CC18[19] = {
+    PS_NAME("BaseUlistProc"), PS_LABEL(0x5491), PS_CALL(fn_801E6D40), PS_FADE(3, 50), PS_WAIT_FADE, PS_CALL(fn_801E6D0C),
+    PS_YIELD(0), PS_CALL(fn_801E6CC0), PS_CALL(fn_801E6C8C), PS_YIELD(0), PS_FADE2(2, 50), PS_END,
+};
+/* message ids of the names of the shopkeepers, by the number in the chapter's SHOP_PERSON_ entry (fn_801E7204) */
+const char* lbl_8038CC64[7] = {
+    "", "MPID_MUSTON", "MPID_LARABEL", "MPID_JORGE", "MPID_DANIEL", "MPID_DAYNE", "MPID_CRIMEA",
+};
+#pragma pop
+/* Strings of functions the original compiler treated as inline: writable, and not merged although four are equal. */
+char lbl_8038CC80[] = "SFX_SYS_SELECT1"; /* fn_801E6D40 */
+char lbl_804CA948[] = "E_Talk";          /* name of the talk process: fn_801E6D0C */
+char lbl_804CA950[] = "E_Talk";          /* fn_801E6C8C */
+char lbl_804CA958[] = "E_Talk";          /* fn_801E6BD8 */
+char lbl_804CA960[] = "E_Talk";          /* fn_801E6C10 */
+#endif
 
 void fn_801E6AE0(void* p) {
     if (!inputBlocked()) {
@@ -216,16 +272,6 @@ void fn_801E6D0C(void) {
         fn_800893C4(p);
     }
 }
-
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* The empty string that starts the name table lbl_8038CC64 (fn_801E7204: "", "MPID_MUSTON", ...); its
-   longer strings are in .rodata. It went to .sdata2 here in the original TU, before fn_801E6D40's 0.0f. */
-extern const char lbl_804CF908[4];
-#pragma push
-#pragma explicit_zero_data on
-__declspec(section ".sdata2") const char lbl_804CF908[4] = "";
-#pragma pop
-#endif
 
 void fn_801E6D40(void) { fn_80253EE4(lbl_8038CC80, 0.0f); }
 

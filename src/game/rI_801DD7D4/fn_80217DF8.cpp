@@ -1,7 +1,16 @@
-/* EXACT (round m35): fn_80217DF8, from equiv/fn_80217DF8.cpp. Lever (colouring model): the selected row comes from a two-level inline (getSel2 -> getSel, with a named local) and the row colour from a one-level inline pick(k++, sel); that puts sel in r29 and the colour in r28 (as own locals they came out swapped whatever the declaration order). */
+/* fn_80217DF8: draw of the forge's material list: the materials' names on the left, the picked weapon's four parameters
+   and its model on the right. Struct, field and local names are guesses.
+   Levers:
+    - the selected row comes from a two-level inline (getSel2 -> getSel, with a named local) and the row colour from a
+      one-level inline pick(k++, sel); that puts sel in r29 and the colour in r28 (as own locals they came out swapped
+      whatever the declaration order);
+    - the row format "#E%s" is reached from a local that holds the start of the unit's string pool (forge_tu.h). The
+      original gives that address the register of a local declared after `k`; with the literal in the call the compiler
+      ranks it above `c` and `o`, and 15 words differ (registers only). The port uses the literal. */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -36,10 +45,10 @@ void fn_80007C58(void*);
 f32 fn_801E33B4(void*);
 f32 fn_801E3468(void*);
 void fn_802170E8(void* p);
-extern char lbl_80371974[];
-typedef void (RObj::*MF)(int);
+/* a child widget of the list; only its vtable slots are known */
+class Child : public RObj { public: virtual void v14(); virtual void v18(); virtual void v1C(int); };
+typedef void (Child::*MF)(int);
 struct FnT { MF f; int arg; };
-extern MF lbl_8038F77C;
 struct Slot { int a0; int a4; int a8; };
 struct Sci { s16 x, y, w, h; void* a8; };
 struct N3 { u8 p[0x30]; f32 sy, sz; u8 p38[4]; N3* parent; };
@@ -51,7 +60,7 @@ class MV { public:
 };
 static inline FnT forEach(LNode* n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        ((Child*)n->val->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -72,7 +81,7 @@ void fn_80217DF8(MV* o, void* c) {
     s16 x;
     int sel;
     int k;
-    const char* base;
+    const char* pool;
     LNode* sent;
     int rh;
     int yo;
@@ -96,12 +105,16 @@ void fn_80217DF8(MV* o, void* c) {
     sel = getSel2(o);
     y = yo + 0xc;
     k = 0;
-    base = lbl_80371974;
+    pool = "FSHOP_ITEMS_%s"; /* the pool's first string */
     for (i = 0; i < 10; i++, s++) {
         if (s->a8 != 0) {
             col = pick(k++, sel);
             str = fn_800D0864((const char*)s->a4);
-            fn_800CB278((0x5f - (s16)fn_800CA3DC(1.0f, str, -1)) >> 1, (s16)y, col, base + 0x93, str);
+#if TARGET_PC
+            fn_800CB278((0x5f - (s16)fn_800CA3DC(1.0f, str, -1)) >> 1, (s16)y, col, "#E%s", str);
+#else
+            fn_800CB278((0x5f - (s16)fn_800CA3DC(1.0f, str, -1)) >> 1, (s16)y, col, pool + 0x93 /* "#E%s" */, str);
+#endif
             y += 0x1c;
         }
     }
@@ -110,7 +123,7 @@ void fn_80217DF8(MV* o, void* c) {
     w = (s16)(o->ix1 - o->ix0) - 0x65 - o->tx * 2;
     rh = o->a54;
     off = (rh - fn_800CB0FC(1.0f, -1)) >> 1;
-    s2 = fn_800D0864(lbl_80371974 + 0x98);
+    s2 = fn_800D0864("MESS_FORGE_INITIAL_PARAM");
     sw = fn_800CA3DC(1.0f, s2, -1);
     fn_800800D4(5);
     fn_80080330((f32)(x + ((w - sw) >> 1)), (f32)(yy + off));
@@ -122,13 +135,13 @@ void fn_80217DF8(MV* o, void* c) {
     fn_80080C24(s2);
     fn_80080308();
     yy += o->a54;
-    o->v60(x, yy, lbl_80371974 + 0xb1, fn_80110DA8(o->a70));
+    o->v60(x, yy, "MP_POW", fn_80110DA8(o->a70));
     yy += o->a54;
-    o->v60(x, yy, lbl_80371974 + 0xb8, fn_80110E00(o->a70));
+    o->v60(x, yy, "MP_HIT", fn_80110E00(o->a70));
     yy += o->a54;
-    o->v60(x, yy, lbl_80371974 + 0xbf, fn_80110E58(o->a70));
+    o->v60(x, yy, "MP_CRIT", fn_80110E58(o->a70));
     yy += o->a54;
-    o->v60(x, yy, lbl_80371974 + 0xc7, fn_80110EB0(o->a70));
+    o->v60(x, yy, "MP_WGT", fn_80110EB0(o->a70));
     setR(o, 0x65, 0, o->ix1 - o->ix0, o->ty + 0x3a);
     fn_801E2204(o, &o->a58, &o->a58);
     fn_801E2204(o, &o->a5c, &o->a5c);
@@ -163,7 +176,7 @@ void fn_80217DF8(MV* o, void* c) {
     fn_8007E164();
     {
         FnT g;
-        g.f = lbl_8038F77C;
+        g.f = &Child::v1C;
         g.arg = (int)c;
         sent = (LNode*)&o->a44;
         forEach(o->a48, sent, g);

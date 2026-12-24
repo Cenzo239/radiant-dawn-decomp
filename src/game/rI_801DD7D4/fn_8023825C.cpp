@@ -4,10 +4,6 @@
 #pragma auto_inline off
 
 extern "C" {
-extern u32 lbl_804CBF84;
-extern void* lbl_804CBF80;
-extern void* lbl_804CBF88;
-extern void* lbl_804CBF8C;
 struct Cmd { int a, b, c, d, e, f; };
 void fn_802381C8(void*);
 

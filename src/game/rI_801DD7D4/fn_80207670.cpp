@@ -1,10 +1,13 @@
 // fn_80207670 and neighbours: the shop buy flow. fn_802xxxxx pairs differ only in the list slot and callbacks.
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 #pragma inline_max_size(20000)
 extern "C" {
 #include "game/rI_801DD7D4/fn_shop.h"
+#undef SND /* fn_shop.h's names the pool by its label */
+#define SND(name) fn_80253EE4(name, 0.0f)
 extern u8 lbl_8038E0E0[], lbl_8038C294[], lbl_8038CD98[];
-extern s16 lbl_804CAA0C[1];
+extern s16 lbl_804CAA0C; /* 99, the most that can be bought at once; defined in fn_80208844.cpp */
 void* fn_8010E41C(void*, int);
 struct Col { u8 r, g, b, a; Col& operator=(const Col& o) { if (this != &o) { r = o.r; g = o.g; b = o.b; a = o.a; } return *this; } };
 struct Eff { void* vt; int a4; int a8; u8 ac, ad; u8 pe[6]; s16 a14; u8 p16[2]; f32 a18, a1c; Col c; f32 a24; };
@@ -114,7 +117,7 @@ void FN(Sc* o) { \
         s16 b = j; \
         s16 c = minS(n, b); \
         LA0* q = (LA0*)o->x58; \
-        q->a4a = minS(c, *lbl_804CAA0C); \
+        q->a4a = minS(c, lbl_804CAA0C); \
     } \
     fn_801E5448(o, w); \
     fn_8014C2AC(o->x64->x14); \
@@ -142,7 +145,7 @@ void FN(Sc* o) { \
     ((LA0*)o->x58)->a48 = 1; \
     { \
         s16 one = 1; \
-        LA0* q = (LA0*)o->x58; q->a4a = minS(one, *lbl_804CAA0C); \
+        LA0* q = (LA0*)o->x58; q->a4a = minS(one, lbl_804CAA0C); \
     } \
 }
 BODY_fn_80208388(fn_80208388, atA)
@@ -162,7 +165,7 @@ W* d; \
 int* m; \
 u32 cur; \
 int k; \
-     a = fn_801E5640(o, 3, 0);     b = fn_801E5640(o, 4, 0);     c = fn_801E5640(o, 6, 0);     d = fn_801E5640(o, 5, 0);     cur = fn_801E7A28(a);     fn_801E5954(o);     if (cur != fn_801E7A28(a)) {         cur = fn_801E7A28(a);         ((VS*)b)->v34(cur);         fn_801EA538(d, cur);     }     if (!inputBlocked()) {         k = ((VS*)lbl_804CB5B8)->v48();         if ((k & 0x400) && cur != 0) {             SND(0x82);             if (((VS*)a)->v50(cur) == 0) {                 fn_8014C2AC(o->x64->x40);                 { m = (int*)o->x64->x74; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 0x14);             } else {                 fn_80083DC4(o, 0x11);             }         } else if ((k & 0x4000) && fn_80060754(lbl_803CAB38) != 0) {             SND(0x82);             m = fn_801059B0(); if (*m - fn_80105158(m) < ((W*)o->x58)->x48) {                 fn_8014C2AC(o->x64->x4c);                 { m = (int*)o->x64->x74; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 0x16);             } else {                 fn_80083DC4(o, 0x12);             }         } else if ((k & 0x2000) && cur != 0) {             fn_801E6C44(cur, o, 1);             o->x5e = 0xf;             fn_80083DC4(o, 0x18);         } else if ((k & 0x1000) && cur != 0) {             fn_801E6D50(cur, o);             o->x5e = 0xf;             fn_80083DC4(o, 0x19);         } else if (k & 0x800) {             if (((W*)o->x58)->x44p->x26 == 0xff) {                 MV(a, a->xa, -(s16)(a->x10 - a->xc) >> 2);                 MV(b, -0x34, b->xc);                 if (c != NULL) {                     MV(c, 0x1a4, c->xc);                 }                 MV(d, 0x17e, d->xc);                 NM(o);                 fn_8014C2AC(o->x64->x18);                 fn_800D3BCC(o->x68, 0xc);                 fn_80083DC4(o, 9);             } else {                 MV(a, a->xa, -(s16)(a->x10 - a->xc) >> 2);                 MV(b, -0x34, b->xc);                 if (c != NULL) {                     MV(c, 0x1a4, c->xc);                 }                 MV(d, 0x17e, d->xc);                 fn_801E4F50(o, o->x58, 0);                 RELEASE(o);                 CN(o);                 fn_8014C2AC(o->x64->x10);                 fn_800D3BCC(o->x68, 0xc);                 { m = (int*)o->x64->x7c; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 5);             }             SND(0x92);         }     } }
+     a = fn_801E5640(o, 3, 0);     b = fn_801E5640(o, 4, 0);     c = fn_801E5640(o, 6, 0);     d = fn_801E5640(o, 5, 0);     cur = fn_801E7A28(a);     fn_801E5954(o);     if (cur != fn_801E7A28(a)) {         cur = fn_801E7A28(a);         ((VS*)b)->v34(cur);         fn_801EA538(d, cur);     }     if (!inputBlocked()) {         k = ((VS*)lbl_804CB5B8)->v48();         if ((k & 0x400) && cur != 0) {             SND("SFX_SYS_SELECT1");             if (((VS*)a)->v50(cur) == 0) {                 fn_8014C2AC(o->x64->x40);                 { m = (int*)o->x64->x74; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 0x14);             } else {                 fn_80083DC4(o, 0x11);             }         } else if ((k & 0x4000) && fn_80060754(lbl_803CAB38) != 0) {             SND("SFX_SYS_SELECT1");             m = fn_801059B0(); if (*m - fn_80105158(m) < ((W*)o->x58)->x48) {                 fn_8014C2AC(o->x64->x4c);                 { m = (int*)o->x64->x74; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 0x16);             } else {                 fn_80083DC4(o, 0x12);             }         } else if ((k & 0x2000) && cur != 0) {             fn_801E6C44(cur, o, 1);             o->x5e = 0xf;             fn_80083DC4(o, 0x18);         } else if ((k & 0x1000) && cur != 0) {             fn_801E6D50(cur, o);             o->x5e = 0xf;             fn_80083DC4(o, 0x19);         } else if (k & 0x800) {             if (((W*)o->x58)->x44p->x26 == 0xff) {                 MV(a, a->xa, -(s16)(a->x10 - a->xc) >> 2);                 MV(b, -0x34, b->xc);                 if (c != NULL) {                     MV(c, 0x1a4, c->xc);                 }                 MV(d, 0x17e, d->xc);                 NM(o);                 fn_8014C2AC(o->x64->x18);                 fn_800D3BCC(o->x68, 0xc);                 fn_80083DC4(o, 9);             } else {                 MV(a, a->xa, -(s16)(a->x10 - a->xc) >> 2);                 MV(b, -0x34, b->xc);                 if (c != NULL) {                     MV(c, 0x1a4, c->xc);                 }                 MV(d, 0x17e, d->xc);                 fn_801E4F50(o, o->x58, 0);                 RELEASE(o);                 CN(o);                 fn_8014C2AC(o->x64->x10);                 fn_800D3BCC(o->x68, 0xc);                 { m = (int*)o->x64->x7c; W* p = fn_801E5640(o, -0x1000, 0); if (p != NULL) { p->x64 = (const char*)m; } }                 fn_80083DC4(o, 5);             }             SND("SFX_SYS_CANCEL1");         }     } }
 BODY_fn_80209768(fn_80209768, fn_80207C50, fn_80206C1C)
 BODY_fn_80209768(fn_8020ED20, fn_8020D208, fn_8020C1D4)
 #define BODY_fn_80209E28(FN, AT, SLOT, CNT, SW, CU, SETF) \

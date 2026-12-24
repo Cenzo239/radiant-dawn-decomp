@@ -12,6 +12,7 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/hb_widget.h"
 #include "game/rI_801DD7D4/card_widget.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 
 /* The selector: five cards, the index of the winner, and a saved random state. */
@@ -31,7 +32,6 @@ void fn_80089BDC(void*);
 u32 fn_80089C1C(void);
 u32 fn_80089ED0(void);
 void fn_801E2F40(void*, void*);
-extern char lbl_80371974[];
 extern u8 lbl_803CAB38[];
 }
 
@@ -39,7 +39,7 @@ static inline s16 wW(HbWidget* w) { return w->x1 - w->x0; }
 static inline s16 wH(HbWidget* w) { return w->y1 - w->y0; }
 static inline void setI2(HbWidget* w, int a, int b, int c, int d) { w->ix0 = a; w->iy0 = b; w->ix1 = c; w->iy1 = d; }
 static inline void setC(HbWidget* w, s16 a, s16 b) { w->a1a = a; w->a1c = b; }
-static inline CD* cd() { return (CD*)fn_80077064(lbl_80371974 + 0x17d); }
+static inline CD* cd() { return (CD*)fn_80077064("FSHOP_CARD_DATA"); }
 
 extern "C" void fn_8021C31C(SO* o) {
     u8 st[4];

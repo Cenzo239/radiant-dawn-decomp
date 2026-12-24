@@ -1,10 +1,10 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 
 extern "C" {
 
-extern char lbl_803711E8[];
 extern char lbl_803CAB38[];
 extern u8 lbl_803CA870[];
 extern VO0N* lbl_804CB5B8;
@@ -108,18 +108,10 @@ void fn(Sc* o) { \
     fn_800D5448(w, o, 0); \
     setHelp(o, o->x64->x6c); \
 }
-static inline void ask2(Sc* o, const char* base) {
-    K* w = fn_801E041C(base + 0xa2, base + 0xaa);
-    w->x8 = 0x180;
-    w->xa = 0x1b;
-    w->x24 = 1;
-    fn_800D5448(w, o, 0);
-    setHelp(o, o->x64->x6c);
-}
-void fn_80208264(Sc* o) { ask2(o, lbl_803711E8); }
-void fn_80208A84(Sc* o) { ask2(o, lbl_803711E8); }
-void fn_8020D81C(Sc* o) { ask2(o, lbl_803711E8); }
-void fn_8020E03C(Sc* o) { ask2(o, lbl_803711E8); }
+ASK(fn_80208264, "MMM_BUY", "MMM_DENIAL")
+ASK(fn_80208A84, "MMM_BUY", "MMM_DENIAL")
+ASK(fn_8020D81C, "MMM_BUY", "MMM_DENIAL")
+ASK(fn_8020E03C, "MMM_BUY", "MMM_DENIAL")
 ASK(fn_80209DAC, NULL, NULL)
 ASK(fn_8020A448, NULL, NULL)
 ASK(fn_8020F364, NULL, NULL)
@@ -304,7 +296,7 @@ void fn(Sc* o) { \
             fn_8014C2AC(o->x64->x14); \
             break; \
         } \
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f); \
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f); \
         fn_80083DC4(o, o->x5e); \
     } \
 }
@@ -319,7 +311,7 @@ void fn_8020AD10(Sc* o) {
     if (lbl_804CB5B8->v48() & 0xc00) {
         fn_801E5734(o, fn_801E5640(o, 3, 0));
         fn_8014C2AC(o->x64->x44);
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
@@ -331,7 +323,7 @@ void fn_8020ADD8(Sc* o) {
     }
     if (lbl_804CB5B8->v48() & 0xc00) {
         fn_801E5734(o, fn_801E5640(o, 3, 0));
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
@@ -348,7 +340,7 @@ void fn_8020B1C8(Sc* o) {
         return;
     }
     if (lbl_804CB5B8->v48() & 0xc00) {
-        fn_80253EE4(lbl_803711E8 + 0xb5, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }

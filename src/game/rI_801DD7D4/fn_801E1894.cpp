@@ -2,6 +2,8 @@
    newlines with strtok, one line per row height. */
 #include "game/rI_801DD7D4/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED78) */
 extern "C" {
 struct C4 { u8 c[4]; };
 void fn_8007E154(void);
@@ -20,8 +22,7 @@ void fn_801E2204(void*, void*, void*);
 void fn_801E2104(void* p, void* arg);
 u32 strlen(const char*);
 char* strcpy(char*, const char*);
-char* fn_8029135C(char*, const char*);
-extern char lbl_8036ED78[];
+char* fn_8029135C(char*, const char*); /* strtok */
 }
 struct XY { s16 x, y; };
 class MV { public:
@@ -41,6 +42,23 @@ static inline C4* cp(C4* d, const C4* s) {
     *p = *q;
     return d;
 }
+#if !TARGET_PC
+/* Pool order: the pool starts with the "" of the labels without a text (fn_801E10E4), and behind the separators of this
+   function it has the two messages of basic_string::replace (fn_800250B0, called by fn_801E10E4's push_back), so the
+   original file had a copy of it that the link dropped. This dead helper (force_active off, dead-stripped; declared, so
+   the TU generator keeps it) makes the four. */
+extern "C" void fe10_pool_order_801E1894(const char** s);
+#pragma push
+#pragma force_active off
+extern "C" void fe10_pool_order_801E1894(const char** s) {
+    s[0] = "";
+    s[1] = "\n\0";
+    s[2] = "basic_string: out_of_range";
+    s[3] = "basic_string: length_error";
+}
+#pragma pop
+#endif
+/* The separators "\n\0" take three bytes in the pool; fn_8021E734, which splits a text the same way, has them too. */
 extern "C" void fn_801E1894(MV* o, void* a) {
     s16 x;
     int y;
@@ -66,7 +84,7 @@ extern "C" void fn_801E1894(MV* o, void* a) {
         fn_8007E720(-1.0f);
         fn_8007E174(0, (u16)(o->flags | 3));
         fn_8007E164();
-        for (tok = fn_8029135C(buf, lbl_8036ED78 + 1); tok != NULL; tok = fn_8029135C(NULL, lbl_8036ED78 + 1)) {
+        for (tok = fn_8029135C(buf, "\n\0"); tok != NULL; tok = fn_8029135C(NULL, "\n\0")) {
             fn_800800D4(5);
             fn_80080330(x, (s16)y);
             fn_80080508(cp(&k, o->v34()));

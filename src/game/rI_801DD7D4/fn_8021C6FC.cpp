@@ -15,9 +15,10 @@
 extern "C" {
 f32 fn_801E3300(void*);
 f32 fn_801E3468(void*);
-typedef void (RObj::*MF)(int);
+/* a child widget of the selector; only its vtable slots are known */
+class Child : public RObj { public: virtual void v14(); virtual void v18(); virtual void v1C(int); };
+typedef void (Child::*MF)(int);
 struct FnT { MF f; int arg; };
-extern MF lbl_8038F7E0;
 struct N3 { u8 p[0x2c]; f32 sx, sy, sz; u8 p38[4]; N3* parent; };
 class SO { public:
     virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(void*);
@@ -25,7 +26,7 @@ class SO { public:
 };
 static inline FnT forEach(LNode*& n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        ((Child*)n->val->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -80,7 +81,7 @@ void fn_8021C6FC(SO* o, void* c) {
     }
     {
         sent = (LNode*)&o->a44;
-        g.f = lbl_8038F7E0;
+        g.f = &Child::v1C;
         g.arg = (int)c;
         forEach(n = o->a48, sent, g);
     }

@@ -112,11 +112,10 @@ void fn_801FE5C8(void); void fn_801FE5D4(void); void fn_801FE5E8(void); void fn_
 void fn_801FE698(void); void fn_801FE710(void); void fn_801FE724(void); void fn_801FE72C(void);
 void fn_801FE8BC(void); void fn_801FE938(void); void fn_801FEEBC(void); void fn_801FEF10(void);
 void fn_801FEFE0(void); void fn_801FF00C(void); void fn_801FF064(void); void fn_801FF6D4(void);
-void fn_801FF9F0(void); void fn_801FFC14(void); void fn_801FFE80(void); void fn_801FFE90(void);
+void fn_801FF9F0(void); void fn_801FFC14(void); void fn_801FFE90(void);
 void fn_80200008(void); void fn_80200018(void); void fn_80200058(void); void fn_80200064(void);
 void fn_8020029C(void); void fn_80200570(void);
-void fn_801FFCBC(OW* o, KB2* c);
-extern char lbl_8036F020[]; /* name of the process class */
+void fn_801FFCBC(OW* o, KB2* c); void fn_801FFE80(OW* o, KB2* c);
 
 /* a pointer to member function: a virtual one has its vtable offset, any other -1 and the function */
 struct MemFn { int delta; int vtOffset; void* fn; };
@@ -249,12 +248,60 @@ MemFn lbl_8038DD98 = { 0, 0x1c, 0 }; /* fn_801FF064 */
 MemFn lbl_8038DDA4 = { 0, 0x20, 0 }; /* fn_801FF6D4 */
 MemFn lbl_8038DDB0 = { 0, 0x28, 0 }; /* fn_801FFC14 */
 
-/* class of the process fn_801FE520 starts */
+/* script of the process fn_801FE520 starts */
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the name is an object of its own in .rodata */
 void* lbl_8038DDC0[14] = {
-    (void*)0x2003, (void*)lbl_8036F020, (void*)0x2004, (void*)fn_80200018, (void*)0x100a, (void*)0x200f,
+    (void*)0x2003, (void*)"BaseItemListPageFlipProc", (void*)0x2004, (void*)fn_80200018, (void*)0x100a, (void*)0x200f,
     (void*)fn_80200058, (void*)0x201a, (void*)fn_80200064, (void*)0x200f, (void*)fn_8020029C, (void*)0x201a,
     (void*)fn_80200570, 0,
 };
+#pragma pop
+
+/* .rodata 0x8036F03C-0x8036F328: the strings of the unit's functions, which the original compiler pooled into one
+   object. All the functions name it by its label and an offset, because some of them are instances of a macro whose
+   other instances have the same string in the pool of another unit, at another offset (fn_801FF064, fn_801FF9F0 and
+   fn_801FFE90). */
+extern const char lbl_8036F03C[] =
+    "\0"                            /* 0x000 */
+    "MESS_OUTFIT_SELECTUNIT\0"      /* 0x001 */
+    "MESS_OUTFIT_HELP00\0"          /* 0x018 */
+    "SFX_SYS_SELECT1\0"             /* 0x02B */
+    "SFX_SYS_CANCEL1\0"             /* 0x03B */
+    "MESS_OUTFIT_HELP01\0"          /* 0x04B */
+    "MESS_OUTFIT_ITRADE_HELP00\0"   /* 0x05E */
+    "MH_ITRADE_F01\0"               /* 0x078 */
+    "MH_ITRADE_F02\0"               /* 0x086 */
+    "SFX_SYS_INFO_WINDOW_SELECT1\0" /* 0x094 */
+    "MESS_OUTFIT_ITRADE_HELP01\0"   /* 0x0B0 */
+    "MESS_OUTFIT_ITRADE_HELP01N\0"  /* 0x0CA */
+    "MH_LTRADE_F01\0"               /* 0x0E5 */
+    "SFX_SYS_MISS1\0"               /* 0x0F3 */
+    "MESS_OUTFIT_IEQUIP_HELP00\0"   /* 0x101 */
+    "SFX_SYS_EQUIP_ON1\0"           /* 0x11B */
+    "MESS_OUTFIT_IDEQUIP_HELP00\0"  /* 0x12D */
+    "SFX_SYS_EQUIP_OFF1\0"          /* 0x148 */
+    "MESS_OUTFIT_IUSE_HELP00\0"     /* 0x15B */
+    "MH_IUSE_F01\0"                 /* 0x173 */
+    "%s%s#P%03X\0"                  /* 0x17F */
+    "#P%03X%s\0"                    /* 0x18A */
+    "MESS_CONFIRM_ITEMUSE\0"        /* 0x193 */
+    "MESS_COMMON_HELP00\0"          /* 0x1A8 */
+    "MESS_OUTFIT_YUSO_HELP00\0"     /* 0x1BB */
+    "MESS_OUTFIT_YUSO_HELP01\0"     /* 0x1D3 */
+    "MESS_OUTFIT_YUSO_HELP01N\0"    /* 0x1EB */
+    "MH_YUSO_CHECK_F02\0"           /* 0x204 */
+    "MESS_OUTFIT_YUSO_HELP02\0"     /* 0x216 */
+    "MH_YUSO_STORE_F02\0"           /* 0x22E */
+    "MH_YUSO_STORE_F01\0"           /* 0x240 */
+    "MESS_OUTFIT_IDROP_HELP00\0"    /* 0x252 */
+    "MH_IDROP_F01\0"                /* 0x26B */
+    "MESS_CONFIRM_ITEMDROP\0"       /* 0x278 */
+    "vector length error\0"         /* 0x28E */
+    "MESS_NOTHING\0"                /* 0x2A2 */
+    "SFX_SYS_CURSOR_WINDOW_MOVE1\0" /* 0x2AF */
+    "SFX_SYS_CURSOR_WINDOW_MOVE2";  /* 0x2CB */
 }
 #endif
 
@@ -294,3 +341,76 @@ extern "C" void fn_801FFCBC(OW* o, KB2* c) {
         x += st;
     }
 }
+
+#if !TARGET_PC
+/* .data 0x8038DE28-0x8038E070 and .sdata 0x804CA968-0x804CA9B8: the strings of the unit that the original compiler did
+   not pool, because the functions that use them are inline ones (the virtual functions of the menus and their commands,
+   of the title strip and of the item box). It writes those last and in an order of its own, so the strings are named and
+   defined here in that order. MMM_ is the name of a command, MH_B its help text, MH_..._F0n the message that says why it
+   cannot be used; fn_800D0864 finds the text of an identifier. */
+extern "C" {
+char lbl_8038DE28[] = "Memory allocation failure"; /* fn_801FE938 */
+/* item menu: trade */
+char lbl_8038DE44[] = "MMM_ITRADE";    /* fn_801FC9F8 */
+char lbl_8038DE50[] = "MH_BITRADE";    /* fn_801FC9EC */
+char lbl_8038DE5C[] = "MH_ITRADE_F00"; /* fn_801FC94C */
+/* item list */
+char lbl_8038DE6C[] = "MMM_LIST";      /* fn_801FC940 */
+char lbl_8038DE78[] = "MH_BLTRADE";    /* fn_801FC934 */
+char lbl_8038DE84[] = "MH_LTRADE_F00"; /* fn_801FC824 */
+/* convoy */
+char lbl_8038DE94[] = "MMM_YUSO";          /* fn_801FC818 */
+char lbl_804CA968[] = "MH_BYUT";           /* fn_801FC810 */
+char lbl_8038DEA0[] = "MH_IWAREHOUSE_F00"; /* fn_801FC73C */
+/* store all: the convoy is full, nothing to store, no convoy */
+char lbl_8038DEB4[] = "MMM_STORE_ALL";     /* fn_801FC730 */
+char lbl_8038DEC4[] = "MH_BSTORE_ALL";     /* fn_801FC724 */
+char lbl_8038DED4[] = "MH_YUSO_STORE_F01"; /* fn_801FC570 */
+char lbl_8038DEE8[] = "MH_YUSO_STORE_F00"; /* fn_801FC570 */
+char lbl_8038DEFC[] = "MH_IWAREHOUSE_F00"; /* fn_801FC570 */
+/* equip */
+char lbl_8038DF10[] = "MMM_IEQUIP";    /* fn_801FC564 */
+char lbl_804CA970[] = "MH_BEQ";        /* fn_801FC55C */
+char lbl_8038DF1C[] = "MH_IEQUIP_F00"; /* fn_801FC3E4 */
+/* unequip */
+char lbl_8038DF2C[] = "MMM_IDEQUIP";    /* fn_801FC3D8 */
+char lbl_804CA978[] = "MH_BDEQ";        /* fn_801FC3D0 */
+char lbl_8038DF38[] = "MH_IDEQUIP_F00"; /* fn_801FC274 */
+/* use */
+char lbl_8038DF48[] = "MMM_IUSE";    /* fn_801FC268 */
+char lbl_804CA980[] = "MH_BUSE";     /* fn_801FC260 */
+char lbl_8038DF54[] = "MH_IUSE_F00"; /* fn_801FC12C */
+/* drop */
+char lbl_8038DF60[] = "MMM_IDROP";    /* fn_801FC120 */
+char lbl_8038DF6C[] = "MH_BDROP";     /* fn_801FC114 */
+char lbl_8038DF78[] = "MH_IDROP_F00"; /* fn_801FC014 */
+/* convoy menu: store */
+char lbl_8038DF88[] = "MMM_STORE";         /* fn_801FD70C */
+char lbl_8038DF94[] = "MH_BSTORE";         /* fn_801FD700 */
+char lbl_8038DFA0[] = "MH_YUSO_STORE_F01"; /* fn_801FD5AC */
+char lbl_8038DFB4[] = "MH_YUSO_STORE_F00"; /* fn_801FD5AC */
+/* check */
+char lbl_8038DFC8[] = "MMM_CHECK";         /* fn_801FD5A0 */
+char lbl_8038DFD4[] = "MH_BCHECK";         /* fn_801FD594 */
+char lbl_8038DFE0[] = "MH_YUSO_CHECK_F02"; /* fn_801FD434 */
+char lbl_8038DFF4[] = "MH_YUSO_CHECK_F00"; /* fn_801FD434 */
+/* the convoy menu itself */
+char lbl_8038E008[] = "SFX_SYS_CURSOR_WINDOW_MOVE2"; /* fn_801FCAA0 */
+/* Animation a unit goes back to, in Shift-JIS ("wait"): of the other unit (fn_801F4148) and of the selected one. */
+char lbl_804CA988[] = "\x91\xD2\x8B\x40";
+char lbl_804CA990[] = "\x91\xD2\x8B\x40";
+/* title strip (fn_801FD718): how many items the convoy has, and how many it can have */
+char lbl_8038E028[] = "MESS_OUTFIT_NUM";
+char lbl_804CA998[] = "%3d";
+char lbl_804CA99C[] = "000 / ";
+char lbl_804CA9A4[] = "%3d / ";
+char lbl_8038E038[] = "MESS_OUTFIT_CAPACITY";
+/* item box (fn_801FD894): the owner of the item, in Shift-JIS three full-width dashes when there is no item */
+char lbl_8038E050[] = "MMM_YUSO";
+char lbl_804CA9AC[] = "\x81\x7C\x81\x7C\x81\x7C";
+char lbl_8038E05C[] = "MESS_OUTFIT_OWNER";
+}
+#endif
+
+/* slot 0x20 of the header's class does the same as slot 0x18 */
+extern "C" void fn_801FFE80(OW* o, KB2* c) { o->v18(c); }

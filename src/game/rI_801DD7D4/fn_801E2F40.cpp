@@ -38,6 +38,27 @@ static inline void setOfs(WC* c, const Pu& r) {
 }
 extern "C" {
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_80024D60(void); void fn_801D5884(void); void fn_801D588C(void); void fn_801E2424(void);
+void fn_801E2924(void); void fn_801E2DF0(void); void fn_801E2DF4(void); void fn_801E2DF8(void);
+void fn_801E2DFC(void); void fn_801E2E00(void); void fn_801E30C8(void); void fn_801E31D4(void);
+/* virtual tables of the widget with a child list (WgList in wg_list.h; this file adds the children) and of its base, the
+   widget itself (HbWidget in hb_widget.h) */
+void* lbl_8038CAF0[11] = {
+    0, 0, (void*)fn_801E2E00, (void*)fn_801E30C8, (void*)fn_801E31D4, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E2DF0, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC,
+};
+void* lbl_8038CB1C[11] = {
+    0, 0, (void*)fn_80024D60, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E2DF0, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC,
+};
+#endif
+/* the widget base class's four empty virtual functions (drawing hooks at +0x1C..+0x28) */
+void fn_801E2DF0(void) {}
+void fn_801E2DF4(void) {}
+void fn_801E2DF8(void) {}
+void fn_801E2DFC(void) {}
+
 void fn_801E2F40(WC* o, WC* c) {
     if (c != NULL) {
         if (listFind(&o->l40, (RObj*)c) == (LNode*)&o->l40.prev) {

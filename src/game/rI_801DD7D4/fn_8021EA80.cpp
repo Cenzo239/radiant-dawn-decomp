@@ -1,9 +1,9 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/exp_panel_tu.h"
 #pragma auto_inline off
 extern "C" {
 int fn_8011B8A4(void*);
-extern char lbl_80371B80[];
 int fn_8024F92C(const char*);
 void fn_80255060(const char*, f32);
 void fn_80253EE4(const char*, f32);
@@ -19,8 +19,9 @@ void fn_801C6D94(void*, f32, f32, f32);
 #endif
 class V { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(void*); };
 struct S48 { u8 p[0x40]; f32 a40; u8* a44; };
-static inline void sfxLoop(const char* s) {
-    if ((s8)fn_8024F92C(s) < 0) fn_80253EE4(s, 0.0f);
+/* starts the gauge's sound unless it is playing already */
+static inline void gaugeSfx(void) {
+    if ((s8)fn_8024F92C("SFX_SYS_CAPACITY_UP1") < 0) fn_80253EE4("SFX_SYS_CAPACITY_UP1", 0.0f);
 }
 void fn_8021EA80(V* o0, void* a) {
     S48* o = (S48*)o0;
@@ -30,13 +31,13 @@ void fn_8021EA80(V* o0, void* a) {
     if (*(const f32*)&o->a40 < t) {
         o->a40 += 0.2f;
         if (o->a40 > t) o->a40 = t;
-        sfxLoop(lbl_80371B80 + 0xb1);
+        gaugeSfx();
     } else if (c > t) {
         o->a40 -= 0.2f;
         if (o->a40 < t) o->a40 = t;
-        sfxLoop(lbl_80371B80 + 0xb1);
+        gaugeSfx();
     } else {
-        fn_80255060(lbl_80371B80 + 0xb1, 0.0f);
+        fn_80255060("SFX_SYS_CAPACITY_UP1", 0.0f);
     }
     {
         f32 z = o->a40;

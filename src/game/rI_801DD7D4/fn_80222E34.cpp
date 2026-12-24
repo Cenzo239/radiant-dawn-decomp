@@ -36,6 +36,23 @@ class Inv { public:
     f32 sx, sy, sz; u32 flags; void* parent; u8 p40[0xe]; u8 a4e; u8 p4f[9]; s16 a58; u8 p5a[2]; Unit* a5c; u8 a60; u8 p61[3];
     int mode; s16 cur; u8 p6a[2]; f32 t; s16 a70, a72, a74, a76;
 };
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+void fn_801E2424(void); void fn_801E2924(void); void fn_801E30C8(void); void fn_801E31D4(void); void fn_8022253C(void);
+void fn_80222594(void); void fn_802228B8(void); void fn_80222A10(void); void fn_80222C18(void); void fn_80222C68(void);
+void fn_80222E08(void); void fn_8022333C(void); void fn_80223580(void); void fn_802236C8(void);
+void fn_80222E34(Inv* o, void* c);
+/* virtual table of the unit's skill list (class Inv here; fn_80225650 builds one): destructor, contains and find (rlist.h) of
+   a widget that holds others, two functions of the widget base class, then its own: draw (this function), draw of the
+   cursor (fn_8022333C), input (fn_80223580), layout, place of the cursor, choice of the unit, test and draw of a row
+   (fn_80222C18, fn_80222C68) and the bar behind the selected row */
+void* lbl_8038FE60[17] = {
+    0, 0, (void*)fn_8022253C, (void*)fn_801E30C8, (void*)fn_801E31D4, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_80222E34, (void*)fn_8022333C, (void*)fn_80223580, (void*)fn_802236C8, (void*)fn_80222594,
+    (void*)fn_802228B8, (void*)fn_80222A10, (void*)fn_80222C18, (void*)fn_80222C68, (void*)fn_80222E08,
+};
+}
+#endif
 static inline void setR(Inv* o, s16 a, s16 b, s16 c, s16 d) { o->a70 = a; o->a72 = b; o->a74 = c; o->a76 = d; }
 static inline int lti(s16 a, s16 b) { return a < b; }
 static inline void setFlip(Spr* p, s16 v) { p->x48 &= ~1; p->x48 |= v; }

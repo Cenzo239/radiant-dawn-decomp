@@ -1,6 +1,8 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED78) */
 extern "C" {
 #if TARGET_PC
 FE10_PROTO char * fn_800D0864(p32arg);
@@ -29,7 +31,6 @@ void fn_80080508(void*);
 void fn_80080C24(const char*);
 void fn_80080308(void);
 void fn_803080DC(int, int, int, int);
-extern char lbl_8036ED78[];
 struct Rect16 { s16 x, y, w, h; };
 void fn_801E2204(void*, s16*, s16*);
 struct GXC { u8 r, g, b, a; };
@@ -58,7 +59,7 @@ void fn_801E1454(Lbl* o) {
     h = o->x44;
     y = o->x20;
     hh = (s16)(y + ((h - fn_800CB0FC(1.0f, -1)) >> 1));
-    s = o->x40 ? (const char*)fn_800D0864(o->x40) : lbl_8036ED78;
+    s = o->x40 ? (const char*)fn_800D0864(o->x40) : "";
     if (s != NULL) {
         rectSet(o, 0, 0, o->x16 - o->x12, o->x18 - o->x14);
         fn_801E2204(o, &o->x48, &o->x48);

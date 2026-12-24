@@ -2,10 +2,11 @@
    m26: all locals declared at the top C89-style, declaration order from a hill (held, cur, nw0, trig, nw, n, m). */
 #include "game/rI_801DD7D4/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the unit's one pooled string is lbl_80371DCC, in .rodata */
 extern "C" {
 void fn_80253EE4(const char*, f32);
 int fn_8011AB30(void*);
-extern char lbl_80371DCC[];
 }
 class Pad { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual int v3C(); virtual void v40(); virtual void v44(); virtual int v48(); };
 extern "C" Pad* lbl_804CB5B8;
@@ -41,7 +42,7 @@ extern "C" void fn_80223580(Lst* o) {
         }
         if ((s16)cur != (s16)nw) {
             o->cur = nw;
-            fn_80253EE4(lbl_80371DCC, 0.0f);
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     }
 }

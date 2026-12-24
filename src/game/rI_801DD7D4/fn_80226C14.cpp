@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/assign_skill.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -51,7 +52,6 @@ static inline void wfInit(WF* w, s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy
 static inline void mv(void* s, WY* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; fn_801E459C(s, w, &p, f); }
 static inline void mv2(void* s, WY* w, s16 x, s16 y, int f) { XY p; p.x = x; p.y = y; fn_801E41E4(s, w, &p, f); }
 static inline void setHelpR(void* s, const char* const& str) { Wi* h = (Wi*)fn_801E5640(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
-extern char lbl_80371E1C[];
 struct Wa { u8 p[0x40]; const char* a40; };
 struct S54 { u8 p[0x48]; void* a48; u8 p4c[8]; void* a54; void* a58; };
 void fn_80226C14(S54* s) {
@@ -79,9 +79,9 @@ void fn_80226C14(S54* s) {
     } else if (b->x != 0x150 || b->y != 0x112) {
         mv2(s, b, 0x150, 0x112, 0);
     }
-    { Wa* t = (Wa*)fn_801E5640(s, 0x80, 0); t->a40 = lbl_80371E1C + 0x8a; }
+    { Wa* t = (Wa*)fn_801E5640(s, 0x80, 0); t->a40 = "MESS_EDU_SKL_SELECTSKILL"; }
     fn_801E5734(s, a);
-    setHelpR(s, lbl_80371E1C + 0x76);
+    setHelpR(s, "MESS_EDU_SKL_HELP01");
 }
 extern u8 lbl_8038FBD0[];
 extern u8 lbl_803CA888[];
@@ -107,7 +107,7 @@ void fn_80227358(void* s) {
         m[0x24] = 1;
         fn_800D5448(m, s, 0);
     }
-    { Wa* t = (Wa*)fn_801E5640(s, 0x80, 0); t->a40 = lbl_80371E1C + 0xdf; }
-    setHelpR(s, lbl_80371E1C + 0xf8);
+    { Wa* t = (Wa*)fn_801E5640(s, 0x80, 0); t->a40 = "MESS_EDU_SKL_GET_CONFIRM"; }
+    setHelpR(s, "MESS_COMMON_HELP00");
 }
 }

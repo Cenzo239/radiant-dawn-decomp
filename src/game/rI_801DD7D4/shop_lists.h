@@ -20,23 +20,40 @@ public:
     int size; void* prev; void* next;
     ItemShopCatList();
     ~ItemShopCatList();
+    void clear();
 };
 class WeaponShopCatList {
 public:
     int size; void* prev; void* next;
     WeaponShopCatList();
     ~WeaponShopCatList();
+    void clear();
 };
 
-/* Member pointers. In a namespace, because other sources declare lbl_803741A8 with another type. */
+/* What a tab header calls when the player goes to another tab: a member function of the list it belongs to. */
+class ItemShopListBase;
+class WeaponShopListBase;
+typedef void (ItemShopListBase::*ItemShopTabFn)(void* scene, int tab, int dir);
+typedef void (WeaponShopListBase::*WeaponShopTabFn)(void* scene, int tab, int dir);
+
+/* Member pointers; fn_80206310.cpp and fn_8020B8C8.cpp define the last two of each shop. In namespaces, because other
+   sources declare lbl_803741A8, the null one, with another type. */
 namespace shop_labels {
-typedef void (HbWidget::*WidgetFn)();
+namespace item {
 extern "C" {
-extern WidgetFn lbl_803741A8;                       /* null */
+extern ItemShopTabFn lbl_803741A8;
 extern WgCall<ItemShopCatList>::Fn lbl_8038F428;
-extern WidgetFn lbl_8038F434;
+extern ItemShopTabFn lbl_8038F434;
+}
+}
+namespace weapon {
+extern "C" {
+extern WeaponShopTabFn lbl_803741A8;
 extern WgCall<WeaponShopCatList>::Fn lbl_8038F440;
-extern WidgetFn lbl_8038F44C;
+extern WeaponShopTabFn lbl_8038F44C;
+}
+}
+extern "C" {
 void* memset(void*, int, u32);
 void fn_801E2F40(void*, void*);
 }
@@ -45,11 +62,11 @@ void fn_801E2F40(void*, void*);
 /* Item shop, tab header: vtables lbl_8038E7D8 and lbl_8038E7A8. */
 class ItemShopHeadBase : public HbWidget {
 public:
-    int a40; shop_labels::WidgetFn fn;
+    int a40; ItemShopTabFn fn;
     virtual void v0();
     virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2C(shop_labels::WidgetFn);
-    ItemShopHeadBase(s16 x, s16 y, s16 w, s16 h, s16 z) : HbWidget(x, y, w, h, z, 0x10), a40(0), fn(shop_labels::lbl_803741A8) {}
+    virtual void v2C(ItemShopTabFn);
+    ItemShopHeadBase(s16 x, s16 y, s16 w, s16 h, s16 z) : HbWidget(x, y, w, h, z, 0x10), a40(0), fn(shop_labels::item::lbl_803741A8) {}
 };
 class ItemShopHead : public ItemShopHeadBase {
 public:
@@ -64,19 +81,19 @@ public:
     virtual void v0();
     virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
     virtual void v2C(); virtual void v30(); virtual int v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(void*, int); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(f32);
+    virtual void v4C(void*, int); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(void* scene, int tab, int dir); virtual void v64(f32);
     ItemShopListBase(s16 x, s16 y, s16 w, s16 h, s16 z)
         : WgList(x, y, w, h, z, 0x10), a4c(0), a50(0), a51(1), a52(0), a54(2.0f), a66(-0x8000), a68(-0x8000), a6a(0), a6c(0.0f), a70(0), a72(0), aa0(0) {
         shop_labels::memset(cur, 0, sizeof(cur));
         shop_labels::memset(top, 0, sizeof(top));
-        WgCall<ItemShopCatList> g(shop_labels::lbl_8038F428); wgEach(ls, ls + 3, g);
+        WgCall<ItemShopCatList> g(shop_labels::item::lbl_8038F428); wgEach(ls, ls + 3, g);
     }
 };
 class ItemShopList : public ItemShopListBase {
 public:
     f32 aa8; ItemShopHead* aac;
     virtual void v0();
-    void bindHead(shop_labels::WidgetFn f) { aac->v2C(f); }
+    void bindHead(ItemShopTabFn f) { aac->v2C(f); }
     ItemShopList() : ItemShopListBase(0xe0, 0x6c, 0x158, 0xda, 500), aa8(1.0f) {
         v2C();
         aac = new ItemShopHead(0, 0, 0x154, 0x20, a26);
@@ -85,7 +102,7 @@ public:
         aac->setXY(px, py);
         aac->x1 = aac->x0 + ow();
         aac->flags |= 0x10;
-        bindHead(shop_labels::lbl_8038F434);
+        bindHead(shop_labels::item::lbl_8038F434);
         shop_labels::fn_801E2F40(this, aac);
         tx = 0x12;
         ty = 8;
@@ -96,11 +113,11 @@ public:
 /* Weapon shop, tab header: vtables lbl_8038E8A0 and lbl_8038E870. */
 class WeaponShopHeadBase : public HbWidget {
 public:
-    int a40; shop_labels::WidgetFn fn;
+    int a40; WeaponShopTabFn fn;
     virtual void v0();
     virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2C(shop_labels::WidgetFn);
-    WeaponShopHeadBase(s16 x, s16 y, s16 w, s16 h, s16 z) : HbWidget(x, y, w, h, z, 0x10), a40(0), fn(shop_labels::lbl_803741A8) {}
+    virtual void v2C(WeaponShopTabFn);
+    WeaponShopHeadBase(s16 x, s16 y, s16 w, s16 h, s16 z) : HbWidget(x, y, w, h, z, 0x10), a40(0), fn(shop_labels::weapon::lbl_803741A8) {}
 };
 class WeaponShopHead : public WeaponShopHeadBase {
 public:
@@ -115,19 +132,19 @@ public:
     virtual void v0();
     virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28();
     virtual void v2C(); virtual void v30(); virtual int v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(void*, int); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(f32);
+    virtual void v4C(void*, int); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(void* scene, int tab, int dir); virtual void v64(f32);
     WeaponShopListBase(s16 x, s16 y, s16 w, s16 h, s16 z)
         : WgList(x, y, w, h, z, 0x10), a4c(0), a50(0), a51(1), a52(0), a54(2.0f), a72(-0x8000), a74(-0x8000), a76(0), a78(0.0f), a7c(0), a7e(0), ad0(0) {
         shop_labels::memset(cur, 0, sizeof(cur));
         shop_labels::memset(top, 0, sizeof(top));
-        WgCall<WeaponShopCatList> g(shop_labels::lbl_8038F440); wgEach(ls, ls + 6, g);
+        WgCall<WeaponShopCatList> g(shop_labels::weapon::lbl_8038F440); wgEach(ls, ls + 6, g);
     }
 };
 class WeaponShopList : public WeaponShopListBase {
 public:
     f32 ad8; WeaponShopHead* adc;
     virtual void v0();
-    void bindHead(shop_labels::WidgetFn f) { adc->v2C(f); }
+    void bindHead(WeaponShopTabFn f) { adc->v2C(f); }
     WeaponShopList() : WeaponShopListBase(0xe0, 0x6c, 0x158, 0xda, 500), ad8(1.0f) {
         v2C();
         adc = new WeaponShopHead(0, 0, 0x154, 0x20, a26);
@@ -136,7 +153,7 @@ public:
         adc->setXY(px, py);
         adc->x1 = adc->x0 + ow();
         adc->flags |= 0x10;
-        bindHead(shop_labels::lbl_8038F44C);
+        bindHead(shop_labels::weapon::lbl_8038F44C);
         shop_labels::fn_801E2F40(this, adc);
         tx = 0x12;
         ty = 8;

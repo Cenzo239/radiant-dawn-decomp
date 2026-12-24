@@ -2,10 +2,52 @@
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
 #pragma auto_inline off
+#if TARGET_PC
 extern "C" {
 extern char lbl_8038CB48[];
 extern char lbl_8038CBA8[];
 extern char lbl_8038CB88[];
+}
+#else /* the port takes the data objects from the dtk split */
+struct Tw;
+struct Tf;
+struct Tb;
+extern "C" {
+void fn_801E351C(Tw* p);
+void fn_801E3778(Tw* p);
+void fn_801E3B58(void*);
+void fn_801E3C18(Tb* p);
+void fn_801E3E1C(Tf* p);
+void fn_801E3EE0(Tf* p);
+void fn_801E64E0(Tw* p);
+void fn_801E673C(Tw* p);
+
+/* The processes that move or fade the windows of the base screens (.data 0x8038CB48..0x8038CBC8). A command of a process
+   script has its opcode in the lower half of a word; operands follow it. The names of the commands are guesses. */
+#define PS_NAME(s) (void*)0x2003, (void*)(s)
+#define PS_ON_END(f) (void*)0x2004, (void*)(f)  /* called when the process ends */
+#define PS_ON_IDLE(f) (void*)0x2005, (void*)(f) /* called every frame */
+#define PS_STOP (void*)0x100B                   /* stays here until something ends the process */
+#define PS_END 0
+#pragma push
+#pragma pool_strings off /* the names are objects of their own */
+#pragma readonly_strings on /* .rodata (0x8036EDB8..0x8036EE18) */
+/* moves a window; on the way it stays visible (fn_801E41E4), appears (fn_801E459C) or disappears (fn_801E495C; removed at
+   the end) */
+void* lbl_8038CB48[8] = { PS_NAME("BaseWindowSlideProc"), PS_ON_IDLE(fn_801E351C), PS_ON_END(fn_801E3778), PS_STOP, PS_END };
+/* a window appears (fn_801E4D1C) or disappears (fn_801E4F50; removed at the end) in its place */
+void* lbl_8038CB68[8] = { PS_NAME("BaseWindowFadeProc"), PS_ON_END(fn_801E3C18), PS_ON_IDLE(fn_801E3B58), PS_STOP, PS_END };
+/* a window gets darker or brighter (fn_801E518C) */
+void* lbl_8038CB88[8] = { PS_NAME("BaseWindowFadeBrightnessProc"), PS_ON_END(fn_801E3EE0), PS_ON_IDLE(fn_801E3E1C), PS_STOP, PS_END };
+/* like the first one, but the end callback removes no window (fn_801E59A8, fn_801E5D60, fn_801E6120) */
+void* lbl_8038CBA8[8] = { PS_NAME("BaseWindowSlider"), PS_ON_IDLE(fn_801E64E0), PS_ON_END(fn_801E673C), PS_STOP, PS_END };
+#pragma pop
+
+/* .sbss 0x804CBE30: while it is above 0 the windows are not drawn (fn_801E58A0); fn_801E5860 and fn_801E5870 count */
+s8 lbl_804CBE30;
+}
+#endif
+extern "C" {
 void* fn_80081194(void*, void*);
 void* fn_80081050(void*, void*);
 f32 fn_8017F68C(int, f32, f32, f32, f32);

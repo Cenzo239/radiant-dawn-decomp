@@ -2,14 +2,15 @@
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* fn_801EA538 has the first string of a pool in .rodata (lbl_8036EF28) */
 
 extern "C" {
 
 extern char lbl_8038C294[];
 extern char lbl_8038CEA8[];
-extern char lbl_8036EF28[];
 extern char lbl_8038D100[];
-extern void* lbl_804CBE38;
+extern int lbl_804CBE38; /* the page the list of the sell screen was on (fn_801EC2BC.cpp defines it) */
 extern char fn_80006EE0[];
 void fn_80011CBC(void*, void*);
 void* fn_801E2E00(void*, int);
@@ -69,7 +70,7 @@ public:
     virtual void v24();
     virtual void v28();
     virtual void v2C();
-    virtual void v30(void*);
+    virtual void v30(int);
     virtual int v34();
     virtual void v38();
     virtual int v3C();
@@ -328,7 +329,7 @@ void fn_801EA538(MBase* o, u8* a) {
         o->x4c = fn_80006E1C();
         ((TexH*)o->x4c)->x4 = a + 0x28;
         ((TexH*)o->x4c)->flags |= 0xE021A000;
-        ((TexH*)o->x4c)->x44 = fn_8000BD3C(fn_800F4544(a, lbl_8036EF28));
+        ((TexH*)o->x4c)->x44 = fn_8000BD3C(fn_800F4544(a, "\x91\xD2\x8B\x40" /* Shift-JIS "waiting": a motion */));
         fn_80006F20(o->x4c);
     }
 }
@@ -460,12 +461,12 @@ void fn_801EBE28(MBase* o, void* a, int b, int c) {
     }
 }
 
-void* fn_801EBED0(u8* o) { return *(void**)(*(u8**)(o + 0xf8) + 0x40); }
+int fn_801EBED0(u8* o) { return *(int*)(*(u8**)(o + 0xf8) + 0x40); }
 
 void fn_801EBEDC(MBase* o) { o->v30(lbl_804CBE38); }
 
-void fn_801EBEF0(u8* o, void* v) {
-    *(void**)(*(u8**)(o + 0xf8) + 0x40) = v;
+void fn_801EBEF0(u8* o, int v) {
+    *(int*)(*(u8**)(o + 0xf8) + 0x40) = v;
     lbl_804CBE38 = v;
 }
 

@@ -136,8 +136,6 @@ public:
 
 
 extern VO0N* lbl_804CB5B8;
-extern char lbl_8036FBC0[];
-extern char lbl_803711E8[];
 class T;
 typedef void (T::*PFn)(void*, int, int);
 typedef struct Bp { u8 pad[0x3c]; T* x3c; int x40; PFn x44; } Bp;
@@ -177,9 +175,6 @@ void fn(Bp* o, void* a) { \
     } \
 }
 SEL(fn_801FFE90, 0xb, lbl_8036F03C + 0x2cb)
-SEL(fn_8020540C, 7, lbl_8036FBC0 + 0xa5)
-SEL(fn_80211D2C, 2, lbl_803711E8 + 0x29)
-SEL(fn_80212070, 5, lbl_803711E8 + 0x29)
 
 typedef struct LN { struct LN* prev; struct LN* next; RObj* val; } LN;
 typedef void (RObj::*MF)(int);

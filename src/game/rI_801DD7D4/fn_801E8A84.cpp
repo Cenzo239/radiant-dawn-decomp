@@ -1,3 +1,4 @@
+#include "game/rI_801DD7D4/u_801E7C10.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -60,7 +61,6 @@ class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 
 extern "C" {
-extern char lbl_8036EEE0[];
 void* fn_8012E390(void*);
 const char* fn_80118C44(void*);
 int fn_801196F0(int);
@@ -72,15 +72,36 @@ struct C7 { u8 p[0xec]; void* xec; u8 pf0[0x118 - 0xf0]; u8 x118; };
 static inline u8 clsOf(C7* t) { u8 v = t->x118; if ((s8)v == -1) return ((u8*)t->xec)[0xe1]; return v; }
 class WK { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual int v44();
     u8 p4[0x1a]; s16 x1e; u8 p20[0x18]; u32 x38; u8 p3c[0x22]; s16 x5e; u8 p60[0x24]; void* x84; };
-#pragma pool_strings off
-static inline const char* grade(u8 i) {
-    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
-    return t[i];
+/* the entry of the plain list (table lbl_8038CD00): face and name */
+extern "C" void fn_801E7C10(WK* o, int x, int y, void* a, C7* t, int e) {
+    /*P*/
+    int v;
+    int dy2;
+    int dy;
+    const char* nm;
+    s16 h;
+    s16 h2;
+    s16 h3;
+    s16 h4;
+/*E*/
+    v = e != 0;
+    nm = fn_80118C44(t->xec);
+    h = o->x5e;
+    dy = (h - FONT->v50()) >> 1;
+    h2 = o->x5e;
+    dy2 = (h2 - fn_800CB0FC(-1, 1.0f)) >> 1;
+    FONT->v18(x, y + dy, fn_801196F0(clsOf(t)));
+    fn_8007E154();
+    fn_8007E174(0, (u16)(o->x38 | 3));
+    fn_8007E164();
+    fn_800CB278((s16)(x + FONT->v4C() + 2), (s16)(y + dy2), v, "#E%s", nm);
+    ALPHA(1.8f);
+    h3 = o->x1e;
+    h4 = o->x5e;
+    fn_801D8ADC(x, (s16)(y + h4 - 8), (s16)(o->v44() - h3 * 2), 0x10);
+    ALPHA(-1.8f);
 }
-static inline void grade2(u8 i, const char*& s) {
-    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
-    s = t[i];
-}
+/* the entry of the list of a unit's partners (table lbl_8038CC9C): with the rank of the bond at the right */
 extern "C" void fn_801E8A84(WK* o, int x, int y, void* a, C7* t, int e) {
     /*P*/
     int dy2;
@@ -116,14 +137,14 @@ extern "C" void fn_801E8A84(WK* o, int x, int y, void* a, C7* t, int e) {
     fn_8007E174(0, (u16)(o->x38 | 3));
     fn_8007E164();
     yy = y + dy2;
-    fn_800CB278((s16)(x + FONT->v4C() + 2), (s16)yy, (u8)v, lbl_8036EEE0 + 5, nm);
+    fn_800CB278((s16)(x + FONT->v4C() + 2), (s16)yy, (u8)v, "#E%s", nm);
     c = e != 0;
     kk = fn_8012E9B4(o->x84, t);
     if (c) {
         if (fn_8012E8BC(o->x84, (s8)kk) >= 3) c = 0x27;
     }
-    grade2(fn_8012E8BC(o->x84, (s8)kk), s);
-    fn_800CB278((s16)(x + w - fn_800CA3DC(s, 1.0f, -1) - 8), (s16)yy, (u8)c, lbl_8036EEE0 + 5, s);
+    RankStr(fn_8012E8BC(o->x84, (s8)kk), s);
+    fn_800CB278((s16)(x + w - fn_800CA3DC(s, 1.0f, -1) - 8), (s16)yy, (u8)c, "#E%s", s);
     ALPHA(1.8f);
     fn_801D8ADC(x, (s16)(y + o->x5e - 8), w, 0x10);
     ALPHA(-1.8f);

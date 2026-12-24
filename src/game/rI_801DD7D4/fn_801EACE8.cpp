@@ -1,3 +1,4 @@
+#include "game/rI_801DD7D4/u_801EA49C.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -60,7 +61,6 @@ class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 
 extern "C" {
-extern char lbl_8036EF28[];
 int fn_800CA3DC(f32, const char*, int);
 void fn_801DBD98(int, int, int, int);
 void fn_801DB3F4(int, int, int, int, int, int, u32);
@@ -77,7 +77,6 @@ extern "C" void fn_801EACE8(WE* o, int a, int x, int y, int w, int h, const char
     int ty;
     int xr;
     int xr2;
-    const char* base;
     s16 sh;
 /*E*/
     dy = (h - fn_800CB0FC(-1, 1.0f)) >> 1;
@@ -93,15 +92,14 @@ extern "C" void fn_801EACE8(WE* o, int a, int x, int y, int w, int h, const char
         int d;
         s16 sw;
         int col;
-        sw = fn_800CA3DC(s, lbl_8036EF28 + 0x18, -1);
+        sw = fn_800CA3DC(s, "00", -1);
         d = (h - sh) >> 1;
         col = 1;
         if (v >= p2) col = 0x27;
         xr = x + w;
-        base = lbl_8036EF28;
         ty = y + d;
-        fn_800CB3A8((s16)(xr - 0x3e - sw), (s16)ty, col, 1, 0, s, 0.0f, base + 5, v);
-        fn_800CB3A8((s16)(xr - 0x3a), (s16)ty, 1, 0, 0, s, 0.0f, base + 0x1b);
+        fn_800CB3A8((s16)(xr - 0x3e - sw), (s16)ty, col, 1, 0, s, 0.0f, "%2d", v);
+        fn_800CB3A8((s16)(xr - 0x3a), (s16)ty, 1, 0, 0, s, 0.0f, ">>");
         }
     }
     fn_800800D4(5);

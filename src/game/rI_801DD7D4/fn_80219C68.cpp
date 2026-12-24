@@ -1,11 +1,20 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a;  };
 extern VO0N* lbl_804CB5B8;
-extern char lbl_80371974[];
+/* the twelve colours a forged weapon can have */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern const C4 lbl_80371930[12];
+#else
+static const C4 lbl_80371930[12] = {
+    { 0x80, 0x80, 0x80, 0xff }, { 0x50, 0x50, 0x50, 0xff }, { 0x98, 0x98, 0x98, 0xff }, { 0x84, 0x52, 0xa0, 0xff },
+    { 0x20, 0x30, 0x9b, 0xff }, { 0x40, 0x96, 0x9b, 0xff }, { 0x20, 0x60, 0x20, 0xff }, { 0x5a, 0x80, 0x1e, 0xff },
+    { 0x98, 0x82, 0x46, 0xff }, { 0x8e, 0x62, 0x26, 0xff }, { 0x96, 0x30, 0x30, 0xff }, { 0x90, 0x3c, 0x56, 0xff },
+};
+#endif
 void fn_80253EE4(const char*, f32);
 u8 fn_80110DA8(void*);
 u8 fn_80110E00(void*);
@@ -13,7 +22,7 @@ u8 fn_80110E58(void*);
 u8 fn_80110EB0(void*);
 struct It { u8 p0[5]; u8 b0 : 2; u8 fl : 1; u8 b3 : 5; u8 p6[0x18]; s8 a1e, a1f, a20, a21; C4 c; };
 struct MO { void* vt; u8 p4[0x6c]; It* a70; s16 a74; };
-static inline void sfx(void) { fn_80253EE4(lbl_80371974 + 0x108, 0.0f); }
+static inline void sfx(void) { fn_80253EE4("SFX_SYS_ALLOT_EVENT_EXP1", 0.0f); }
 #define GET(p, f) ((p)->fl ? (p)->f : 0)
 #define UP(p, f, mx, st) { int fl = (p)->fl; if ((fl ? (p)->f : 0) < (mx)) { s16 t = (fl ? (p)->f : 0) + (st); if (t > (mx)) t = (mx); (p)->f = t; sfx(); } }
 #define DN(p, f, mx, st, chk) { if (GET(p, f) > -(mx) && chk) { s16 t = GET(p, f) - (st); if (t < -(mx)) t = -(mx); (p)->f = t; sfx(); } }
@@ -138,7 +147,7 @@ void fn_8021A47C(MP* o, u32 k, int d) {
             tx = x + w - 8 - (sw >> 1);
             ty = y + k * o->a54 + 0xe;
             {
-                Ef* e = fn_800E3C04(lbl_80371974 + 0x121, 4);
+                Ef* e = fn_800E3C04("EID_STATUS", 4);
                 XY in;
                 XY out;
                 in.x = tx;
@@ -148,7 +157,7 @@ void fn_8021A47C(MP* o, u32 k, int d) {
                 e->a30->a8 = o->a26 - 3.0f;
             }
             {
-                Ef* e = fn_800E3C04(lbl_80371974 + 0x12c, 4);
+                Ef* e = fn_800E3C04("EID_ARROW2", 4);
                 XY in;
                 XY out;
                 XY in2;

@@ -1,6 +1,7 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -61,10 +62,10 @@ void fn_80007C58(void*);
 f32 fn_801E33B4(void*);
 f32 fn_801E3468(void*);
 void fn_802170E8(void* p);
-extern char lbl_80371974[];
-typedef void (RObj::*MF)(int);
+/* a child widget of the list; only its vtable slots are known */
+class Child : public RObj { public: virtual void v14(); virtual void v18(); virtual void v1C(int); };
+typedef void (Child::*MF)(int);
 struct FnT { MF f; int arg; };
-extern MF lbl_8038F7B0;
 struct Sci { s16 x, y, w, h; void* a8; };
 struct N3 { u8 p[0x30]; f32 sy, sz; u8 p38[4]; N3* parent; };
 struct It { u8 p0[5]; u8 b0 : 2; u8 fl : 1; u8 b3 : 5; u8 p6[0x18]; s8 a1e, a1f, a20, a21; };
@@ -76,7 +77,7 @@ class MV { public:
 };
 static inline FnT forEach(LNode* n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        ((Child*)n->val->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -108,16 +109,16 @@ void fn_8021ABE4(MV* o, void* c) {
     fn_8007E174(0, (u16)(o->flags | 3));
     fn_8007E164();
     v = GET(o->a70, a1e);
-    o->v60(0, x, y, lbl_80371974 + 0xb1, (u8)fn_80110DA8(o->a70), v);
+    o->v60(0, x, y, "MP_POW", (u8)fn_80110DA8(o->a70), v);
     y += o->a54;
     v = GET(o->a70, a1f);
-    o->v60(1, x, y, lbl_80371974 + 0xb8, (u8)fn_80110E00(o->a70), v);
+    o->v60(1, x, y, "MP_HIT", (u8)fn_80110E00(o->a70), v);
     y += o->a54;
     v = GET(o->a70, a20);
-    o->v60(2, x, y, lbl_80371974 + 0xbf, (u8)fn_80110E58(o->a70), v);
+    o->v60(2, x, y, "MP_CRIT", (u8)fn_80110E58(o->a70), v);
     y += o->a54;
     v = GET(o->a70, a21);
-    o->v60(3, x, y, lbl_80371974 + 0xc7, (u8)fn_80110EB0(o->a70), v);
+    o->v60(3, x, y, "MP_WGT", (u8)fn_80110EB0(o->a70), v);
     setR(o, 0, 0, o->ix1 - o->ix0, o->ty + 0x4e);
     fn_801E2204(o, &o->a58, &o->a58);
     fn_801E2204(o, &o->a5c, &o->a5c);
@@ -154,7 +155,7 @@ void fn_8021ABE4(MV* o, void* c) {
     {
         FnT g;
         LNode* sent;
-        g.f = lbl_8038F7B0;
+        g.f = &Child::v1C;
         g.arg = (int)c;
         sent = (LNode*)&o->a44;
         forEach(o->a48, sent, g);

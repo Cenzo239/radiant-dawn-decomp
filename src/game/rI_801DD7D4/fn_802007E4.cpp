@@ -1,7 +1,7 @@
 /* fn_802007E4: draw of the shop info box: owned count ("---" when no item) and funds, each with its unit.
  * Levers: the right edges left as repeated expressions, fn_800CA3DC returning s16, and the declaration order
- * (w1 last, y2 after s2). The strings are reached through the pool label, like in fn_80200B18 and the other
- * draws of the original TU, which share the one pool. */
+ * (w1 last, y2 after s2). */
+#include "game/rI_801DD7D4/shopinfo_str.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -57,7 +57,6 @@ static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); 
 extern "C" {
 
 extern u8 lbl_803CAB38[];
-extern char lbl_8036F328[]; /* string pool of the shop info boxes */
 s16 fn_800CA3DC(const char*, f32, int);
 void fn_801E6DA0(int, int, int, const char*, ...);
 int fn_801E7490(void*);
@@ -66,6 +65,56 @@ void fn_80080B00(int, void*, f32);
 }
 class WU { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); u32 x4; u8 p8[0x16]; s16 x1e, x20; u8 p22[0x16]; u32 x38; u8 p3c[0x4]; void* x40; };
 static inline int wd(const char* s) { return fn_800CA3DC(s, 1.0f, -1); }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Virtual tables of the six information boxes (.data 0x8038E070..0x8038E1D0). The constructors are inline functions, so
+   the users are the screens that show a box. A table is two zero words (no RTTI) and the functions: +0x08 destructor,
+   +0x1C draw (the frame, then the text), +0x24 input, +0x2C inner rectangle, and at the end the frame and the text; the
+   others are the same as in most widgets. */
+extern "C" {
+typedef void (*VFunc)(void);
+void fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void), fn_801E2DF4(void), fn_801E2DF8(void);
+void fn_801E2DFC(void);
+void fn_802007A8(void), fn_802007E4(WU*), fn_80200A80(void), fn_80200ADC(void), fn_80200B18(void), fn_80200DAC(void);
+void fn_80200E08(void), fn_80200E40(void), fn_80200E50(void), fn_80201040(void), fn_8020109C(void), fn_802010D4(void);
+void fn_80201100(void), fn_80201110(void), fn_8020132C(void), fn_80201388(void), fn_80201508(void), fn_80201650(void);
+void fn_80201670(void), fn_802016AC(void), fn_80201ACC(void), fn_80201B28(void), fn_80201B64(void), fn_80201C84(void);
+void fn_80201CE0(void), fn_80201D18(void), fn_80201D58(void), fn_80201D90(void), fn_80201DD0(void), fn_80201E94(void);
+void fn_80201F38(void), fn_80201F7C(void), fn_80201FBC(void), fn_80201FF4(void), fn_80202034(void), fn_8020206C(void);
+/* the names of the shop and of its keeper: every shop screen (fn_802020AC, fn_80205E50, fn_8020B408, fn_8022DFE0) */
+VFunc lbl_8038E070[14] = {
+    0, 0, fn_80201D18, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_80201C84, fn_801E2DF4, fn_801E2DF8,
+    fn_801E2DFC, fn_80201CE0, fn_80201B28, fn_80201B64,
+};
+/* the owner of an item, how many there are of it, and the funds: second-hand shop (fn_8020291C) */
+VFunc lbl_8038E0A8[14] = {
+    0, 0, fn_80201D90, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_80201ACC, fn_801E2DF4, fn_801E2DF8,
+    fn_801E2DFC, fn_80201D58, fn_80201670, fn_802016AC,
+};
+/* an item and how many to buy, with an arrow at each end: weapon and item shop (fn_80207670, fn_80208388, fn_8020CC28,
+   fn_8020D940) */
+VFunc lbl_8038E0E0[16] = {
+    0, 0, fn_80201E94, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_8020132C, fn_80201388, fn_80201508,
+    fn_80201650, fn_80201DD0, fn_8020109C, fn_802010D4, fn_80201100, fn_80201110,
+};
+/* an item and its uses: forge (fn_802328F8) */
+VFunc lbl_8038E120[15] = {
+    0, 0, fn_80201F7C, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_80201040, fn_801E2DF4, fn_801E2DF8,
+    fn_801E2DFC, fn_80201F38, fn_80200E08, fn_80200E40, fn_80200E50,
+};
+/* a cost and the funds: forge (fn_8022E2D0 and others) */
+VFunc lbl_8038E160[14] = {
+    0, 0, fn_80201FF4, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_80200DAC, fn_801E2DF4, fn_801E2DF8,
+    fn_801E2DFC, fn_80201FBC, fn_80200ADC, fn_80200B18,
+};
+/* how many there are of an item, and the funds: weapon and item shop (fn_80206310, fn_8020B8C8) */
+VFunc lbl_8038E198[14] = {
+    0, 0, fn_8020206C, fn_801D588C, fn_801D5884, fn_801E2424, fn_801E2924, fn_80200A80, fn_801E2DF4, fn_801E2DF8,
+    fn_801E2DFC, fn_80202034, fn_802007A8, (VFunc)fn_802007E4,
+};
+}
+#endif
+
 extern "C" void fn_802007E4(WU* o) {
     int x;
     int y;
@@ -86,10 +135,10 @@ extern "C" void fn_802007E4(WU* o) {
     fn_8007E720(-1.0f);
     fn_8007E174(0, (u16)(o->x38 | 3));
     fn_8007E164();
-    s0 = fn_800D0864(lbl_8036F328); /* "MESS_SHOPINFO_NUM" */
+    s0 = fn_800D0864("MESS_SHOPINFO_NUM");
     w1 = fn_800CA3DC(s0, 1.0f, -1);
 
-    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864(lbl_8036F328 + 0x12)); /* "MESS_SHOPINFO_HAVE" */
+    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864("MESS_SHOPINFO_HAVE"));
     fn_800CB278((s16)((s16)x + 0xb8 - w1), (s16)y, 0x1e, s0);
     if (o->x40) {
         fn_800800D4(5);
@@ -102,15 +151,15 @@ extern "C" void fn_802007E4(WU* o) {
         fn_80080308();
     } else {
         int dw;
-        d = lbl_8036F328 + 0x25; /* "\x81\x7C\x81\x7C\x81\x7C", three dashes */
+        d = SHOPINFO_NONE;
         dw = fn_800CA3DC(d, 1.0f, -1);
         fn_801E6DA0((s16)(((s16)x + 0xb0 - w1) - dw), (s16)y, 0x1f, d);
     }
     y2 = y + 0x1c;
 
-    s2 = fn_800D0864(lbl_8036F328 + 0x2c); /* "MESS_SHOPINFO_GOLD" */
+    s2 = fn_800D0864("MESS_SHOPINFO_GOLD");
     w2 = fn_800CA3DC(s2, 1.0f, -1);
-    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864(lbl_8036F328 + 0x3f)); /* "MESS_SHOPINFO_MONEY" */
+    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864("MESS_SHOPINFO_MONEY"));
     fn_800CB278((s16)((s16)x + 0xb8 - w2), (s16)y2, 0x1e, s2);
     fn_800800D4(5);
     fn_80080508(*fn_800CD204(0x1f));

@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/forge_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -45,11 +46,16 @@ void fn_801DA184(s16, s16, s16, int);
 void fn_801DA230(int, int, int);
 void fn_801DA2C0(int, int, int);
 void fn_801DBA68(s16, s16, s16, s16, u8, int);
+/* how far the weapon's model has faded in, 0..1: it shows while the cursor is on the colour line */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern f32 lbl_804CBF00;
-extern char lbl_80371974[]; /* the TU's string pool */
-typedef void (RObj::*MF)(void*);
+#else
+static f32 lbl_804CBF00;
+#endif
+/* a child widget of the list; only its vtable slots are known */
+class Child : public RObj { public: virtual void v14(); virtual void v18(); virtual void v1C(void*); };
+typedef void (Child::*MF)(void*);
 struct FnT { MF f; void* arg; };
-extern MF lbl_8038F7A4;
 struct Sci { s16 x, y, w, h; void* a8; };
 struct N3 { u8 p[0x30]; f32 sy, sz; u8 p38[4]; N3* parent; };
 struct Sb { u8 p[0x1c]; u8 a1c, a1d, a1e, a1f; };
@@ -63,7 +69,7 @@ class MV { public:
 };
 static inline FnT forEach(LNode*& n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        ((Child*)n->val->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -104,29 +110,29 @@ void fn_80219018(MV* o, void* a) {
     y = o->ty;
     h = o->a54;
     ty = (h - fn_800CB0FC(1.0f, -1)) >> 1;
-    fn_800CA3DC(1.0f, fn_800D0864(lbl_80371974 + 0xce /* "MESS_SHOPINFO_GOLD" */), -1);
+    fn_800CA3DC(1.0f, fn_800D0864("MESS_SHOPINFO_GOLD"), -1);
     u = o->a70;
     if (u->fl) v1 = u->a1e; else v1 = 0;
     b1 = u->s->a1c;
-    o->v68(x, y, 0, lbl_80371974 + 0xb1 /* "MP_POW" */, b1, v1, (s16)fn_801120C0(u, -1));
+    o->v68(x, y, 0, "MP_POW", b1, v1, (s16)fn_801120C0(u, -1));
     y += o->a54;
     if (u->fl) v2 = u->a1f; else v2 = 0;
     b2 = u->s->a1d;
-    o->v68(x, (s16)y, 1, lbl_80371974 + 0xb8 /* "MP_HIT" */, b2, v2, (s16)fn_8011215C(u, -1));
+    o->v68(x, (s16)y, 1, "MP_HIT", b2, v2, (s16)fn_8011215C(u, -1));
     y += o->a54;
     if (u->fl) v3 = u->a20; else v3 = 0;
     b3 = u->s->a1f;
-    o->v68(x, (s16)y, 2, lbl_80371974 + 0xbf /* "MP_CRIT" */, b3, v3, (s16)fn_80112214(u, -1));
+    o->v68(x, (s16)y, 2, "MP_CRIT", b3, v3, (s16)fn_80112214(u, -1));
     y += o->a54;
     if (u->fl) v4 = u->a21; else v4 = 0;
     b4 = u->s->a1e;
-    o->v68(x, (s16)y, 3, lbl_80371974 + 0xc7 /* "MP_WGT" */, b4, v4, (s16)fn_801122C8(u, -1));
+    o->v68(x, (s16)y, 3, "MP_WGT", b4, v4, (s16)fn_801122C8(u, -1));
     FLAGS(o, 3)
     fn_800800D4(5);
     fn_80080330(x, ty + 0x98);
     fn_80080508(kCol);
     fn_80080ABC(1, 2.0f);
-    fn_80080C24(fn_800D0864(lbl_80371974 + 0xe1 /* "MESS_FORGE_COLOR" */));
+    fn_80080C24(fn_800D0864("MESS_FORGE_COLOR"));
     fn_80080308();
     {int v = o->v64(); fn_801DA184(x + 0x48, ((h - 0x13) >> 1) + 0x98, v, 0x10);}
     SCALE(-1.0f)
@@ -138,7 +144,7 @@ void fn_80219018(MV* o, void* a) {
     fn_80080508(*fn_800CD204(6));
     fn_80080ABC(1, 2.0f);
     x2 = x + 0x33;
-    fn_80176EA8(x2, t1 + 0xc4, 2, fn_800D0864(lbl_80371974 + 0xf2 /* "MMM_DECIDE" */));
+    fn_80176EA8(x2, t1 + 0xc4, 2, fn_800D0864("MMM_DECIDE"));
     fn_80080308();
     SCALE(0.5f)
     t1 = (0x20 - fn_800CB0FC(1.0f, -1)) >> 1;
@@ -148,7 +154,7 @@ void fn_80219018(MV* o, void* a) {
     fn_800800D4(5);
     fn_80080508(*fn_800CD204(1));
     fn_80080ABC(1, 2.0f);
-    fn_80176EA8(x2, t1 + 0xe5, 2, fn_800D0864(lbl_80371974 + 0xfd /* "MMM_GOBACK" */));
+    fn_80176EA8(x2, t1 + 0xe5, 2, fn_800D0864("MMM_GOBACK"));
     fn_80080308();
     SCALE(0.5f)
     o->e[0].v2C(o->flags);
@@ -195,7 +201,7 @@ void fn_80219018(MV* o, void* a) {
     SCALE(2.0f)
     {
         FnT ft;
-        ft.f = lbl_8038F7A4;
+        ft.f = &Child::v1C;
         ft.arg = a;
         sent = &o->a44;
         forEach((n = o->a44.next), sent, ft);

@@ -2,11 +2,12 @@
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EE94) */
 
 extern "C" {
 
 extern char lbl_803CAB38[];
-extern char lbl_8036EE94[];
 extern char lbl_8038CC64[];
 extern char* lbl_804CB810;
 int* fn_8006074C(void*);
@@ -47,7 +48,7 @@ u8 fn_801E7024(void) {
     char buf[0x20];
     u8* p;
     u8 r;
-    fn_80290D04(buf, 0x20, lbl_8036EE94, *fn_8006074C(lbl_803CAB38));
+    fn_80290D04(buf, 0x20, "SHOP_PERSON_%s", *fn_8006074C(lbl_803CAB38));
     p = fn_80077064(buf);
     r = 0;
     if (p[0] != 0) {
@@ -64,25 +65,25 @@ u8 fn_801E7024(void) {
 
 u8 fn_801E70C4(void) {
     char buf[0x20];
-    fn_80290D04(buf, 0x20, lbl_8036EE94, *fn_8006074C(lbl_803CAB38));
+    fn_80290D04(buf, 0x20, "SHOP_PERSON_%s", *fn_8006074C(lbl_803CAB38));
     return fn_80077064(buf)[0];
 }
 
 u8 fn_801E7114(void) {
     char buf[0x20];
-    fn_80290D04(buf, 0x20, lbl_8036EE94, *fn_8006074C(lbl_803CAB38));
+    fn_80290D04(buf, 0x20, "SHOP_PERSON_%s", *fn_8006074C(lbl_803CAB38));
     return fn_80077064(buf)[1];
 }
 
 u8 fn_801E7164(void) {
     char buf[0x20];
-    fn_80290D04(buf, 0x20, lbl_8036EE94, *fn_8006074C(lbl_803CAB38));
+    fn_80290D04(buf, 0x20, "SHOP_PERSON_%s", *fn_8006074C(lbl_803CAB38));
     return fn_80077064(buf)[2];
 }
 
 u8 fn_801E71B4(void) {
     char buf[0x20];
-    fn_80290D04(buf, 0x20, lbl_8036EE94, *fn_8006074C(lbl_803CAB38));
+    fn_80290D04(buf, 0x20, "SHOP_PERSON_%s", *fn_8006074C(lbl_803CAB38));
     return fn_80077064(buf)[3];
 }
 

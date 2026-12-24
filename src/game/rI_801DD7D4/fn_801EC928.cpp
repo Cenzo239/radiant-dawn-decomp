@@ -12,6 +12,26 @@ public:
     virtual int v0C(SbBar*, int);
 };
 extern "C" void fn_801E2F40(void*, void*);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .data 0x8038CFA8: virtual table of the item list of the weapon shop, with six pages (WeaponShopList in shop_lists.h;
+   fn_8020B8C8 builds it). Same slots as in fn_801EC414.cpp. Only the addresses of the functions matter. */
+extern "C" {
+void fn_801E2424(void); void fn_801E2924(void); void fn_801E30C8(void); void fn_801E31D4(void); void fn_801EBA3C(void);
+void fn_801EBA94(void); void fn_801EBDC4(void); void fn_801EBDCC(void); void fn_801EBDD4(void); void fn_801EC848(void);
+void fn_801EC8F0(void); void fn_801EC8FC(void); void fn_801EC910(void); void fn_801EC920(void); void fn_801ECD10(void);
+void fn_801ECF24(void); void fn_801EEFA4(void); void fn_801EF020(void); void fn_801EF0F8(void); void fn_801EF21C(void);
+void fn_801EF2A0(void); void fn_801EF90C(void); void fn_801EFC28(void); void fn_801EFE4C(void);
+void fn_801EC928(SbOwner* s);
+void* lbl_8038CFA8[27] = {
+    0, 0,
+    (void*)fn_801ECD10, (void*)fn_801E30C8, (void*)fn_801E31D4, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801EF2A0, (void*)fn_801EF90C, (void*)fn_801EFC28, (void*)fn_801EFE4C, (void*)fn_801EC928,
+    (void*)fn_801EC910, (void*)fn_801EC8F0, (void*)fn_801EC8FC, (void*)fn_801EBDD4, (void*)fn_801EBDCC,
+    (void*)fn_801ECF24, (void*)fn_801EEFA4, (void*)fn_801EF020, (void*)fn_801EF0F8, (void*)fn_801EBA94,
+    (void*)fn_801EF21C, (void*)fn_801EBA3C, (void*)fn_801EC848, (void*)fn_801EC920, (void*)fn_801EBDC4,
+};
+}
+#endif
 extern "C" void fn_801EC928(SbOwner* s) {
     s->setI(4, 4, s->ow() - 4, s->oh() - 4);
     if (s->a4c != NULL) s->v0C(s->a4c, 0);

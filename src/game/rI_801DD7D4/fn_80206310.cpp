@@ -4,16 +4,24 @@
    Compiler symbols are mapped in fn_80206310.symbols.json; class and member names are guesses. */
 #include "game/rI_801DD7D4/fn_wf.h"
 #include "game/rI_801DD7D4/shop_lists.h"
+#include "game/rI_801DD7D4/shop_str.h"
 #pragma auto_inline off
 #pragma inline_max_size(20000)
 extern "C" {
-extern char lbl_803711E8[];
 extern u8 lbl_8038E198[];
 void fn_80210B00(void*, void*);
 void fn_8014BED4(int, void*);
 void* fn_800D4188(const char*, void*);
 void fn_800D3BCC(void*, int);
 }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The member functions the item list hands out (shop_lists.h): the one that empties a category list and, for the tab
+   header, the list's own that goes to another category. */
+extern "C" {
+WgCall<ItemShopCatList>::Fn lbl_8038F428 = &ItemShopCatList::clear;
+ItemShopTabFn lbl_8038F434 = &ItemShopListBase::v60;
+}
+#endif
 /* Empty list-sort comparator, passed by value. */
 struct EC { };
 /* Iterating the category with an overloaded operator++ gives the `li i,0; mr z,i` pair. */
@@ -96,7 +104,7 @@ void fn_80206310(Sc* o) {
         o->panel->a40 = v;
     }
     fn_8014BED4(*o->x64, o);
-    o->x68 = fn_800D4188(lbl_803711E8 + 0x5c, o);
+    o->x68 = fn_800D4188("RID_BASE_SHOP_TALK_CHIP", o);
     fn_800D3BCC(o->x68, 0xc);
 }
 }

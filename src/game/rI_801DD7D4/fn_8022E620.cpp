@@ -21,17 +21,19 @@ void* fn_801E5640(void*, int, int);
 void fn_80083DC4(void*, int);
 extern u8 lbl_803CAB38[];
 extern u8* lbl_804CB810;
-extern int lbl_804CAA88;
 }
 static inline Un* unitAt(u8 id) { if (id != 0) return (Un*)(lbl_804CB810 + (id - 1) * 0x3f0); return NULL; }
 static inline void setHelpV(void* s, const char* str) { Wi* h = (Wi*)fn_801E5640(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
+/* The value goes by reference, as in the library's fill_n: the literal 0 of the call is an object in .sdata
+   (lbl_804CAA88). */
+static inline void fillBytes(u8* first, u32 n, const int& value) { memset(first, (u8)value, n); }
 static inline void Mark(u8* map, u8* p) { for (; *p != 0xff; p++) map[*p] = 1; }
 extern "C" void fn_8022E620(Sm* s) {
     BOOL found = FALSE;
     u8 map[0xb];
     u8 kinds[3] = { 0, 5, 0xff };
     int i;
-    memset(map, (u8)lbl_804CAA88, 0xb);
+    fillBytes(map, 0xb, 0);
     Mark(map, kinds);
     for (i = 1; i <= 0xfe; i++) {
         Un* u = unitAt(i);

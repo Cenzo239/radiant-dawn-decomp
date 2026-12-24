@@ -54,17 +54,6 @@ void* name(void* p, int del) { \
 int fn_80119F24(void*, void*);
 u8 fn_80226BF0(void* a, void* b) { return fn_80119F24(a, b); }
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
-static inline void setHelp(void* s, const char* const& str) { Wi* h = (Wi*)fn_801E5640(s, -0x1000, 0); if (h != NULL) h->a64 = str; }
-extern char lbl_80371E1C[];
-void fn_8022860C(void* s) {
-    u8* m = (u8*)fn_801E041C(0, 0);
-    *(s16*)(m + 8) = 0x180;
-    *(s16*)(m + 0xa) = 0x1b;
-    m[0x24] = 1;
-    fn_800D5448(m, s, 0);
-    { Wi* t = (Wi*)fn_801E5640(s, 0x80, 0); t->a40 = lbl_80371E1C + 0x135; }
-    setHelp(s, lbl_80371E1C + 0xf8);
-}
 struct Sc3 { u8 p[0x40]; u8 a40; };
 #define HLP2(name, off) \
 void name(Sc3* s) { \
@@ -102,8 +91,6 @@ extern char lbl_803901A4[];
 char* fn_80229190(void) { return lbl_803901A4; }
 extern char lbl_80390198[];
 void* fn_8022919C(void) { return fn_800D0864(lbl_80390198); }
-extern char lbl_80371F70[];
-char* fn_8022A7C0(void) { return lbl_80371F70; }
 void fn_8022B5A0(VO0N* o) { o->v24(); }
 int fn_8022B5B0(void) { return 0x24; }
 int fn_8022B5B8(void) { return 0x24; }
@@ -167,21 +154,6 @@ void fn_8022DDB4(u8* o) {
     }
 }
 int fn_8022DFD8(void) { return 4; }
-extern char lbl_803902B0[];
-struct Tb { const char* p[1]; };
-static inline const char** tblOf(int k) { const char** t = NULL; switch (k) { case 0: t = (const char**)lbl_803902B0; } return t; }
-int fn_8022B6A0(int k) {
-    int n = 0;
-    const char** t;
-    t = tblOf(k);
-    while (**t != '\n') { t++; n++; }
-    return n;
-}
-/* fn_8022B620: near miss, see wip/fn_80226BF0.cpp */
-int fn_8022B620(int k);
-
-extern char lbl_80371F98[];
-/* fn_8022B6DC: near miss, see wip/fn_80226BF0.cpp */
 const char* fn_8022B6DC(int k, int x, int y);
 
 const char* fn_8022A87C(u8* o) { return fn_8022B6DC(*(int*)(o + 0x40), *(s16*)(o + 0x4c), *(s16*)(o + 0x4e)); }
@@ -253,17 +225,6 @@ void fn_8022F5F8(void* s) {
         break;
     }
 }
-extern char lbl_80372600[];
-#define OKCLOSE(name) \
-void name(void* s) { \
-    if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xC00)) { \
-        fn_80253EE4(lbl_80372600 + 0x52, 0.0f); \
-        fn_80083B78(s); \
-    } \
-}
-OKCLOSE(fn_80230524)
-OKCLOSE(fn_80232508)
-OKCLOSE(fn_80234640)
 struct S3C { u8 p[0x38]; u8* a38; u8* a3c; };
 void fn_80232274(S3C* o) {
     if (o->a38[0x74] == 0 && o->a3c[0x48] == 0) fn_80083B78(o);
@@ -279,33 +240,6 @@ void fn_8023269C(u8* s) {
 void fn_80232858(void) {}
 void fn_8023285C(void* s) { fn_80083DC4(s, 0x21); }
 void fn_80234454(u8* s) { fn_80083DC4(s, s[0x81]); }
-#if TARGET_PC
-FE10_PROTO extern void* lbl_804CBF28; FE10_PROTO extern void* lbl_804CBF38;
-#else
-extern int lbl_804CBF28; extern int lbl_804CBF38;
-#endif
-int
-#if TARGET_PC
-*
-#endif
-fn_802356AC(void) {
-#if TARGET_PC
-return (int*)lbl_804CBF28;
-#else
-return lbl_804CBF28;
-#endif
-}
-int
-#if TARGET_PC
-*
-#endif
-fn_802356B4(void) {
-#if TARGET_PC
-return (int*)lbl_804CBF38;
-#else
-return lbl_804CBF38;
-#endif
-}
 void fn_8031D284(void*, void*, int);
 extern char lbl_804203A8[]; extern char lbl_80420660[];
 void fn_802359A8(void* a) { fn_8031D284(lbl_804203A8, a, 0); }

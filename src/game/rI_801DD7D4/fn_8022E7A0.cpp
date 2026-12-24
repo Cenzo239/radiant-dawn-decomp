@@ -1,5 +1,6 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_shop.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
@@ -16,7 +17,6 @@ void fn_801E4F50(void*, void*, int);
 extern VO0N* lbl_804CB5B8;
 extern u8 lbl_803CA870[0x130];
 extern u8 lbl_803CAB38[0x988];
-extern char lbl_80372600[];
 struct XY { s16 x, y; };
 struct Wi { u8 p[0x40]; const char* a40; u8 p44[0x20]; const char* a64; };
 struct WY { u8 p[0xa]; s16 x, y; };
@@ -160,16 +160,11 @@ void fn_80230410(SM* s) {
         break;
     }
 }
-#if TARGET_PC
-FE10_PROTO p32ret fn_8010B228(const char*);
-#else
-int fn_8010B228(const char*);
-#endif
 int fn_801E733C(int);
 void fn_802305AC(void* s) {
     WY* a = (WY*)fn_801E5640(s, 3, 0);
     WY* b = (WY*)fn_801E5640(s, 4, 0);
-    if (fn_801E733C(fn_8010B228(lbl_80372600 + 0x62)) > 0) {
+    if (fn_801E733C(fn_8010B228("IID_COIN")) > 0) {
         fn_80083DC4(s, 0x11);
     } else {
         mvx(s, a, 0x198, a->y, 0);
@@ -212,7 +207,6 @@ static inline void wfInit(WF* w, s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy
     w->flags = fl; w->a3c = 0;
 }
 extern u8 lbl_8038F898[];
-extern char lbl_80390B4C[];
 struct G1 { WF w; s8 a40; int a44; u8 a48; };
 void fn_80230688(SM* s) {
     G1* o = (G1*)fn_80079150(0x50);
@@ -220,7 +214,7 @@ void fn_80230688(SM* s) {
         wfInit(&o->w, 0x19d, 0x13c, 0x293, 0x19c, 0xf6, 0x60, 0x1c2, 0x10);
         o->w.vt = lbl_8038F898;
         o->a40 = -1;
-        o->a44 = fn_8010B228(lbl_80390B4C);
+        o->a44 = coinItem();
         o->a48 = 0;
         ((VO0N*)o)->v2C();
     }

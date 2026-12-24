@@ -1,3 +1,4 @@
+#include "game/rI_801DD7D4/shopinfo_str.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -60,7 +61,6 @@ class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 
 extern "C" {
-extern char lbl_8036F328[];
 extern u8 lbl_803CAB38[];
 int fn_800CA3DC(const char*, f32, int);
 void fn_801E6DA0(int, int, int, const char*, ...);
@@ -81,13 +81,10 @@ struct UX { u8 p[0xec]; void* xec; };
 extern "C" void fn_802016AC(WU* o) {
 /*P*/
     int xr;
-    const char* b0;
     int y;
     int y2;
     int x;
     const char* s0;
-    const char* b1;
-    const char* b2;
     int xq;
     const char* s2;
     const char* d;
@@ -107,14 +104,13 @@ extern "C" void fn_802016AC(WU* o) {
     fn_8007E720(-1.0f);
     fn_8007E174(0, (u16)(o->x38 | 3));
     fn_8007E164();
-    b0 = lbl_8036F328;
-    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864(b0 + 0x8b));
+    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864("MESS_OUTFIT_OWNER"));
     if (o->x44 == 0) {
-        s0 = b0 + 0x25;
+        s0 = SHOPINFO_NONE;
     } else if (o->x40) {
         s0 = fn_80118C44(o->x40->xec);
     } else {
-        s0 = fn_800D0864(b0 + 0x9d);
+        s0 = fn_800D0864("MMM_YUSO");
     }
     {
     int w0 = fn_800CA3DC(s0, 1.0f, -1);
@@ -122,10 +118,9 @@ extern "C" void fn_802016AC(WU* o) {
     fn_801E6DA0((s16)(xr - (s16)w0), (s16)y, 0x1f, s0);
     }
     y1 = y + 0x1c;
-    s1 = fn_800D0864(lbl_8036F328);
+    s1 = fn_800D0864("MESS_SHOPINFO_NUM");
     w1 = fn_800CA3DC(s1, 1.0f, -1);
-    b1 = lbl_8036F328;
-    fn_800CB278((s16)x, (s16)y1, 0x1e, fn_800D0864(b1 + 0x12));
+    fn_800CB278((s16)x, (s16)y1, 0x1e, fn_800D0864("MESS_SHOPINFO_HAVE"));
     fn_800CB278((s16)(xr - w1), (s16)y1, 0x1e, s1);
     if (o->x44) {
         fn_800800D4(5);
@@ -139,16 +134,15 @@ extern "C" void fn_802016AC(WU* o) {
         fn_80080308();
     } else {
         int dw;
-        d = b1 + 0x25;
+        d = SHOPINFO_NONE;
         dw = fn_800CA3DC(d, 1.0f, -1);
         xq = (s16)x + 0xb4;
         fn_801E6DA0((s16)((xq - w1) - (s16)dw), (s16)y1, 0x1f, d);
     }
     y2 = y1 + 0x1c;
-    b2 = lbl_8036F328;
-    s2 = fn_800D0864(b2 + 0x2c);
+    s2 = fn_800D0864("MESS_SHOPINFO_GOLD");
     w2 = fn_800CA3DC(s2, 1.0f, -1);
-    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864(b2 + 0x3f));
+    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864("MESS_SHOPINFO_MONEY"));
     fn_800CB278((s16)(xr - w2), (s16)y2, 0x1e, s2);
     fn_800800D4(5);
     fn_80080508(*fn_800CD204(0x1f));

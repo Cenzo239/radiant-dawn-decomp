@@ -3,6 +3,8 @@
    (multi-byte aware through fn_80077D44), and draws it; '\n' advances y by the row height. */
 #include "game/rI_801DD7D4/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED78) */
 struct Str {
     union {
         u32 w;
@@ -34,7 +36,6 @@ void fn_8007E74C(void*, void*);
 void fn_8007E7B4(void);
 u32* fn_801E2204(void*, s16*, s16*);
 void fn_801E2104(void* p, void* arg);
-extern char lbl_8036ED78[];
 }
 class TL { public:
     virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18();
@@ -51,7 +52,38 @@ struct String : Str {
     ~String() { if (w >> 31) fn_80079210(h.ptr); }
     const char* c_str() const { return !(w >> 31) ? s.d : h.ptr; }
 };
-static inline const char* textOf(TL* o) { if (o->text != NULL) return fn_800D0864(o->text); return lbl_8036ED78; }
+static inline const char* textOf(TL* o) { if (o->text != NULL) return fn_800D0864(o->text); return ""; }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+void fn_801D5884(void); void fn_801D588C(void); void fn_801E107C(void); void fn_801E13BC(void);
+void fn_801E1418(void); void fn_801E1454(void); void fn_801E159C(void); void fn_801E1600(void);
+void fn_801E163C(void); void fn_801E17FC(void); void fn_801E1AD8(void); void fn_801E1B18(void);
+void fn_801E1B58(void); void fn_801E1B60(void); void fn_801E1B68(void); void fn_801E1B78(void);
+void fn_801E1B80(void); void fn_801E1BB0(void); void fn_801E1BEC(void); void fn_801E1C2C(void);
+void fn_801E1C80(void); void fn_801E2424(void); void fn_801E2924(void); void fn_801E2DF4(void);
+void fn_801E2DF8(void); void fn_801E2DFC(void);
+void fn_801E10E4(TL* o);
+/* virtual tables of the text label classes: lbl_8038C9C8 is the one-line label with its own colour and message id (drawn
+   by fn_801E163C), lbl_8038CA18 the title strip (fn_801E1454) and lbl_8038CA50 its base class, the label of several
+   lines (this function) */
+void* lbl_8038C9C8[20] = {
+    0, 0, (void*)fn_801E1AD8, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E17FC, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_801E1BB0,
+    (void*)fn_801E1B80, (void*)fn_801E1B68, (void*)fn_801E1B78, (void*)fn_801E1B58, (void*)fn_801E159C,
+    (void*)fn_801E1B60, (void*)fn_801E1600, (void*)fn_801E163C,
+};
+void* lbl_8038CA18[14] = {
+    0, 0, (void*)fn_801E1C80, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E13BC, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_801E1BEC,
+    (void*)fn_801E1418, (void*)fn_801E1454,
+};
+void* lbl_8038CA50[14] = {
+    0, 0, (void*)fn_801E1B18, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_801E13BC, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_801E1C2C,
+    (void*)fn_801E107C, (void*)fn_801E10E4,
+};
+}
+#endif
 extern "C" void fn_801E10E4(TL* o) {
     s16 x;
     s16 y;

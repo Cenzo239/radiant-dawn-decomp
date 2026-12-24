@@ -3,11 +3,35 @@
    (right) inlined; here they are static inline copies so that this file does not define those functions.
    Levers: the siblings' bodies with `wrap` passed as `held == trig` (21 -> 16 words), and the character count
    as an inline over the array itself (`count(o->ch)`): as a parameter the walking pointer is coloured before
-   the counter (pointer r4, counter r5, extended copy r6). */
+   the counter (pointer r4, counter r5, extended copy r6).
+   The file also has the unit's data: the vtable of the line and the two constants of the cursor functions. */
 #include "game/rI_801DD7D4/types.h"
 extern "C" {
 void fn_80253EE4(const char*, f32); /* play sound */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern s16 lbl_804CAA80, lbl_804CAA82;
+#else
+/* The last position of the cursor, for fn_8022B9B8 and for fn_8022BA6C. In the original these are the objects the
+   compiler makes for the literal in `mn(n, 11)`, because `mn` takes references; they have a name here because the copies
+   of the two functions below use the same objects. */
+s16 lbl_804CAA80 = 11;
+s16 lbl_804CAA82 = 11;
+
+struct Row;
+void fn_801D5884(void), fn_801D588C(void), fn_801E2424(void), fn_801E2924(void), fn_801E2DF8(void);
+void fn_8022BCA0(void), fn_8022BE9C(void), fn_8022C080(Row*), fn_8022C244(void), fn_8022C298(void);
+/* vtable of the name entry line (0x80 bytes, made by fn_8022C384) */
+void* lbl_80390468[12] = {
+    0, 0,
+    (void*)fn_8022C298, /* 0x08 destructor */
+    (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8022BCA0, /* 0x1C draws the text */
+    (void*)fn_8022BE9C, /* 0x20 draws the cursor */
+    (void*)fn_801E2DF8, /* 0x24 the widgets' default input */
+    (void*)fn_8022C080, /* 0x28 moves the cursor */
+    (void*)fn_8022C244, /* 0x2C layout */
+};
+#endif
 struct Pad { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual u32 v3c(); virtual void v40(); virtual void v44(); virtual u32 v48(); };
 extern Pad* lbl_804CB5B8;
 }

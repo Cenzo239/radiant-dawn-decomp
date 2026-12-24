@@ -1,3 +1,7 @@
+/* Item lists with a page per category: the sell screen's (0xFC bytes, eight pages), the item shop's (0xB0, three) and
+   the weapon shop's (0xE0, six); see SellList in sell_list.h, ItemShopList and WeaponShopList in shop_lists.h. Their
+   functions are instances of the same code. This file also has the data of the original TU (0x801EBA3C-0x801F17C4),
+   except the virtual tables, which are next to fn_801EBF00, fn_801EC414 and fn_801EC928. */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #include "game/rI_801DD7D4/rlist.h"
@@ -5,13 +9,18 @@
 
 extern "C" {
 
-extern char lbl_8038D138[];
-extern char lbl_8038D170[];
-extern char lbl_8038D1E0[];
-extern char lbl_8038D1C4[];
-extern char lbl_8038D1A8[];
-extern void* lbl_804CBE3C;
-extern void* lbl_804CBE40;
+extern void* lbl_8038D138[];
+extern void* lbl_8038D170[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern int lbl_804CBE3C;
+extern int lbl_804CBE40;
+#else
+/* .sbss: the page each list was on, which the next list of its kind opens with: the sell screen's (set by fn_801EBEF0,
+   read by fn_801EBEDC), the item shop's and the weapon shop's. */
+int lbl_804CBE38;
+int lbl_804CBE3C;
+int lbl_804CBE40;
+#endif
 void fn_8028C0D0(void*, void*, int, int);
 void* fn_801E2E00(void*, int);
 void* fn_80081194(void*, void*);
@@ -58,7 +67,7 @@ public:
     virtual void v24();
     virtual void v28();
     virtual void v2C();
-    virtual void v30(void*);
+    virtual void v30(int);
     virtual int v34();
     virtual void v38();
     virtual int v3C();
@@ -89,10 +98,10 @@ void fn_801EC334(Win* o, void* a, int b, int c) {
     }
 }
 
-void* fn_801EC3DC(u8* o) { return *(void**)(*(u8**)(o + 0xac) + 0x40); }
+int fn_801EC3DC(u8* o) { return *(int*)(*(u8**)(o + 0xac) + 0x40); }
 void fn_801EC3E8(Win* o) { o->v30(lbl_804CBE3C); }
-void fn_801EC3FC(u8* o, void* v) {
-    *(void**)(*(u8**)(o + 0xac) + 0x40) = v;
+void fn_801EC3FC(u8* o, int v) {
+    *(int*)(*(u8**)(o + 0xac) + 0x40) = v;
     lbl_804CBE3C = v;
 }
 void fn_801EC40C(u8* o, f32 v) { *(f32*)(o + 0xa8) = v; }
@@ -124,10 +133,10 @@ void fn_801EC848(Win* o, void* a, int b, int c) {
     }
 }
 
-void* fn_801EC8F0(u8* o) { return *(void**)(*(u8**)(o + 0xdc) + 0x40); }
+int fn_801EC8F0(u8* o) { return *(int*)(*(u8**)(o + 0xdc) + 0x40); }
 void fn_801EC8FC(Win* o) { o->v30(lbl_804CBE40); }
-void fn_801EC910(u8* o, void* v) {
-    *(void**)(*(u8**)(o + 0xdc) + 0x40) = v;
+void fn_801EC910(u8* o, int v) {
+    *(int*)(*(u8**)(o + 0xdc) + 0x40) = v;
     lbl_804CBE40 = v;
 }
 void fn_801EC920(u8* o, f32 v) { *(f32*)(o + 0xd8) = v; }
@@ -273,6 +282,81 @@ int fn_801ECF24(void* o, IEnt* e) {
     }
     return 7;
 }
+
+#if !TARGET_PC
+/* The same three member pointers for the last list (fn_801EF2A0, fn_801EF90C and fn_801EFE4C); in the TU's .data they
+   come after the jump table of fn_801ECF24. */
+void (Widget::*lbl_8038D0D8)(KB*) = &Widget::v1C;
+void (Widget::*lbl_8038D0E4)(KB*) = &Widget::v20;
+void (Widget::*lbl_8038D0F0)(int) = &Widget::v28;
+
+/* Scripts of the process that takes a list to another page: the rows slide out, the list changes its page, the rows of
+   the new one slide in. One per list, because each keeps the offset of its rows at another place. fn_801EBE28 (sell
+   screen), fn_801EC334 (item shop) and fn_801EC848 (weapon shop) start them. */
+struct Seq;
+void fn_801EFEF4(struct Seq*);
+void fn_801EFF34(u8*);
+void fn_801EFF40(struct Seq*);
+void fn_801F0178(struct Seq*);
+void fn_801F044C(struct Seq*);
+void fn_801F0684(struct Seq*);
+void fn_801F06C4(struct Seq*);
+void fn_801F06D0(struct Seq*);
+void fn_801F0908(struct Seq*);
+void fn_801F0BDC(struct Seq*);
+void fn_801F0E14(struct Seq*);
+void fn_801F0E54(struct Seq*);
+void fn_801F0E60(struct Seq*);
+void fn_801F1098(struct Seq*);
+void fn_801F136C(struct Seq*);
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, in front of the functions' pool */
+#pragma readonly_strings on /* .rodata */
+void* lbl_8038D100[14] = {
+    (void*)0x2003, (void*)"BaseItemListPageFlipProc",
+    (void*)0x2004, (void*)fn_801EFEF4, /* destructor */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801EFF34, /* frame counter back to 0 */
+    (void*)0x201A, (void*)fn_801EFF40, /* until the rows are out */
+    (void*)0x200F, (void*)fn_801F0178, /* the page changes here */
+    (void*)0x201A, (void*)fn_801F044C, /* until the new rows are in */
+    0,
+};
+void* lbl_8038D138[14] = {
+    (void*)0x2003, (void*)"BaseItemListPageFlipProc",
+    (void*)0x2004, (void*)fn_801F0684,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801F06C4,
+    (void*)0x201A, (void*)fn_801F06D0,
+    (void*)0x200F, (void*)fn_801F0908,
+    (void*)0x201A, (void*)fn_801F0BDC,
+    0,
+};
+void* lbl_8038D170[14] = {
+    (void*)0x2003, (void*)"BaseItemListPageFlipProc",
+    (void*)0x2004, (void*)fn_801F0E14,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801F0E54,
+    (void*)0x201A, (void*)fn_801F0E60,
+    (void*)0x200F, (void*)fn_801F1098,
+    (void*)0x201A, (void*)fn_801F136C,
+    0,
+};
+#pragma pop
+
+/* The other strings of the TU's functions, which the original compiler pooled into one object. fn_801ED290.cpp and
+   fn_801EDC18.cpp name it by its label and an offset, because their functions are instances of macros whose other
+   instances have the same strings in the pool of another unit, at other offsets. */
+extern const char lbl_8036EFBC[] =
+    "MESS_NOTHING\0"               /* 0x00: identifier of the text of an empty page */
+    "SFX_SYS_CURSOR_WINDOW_MOVE1"; /* 0x0D */
+
+/* Message of the allocator of the list nodes, inline in the three functions that add an item; the original compiler did
+   not merge the literals of inline functions and wrote them last. */
+char lbl_8038D1A8[] = "Memory allocation failure"; /* fn_801EF020 */
+char lbl_8038D1C4[] = "Memory allocation failure"; /* fn_801EE018 */
+char lbl_8038D1E0[] = "Memory allocation failure"; /* fn_801ED010 */
+#endif
 
 #define MENU_POS(name, off) \
 u32 name(Win* o) { \

@@ -3,9 +3,9 @@
    `extsh` of the old index at the final compare); the search helpers work on ints and step the byte offset
    beside the index, with the flag as their own local. */
 #include "game/rI_801DD7D4/types.h"
+#pragma readonly_strings on /* the sound name is .rodata (lbl_8036EF08) */
 extern "C" {
-void fn_80253EE4(void*, f32);
-extern u8 lbl_8036EF08[];
+void fn_80253EE4(const char*, f32);
 }
 class Pad { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual int v3C(); virtual void v40(); virtual void v44(); virtual int v48(); };
 extern "C" Pad* lbl_804CB5B8;
@@ -73,6 +73,6 @@ extern "C" void fn_801EA17C(O* o) {
     }
     if ((s16)cur != (s16)n) {
         o->cur = n;
-        fn_80253EE4(lbl_8036EF08, 0.0f);
+        fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     }
 }

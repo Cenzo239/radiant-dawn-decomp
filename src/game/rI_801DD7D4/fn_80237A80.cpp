@@ -5,7 +5,6 @@
 
 extern "C" {
 void fn_80237B78(void*);
-extern int lbl_804CBF70;
 int fn_802F6C90(void*, void*, int, int, int);
 #if TARGET_PC
 FE10_PROTO void fn_80236A48(p32arg);

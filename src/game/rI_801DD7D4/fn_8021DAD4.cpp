@@ -1,10 +1,10 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/exp_panel_tu.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 extern VO0N* lbl_804CB5B8;
-extern char lbl_80371B80[];
 extern u8 lbl_803CAB38[];
 int fn_80120378(void*);
 f32 fn_80120524(void*, int);
@@ -61,7 +61,7 @@ static inline BOOL canUp(BO* o) {
     if (b) b = fn_80062850(lbl_803CAB38) >= cost(o->a40, o->a48 + 1);
     return b;
 }
-static inline void sfx(void) { fn_80253EE4(lbl_80371B80 + 0x95, 0.0f); }
+static inline void sfx(void) { fn_80253EE4("SFX_SYS_ALLOT_EVENT_EXP1", 0.0f); }
 static inline int lvSum(BO* o, Un* u) { int n = o->a48; int k = fn_80126B0C(u); return k + n; }
 static inline s16 gy(BO* o) { return o->ty; }
 #define LV d + w0
@@ -72,7 +72,6 @@ static inline int ad4(int b, s8 a) { return a + b; }
 void fn_8021DAD4(BO* o, void* c) {
     char buf[0x10];
 /*P*/
-    const char* b;
     int off;
     Un* u;
     s16 x;
@@ -86,7 +85,6 @@ void fn_8021DAD4(BO* o, void* c) {
     s16 h;
     int lv;
     const char* s;
-    const char* m;
     const char* e;
     int r;
     const char* j;
@@ -102,10 +100,9 @@ void fn_8021DAD4(BO* o, void* c) {
     fn_8007E174(0, (u16)(o->flags | 3));
     fn_8007E164();
     {
-        w = fn_800CA3DC(2.0f, lbl_80371B80, -1);
+        w = fn_800CA3DC(2.0f, "+0000", -1);
         h = fn_800CB0FC(2.0f, -1);
-        b = lbl_80371B80;
-        fn_80290D04(buf, 0x10, b + 6, o->a48);
+        fn_80290D04(buf, 0x10, "+%4d", o->a48);
         fn_800800D4(5);
         fn_80080330((f32)(0xc1 - (w >> 1)), (f32)(0x41 - (h >> 1)));
     }
@@ -119,45 +116,42 @@ void fn_8021DAD4(BO* o, void* c) {
     x = o->tx;
     y = gy(o);
     off = (0x20 - fn_800CB0FC(1.0f, -1)) >> 1;
-    s = fn_800D0864(b + 0xb);
+    s = fn_800D0864("MESS_EDU_EXP_BONUS");
     if (fn_801D09F0() == 0) {
-        fn_800CB3A8(1.0f, 0.0f, x, (s16)(y + off), 0x1d, 1, 0, b + 0x1e, s, 4, (int)o->a44);
+        fn_800CB3A8(1.0f, 0.0f, x, (s16)(y + off), 0x1d, 1, 0, "%s #C%02x%6d#c P", s, 4, (int)o->a44);
     } else {
-        fn_800CB3A8(1.0f, 0.0f, x, (s16)(y + off), 0x1d, 1, 0, b + 0x2f, s, 4, (int)o->a44);
+        fn_800CB3A8(1.0f, 0.0f, x, (s16)(y + off), 0x1d, 1, 0, "%s #C%02x%9d#c P", s, 4, (int)o->a44);
     }
     yy = y + 0x20;
     t = o->a48;
     if (t != 0) {
         if (t == fn_80120378(u) && fn_8011FF28(u, 0, 0) == 0) {
-            strcpy(buf, lbl_80371B80 + 0x40);
+            strcpy(buf, "--");
         } else {
             n2 = o->a48;
-            { int k = fn_80126B0C(u); fn_80290D04(buf, 0x10, lbl_80371B80 + 0x43, (k + n2) % 100); }
+            { int k = fn_80126B0C(u); fn_80290D04(buf, 0x10, "%2d", (k + n2) % 100); }
         }
     } else if (fn_80126B0C(u) != 0xff) {
-        fn_80290D04(buf, 0x10, lbl_80371B80 + 0x43, fn_80126B0C(u));
+        fn_80290D04(buf, 0x10, "%2d", fn_80126B0C(u));
     } else {
-        strcpy(buf, lbl_80371B80 + 0x40);
+        strcpy(buf, "--");
     }
-    j = fn_801D09F0() != 0 ? lbl_80371B80 + 0x47 : lbl_80371B80 + 0x50;
+    j = fn_801D09F0() != 0 ? "        " : "    ";
     if (fn_80126B0C(u) != 0xff && lvSum(o, u) >= 100) {
         n = o->a48;
         l0 = u->afe;
         lv = l0 + (int)((char*)fn_80126B0C(u)+n)/100;
         if (lv <= u->af0->afb) {
-            m = lbl_80371B80;
-            e = fn_800D0864(m + 0x74);
-            fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, m + 0x55, fn_800D0864(m + 0x6d), lv, j, e, buf);
+            e = fn_800D0864("BMI_EX");
+            fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, "%s #C01%2d#c%s%s #C01%s", fn_800D0864("BMI_LV"), lv, j, e, buf);
         } else {
-            m = lbl_80371B80;
-            e = fn_800D0864(m + 0x74);
-            fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, m + 0x7b, fn_800D0864(m + 0x6d), 0x14, 1, j, e, buf);
+            e = fn_800D0864("BMI_EX");
+            fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, "%s #C%02x%2d#c%s%s #C01%s", fn_800D0864("BMI_LV"), 0x14, 1, j, e, buf);
         }
     } else {
-        m = lbl_80371B80;
         l1 = u->afe;
-        e = fn_800D0864(m + 0x74);
-        fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, m + 0x55, fn_800D0864(m + 0x6d), l1, j, e, buf);
+        e = fn_800D0864("BMI_EX");
+        fn_800CB3A8(1.0f, 0.0f, x, (s16)(yy + off), 0x1d, 1, 0, "%s #C01%2d#c%s%s #C01%s", fn_800D0864("BMI_LV"), l1, j, e, buf);
     }
     {
         r = 0;

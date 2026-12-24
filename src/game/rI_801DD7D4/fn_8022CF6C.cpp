@@ -19,12 +19,17 @@ void fn_801E2F40(void*, void*);
 void fn_801E4D1C(void*, void*, int);
 void fn_801E5734(void*, void*);
 void fn_801E1CC0(void*, s16);
-typedef void (RObj::*MF)(void*);
+/* A child of the window, for the member pointer: the virtual function at +0x20 draws its cursor. */
+class Child {
+public:
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(void*);
+};
+typedef void (Child::*MF)(void*);
 struct FnT { MF f; void* arg; };
-extern MF lbl_803904C4;
 static inline FnT forEach(LNode*& n, LNode* e, FnT f) {
     while (n != e) {
-        (n->val->*f.f)(f.arg);
+        (((Child*)n->val)->*f.f)(f.arg);
         n = n->next;
     }
     return f;
@@ -35,9 +40,6 @@ int fn_800CA3DC(const char*, int, f32);
 void fn_800CB278(int, int, int, const char*, ...);
 void fn_801DA230(int, int, int);
 void fn_801DA2C0(int, int, int);
-extern const char* lbl_803904A8[];
-extern char lbl_80372034[];
-extern MF lbl_803904B8;
 struct KVX { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual int v34(); virtual int v38(); virtual int v3c(); virtual void v40(); virtual int v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); };
 struct Ctx { u8 p[0x2d]; u8 x2d, x2e; u8 p2[5]; int x34; struct { u8 p[8]; void* x8; }* x38; };
 struct KV { virtual void v08(); virtual void v0c(); virtual KB* v10(int, int); virtual void v14(); virtual void v18(void*); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual int v34(); virtual int v38(); virtual int v3c(); };
@@ -97,7 +99,7 @@ void fn_8022CF6C(KB* o, Ctx* a) {
     fn_8007E164();
     {
         FnT ft;
-        ft.f = lbl_803904C4;
+        ft.f = &Child::v20; /* the constant is lbl_803904C4 */
         ft.arg = a;
         sent = (LNode*)&o->x44;
         forEach((n = o->x48), sent, ft);

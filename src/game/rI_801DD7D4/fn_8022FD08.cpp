@@ -11,6 +11,7 @@
  *  - split() stands for a virtual method that returns the 4-byte point by value (as mk() in fn_80225DB4.cpp). */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
+#include "game/rI_801DD7D4/forge_shop.h"
 #pragma auto_inline off
 
 struct Point { s16 x, y; };
@@ -44,7 +45,6 @@ enum Depth { CHILDREN, DESCENDANTS };
 extern "C" {
 extern Popup lbl_8041EB20;
 extern VO0N* lbl_804CB5B8;
-extern char lbl_80372600[];
 extern u8 lbl_803CAB38[];
 
 void* fn_801E5640(void*, int, int);
@@ -68,7 +68,7 @@ Item* fn_80217ABC(void*);
 void fn_80110BB4(Item*, Item*);
 }
 
-static inline void sound(int off) { fn_80253EE4(lbl_80372600 + off, 0.0f); }
+static inline void sound(const char* name) { fn_80253EE4(name, 0.0f); }
 static inline void setHelp(void* s, const char* text) {
     HelpBar* h = (HelpBar*)fn_801E5640(s, -0x1000, 0);
     if (h != NULL) h->text = text;
@@ -159,18 +159,18 @@ extern "C" void fn_8022FD08(Shop* s) {
         switch ((s16)s->confirm->selected()) {
         case 5:
             if (price > fn_800626E0(lbl_803CAB38)) {
-                sound(0x24);
+                sound("SFX_SYS_MISS1");
                 fn_8014C2AC(s->data->a60);
                 setHelp(s, s->data->aa4);
                 fn_80083DC4(s, 0x2a);
             } else {
                 slideX(s, s->confirm, 0x134);
-                sound(0x32);
+                sound("SFX_SYS_SELECT1");
                 fn_80083B78(s);
             }
             break;
         case 6:
-            sound(0x42);
+            sound("SFX_SYS_CANCEL1");
             slideX(s, s->confirm, 0x134);
             {
                 Menu* m = s->confirm;
@@ -186,7 +186,7 @@ extern "C" void fn_8022FD08(Shop* s) {
         }
     } else if ((keys & 0x4000) && fn_801A2224(&lbl_8041EB20) == 0) {
         s->confirm->select(5);
-        sound(0x32);
+        sound("SFX_SYS_SELECT1");
     } else if ((keys & 0x2000) && fn_801A2224(&lbl_8041EB20) == 0) {
         openHelp(s);
     } else if ((keys & 0x2800) && fn_801A2224(&lbl_8041EB20) != 0) {

@@ -1,13 +1,15 @@
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
 #pragma auto_inline off
+#pragma pool_strings off
+#pragma readonly_strings off /* the one string here is lbl_8038F740 in .data, not in the unit's pool (support_str.h) */
 extern "C" {
 void* fn_80079150(u32);
 void fn_801E5448(void*, void*);
 void* fn_801E7A28(void*);
 void* fn_800CD204(int);
 extern u8 lbl_8038CB1C[], lbl_8038CAF0[], lbl_8038CD00[], lbl_8038F588[], lbl_8038C294[], lbl_8038C260[];
-extern u8 lbl_8038C9C8[], lbl_8038F4F8[], lbl_8038F740[], lbl_8038F4C0[];
+extern u8 lbl_8038C9C8[], lbl_8038F4F8[], lbl_8038F4C0[];
 void fn_80214618(void* p);
 extern void** lbl_804CB814;
 struct WF {
@@ -75,7 +77,7 @@ static inline L54* new3() {
             o->w.vt = lbl_8038F4F8;
             o->a50 = 0;
             ((Lst*)o)->v2C();
-            ((Lst*)o)->v38(lbl_8038F740);
+            ((Lst*)o)->v38((void*)"MESS_SUPPORT_READY_NUM");
         }
  return o;
 }

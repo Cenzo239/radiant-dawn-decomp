@@ -1,6 +1,7 @@
 /* fn_80200B18: draw of the two-line price / funds box (label, amount or dashes, unit).
  * Sibling of fn_802007E4: same declaration order, repeated right-edge expressions, fn_800CA3DC returning s16. */
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/shopinfo_str.h"
 #pragma auto_inline off
 extern "C" {
 struct C4 { u8 r, g, b, a; };
@@ -20,7 +21,6 @@ void fn_80080B00(int, void*, f32);
 C4* fn_800CD204(int);
 void fn_80176F7C(int, int, int, int, int);
 int fn_800626E0(void*);
-extern char lbl_8036F328[];
 extern char lbl_803CAB38[];
 }
 class MV { public:
@@ -57,9 +57,9 @@ extern "C" void fn_80200B18(MV* o, void* c) {
     fn_8007E720(-1.0f);
     fn_8007E174(0, (u16)(o->flags | 3));
     fn_8007E164();
-    s0 = fn_800D0864(lbl_8036F328 + 0x2c);
+    s0 = fn_800D0864("MESS_SHOPINFO_GOLD");
     w1 = fn_800CA3DC(1.0f, s0, -1);
-    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864(lbl_8036F328 + 0x53));
+    fn_800CB278((s16)x, (s16)y, 0x1e, fn_800D0864("MESS_SHOPINFO_COST"));
     fn_800CB278((s16)((s16)x + 0xb8 - w1), (s16)y, 0x1e, s0);
     if (o->a44 >= 0) {
         numStyle();
@@ -67,14 +67,14 @@ extern "C" void fn_80200B18(MV* o, void* c) {
         fn_80080308();
     } else {
         int dw;
-        s = lbl_8036F328 + 0x25;
+        s = SHOPINFO_NONE;
         dw = fn_800CA3DC(1.0f, s, -1);
         fn_801E6DA0((s16)((s16)x + 0xb0 - w1 - dw), (s16)y, 0x1f, s);
     }
     y2 = y + 0x1c;
-    s2 = fn_800D0864(lbl_8036F328 + 0x2c);
+    s2 = fn_800D0864("MESS_SHOPINFO_GOLD");
     w2 = fn_800CA3DC(1.0f, s2, -1);
-    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864(lbl_8036F328 + 0x3f));
+    fn_800CB278((s16)x, (s16)y2, 0x1e, fn_800D0864("MESS_SHOPINFO_MONEY"));
     fn_800CB278((s16)((s16)x + 0xb8 - w2), (s16)y2, 0x1e, s2);
     numStyle();
     fn_80176F7C((s16)x + 0xb0 - w2, (s16)y2, 0, 0, fn_800626E0(lbl_803CAB38));

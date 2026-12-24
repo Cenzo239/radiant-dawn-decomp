@@ -88,6 +88,45 @@ static inline int cen5(WV* V) { s16 a = V->v30(); return (a - fn_800CB0FC(-1, 1.
 static inline int cen3(WV* V, int k) { s16 a = V->v30(); int b = k ? fn_800CB0FC(-1, 1.0f) : ((DV*)lbl_803E7290)->v50(); return (a - b) >> 1; }
 static inline int cs(int a) { return (s16)a; }
 static inline u8 clsOf(TT* t) { u8 v = t->x118; if ((s8)v == -1) return t->xec->xe1; return v; }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+void fn_801D5884(void); void fn_801D588C(void); void fn_801E159C(void); void fn_801E1600(void);
+void fn_801E163C(void); void fn_801E1B58(void); void fn_801E1B60(void); void fn_801E1B68(void);
+void fn_801E1B78(void); void fn_801E1B80(void); void fn_801E2424(void); void fn_801E2924(void);
+void fn_801E2DF4(void); void fn_801E2DF8(void); void fn_801E2DFC(void); void fn_802124D8(void);
+void fn_80212558(void); void fn_802132B4(void); void fn_80213310(void); void fn_80213390(void);
+void fn_802133F8(void); void fn_802135E0(void); void fn_8021363C(void); void fn_8021376C(void);
+void fn_802137B8(void); void fn_8021395C(void); void fn_802139D8(void); void fn_80213A58(void);
+void fn_80213A98(void); void fn_80213AD8(void); void fn_80213AE0(void); void fn_80213B10(void);
+void fn_802125CC(WO* o);
+/* virtual tables of the support screen's widgets (fn_80213F8C, fn_80214C00 and fn_80215490 build them; the names are
+   guesses). lbl_8038F4C0: the box that shows the chosen unit and its support partner; lbl_8038F4F8: the one-line label
+   (lbl_8038C9C8) that also counts the partners the unit can go up with (fn_8021363C); lbl_8038F588: the panel with
+   the partner and the bonuses (fn_802125CC draws them); lbl_8038F548: the same with the unit's name and sprite on
+   top (fn_802133F8), derived from lbl_8038F588, whose last slot is pure virtual */
+void* lbl_8038F4C0[13] = {
+    0, 0, (void*)fn_80213A98, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802137B8, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213AE0,
+    (void*)fn_8021376C,
+};
+void* lbl_8038F4F8[20] = {
+    0, 0, (void*)fn_80213A58, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_8021363C, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213B10,
+    (void*)fn_801E1B80, (void*)fn_801E1B68, (void*)fn_801E1B78, (void*)fn_801E1B58, (void*)fn_801E159C,
+    (void*)fn_801E1B60, (void*)fn_801E1600, (void*)fn_801E163C,
+};
+void* lbl_8038F548[16] = {
+    0, 0, (void*)fn_802139D8, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802135E0, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_80213310,
+    (void*)fn_80213AD8, (void*)fn_80213390, (void*)fn_802125CC, (void*)fn_802133F8,
+};
+void* lbl_8038F588[16] = {
+    0, 0, (void*)fn_8021395C, (void*)fn_801D588C, (void*)fn_801D5884, (void*)fn_801E2424, (void*)fn_801E2924,
+    (void*)fn_802132B4, (void*)fn_801E2DF4, (void*)fn_801E2DF8, (void*)fn_801E2DFC, (void*)fn_802124D8,
+    (void*)fn_80213AD8, (void*)fn_80212558, (void*)fn_802125CC, 0,
+};
+}
+#endif
 #pragma inline_max_size(4000)
 /* inside a block: the code is generated once the token after the function is read, so the block's `}` keeps
    pool_strings in force when the merged TU puts a `#pragma pop` after the function */

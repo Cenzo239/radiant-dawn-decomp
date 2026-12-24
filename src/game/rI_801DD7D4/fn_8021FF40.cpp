@@ -1,4 +1,5 @@
 #include "game/rI_801DD7D4/fn_wf.h"
+#include "game/rI_801DD7D4/assign_exp_str.h"
 #pragma auto_inline off
 extern "C" {
 void* fn_801E5640(void*, int, int);
@@ -7,7 +8,6 @@ void fn_801E518C(void*, void*, int, f32);
 void fn_801E4D1C(void*, void*, int);
 f32 fn_801E33B4(void*);
 f32 fn_801E3468(void*);
-extern char lbl_80371CCC[];
 struct XY { s16 x, y; };
 struct Wy { void* vt; int rc; s16 id; s16 x, y; u8 pe[0x22]; f32 a30, a34; u8 p38[4]; Wy* parent; const char* a40; u8 p44[0x20]; const char* a64; };
 struct S4 { u8 p[0x48]; Wy* a48; Wy* a4c; Wy* a50; u8 p54[4]; Wy* a58; };
@@ -35,10 +35,9 @@ void fn_8021FF40(S4* s) {
     b->a40 = (const char*)fn_801E7A28(a);
     {
         Wy* t = (Wy*)fn_801E5640(s, 0x80, 0);
-        const char* c = lbl_80371CCC;
-        t->a40 = c;
+        t->a40 = "MESS_EDU_EXP_SELECTUNIT";
         fn_801E5734(s, a);
-        setHelpR(s, c + 0x19);
+        setHelpR(s, "MESS_EDU_EXP_HELP00");
     }
 }
 void fn_80220A1C(S4* s) {
@@ -49,10 +48,9 @@ void fn_80220A1C(S4* s) {
     if (1.0f != v0) fn_801E4D1C(s, a, 1);
     {
         Wy* t = (Wy*)fn_801E5640(s, 0x80, 0);
-        const char* c = lbl_80371CCC;
-        t->a40 = c + 0x75;
+        t->a40 = "MESS_EDU_EXP_ASSIGN";
         fn_801E5734(s, a);
-        setHelpR(s, c + 0x89);
+        setHelpR(s, "MESS_EDU_EXP_HELP01");
     }
 }
 }
