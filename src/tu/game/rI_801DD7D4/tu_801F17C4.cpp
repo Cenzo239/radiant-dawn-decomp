@@ -12179,7 +12179,7 @@ asm void fn_801FE108(void) {
     opword 0xA8BC0018 /* 801FE1B0  lha r5, 0x18(r28) */
     opword 0x7D060050 /* 801FE1B4  subf r8, r6, r0 */
     opword 0x3800FFFF /* 801FE1B8  li r0, -0x1 */
-    opword 0x3CC08039 /* 801FE1BC  lis r6, lbl_8038CD64@ha */
+    opword 0x3CC08039 /* 801FE1BC  lis r6, __vt__6SbBase@ha */
     opword 0x93E30004 /* 801FE1C0  stw r31, 0x4(r3) */
     opword 0x7D080734 /* 801FE1C4  extsh r8, r8 */
     opword 0x3B68FFF4 /* 801FE1C8  subi r27, r8, 0xc */
@@ -12194,7 +12194,7 @@ asm void fn_801FE108(void) {
     opword 0xC022AFA8 /* 801FE1EC  lfs f1, lbl_804CFA08@sda21(r0) */
     opword 0xB363000A /* 801FE1F0  sth r27, 0xa(r3) */
     opword 0x38E00010 /* 801FE1F4  li r7, 0x10 */
-    opword 0x38C6CD64 /* 801FE1F8  addi r6, r6, lbl_8038CD64@l */
+    opword 0x38C6CD64 /* 801FE1F8  addi r6, r6, __vt__6SbBase@l */
     opword 0x38A00001 /* 801FE1FC  li r5, 0x1 */
     opword 0xB3E3000C /* 801FE200  sth r31, 0xc(r3) */
     opword 0x3BA30054 /* 801FE204  addi r29, r3, 0x54 */
@@ -12319,9 +12319,9 @@ asm void fn_801FE108(void) {
     opword 0x8801000B /* 801FE3DC  lbz r0, 0xb(r1) */
     opword 0x981A0023 /* 801FE3E0  stb r0, 0x23(r26) */
     /* .L_801FE3E4: */
-    opword 0x3C808039 /* 801FE3E4  lis r4, lbl_8038CA88@ha */
+    opword 0x3C808039 /* 801FE3E4  lis r4, __vt__5SbBar@ha */
     opword 0x38000018 /* 801FE3E8  li r0, 0x18 */
-    opword 0x3884CA88 /* 801FE3EC  addi r4, r4, lbl_8038CA88@l */
+    opword 0x3884CA88 /* 801FE3EC  addi r4, r4, __vt__5SbBar@l */
     opword 0x387E007C /* 801FE3F0  addi r3, r30, 0x7c */
     opword 0x909E0000 /* 801FE3F4  stw r4, 0x0(r30) */
     opword 0xB01E0014 /* 801FE3F8  sth r0, 0x14(r30) */

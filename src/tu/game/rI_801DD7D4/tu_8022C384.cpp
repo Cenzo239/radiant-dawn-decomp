@@ -80,7 +80,7 @@ asm void fn_8022C384(void) {
     opword 0xA8BC0018 /* 8022C448  lha r5, 0x18(r28) */
     opword 0x7D060050 /* 8022C44C  subf r8, r6, r0 */
     opword 0x3800FFFF /* 8022C450  li r0, -0x1 */
-    opword 0x3CC08039 /* 8022C454  lis r6, lbl_8038CD64@ha */
+    opword 0x3CC08039 /* 8022C454  lis r6, __vt__6SbBase@ha */
     opword 0x93E30004 /* 8022C458  stw r31, 0x4(r3) */
     opword 0x7D080734 /* 8022C45C  extsh r8, r8 */
     opword 0x3B68FFF0 /* 8022C460  subi r27, r8, 0x10 */
@@ -95,7 +95,7 @@ asm void fn_8022C384(void) {
     opword 0xC022B4B8 /* 8022C484  lfs f1, lbl_804CFF18@sda21(r0) */
     opword 0xB363000A /* 8022C488  sth r27, 0xa(r3) */
     opword 0x38E00010 /* 8022C48C  li r7, 0x10 */
-    opword 0x38C6CD64 /* 8022C490  addi r6, r6, lbl_8038CD64@l */
+    opword 0x38C6CD64 /* 8022C490  addi r6, r6, __vt__6SbBase@l */
     opword 0x38A00001 /* 8022C494  li r5, 0x1 */
     opword 0xB3E3000C /* 8022C498  sth r31, 0xc(r3) */
     opword 0x3BA30054 /* 8022C49C  addi r29, r3, 0x54 */
@@ -220,9 +220,9 @@ asm void fn_8022C384(void) {
     opword 0x8801000B /* 8022C674  lbz r0, 0xb(r1) */
     opword 0x981A0023 /* 8022C678  stb r0, 0x23(r26) */
     /* .L_8022C67C: */
-    opword 0x3C808039 /* 8022C67C  lis r4, lbl_8038CA88@ha */
+    opword 0x3C808039 /* 8022C67C  lis r4, __vt__5SbBar@ha */
     opword 0x38000018 /* 8022C680  li r0, 0x18 */
-    opword 0x3884CA88 /* 8022C684  addi r4, r4, lbl_8038CA88@l */
+    opword 0x3884CA88 /* 8022C684  addi r4, r4, __vt__5SbBar@l */
     opword 0x387E007C /* 8022C688  addi r3, r30, 0x7c */
     opword 0x909E0000 /* 8022C68C  stw r4, 0x0(r30) */
     opword 0xB01E0014 /* 8022C690  sth r0, 0x14(r30) */

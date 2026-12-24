@@ -7609,9 +7609,9 @@ asm void fn_8009999C(void) {
     opword 0x3FE00002 /* 800999B0  lis r31, 0x2 */
     opword 0x387F8000 /* 800999B4  addi r3, r31, -0x8000 */
     opword 0x4BFDFFA1 /* 800999B8  bl fn_80079958 */
-    opword 0x3C808038 /* 800999BC  lis r4, lbl_80380928@ha */
+    opword 0x3C808038 /* 800999BC  lis r4, __vt__Q25tu_f63MB2@ha */
     opword 0x381F8000 /* 800999C0  addi r0, r31, -0x8000 */
-    opword 0x38840928 /* 800999C4  addi r4, r4, lbl_80380928@l */
+    opword 0x38840928 /* 800999C4  addi r4, r4, __vt__Q25tu_f63MB2@l */
     opword 0x38A00000 /* 800999C8  li r5, 0x0 */
     opword 0x906D95D8 /* 800999CC  stw r3, lbl_804CB618@sda21(r0) */
     opword 0x90810018 /* 800999D0  stw r4, 0x18(r1) */
@@ -7647,8 +7647,8 @@ asm void fn_8009999C(void) {
     opword 0x3863C898 /* 80099A44  addi r3, r3, lbl_803EC898@l */
     opword 0x4807B2B9 /* 80099A48  bl fn_80114D00 */
     opword 0x88010014 /* 80099A4C  lbz r0, 0x14(r1) */
-    opword 0x3C608038 /* 80099A50  lis r3, lbl_80380940@ha */
-    opword 0x38630940 /* 80099A54  addi r3, r3, lbl_80380940@l */
+    opword 0x3C608038 /* 80099A50  lis r3, __vt__Q25tu_f62MB@ha */
+    opword 0x38630940 /* 80099A54  addi r3, r3, __vt__Q25tu_f62MB@l */
     opword 0x2C000000 /* 80099A58  cmpwi r0, 0x0 */
     opword 0x90610018 /* 80099A5C  stw r3, 0x18(r1) */
     opword 0x41820018 /* 80099A60  beq .L_80099A78 */

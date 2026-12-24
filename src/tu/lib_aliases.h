@@ -3196,9 +3196,16 @@
 #define lbl_803780C0 ConfDirName
 #define lbl_80378118 __THPJpegNaturalOrder
 #define lbl_80378168 __THPAANScaleFactor
+#define lbl_80380928 __vt__Q25tu_f63MB2
+#define lbl_80380940 __vt__Q25tu_f62MB
+#define lbl_80388858 __vt__Q25tu_f62SS
 #define lbl_8038C1C0 __vt__9HbHelpBar
+#define lbl_8038CA88 __vt__5SbBar
 #define lbl_8038CB1C __vt__8HbWidget
+#define lbl_8038CD64 __vt__6SbBase
 #define lbl_8038E070 __vt__Q25tu_f011HbInfoPanel
+#define lbl_80390F30 __vt__Q25tu_f38ConvItem
+#define lbl_80390F54 __vt__Q26tu_f137Strip40
 #define lbl_80393728 _current_locale
 #define lbl_80393BC8 __vt__Q44nw4r3snd6detail11BasicPlayer
 #define lbl_80393BF0 __vt__Q44nw4r3snd6detail10BasicSound

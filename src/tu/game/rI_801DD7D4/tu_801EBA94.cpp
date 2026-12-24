@@ -536,7 +536,7 @@ asm void fn_801EBF00(void) {
     opword 0xA8BC0018 /* 801EBFA8  lha r5, 0x18(r28) */
     opword 0x7D060050 /* 801EBFAC  subf r8, r6, r0 */
     opword 0x3800FFFF /* 801EBFB0  li r0, -0x1 */
-    opword 0x3CC08039 /* 801EBFB4  lis r6, lbl_8038CD64@ha */
+    opword 0x3CC08039 /* 801EBFB4  lis r6, __vt__6SbBase@ha */
     opword 0x93E30004 /* 801EBFB8  stw r31, 0x4(r3) */
     opword 0x7D080734 /* 801EBFBC  extsh r8, r8 */
     opword 0x3B68FFF4 /* 801EBFC0  subi r27, r8, 0xc */
@@ -551,7 +551,7 @@ asm void fn_801EBF00(void) {
     opword 0xC022AF78 /* 801EBFE4  lfs f1, lbl_804CF9D8@sda21(r0) */
     opword 0xB363000A /* 801EBFE8  sth r27, 0xa(r3) */
     opword 0x38E00010 /* 801EBFEC  li r7, 0x10 */
-    opword 0x38C6CD64 /* 801EBFF0  addi r6, r6, lbl_8038CD64@l */
+    opword 0x38C6CD64 /* 801EBFF0  addi r6, r6, __vt__6SbBase@l */
     opword 0x38A00001 /* 801EBFF4  li r5, 0x1 */
     opword 0xB3E3000C /* 801EBFF8  sth r31, 0xc(r3) */
     opword 0x3BA30054 /* 801EBFFC  addi r29, r3, 0x54 */
@@ -676,9 +676,9 @@ asm void fn_801EBF00(void) {
     opword 0x8801000B /* 801EC1D4  lbz r0, 0xb(r1) */
     opword 0x981A0023 /* 801EC1D8  stb r0, 0x23(r26) */
     /* .L_801EC1DC: */
-    opword 0x3C808039 /* 801EC1DC  lis r4, lbl_8038CA88@ha */
+    opword 0x3C808039 /* 801EC1DC  lis r4, __vt__5SbBar@ha */
     opword 0x38000018 /* 801EC1E0  li r0, 0x18 */
-    opword 0x3884CA88 /* 801EC1E4  addi r4, r4, lbl_8038CA88@l */
+    opword 0x3884CA88 /* 801EC1E4  addi r4, r4, __vt__5SbBar@l */
     opword 0x387E007C /* 801EC1E8  addi r3, r30, 0x7c */
     opword 0x909E0000 /* 801EC1EC  stw r4, 0x0(r30) */
     opword 0xB01E0014 /* 801EC1F0  sth r0, 0x14(r30) */
@@ -975,7 +975,7 @@ asm void fn_801EC414(void) {
     opword 0xA8BC0018 /* 801EC4BC  lha r5, 0x18(r28) */
     opword 0x7D060050 /* 801EC4C0  subf r8, r6, r0 */
     opword 0x3800FFFF /* 801EC4C4  li r0, -0x1 */
-    opword 0x3CC08039 /* 801EC4C8  lis r6, lbl_8038CD64@ha */
+    opword 0x3CC08039 /* 801EC4C8  lis r6, __vt__6SbBase@ha */
     opword 0x93E30004 /* 801EC4CC  stw r31, 0x4(r3) */
     opword 0x7D080734 /* 801EC4D0  extsh r8, r8 */
     opword 0x3B68FFF4 /* 801EC4D4  subi r27, r8, 0xc */
@@ -990,7 +990,7 @@ asm void fn_801EC414(void) {
     opword 0xC022AF78 /* 801EC4F8  lfs f1, lbl_804CF9D8@sda21(r0) */
     opword 0xB363000A /* 801EC4FC  sth r27, 0xa(r3) */
     opword 0x38E00010 /* 801EC500  li r7, 0x10 */
-    opword 0x38C6CD64 /* 801EC504  addi r6, r6, lbl_8038CD64@l */
+    opword 0x38C6CD64 /* 801EC504  addi r6, r6, __vt__6SbBase@l */
     opword 0x38A00001 /* 801EC508  li r5, 0x1 */
     opword 0xB3E3000C /* 801EC50C  sth r31, 0xc(r3) */
     opword 0x3BA30054 /* 801EC510  addi r29, r3, 0x54 */
@@ -1115,9 +1115,9 @@ asm void fn_801EC414(void) {
     opword 0x8801000B /* 801EC6E8  lbz r0, 0xb(r1) */
     opword 0x981A0023 /* 801EC6EC  stb r0, 0x23(r26) */
     /* .L_801EC6F0: */
-    opword 0x3C808039 /* 801EC6F0  lis r4, lbl_8038CA88@ha */
+    opword 0x3C808039 /* 801EC6F0  lis r4, __vt__5SbBar@ha */
     opword 0x38000018 /* 801EC6F4  li r0, 0x18 */
-    opword 0x3884CA88 /* 801EC6F8  addi r4, r4, lbl_8038CA88@l */
+    opword 0x3884CA88 /* 801EC6F8  addi r4, r4, __vt__5SbBar@l */
     opword 0x387E007C /* 801EC6FC  addi r3, r30, 0x7c */
     opword 0x909E0000 /* 801EC700  stw r4, 0x0(r30) */
     opword 0xB01E0014 /* 801EC704  sth r0, 0x14(r30) */
@@ -1319,7 +1319,7 @@ asm void fn_801EC928(void) {
     opword 0xA8BC0018 /* 801EC9D0  lha r5, 0x18(r28) */
     opword 0x7D060050 /* 801EC9D4  subf r8, r6, r0 */
     opword 0x3800FFFF /* 801EC9D8  li r0, -0x1 */
-    opword 0x3CC08039 /* 801EC9DC  lis r6, lbl_8038CD64@ha */
+    opword 0x3CC08039 /* 801EC9DC  lis r6, __vt__6SbBase@ha */
     opword 0x93E30004 /* 801EC9E0  stw r31, 0x4(r3) */
     opword 0x7D080734 /* 801EC9E4  extsh r8, r8 */
     opword 0x3B68FFF4 /* 801EC9E8  subi r27, r8, 0xc */
@@ -1334,7 +1334,7 @@ asm void fn_801EC928(void) {
     opword 0xC022AF78 /* 801ECA0C  lfs f1, lbl_804CF9D8@sda21(r0) */
     opword 0xB363000A /* 801ECA10  sth r27, 0xa(r3) */
     opword 0x38E00010 /* 801ECA14  li r7, 0x10 */
-    opword 0x38C6CD64 /* 801ECA18  addi r6, r6, lbl_8038CD64@l */
+    opword 0x38C6CD64 /* 801ECA18  addi r6, r6, __vt__6SbBase@l */
     opword 0x38A00001 /* 801ECA1C  li r5, 0x1 */
     opword 0xB3E3000C /* 801ECA20  sth r31, 0xc(r3) */
     opword 0x3BA30054 /* 801ECA24  addi r29, r3, 0x54 */
@@ -1459,9 +1459,9 @@ asm void fn_801EC928(void) {
     opword 0x8801000B /* 801ECBFC  lbz r0, 0xb(r1) */
     opword 0x981A0023 /* 801ECC00  stb r0, 0x23(r26) */
     /* .L_801ECC04: */
-    opword 0x3C808039 /* 801ECC04  lis r4, lbl_8038CA88@ha */
+    opword 0x3C808039 /* 801ECC04  lis r4, __vt__5SbBar@ha */
     opword 0x38000018 /* 801ECC08  li r0, 0x18 */
-    opword 0x3884CA88 /* 801ECC0C  addi r4, r4, lbl_8038CA88@l */
+    opword 0x3884CA88 /* 801ECC0C  addi r4, r4, __vt__5SbBar@l */
     opword 0x387E007C /* 801ECC10  addi r3, r30, 0x7c */
     opword 0x909E0000 /* 801ECC14  stw r4, 0x0(r30) */
     opword 0xB01E0014 /* 801ECC18  sth r0, 0x14(r30) */
