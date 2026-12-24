@@ -1,10 +1,23 @@
+// FE10: main.dol shows that this file was compiled without -ipa file and -inline auto (the flags
+// lib/manifest.json has for it): only the inline helpers are inlined, and .data keeps the caller
+// names (__FUNCTION__) that those helpers ignore. The ipa pragma must precede all declarations.
+#pragma ipa function
+#pragma defer_codegen off
+#pragma auto_inline off
+
+// Skip OSFastCast.h: its helpers are static but not inline, and without IPA the compiler emits
+// them although nothing here uses them.
+#define RVL_SDK_OS_FAST_CAST_H
+
+#include <revolution/IPC.h>
 #include <revolution/OS.h>
+#include <revolution/SC.h>
 
 // @bug Wrong prototypes. Somebody forgot to include the header!!!
-// (FE10: defined below as weak functions, never inlined)
-int NWC24iPrepareShutdown() DECOMP_DONT_INLINE;
-int NWC24SuspendScheduler() DECOMP_DONT_INLINE;
-int NWC24iSynchronizeRtcCounter() DECOMP_DONT_INLINE;
+// (FE10: defined below as weak functions)
+int NWC24iPrepareShutdown();
+int NWC24SuspendScheduler();
+int NWC24iSynchronizeRtcCounter();
 
 void __OSInitNet(void) {
     s32 error;
@@ -42,9 +55,6 @@ void __OSInitNet(void) {
  * FE10 (SDK Nov 2006): OSNet.c carries its own small copies of the NWC24 functions it needs
  * (reconstructed from the code; later versions: Petari NWC24System.c/NWC24Schedule.c/NWC24Time.c/NWC24Ipc.c).
  */
-#include <revolution/IPC.h>
-#include <revolution/SC.h>
-
 #define NWC24_ERR_FATAL (-1)
 #define NWC24_ERR_INVALID_VALUE (-3)
 #define NWC24_ERR_INPROGRESS (-29)
@@ -57,8 +67,7 @@ static BOOL NWC24iIsRequestPending = FALSE;
 static OSShutdownFunctionInfo ShutdownFuncInfo;
 
 static BOOL NWC24Shutdown_(BOOL final, u32 event);
-static s32 NWC24iSetRtcCounter_(u32 rtc) DECOMP_DONT_INLINE;
-static s32 NWC24iRequestShutdown(u32 event, s32* result) DECOMP_DONT_INLINE;
+static s32 NWC24iSetRtcCounter_(u32 rtc);
 static s32 CallbackAsyncIpc(s32 result, void* arg);
 
 static inline s32 CheckCallingStatus(const char* user) {
@@ -131,7 +140,6 @@ static inline s32 NWC24iIoctlResourceManagerAsync_(const char* user, s32 fd,
     return 0;
 }
 
-__declspec(weak) int NWC24iPrepareShutdown(void) DECOMP_DONT_INLINE;
 __declspec(weak) int NWC24iPrepareShutdown(void) {
     s32 result = 0;
 
@@ -140,8 +148,8 @@ __declspec(weak) int NWC24iPrepareShutdown(void) {
     OSRegisterShutdownFunction(&ShutdownFuncInfo);
 
     if (nwc24ShtFd < 0) {
-        result = NWC24iOpenResourceManager_(
-            "NWC24iPrepareShutdown", "/dev/net/kd/request", &nwc24ShtFd, 1);
+        result = NWC24iOpenResourceManager_(__FUNCTION__, "/dev/net/kd/request",
+                                            &nwc24ShtFd, 1);
     }
 
     nwc24ShtRetryRest = 5;
@@ -170,7 +178,6 @@ static inline s32 GetRTC(u32* rtc) {
     return 0;
 }
 
-__declspec(weak) int NWC24iSynchronizeRtcCounter(void) DECOMP_DONT_INLINE;
 __declspec(weak) int NWC24iSynchronizeRtcCounter(void) {
     static s64 lastSync = 0;
     u32 rtc;
@@ -189,30 +196,58 @@ __declspec(weak) int NWC24iSynchronizeRtcCounter(void) {
     return 0;
 }
 
-__declspec(weak) int NWC24SuspendScheduler(void) DECOMP_DONT_INLINE;
 __declspec(weak) int NWC24SuspendScheduler(void) {
     static u8 susResult[32] ALIGN(32);
     s32 result;
     s32 fd;
     s32 closeResult;
 
-    result = CheckCallingStatus("NWC24SuspendScheduler");
+    result = CheckCallingStatus(__FUNCTION__);
     if (result < 0) {
         return result;
     }
 
-    NWC24_OPEN_LOCAL("NWC24SuspendScheduler", "/dev/net/kd/request", fd, 0,
-                     result);
+    NWC24_OPEN_LOCAL(__FUNCTION__, "/dev/net/kd/request", fd, 0, result);
     if (result >= 0) {
-        result = NWC24iIoctlResourceManager_("NWC24SuspendScheduler", fd, 1,
-                                             NULL, 0, susResult,
-                                             sizeof(susResult));
+        result = NWC24iIoctlResourceManager_(__FUNCTION__, fd, 1, NULL, 0,
+                                             susResult, sizeof(susResult));
         if (result >= 0) {
             result = *(s32*)susResult;
         }
 
-        closeResult =
-            NWC24iCloseResourceManager_("NWC24ResumeScheduler", fd);
+        closeResult = NWC24iCloseResourceManager_(__FUNCTION__, fd);
+        if (closeResult < 0) {
+            result = closeResult;
+        }
+    }
+
+    return result;
+}
+
+// Not in main.dol, which only has its name (__FUNCTION__) in .data, between the names of its
+// neighbours: nothing calls it, so the original link stripped it. The body is a guess after
+// NWC24SuspendScheduler (3: resume). As an unused inline function it is not emitted, but its
+// name is; a static buffer would be emitted too, so this one is automatic.
+static inline int NWC24ResumeScheduler(void) {
+    u8 resResult[32] ALIGN(32);
+    s32 result;
+    s32 fd;
+    s32 closeResult;
+
+    result = CheckCallingStatus(__FUNCTION__);
+    if (result < 0) {
+        return result;
+    }
+
+    NWC24_OPEN_LOCAL(__FUNCTION__, "/dev/net/kd/request", fd, 0, result);
+    if (result >= 0) {
+        result = NWC24iIoctlResourceManager_(__FUNCTION__, fd, 3, NULL, 0,
+                                             resResult, sizeof(resResult));
+        if (result >= 0) {
+            result = *(s32*)resResult;
+        }
+
+        closeResult = NWC24iCloseResourceManager_(__FUNCTION__, fd);
         if (closeResult < 0) {
             result = closeResult;
         }
@@ -227,8 +262,8 @@ static s32 NWC24iRequestShutdown(u32 event, s32* result) {
 
     *(u32*)shtBuffer = event;
     return NWC24iIoctlResourceManagerAsync_(
-        "NWC24iRequestShutdown", nwc24ShtFd, 40, shtBuffer, sizeof(shtBuffer),
-        shtResult, sizeof(shtResult), result);
+        __FUNCTION__, nwc24ShtFd, 40, shtBuffer, sizeof(shtBuffer), shtResult,
+        sizeof(shtResult), result);
 }
 
 static BOOL NWC24Shutdown_(BOOL final, u32 event) {
@@ -269,24 +304,22 @@ static s32 NWC24iSetRtcCounter_(u32 rtc) {
     s32 fd;
     s32 closeResult;
 
-    result = CheckCallingStatus("NWC24iSetRtcCounter_");
+    result = CheckCallingStatus(__FUNCTION__);
     if (result < 0) {
         return result;
     }
 
-    NWC24_OPEN_LOCAL("NWC24iSetRtcCounter_", "/dev/net/kd/time", fd, 0,
-                     result);
+    NWC24_OPEN_LOCAL(__FUNCTION__, "/dev/net/kd/time", fd, 0, result);
     if (result >= 0) {
         *(u32*)timeBuffer = rtc;
-        result = NWC24iIoctlResourceManager_("NWC24iSetRtcCounter_", fd, 23,
-                                             timeBuffer, sizeof(timeBuffer),
-                                             timeResult, sizeof(timeResult));
+        result = NWC24iIoctlResourceManager_(
+            __FUNCTION__, fd, 23, timeBuffer, sizeof(timeBuffer), timeResult,
+            sizeof(timeResult));
         if (result >= 0) {
             result = *(s32*)timeResult;
         }
 
-        closeResult =
-            NWC24iCloseResourceManager_("NWC24iSetRtcCounter_", fd);
+        closeResult = NWC24iCloseResourceManager_(__FUNCTION__, fd);
         if (result >= 0) {
             result = closeResult;
         }

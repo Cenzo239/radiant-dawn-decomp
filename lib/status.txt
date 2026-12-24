@@ -134,7 +134,7 @@ DIFF    23/30  ogws/src/nw4r/ut/ut_ResFontBase.cpp
 DIFF     0/12  ogws/src/nw4r/ut/ut_TagProcessorBase.cpp
 DIFF     0/36  ogws/src/nw4r/ut/ut_TextWriterBase.cpp
 MATCH    1/1   ogws/src/nw4r/ut/ut_binaryFileFormat.cpp
-MATCH    5/8   ogws/src/nw4r/ut/ut_list.cpp
+MATCH    4/4   ogws/src/nw4r/ut/ut_list.cpp
 MATCH   11/12  ogws/src/revolution/AI/ai.c
 MATCH   13/15  ogws/src/revolution/ARC/arc.c
 MATCH    2/3   ogws/src/revolution/AX/AX.c
@@ -338,7 +338,7 @@ MATCH    5/18  petari/src/RVL_SDK/os/OSCache.c
 MATCH    5/5   petari/src/RVL_SDK/os/OSError.c
 MATCH    6/15  petari/src/RVL_SDK/os/OSExec.c
 MATCH    1/8   petari/src/RVL_SDK/os/OSLaunch.c
-MATCH    1/1   petari/src/RVL_SDK/os/OSReboot.c
+MATCH    2/2   petari/src/RVL_SDK/os/OSReboot.c
 MATCH    6/9   petari/src/RVL_SDK/os/OSRtc.c
 MATCH   25/29  petari/src/RVL_SDK/os/OSThread.c
 MATCH    3/3   petari/src/RVL_SDK/os/__ppc_eabi_init.c
@@ -377,7 +377,7 @@ MATCH    5/18  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_arcResourceAccessor.cpp
 MATCH    6/6   wii-ipl/libs/NW4R/src/lyt_hbm/lyt_bounding.cpp
 MATCH   17/20  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_common.cpp
 MATCH    2/3   wii-ipl/libs/NW4R/src/lyt_hbm/lyt_drawinfo.cpp
-MATCH    6/11  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp
+MATCH    5/11  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_group.cpp
 MATCH   16/20  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_layout.cpp
 MATCH   24/54  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_material.cpp
 MATCH   30/45  wii-ipl/libs/NW4R/src/lyt_hbm/lyt_pane.cpp
@@ -489,14 +489,15 @@ MATCH    2/2   wiiplay/src/MSL/ansi_files.c
 MATCH    6/10  wiiplay/src/MSL/ansi_fp.c
 MATCH    2/2   wiiplay/src/MSL/arith.c
 MATCH    1/1   wiiplay/src/MSL/direct_io.c
-MATCH    3/4   wiiplay/src/MSL/extras.c
+MATCH    2/2   wiiplay/src/MSL/extras.c
 MATCH    2/2   wiiplay/src/MSL/file_io.c
+MATCH    1/1   wiiplay/src/MSL/itoa.c
 MATCH    1/1   wiiplay/src/MSL/math_sun.c
-MATCH    3/5   wiiplay/src/MSL/mbstring.c
+MATCH    3/3   wiiplay/src/MSL/mbstring.c
 MATCH    5/6   wiiplay/src/MSL/printf.c
-MATCH    1/4   wiiplay/src/MSL/scanf.c
+MATCH    1/1   wiiplay/src/MSL/scanf.c
 MATCH    1/1   wiiplay/src/MSL/signal.c
-MATCH    8/9   wiiplay/src/MSL/string.c
+MATCH   10/10  wiiplay/src/MSL/string.c
 MATCH    2/4   wiiplay/src/MSL/strtoul.c
 MATCH    1/1   wiiplay/src/MSL/w_sqrt.c
 MATCH    1/1   wiiplay/src/MSL_C/misc_io.c

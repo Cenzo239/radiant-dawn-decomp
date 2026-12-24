@@ -1946,6 +1946,9 @@ BOOL DVDCancelAllAsync(DVDCommandCallback callback) {
 // FE10 links the synchronous DVDCancelAll (from the Dolphin SDK dvd.c)
 static void cbForCancelAllSync(s32 result, DVDCommandBlock* block);
 
+// FE10: only game code calls DVDCancelAll (and DVDCheckDiskAsync below). A game function that
+// is still linked from asm words carries no relocation, so the linker would strip these two.
+#pragma force_active on
 s32 DVDCancelAll(void) {
     BOOL enabled;
     BOOL retVal;
@@ -1970,6 +1973,7 @@ s32 DVDCancelAll(void) {
     OSRestoreInterrupts(enabled);
     return 0;
 }
+#pragma force_active reset
 
 static void cbForCancelAllSync(s32 result, DVDCommandBlock* block) {
 #pragma unused(result)
@@ -2015,6 +2019,7 @@ u32 __DVDGetCoverStatus(void) {
 }
 
 // FE10 links DVDCheckDiskAsync (0x802FB1C4), body from petari dvd.c
+#pragma force_active on
 BOOL DVDCheckDiskAsync(DVDCommandBlock* block, DVDCommandCallback callback) {
     BOOL enabled;
     s32 retVal, state;
@@ -2106,6 +2111,7 @@ BOOL DVDCheckDiskAsync(DVDCommandBlock* block, DVDCommandCallback callback) {
 
     return retVal;
 }
+#pragma force_active reset
 
 void __DVDPrepareResetAsync(DVDCommandCallback callback) {
     BOOL enabled = OSDisableInterrupts();
