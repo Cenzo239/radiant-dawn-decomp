@@ -26,6 +26,7 @@ u8* fn_800C6210(void* p, int a);
 }
 inline void* operator new(unsigned long, void* p) { return p; }
 
+#pragma readonly_strings on
 #pragma pool_strings on
 struct W2a { u32 w[2]; };
 struct E {

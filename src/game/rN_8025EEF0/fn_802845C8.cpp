@@ -7,7 +7,6 @@ struct C4 { u8 r, g, b, a; };
 
 extern "C" {
 
-extern char lbl_80373C40[];
 extern char lbl_80392D1C[];
 extern char lbl_80392D28[];
 extern char lbl_80392D34[];
@@ -46,6 +45,18 @@ int fn_800CA3DC(const char* s, int a, f32 v);
 void* fn_8010B094(int a);
 const char* fn_80092904(void* p);
 const char* fn_8009285C(void* p);
+
+#pragma readonly_strings on
+#pragma pool_strings on
+/* Scaffolding, not game code: the original file's earlier functions put these strings first in
+   the pool (lbl_80373C40). */
+#pragma push
+#pragma force_active off
+void StringPool_802845C8(const char** p) {
+    p[0] = "vector length error";
+    p[1] = "\x91\xD2\x8B\x40";
+}
+#pragma pop
 
 struct Pair { void* first; void* second; };
 void fn_80286FC0(Pair* p, f32 a, f32 b);
@@ -90,8 +101,6 @@ struct Rec {
     u8 m78;
 };
 
-static C4 kc = {0x3C, 0x3C, 0x3C, 0x7F};
-
 static inline void img(void* tex, int i, u8 b, u8 a, f32 x, f32 y, f32 w, f32 h) {
     fn_8007E154();
     fn_8007E374(tex, i, 0x11);
@@ -104,7 +113,7 @@ static inline void img(void* tex, int i, u8 b, u8 a, f32 x, f32 y, f32 w, f32 h)
     fn_80080308();
 }
 static inline void pdraw(Pair p, f32 a, f32 b) { fn_80286FC0(&p, a, b); }
-static inline C4 mk5() { C4 r = kc; return r; }
+static inline C4 mk5() { C4 r = {0x3C, 0x3C, 0x3C, 0x7F}; return r; }
 static inline void hdr(f32 x, f32 y) {
     fn_8007E154();
     fn_8007E174(0, 0x13);
@@ -189,27 +198,27 @@ void fn_802845C8(Rec* o) {
             fn_8007E154();
             fn_8007E4E4(0.0f, y, 300.0f, 1.0f);
             fn_8007E164();
-            fn_80290DDC(buf, lbl_80373C40 + 0x19, fn_80118C44(*(void**)((u8*)e->first + 0xEC)));
+            fn_80290DDC(buf, "%s", fn_80118C44(*(void**)((u8*)e->first + 0xEC)));
             txt(115.0f, 7.0f, 1, 2, buf);
             if (lang == 0) {
-                fn_80290DDC(buf, lbl_80373C40 + 0x1C, *(u16*)((u8*)e->first + 900));
+                fn_80290DDC(buf, "%d", *(u16*)((u8*)e->first + 900));
                 w = fn_800CA3DC(buf, -1, 1.0f);
                 txt((s16)(0x208 - w), 7.0f, 1, 2, buf);
-                fn_80290DDC(buf, lbl_80373C40 + 0x19, fn_800D0864(lbl_80373C40 + 0x1F));
+                fn_80290DDC(buf, "%s", fn_800D0864("MRR_WIN"));
                 txt(528.0f, 7.0f, 1, 2, buf);
             } else {
-                fn_80290DDC(buf, lbl_80373C40 + 0x27, fn_800D0864(lbl_80373C40 + 0x1F), *(u16*)((u8*)e->first + 900));
+                fn_80290DDC(buf, "%s %d", fn_800D0864("MRR_WIN"), *(u16*)((u8*)e->first + 900));
                 w2 = fn_800CA3DC(buf, -1, 1.0f);
                 txt((s16)(0x21C - w2), 7.0f, 1, 2, buf);
             }
             {
                 u = (u8*)e->first;
                 if ((*(u8**)(u + 0xF4))[8] != 6) {
-                        fn_80290DDC(buf, lbl_80373C40 + 0x19, fn_80118F00(*(void**)(u + 0xF0)));
+                        fn_80290DDC(buf, "%s", fn_80118F00(*(void**)(u + 0xF0)));
                     txt(260.0f, 22.0f, 8, 0x2A, buf);
-                    fn_80290DDC(buf, lbl_80373C40 + 0x2D);
+                    fn_80290DDC(buf, "LV");
                     txt(400.0f, 22.0f, 8, 0x2A, buf);
-                    fn_80290DDC(buf, lbl_80373C40 + 0x1C, *(s8*)((u8*)e->first + 0xFE));
+                    fn_80290DDC(buf, "%d", *(s8*)((u8*)e->first + 0xFE));
                     w3 = fn_800CA3DC(buf, -1, 1.0f);
                     txt((s16)(0x1BC - ((u32)w3 >> 1)), 22.0f, 8, 0x2A, buf);
                 } else if (lang == 0) {

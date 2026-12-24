@@ -11,6 +11,7 @@ struct Bars {
 extern Bars* lbl_804CC0A8;
 
 #pragma pool_strings on
+#pragma readonly_strings on
 /* The original strings of this file's pool (lbl_803738BC), in order. */
 void StringPool(const char** p) {
     p[0] = "window/deadcount.cms";

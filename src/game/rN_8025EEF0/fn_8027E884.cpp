@@ -5,7 +5,6 @@ struct C4 { u8 r, g, b, a; };
 
 extern "C" {
 
-extern char lbl_8037387C[];
 void fn_80080330(f32 x, f32 y);
 void fn_80080508(C4* c);
 void fn_80080B00(f32 s, int a, C4* c);
@@ -16,6 +15,37 @@ const char* fn_80092904(void* p);
 const char* fn_80092958(void* p);
 C4* fn_800CD204(int i);
 int fn_800CA3DC(const char* s, int a, f32 v);
+
+/* War record archives by language ([1] = widescreen), and lbl_803929E8, the class of the war record
+   process (fn_8027F84C creates it). */
+void fn_8027EFAC(void* p);
+void fn_8027F2A8(void);
+void fn_8027F2FC(void* p);
+void fn_8027F368(void* p);
+void fn_8027F728(u8* p);
+void fn_8027F7DC(void* p);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma readonly_strings on
+const char* lbl_803929B0[7][2] = {
+    {"window/ranking.cms", "window/ranking_w_en.cms"},
+    {"window/ranking_en.cms", "window/ranking_w_en.cms"},
+    {"window/ranking_de.cms", "window/ranking_w_de.cms"},
+    {"window/ranking_fr.cms", "window/ranking_w_fr.cms"},
+    {"window/ranking_es.cms", "window/ranking_w_es.cms"},
+    {"window/ranking_it.cms", "window/ranking_w_it.cms"},
+    {"window/ranking_en.cms", "window/ranking_w_en.cms"},
+};
+void* lbl_803929E8[24] = {
+    (void*)0x2003, (void*)"E_WarRecord", (void*)0x100A,
+    (void*)0x200F, (void*)fn_8027F2A8, (void*)0x201A, (void*)fn_8027F2FC,
+    (void*)0x2004, (void*)fn_8027F7DC, (void*)0x200F, (void*)fn_8027F368, (void*)0x2005, (void*)fn_8027EFAC,
+    (void*)0x22102, (void*)0xC8, (void*)0x1104,
+    (void*)0x11001, (void*)0x201A, (void*)fn_8027F728, (void*)0x1001,
+    (void*)0x32102, (void*)0xC8, (void*)0x1104, 0,
+};
+#pragma pop
+#endif
 
 static const C4 k0 = {0, 0, 0, 0xFF};
 static const C4 k1 = {0, 0, 0, 0xFF};
@@ -44,6 +74,9 @@ static inline s16 xpos(void) {
 static inline void colp0(const C4* p) { C4 c = *p; fn_80080508(&c); }
 static inline void colp(const C4* p) { colp0(p); }
 
+/* the strings of fn_8027E884 and fn_8027F368 are one pool, lbl_8037387C */
+#pragma pool_strings on
+#pragma readonly_strings on
 void fn_8027E884(WarRow* e) {
     char buf[0x40];
 /*P*/
@@ -85,9 +118,9 @@ void fn_8027E884(WarRow* e) {
     fn_80080C24(s3);
     fn_80080308();
     if (n > 9999) {
-        fn_80290DDC(buf, lbl_8037387C);
+        fn_80290DDC(buf, "9999");
     } else {
-        fn_80290DDC(buf, lbl_8037387C + 5, n);
+        fn_80290DDC(buf, "%d", n);
     }
     if (n > 999) {
         x = -4;
@@ -100,9 +133,9 @@ void fn_8027E884(WarRow* e) {
     fn_80080C24(buf);
     fn_80080308();
     if (t > 360000) {
-        fn_80290DDC(buf, lbl_8037387C + 8);
+        fn_80290DDC(buf, "99:99:99");
     } else {
-        fn_80290DDC(buf, lbl_8037387C + 0x11, t / 3600, t % 3600 / 60, t % 60);
+        fn_80290DDC(buf, "%02d:%02d:%02d", t / 3600, t % 3600 / 60, t % 60);
     }
     fn_800800D4(5);
     fn_80080330(458.0f, 31.0f);

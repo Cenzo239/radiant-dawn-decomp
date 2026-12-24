@@ -1,7 +1,6 @@
 /* GX state for the framebuffer capture quad */
 #include "game/rN_8025EEF0/calls.h"
-
-struct C4 { u8 r, g, b, a; };
+#include "game/rN_8025EEF0/homemenu.h"
 
 extern "C" {
 
@@ -38,8 +37,8 @@ void fn_80021808(int a, int b, int c, int d, int e);
 void fn_8028A540(void* tex) {
     u8 m2[0x40];
     u8 m1[0x30];
-    C4 ca = {0xFF, 0xFF, 0xFF, 0xFF};
-    C4 cb = {0, 0, 0, 0xFF};
+    C4 ca = kWhite;
+    C4 cb = kBlack;
     fn_80308090(0.0f, 0.0f, 608.0f, 448.0f, -1.0f, 1.0f);
     fn_80312F48(m2, 0.0f, 448.0f, 0.0f, 608.0f, -100.0f, 100.0f);
     fn_80307D98(m2, 1);

@@ -3,15 +3,14 @@
 
 extern "C" {
 extern char __files[];
-extern char lbl_8037387C[];
 extern char lbl_80392A48[];
-extern void* lbl_803929B0[][2];
+extern const char* lbl_803929B0[][2];
 extern u8 lbl_803CAB38[];
 int fn_80290B48(void*, const char*, ...);
 void fn_80291BD0(void);
 void* fn_80079150(u32);
 void fn_80079210(void*);
-void* fn_8001D3B4(void* p);
+void* fn_8001D3B4(const char* s);
 int fn_8006041C(void* p);
 void fn_80060528(void* p, int i, u8* a, u16* b, u32* c);
 u8* fn_8024BCA0(void);
@@ -19,6 +18,7 @@ u8* fn_8024BCA0(void);
 inline void* operator new(unsigned long, void* p) { return p; }
 
 #pragma pool_strings on
+#pragma readonly_strings on
 /* The original strings of this file's pool (lbl_8037387C), in order. */
 void StringPool(const char** p) {
     p[0] = "9999";

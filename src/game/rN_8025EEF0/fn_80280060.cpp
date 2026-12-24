@@ -10,7 +10,6 @@ struct Cd { s16 m0, m2; u8 pad4[0xC]; void* m10; s16 m14, m16, m18; };
 extern "C" {
 
 extern s16* lbl_804CC0A8;
-extern char lbl_803738BC[];
 void fn_8007E154(void);
 void fn_8007E164(void);
 void fn_8007E7DC(int a);
@@ -24,6 +23,9 @@ void fn_8027FD08(f32 a, f32 b, int n, s16 c, s16 d, int e, int f);
 static inline void D2(int n, s16 x, s16 y, int a, f32 z, f32 s) { fn_8027FD08(z, s, n, x, y, a, 0x20); }
 #define D1(n, x, y, a) D2(n, x, y, a, -1.0f, 1.0f)
 
+/* the strings of fn_80280060, fn_80280CB4 and fn_80280DF8 are one pool, lbl_803738BC */
+#pragma pool_strings on
+#pragma readonly_strings on
 void fn_80280060(void) {
 /*P*/
     f32 s;
@@ -31,8 +33,8 @@ void fn_80280060(void) {
     s16 a;
     s16 k;
 /*E*/
-    if (fn_8023F880(lbl_803738BC) == 0) return;
-    if (*(void**)(OBJ + 0x10) == 0) fn_800068A0(OBJ + 0x10, lbl_803738BC);
+    if (fn_8023F880("window/deadcount.cms") == 0) return;
+    if (*(void**)(OBJ + 0x10) == 0) fn_800068A0(OBJ + 0x10, "window/deadcount.cms");
     if (OBJ[0xC] == 0) return;
     fn_8007E154();
     fn_8007E7DC((u8)OBJ[0xC]);
@@ -47,13 +49,13 @@ void fn_80280060(void) {
     if (OBJ[10] == (s16)(int)(50.0f * s)) {
         s16 c = OBJ[1];
         if (c >= 0 && c <= 9) {
-            fn_80253EE4(lbl_803738BC + 0x15, 0.0f);
+            fn_80253EE4("SFX_SYS_0315_COUNT00_09", 0.0f);
         } else if (c >= 10 && c <= 0x13) {
-            fn_80253EE4(lbl_803738BC + 0x2D, 0.0f);
+            fn_80253EE4("SFX_SYS_0315_COUNT10_19", 0.0f);
         } else if (c >= 0x14 && c <= 0x1D) {
-            fn_80253EE4(lbl_803738BC + 0x45, 0.0f);
+            fn_80253EE4("SFX_SYS_0315_COUNT20_29", 0.0f);
         } else if (c >= 0x1E) {
-            fn_80253EE4(lbl_803738BC + 0x5D, 0.0f);
+            fn_80253EE4("SFX_SYS_0315_COUNT30", 0.0f);
         }
     }
     { f32 b = 1.0f; fn_8027F9B0(0.0f, b, OBJ[0], 0, 0, 0xFF, 0x10); }

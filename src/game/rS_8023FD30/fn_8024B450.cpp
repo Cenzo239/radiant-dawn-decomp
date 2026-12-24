@@ -1,31 +1,8 @@
-#include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/savejob.h"
 
-/* Save-file worker thread starters. One thread (sThread) and one arg block are shared; each
-   starter fills the arg, creates the thread on a job function, starts a waiting proc when
-   given a parent, then resumes the thread. The statics reproduce the pooled base. */
-struct JobArg {
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 pad;
-    s32 d;
-    s32 e;
-    s32 f;
-};
-
-static u8 sHeader[0x10];         /* +0x0000 lbl_80427810 */
-static u8 sData0[0x1BE0];        /* +0x0010 lbl_80427820 */
-static u8 sData1[0x1070];        /* +0x1BF0 lbl_80429400 */
-static u8 sThread[0x318];        /* +0x2C60 lbl_8042A470 */
-static u8 sStack[0x4000];        /* +0x2F78 */
-static JobArg sArg;              /* +0x6F78 */
-
-void rS_saveKeep(void** p) {
-    p[0] = sHeader;
-    p[1] = sData0;
-    p[2] = sData1;
-}
-
+/* Save-file worker thread starters. One thread (sThread) and one arg block (sArg) are shared; each
+   starter fills the arg, creates the thread on a job function, starts a waiting proc when given a
+   parent, then resumes the thread. The statics are in savejob.h. */
 extern "C" {
 
 extern char lbl_803910F0[];

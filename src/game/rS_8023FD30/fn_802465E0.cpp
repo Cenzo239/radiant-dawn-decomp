@@ -9,7 +9,15 @@ extern const char* lbl_804CAAB4;
 extern char lbl_80372B4C[];
 extern u8 lbl_80427820[];
 extern u16 lbl_80372968[][0x20];
+/* The banner texture's file, by language: "etc/banner.tpl" for Japanese, else "etc/banner_en.tpl". */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern const char* lbl_80391118[];
+#else
+extern char lbl_80372B28[], lbl_80372B38[];
+const char* lbl_80391118[7] = {
+    lbl_80372B28, lbl_80372B38, lbl_80372B38, lbl_80372B38, lbl_80372B38, lbl_80372B38, lbl_80372B38,
+};
+#endif
 s32 fn_80315C6C(void*);
 s32 fn_80315A5C(void*);
 int fn_80290D04(char*, u32, const char*, ...);

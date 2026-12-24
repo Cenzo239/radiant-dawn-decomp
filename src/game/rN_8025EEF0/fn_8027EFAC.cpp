@@ -31,8 +31,8 @@ struct Rows {
 
 void fn_8027ECA4(Rows* p);
 
-static const C4 k0 = {0, 0, 0, 0xFF};
-static const C4 k1 = {0, 0, 0, 0xFF};
+static const C4 kTopBar = {0, 0, 0, 0xFF};
+static const C4 kBottomBar = {0, 0, 0, 0xFF};
 
 static inline void cb(void (*f)(void*)) { if (f != 0) { fn_8007E74C((void*)f, 0); } }
 
@@ -70,7 +70,7 @@ void fn_8027EFAC(Rows* p) {
     tex1(p->tex, 0, 1, fn_8027E85C);
     fn_800800D4(1);
     fn_80080430(0.0f, 0.0f, 0.0f, 0.0f, 608.0f, 24.0f);
-    col0(k0);
+    col0(kTopBar);
     fn_80080578(0);
     fn_80080308();
     tex2(p->tex, 1);
@@ -81,7 +81,7 @@ void fn_8027EFAC(Rows* p) {
     tex1(p->tex, 0, 1, fn_8027E870);
     fn_800800D4(1);
     fn_80080430(0.0f, 424.0f, 0.0f, 0.0f, 608.0f, 24.0f);
-    col(k1);
+    col(kBottomBar);
     fn_80080578(0);
     fn_80080308();
     tex2(p->tex, 2);

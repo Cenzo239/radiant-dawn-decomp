@@ -13,8 +13,6 @@ void fn_8007E7B4(void);
 void fn_802845C8(void* p);
 void fn_8028530C(void* p);
 
-static C4 kc = {0, 0, 0, 0xFF};
-
 struct Rec {
     u8 pad[0x30];
     u8 m30;
@@ -56,7 +54,7 @@ static inline void step(Rec* o) {
 void fn_802841E0(Rec* o) {
     C4 a1; C4 b1; C4 c1; C4 d1;
     C4 a2; C4 b2; C4 c2; C4 d2;
-    C4 c = kc;
+    C4 c = {0, 0, 0, 0xFF};
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 100.0f, 1.0f);
     fn_8007E174(0, 2);

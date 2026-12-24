@@ -39,20 +39,16 @@ struct SplitBuffer {
     }
 };
 
-#pragma pool_strings on
-extern "C" void rS_pool0(const char*);
-void rS_poolDummy() {
-    rS_pool0("CP_ATKSEQ_LIST");
-    rS_pool0("CP_MOVSEQ_LIST");
-    rS_pool0("CP_HEALSEQ_LIST");
-    rS_pool0("CP_MTYPE_LIST");
-}
 static inline void msgOut(const char* m, void* f) {
     fn_80290B48(f, m);
     fn_80291BD0();
 }
 static inline void lengthError() {
-    msgOut("vector length error", __files + 0xa0);
+    const char* why = lbl_80372B4C + 0x3C; /* "vector length error" */
+#if !TARGET_PC
+    why = (const char*)(int)why;           /* loaded before __files, as with a literal */
+#endif
+    msgOut(why, __files + 0xa0);
 }
 
 struct PVec {

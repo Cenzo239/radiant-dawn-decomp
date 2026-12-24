@@ -21,8 +21,23 @@ struct View {
 
 extern "C" {
 
-extern Vec3 lbl_80373748;
-#define lbl_80373748x lbl_80373748
+static const Vec3 kForward = {0.0f, 0.0f, -1.0f};
+
+/* lbl_80392988: class of the debug camera process (fn_8027E824 creates it). The original TU defines
+   it after fn_8027E4B8: its name string follows that function's vector. */
+void fn_8027E7AC(u8* p);
+void fn_8027E80C(void);
+void fn_8027E810(u8* p);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma readonly_strings on
+void* lbl_80392988[10] = {
+    (void*)0x2003, (void*)"E_GViewCamera", (void*)0x200F, (void*)fn_8027E7AC,
+    (void*)0x2004, (void*)fn_8027E80C, (void*)0x201A, (void*)fn_8027E810, 0, 0,
+};
+#pragma pop
+#endif
+
 void fn_80312654(Mtx34* m, int axis, f32 a);
 void fn_80312DB4(Mtx34* a, Vec3* b, Vec3* c);
 void fn_80313484(void* a, void* b, Vec3* c);
@@ -39,6 +54,7 @@ void fn_8000F954(Cam* c, int a, int b);
 #endif
 void fn_8000FA98(Cam* c);
 
+/* angle between a and b, and their cross product */
 static inline f32 ang(Vec3* a, Vec3* b, Vec3* cr) {
     f32 r;
     fn_803134C4(a, a);
@@ -57,7 +73,7 @@ static inline f32 ang(Vec3* a, Vec3* b, Vec3* cr) {
 
 void fn_8027E4B8(View* o) {
     Cam* c = fn_8000F470();
-    Vec3 k = lbl_80373748x;
+    Vec3 k = kForward;
     Vec3 res;
     Vec3 a, b, cr, d;
     Mtx34 m;
