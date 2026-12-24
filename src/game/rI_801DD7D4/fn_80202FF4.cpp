@@ -1,7 +1,7 @@
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/sshop_str.h"
 extern "C" {
 extern u8 lbl_8041EB20[];
-extern u8 lbl_8036FBC0[];
 struct Ps { s16 x, y; };
 void fn_801E5954(void*);
 int fn_801A2224(void*);
@@ -14,7 +14,7 @@ void fn_801A1F64(void*, int, f32, f32);
 void fn_801A1BE0(void*, void*, int, f32, f32);
 #endif
 void* fn_801E5640(void*, int, int);
-void fn_80253EE4(void*, f32);
+void fn_80253EE4(const char*, f32);
 #if TARGET_PC
 FE10_PROTO u32* fn_801116B8(p32arg);
 FE10_PROTO int fn_80111094(p32arg);
@@ -73,7 +73,7 @@ static inline BOOL isOk(int id) { return fA(id) || fB(id); }
 static inline void chk(int id, BOOL& r) { r = fA(id) || fB(id); }
 static inline void act(Sc* o, int id) {
     BOOL ok;
-            fn_80253EE4(lbl_8036FBC0 + 0x24, 0.0f);
+            fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
             chk(id, ok);
             if (ok) {
                 fn_8014C2AC(o->x48->x14);
@@ -128,7 +128,7 @@ extern "C" void fn_80202FF4(Sc* o) {
             ((SS*)b)->x51 = 0;
             mv2(o, h, 0x144, *(s16*)((u8*)h + 0xc), 0);
             fn_80083DC4(o, 11);
-            fn_80253EE4(lbl_8036FBC0 + 0x34, 0.0f);
+            fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         }
     }
 }

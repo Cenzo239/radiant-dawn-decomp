@@ -6,6 +6,7 @@
    Compiler symbols are mapped in fn_80202344.symbols.json; class and member names are guesses. */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/sell_list.h"
+#include "game/rI_801DD7D4/sshop_str.h"
 #pragma auto_inline off
 #pragma inline_max_size(20000)
 extern "C" {
@@ -16,7 +17,6 @@ void* fn_801059B0(void);
 void fn_800D3BCC(void*, int);
 extern void** lbl_804CB814;
 extern u8 lbl_803CAB38[];
-extern char lbl_8036FBC0[];
 void fn_802044F4(void*, void*);
 void fn_8014BED4(void*, void*);
 void* fn_800D4188(const char*, void*);
@@ -70,7 +70,7 @@ void fn_80202344(Sc* o) {
     o->x40->v38();
     fn_801E5448(o, o->x40);
     fn_8014BED4(o->x48->x0, o);
-    o->x4c = fn_800D4188(lbl_8036FBC0 + 0xc, o);
+    o->x4c = fn_800D4188("RID_BASE_SHOP_TALK_CHIP", o);
     fn_800D3BCC(o->x4c, 0xc);
     int s = o->x48->x30;
     void* w = fn_801E5640(o, -0x1000, 0);

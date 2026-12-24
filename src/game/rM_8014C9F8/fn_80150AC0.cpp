@@ -1,33 +1,24 @@
 /* Talk window: text lines, fades, page advance. 80150AC0..801520C0. */
-#include "game/rM_8014C9F8/win.h"
+#include "game/rM_8014C9F8/u_80150AC0.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the names of the scripts and the sound name are .rodata (lbl_8036A028..) */
 
 extern "C" {
 
 extern void* fn_80079150(int);
 extern void fn_80079210(void*);
 extern void fn_80079474(void*);
-extern void fn_80081194b(void*);
-extern u8 lbl_80386DF0[];
-extern u8 lbl_80386E00[];
-extern u8 lbl_80386E1C[];
-extern u8 lbl_80386E38[];
-extern u8 lbl_80386E50[];
-extern u8 lbl_80386E68[];
-extern u8 lbl_80386E80[];
-extern u8 lbl_803CAB38[];
-extern char lbl_8036A080[];
-extern void* lbl_804CB8A8;
 extern Proc* fn_800811E4(void*, void*);
-extern u32* fn_80060728(void*);
 extern void* fn_800D4188(void*, void*);
 extern void fn_800D3BCC(void*, int);
 extern void fn_800D3C90(void*, int);
-extern void fn_80253EE4(char*, f32);
+extern void fn_80253EE4(const char*, f32); /* play a sound */
 extern void fn_803080DC(int, int, int, int);
 extern void fn_801D0940(int, int, int, int);
 extern void fn_80150790(void*);
 extern void DCFlushRange(void*, u32);
+extern void fn_801516AC(WinFade* f); /* in a file of its own */
 
 class Pad5B8 {
 public:
@@ -103,6 +94,61 @@ void fn_80150C68(Win* w) {
     }
 }
 
+extern void fn_80021BF4(int);
+extern void fn_80022158(int, int, int);
+extern void fn_80021C34(int);
+extern void fn_80312D2C(f32, f32, f32, f32, f32, f32, f32, f32, void*);
+extern void fn_80307F10(void*, int, int);
+extern void fn_80021F7C(int, int, int, int);
+extern void fn_80021BA4(int, int, int, int);
+extern void fn_80021CB4(int, int, int, int);
+extern void fn_80021E20(int, int, int, int, int);
+extern void fn_80021D18(int, int, int, int, int, int);
+extern void fn_80021E8C(int, int, int, int, int);
+extern void fn_80021D9C(int, int, int, int, int, int);
+extern void fn_80306FD8(int, int, int, int, int);
+extern void fn_80305A40(void*, void*, int, int, int, int, int, int);
+extern void fn_80305C94(void*, f32, f32, f32, int, int, int, int, int);
+extern void fn_80022254(void*, int);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+Dissolve* lbl_804CB8A8;
+#endif
+
+void fn_80150CC4(u32 flag) {
+    char mtx[0x30];
+    char tex[0x20];
+    if (!(flag & 0x1000)) {
+        fn_80021BF4(1);
+        fn_80022158(1, 0, 0);
+    } else {
+        fn_80021C34(2);
+        fn_80312D2C(-8.0f, 8.0f, -16.0f, 16.0f, 0.5f, 0.5f, 0.5f, 0.5f, mtx);
+        fn_80307F10(mtx, 0x21, 1);
+        fn_80021F7C(1, 1, 0, 0x21);
+        fn_80021F7C(0, 1, 4, 0x1E);
+        fn_80021BA4(1, 4, 5, 0);
+        fn_80021BF4(2);
+        fn_80021CB4(0, 0, 0, 4);
+        fn_80021E20(0, 0xF, 0xF, 0xF, 0xA);
+        fn_80021D18(0, 0, 0, 0, 1, 0);
+        fn_80021E8C(0, 7, 4, 5, 7);
+        fn_80021D9C(0, 0, 0, 0, 1, 0);
+        fn_80022158(1, 0, 1);
+        fn_80306FD8(1, 0, 0, 0, 0);
+        fn_80021CB4(1, 1, 1, 0xFF);
+        fn_80021E20(1, 0xF, 0xF, 0xF, 0);
+        fn_80021D18(1, 0, 0, 0, 1, 0);
+        fn_80021E8C(1, 7, 4, 0, 7);
+        fn_80021D9C(1, 0, 0, 0, 1, 0);
+        if (lbl_804CB8A8 != NULL) {
+            fn_80305A40(tex, lbl_804CB8A8->tex, 0x20, 0x10, 1, 1, 1, 0);
+            fn_80305C94(tex, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0);
+            fn_80022254(tex, 1);
+        }
+    }
+}
+
 void fn_80151328(void* unused, s16* r) {
     if (lbl_804CB878.has(0x200000)) {
         fn_801D0940(r[0], r[1], r[2], r[3]);
@@ -131,6 +177,16 @@ BOOL fn_801513E4(Win* w) {
     return w->tail - w->head >= w->rows;
 }
 
+#if TARGET_PC
+extern u8 lbl_80386DF0[];
+#else
+/* a talk window: no code of its own, stays until fn_80081A90 */
+#pragma push
+#pragma pool_strings off /* the name of a script is an object of its own, in front of the pool */
+void* lbl_80386DF0[] = {(void*)0x2003, (void*)"E_TalkWindow", (void*)0x100B, 0};
+#pragma pop
+#endif
+
 void
 #if TARGET_PC
 *
@@ -151,22 +207,21 @@ void fn_80151424(WinFade* f) {
     }
 }
 
-static inline void WinClear(Win* w) {
-    int i;
-    for (i = 0; i < w->rows; i++) {
-        if (w->lines[i] != NULL) {
-            w->lines[i]->clear();
-        }
-    }
-    w->head = 0;
-    w->tail = 0;
-    w->reveal = 0;
-}
-
 void fn_801514E8(WinFade* f) {
     f->win->col.a = 0xFF;
     WinClear(f->win);
 }
+
+#if TARGET_PC
+extern u8 lbl_80386E00[];
+#else
+/* fades the text of a window out, then clears its lines */
+#pragma push
+#pragma pool_strings off
+void* lbl_80386E00[] = {(void*)0x2003, (void*)"E_TalkFader", (void*)0x201A, (void*)fn_80151424,
+                        (void*)0x200F, (void*)fn_801514E8, 0};
+#pragma pop
+#endif
 
 void fn_80151548(Win* w, void* parent) {
     lbl_804CB878.w &= ~0x200;
@@ -182,13 +237,6 @@ void fn_80151548(Win* w, void* parent) {
     }
 }
 
-static inline void WinNext(Win* w) {
-    TLine* l = w->lines[w->head % w->rows];
-    l->clear();
-    w->head++;
-    w->reveal = 0;
-}
-
 void fn_80151600(WinFade* f) {
     if (f->c != 0) {
         WinClear(f->win);
@@ -197,7 +245,16 @@ void fn_80151600(WinFade* f) {
     }
 }
 
-
+#if TARGET_PC
+extern u8 lbl_80386E1C[];
+#else
+/* moves the text up, then drops the top line (WinFade.c 0) or all of them */
+#pragma push
+#pragma pool_strings off
+void* lbl_80386E1C[] = {(void*)0x2003, (void*)"E_TalkScroller", (void*)0x201A, (void*)fn_801516AC,
+                        (void*)0x200F, (void*)fn_80151600, 0};
+#pragma pop
+#endif
 
 void fn_80151818(Win* w, void* parent) {
     if (lbl_804CB700.has(3)) {
@@ -241,7 +298,7 @@ void fn_801519B8(WinFade* f) {
     }
     if (fn_80148634() != 0 || (lbl_804CB878.has(4)) || f->b == 1) {
         if (!(lbl_804CB878.has(0x10000))) {
-            fn_80253EE4(lbl_8036A080, 0.0f);
+            fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         }
         if (f->win != NULL) {
             fn_800D3C90((void*)f->c, 8);
@@ -252,6 +309,16 @@ void fn_801519B8(WinFade* f) {
         fn_80150790(f);
     }
 }
+
+#if TARGET_PC
+extern u8 lbl_80386E38[];
+#else
+/* waits for the key that turns the page, with the cursor of the window */
+#pragma push
+#pragma pool_strings off
+void* lbl_80386E38[] = {(void*)0x2003, (void*)"E_TalkKeyWait2", (void*)0x1100A, (void*)0x201A, (void*)fn_801519B8, 0};
+#pragma pop
+#endif
 
 void fn_80151AA0(Win* w, void* parent, int arg) {
     if (lbl_804CB700.has(3)) {
@@ -301,6 +368,16 @@ void fn_80151B94(WinFade* f) {
     }
 }
 
+#if TARGET_PC
+extern u8 lbl_80386E50[];
+#else
+/* fades a whole window in or out */
+#pragma push
+#pragma pool_strings off
+void* lbl_80386E50[] = {(void*)0x2003, (void*)"E_TWinFader", (void*)0x201A, (void*)fn_80151B94, 0, 0};
+#pragma pop
+#endif
+
 void fn_80151CC4(Win* w, void* parent) {
     if (!(lbl_804CB700.has(3))) {
         WinFade* f = (WinFade*)fn_800811E4(lbl_80386E50, parent);
@@ -340,22 +417,19 @@ void fn_80151EC4(Proc* p) {
     }
 }
 
+#if TARGET_PC
+extern u8 lbl_80386E80[];
+#else
+/* plain wait: Proc.sleep counts it, fn_80151EC4 cuts it short when the talk is skipped */
+void* lbl_80386E80[] = {(void*)0x201A, (void*)fn_80151EC4, 0};
+#endif
+
 void fn_80151F08(void* a, void* parent, s16 t) {
     if (!(lbl_804CB700.has(3))) {
         Proc* p = fn_80081194(lbl_80386E80, parent);
         p->sleep = t;
     }
 }
-
-
-
-
-struct Dissolve : Proc {
-    u8* tex;    /* 0x30 */
-    s16* order; /* 0x34 */
-    int left;   /* 0x38 */
-    int pos;    /* 0x3C */
-};
 
 #pragma push
 #pragma use_lmw_stmw on
@@ -377,112 +451,5 @@ void fn_80152080(Dissolve* d) {
     fn_80079474(d->tex);
     lbl_804CB8A8 = NULL;
 }
-
-extern u8 lbl_80386E8C[];
-extern void* fn_800791B0(int);
-extern int fn_80089C88(int);
-
-
-
-
-extern void fn_80021BF4(int);
-extern void fn_80022158(int, int, int);
-extern void fn_80021C34(int);
-extern void fn_80312D2C(f32, f32, f32, f32, f32, f32, f32, f32, void*);
-extern void fn_80307F10(void*, int, int);
-extern void fn_80021F7C(int, int, int, int);
-extern void fn_80021BA4(int, int, int, int);
-extern void fn_80021CB4(int, int, int, int);
-extern void fn_80021E20(int, int, int, int, int);
-extern void fn_80021D18(int, int, int, int, int, int);
-extern void fn_80021E8C(int, int, int, int, int);
-extern void fn_80021D9C(int, int, int, int, int, int);
-extern void fn_80306FD8(int, int, int, int, int);
-extern void fn_80305A40(void*, void*, int, int, int, int, int, int);
-extern void fn_80305C94(void*, f32, f32, f32, int, int, int, int, int);
-extern void fn_80022254(void*, int);
-
-void fn_80150CC4(u32 flag) {
-    char mtx[0x30];
-    char tex[0x20];
-    if (!(flag & 0x1000)) {
-        fn_80021BF4(1);
-        fn_80022158(1, 0, 0);
-    } else {
-        fn_80021C34(2);
-        fn_80312D2C(-8.0f, 8.0f, -16.0f, 16.0f, 0.5f, 0.5f, 0.5f, 0.5f, mtx);
-        fn_80307F10(mtx, 0x21, 1);
-        fn_80021F7C(1, 1, 0, 0x21);
-        fn_80021F7C(0, 1, 4, 0x1E);
-        fn_80021BA4(1, 4, 5, 0);
-        fn_80021BF4(2);
-        fn_80021CB4(0, 0, 0, 4);
-        fn_80021E20(0, 0xF, 0xF, 0xF, 0xA);
-        fn_80021D18(0, 0, 0, 0, 1, 0);
-        fn_80021E8C(0, 7, 4, 5, 7);
-        fn_80021D9C(0, 0, 0, 0, 1, 0);
-        fn_80022158(1, 0, 1);
-        fn_80306FD8(1, 0, 0, 0, 0);
-        fn_80021CB4(1, 1, 1, 0xFF);
-        fn_80021E20(1, 0xF, 0xF, 0xF, 0);
-        fn_80021D18(1, 0, 0, 0, 1, 0);
-        fn_80021E8C(1, 7, 4, 0, 7);
-        fn_80021D9C(1, 0, 0, 0, 1, 0);
-        if (lbl_804CB8A8 != NULL) {
-            fn_80305A40(tex, ((void**)lbl_804CB8A8)[0x30 / 4], 0x20, 0x10, 1, 1, 1, 0);
-            fn_80305C94(tex, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0);
-            fn_80022254(tex, 1);
-        }
-    }
-}
-
-extern void* fn_800C409C(int);
-extern u8 fn_8014C83C(void);
-extern void fn_8007E154(void);
-extern void fn_8007E164(void);
-extern void fn_8007E4E4(f32, f32, f32, f32);
-extern void fn_8007E84C(int);
-extern void fn_8007E7DC(u8);
-extern void fn_8007E7E8(u8);
-extern void fn_8007E174(void*, int);
-#if TARGET_PC
-extern FE10_PROTO void fn_8007E74C(ptr32<const void>, ptr32<const void>);
-extern FE10_PROTO void fn_8007E780(ptr32<const void>, ptr32<const void>);
-#else
-extern void fn_8007E74C(void*, void*);
-extern void fn_8007E780(void*, void*);
-#endif
-extern void fn_802291A8(int, int, int, const Color&, const Color&);
-extern void fn_800800D4(int);
-extern void fn_80080ABC(int, f32);
-extern void fn_80080B70(int, f32);
-extern void fn_80080B00(int, void*, f32);
-extern void* fn_800CD204(int);
-extern int fn_8007E9BC(int);
-extern void fn_80080330(f32, f32);
-extern void fn_800804D4(u8, u8, u8, u8);
-extern void fn_80080C24(const char*);
-extern void fn_80080308(void);
-extern void fn_8007E7F4(void);
-extern Color lbl_804CA7A0;
-extern Color lbl_804CA7A4;
-
-static inline Color WA(u8 r, u8 g, u8 b, u8 a) {
-    Color c;
-    c.r = r;
-    c.g = g;
-    c.b = b;
-    c.a = a;
-    return c;
-}
-
-static inline void Rect4(s16* r, s16 x, s16 y, s16 x2, s16 y2) {
-    r[0] = x;
-    r[1] = y;
-    r[2] = x2;
-    r[3] = y2;
-}
-
-
 
 }

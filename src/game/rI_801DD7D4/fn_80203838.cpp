@@ -1,16 +1,19 @@
-/* Functions of the unit 802020AC-80205584 that need the string pool lbl_8036FBC0. */
+/* Second-hand shop screen: the steps of its process script (lbl_8038E1D0) that use a string of the screen, and
+   fn_8020540C, with which the tab strip of the item list moves left and right (at either end it goes round; the same
+   function as fn_801FFE90, fn_80211D2C and fn_80212070).
+   The steps without strings are in fn_80200E50.cpp. That file also feeds other link units, and the string pool
+   (sshop_str.h) belongs to this one only. */
 #include "game/rI_801DD7D4/types.h"
 #include "game/rI_801DD7D4/vobj.h"
-#include "game/rI_801DD7D4/rlist.h"
+#include "game/rI_801DD7D4/sshop_str.h"
 #pragma auto_inline off
 
 extern "C" {
-extern char lbl_8036FBC0[];
-extern VO0N* lbl_804CB5B8;
-extern char lbl_8041EB20[];
-void fn_801E495C(void*, void*, void*, int);
-void fn_801E5734(void*, void*);
+extern VO0N* lbl_804CB5B8; /* the pad: v3C repeated, v48 pressed buttons */
+extern char lbl_8041EB20[]; /* the item window */
 void* fn_801E5640(void*, int, int);
+void fn_801E5734(void*, void*);
+void fn_801E495C(void*, void*, void*, int);
 int fn_801A2224(void*);
 void fn_8020291C(void*);
 void fn_80083DC4(void*, int);
@@ -26,27 +29,25 @@ K* fn_801E041C(const char*, const char*);
 void fn_800D5448(void*, void*, int);
 typedef struct Pt { s16 x, y; } Pt;
 typedef struct LMH { u8 pad[0x64]; const char* x64; } LMH;
-#define setHelp(o, e) { \
-    const char* s = e; \
-    LMH* p = (LMH*)fn_801E5640(o, -0x1000, 0); \
-    if (p != NULL) { \
-        p->x64 = s; \
-    } \
-}
-typedef struct Msg { u8 pad[0x18]; int x18; u8 pad1c[0x2c - 0x1c]; const char* x2c; u8 pad30[0x3c - 0x30]; const char* x3c; } Msg;
+typedef struct Msg { u8 pad[0x18]; int x18; u8 pad1c[0x2c - 0x1c]; const char* x2c; } Msg;
 typedef struct Sc { u8 pad[0x40]; void* x40; u8 pad44[4]; Msg* x48; } Sc;
+typedef struct LW { void* vt; int rc; s16 x8; s16 xa, xc; } LW;
 
+/* asks whether to sell: the menu with the two answers */
 void fn_80203838(Sc* o) {
-    const char* base = lbl_8036FBC0;
-    K* w = fn_801E041C(base + 0x44, base + 0x4d);
+    K* w = fn_801E041C("MMM_SELL", "MMM_DENIAL");
     w->x8 = 0x180;
     w->xa = 0x1b;
     w->x24 = 1;
     fn_800D5448(w, o, 0);
-    setHelp(o, o->x48->x2c);
+    {
+        const char* s = o->x48->x2c;
+        LMH* p = (LMH*)fn_801E5640(o, -0x1000, 0);
+        if (p != NULL) {
+            p->x64 = s;
+        }
+    }
 }
-
-typedef struct LW { void* vt; int rc; s16 x8; s16 xa, xc; u8 pad[0x28 - 0xe]; s16 x28; u8 pad2a[0x70 - 0x2a]; int x70; } LW;
 
 void fn_80203F80(Sc* o) {
     LW* w = (LW*)fn_801E5640(o, 1, 0);
@@ -61,7 +62,7 @@ void fn_80203F80(Sc* o) {
         fn_801E495C(o, w, &p, 0);
         fn_8020291C(o);
         fn_80083DC4(o, 5);
-        fn_80253EE4(lbl_8036FBC0 + 0x34, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
     }
 }
 
@@ -73,56 +74,62 @@ void fn_80204064(Sc* o) {
     if (lbl_804CB5B8->v48() & 0xc00) {
         fn_801E5734(o, o->x40);
         fn_8014C2AC(o->x48->x18);
-        fn_80253EE4(lbl_8036FBC0 + 0x58, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
 
 void fn_80204174(void* o) {
     if (!inputBlocked() && (lbl_804CB5B8->v48() & 0xc00)) {
-        fn_80253EE4(lbl_8036FBC0 + 0x58, 0.0f);
+        fn_80253EE4("SFX_SYS_MSG_OK1", 0.0f);
         fn_80083B78(o);
     }
 }
 
-class T;
+#if !TARGET_PC
+/* The end of the unit's .data (0x8038E720-0x8038E758): the messages of two inline allocators, the one of the item list
+   (fn_801ED010) and the one of the vector in fn_80204A08. No code uses them: those two functions name the strings of
+   earlier units (lbl_8038D1E0 and lbl_80387C78), which the linker kept for all copies of the same allocator. These stayed
+   because fn_80204348 refers to the section as a whole. */
+char lbl_8038E720[] = "Memory allocation failure";
+char lbl_8038E73C[] = "Memory allocation failure";
+#endif
+
+class T; /* the item list; its member function picks the category */
 typedef void (T::*PFn)(void*, int, int);
 typedef struct Bp { u8 pad[0x3c]; T* x3c; int x40; PFn x44; } Bp;
-#define SEL(fn, mx, snd) \
-void fn(Bp* o, void* a) { \
-    u32 k; \
-    int cur; \
-    int n; \
-    if (inputBlocked()) { \
-        return; \
-    } \
-    k = lbl_804CB5B8->v3C(); \
-    lbl_804CB5B8->v48(); \
-    cur = o->x40; \
-    if (k & 0x100001) { \
-        n = cur - 1; \
-        if (cur == 0) { \
-            n = mx; \
-        } \
-        if (cur != n) { \
-            if (o->x3c != NULL && o->x44 != NULL) { \
-                (o->x3c->*o->x44)(a, n, 1); \
-            } \
-            fn_80253EE4(snd, 0.0f); \
-        } \
-    } else if (k & 0x200002) { \
-        n = cur + 1; \
-        if (cur == mx) { \
-            n = 0; \
-        } \
-        if (cur != n) { \
-            if (o->x3c != NULL && o->x44 != NULL) { \
-                (o->x3c->*o->x44)(a, n, 2); \
-            } \
-            fn_80253EE4(snd, 0.0f); \
-        } \
-    } \
+void fn_8020540C(Bp* o, void* a) {
+    u32 k;
+    int cur;
+    int n;
+    if (inputBlocked()) {
+        return;
+    }
+    k = lbl_804CB5B8->v3C();
+    lbl_804CB5B8->v48();
+    cur = o->x40;
+    if (k & 0x100001) {
+        n = cur - 1;
+        if (cur == 0) {
+            n = 7;
+        }
+        if (cur != n) {
+            if (o->x3c != NULL && o->x44 != NULL) {
+                (o->x3c->*o->x44)(a, n, 1);
+            }
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE2", 0.0f);
+        }
+    } else if (k & 0x200002) {
+        n = cur + 1;
+        if (cur == 7) {
+            n = 0;
+        }
+        if (cur != n) {
+            if (o->x3c != NULL && o->x44 != NULL) {
+                (o->x3c->*o->x44)(a, n, 2);
+            }
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE2", 0.0f);
+        }
+    }
 }
-SEL(fn_8020540C, 7, lbl_8036FBC0 + 0xa5)
-
-} // extern "C"
+}

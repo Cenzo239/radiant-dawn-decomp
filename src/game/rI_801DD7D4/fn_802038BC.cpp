@@ -58,7 +58,12 @@ void fn_80110D38(void*);
 void fn_8012A850(void*);
 void fn_80102C6C(void*, void*, int, int, int);
 extern u8 lbl_8038E4C0[];
-extern u8 lbl_804CA9B8[8];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern char lbl_804CA9B8[8];
+#else
+/* the animation the seller goes back to: "wait" in Shift-JIS */
+char lbl_804CA9B8[] = "\x91\xD2\x8B\x40";
+#endif
 class VQ { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); virtual int v3C(); virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C(void*, void*); };
 struct Sl { int size; LS* prev; LS* next; };
 struct PF { u8 p[0x68]; s16 cur[8]; u8 p78[0x10]; Sl l[8]; };

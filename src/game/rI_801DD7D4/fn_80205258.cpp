@@ -22,7 +22,6 @@ void fn_80080508(C4*);
 void fn_80080B00(int, const C4*, f32);
 void fn_80176F7C(int, int, int, int, int);
 void fn_80080308(void);
-extern u8 lbl_8036F328[];
 struct Ctx { u8 p[0x2d]; u8 x2d, x2e; u8 p2[5]; int x34; struct { u8 p[8]; void* x8; }* x38; };
 struct VD { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(void*); };
 struct T5 { u8 p[0x3c]; void* x3c; u32 x40; };
