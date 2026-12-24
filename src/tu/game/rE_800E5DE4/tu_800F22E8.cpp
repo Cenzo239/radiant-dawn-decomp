@@ -12185,28 +12185,20 @@ asm void fn_800FFC58(void) {
     opword 0x7C84002E /* 800FFCC8  lwzx r4, r4, r0 */
     opword 0x7C8903A6 /* 800FFCCC  mtctr r4 */
     opword 0x4E800420 /* 800FFCD0  bctr */
-    /* .L_800FFCD4: */
     opword 0x38000000 /* 800FFCD4  li r0, 0x0 */
     opword 0x48000040 /* 800FFCD8  b .L_800FFD18 */
-    /* .L_800FFCDC: */
     opword 0x3800002D /* 800FFCDC  li r0, 0x2d */
     opword 0x48000038 /* 800FFCE0  b .L_800FFD18 */
-    /* .L_800FFCE4: */
     opword 0x3800005A /* 800FFCE4  li r0, 0x5a */
     opword 0x48000030 /* 800FFCE8  b .L_800FFD18 */
-    /* .L_800FFCEC: */
     opword 0x38000087 /* 800FFCEC  li r0, 0x87 */
     opword 0x48000028 /* 800FFCF0  b .L_800FFD18 */
-    /* .L_800FFCF4: */
     opword 0x380000B4 /* 800FFCF4  li r0, 0xb4 */
     opword 0x48000020 /* 800FFCF8  b .L_800FFD18 */
-    /* .L_800FFCFC: */
     opword 0x380000E1 /* 800FFCFC  li r0, 0xe1 */
     opword 0x48000018 /* 800FFD00  b .L_800FFD18 */
-    /* .L_800FFD04: */
     opword 0x3800010E /* 800FFD04  li r0, 0x10e */
     opword 0x48000010 /* 800FFD08  b .L_800FFD18 */
-    /* .L_800FFD0C: */
     opword 0x3800013B /* 800FFD0C  li r0, 0x13b */
     opword 0x48000008 /* 800FFD10  b .L_800FFD18 */
     /* .L_800FFD14: */

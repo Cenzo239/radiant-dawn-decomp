@@ -5,131 +5,140 @@
  * 12 function(s) not matching yet are asm (original instructions);
  * compile with -DFE10_NONMATCHING for their C versions.
  * Sources:
+ *   src/game/rL_80133EB4/fn_80144324.cpp
  *   src/game/rL_80133EB4/fn_8014348C.cpp
  *   src/game/rL_80133EB4/fn_801435E4.cpp
  *   src/game/rL_80133EB4/fn_small.cpp
  *   src/game/rL_80133EB4/fn_80144BAC.cpp
- *   src/game/rL_80133EB4/fn_80146A4C.cpp
  */
 #pragma force_active off
-#include "game/rL_80133EB4/map3d.h"
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/map3d.h"
 #pragma force_active on
 
-/* ---- fn_80144324: not matching yet, assembled from the original instructions */
-/* no C version of fn_80144324 yet */
-namespace tu_asm {
+/* ---- fn_80144324 from src/game/rL_80133EB4/fn_80144324.cpp */
+namespace tu_f0 {
+#pragma push
 extern "C" {
-asm void fn_80144324(void) {
-    nofralloc
-    opword 0x9421FF30 /* 80144324  stwu r1, -0xd0(r1) */
-    opword 0x7C0802A6 /* 80144328  mflr r0 */
-    opword 0x900100D4 /* 8014432C  stw r0, 0xd4(r1) */
-    opword 0xDBE100C0 /* 80144330  stfd f31, 0xc0(r1) */
-    opword 0xF3E100C8 /* 80144334  psq_st f31, 0xc8(r1), 0, qr0 */
-    opword 0x3C808038 /* 80144338  lis r4, lbl_80386540@ha */
-    opword 0x93E100BC /* 8014433C  stw r31, 0xbc(r1) */
-    opword 0x7C7F1B78 /* 80144340  mr r31, r3 */
-    opword 0x38646540 /* 80144344  addi r3, r4, lbl_80386540@l */
-    opword 0x93C100B8 /* 80144348  stw r30, 0xb8(r1) */
-    opword 0x93A100B4 /* 8014434C  stw r29, 0xb4(r1) */
-    opword 0x3FA08037 /* 80144350  lis r29, lbl_80369A08@ha */
-    opword 0x3BBD9A08 /* 80144354  addi r29, r29, lbl_80369A08@l */
-    opword 0x4BF3F82D /* 80144358  bl fn_80083B84 */
-    opword 0x88030030 /* 8014435C  lbz r0, 0x30(r3) */
-    opword 0x7C7E1B78 /* 80144360  mr r30, r3 */
-    opword 0x2C000000 /* 80144364  cmpwi r0, 0x0 */
-    opword 0x4182012C /* 80144368  beq .L_80144494 */
-    opword 0x4BF24A09 /* 8014436C  bl fn_80068D74 */
-    opword 0x2C030000 /* 80144370  cmpwi r3, 0x0 */
-    opword 0x41820120 /* 80144374  beq .L_80144494 */
-    opword 0xC07E0048 /* 80144378  lfs f3, 0x48(r30) */
-    opword 0x393D0000 /* 8014437C  addi r9, r29, 0x0 */
-    opword 0xC05E003C /* 80144380  lfs f2, 0x3c(r30) */
-    opword 0x391D000C /* 80144384  addi r8, r29, 0xc */
-    opword 0xC03F0030 /* 80144388  lfs f1, 0x30(r31) */
-    opword 0x38FD0024 /* 8014438C  addi r7, r29, 0x24 */
-    opword 0xC01F0034 /* 80144390  lfs f0, 0x34(r31) */
-    opword 0x38610048 /* 80144394  addi r3, r1, 0x48 */
-    opword 0xEC2308BA /* 80144398  fmadds f1, f3, f2, f1 */
-    opword 0xC3E295F0 /* 8014439C  lfs f31, lbl_804CE050@sda21(r0) */
-    opword 0x38810014 /* 801443A0  addi r4, r1, 0x14 */
-    opword 0x38A10020 /* 801443A4  addi r5, r1, 0x20 */
-    opword 0x38C10008 /* 801443A8  addi r6, r1, 0x8 */
-    opword 0xD03F0030 /* 801443AC  stfs f1, 0x30(r31) */
-    opword 0xEC3F082A /* 801443B0  fadds f1, f31, f1 */
-    opword 0xC07E004C /* 801443B4  lfs f3, 0x4c(r30) */
-    opword 0xC05E003C /* 801443B8  lfs f2, 0x3c(r30) */
-    opword 0xEC0300BA /* 801443BC  fmadds f0, f3, f2, f0 */
-    opword 0xD01F0034 /* 801443C0  stfs f0, 0x34(r31) */
-    opword 0xEC1F002A /* 801443C4  fadds f0, f31, f0 */
-    opword 0x815D0000 /* 801443C8  lwz r10, 0x0(r29) */
-    opword 0x80090004 /* 801443CC  lwz r0, 0x4(r9) */
-    opword 0x9141002C /* 801443D0  stw r10, 0x2c(r1) */
-    opword 0x83C90008 /* 801443D4  lwz r30, 0x8(r9) */
-    opword 0x90010030 /* 801443D8  stw r0, 0x30(r1) */
-    opword 0x819D000C /* 801443DC  lwz r12, 0xc(r29) */
-    opword 0xD021002C /* 801443E0  stfs f1, 0x2c(r1) */
-    opword 0x81480004 /* 801443E4  lwz r10, 0x4(r8) */
-    opword 0xD0010030 /* 801443E8  stfs f0, 0x30(r1) */
-    opword 0x8121002C /* 801443EC  lwz r9, 0x2c(r1) */
-    opword 0x80010030 /* 801443F0  lwz r0, 0x30(r1) */
-    opword 0x91210008 /* 801443F4  stw r9, 0x8(r1) */
-    opword 0x81680008 /* 801443F8  lwz r11, 0x8(r8) */
-    opword 0x9001000C /* 801443FC  stw r0, 0xc(r1) */
-    opword 0x813D0024 /* 80144400  lwz r9, 0x24(r29) */
-    opword 0x93C10010 /* 80144404  stw r30, 0x10(r1) */
-    opword 0x81070004 /* 80144408  lwz r8, 0x4(r7) */
-    opword 0xC03F0030 /* 8014440C  lfs f1, 0x30(r31) */
-    opword 0xC01F0034 /* 80144410  lfs f0, 0x34(r31) */
-    opword 0x80070008 /* 80144414  lwz r0, 0x8(r7) */
-    opword 0xEC3F082A /* 80144418  fadds f1, f31, f1 */
-    opword 0x91810038 /* 8014441C  stw r12, 0x38(r1) */
-    opword 0xEC1F002A /* 80144420  fadds f0, f31, f0 */
-    opword 0x9141003C /* 80144424  stw r10, 0x3c(r1) */
-    opword 0xD0210038 /* 80144428  stfs f1, 0x38(r1) */
-    opword 0xD001003C /* 8014442C  stfs f0, 0x3c(r1) */
-    opword 0x81410038 /* 80144430  lwz r10, 0x38(r1) */
-    opword 0x80E1003C /* 80144434  lwz r7, 0x3c(r1) */
-    opword 0x93C10034 /* 80144438  stw r30, 0x34(r1) */
-    opword 0x91610040 /* 8014443C  stw r11, 0x40(r1) */
-    opword 0x91410014 /* 80144440  stw r10, 0x14(r1) */
-    opword 0x90E10018 /* 80144444  stw r7, 0x18(r1) */
-    opword 0x9161001C /* 80144448  stw r11, 0x1c(r1) */
-    opword 0x91210020 /* 8014444C  stw r9, 0x20(r1) */
-    opword 0x91010024 /* 80144450  stw r8, 0x24(r1) */
-    opword 0x90010028 /* 80144454  stw r0, 0x28(r1) */
-    opword 0x481CE669 /* 80144458  bl C_MTXLookAt */
-    opword 0xFC20F850 /* 8014445C  fneg f1, f31 */
-    opword 0xC0A295F4 /* 80144460  lfs f5, lbl_804CE054@sda21(r0) */
-    opword 0xFC40F890 /* 80144464  fmr f2, f31 */
-    opword 0x38610078 /* 80144468  addi r3, r1, 0x78 */
-    opword 0xFC80F890 /* 8014446C  fmr f4, f31 */
-    opword 0xFC600890 /* 80144470  fmr f3, f1 */
-    opword 0xFCC02890 /* 80144474  fmr f6, f5 */
-    opword 0xFCE02890 /* 80144478  fmr f7, f5 */
-    opword 0xFD002890 /* 8014447C  fmr f8, f5 */
-    opword 0x481CE8AD /* 80144480  bl C_MTXLightOrtho */
-    opword 0x38610078 /* 80144484  addi r3, r1, 0x78 */
-    opword 0x38810048 /* 80144488  addi r4, r1, 0x48 */
-    opword 0x38BF003C /* 8014448C  addi r5, r31, 0x3c */
-    opword 0x481CDEE9 /* 80144490  bl PSMTXConcat */
-    /* .L_80144494: */
-    opword 0xE3E100C8 /* 80144494  psq_l f31, 0xc8(r1), 0, qr0 */
-    opword 0x800100D4 /* 80144498  lwz r0, 0xd4(r1) */
-    opword 0xCBE100C0 /* 8014449C  lfd f31, 0xc0(r1) */
-    opword 0x83E100BC /* 801444A0  lwz r31, 0xbc(r1) */
-    opword 0x83C100B8 /* 801444A4  lwz r30, 0xb8(r1) */
-    opword 0x83A100B4 /* 801444A8  lwz r29, 0xb4(r1) */
-    opword 0x7C0803A6 /* 801444AC  mtlr r0 */
-    opword 0x382100D0 /* 801444B0  addi r1, r1, 0xd0 */
-    opword 0x4E800020 /* 801444B4  blr */
+/* Clouds of the map weather (process "E_MapCloud"): moves the cloud texture with the wind and rebuilds the matrix
+   that projects it onto the map from straight above. 80144324, the main callback in the process table lbl_80386490.
+   Proposed name: MapCloud_Main.
+
+   MapCloud_UpdateMtx is a plain function, not `inline`: -inline auto expands it below, and its own copy, which
+   nothing calls, would be dropped by the linker. This is inferred from the templates of its literals at
+   lbl_80369A08. A literal with variables has one template for all copies of the code (target +0x00, eye +0x0C), a
+   constant literal has one per copy (up: +0x18 in the function itself, +0x24 in the expansion). */
+}
+typedef f32 Mtx[3][4];
+struct MapCloud {
+    u8 pad0[0x30];
+    f32 x, y;  /* 0x30: texture offset */
+    void* tpl; /* 0x38: weather textures */
+    Mtx mtx;   /* 0x3C: texture matrix, used by the TEV setup in fn_801444B8 */
+};
+struct MapWeather {
+    u8 pad0[0x30];
+    u8 active; /* 0x30 */
+    u8 pad31[0x3C - 0x31];
+    f32 speed; /* 0x3C */
+    u8 pad40[0x48 - 0x40];
+    Vec wind;  /* 0x48 */
+};
+extern "C" {
+extern u8 lbl_80386540[];
+}
+extern "C" {
+/* process table of "E_MapWeather" */
+extern MapWeather* fn_80083B84(void* table);
+}
+extern "C" {
+/* finds a running process */
+extern int fn_80068D74(void);
+}
+extern "C" {
+/* 1 while the battle map is shown */
+extern void fn_80312378(Mtx a, Mtx b, Mtx ab);
+}
+extern "C" {
+/* PSMTXConcat */
+extern void fn_80312AC0(Mtx m, Vec* eye, Vec* up, Vec* target);
+}
+extern "C" {
+/* C_MTXLookAt */
+extern void fn_80312D2C(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scaleT, f32 transS, f32 transT);
+}
+extern "C" {
+/* C_MTXLightOrtho */
+
+/* .sdata2 order: the pool of this translation unit starts with 0.0f, pi / 180, the unsigned conversion constant, 0.1f
+   and 0.05f (lbl_804CE038-lbl_804CE04C), ahead of the 32.0f and 0.5f of the function below, although their first loads
+   come later (fn_801445E8, fn_80145980, fn_80146554, fn_80145078, fn_8014531C). Functions that the link dropped must
+   have made them; the last two are what the start of the cloud process needs, which fn_80146BAC has inlined. These dead
+   helpers (force_active off, dead-stripped; declared, so the TU generator keeps them) make them here. They are two
+   because MWCC makes a conversion constant only after all literals of the same function. */
+void fe10_sdata2_order_80144324(void);
+}
+extern "C" {
+void fe10_sdata2_order_80144324_1(void);
+}
+extern "C" {
+#pragma push
+}
+extern "C" {
+#pragma force_active off
+}
+extern "C" {
+void fe10_sdata2_order_80144324(void) {
+    volatile float f;
+    volatile double d;
+    volatile unsigned int u = 0;
+    f = 0.0f;
+    f = 0.017453292f;
+    d = u;
 }
 }
-} /* namespace tu_asm */
+extern "C" {
+void fe10_sdata2_order_80144324_1(void) {
+    volatile float f;
+    f = 0.1f;
+    f = 0.05f;
+}
+}
+extern "C" {
+#pragma pop
+}
+extern "C" {
+static void MapCloud_UpdateMtx(MapCloud* cloud) {
+    Mtx view;
+    Mtx light;
+    f32 half = 32.0f;
+    Vec target = (Vec){half + cloud->x, half + cloud->y, -10.0f};
+    Vec eye = (Vec){half + cloud->x, half + cloud->y, 10.0f};
+    Vec up = (Vec){0.0f, -1.0f, 0.0f};
+    (fn_80312AC0)(view, &eye, &up, &target);
+    (fn_80312D2C)(light, -half, half, -half, half, 0.5f, 0.5f, 0.5f, 0.5f);
+    (fn_80312378)(light, view, cloud->mtx);
+}
+}
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80144324(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 32.0f; tu_f = 0.5f; } }
+#pragma pop
+extern "C" {
+void fn_80144324(MapCloud* cloud) {
+    MapWeather* weather = (fn_80083B84)(lbl_80386540);
+    if (!weather->active) return;
+    if (!(fn_80068D74)()) return;
+    cloud->x += weather->wind.x * weather->speed;
+    cloud->y += weather->wind.y * weather->speed;
+    MapCloud_UpdateMtx(cloud);
+}
+}
+#pragma pop
+} /* namespace tu_f0 */
 
 /* ---- fn_801444B8 from src/game/rL_80133EB4/fn_8014348C.cpp */
-namespace tu_f0 {
+namespace tu_f1 {
 #pragma push
 extern "C" {
 /* Screen effects drawn with GX: fades, weather overlay, sunlight, reflections. */
@@ -313,7 +322,7 @@ void fn_801444B8(void) {
 }
 }
 #pragma pop
-} /* namespace tu_f0 */
+} /* namespace tu_f1 */
 
 /* ---- fn_801445E8: not matching yet, assembled from the original instructions */
 /* no C version of fn_801445E8 yet */
@@ -690,7 +699,7 @@ asm void fn_80144938(void) {
 } /* namespace tu_asm */
 
 /* ---- fn_80144B2C from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #undef fn_8014348C
 extern "C" {
@@ -905,10 +914,10 @@ void fn_80144B2C(PC* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 /* ---- fn_80144BA8 from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #undef fn_801435E4
 #undef fn_80143660
@@ -1700,10 +1709,10 @@ extern "C" {
 void fn_80144BA8(void* p) { (fn_80144938)(p); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_80144BAC from src/game/rL_80133EB4/fn_80144BAC.cpp */
-namespace tu_f3 {
+namespace tu_f4 {
 #pragma push
 #undef fn_80134E90
 #undef fn_80134E98
@@ -1799,7 +1808,7 @@ extern "C" int fn_80144BAC(Part* p, Vec* wind, int a) {
     return 1;
 }
 #pragma pop
-} /* namespace tu_f3 */
+} /* namespace tu_f4 */
 
 /* ---- fn_80144CD0: not matching yet, assembled from the original instructions */
 /* no C version of fn_80144CD0 yet */
@@ -2645,7 +2654,7 @@ asm void fn_80145704(void) {
 } /* namespace tu_asm */
 
 /* ---- fn_801458B4 from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #undef fn_801435E4
 #define fn_801435E4 fn_801435E4__tu_inl
@@ -2675,10 +2684,10 @@ void fn_801458B4(PA* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 /* ---- fn_8014597C from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #undef fn_801435E4
 #undef fn_80143660
@@ -2783,7 +2792,7 @@ extern "C" {
 void fn_8014597C(void* p) { (fn_80145704)(p); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_80145980: not matching yet, assembled from the original instructions */
 /* no C version of fn_80145980 yet */
@@ -3862,7 +3871,7 @@ asm void fn_80146554(void) {
 } /* namespace tu_asm */
 
 /* ---- fn_80146928 from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #undef fn_80134E90
 #undef fn_80134E98
@@ -3937,10 +3946,10 @@ void fn_80146928(PD* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 /* ---- fn_801469BC from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #undef fn_801435E4
 #undef fn_80143660
@@ -4045,10 +4054,10 @@ extern "C" {
 void fn_801469BC(void* p) { (fn_80146554)(p); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_801469C0 from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
@@ -4057,10 +4066,10 @@ void fn_801469C0(P30* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_801469D4 from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #undef fn_80134E90
 #undef fn_80134E98
@@ -4133,10 +4142,10 @@ void fn_801469D4(PE* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 /* ---- fn_80146A44 from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #undef fn_801435E4
 #undef fn_80143660
@@ -4241,20 +4250,91 @@ extern "C" {
 void fn_80146A44(void* p) { (fn_80082230)(p); }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_80146A48 from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #pragma auto_inline off
 extern "C" {
 void fn_80146A48(void) {}
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
-/* ---- fn_80146A4C from src/game/rL_80133EB4/fn_80146A4C.cpp */
-namespace tu_f4 {
+/* ---- fn_80146A4C: not matching yet, assembled from the original instructions */
+/* no C version of fn_80146A4C yet */
+namespace tu_asm {
+extern "C" {
+asm void fn_80146A4C(void) {
+    nofralloc
+    opword 0x9421FFD0 /* 80146A4C  stwu r1, -0x30(r1) */
+    opword 0x7C0802A6 /* 80146A50  mflr r0 */
+    opword 0x3CA08038 /* 80146A54  lis r5, lbl_80386540@ha */
+    opword 0x7C641B78 /* 80146A58  mr r4, r3 */
+    opword 0x90010034 /* 80146A5C  stw r0, 0x34(r1) */
+    opword 0x38656540 /* 80146A60  addi r3, r5, lbl_80386540@l */
+    opword 0x93E1002C /* 80146A64  stw r31, 0x2c(r1) */
+    opword 0x4BF3A5E9 /* 80146A68  bl fn_80081050 */
+    opword 0x38000001 /* 80146A6C  li r0, 0x1 */
+    opword 0x38800000 /* 80146A70  li r4, 0x0 */
+    opword 0x98030030 /* 80146A74  stb r0, 0x30(r3) */
+    opword 0x3800012C /* 80146A78  li r0, 0x12c */
+    opword 0xC00295D8 /* 80146A7C  lfs f0, lbl_804CE038@sda21(r0) */
+    opword 0x7C7F1B78 /* 80146A80  mr r31, r3 */
+    opword 0x9083007C /* 80146A84  stw r4, 0x7c(r3) */
+    opword 0x98830033 /* 80146A88  stb r4, 0x33(r3) */
+    opword 0x98830034 /* 80146A8C  stb r4, 0x34(r3) */
+    opword 0x98830031 /* 80146A90  stb r4, 0x31(r3) */
+    opword 0xD0030038 /* 80146A94  stfs f0, 0x38(r3) */
+    opword 0xD003003C /* 80146A98  stfs f0, 0x3c(r3) */
+    opword 0xD0030040 /* 80146A9C  stfs f0, 0x40(r3) */
+    opword 0x9081000C /* 80146AA0  stw r4, 0xc(r1) */
+    opword 0x90810010 /* 80146AA4  stw r4, 0x10(r1) */
+    opword 0xC021000C /* 80146AA8  lfs f1, 0xc(r1) */
+    opword 0xB0030036 /* 80146AAC  sth r0, 0x36(r3) */
+    opword 0xC0010010 /* 80146AB0  lfs f0, 0x10(r1) */
+    opword 0xD0230054 /* 80146AB4  stfs f1, 0x54(r3) */
+    opword 0x90810014 /* 80146AB8  stw r4, 0x14(r1) */
+    opword 0xC0210014 /* 80146ABC  lfs f1, 0x14(r1) */
+    opword 0xD0030058 /* 80146AC0  stfs f0, 0x58(r3) */
+    opword 0x90810018 /* 80146AC4  stw r4, 0x18(r1) */
+    opword 0x9081001C /* 80146AC8  stw r4, 0x1c(r1) */
+    opword 0xC0010018 /* 80146ACC  lfs f0, 0x18(r1) */
+    opword 0xD023005C /* 80146AD0  stfs f1, 0x5c(r3) */
+    opword 0xC021001C /* 80146AD4  lfs f1, 0x1c(r1) */
+    opword 0xD0030060 /* 80146AD8  stfs f0, 0x60(r3) */
+    opword 0x90810020 /* 80146ADC  stw r4, 0x20(r1) */
+    opword 0xC0010020 /* 80146AE0  lfs f0, 0x20(r1) */
+    opword 0xD0230064 /* 80146AE4  stfs f1, 0x64(r3) */
+    opword 0xD0030068 /* 80146AE8  stfs f0, 0x68(r3) */
+    opword 0x88CD86E0 /* 80146AEC  lbz r6, lbl_804CA720@sda21(r0) */
+    opword 0x88AD86E1 /* 80146AF0  lbz r5, lbl_804CA721@sda21(r0) */
+    opword 0x888D86E2 /* 80146AF4  lbz r4, lbl_804CA722@sda21(r0) */
+    opword 0x880D86E3 /* 80146AF8  lbz r0, lbl_804CA723@sda21(r0) */
+    opword 0x98C10008 /* 80146AFC  stb r6, 0x8(r1) */
+    opword 0x98C30078 /* 80146B00  stb r6, 0x78(r3) */
+    opword 0x98A30079 /* 80146B04  stb r5, 0x79(r3) */
+    opword 0x9883007A /* 80146B08  stb r4, 0x7a(r3) */
+    opword 0x98A10009 /* 80146B0C  stb r5, 0x9(r1) */
+    opword 0x9881000A /* 80146B10  stb r4, 0xa(r1) */
+    opword 0x9801000B /* 80146B14  stb r0, 0xb(r1) */
+    opword 0x9803007B /* 80146B18  stb r0, 0x7b(r3) */
+    opword 0x4BFF4E8D /* 80146B1C  bl fn_8013B9A8 */
+    opword 0x880300B1 /* 80146B20  lbz r0, 0xb1(r3) */
+    opword 0x7FE3FB78 /* 80146B24  mr r3, r31 */
+    opword 0x981F0032 /* 80146B28  stb r0, 0x32(r31) */
+    opword 0x83E1002C /* 80146B2C  lwz r31, 0x2c(r1) */
+    opword 0x80010034 /* 80146B30  lwz r0, 0x34(r1) */
+    opword 0x7C0803A6 /* 80146B34  mtlr r0 */
+    opword 0x38210030 /* 80146B38  addi r1, r1, 0x30 */
+    opword 0x4E800020 /* 80146B3C  blr */
+}
+}
+} /* namespace tu_asm */
+
+/* ---- fn_80146B40 from src/game/rL_80133EB4/fn_8014348C.cpp */
+namespace tu_f1 {
 #pragma push
 #undef fn_80134E90
 #undef fn_80134E98
@@ -4304,65 +4384,6 @@ namespace tu_f4 {
 #undef fn_801435E0
 #undef fn_801436DC
 #undef fn_801442E0
-struct Color { u8 r, g, b, a; };
-struct WP {
-    u8 pad[0x30];
-    u8 x30; u8 x31; u8 x32; u8 x33; u8 x34; u8 pad35; s16 x36;
-    f32 x38, x3c, x40;
-    u8 pad44[0x54 - 0x44];
-    Vec x54, x60;
-    u8 pad6c[0x78 - 0x6C];
-    Color x78;
-    void* x7c;
-};
-struct MM { u8 pad[0xB1]; u8 xb1; };
-extern "C" {
-extern u8 lbl_80386540[];
-}
-extern "C" {
-extern Color lbl_804CA720;
-}
-extern "C" {
-extern WP* fn_80081050(void*, void*);
-}
-extern "C" {
-extern MM* fn_8013B9A8(void);
-}
-extern "C" {
-static inline void SetC(WP* w, Color c) { w->x78 = c; }
-}
-extern "C" {
-static inline void Set2(WP* w) {
-    Vec a = {0.0f, 0.0f, 0.0f};
-    w->x54 = a;
-    Vec b = {0.0f, 0.0f, 0.0f};
-    w->x60 = b;
-}
-}
-extern "C" {
-WP* fn_80146A4C(void* parent) {
-    WP* w = (fn_80081050)(lbl_80386540, parent);
-    w->x30 = 1;
-    w->x7c = 0;
-    w->x33 = 0;
-    w->x34 = 0;
-    w->x31 = 0;
-    w->x38 = 0.0f;
-    w->x3c = 0.0f;
-    w->x40 = 0.0f;
-    w->x36 = 300;
-    Set2(w);
-    SetC(w, lbl_804CA720);
-    w->x32 = (fn_8013B9A8)()->xb1;
-    return w;
-}
-}
-#pragma pop
-} /* namespace tu_f4 */
-
-/* ---- fn_80146B40 from src/game/rL_80133EB4/fn_8014348C.cpp */
-namespace tu_f0 {
-#pragma push
 #undef fn_8014348C
 #define fn_8014348C fn_8014348C__tu_inl
 #pragma auto_inline off
@@ -4522,7 +4543,7 @@ void fn_80146B40(WQ* w) {
 }
 }
 #pragma pop
-} /* namespace tu_f0 */
+} /* namespace tu_f1 */
 
 /* ---- fn_80146BAC: not matching yet, assembled from the original instructions */
 /* no C version of fn_80146BAC yet */
@@ -4735,7 +4756,7 @@ asm void fn_80146BAC(void) {
 } /* namespace tu_asm */
 
 /* ---- fn_80146EBC from src/game/rL_80133EB4/fn_small.cpp */
-namespace tu_f2 {
+namespace tu_f3 {
 #pragma push
 #undef fn_801475F4
 #undef fn_80147D78
@@ -4845,10 +4866,10 @@ extern "C" {
 void fn_80146EBC(P3C* p) { p->x3C = 0; }
 }
 #pragma pop
-} /* namespace tu_f2 */
+} /* namespace tu_f3 */
 
 /* ---- fn_80146EC8 from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #undef fn_80134E90
 #undef fn_80134E98
@@ -4946,10 +4967,10 @@ void fn_80146EC8(PF* p) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 /* ---- fn_80146F40 from src/game/rL_80133EB4/fn_801435E4.cpp */
-namespace tu_f1 {
+namespace tu_f2 {
 #pragma push
 #pragma auto_inline off
 #pragma use_lmw_stmw on
@@ -4970,6 +4991,6 @@ void fn_80146F40(WeatherProc* w, int from, int to, int n) {
 }
 }
 #pragma pop
-} /* namespace tu_f1 */
+} /* namespace tu_f2 */
 
 #pragma force_active off
