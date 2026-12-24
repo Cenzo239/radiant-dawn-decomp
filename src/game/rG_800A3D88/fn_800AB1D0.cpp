@@ -4,7 +4,6 @@
 
 extern "C" {
 
-extern const f32 lbl_804CD354;
 extern char lbl_80365488[];
 extern u8 lbl_80382220[];
 
@@ -379,12 +378,17 @@ void fn_800AE0A8(Battle* p) {
     }
 }
 
+/* Milliseconds per frame. A plain literal would become the left operand of the multiplies below. */
+static inline f32 FrameMs() {
+    return 16.666666f;
+}
+
 void fn_800AE13C(Battle* p) {
     struct Sub { u8 pad[0xF4]; Res54* f4; };
     UnitH* u = *fn_801D0784(p->m88, fn_801D038C(p->m88));
     Sub* r = (Sub*)(u != NULL ? u->m3f0 : NULL);
     int w = (int)fn_800A84A4(lbl_80365488 + 0x120);
-    int t = (int)((f32)w * lbl_804CD354);
+    int t = (int)((f32)w * FrameMs());
     switch (r->f4->m8) {
     case 0:
         fn_8017C218(2, p);
@@ -412,7 +416,7 @@ void fn_800AE230(Battle* p) {
         fn_800A4B00(p->m44, p->m70);
         fn_800A5F08(p->m44, p->m70, id);
         int w = (int)fn_800A84A4(lbl_80365488 + 0x13F);
-        p->m7c = (f32)w * lbl_804CD354;
+        p->m7c = (f32)w * FrameMs();
     }
 }
 

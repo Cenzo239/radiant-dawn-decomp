@@ -67,7 +67,6 @@ void fn_80306054(void*, void*);
 #endif
 void fn_8031292C(void*, f32, f32, f32);
 void fn_80307F10(void*, int, int);
-extern const f32 lbl_804CD610;
 void fn_800C986C(VO* o);
 
 
@@ -78,8 +77,8 @@ extern "C" {
 
 void fn_800C9918(VO* o) {
     u8 m[0x30];
-    f32 y = lbl_804CD610 / (f32)o->v12();
-    fn_8031292C(m, lbl_804CD610 / (f32)o->v11(), y, lbl_804CD610);
+    f32 y = 1.0f / (f32)o->v12();
+    fn_8031292C(m, 1.0f / (f32)o->v11(), y, 1.0f);
     fn_80307F10(m, 0x21, 1);
 }
 }

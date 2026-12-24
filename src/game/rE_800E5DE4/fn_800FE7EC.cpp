@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 /* Map-unit movement process (guessed): walks a MapUnit along a path string of
@@ -81,13 +82,11 @@ typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u
 extern "C" {
 typedef struct MapData { u8 pad[0xD]; u8 g0[0x2000]; u8 g1[0x1000]; } MapData;
 extern MapData lbl_803EC898;
-extern const f32 lbl_804CDB4C;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_80385090[];
 extern u8 lbl_803850B0[];
 extern u8 lbl_803851F0[];
 extern u8 lbl_803855CC[];
-extern u8 lbl_80367D50[];
 extern u8* lbl_804CB810;
 extern u8 lbl_804CB830;
 extern Pad* lbl_804CB5B8;
@@ -147,7 +146,7 @@ static inline BOOL CanFoot(Mv* p) {
     CD1* d = fn_800F47F4(p->unit);
     if (d == 0) return 0;
     if ((d->v10->b10 & 8) == 0) return 0;
-    return fn_800F0994((char*)lbl_80367D50 + 5) == p->f3A;
+    return fn_800F0994(STR_MOVE) == p->f3A;
 }
 
 struct Ev2 { virtual void v0(); virtual void v1(); virtual int v2(); };

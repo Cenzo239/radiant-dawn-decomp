@@ -17,6 +17,14 @@ struct CSlot {
     u8 x26;
 };
 extern "C" {
+/* The colour of a slot without one of its own, read by fn_801125B4. The first
+   constant of this TU, in .sdata2 right before this function's initialiser. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern Color lbl_804CDC40;
+#else
+extern const Color lbl_804CDC40;
+const Color lbl_804CDC40 = { 0x80, 0x80, 0x80, 0xFF };
+#endif
 void fn_80110D38(CSlot* s) {
     s->item = 0;
     s->uses = 0;

@@ -6,12 +6,6 @@
 
 extern "C" {
 
-extern const f32 lbl_804CD59C;
-extern const f32 lbl_804CD5A0;
-extern const f32 lbl_804CD5A4;
-extern const f32 lbl_804CD5A8;
-extern const f32 lbl_804CD5C8;
-extern const f32 lbl_804CD600;
 extern u8 lbl_80382930[];
 extern u8 lbl_803829C8[];
 extern u8 lbl_803829D8[];
@@ -117,14 +111,14 @@ void fn_800C8C3C(int t) {
     FadeS* s = lbl_804CB6DC;
     s->m32 = 1;
     s->m34 = 0;
-    s->m36 = t / lbl_804CD5C8;
+    s->m36 = t / 16.666666f;
 }
 
 void fn_800C8C90(int t) {
     FadeS* s = lbl_804CB6DC;
     s->m32 = 3;
     s->m34 = 0;
-    s->m36 = t / lbl_804CD5C8;
+    s->m36 = t / 16.666666f;
 }
 
 void fn_800C8CE4() {
@@ -185,11 +179,11 @@ u16 fn_800C9078() {
 
 void fn_800C9108() {
     fn_8007E154();
-    fn_8007E4E4(lbl_804CD5A0, lbl_804CD5A0, lbl_804CD5A0, lbl_804CD59C);
+    fn_8007E4E4(0.0f, 0.0f, 0.0f, 1.0f);
     fn_8007E174(0, 0x800);
     fn_8007E164();
     fn_800800D4(1);
-    fn_80080388(lbl_804CD5A0, lbl_804CD5A0, lbl_804CD5A8, lbl_804CD5A4);
+    fn_80080388(0.0f, 0.0f, 608.0f, 448.0f);
     fn_80080308();
 }
 
@@ -231,7 +225,7 @@ void fn_800C9280(BlurP* p) {
 }
 
 void fn_800C96A8(BlurP* p) {
-    p->m34 = fn_8017F68C(0, p->m38, p->m3c, 6 - p->m28, lbl_804CD600);
+    p->m34 = fn_8017F68C(0, p->m38, p->m3c, 6 - p->m28, 6.0f);
 }
 
 void fn_800C9718() {

@@ -4,12 +4,6 @@
 extern "C" {
 
 extern u8 lbl_804CB630;
-extern const f32 lbl_804CD264;
-extern const f32 lbl_804CD270;
-extern const f32 lbl_804CD284;
-extern const f32 lbl_804CD288;
-extern const f32 lbl_804CD28C;
-extern const f32 lbl_804CD298;
 extern u8 lbl_80381E58[];
 extern u8 lbl_80381E80[];
 extern u8 lbl_80382100[];
@@ -127,7 +121,7 @@ void fn_800A3FA4(WobbleProc* p) {
     f32 s;
     r = (f32)fn_8017F990(0, p->period);
     d = (f32)p->period;
-    s = fn_80295940(lbl_804CD270 * (r / d));
+    s = fn_80295940(3.1415927f * (r / d));
     a = p->amp * s;
     y = p->y + a;
     x = p->x;

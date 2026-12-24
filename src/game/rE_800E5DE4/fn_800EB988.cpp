@@ -70,8 +70,6 @@ extern void fn_800EFEB8(Handle*, int, BtlProc*);
 extern Vec fn_800D5C44(Handle*);
 extern Vec fn_800D5B4C(Handle*);
 extern void fn_800EE61C(const Vec&, int, BtlProc*);
-extern void fn_800EE1BC(const Vec&, BtlProc*);
-extern void fn_800EDE14(const Vec&, BtlProc*);
 extern void fn_800EB590(BtlProc*);
 extern BOOL fn_801CFE78(BSeq*, u16);
 extern int fn_801D0214(BSeq*, u16);
@@ -91,7 +89,10 @@ extern f32 fn_800D5F6C(Handle*);
 extern void fn_800E49AC(void*, f32);
 extern void fn_802549C4(const char*, const Vec&, f32);
 
+/* Only the per-function check needs this helper: it puts the strings of fn_800EB590 into the pool, in DOL
+ * order (lbl_803672A0). */
 #pragma pool_strings on
+#pragma readonly_strings on
 void pool_72a0() {
     const char* volatile s;
     s = "SFX_BMP_DAMAGE_DOOR_FINISH1"; /* 0x0 */
@@ -102,52 +103,40 @@ void pool_72a0() {
     s = "SFX_BMP_DAMAGE_DOWN1"; /* 0x72 */
     s = "SFX_BMP_DAMAGE_SPECIAL2"; /* 0x87 */
     s = "SFX_BMP_DAMAGE_SPECIAL1"; /* 0x9f */
-    s = "SFX_BMP_NO_DAMAGE1"; /* 0xb7 */
-    s = "\x8d""\\\x82""\xa6"""; /* 0xca */
-    s = "SFX_BMP_MISS1"; /* 0xcf */
-    s = "\x89""\x9c""\x8b""`\x82""P"; /* 0xdd */
-    s = "\x89""\x9c""\x8b""`\x82""Q"; /* 0xe4 */
-    s = "\x89""\x9c""\x8b""`\x82""R"; /* 0xeb */
-    s = "\x89""\x9c""\x8b""`\x82""S"; /* 0xf2 */
-    s = "\x89""\x9c""\x8b""`\x82""T"; /* 0xf9 */
-    s = "\x8f""\xe3""\x8d""U\x8c""\x82""\x82""P"; /* 0x100 */
-    s = "\x89""\xba""\x8d""U\x8c""\x82""\x82""P"; /* 0x109 */
-    s = "\x8d""U\x8c""\x82""\x82""P"; /* 0x112 */
-    s = "\x8f""\xe3""\x96""\x82""\x96""@\x82""P"; /* 0x119 */
-    s = "\x89""\xba""\x96""\x82""\x96""@\x82""P"; /* 0x122 */
-    s = "\x96""\x82""\x96""@\x82""P"; /* 0x12b */
-    s = "\x83""K\x81""[\x83""h"; /* 0x132 */
-    s = "\x92""e\x82""\xa9""\x82""\xea""\x82""P"; /* 0x139 */
-    s = "\x92""e\x82""\xa9""\x82""\xea""\x82""Q"; /* 0x142 */
-    s = "\x83""_\x83""\x81""\x81""[\x83""W"; /* 0x14b */
-    s = "\x89""\xf1""\x94""\xf0"""; /* 0x154 */
-    s = "magic"; /* 0x159 */
-    s = ""; /* 0x15f */
 }
 
-#define OUCH "\x8d""\\\x82""\xa6"""
 static inline void* Act(Handle* h) {
     return h->obj ? h->obj->actor : 0;
 }
 static inline void PopN(Vec v, int n, BtlProc* p) {
     fn_800EE61C(v, n, p);
 }
-static inline void Pop1(Vec v, BtlProc* p) {
-    fn_800EE1BC(v, p);
-}
-static inline void Pop2(Vec v, BtlProc* p) {
-    fn_800EDE14(v, p);
-}
 static inline void Snd(const char* s, const Vec& v) {
     Vec w;
     w = v;
     fn_802549C4(s, w, 0.0f);
 }
-static inline void Snd2(const char* s, Vec v) {
-    Vec w;
-    w = v;
-    fn_802549C4(s, w, 0.0f);
+/* Effects of a hit without damage, the counterpart of fn_800EB590. The DOL has no code of its own for it, only
+ * the copy inlined in fn_800EBB74 (see fn_800EBB74.cpp), but its sound name is in the string pool ahead of the
+ * strings of fn_800EB988, so the original function stood here. (The linker strips this copy; the prototype
+ * keeps it in the merged unit.) */
+#pragma push
+#pragma force_active off
+static void NoDamageFx(BtlProc* p);
+static void NoDamageFx(BtlProc* p) {
+    char* s = fn_800D621C(p->seq);
+    if (s) {
+        void* c = fn_800E3810(s, p);
+        if (c) {
+            fn_800E5BB0(c, p->h2->obj);
+            fn_800E49AC(c, fn_800D5F6C(p->h2));
+        }
+    }
+    Snd("SFX_BMP_NO_DAMAGE1", fn_800D5B4C(p->h2)); /* 0xb7 */
+    lbl_804CB5B8->Rumble(4);
 }
+#pragma pop
+#define OUCH "\x8d""\\\x82""\xa6""" /* 0xca */
 static inline void Item(BtlProc* p, u16 id) {
     if (fn_801CFE78(p->seq, id)) {
         Handle* h = fn_801D0784(p->seq, fn_801D0214(p->seq, id));
@@ -162,11 +151,6 @@ static inline void Item(BtlProc* p, u16 id) {
             }
         }
     }
-}
-static inline void Snd3(Handle* h) {
-    Vec w;
-    w = fn_800D5B4C(h);
-    fn_802549C4("SFX_BMP_MISS1", w, 0.0f);
 }
 static inline void Notify(BtlProc* p) {
     int i;

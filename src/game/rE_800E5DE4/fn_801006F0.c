@@ -1,4 +1,7 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
+#include "game/rE_800E5DE4/mapanim.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 typedef union PSlot {
@@ -24,45 +27,15 @@ typedef struct UProc {
     PSlot s50;     /* 0x50 */
 } UProc;
 
-typedef struct Probe { u8 pad[0x30]; void* a; } Probe;
-
-extern u8 lbl_80367D50[];
-extern u8 lbl_8038536C[];
-extern u8 lbl_80385120[];
-extern u8 lbl_80385148[];
 extern void* fn_800811E4(void*, void*);
-extern void* fn_800893E4(void*, void*, Probe*);
-#if TARGET_PC
-extern FE10_PROTO void* fn_80081050(void*, void *);
-#else
-extern void* fn_80081050(void*, int);
-#endif
-extern void fn_80104A70(void* a, void* b);
 extern void fn_800F6604(MapUnit*, char*);
-#if TARGET_PC
-extern FE10_PROTO int fn_800F0994(char*);
-#else
-extern void* fn_800F0994(char*);
-#endif
-#if TARGET_PC
-extern FE10_PROTO void fn_80102928(MapUnit*, int, int, int, void *);
-#else
-extern void fn_80102928(MapUnit*, void*, int, int, int);
-#endif
-extern u32 fn_800F201C(int);
 extern f32 fn_8001EDF8(int, f32, f32, f32, f32);
 extern void fn_800F3B50(MapUnit*, f32, f32);
 extern void fn_80083B78(void*);
 extern void fn_80083DC4(void*, int);
 extern f32 fn_800FB08C(MapUnit*, MapUnit*);
 extern f32 fn_800FB100(MapUnit*, f32, f32);
-#if TARGET_PC
-extern FE10_PROTO void fn_80102E10(MapUnit*, int, void *, f32, void*);
-#else
-extern void fn_80102E10(MapUnit*, int, int, f32, void*);
-#endif
 extern void fn_800F3F08(MapUnit*, int);
-extern int fn_80008C98(void*, int);
 
 void* fn_80100A04(MapUnit* u, s32 a, s32 b, void* parent) {
     UProc* p = fn_800811E4(lbl_8038536C, parent);
@@ -75,37 +48,11 @@ void* fn_80100A04(MapUnit* u, s32 a, s32 b, void* parent) {
 
 void fn_801006F0(UProc* p) {
     MapUnit* u;
-    fn_800F6604(p->unit, (char*)lbl_80367D50 + 0x15);
+    fn_800F6604(p->unit, STR_DAMAGE);
     u = p->unit;
     p->s38.i = u->x;
     p->s3C.i = u->y;
     p->s34.i = 0;
-}
-
-static inline void U2C(GXColor* c, u32 v) {
-    u32 t;
-    c->a = v;
-    t = v >> 24;
-    c->r = t;
-    t = v >> 16;
-    c->g = t;
-    t = v >> 8;
-    c->b = t;
-}
-static inline void SpawnFade(MapUnit* u) {
-    GXColor c;
-    Probe s;
-    UProc* q;
-    s.a = u;
-    fn_800893E4(lbl_80385120, fn_80104A70, &s);
-    q = fn_80081050(lbl_80385120, 3);
-    q->unit = u;
-    q->s40.i = 2;
-    U2C(&c, fn_800F201C(1));
-    q->s38.c = c;
-}
-static inline void PA(MapUnit* u, char* name) {
-    fn_80102928(u, fn_800F0994(name), 2, 0, 0);
 }
 
 void fn_80100834(UProc* p) {
@@ -115,7 +62,7 @@ void fn_80100834(UProc* p) {
     y = fn_8001EDF8(2, 0.5f + (f32)p->s3C.i, 0.5f + (f32)p->s44.i, 8.0f, (f32)p->s34.i);
     fn_800F3B50(p->unit, x, y);
     if (p->s34.i >= 8) {
-        fn_80102928(p->unit, (void*)-1, 0x10, 0, 0);
+        fn_80102928(p->unit, -1, 0x10, 0, 0);
         *(u8*)&p->s48 = 1;
         fn_80083B78(p);
     }
@@ -136,8 +83,6 @@ void fn_80100FA4(UProc* p) {
     Face(p->s34.m, p->unit, p);
     fn_800F3F08(p->s34.m, 0xFF);
 }
-
-static inline f32 L(f32 a, f32 b, int n, f32 t) { return fn_8001EDF8(2, a, b, (f32)n, t); }
 
 void fn_801013EC(UProc* p) {
     int n = 0x10;
@@ -170,8 +115,6 @@ void fn_80101268(UProc* p) {
     p->s34.m->angle = 64.0f * fn_800FB100(p->s34.m, p->s44.f, p->s48.f);
     fn_800F3F08(p->s34.m, 0);
 }
-
-typedef struct MC { u8 pad[0x30]; MapUnit* u; } MC;
 
 void fn_801016F8(UProc* p) {
     int n;
@@ -206,7 +149,7 @@ void fn_801018BC(UProc* p) {
     }
 }
 
-extern void fn_800E24F8(char*);
+extern void fn_800E24F8(const char*);
 extern int fn_8028DB44(int);
 extern int fn_8011B77C(void*, void*);
 extern void* lbl_804CA524;
@@ -221,10 +164,10 @@ void fn_80101B80();
 #endif
 
 void fn_80100A68(UProc* p) {
-    fn_800F6604(p->unit, (char*)lbl_80367D50 + 0x33);
+    fn_800F6604(p->unit, STR_BUMP);
     if (p->s34.m) {
         Face(p->unit, p->s34.m, p);
-        fn_800F6604(p->s34.m, (char*)lbl_80367D50 + 0x15);
+        fn_800F6604(p->s34.m, STR_DAMAGE);
         {
             MapUnit* q = p->s34.m;
             p->s38.i = q->x;
@@ -239,11 +182,7 @@ void fn_80100A68(UProc* p) {
     {
         int dx = fn_8028DB44(p->s40.i - p->s38.i);
         int d = dx + fn_8028DB44(p->s44.i - p->s3C.i);
-        char* b = (char*)lbl_80367D50;
-        char* n;
-        n = b + 0x28;
-        if (d >= 2) n = b + 0x1E;
-        fn_800E24F8(n);
+        fn_800E24F8(d >= 2 ? STR_SMITE : STR_TACKLE);
     }
     p->s48.f = 0.0f;
 }
@@ -265,20 +204,20 @@ void fn_80101C60(UProc* p) {
         if ((s8)k == -1) k = *(*(u8**)((u8*)u + 0xEC) + 0xE1);
         switch ((s8)k) {
         case 1:
-            n = (char*)lbl_80367D50 + 0xAD;
+            n = STR_WARP_F2;
             break;
         case 2:
-            n = (char*)lbl_80367D50 + 0xC1;
+            n = STR_WARP_T2;
             break;
         case 3:
-            n = (char*)lbl_80367D50 + 0xD5;
+            n = STR_WARP_W2;
             break;
         default:
-            n = (char*)lbl_80367D50 + 0xE9;
+            n = STR_WARP2;
             break;
         }
     } else {
-        n = (char*)lbl_80367D50 + 0xFB;
+        n = STR_RESCUE2;
     }
     c = fn_800E3A10(n, p);
     if (c) {

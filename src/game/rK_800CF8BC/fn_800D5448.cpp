@@ -3,10 +3,6 @@
 
 #pragma use_lmw_stmw on
 
-struct Color {
-    u8 r, g, b, a;
-};
-
 struct HelpWin {
     u32 flags;
     u8 pad4[0x100];
@@ -17,13 +13,6 @@ extern u8 lbl_80383F10[];
 extern u32 lbl_804CB700;
 extern u8 lbl_804CB728;
 extern int lbl_804CB72C;
-
-static const Color k0a = {0, 0, 0, 0xFF};
-static const Color k0b = {0, 0, 0, 0x40};
-static const Color k0c = {0, 0, 0, 0xFF};
-static const Color k0d = {0, 0, 0, 0x40};
-static const Color k1a = {0xC8, 0, 0, 0xFF};
-static const Color k1b = {0xC8, 0, 0, 0xFF};
 
 extern "C" {
 ItemProc* fn_80085EF8(u8);

@@ -17,7 +17,6 @@ struct WC { u8 p[0x18]; struct { u8 p[0x40]; f32 x, y; }* m18; u8 p1c[0x14]; f32
 f64 fn_80295CF0(f64);
 int fn_8017F990(int, int);
 f64 fn_80295940(f64);
-extern const f32 lbl_804CD270, lbl_804CD280;
 struct T18 { u8 p[0x40]; f32 x, y; };
 
 struct Ef { u8 p[0x38]; void* m38; int m3c; u8 p40[4]; s16 m44; u16 m46; f32 m48, m4c, m50; };
@@ -87,8 +86,8 @@ void fn_800A40B4(WC* w) {
     f32 y;
     r = (f32)fn_8017F990(0, w->m38);
     d = (f32)w->m38;
-    s = fn_80295940(lbl_804CD270 * (r / d));
-    a = w->m3c * s - lbl_804CD280 * w->m3c;
+    s = fn_80295940(3.1415927f * (r / d));
+    a = w->m3c * s - 0.5f * w->m3c;
     y = a * ny + w->m34;
     x = a * nx + w->m30;
     t->x = x;

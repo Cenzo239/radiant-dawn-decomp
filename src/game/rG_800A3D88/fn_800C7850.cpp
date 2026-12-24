@@ -1,8 +1,9 @@
 /* Round 20, exact (check_func.py --strict-references --symbol-map fn_800C7850.symbols.json: MATCH): fn_800C7850, fn_800C78FC, fn_800C79A0.
    Self-contained: fn_800C725C.cpp with its exported bodies removed plus the three functions.
-   Key fact: the face cache at lbl_803E7200 is four pooled file statics (res +0, key +0x20, del +0x40, ref +0x50), not one struct;
+   Key fact: the face cache at lbl_803E7200 is four pooled file statics (facecache.h), not one struct;
    the FaceCache struct used by the other files of this region describes the same memory. */
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/facecache.h"
 
 // Face fade processes and the shared face resource cache (lbl_803E7200).
 
@@ -82,17 +83,6 @@ void fn_800C7680(DimP* p);
 DimP* fn_800C777C(int idx, int to, int n, void* parent);
 
 
-/* Face resource cache: up to 8 loaded faces */
-struct FaceCache {
-    void* res[8];
-    void* key[8];
-    s16 del[8];
-    s16 ref[8];
-};
-
-extern FaceCache lbl_803E7200;
-
-
 #pragma push
 #pragma use_lmw_stmw on
 
@@ -130,12 +120,6 @@ u8 fn_800C7FF4();
 
 #pragma use_lmw_stmw off
 /* ---- from rG_800A3D88/wip/fn_800C7850.cpp ---- */
-/* The face cache at lbl_803E7200 is four file statics in the original (one pooled .bss base, per-array addi):
-   res +0x00, key +0x20, del +0x40, ref +0x50. */
-static void* sRes[8];
-static void* sKey[8];
-static s16 sDel[8];
-static s16 sRef[8];
 extern "C" {
 void* fn_800C7850() {
     for (int i = 0; i < 8; i++) {

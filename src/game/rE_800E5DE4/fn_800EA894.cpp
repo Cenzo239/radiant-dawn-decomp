@@ -1,28 +1,28 @@
 #include "game/rE_800E5DE4/types.h"
 #pragma auto_inline off
-typedef struct Ctl { u8 pad[0x18]; u32 flags; u8 pad1C[0x48]; GXColor col; u8 pad68[0x3C]; struct Sh* a4; int a8; } Ctl;
-typedef struct Cmd { u8 pad[0x18]; struct Sh* proc; u8 pad1C[0x14]; Ctl* ctl; } Cmd;
-typedef struct Sh { u8 pad[0x7C]; s8 x0; s8 y0; s8 x1; s8 y1; s16 h80; s16 h82; f32 f84; s16 h88; s16 h8A; f32 f8C; } Sh;
+/* GXColor as a C++ class: MWCC copies it byte by byte, a struct read in C mode (types.h in the linked unit) as one word. */
+struct Color { u8 r, g, b, a; };
+typedef struct Ctl { u8 pad[0x18]; u32 flags; u8 pad1C[0x48]; Color col; u8 pad68[0x3C]; struct Sh* a4; int a8; } Ctl; /* EvAnimCtl */
 typedef struct Sh2 { u8 pad[0x7C]; s8 x0; s8 y0; s8 x1; s8 y1; f32 f80; f32 f84; s16 h88; s16 h8A; f32 f8C; } Sh2;
 class Snd { public:
     virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4(); virtual void shake(int);
 };
-struct W : Vec { W(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
-struct V : Vec { V(const Vec& o) { x = o.x; y = o.y; z = o.z; } };
+/* A position and its copy for the by-reference argument of fn_802549C4 (not derived from Vec: types.h may be read as C). */
+struct W { f32 x, y, z; W(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
+struct V { f32 x, y, z; V(const W& o) { x = o.x; y = o.y; z = o.z; } };
 extern "C" {
 extern Snd* lbl_804CB5B8;
-extern u8 lbl_803EC898[];
-extern f32 fn_801142F0(void*, f32, f32);
 extern f32 fn_8001EF30(f32, f32, f32, f32);
 extern f32 fn_8001EBC8(int, f32, f32, f32, f32);
 extern f32 fn_8001ECE4(int, f32, f32, f32, f32);
 extern void fn_80312654(f32 (*)[4], int, f32);
 extern void fn_80312DB4(f32 (*)[4], const Vec*, Vec*);
-extern void fn_800E48AC(Cmd*, f32, f32, f32);
-extern void fn_800E4918(Cmd*, f32);
+extern void fn_800E48AC(EvCmd*, f32, f32, f32);
+extern void fn_800E4918(EvCmd*, f32);
 extern void fn_8013C14C(int, int, void*, f32);
-extern void fn_802549C4(const char*, const Vec&, f32);
+extern void fn_802549C4(const char*, const V&, f32);
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036707C) */
 void pool_707c() {
     const char* volatile s;
     s = "\x8f""\xf1"""; /* 0x0 */
@@ -68,10 +68,10 @@ void pool_707c() {
     s = ""; /* 0x20b */
 }
 
-static inline void SetCol(Cmd* c, int a) { GXColor col = {0x80, 0x80, 0x80, a}; GXColor t = col; c->ctl->col = t; }
-void fn_800EA894(Cmd* c) {
-    Sh2* p = (Sh2*)c->ctl->a4;
-    int st = c->ctl->a8;
+static inline void SetCol(EvCmd* c, int a) { Color col = {0x80, 0x80, 0x80, a}; Color t = col; ((Ctl*)c->ctl)->col = t; }
+void fn_800EA894(EvCmd* c) {
+    Sh2* p = (Sh2*)c->ctl->unkA4;
+    int st = c->ctl->unkA8;
     if (c->ctl->flags & 0x800) {
 /*P*/
         f32 bx;

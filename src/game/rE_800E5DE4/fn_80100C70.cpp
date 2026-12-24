@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 typedef struct Probe { u8 pad[0x30]; void* a; } Probe;
@@ -126,7 +127,6 @@ static inline int DirAngle(u8 c) {
 }
 
 
-extern u8 lbl_80367D50[];
 extern u8 lbl_8038536C[];
 extern u8 lbl_803EC898[];
 extern void* fn_800811E4(void*, void*);
@@ -135,7 +135,7 @@ extern f32 fn_800FB08C(MapUnit*, MapUnit*);
 extern f32 fn_80113F00(void*, f32, f32);
 extern f32 fn_80176A4C(f32, f32, f32, f32);
 extern int fn_8028DB44(int);
-extern void* fn_800E3810(char*, void*);
+extern void* fn_800E3810(const char*, void*);
 extern void fn_800E48AC(void*, f32, f32, f32);
 extern void fn_800E49AC(void*, f32);
 extern void fn_802549C4(char*, const Vec&, f32);
@@ -191,11 +191,7 @@ void fn_80100C70(R0C70* p) {
         {
             int dx = fn_8028DB44(p->x1 - p->x0);
             int d = dx + fn_8028DB44(p->y1 - p->y0);
-            char* b = (char*)lbl_80367D50;
-            char* n;
-            n = b + 0x28;
-            if (d >= 2) n = b + 0x1E;
-            c = fn_800E3810(n, p);
+            c = fn_800E3810(d >= 2 ? STR_SMITE : STR_TACKLE, p);
         }
         if (c) {
             fn_800E48AC(c, x, y, z);
@@ -207,7 +203,7 @@ void fn_80100C70(R0C70* p) {
         }
         {
             Vec w; Vec v; v.x=x; v.y=y; v.z=z; w=v;
-            fn_802549C4((char*)lbl_80367D50 + 0x3C, w, 0.0f);
+            fn_802549C4(STR_SFX_TACKLE, w, 0.0f);
         }
         fn_8013C14C(6, 2, p, 15.0f);
         lbl_804CB5B8->Rumble(8);

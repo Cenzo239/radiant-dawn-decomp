@@ -1,4 +1,7 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
+#include "game/rE_800E5DE4/mapanim.h"
+#include "game/rE_800E5DE4/mapproc.h"
 #pragma auto_inline off
 
 typedef struct Probe { u8 pad[0x30]; void* a; } Probe;
@@ -36,27 +39,13 @@ typedef struct Jump {
     u8 b6B;     /* 0x6B */
 } Jump;
 
-extern u8 lbl_80367D50[];
-extern u8 lbl_80385090[];
-extern u8 lbl_803850C8[];
 extern void fn_80104A70(void* a, void* b);
 extern void fn_80104AA4(void* a, void* b);
 extern void* fn_800893E4(void*, void*, Probe*);
-extern void* fn_80081050(void*, void*);
 extern void* fn_800811E4(void*, void*);
 extern int fn_801220A0(MapUnit*);
 extern int fn_800F4700(MapUnit*, char*);
 extern void fn_800F6604(MapUnit*, char*);
-#if TARGET_PC
-extern FE10_PROTO int fn_800F0994(char*);
-#else
-extern void* fn_800F0994(char*);
-#endif
-#if TARGET_PC
-extern FE10_PROTO void fn_80102928(MapUnit*, int, int, int, void *);
-#else
-extern void fn_80102928(MapUnit*, void*, int, int, int);
-#endif
 extern void fn_80083DC4(void*, int);
 extern void fn_80083B78(void*);
 extern void fn_800E24F8(char*);
@@ -79,15 +68,14 @@ static inline int State(R21D8* p) {
 
 void fn_801021D8(R21D8* p) {
     if (State(p) == 0) {
-        char* s = (char*)lbl_80367D50;
-        if (fn_800F4700(p->u, s + 0x107)) {
-            fn_800F6604(p->u, s + 0x107);
+        if (fn_800F4700(p->u, STR_TRANSFORM)) {
+            fn_800F6604(p->u, STR_TRANSFORM);
         }
     }
     switch (State(p)) {
     case 0:
     case 1:
-        fn_800E24F8((char*)lbl_80367D50 + 0x10C);
+        fn_800E24F8(STR_INCARNATION);
         p->u->flags |= 4;
         fn_800F68DC(p->u, 0);
         p->u->flags &= ~4;
@@ -95,21 +83,162 @@ void fn_801021D8(R21D8* p) {
     }
 }
 
-static inline void PA(MapUnit* u, char* name, int a, int b, int c) {
-    fn_80102928(u, fn_800F0994(name), a, b, c);
-}
-static inline void Fx(MapUnit* u, void* parent) {
-    Probe s;
-    R21D8* q;
-    s.a = u;
-    fn_800893E4(lbl_80385090, fn_80104A70, &s);
-    if (parent == 0) parent = (void*)3;
-    q = fn_80081050(lbl_80385090, parent);
-    q->u = u;
-}
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The scripts E_MuPush..E__MuDead (mapproc.h), between the jump tables of fn_800FFC58 and fn_8010316C. */
+extern void fn_80100978();
+extern void fn_801006F0();
+extern void fn_80100834();
+extern void fn_80100F40();
+extern void fn_80100A68();
+extern void fn_80100C20();
+extern void fn_80100EF8();
+extern void fn_80101228();
+extern void fn_80100FA4();
+extern void fn_801010A0();
+extern void fn_801010F0();
+extern void fn_8010151C();
+extern void fn_80101268();
+extern void fn_8010139C();
+extern void fn_801013EC();
+extern void fn_8010187C();
+extern void fn_80101568();
+extern void fn_801016A8();
+extern void fn_801016F8();
+extern void fn_801018BC();
+extern void fn_801019D8();
+extern void fn_80101C60();
+extern void fn_80101E30();
+extern void fn_801024F4();
+extern void fn_80102618();
+extern void fn_80102620();
+extern void fn_80102634();
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_8038536C[13] = {
+    (void*)0x2003, (void*)"E_MuPush",
+    (void*)0x2004, (void*)fn_80100978,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801006F0,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_80100760,
+    (void*)0x201A, (void*)fn_80100834,
+    0
+};
+void* lbl_803853A0[18] = {
+    (void*)0x2003, (void*)"E_MuTackle",
+    (void*)0x2004, (void*)fn_80100F40,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80100A68,
+    (void*)0x1110,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80100C20,
+    (void*)0x201A, (void*)fn_80100C70,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80100EF8,
+    (void*)0x100A,
+    0
+};
+void* lbl_803853E8[13] = {
+    (void*)0x2003, (void*)"E_MuRescue",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_80101228,
+    (void*)0x200F, (void*)fn_80100FA4,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801010A0,
+    (void*)0x201A, (void*)fn_801010F0,
+    0
+};
+void* lbl_8038541C[13] = {
+    (void*)0x2003, (void*)"E_MuDropOff",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_8010151C,
+    (void*)0x200F, (void*)fn_80101268,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_8010139C,
+    (void*)0x201A, (void*)fn_801013EC,
+    0
+};
+void* lbl_80385450[13] = {
+    (void*)0x2003, (void*)"E_MuSend",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_8010187C,
+    (void*)0x200F, (void*)fn_80101568,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801016A8,
+    (void*)0x201A, (void*)fn_801016F8,
+    0
+};
+void* lbl_80385484[19] = {
+    (void*)0x2003, (void*)"E_MuWarp",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_80101E38,
+    (void*)0x200F, (void*)fn_801018BC,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_801019D8,
+    (void*)0x200F, (void*)fn_80101B50,
+    (void*)0x11001,
+    (void*)0x200F, (void*)fn_80101C60,
+    (void*)0x200F, (void*)fn_80101E30,
+    (void*)0x21001,
+    0
+};
+void* lbl_803854D0[18] = {
+    (void*)0x2003, (void*)"E_MuTransform",
+    (void*)0x2004, (void*)fn_8010258C,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801021D8,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_80102300,
+    (void*)0x201A, (void*)fn_80102438,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_801024F4,
+    (void*)0x100A,
+    (void*)0x11001,
+    0
+};
+void* lbl_80385518[23] = {
+    (void*)0x2003, (void*)"E__MuDead",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_80102618,
+    (void*)0x200F, (void*)fn_80102620,
+    (void*)0x1110,
+    (void*)0x200F, (void*)fn_80102634,
+    (void*)0x201A, (void*)fn_801026F4,
+    (void*)0x1001,
+    (void*)0x200F, (void*)fn_80102714,
+    (void*)0x200F, (void*)fn_80102858,
+    (void*)0x100A,
+    (void*)0x63100C,
+    (void*)0xA1001,
+    (void*)0xA100A,
+    (void*)0x631001,
+    0
+};
+#pragma pop
+#endif
 
-
-void* fn_80102E10(MapUnit* u, int n, void* b, f32 ang, void* parent) {
+/* Starts a turn of n frames from the unit's angle to `to` (degrees), the short way round (see the copy in
+ * fn_800FC5D8.c). */
+#pragma push
+#pragma auto_inline on
+#pragma force_active off
+static void TurnTo(Turn* q, int n, f32 to) {
+    q->t = 0;
+    q->n = n;
+    q->target = to;
+    q->from = 0.015625f * (f32)q->u->angle;
+    q->to = to;
+    if ((f32)__fabs(q->from - to) > 180.0f) {
+        if (q->from > q->to) {
+            q->to += 360.0f;
+        } else {
+            q->from += 360.0f;
+        }
+    }
+}
+#pragma pop
+void* fn_80102E10(struct MapUnit* const u, int n, void* b, f32 ang, void* parent) {
     f32 f;
     int w;
     if (*(u16*)((u8*)u + 0x110) & 1) return 0;
@@ -134,38 +263,10 @@ void* fn_80102E10(MapUnit* u, int n, void* b, f32 ang, void* parent) {
             q = fn_800811E4(lbl_803850C8, parent);
             fn_800FCA40(q, u, b);
         }
-        q->t = 0;
-        q->n = n;
-        q->target = f;
-        q->from = 0.015625f * (f32)q->u->angle;
-        q->to = f;
-        if ((f32)__fabs(q->from - f) > 180.0f) {
-            if (q->from > q->to) {
-                q->to += 360.0f;
-            } else {
-                q->from += 360.0f;
-            }
-        }
+        TurnTo(q, n, f);
         return q;
     }
 }
-
-static inline int DirX(u8 d) {
-    switch (d) {
-    case 1: return -1;
-    case 2: return 1;
-    }
-    return 0;
-}
-static inline int DirY(u8 d) {
-    switch (d) {
-    case 4: return 1;
-    case 8: return -1;
-    }
-    return 0;
-}
-static inline int Scale(int t, f32 k) { return (f32)t * k; }
-
 
 void fn_801044A8(Jump* p) {
     f32 x, y, z;

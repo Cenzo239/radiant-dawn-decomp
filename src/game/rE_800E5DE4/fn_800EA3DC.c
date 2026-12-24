@@ -111,6 +111,24 @@ void fn_800EC358(BtlProc* b) {
     }
 }
 
+/* Only the per-function check needs this helper: it puts the strings of the functions before into the
+ * pool, in DOL order (lbl_803672A0). */
+#pragma push
+#pragma pool_strings on
+#pragma readonly_strings on
+void pool_72a0(void) {
+    const char* volatile s;
+    s = "SFX_BMP_DAMAGE_DOOR_FINISH1"; /* 0x0 */
+    s = "SFX_BMP_DAMAGE_DOOR1"; /* 0x1c */
+    s = "SFX_BMP_DAMAGE_FINISH1"; /* 0x31 */
+    s = "SFX_BMP_DAMAGE_THRUST1"; /* 0x48 */
+    s = "SFX_BMP_DAMAGE_UP1"; /* 0x5f */
+    s = "SFX_BMP_DAMAGE_DOWN1"; /* 0x72 */
+    s = "SFX_BMP_DAMAGE_SPECIAL2"; /* 0x87 */
+    s = "SFX_BMP_DAMAGE_SPECIAL1"; /* 0x9f */
+    s = "SFX_BMP_NO_DAMAGE1"; /* 0xb7 */
+}
+
 void fn_800EC3C8(BtlProc* b) {
     u8* d = b->unk30;
     if ((int)d[0xA] > 0x40) {
@@ -119,10 +137,11 @@ void fn_800EC3C8(BtlProc* b) {
         fn_801CEAE0(d);
         fn_80083DC4(b, 1);
     } else {
-        fn_80102C6C(fn_801D080C(d), (char*)lbl_803672A0 + 0xCA, 8, 0x20, 0);
+        fn_80102C6C(fn_801D080C(d), "\x8d""\\\x82""\xa6""", 8, 0x20, 0); /* pool + 0xca */
         fn_80083DC4(b, 0);
     }
 }
+#pragma pop
 
 void fn_800EC460(BtlProc* b) {
     b->unk44 = 0;

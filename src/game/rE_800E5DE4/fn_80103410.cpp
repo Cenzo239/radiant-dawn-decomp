@@ -1,5 +1,6 @@
 /* fn_80103410: exact (round m34). Helpers from fn_800FD7F0.cpp (exported bodies removed). */
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 /* Map-unit movement process (guessed): walks a MapUnit along a path string of
@@ -82,13 +83,11 @@ typedef struct P46B0 { u8 pad[0x30]; MapUnit* u; u16 b; u8 pad36[0x32]; s16 h; u
 extern "C" {
 typedef struct MapData { u8 pad[0xD]; u8 g0[0x2000]; u8 g1[0x1000]; } MapData;
 extern MapData lbl_803EC898;
-extern const f32 lbl_804CDB4C;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_80385090[];
 extern u8 lbl_803850B0[];
 extern u8 lbl_803851F0[];
 extern u8 lbl_803855CC[];
-extern u8 lbl_80367D50[];
 extern u8* lbl_804CB810;
 extern u8 lbl_804CB830;
 extern Pad* lbl_804CB5B8;
@@ -202,7 +201,7 @@ static inline BOOL CanFoot(Mv* p) {
     CD1* d = fn_800F47F4(p->unit);
     if (d == 0) return 0;
     if ((d->v10->b10 & 8) == 0) return 0;
-    return fn_800F0994((char*)lbl_80367D50 + 5) == p->f3A;
+    return fn_800F0994(STR_MOVE) == p->f3A;
 }
 static inline void MkVec(Vec* o, f32 x, f32 y, f32 z) {
     o->x = x;
@@ -267,10 +266,8 @@ static inline void Tail(Mv* p) {
         int dx, dy;
         u8* q;
         int x, y;
-        char* b;
         y = (s8)p->b43;
         x = (s8)p->b42;
-        b = (char*)lbl_80367D50;
         q = p->path;
         for (; *q != 0x40; q++) {
             int c = *q;
@@ -279,9 +276,9 @@ static inline void Tail(Mv* p) {
             if (fn_801181E8(&lbl_803EC898, (s8)(x + dx), (s8)(y + dy))->v8->b7 & 8) {
                 f32 z = fn_80113F00(&lbl_803EC898, (f32)x, (f32)y);
                 if (fn_80113F00(&lbl_803EC898, (f32)(x + dx * 2), (f32)(y + dy * 2)) < z) {
-                    p->f3C = fn_800F0994(b + 0xB);
+                    p->f3C = fn_800F0994(STR_CLIMB_UP);
                 } else {
-                    p->f3D = fn_800F0994(b + 0x10);
+                    p->f3D = fn_800F0994(STR_CLIMB_DOWN);
                 }
             }
             x += dx;

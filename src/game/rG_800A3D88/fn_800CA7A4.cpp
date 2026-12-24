@@ -4,8 +4,6 @@
 extern "C" {
 extern void* lbl_803E7260[6];
 void* fn_80077DB0(void*);
-extern const f32 lbl_804CD630;
-extern const f64 lbl_804CD620, lbl_804CD628;
 f64 fn_80295AA4(f64, f64);
 int fn_800CA1B4(char**, u32);
 char* fn_800776F8(char*, int*);
@@ -67,8 +65,8 @@ int fn_800CA7A4(char* s, int idx, f32 f) {
             }
         } else {
             f32 v = f * (m * (f32)fn_80077BF0());
-            f32 d = fn_80295AA4(lbl_804CD620, lbl_804CD628);
-            int h = (int)((f32)(int)(d * (v + lbl_804CD630 / d)) / d);
+            f32 d = fn_80295AA4(10.0, 0.0);
+            int h = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
             if (best < h) best = h;
         }
     }

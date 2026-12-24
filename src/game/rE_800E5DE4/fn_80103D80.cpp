@@ -1,4 +1,5 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma auto_inline off
 
 typedef struct Climb {
@@ -25,7 +26,6 @@ typedef struct CF { u8 pad[0x10]; u8 b10; } CF;
 typedef struct CD { u8 pad[0x10]; CF* v10; } CD;
 
 extern "C" {
-extern u8 lbl_80367D50[];
 extern u8 lbl_803EC898[];
 #if TARGET_PC
 extern FE10_PROTO p32ret fn_80102E10(MapUnit*, int, p32arg, f32, void*);
@@ -82,11 +82,11 @@ void fn_80103D80(Climb* p) {
     p->z1 = fn_80113F00(lbl_803EC898, (f32)p->x1, (f32)p->y1);
     if (p->z1 < p->z0) {
         p->f60 = 0.4f;
-        p->anim = fn_800F0994((char*)lbl_80367D50 + 0xB);
+        p->anim = fn_800F0994(STR_CLIMB_UP);
         fn_80083DC4(p, 0);
     } else {
         p->f60 = 0.6f;
-        p->anim = fn_800F0994((char*)lbl_80367D50 + 0x10);
+        p->anim = fn_800F0994(STR_CLIMB_DOWN);
         fn_80083DC4(p, 1);
     }
     if (fn_800F43F0(p->u)->v10->b10 & 1) {

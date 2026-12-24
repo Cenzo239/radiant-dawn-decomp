@@ -4,7 +4,6 @@
 
 extern "C" {
 extern char lbl_803657E8[];
-extern const f32 lbl_804CD3B8, lbl_804CD400;
 int fn_80007630(Mdl*, const char*);
 int fn_800B4000(Chr*, int, Vec*, int, int);
 f32 fn_8001E064(s16);
@@ -54,10 +53,10 @@ Vec fn_800B38F0(Chr* c, int i) {
     f32 m[12];
     Vec r = NodeVec(c, i);
     Vec d;
-    d.x = lbl_804CD3B8;
+    d.x = 0.0f;
     d.y = fn_800A7370(c->data, lbl_803657E8 + 0x16D);
     d.z = fn_800A7370(c->data, lbl_803657E8 + 0x176);
-    fn_80312654(m, 'y', lbl_804CD400 * fn_8001E064(c->m58));
+    fn_80312654(m, 'y', 0.017453292f * fn_8001E064(c->m58));
     fn_80312DB4(m, &d, &d);
     fn_80313460(&r, &d, &r);
     return r;

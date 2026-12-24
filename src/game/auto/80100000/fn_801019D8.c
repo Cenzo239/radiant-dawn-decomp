@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rE_800E5DE4/mapstr.h"
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO void * fn_800E3A10(char *, void *);
@@ -18,7 +19,6 @@ s32 fn_8011B77C();
 M2C_UNK fn_8017DB90();
 #endif
 extern u8 fn_801018F8[0xe0];
-extern u8 lbl_80367D50[0x140];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CA524;
 #else
@@ -45,20 +45,20 @@ void fn_801019D8(s8 *arg0) {
         }
         switch ((s8) var_r3) {                      /* irregular */
         case 1:
-            var_r3_2 = lbl_80367D50 + 0x53;
+            var_r3_2 = STR_WARP_F1;
             break;
         case 2:
-            var_r3_2 = lbl_80367D50 + 0x67;
+            var_r3_2 = STR_WARP_T1;
             break;
         case 3:
-            var_r3_2 = lbl_80367D50 + 0x7B;
+            var_r3_2 = STR_WARP_W1;
             break;
         default:
-            var_r3_2 = lbl_80367D50 + 0x8F;
+            var_r3_2 = STR_WARP1;
             break;
         }
     } else {
-        var_r3_2 = lbl_80367D50 + 0xA1;
+        var_r3_2 = STR_RESCUE1;
     }
     temp_r3 = fn_800E3A10(var_r3_2, arg0);
     if (temp_r3 != NULL) {

@@ -1,6 +1,8 @@
 // Register the event-process classes in their original order.
-// Initialized descriptor words and pointers reproduce the data pool at
-// 0x80384300; separate statics retain the original base-relative addressing.
+// The class tables (command words and pointers) are the .data block at 0x80384300, one object per DOL label:
+// the process factories (fn_800E5DE4.c, fn_800E7DDC.c, fn_800E7E70.c, fn_800EA3DC.c) pass them by name.
+// Defined here, they share the base register of the original. Five of them (lbl_80384398, lbl_80384618,
+// lbl_80384740, lbl_80384854, lbl_80384900) are not registered here.
 extern "C" {
 extern char lbl_80366F90[];
 extern char lbl_80366FA0[];
@@ -98,8 +100,9 @@ void fn_801774DC(void* p, int a);
 #endif
 void fn_80194524(void* p);
 void fn_800846BC(void*);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
 // Original address: 0x80384300.
-static void* descriptor000[] = {
+void* lbl_80384300[] = {
     (void*)0x2003,
     (void*)lbl_80366F90,
     (void*)0x2004,
@@ -114,7 +117,7 @@ static void* descriptor000[] = {
     (void*)0x0
 };
 // Original address: 0x80384330.
-static void* descriptor030[] = {
+void* lbl_80384330[] = {
     (void*)0x2003,
     (void*)lbl_80366FA0,
     (void*)0x2004,
@@ -140,7 +143,10 @@ static void* descriptor030[] = {
     (void*)0x2014,
     (void*)fn_800EFC04,
     (void*)0x631001,
-    (void*)0x0,
+    (void*)0x0
+};
+// Original address: 0x80384398.
+void* lbl_80384398[] = {
     (void*)0x2003,
     (void*)lbl_80366FB0,
     (void*)0x2004,
@@ -167,7 +173,7 @@ static void* descriptor030[] = {
     (void*)0x0
 };
 // Original address: 0x803843F8.
-static void* descriptor0F8[] = {
+void* lbl_803843F8[] = {
     (void*)0x2003,
     (void*)lbl_80366FBC,
     (void*)0x2004,
@@ -182,7 +188,7 @@ static void* descriptor0F8[] = {
     (void*)0x0
 };
 // Original address: 0x80384428.
-static void* descriptor128[] = {
+void* lbl_80384428[] = {
     (void*)0x2003,
     (void*)lbl_80366FCC,
     (void*)0x2004,
@@ -209,7 +215,7 @@ static void* descriptor128[] = {
     (void*)0x0
 };
 // Original address: 0x80384488.
-static void* descriptor188[] = {
+void* lbl_80384488[] = {
     (void*)0x2003,
     (void*)lbl_80366FD8,
     (void*)0x2004,
@@ -254,7 +260,7 @@ static void* descriptor188[] = {
     (void*)0x0
 };
 // Original address: 0x80384530.
-static void* descriptor230[] = {
+void* lbl_80384530[] = {
     (void*)0x2003,
     (void*)lbl_80366FE8,
     (void*)0x2004,
@@ -289,7 +295,7 @@ static void* descriptor230[] = {
     (void*)0x0
 };
 // Original address: 0x803845B0.
-static void* descriptor2B0[] = {
+void* lbl_803845B0[] = {
     (void*)0x2003,
     (void*)lbl_80366FF8,
     (void*)0x2004,
@@ -315,7 +321,10 @@ static void* descriptor2B0[] = {
     (void*)0x2014,
     (void*)fn_80104F18,
     (void*)0x631001,
-    (void*)0x0,
+    (void*)0x0
+};
+// Original address: 0x80384618.
+void* lbl_80384618[] = {
     (void*)0x2003,
     (void*)lbl_80367004,
     (void*)0x2004,
@@ -360,7 +369,7 @@ static void* descriptor2B0[] = {
     (void*)0x0
 };
 // Original address: 0x803846C0.
-static void* descriptor3C0[] = {
+void* lbl_803846C0[] = {
     (void*)0x2003,
     (void*)lbl_80367014,
     (void*)0x2004,
@@ -392,7 +401,10 @@ static void* descriptor3C0[] = {
     (void*)0x631001,
     (void*)0x200F,
     (void*)fn_800D6A64,
-    (void*)0x0,
+    (void*)0x0
+};
+// Original address: 0x80384740.
+void* lbl_80384740[] = {
     (void*)0x2003,
     (void*)lbl_80367020,
     (void*)0x2004,
@@ -409,7 +421,7 @@ static void* descriptor3C0[] = {
     (void*)0x0
 };
 // Original address: 0x80384778.
-static void* descriptor478[] = {
+void* lbl_80384778[] = {
     (void*)0x2003,
     (void*)lbl_80367030,
     (void*)0x2004,
@@ -434,7 +446,7 @@ static void* descriptor478[] = {
     (void*)0x0
 };
 // Original address: 0x803847D0.
-static void* descriptor4D0[] = {
+void* lbl_803847D0[] = {
     (void*)0x2003,
     (void*)lbl_8036703C,
     (void*)0x2004,
@@ -467,7 +479,10 @@ static void* descriptor4D0[] = {
     (void*)fn_800D6A64,
     (void*)0x200F,
     (void*)fn_800D6C38,
-    (void*)0x0,
+    (void*)0x0
+};
+// Original address: 0x80384854.
+void* lbl_80384854[] = {
     (void*)0x2003,
     (void*)lbl_8036704C,
     (void*)0x2004,
@@ -487,7 +502,7 @@ static void* descriptor4D0[] = {
     (void*)0x0
 };
 // Original address: 0x80384898.
-static void* descriptor598[] = {
+void* lbl_80384898[] = {
     (void*)0x2003,
     (void*)lbl_80367058,
     (void*)0x2004,
@@ -513,7 +528,10 @@ static void* descriptor598[] = {
     (void*)0x2014,
     (void*)fn_80104F18,
     (void*)0x631001,
-    (void*)0x0,
+    (void*)0x0
+};
+// Original address: 0x80384900.
+void* lbl_80384900[] = {
     (void*)0x2003,
     (void*)lbl_80366FE8,
     (void*)0x2004,
@@ -548,7 +566,7 @@ static void* descriptor598[] = {
     (void*)0x0
 };
 // Original address: 0x80384980.
-static void* descriptor680[] = {
+void* lbl_80384980[] = {
     (void*)0x2003,
     (void*)lbl_80367064,
     (void*)0x2004,
@@ -584,7 +602,7 @@ static void* descriptor680[] = {
     (void*)0x0
 };
 // Original address: 0x80384A04.
-static void* descriptor704[] = {
+void* lbl_80384A04[] = {
     (void*)0x2003,
     (void*)lbl_80367070,
     (void*)0x2004,
@@ -632,7 +650,7 @@ static void* descriptor704[] = {
     (void*)0x0
 };
 // Original address: 0x80384AB8.
-static void* descriptor7B8[] = {
+void* lbl_80384AB8[] = {
     (void*)0x2003,
     (void*)lbl_804CD990,
     (void*)0x2004,
@@ -666,20 +684,36 @@ static void* descriptor7B8[] = {
     (void*)0x0,
     (void*)0x0
 };
+#else
+extern void* lbl_80384300[];
+extern void* lbl_80384330[];
+extern void* lbl_803843F8[];
+extern void* lbl_80384428[];
+extern void* lbl_80384488[];
+extern void* lbl_80384530[];
+extern void* lbl_803845B0[];
+extern void* lbl_803846C0[];
+extern void* lbl_80384778[];
+extern void* lbl_803847D0[];
+extern void* lbl_80384898[];
+extern void* lbl_80384980[];
+extern void* lbl_80384A04[];
+extern void* lbl_80384AB8[];
+#endif
 void fn_800EB410() {
-    fn_800846BC(descriptor000);
-    fn_800846BC(descriptor030);
-    fn_800846BC(descriptor0F8);
-    fn_800846BC(descriptor128);
-    fn_800846BC(descriptor188);
-    fn_800846BC(descriptor230);
-    fn_800846BC(descriptor2B0);
-    fn_800846BC(descriptor3C0);
-    fn_800846BC(descriptor478);
-    fn_800846BC(descriptor4D0);
-    fn_800846BC(descriptor598);
-    fn_800846BC(descriptor680);
-    fn_800846BC(descriptor704);
-    fn_800846BC(descriptor7B8);
+    fn_800846BC(lbl_80384300);
+    fn_800846BC(lbl_80384330);
+    fn_800846BC(lbl_803843F8);
+    fn_800846BC(lbl_80384428);
+    fn_800846BC(lbl_80384488);
+    fn_800846BC(lbl_80384530);
+    fn_800846BC(lbl_803845B0);
+    fn_800846BC(lbl_803846C0);
+    fn_800846BC(lbl_80384778);
+    fn_800846BC(lbl_803847D0);
+    fn_800846BC(lbl_80384898);
+    fn_800846BC(lbl_80384980);
+    fn_800846BC(lbl_80384A04);
+    fn_800846BC(lbl_80384AB8);
 }
 }

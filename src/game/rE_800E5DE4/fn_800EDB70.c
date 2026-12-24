@@ -19,12 +19,12 @@ void fn_800EDBB8(MsgProc* m) {
     Vec s;
     fn_80011B90(0, &m->pos, &s);
     fn_8007E154();
-    fn_8007E4E4(s.x, s.y + m->offY, m->width, lbl_804CD9B8);
+    fn_8007E4E4(s.x, s.y + m->offY, m->width, 1.0f);
     fn_8007E374(m->font, 0x1C, 0x11);
     fn_8007E7DC(m->alpha);
     fn_8007E164();
     fn_800800D4(1);
-    fn_80080430(lbl_804CD9BC, lbl_804CD9C0, lbl_804CD9C0, lbl_804CD9C0, lbl_804CD9C4, lbl_804CD9C8);
+    fn_80080430(-64.0f, 0.0f, 0.0f, 0.0f, 128.0f, 24.0f);
     fn_80080578(0);
     fn_80080308();
     fn_8007E7F4();
@@ -103,12 +103,12 @@ void fn_800EDF7C(MsgProc* m) {
     Vec s;
     fn_80011B90(0, &m->pos, &s);
     fn_8007E154();
-    fn_8007E4E4(s.x + m->offY, s.y, m->width, lbl_804CD9B8);
+    fn_8007E4E4(s.x + m->offY, s.y, m->width, 1.0f);
     fn_8007E374(m->font, 0x1D, 0x11);
     fn_8007E7DC(m->alpha);
     fn_8007E164();
     fn_800800D4(1);
-    fn_80080430(lbl_804CD9EC, lbl_804CD9C0, lbl_804CD9C0, lbl_804CD9C0, lbl_804CD9F0, lbl_804CD9C8);
+    fn_80080430(-28.0f, 0.0f, 0.0f, 0.0f, 56.0f, 24.0f);
     fn_80080578(0);
     fn_80080308();
     fn_8007E7F4();
@@ -118,7 +118,7 @@ void fn_800EE044(MsgProc* m) {
     m->timer = 0;
     m->alpha = 0xFF;
     m->font = fn_8001D3B4(lbl_80367458);
-    m->offY = -32.0f; /* lbl_804CD9F4 */
+    m->offY = -32.0f;
     fn_80177284(fn_800EDF7C, m);
 }
 

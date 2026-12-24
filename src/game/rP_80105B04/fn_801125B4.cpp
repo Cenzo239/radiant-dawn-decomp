@@ -1,19 +1,10 @@
+/* fn_801125B4: the colour of a slot, its own one or the one of its item kind. */
 #include "game/rP_80105B04/rp.h"
 struct Color { u8 r, g, b, a; };
 struct IT { u8 pad[0x2C]; u8 kind; };
 struct CS { IT* item; u8 uses; u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 f10 : 1; u8 f08 : 1; u8 f04 : 1; u8 f02 : 1; u8 f01 : 1; char name[0x18]; s8 mt, hit, crt, wt; Color col; };
 extern "C" {
 extern Color lbl_804CDC40;
-static Color k0 = {0x80,0x80,0x80,0xff};
-static Color k1 = {0,0,0,0x80};
-static Color k2 = {0xff,0x20,0x20,0xff};
-static Color k3 = {0x20,0xff,0x20,0xff};
-static Color k4 = {0x20,0x20,0xff,0xff};
-static Color k5 = {0x80,0x80,0x20,0xff};
-static Color k6 = {0x80,0x20,0x80,0xff};
-static Color k7 = {0x80,0x40,0x20,0xff};
-static Color k8 = {0x20,0x80,0x80,0xff};
-static Color k9 = {0x80,0x80,0x80,0xff};
 const Color* fn_80108774(CS* s);
 static inline const Color* T1() { Color t = lbl_804CDC40; return &t; }
 static inline const Color* T2() { return T1(); }
@@ -25,19 +16,30 @@ static inline const Color* A3(CS* s) { if (s->f20) { if (s->f20) return &s->col;
 static inline const Color* A4(CS* s) { if (s->f20) { if (s->f20) return &s->col; return A3(s); } { Color t = lbl_804CDC40; return &t; } }
 static inline const Color* A5(CS* s) { if (s->f20) { if (s->f20) return &s->col; return A4(s); } { Color t = lbl_804CDC40; return &t; } }
 static inline const Color* Ax(CS* s) { if (s->f20) return &s->col; return A5(s); }
+/* The colours of the item kinds, in kind order. As inlines ahead of the function their
+   initialisers come before the one of the result in .sdata2 (lbl_804CDC68), as in the DOL. */
+static inline Color Kind0() { Color t = {0x80, 0x80, 0x80, 0xFF}; return t; }
+static inline Color Kind1() { Color t = {0, 0, 0, 0x80}; return t; }
+static inline Color Kind2() { Color t = {0xFF, 0x20, 0x20, 0xFF}; return t; }
+static inline Color Kind3() { Color t = {0x20, 0xFF, 0x20, 0xFF}; return t; }
+static inline Color Kind4() { Color t = {0x20, 0x20, 0xFF, 0xFF}; return t; }
+static inline Color Kind5() { Color t = {0x80, 0x80, 0x20, 0xFF}; return t; }
+static inline Color Kind6() { Color t = {0x80, 0x20, 0x80, 0xFF}; return t; }
+static inline Color Kind7() { Color t = {0x80, 0x40, 0x20, 0xFF}; return t; }
+static inline Color Kind8() { Color t = {0x20, 0x80, 0x80, 0xFF}; return t; }
 Color fn_801125B4(CS* s) {
-    Color c = k9;
+    Color c = {0x80, 0x80, 0x80, 0xFF};
     if (s->f20) { c = *Ax(s); } else {
         switch (s->item ? s->item->kind : 0) {
-        case 0: { Color t = k0; c = t; break; }
-        case 1: { Color t = k1; c = t; break; }
-        case 2: { Color t = k2; c = t; break; }
-        case 3: { Color t = k3; c = t; break; }
-        case 4: { Color t = k4; c = t; break; }
-        case 5: { Color t = k5; c = t; break; }
-        case 6: { Color t = k6; c = t; break; }
-        case 7: { Color t = k7; c = t; break; }
-        case 8: { Color t = k8; c = t; break; }
+        case 0: c = Kind0(); break;
+        case 1: c = Kind1(); break;
+        case 2: c = Kind2(); break;
+        case 3: c = Kind3(); break;
+        case 4: c = Kind4(); break;
+        case 5: c = Kind5(); break;
+        case 6: c = Kind6(); break;
+        case 7: c = Kind7(); break;
+        case 8: c = Kind8(); break;
         }
     }
     return c;

@@ -3,9 +3,10 @@
    "...bss.0" = lbl_803E8FF0). Hand-written; the original is the compiler's
    __sinit for roughly
 
-       static FixedArray<Item, 16> sObj;        // lbl_803E8FF0+0x10, destructor fn_80105B04
-       static Something sObj2;                  // +0x298 (12 bytes, zeroed), destructor fn_80105B6C
-       static Item sPool[300];                  // +0x2b0, Item ctor fn_80111B34, dtor fn_80111C24
+       FixedArray<Item, 16> sObj;               // lbl_803E9000, destructor fn_80105B04
+       Something sObj2;                         // lbl_803E9288, constructor zeroes its six s16
+       Item sPool[300];                         // lbl_803E92A0, Item ctor fn_80111B34, dtor
+                                                // fn_80111C24, array destructor fn_80105B6C
        Span all   = { 300, sPool };             // lbl_804CB750
        Span a     = { 100, sPool };             // lbl_804CB758
        Span b     = { 100, sPool + 100 };       // lbl_804CB760
@@ -36,30 +37,33 @@ extern Span lbl_804CB760;
 extern Span lbl_804CB768;
 extern Span lbl_804CB770;
 
+/* The .bss block at lbl_803E8FF0, in the original's order. The objects other units reach are
+   globals under their symbols.txt labels, so that this unit defines them; only this function
+   uses the chain records. MWCC pools globals and statics of one section alike. */
 static u32 sChainA[4];      /* +0x000 */
-static Arr16 sObj;          /* +0x010 */
-static u32 sObj2[3];        /* +0x298 */
+Arr16 lbl_803E9000;         /* +0x010 sObj */
+s16 lbl_803E9288[6];        /* +0x298 sObj2 */
 static u32 sChainB[3];      /* +0x2a4 */
-static Item sPool[300];     /* +0x2b0 */
+Item lbl_803E92A0[300];     /* +0x2b0 sPool */
 
 void fn_801059EC(void) {
     void* ca = sChainA;
-    sObj.n = 0x10;
-    sObj.p = sObj.a;
-    fn_8028BFD8(sObj.a, fn_80111B34, fn_80111C24, 0x28, 0x10);
-    __register_global_object(&sObj, fn_80105B04, ca);
-    memset(sObj2, 0, 0xc);
-    fn_8028BFD8(sPool, fn_80111B34, fn_80111C24, 0x28, 300);
+    lbl_803E9000.n = 0x10;
+    lbl_803E9000.p = lbl_803E9000.a;
+    fn_8028BFD8(lbl_803E9000.a, fn_80111B34, fn_80111C24, 0x28, 0x10);
+    __register_global_object(&lbl_803E9000, fn_80105B04, ca);
+    memset(lbl_803E9288, 0, 0xc);
+    fn_8028BFD8(lbl_803E92A0, fn_80111B34, fn_80111C24, 0x28, 300);
     __register_global_object(0, fn_80105B6C, sChainB);
     lbl_804CB750.n = 300;
-    lbl_804CB750.p = sPool;
+    lbl_804CB750.p = lbl_803E92A0;
     lbl_804CB758.n = 100;
-    lbl_804CB758.p = sPool;
+    lbl_804CB758.p = lbl_803E92A0;
     lbl_804CB760.n = 100;
-    lbl_804CB760.p = sPool + 100;
+    lbl_804CB760.p = lbl_803E92A0 + 100;
     lbl_804CB768.n = 100;
-    lbl_804CB768.p = sPool + 200;
+    lbl_804CB768.p = lbl_803E92A0 + 200;
     lbl_804CB770.n = 200;
-    lbl_804CB770.p = sPool + 100;
+    lbl_804CB770.p = lbl_803E92A0 + 100;
 }
 }

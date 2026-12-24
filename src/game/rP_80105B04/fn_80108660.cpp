@@ -1,6 +1,7 @@
 #include "game/rP_80105B04/rp.h"
-/* Small item and slot accessors, a weapon-triangle table load and lookup. */
-struct IF { u8 pad[5]; u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 lo : 4; };
+/* Small item accessors, a weapon-triangle table load and lookup. fn_80108660 itself is in
+   fn_80108678.cpp: it belongs to the item drawing TU, these functions to the item TU
+   (0x8010F4F0..), and a file that spans both makes one link unit of everything between. */
 struct ItemF {
     u8 pad0[0x12];
     u8 x12;
@@ -30,10 +31,6 @@ char* fn_802910CC(char* a, const char* b, int n);
 int fn_80290D04(char* a, int n, const char* f, ...);
 void* fn_8024BC94();
 
-static inline u16 B20(IF* s) { return s->b20; }
-int fn_80108660(IF* s) {
-    return B20(s) != 0;
-}
 void fn_8010F598(volatile u8* p) {
     if (*p & 0x80) *p |= 3;
 }

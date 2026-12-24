@@ -54,7 +54,6 @@ extern void* lbl_804CA58C;
 
 extern u8 lbl_80385120[];
 extern u8 lbl_80385148[];
-extern u8 lbl_80367D50[];
 extern UProc* fn_800811E4(void*, void*);
 extern void* fn_800893E4(void*, void*, Probe*);
 #if TARGET_PC
@@ -77,35 +76,6 @@ extern GXColor fn_800F201C(int);
 extern int fn_80008C98(void*, int);
 
 
-#pragma pool_strings on
-void pool_7d50() {
-    const char* volatile s;
-    s = "\x95""\xe0""\x82""\xab"""; /* 0x0 */
-    s = "\x88""\xda""\x93""\xae"""; /* 0x5 */
-    s = ""; /* 0xa */
-    s = "\x93""o\x82""\xe8"""; /* 0xb */
-    s = "\x8d""~\x82""\xe8"""; /* 0x10 */
-    s = "\x83""_\x83""\x81""\x81""[\x83""W"; /* 0x15 */
-    s = "EID_SMITE"; /* 0x1e */
-    s = "EID_TACKLE"; /* 0x28 */
-    s = "\x91""\xcc""\x93""\x96""\x82""\xbd""\x82""\xe8"""; /* 0x33 */
-    s = "SFX_BMP_DAMAGE_TACKLE1"; /* 0x3c */
-    s = "EID_QUICK_REWARP_F1"; /* 0x53 */
-    s = "EID_QUICK_REWARP_T1"; /* 0x67 */
-    s = "EID_QUICK_REWARP_W1"; /* 0x7b */
-    s = "EID_QUICK_REWARP1"; /* 0x8f */
-    s = "EID_RESCUE1"; /* 0xa1 */
-    s = "EID_QUICK_REWARP_F2"; /* 0xad */
-    s = "EID_QUICK_REWARP_T2"; /* 0xc1 */
-    s = "EID_QUICK_REWARP_W2"; /* 0xd5 */
-    s = "EID_QUICK_REWARP2"; /* 0xe9 */
-    s = "EID_RESCUE2"; /* 0xfb */
-    s = "\x95""\xcf""\x90""g"; /* 0x107 */
-    s = "EID_INCARNATION"; /* 0x10c */
-    s = "\x8e""\x80""\x96""S"; /* 0x11c */
-    s = "SFX_BMP_FADE_DIE_AWAY1"; /* 0x121 */
-    s = "\x91""\xd2""\x8b""@"; /* 0x138 */
-}
 
 static inline void Play(MapUnit* u, char* n) {
     fn_80102928(u, fn_800F0994(n), 2, 0, 0);

@@ -209,6 +209,14 @@ int fn_800CD920() {
     return !(OSGetResetCode() & 0x10000);
 }
 
+/* State names of the game sequence script lbl_803832E0 (.data). The original TU keeps them in its
+   .sdata2, after fn_800CD5F4's conversion constant and before fn_800CDE60's literals. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern const char lbl_804CD6D8[] = "MOVIE";
+extern const char lbl_804CD6E0[] = "TITLE";
+extern const char lbl_804CD6E8[] = "INTRO";
+#endif
+
 void fn_800CDADC() {
     s8 lang = fn_8024BC94()->lang;
     lbl_804CB704 = fn_80075FB4(lbl_80383960[lang][fn_801D09F0()], 0xC20);

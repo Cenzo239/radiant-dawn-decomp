@@ -1,3 +1,6 @@
+/* HP gauge windows shown over the units in battle ("E_OnBtWinProc"): the name plate (fn_800EE798) and the
+   drawing callback (fn_800EF25C). ShakeEnd stands before fn_800EE798 because the original has its 10.0f
+   in the constant pool ahead of that function's constants (lbl_804CDA0C). */
 #include "game/rE_800E5DE4/types.h"
 #pragma auto_inline off
 typedef struct G { u8 pad[0x30]; f32 x; f32 y; Handle* h; void* font; u8 alpha; u8 t; u8 dur; u8 amp; u8 side; u8 t2; u8 dur2; u8 b47; } G;
@@ -11,11 +14,65 @@ extern f32 fn_8001EF30(f32, f32, f32, f32);
 extern f32 fn_8001EF44(int, int, f32, f32);
 extern double fn_80295940(f32);
 extern double fn_80295534(f32);
+extern void fn_8007E154(void);
+extern void fn_8007E164(void);
+#if TARGET_PC
+extern FE10_PROTO void fn_8007E174(p32arg, int);
+extern FE10_PROTO void fn_8007E374(void*, p32arg, int);
+#else
+extern void fn_8007E174(int, int);
+extern void fn_8007E374(void*, int, int);
+#endif
+extern void fn_8007E4E4(f32, f32, f32, f32);
+extern void fn_8007E7DC(u8);
+extern void fn_8007E7F4(void);
+extern int fn_800CA3DC(void*, int, f32);
+extern void fn_800CB3A8(s16, int, int, int, int, void*, f32, f32, ...);
+extern void fn_800800D4(int);
+extern void fn_80080430(f32, f32, f32, f32, f32, f32);
+extern void fn_80080578(int);
+extern void fn_80080308(void);
 extern void fn_800EF0D8(f32, f32, G*, int, int);
-extern void fn_800EE798(G*, int, int, void*, f32, f32);
 extern void fn_800EEB3C(G*, int, int, int, int, f32, f32);
 extern void fn_800EE910(G*, int, int, int, int, f32, f32, f32, f32);
 extern void fn_800EEEC4(G*, int, int, int, f32, f32);
+
+/* Angle at the end of a shake of dur frames (two units per frame). A plain static function, inlined below:
+   a static inline would make its 10.0f only where it is expanded. */
+#pragma push
+#pragma auto_inline on
+#pragma force_active off
+static f32 ShakeEnd(f32 dur) {
+    return 20.0f * dur / 10.0f;
+}
+#pragma pop
+
+/* Name plate: the plate of level n and the name centred on it. */
+void fn_800EE798(G* p, int alpha, int n, void* name, f32 x, f32 y) {
+    if (name) {
+        int w;
+        if (n > 4) n = 4;
+        if (n < 0) n = 0;
+        fn_8007E154();
+        fn_8007E4E4(x, y, 402.0f, 1.0f);
+        fn_8007E174(0, 0x13);
+        fn_8007E7DC(alpha);
+        fn_8007E164();
+        w = fn_800CA3DC(name, -1, 1.0f);
+        fn_800CB3A8((0xA4 - w) / 2 + 0x36, 2, 1, 1, 0, name, 1.0f, 0.0f);
+        fn_8007E154();
+        fn_8007E4E4(x, y, 403.0f, 1.0f);
+        fn_8007E374(p->font, n, 0x11);
+        fn_8007E7DC(alpha);
+        fn_8007E164();
+        fn_800800D4(2);
+        fn_80080430(0.0f, 0.0f, 0.0f, 0.0f, 232.0f, 24.0f);
+        fn_80080578(0);
+        fn_80080308();
+        fn_8007E7F4();
+    }
+}
+
 void fn_800EF25C(G* p) {
     if (p->h && p->font && p->alpha) {
 /*P*/
@@ -49,7 +106,7 @@ void fn_800EF25C(G* p) {
             }
         }
         if (p->dur) {
-            f32 s = fn_8001EF30(0.0f, 20.0f * p->dur / 10.0f, p->dur, ++p->t);
+            f32 s = fn_8001EF30(0.0f, ShakeEnd(p->dur), p->dur, ++p->t);
             if (p->side == 0) {
                 { f32 t0 = fn_80295940(s); a = p->amp * (3.0f * t0); }
                 { f32 t0 = fn_80295534(s); b = p->amp * (2.0f * t0); }

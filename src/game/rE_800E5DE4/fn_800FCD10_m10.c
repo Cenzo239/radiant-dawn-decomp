@@ -51,7 +51,6 @@ typedef struct NameEnt {
     u8 unkA; /* 0x0A */
 } NameEnt;
 
-extern u8 lbl_80367D50[];
 extern CharDesc* fn_800F43F0(MapUnit*);
 extern NameEnt* fn_800F0AA8(int);
 extern int fn_800F0994(char*);

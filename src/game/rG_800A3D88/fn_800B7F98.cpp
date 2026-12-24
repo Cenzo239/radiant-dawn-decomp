@@ -4,7 +4,6 @@ extern char lbl_803657E8[];
 int fn_80007630(Mdl*, const char*);
 int fn_800B4000(Chr*, int, Vec*, int, int);
 void fn_800B33F4(Chr*, int);
-extern const f32 lbl_804CD3B8;
 struct Cx { u8 p[0x30]; Mdl* mdl; u8 p34[0x10]; f32 m44; u8 p48[8]; u32 m50; };
 static inline int NodeIdx(Chr* c, const char* nm) { if (c->mdl == NULL) return -1; return fn_80007630(c->mdl, nm); }
 static inline Vec GetNode(Chr* c, const char* nm) {
@@ -15,12 +14,12 @@ static inline Vec GetNode(Chr* c, const char* nm) {
 }
 int fn_800B93F8(Chr* c, f32* lo, f32* hi) {
     if (!(((Cx*)c)->m50 & 4)) return 0;
-    f32 d = lbl_804CD3B8;
+    f32 d = 0.0f;
     const char* nm = lbl_803657E8 + 0x26;
     Vec v = GetNode(c, nm);
     if (v.x < *lo) d = *lo - v.x;
     if (v.x > *hi) d = *hi - v.x;
-    if (lbl_804CD3B8 != d) {
+    if (0.0f != d) {
         ((Cx*)c)->m44 += d;
         fn_800B33F4(c, 0);
         return 1;
@@ -35,7 +34,6 @@ FE10_PROTO ptr32<void> fn_800A7460(ChrData*, const char*);
 void* fn_800A7460(ChrData*, const char*);
 #endif
 f32 fn_800A84A4(const char*);
-extern const f32 lbl_804CD43C;
 struct Pt { u8 p[0x50]; u32 m50; u8 p54[0x78-0x54]; ChrData* m78; u8 p7c[8]; f32 m84, m88; };
 struct C7 { u8 p[0x30]; Mdl* mdl; u8 p34[0x80-0x34]; Pt* m80; };
 static inline int Mov(C7* c, int k) { if (c->mdl == NULL) return 0; return fn_80008C98(c->mdl, k); }
@@ -56,7 +54,7 @@ int fn_800B7F98(C7* c) {
         if (p1->m78 != NULL) {
             sb = lbl_803657E8;
             if (fn_800A7460(p1->m78, sb + 0xFF) == NULL) {
-                p1->m84 = (f32)f1 * fn_800A84A4(sb + 0x251) / lbl_804CD43C;
+                p1->m84 = (f32)f1 * fn_800A84A4(sb + 0x251) / 10000.0f;
                 p1->m50 |= 0x200;
             }
         }
@@ -66,7 +64,7 @@ int fn_800B7F98(C7* c) {
         if (c->mdl == NULL) f2 = -1; else { int t = fn_80008CF0(c->mdl, 0x40); f2 = t; }
         p2 = c->m80;
         if (p2->m78 != NULL && fn_800A7460(p2->m78, lbl_803657E8 + 0x25E) == NULL) {
-            p2->m88 = (f32)f2 * fn_800A84A4(lbl_803657E8 + 0x267) / lbl_804CD43C;
+            p2->m88 = (f32)f2 * fn_800A84A4(lbl_803657E8 + 0x267) / 10000.0f;
             p2->m50 |= 0x400;
         }
         r = 1;
@@ -88,7 +86,6 @@ void fn_801780B8(T3*);
 void fn_80007A5C(M2*, u32);
 void fn_80178364(T3*);
 void fn_80178C98(T3*);
-extern const f32 lbl_804CD460;
 #pragma use_lmw_stmw off
 void fn_800C0A88(T3* t) {
     Ch3* c;
@@ -109,7 +106,7 @@ void fn_800C0A88(T3* t) {
         fn_80007A00(m, 0x10000000);
         fn_8000F3E4(h, 0x10000000);
         sv = m->frame;
-        m->frame = sv - lbl_804CD460;
+        m->frame = sv - 1.0f;
         int d = 4;
         f32 step = fn_80006CF8() / (f32)d;
         for (i = 0; i < 3; i++) {

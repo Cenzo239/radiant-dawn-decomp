@@ -1,4 +1,5 @@
-/* Layout part fade, split from fn_800D2560.cpp. lbl_804CD7D0 is the 0.0f constant: as an extern it keeps fcmpu a,0, where the literal flips the operands. */
+/* Layout part fade, split from fn_800D2560.cpp. The bare float condition `if (a)` compares a with 0.0f in that order
+ * (fcmpu a,0); `a != 0.0f` puts the literal first. */
 #include "game/rK_800CF8BC/types.h"
 
 #pragma use_lmw_stmw on
@@ -258,8 +259,6 @@ static inline WinProc* WinFind(char* s) {
 
 void fn_800D43B8(PartH* p, int t);
 
-static inline int nz(f32 a) { return a != 0.0f; }
-extern f32 lbl_804CD7D0;
 void fn_800D3218(Layout* l, f32 f) {
     u8 m = l->mode;
     if (m == 0) {
@@ -271,7 +270,7 @@ void fn_800D3218(Layout* l, f32 f) {
         int i = f;
         int next = (i + 1) % l->n;
         f32 a = 255.99f * (f - (f32)(int)f);
-        if (a != lbl_804CD7D0) {
+        if (a) {
             l->parts[next]->v0C(256.0f + a);
         }
         l->parts[i]->v0C(0x1FF - (int)a);

@@ -3,14 +3,13 @@
 // Talk/portrait windows: lbl_803E50D0 holds up to 8 face objects.
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the name string of the face script is .sdata2 (0x804CD580) */
 
 extern "C" {
 
 extern char lbl_80365E0C[];
 extern u8 lbl_80382898[];
 extern void* lbl_803E50D0[8];
-extern const f32 lbl_804CD564;
-extern const f32 lbl_804CD588;
 
 int fn_801D09F0();
 void fn_800068EC(void*, const char*, int);
@@ -74,6 +73,20 @@ struct Face {
     void* m68;
 };
 
+void fn_800C5D3C(Face* f);
+void fn_800C5D4C(Face* f);
+void fn_800C5D58(Face* f);
+void fn_800C5D90(Face* f);
+void fn_800C5E44(Face* f);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* script of the face process (fn_800C5EA4); its name sits in the literal pool between fn_800C4EDC's and fn_800C5D90's floats */
+void* lbl_803827C0[14] = {
+    (void*)0x2003, (void*)"E_Face", (void*)0x2004, (void*)fn_800C5E44, (void*)0x100A, (void*)0x200F, (void*)fn_800C5D3C,
+    (void*)0x2015, (void*)fn_800C5D4C, (void*)0x200F, (void*)fn_800C5D58, (void*)0x201A, (void*)fn_800C5D90, 0,
+};
+#endif
+
 void fn_800C5D3C(Face* f) {
     fn_800C7B18(f->m34->m0, 0);
 }
@@ -87,16 +100,16 @@ void fn_800C5D58(Face* f) {
 }
 
 void fn_800C5D90(Face* f) {
-    f32 s = f->m34->m25 / lbl_804CD588;
+    f32 s = f->m34->m25 / 255.0f;
     u32 fl = f->flags;
     if (fl & 0x80) {
         s += f->m40;
     }
     if (fl & 0x20000) {
-        s -= lbl_804CD564;
+        s -= 1.0f;
     }
     if (fl & 0x40000) {
-        s += lbl_804CD564;
+        s += 1.0f;
     }
     fn_800C4EDC(f, (int)f->x, (int)f->y, f->m42, 1, s);
 }

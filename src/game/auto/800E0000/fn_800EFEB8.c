@@ -1,50 +1,53 @@
-#include "game/auto/m2c_prelude.h"
-#pragma use_lmw_stmw on
-#if TARGET_PC
-FE10_PROTO void * fn_80081050(void *, void *);
-FE10_PROTO void fn_80083DC4(void *, int);
-FE10_PROTO void * fn_800893E4(void *, void *(*)(void *, void *), void *);
-#else
-s8 * fn_80081050();
-M2C_UNK fn_80083DC4();
-M2C_UNK fn_800893E4();
-#endif
-extern u8 fn_800EFE88[0x30];
-extern u8 lbl_80384F18[0x28];
+#include "game/rE_800E5DE4/evproc.h"
 
-void fn_800EFEB8(
-#if TARGET_PC
-s8 *arg0, s32 arg1, void *arg2
-#else
-s8 *arg0, s32 arg1, s32 arg2
-#endif
-) {
-    s32 temp_r3_2;
-    s32 temp_r4;
-    s8 *temp_r3;
+/* "E_OnBtVary" process: runs a unit's displayed HP from one value to another. */
+typedef struct VaryProc {
+    u8 pad0[0x30];
+    Handle* h;  /* 0x30 */
+    s32 t;      /* 0x34: frames done */
+    s32 n;      /* 0x38: frames in all */
+    u8 pad3C[4];
+    f32 from;   /* 0x40 */
+    f32 to;     /* 0x44 */
+} VaryProc;
 
-    if (arg0 != NULL) {
-        fn_800893E4(lbl_80384F18, fn_800EFE88, arg0);
-        temp_r3 = fn_80081050(lbl_80384F18, arg2);
-        M2C_FIELD(temp_r3, s8 **, 0x30) = arg0;
-        M2C_FIELD(temp_r3, f32 *, 0x40) = (f32) M2C_FIELD(arg0, s16 *, 6);
-        M2C_FIELD(temp_r3, f32 *, 0x44) = (f32) (arg1 + M2C_FIELD(M2C_FIELD(temp_r3, s8 **, 0x30), s16 *, 6));
-        M2C_FIELD(temp_r3, s32 *, 0x34) = 0;
-        M2C_FIELD(temp_r3, s32 *, 0x38) = arg1;
-        if (arg1 > 0) {
-            M2C_FIELD(temp_r3, s32 *, 0x38) = (s32) (M2C_FIELD(temp_r3, s32 *, 0x38) * 4);
-        }
-        temp_r4 = M2C_FIELD(temp_r3, s32 *, 0x38);
-        if (temp_r4 > 0x32) {
-            M2C_FIELD(temp_r3, s32 *, 0x38) = temp_r4 / 2;
-        }
-        if ((s32) M2C_FIELD(temp_r3, s32 *, 0x38) == 0) {
-            fn_80083DC4(temp_r3, 0x63);
-        }
-        temp_r3_2 = M2C_FIELD(temp_r3, s32 *, 0x38);
-        if (temp_r3_2 < 0) {
-            M2C_FIELD(temp_r3, s32 *, 0x38) = (s32) (temp_r3_2 - (temp_r3_2 * 2));
-        }
+extern void fn_80253EE4(char*, f32);
+
+/* Per frame: moves the HP towards the target, with a sound on every other frame while it rises. */
+void fn_800EFDB0(VaryProc* p) {
+    p->t++;
+    p->h->unk6 = fn_8001EF30(p->from, p->to, (f32)p->n, (f32)p->t);
+    fn_800D5AF0(p->h);
+    if (p->to > p->from && (p->t & 1)) {
+        fn_80253EE4((char*)lbl_80367458 + 0x28, 0.0f); /* "SFX_SYS_HP_RECOVER1" */
+    }
+    if (p->t >= p->n) {
+        fn_80083B78(p);
     }
 }
 
+/* Starts the HP change of a unit by diff (any one still running for it is ended first). */
+void fn_800EFEB8(Handle* h, int diff, void* parent) {
+    VaryProc* p;
+    if (h) {
+        fn_800893E4(lbl_80384F18, (int (*)(MsgProc*, s32*))fn_800EFE88, (s32*)h);
+        p = fn_80081050(lbl_80384F18, parent);
+        p->h = h;
+        p->from = h->unk6;
+        p->to = diff + p->h->unk6;
+        p->t = 0;
+        p->n = diff;
+        if (diff > 0) {
+            p->n *= 4;
+        }
+        if (p->n > 50) {
+            p->n /= 2;
+        }
+        if (p->n == 0) {
+            fn_80083DC4(p, 99);
+        }
+        if (p->n < 0) {
+            p->n -= p->n * 2;
+        }
+    }
+}

@@ -50,7 +50,6 @@ typedef struct Knock {
 typedef struct Mtx34 { f32 m[3][4]; } Mtx34;
 
 extern s32 lbl_803EC898[];
-extern u8 lbl_8038536C[];
 extern void* lbl_80367CA4[];
 extern f32 fn_8001EDF8(int, f32, f32, f32, f32);
 extern f32 fn_8001EF30(f32, f32, f32, f32);

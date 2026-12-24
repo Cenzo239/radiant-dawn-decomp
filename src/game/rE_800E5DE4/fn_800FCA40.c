@@ -1,4 +1,6 @@
 #include "game/rE_800E5DE4/mapunit.h"
+#include "game/rE_800E5DE4/mapstr.h"
+#include "game/rE_800E5DE4/mapproc.h"
 
 /* Map-unit effect processes (guessed): small processes that animate one
  * MapUnit (+0x30): colour fades, bobbing, jumps and anim swaps. Each class
@@ -46,7 +48,6 @@ typedef struct NameEnt {
     u8 unkA; /* 0x0A */
 } NameEnt;
 
-extern u8 lbl_80367D50[];
 extern CharDesc* fn_800F43F0(MapUnit*);
 extern NameEnt* fn_800F0AA8(int);
 extern int fn_800F0994(char*);
@@ -93,9 +94,9 @@ void fn_800FCA40(UProc* p, MapUnit* m, u16 f) {
             NameEnt* e = fn_800F0AA8(j);
             int k;
             if ((c->sub->flags & 8) && e->unkA) {
-                k = fn_800F0994((char*)lbl_80367D50);
+                k = fn_800F0994(STR_WALK);
             } else {
-                k = fn_800F0994((char*)lbl_80367D50 + 5);
+                k = fn_800F0994(STR_MOVE);
             }
             if (fn_800F4628(m, k)) {
                 p->s40.i = j;
@@ -229,6 +230,29 @@ void fn_800FD7B0(UProc* p) {
     p->s54.f = 0.0f;
     p->s58.f = 0.0f;
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The script E_UnitAway (mapproc.h), after the vector constant of fn_800FD51C. */
+extern void fn_800FD51C();
+extern void fn_800FD65C();
+void fn_800FD7D8(UProc* p);
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on
+void* lbl_803851F0[18] = {
+    (void*)0x2003, (void*)"E_UnitAway",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_800FD7D8,
+    (void*)0x200F, (void*)fn_800FD51C,
+    (void*)0x201A, (void*)fn_800FD65C,
+    (void*)0x200F, (void*)fn_800FD768,
+    (void*)0x201A, (void*)fn_800FD774,
+    (void*)0x200F, (void*)fn_800FD7B0,
+    (void*)0x201A, (void*)fn_800FD65C,
+    0
+};
+#pragma pop
+#endif
 
 void fn_800FD7D8(UProc* p) {
     MapUnit* m = p->unit;

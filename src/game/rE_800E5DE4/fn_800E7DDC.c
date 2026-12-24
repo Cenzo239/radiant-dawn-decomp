@@ -1,17 +1,15 @@
-/* NEAR MISS (size 0x90 vs 0x94): the original materialises the pool string
- * base+0x46 into r31 before calling fn_8002DD1C (string-literal + inline
- * artefact). With extern lbl_8036707C + offset the add is sunk into the else
- * branch. Probably needs the real string literals of the pool. */
-#include "game/rE_800E5DE4/types.h"
-extern EvProc* fn_80081194(void* type, void* parent);
+/* fn_800E7DDC: starter of the "EID_HEALINGHAND_HEAL" event process. The original builds the address of
+ * the skill name before it calls fn_8002DD1C: a string literal passed to the inline helper. */
+#include "game/rE_800E5DE4/evproc.h"
+
 extern void fn_800E5DE4(EvProc* p, void (*cb)(EvProc*), const char* name);
-extern int fn_8002DD1C(void*);
-extern s8 fn_800F0994(const char*);
-extern u8 lbl_803C8E80[];
-extern u8 lbl_8036707C[];
+extern u8 lbl_80384618[];
 
 #pragma pool_strings on
-void pool_707c() {
+#pragma readonly_strings on
+
+/* The whole pool in DOL order, so that this file alone gets the original string offsets. */
+void pool_707c(void) {
     const char* volatile s;
     s = "\x8f""\xf1"""; /* 0x0 */
     s = "SFX_BMP_MISS1"; /* 0x3 */
@@ -55,7 +53,9 @@ void pool_707c() {
     s = "EID_ONAGERSTONES"; /* 0x1fa */
     s = ""; /* 0x20b */
 }
-static inline void EvProc_SetSkill(EvProc* p, const char* name) {
+
+/* 0x6E: skill/weapon id looked up by name, or -1 in mode 2. */
+static inline void EvProc_SetSkill(EvProc* p, char* name) {
     if (fn_8002DD1C(lbl_803C8E80) == 2) {
         p->unk6E = -1;
     } else {
@@ -63,10 +63,8 @@ static inline void EvProc_SetSkill(EvProc* p, const char* name) {
     }
 }
 
-extern u8 lbl_80384618[];
-
 void fn_800E7DDC(void* parent, void (*cb)(EvProc*)) {
     EvProc* p = fn_80081194(lbl_80384618, parent);
     fn_800E5DE4(p, cb, "EID_HEALINGHAND_HEAL");
-    EvProc_SetSkill(p, "\x89""\x9c""\x8b""`\x82""T");
+    EvProc_SetSkill(p, "\x89""\x9c""\x8b""`\x82""T"); /* "mastery 5" */
 }

@@ -12,8 +12,6 @@ extern u8 lbl_803828F8[];
 extern u8 lbl_80382918[];
 extern void* lbl_803E50D0[8];
 extern u32 lbl_804CB700;
-extern const f32 lbl_804CD560;
-extern const f32 lbl_804CD588;
 
 f32 fn_8017F68C(int, f32, f32, f32, f32);
 void fn_80083B78(void*);
@@ -45,7 +43,7 @@ struct FadeP {
 void fn_800C725C(FadeP* p) {
     FaceX* f = (FaceX*)lbl_803E50D0[p->idx];
     if (f != NULL) {
-        f->m42 = fn_8017F68C(0, lbl_804CD560, lbl_804CD588, p->t, p->n);
+        f->m42 = fn_8017F68C(0, 0.0f, 255.0f, p->t, p->n);
         if (p->n == p->t) {
             fn_80083B78(p);
         } else {
@@ -88,7 +86,7 @@ void fn_800C7400(FadeP* p) {
         if (lbl_804CB700 & 1) {
             p->t = p->n;
         }
-        f->m42 = fn_8017F68C(0, p->from, lbl_804CD560, p->t, p->n);
+        f->m42 = fn_8017F68C(0, p->from, 0.0f, p->t, p->n);
         if (p->n == p->t) {
             fn_80083B78(p);
         } else {
@@ -222,46 +220,6 @@ void fn_800C7B18(void* name, int f) {
 
 void fn_800C7B50(void* name) {
     fn_800C3F64(fn_800C3FD0(name));
-}
-
-/* lbl_804CB6D4: pad/input state object */
-struct PadS {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31;
-    u16 m32;
-};
-
-extern PadS* lbl_804CB6D4;
-
-u32 fn_800C7F90() {
-    return lbl_804CB6D4->m32 & 1;
-}
-
-BOOL fn_800C7FA0() {
-    BOOL r = 0;
-    u16 v = lbl_804CB6D4->m32;
-    if ((v & 2) && (v & 4)) {
-        r = 1;
-    }
-    return r;
-}
-
-BOOL fn_800C7FC4() {
-    BOOL r = 0;
-    u16 v = lbl_804CB6D4->m32;
-    if ((v & 2) && (v & 8)) {
-        r = 1;
-    }
-    return r;
-}
-
-u16 fn_800C7FE8() {
-    return lbl_804CB6D4->m32;
-}
-
-u8 fn_800C7FF4() {
-    return lbl_804CB6D4->m30;
 }
 
 } // extern "C"
