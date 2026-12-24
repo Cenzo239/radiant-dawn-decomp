@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/more.h"
+#include "game/rC2_8005259C/u_80053E7C.h"
 #pragma use_lmw_stmw on
 extern "C" {
 void* fn_8012759C(void* u);
@@ -6,7 +7,6 @@ int fn_80108F68(void* p);
 void fn_80109094(void* p, int a, int b);
 void fn_8010904C(void* p);
 }
-extern u8 lbl_8037DF4C[];
 typedef struct SkB { u16 pad0 : 6; u16 b7 : 3; u16 b4 : 3; u16 pad1 : 4; } SkB;
 typedef struct U6 { u8 pad[0xec]; void* ec; u8 padf0[4]; UnitSub* f4; u8 padf8[4]; u8 fc; u8 padfd[5]; s8 x; s8 y; u8 pad104[8]; u32 flags; SkB sk; } U6;
 extern "C" void fn_8005556C(void) {
@@ -24,6 +24,31 @@ extern "C" void fn_8005556C(void) {
             }
     }
 }
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_8037DF4C[];
+#else
+extern "C" void fn_80055648(void* proc);
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, not part of the string pool */
+#pragma readonly_strings on
+/* E_RoundEquipRodCond: the equipped staff cures its unit (list made by fn_800556C0) */
+void* lbl_8037DF4C[17] = {
+    (void*)0x2003, (void*)"E_RoundEquipRodCond",
+    (void*)0x100A,
+    (void*)0x1001, /* 0: one unit */
+    (void*)0x200F, (void*)fn_80053E7C,
+    (void*)0x1206,
+    (void*)0x200F, (void*)fn_80055648,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80054B7C,
+    (void*)0x200F, (void*)fn_80053F34,
+    (void*)0x100C,
+    (void*)0x631001,
+    0,
+};
+#pragma pop
+#endif
+
 extern "C" int fn_800556C0(void* parent) {
     u8 buf[24];
         U6* u;

@@ -1,66 +1,8 @@
 /* Game heaps: a table of 16 named heaps, each a sorted free list of 32-byte-aligned blocks. */
-#include "game/rJ_800799AC/types.h"
-
-struct Heap;
-
-#if TARGET_PC
-/* Host: the heap keeps the Wii layout (32-byte block header, fn_80078484 walks it by
-   raw offset), so the links are 32-bit window offsets. */
-struct Block {
-    u32 v0;
-    u32 v4;
-    FE10_P32(Block) prev;  /* 0x08 */
-    FE10_P32(Block) next;  /* 0x0C */
-    int size;     /* 0x10 negative before alloc means from the top */
-    FE10_P32(Heap) heap;   /* 0x14 */
-    u8 p18[8];
-};
-
-struct Heap {
-    u32 magic;    /* 0x00 "HEAP" */
-    char name[12]; /* 0x04 */
-    FE10_P32(Heap) below;  /* 0x10 */
-    FE10_P32(Block) used;  /* 0x14 */
-    FE10_P32(Block) free;  /* 0x18 */
-    u32 size;     /* 0x1C */
-    u8 p20[0x2C - 0x20];
-    u32 v2C;      /* 0x2C */
-};
-static_assert(sizeof(Block) == 0x20, "Block");
-static_assert(sizeof(Heap) == 0x30, "Heap");
-
-#else
-struct Block {
-    u32 v0;
-    u32 v4;
-    Block* prev;  /* 0x08 */
-    Block* next;  /* 0x0C */
-    int size;     /* 0x10 negative before alloc means from the top */
-    Heap* heap;   /* 0x14 */
-    u8 p18[8];
-};
-
-struct Heap {
-    u32 magic;    /* 0x00 "HEAP" */
-    char name[12]; /* 0x04 */
-    Heap* below;  /* 0x10 */
-    Block* used;  /* 0x14 */
-    Block* free;  /* 0x18 */
-    u32 size;     /* 0x1C */
-    u8 p20[0x2C - 0x20];
-    u32 v2C;      /* 0x2C */
-};
-#endif
+#include "game/rJ_800799AC/heap.h"
 
 extern "C" {
 
-extern Heap* lbl_803CD868[16];
-extern u8 lbl_803CD8A8[0x38];
-extern u8* lbl_804CB5A0;
-extern u8* lbl_804CB5A4;
-extern Heap* lbl_804CB5A8;
-extern Heap* lbl_804CB5AC;
-extern Heap* lbl_804CB5B0;
 #if TARGET_PC
 FE10_PROTO extern unsigned int lbl_804CBF40;
 #else
@@ -226,7 +168,7 @@ Block* fn_80078218(Heap* h, int n) {
 }
 
 void fn_800784E0(void) {
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     lbl_804CB5A0 = (u8*)OSGetArenaLo();
     lbl_804CB5A4 = (u8*)OSGetArenaHi();
     lbl_804CB5A8 = 0;
@@ -234,23 +176,23 @@ void fn_800784E0(void) {
     for (int i = 0; i < 16; i++) {
         lbl_803CD868[i] = 0;
     }
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
 }
 
 u32 fn_8007857C(void) {
     u8* lo;
     u8* hi;
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     lo = lbl_804CB5A8 ? (u8*)lbl_804CB5A8 + lbl_804CB5A8->size : lbl_804CB5A0;
     hi = lbl_804CB5AC ? (u8*)lbl_804CB5AC : lbl_804CB5A4;
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
     return hi - lo;
 }
 
 void fn_80078C2C(const char* name) {
     int i;
     Heap** p;
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     p = lbl_803CD868;
     for (i = 0; i < 16; i++) {
         Heap* h = *p;
@@ -259,7 +201,7 @@ void fn_80078C2C(const char* name) {
         }
         p++;
     }
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
 }
 
 #define h ((Heap*)p)
@@ -272,7 +214,7 @@ void fn_80078E24(void* p) {
     Block* t2;
     Block* head2;
     if (p != 0) {
-        fn_8031DD44(lbl_803CD8A8 + 4);
+        fn_8031DD44(lbl_803CD8A8.mutex);
         b = (Block*)p - 1;
         p = ((Block*)p - 1)->heap;
         fn_80078484(h);
@@ -355,24 +297,24 @@ void fn_80078E24(void* p) {
             }
             h->free = head2;
         }
-        fn_8031DE20(lbl_803CD8A8 + 4);
+        fn_8031DE20(lbl_803CD8A8.mutex);
     }
 }
 #undef h
 
 void* fn_80079150(u32 n) {
     Block* b;
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     b = fn_80077F98(lbl_803CD868[0], n);
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
     return b + 1;
 }
 
 void* fn_800791B0(u32 n) {
     Block* b;
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     b = fn_80077F98(lbl_803CD868[0], n);
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
     return b + 1;
 }
 
@@ -386,7 +328,7 @@ void fn_80079210(void* p) {
     Block* b;
     Block* head;
     if (p != 0) {
-        fn_8031DD44(lbl_803CD8A8 + 4);
+        fn_8031DD44(lbl_803CD8A8.mutex);
         b = (Block*)p - 1;
         h = b->heap;
         fn_80078484(h);
@@ -469,7 +411,7 @@ void fn_80079210(void* p) {
             }
             h->free = head2;
         }
-        fn_8031DE20(lbl_803CD8A8 + 4);
+        fn_8031DE20(lbl_803CD8A8.mutex);
     }
 }
 
@@ -483,7 +425,7 @@ void fn_80079474(void* p) {
     Block* b;
     Block* head;
     if (p != 0) {
-        fn_8031DD44(lbl_803CD8A8 + 4);
+        fn_8031DD44(lbl_803CD8A8.mutex);
         b = (Block*)p - 1;
         h = b->heap;
         fn_80078484(h);
@@ -566,7 +508,7 @@ void fn_80079474(void* p) {
             }
             h->free = head2;
         }
-        fn_8031DE20(lbl_803CD8A8 + 4);
+        fn_8031DE20(lbl_803CD8A8.mutex);
     }
 }
 
@@ -581,7 +523,7 @@ void fn_800796D8(void* p) {
     Block* head2;
     if (p != 0) {
         if (p != 0) {
-        fn_8031DD44(lbl_803CD8A8 + 4);
+        fn_8031DD44(lbl_803CD8A8.mutex);
         b = (Block*)p - 1;
         p = ((Block*)p - 1)->heap;
         fn_80078484(h);
@@ -664,7 +606,7 @@ void fn_800796D8(void* p) {
             }
             h->free = head2;
         }
-        fn_8031DE20(lbl_803CD8A8 + 4);
+        fn_8031DE20(lbl_803CD8A8.mutex);
         }
     }
 }

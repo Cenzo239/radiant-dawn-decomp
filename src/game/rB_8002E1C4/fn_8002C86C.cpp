@@ -1,4 +1,13 @@
 #include "game/rB_8002E1C4/battle.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
+/* Only the per-function check needs this helper: the pool starts with the "" of the functions before this one. */
+#pragma push
+#pragma force_active off
+void StringPool_8002C86C(const char** p) {
+    p[0] = "";
+}
+#pragma pop
 
 /* Decides whether this battle plays the long animation, plus one scripted Ike vs Ashera case. */
 struct VObjB {
@@ -8,7 +17,6 @@ struct VObjB {
     virtual u32 buttons();
 };
 struct ItemL { u64 flags; };
-extern const char lbl_80361338[];
 extern void* lbl_804CA5AC;
 extern void* lbl_804CA59C;
 extern void* lbl_804CA588;
@@ -65,10 +73,10 @@ void fn_8002C86C(Battle* b) {
     BU* o = other(b, pick(b));
     BU* p = pick(b);
     if (o && p
-        && fn_80291188(fn_801283C0(o), lbl_80361338 + 1) == 0
-        && fn_80291188(fn_801283C0(p), lbl_80361338 + 9) == 0) {
+        && fn_80291188(fn_801283C0(o), "PID_IKE") == 0
+        && fn_80291188(fn_801283C0(p), "PID_ASTARTE") == 0) {
         Slot* w = fn_80030CF4(o);
-        if (w && fn_80291188(itemName(w), lbl_80361338 + 0x15) == 0) {
+        if (w && fn_80291188(itemName(w), "IID_RAGNELL") == 0) {
             fn_8011B060(o->u.x12c, lbl_804CA5AC, 2, 0);
             {
             u32 f = b->f15ec;

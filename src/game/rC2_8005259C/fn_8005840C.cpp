@@ -2,14 +2,14 @@
  * Levers for the saved registers: the second flag test goes through nested wrapper inlines (their depth puts
  * its loop index above the name pointer), and the process comes from a conditional expression. */
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 struct FlagTable { u8 pad[0x144]; const char* names[0x80]; u32 hashes[0x80]; u8 bits[0x10]; };
 struct Opt { u8 pad[0x8c]; u8 b8c; };
 struct Pr { u8 pad[0x40]; int a40; int a44; int a48; };
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_80361F9C[316];
 extern u32 lbl_804CB700;
-extern u8 lbl_8037E248[];
+extern void* lbl_8037E248[];
 u32 fn_80076D18(const char*);
 int fn_80291188(const char*, const char*);
 Opt* fn_8006074C(FlagTable*);
@@ -52,7 +52,7 @@ static inline bool flagGet(FlagTable* t, const char* const& name) {
     }
     return flagGetBit(t, flagFind(t, name));
 }
-static inline bool sceneFlag(FlagTable* t) { return flagGet(t, lbl_80361F9C); }
+static inline bool sceneFlag(FlagTable* t) { return flagGet(t, STR_EVENT_ADVANCE); }
 static inline bool sceneFlagSet(void) { return sceneFlag(&lbl_803CAB38); }
 static inline bool noScene(void) { return sceneFlagSet(); }
 
@@ -70,9 +70,9 @@ extern "C" Pr* fn_8005840C(int mode, void* parent) {
     if (mode == 0) {
         return 0;
     }
-    if (flagHas(&lbl_803CAB38, lbl_80361F9C)) {
+    if (flagHas(&lbl_803CAB38, STR_EVENT_ADVANCE)) {
         if (noScene()) {
-            if (fn_80085708(lbl_80361F9C + 0xd) == 0) {
+            if (fn_80085708("E_Event") == 0) {
                 return 0;
             }
         }

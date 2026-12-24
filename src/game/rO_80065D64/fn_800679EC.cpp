@@ -2,6 +2,8 @@
 /* Cursor unit, turn helpers, BGM tables, music fade process, 800677E4..80068EC4. */
 #include "game/rO_80065D64/trap.h"
 #pragma auto_inline off
+#pragma pool_strings on     /* the string pool lbl_803621D0 is .rodata */
+#pragma readonly_strings on
 
 struct FlagTable {
     u8 pad0[0x144];
@@ -57,8 +59,6 @@ extern void* fn_800D0864(const char*);
 extern void fn_800310E4(void*, int, int, int);
 extern void fn_8013F1C4(void);
 extern void fn_8013F204(void);
-extern char lbl_803621D0[];
-extern Unit* lbl_804CB568;
 extern Input* lbl_804CB5B8;
 extern Mode* fn_80060728(void*);
 extern void* fn_8010DD58(void*, int);
@@ -80,7 +80,6 @@ extern int fn_80060960(void*);
 extern int fn_80060988(void*);
 extern int fn_800609B0(void*);
 extern char** fn_8006074C(void*);
-extern char lbl_804CB56C[1];
 extern void fn_80252738(int, f32);
 extern void fn_80252850(int, f32);
 extern void* fn_8013B9A8(void);
@@ -350,7 +349,13 @@ void fn_80068E84(void* x, MenuItem* m);
 }
 
 extern "C" {
-/* from fn_800677E4.cpp: 2 of 99 words differ */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The variables of the original file. They stand here because fn_800677E4.cpp, whose functions use them, also
+   feeds the link unit of the map drawing process. */
+Unit* lbl_804CB568; /* fn_80067B78: the unit under the cursor whose range is on the map */
+u8 lbl_804CB56C;    /* fn_80068A4C..fn_80068AB4: the music of the map was stopped */
+#endif
+
 static inline void Show(Unit* u, u8 v) {
         fn_80114B44(&lbl_803EC898, 9, 0);
         fn_80114888(&lbl_803EC898, 6);
@@ -362,11 +367,11 @@ void fn_800679EC(Unit* u) {
     if (lbl_803CA870.f16) {
         fn_800453FC(&lbl_803CA870);
         Show(u, lbl_803CA870.f15);
-        fn_800310E4(fn_800D0864(lbl_803621D0), 0, 0x28, 0);
+        fn_800310E4(fn_800D0864("MMM_REMOVE"), 0, 0x28, 0);
     } else {
         fn_80045120(&lbl_803CA870, u);
         ShowMove(u);
-        fn_800310E4(fn_800D0864(lbl_803621D0 + 0xB), 0, 0x28, 0);
+        fn_800310E4(fn_800D0864("MMM_MOVE"), 0, 0x28, 0);
     }
     fn_8013F1C4();
 }

@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 class Snd { public:
     virtual void v08(); virtual void v0C(); virtual int v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
     virtual void v24(int);
@@ -10,12 +11,10 @@ struct GD { u8 pad[0x9e]; u8 b9e; };
 extern "C" {
 extern UL* lbl_804CB814;
 extern int lbl_803E7320[];
-extern const s16 lbl_804CA350;
 extern GD lbl_803CAB38;
 extern u8 lbl_803EC898[];
 extern u8 lbl_804CB818;
 extern u32 lbl_804CB700;
-extern char lbl_80361F9C[316];
 void fn_80058094(void);
 void fn_8011FE74(MU*, int);
 int fn_8010E2F4(UL*);
@@ -55,7 +54,7 @@ extern "C" void fn_80059704(BgObj* o) {
     {
         int t = lbl_803E7320[0];
         s16 c = t - fn_8010E2F4(lbl_804CB814);
-        lbl_803CAB38.b9e = maxS(c, lbl_804CA350);
+        lbl_803CAB38.b9e = maxS(c, 0);
     }
     fn_80185720();
     fn_80114D00(lbl_803EC898);
@@ -70,7 +69,7 @@ extern "C" void fn_80059704(BgObj* o) {
     }
     if (!(lbl_804CB700 & 0x10)) {
         Snd* v;
-        fn_80252418(lbl_80361F9C + 0x70, 0.0f);
+        fn_80252418("BGM_SELECT2", 0.0f);
         v = fn_8024F3FC(0);
         if (v && v->v10()) {
             v->v24(0x1f4);

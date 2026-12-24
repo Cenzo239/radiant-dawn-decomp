@@ -11,7 +11,7 @@
  * reference (so it is coloured with the own locals, after all inline locals); the second copy has its own
  * declaration order (inline locals are coloured in reverse declaration order).
  */
-#include "game/rC2_8005259C/base.h"
+#include "game/rO_80065D64/types.h"
 #pragma use_lmw_stmw on
 
 struct Unit;
@@ -54,8 +54,6 @@ extern "C" {
 extern TradeSlot lbl_803CB4D0[2][7];
 extern Context lbl_803CA870;
 extern u8 lbl_803CAB38[];
-extern u8 lbl_8037F870[];
-extern char lbl_8037F8E4[];
 extern char lbl_804CA380[8];
 Proc* fn_80081194(void* script, Proc* parent);
 FSlot* fn_80111C78(FSlot* d, FSlot* s);
@@ -129,6 +127,55 @@ static inline int FirstEnabled(int side)
         }
     }
     return i;
+}
+
+extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_8037F870[];
+extern char lbl_8037F8E4[];
+#else
+void fn_80063DFC(TradeProc* o);
+void fn_800642B4(TradeProc* o);
+void fn_8006436C(TradeProc* o);
+void fn_800649AC(TradeProc* o);
+void fn_80064AF4(TradeProc* o);
+void fn_800650DC(TradeProc* o);
+void fn_8006556C(TradeProc* o);
+void fn_800656A4(TradeProc* o);
+
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, before the string pool of the functions */
+#pragma readonly_strings on
+/* Script of the same screen when fn_800659B0 starts it: it fades in and out by itself and ends. Command words as in
+ * lbl_8037F800 (auto/80060000/fn_800656BC.cpp), and 0x2102 screen fade (kind, milliseconds), 0x1104 wait for it. */
+void* lbl_8037F870[29] = {
+    (void*)0x2003, (void*)"E_TradeFromBase",
+    (void*)0x2005, (void*)fn_80063DFC,  /* draw */
+    (void*)0x2004, (void*)fn_800656A4,  /* close the help window */
+    (void*)0x22102, (void*)200,
+    (void*)0x1104,
+    (void*)0x1001,                      /* 0: pick the first item */
+    (void*)0x200F, (void*)fn_800642B4,
+    (void*)0x201A, (void*)fn_8006436C,
+    (void*)0x11001,                     /* 1: pick the second item, exchange the two */
+    (void*)0x200F, (void*)fn_800649AC,
+    (void*)0x201A, (void*)fn_80064AF4,
+    (void*)0x200F, (void*)fn_800650DC,
+    (void*)0x100C,
+    (void*)0x21001,                     /* 2: write the items back to the units and leave */
+    (void*)0x200F, (void*)fn_8006556C,
+    (void*)0x32102, (void*)200,
+    (void*)0x1104,
+    0,
+};
+#pragma pop
+
+/* Strings of inline functions of the original: the compiler keeps each one as an object of its own, outside the string
+ * pool and in writable memory, after the tables. */
+char lbl_8037F8E4[] = "MESS_COMMON_HELP00";          /* message of the help window (fn_800656BC, fn_800659B0) */
+char lbl_8037F8F8[] = "SFX_SYS_CURSOR_WINDOW_MOVE1"; /* sound of the cursor in fn_8006436C */
+char lbl_8037F914[] = "SFX_SYS_CURSOR_WINDOW_MOVE1"; /* the same in fn_80064AF4 */
+#endif
 }
 
 extern "C" void fn_800659B0(Proc* parent, u8 x45, s8 side, s8 index)

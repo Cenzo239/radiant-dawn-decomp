@@ -1,5 +1,6 @@
 /* GParticle.c update. Paired-single loads and stores go through OSFastCast-style inline asm. */
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_8001528C.h"
 extern "C" {
 typedef f32 Mtx[3][4];
 typedef struct Vec { f32 x, y, z; } Vec;
@@ -17,7 +18,6 @@ typedef struct PMatE { u8 x0[8]; C4 col; u8 xC[0x14]; } PMatE;
 typedef struct PMats { u8 x0[0x34]; PMatE* e; } PMats;
 typedef struct PNode { u8 x0[0xC]; u32 flags; } PNode;
 typedef struct PActor { u8 x0[8]; C4 col; u8 mt[0x54 - 0xC]; PState* st; } PActor;
-extern char lbl_80360DF8[];
 extern PMats* fn_80007F3C(PActor*);
 extern void* fn_80007F10(PActor*);
 extern void* fn_80007EE4(PActor*);
@@ -139,7 +139,7 @@ void fn_800158FC(PActor* a) {
             SetG5(0x00070007);
             for (j = 0; j < s->count; j++, e++, p++, kk += 0xC) {
                 if (e->idx != idx++) {
-                    fn_8001E008(lbl_80360DF8 + 1, 0x204, lbl_80360DF8 + 0xD);
+                    fn_8001E008("GParticle.c", 0x204, STR_BAD_INDEX);
                 }
                 if (p->age >= 0.0f) {
                     f32 t0 = LD5(kk + 2);

@@ -1,5 +1,6 @@
 /* fn_8005A428: deployment-phase swap-units cursor handler; same helpers as fn_80059B18.cpp. Round 16. */
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 class Pad { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual u32 v34();
@@ -30,7 +31,6 @@ extern int lbl_803E7320[];
 Sel* fn_800CFD18(void*, int);
 extern Cc lbl_803CA870;
 extern Map lbl_803EC898;
-extern char lbl_80361F9C[316];
 UX* fn_800677E4(void);
 u8 fn_8010E314(int, u8);
 Spr* fn_801E5640(void*, int, int);
@@ -51,7 +51,7 @@ FE10_PROTO PU* fn_80081050(void*, p32arg);
 #else
 PU* fn_80081050(void*, int);
 #endif
-extern u8 lbl_8037E148[];
+extern void* lbl_8037E148[];
 void fn_800620A8(GCur*, f32, f32);
 }
 static inline int inputBlocked(void) {
@@ -188,7 +188,7 @@ extern "C" void fn_8005A428(Pr* p) {
         fn_800451D4(&lbl_803CA870, c);
         lbl_803CA870.b11 = sx;
         lbl_803CA870.b12 = sy;
-        fn_80253EE4(lbl_80361F9C + 0xe5, 0.0f);
+        fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
         p->b50 = 0xb;
         fn_80083DC4(p, 0x24);
         return;
@@ -207,10 +207,10 @@ extern "C" void fn_8005A428(Pr* p) {
                     c->flags |= 0x800;
                     fn_80114D00(&lbl_803EC898);
                     fn_80067168(c);
-                    fn_80253EE4(lbl_80361F9C + 0x7c, 0.0f);
+                    fn_80253EE4("SFX_SYS_ENEMY_UNIT_SELECT1", 0.0f);
                     return;
                 }
-                fn_80253EE4(lbl_80361F9C + 0x97, 0.0f);
+                fn_80253EE4("SFX_SYS_MISS1", 0.0f);
                 return;
             }
         }
@@ -238,7 +238,7 @@ extern "C" void fn_8005A428(Pr* p) {
             q->x = sx;
             q->y = sy;
         }
-        fn_80253EE4(lbl_80361F9C + 0xf5, 0.0f);
+        fn_80253EE4("SFX_SYS_UNIT_CHANGE1", 0.0f);
         fn_80083B78(p);
         return;
     } else if (m & 0x800) {
@@ -251,7 +251,7 @@ extern "C" void fn_8005A428(Pr* p) {
                 c->flags &= ~0x800ULL;
                 fn_80114D00(&lbl_803EC898);
                 fn_80067168(c);
-                fn_80253EE4(lbl_80361F9C + 0xba, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 return;
             }
         }
@@ -270,20 +270,20 @@ extern "C" void fn_8005A428(Pr* p) {
                 u = n;
             }
             if (any) {
-                fn_80253EE4(lbl_80361F9C + 0xba, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 fn_80114D00(&lbl_803EC898);
                 return;
             }
         }
         PANEL_OFF()
-        fn_80253EE4(lbl_80361F9C + 0xd5, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_800620A8(&lbl_803CAB38, lbl_803CA870.b11, lbl_803CA870.b12);
         fn_80083DC4(p, 7);
         return;
     } else if (m & 0x10) {
     cancel:
         PANEL_OFF()
-        fn_80253EE4(lbl_80361F9C + 0xd5, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_800620A8(&lbl_803CAB38, lbl_803CA870.b11, lbl_803CA870.b12);
         fn_80083DC4(p, 1);
     } else if (m & 0x4000) {

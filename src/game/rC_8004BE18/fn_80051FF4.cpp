@@ -1,5 +1,7 @@
 #include "game/rC_8004BE18/helpbox.h"
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361B38); the sounds of fn_80052264 follow in it */
 class CmdV {
 public:
     VPAD(0) VPAD(1) VPAD(2) VPAD(3) VPAD(4) VPAD(5) VPAD(6) VPAD(7)
@@ -14,7 +16,6 @@ typedef struct MCEntry {
     u8 b3b;
 } MCEntry;
 extern "C" MCEntry* fn_80085EF8(u8 id);
-extern char lbl_80361B38[];
 extern u8 lbl_804CB3F8;
 extern u8 lbl_804CB410[8];
 static inline int slotKind(void) {
@@ -36,9 +37,9 @@ extern "C" void fn_80051FF4(void* parent) {
     FlagTable* t;
     lbl_804CB3F8 = lbl_803CA870.b0c;
     if (lbl_804CB3F8 == 0x33) {
-        fn_800310E4((void*)fn_800D0864(lbl_80361B38), 0, 0x28, 0);
+        fn_800310E4((void*)fn_800D0864("MMM_ORDER"), 0, 0x28, 0);
     } else {
-        fn_800310E4((void*)fn_800D0864(lbl_80361B38 + 0xa), 0, 0x28, 0);
+        fn_800310E4((void*)fn_800D0864("MMM_DEMAND"), 0, 0x28, 0);
     }
     p = (u8*)fn_800D5448(lbl_804CB410, parent, 0);
     if (p) {

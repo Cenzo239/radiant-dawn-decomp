@@ -23,12 +23,12 @@ public:
 extern "C" {
 void fn_80083DC4(s8*,s32);
 #if TARGET_PC
-FE10_PROTO p32ret fn_800D0864(u8*, ...);
+FE10_PROTO p32ret fn_800D0864(const char*, ...);
 #else
-s32 fn_800D0864(u8*,u8*);
+s32 fn_800D0864(const char*,const char*);
 #endif
 void fn_80283A58();
-extern u8 lbl_80361260[0xa8];
+extern const char lbl_80361260[]; /* the string pool, see fn_8002545C.c */
 extern VObj *lbl_804CB5B8;
 extern s32 lbl_804CB700;
 

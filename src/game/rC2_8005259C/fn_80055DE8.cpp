@@ -6,7 +6,6 @@ void* fn_8010B228(const char* s);
 void fn_8003A3BC(void* u, void* it);
 void fn_8003A664(void* u, void* it);
 }
-extern u8 lbl_8037DF20[];
 extern void* lbl_804CA654;
 extern void* lbl_804CA658;
 typedef struct UFull3 { u8 pad[0xec]; void* ec; u8 padf0[4]; UnitSub* f4; u8 padf8[4]; u8 fc; u8 padfd[5]; s8 x; s8 y; u8 pad104[8]; u32 flags; u8 sk[0x12c-0x110]; u8 x12c[4]; } UFull3;

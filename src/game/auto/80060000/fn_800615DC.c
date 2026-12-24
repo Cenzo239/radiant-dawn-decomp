@@ -4,7 +4,6 @@ s32 fn_800626E0(void *);
 #if TARGET_PC
 FE10_PROTO void * fn_8010B094(int);
 #endif
-extern f32 lbl_804CCF20;
 
 void fn_800615DC(s8 *arg0, s32 arg1) {
     s32 temp_r0_2;
@@ -31,7 +30,7 @@ void fn_800615DC(s8 *arg0, s32 arg1) {
         if (var_r31 > temp_r0_2) {
             var_r31 = temp_r0_2;
         }
-        if ((f32) var_r31 < lbl_804CCF20) {
+        if ((f32) var_r31 < 0.0f) {
             var_r31 = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x18) = var_r31;
@@ -41,7 +40,7 @@ void fn_800615DC(s8 *arg0, s32 arg1) {
         if (var_r31 > temp_r0_3) {
             var_r31 = temp_r0_3;
         }
-        if ((f32) var_r31 < lbl_804CCF20) {
+        if ((f32) var_r31 < 0.0f) {
             var_r31 = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x1C) = var_r31;
@@ -51,7 +50,7 @@ void fn_800615DC(s8 *arg0, s32 arg1) {
         if (var_r31 > temp_r0_4) {
             var_r31 = temp_r0_4;
         }
-        if ((f32) var_r31 < lbl_804CCF20) {
+        if ((f32) var_r31 < 0.0f) {
             var_r31 = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x20) = var_r31;
@@ -61,7 +60,7 @@ void fn_800615DC(s8 *arg0, s32 arg1) {
         if (var_r31 > temp_r0_5) {
             var_r31 = temp_r0_5;
         }
-        if ((f32) var_r31 < lbl_804CCF20) {
+        if ((f32) var_r31 < 0.0f) {
             var_r31 = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x20) = var_r31;
@@ -71,7 +70,7 @@ void fn_800615DC(s8 *arg0, s32 arg1) {
         if (var_r31 > 0x98967F) {
             var_r31 = 0x98967F;
         }
-        if ((f32) var_r31 < lbl_804CCF20) {
+        if ((f32) var_r31 < 0.0f) {
             var_r31 = 0;
         }
         M2C_FIELD(arg0, s32 *, 0x20) = var_r31;

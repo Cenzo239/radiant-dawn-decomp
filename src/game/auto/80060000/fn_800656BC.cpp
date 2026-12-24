@@ -7,8 +7,8 @@ struct O {u8 pad[0x28];short state;u8 p2a[6];u8* a;u8* b;short x38,x3a;u8 side,i
 extern Slot lbl_803CB4D0[2][7];
 struct Context {u8* a;u8* b;u8 pad8[4];u8 mode,padD,index;};
 extern Context lbl_803CA870;
-extern u8 lbl_803CAB38[],lbl_8037F800[],lbl_8037F8E4[];
-extern char lbl_804CA380[8];
+extern u8 lbl_803CAB38[];
+extern char lbl_8037F8E4[];
 struct Pad { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(int); };
 extern Pad* lbl_804CB5B8;
 O* fn_80081194(void*,void*);
@@ -25,11 +25,55 @@ static inline int find(int row) {
  Slot* p=lbl_803CB4D0[0];int i=0;
  for(;;p++,i++) {if(i>=7){i=-1;break;}if(p[row*7].enabled)break;} return i;
 }
-#if !TARGET_PC
-/* Name string of the proc script lbl_8037F800. It is in .sdata2 at this point of the original TU: after
- * fn_80063DFC's literals, before the ones of fn_800656BC. */
-extern const char lbl_804CCF80[8];
-__declspec(section ".sdata2") const char lbl_804CCF80[8] = "E_Trade";
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_8037F800[];
+extern char lbl_804CA380[8];
+#else
+void fn_80063DFC(O*);
+void fn_800642B4(O*);
+void fn_8006436C(O*);
+void fn_800649AC(O*);
+void fn_80064AF4(O*);
+void fn_800650DC(O*);
+void fn_8006556C(O*);
+void fn_800656A4(O*);
+/* Script of the item exchange screen (started by fn_800656BC). Command words as in rK_800CF8BC/evcmd.h: 0x2003 name,
+ * 0x2005 callback of every frame, 0x2004 callback at the end, 0x1001 label, 0x200F call, 0x201A call every frame
+ * until fn_80083B78 or a goto, 0x100A sleep, 0x100B stay, 0x100C goto, 0 end; the upper half is the argument.
+ * The script stands here because of its name: eight bytes, so it is in .sdata2, after the constants of fn_80063DFC and
+ * before the ones of fn_800656BC. */
+#pragma push
+#pragma pool_strings off /* the name is an object of its own */
+#pragma readonly_strings on
+void* lbl_8037F800[28] = {
+    (void*)0x2003, (void*)"E_Trade",
+    (void*)0x2005, (void*)fn_80063DFC,  /* draw */
+    (void*)0x2004, (void*)fn_800656A4,  /* close the help window */
+    (void*)0x100B,                      /* the screen opens */
+    (void*)0x1001,                      /* 0: pick the first item */
+    (void*)0x200F, (void*)fn_800642B4,
+    (void*)0x201A, (void*)fn_8006436C,
+    (void*)0x31001,                     /* 3: wait (fn_800656BC jumps here) */
+    (void*)0x100A,
+    (void*)0x100B,
+    (void*)0x11001,                     /* 1: pick the second item, exchange the two */
+    (void*)0x200F, (void*)fn_800649AC,
+    (void*)0x201A, (void*)fn_80064AF4,
+    (void*)0x200F, (void*)fn_800650DC,
+    (void*)0x100C,
+    (void*)0x21001,                     /* 2: write the items back to the units and leave */
+    (void*)0x200F, (void*)fn_8006556C,
+    (void*)0x100B,
+    0,
+};
+#pragma pop
+
+/* Empty file name that the help window's operator new gives the allocator, the string of an inline function that the
+ * units 801B5EB4 and 8026700C have too: one copy for all. */
+#pragma push
+#pragma explicit_zero_data on /* zeros, but initialised: .sdata, not .sbss */
+char lbl_804CA380[8] = "";
+#pragma pop
 #endif
 void fn_800656BC(void* parent) {
  O* o;

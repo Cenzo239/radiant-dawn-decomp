@@ -3,6 +3,8 @@
    script by mode.
    Exact (check_func.py --symbol-map fn_80058944.symbols.json --strict-references); help bar class in hb316.h. */
 #include "game/rC2_8005259C/more.h"
+#include "game/rC2_8005259C/u_80057D44.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #include "game/helpbar.h"
 #pragma use_lmw_stmw off
 struct Sally { u8 pad[0x954]; s8 n; s8 pairs[1]; };
@@ -21,10 +23,6 @@ SChild* fn_80081050(void*, void*);
 void fn_80084F0C(const char*);
 void fn_8012FC90(void);
 extern u8 lbl_804CB838;
-extern u8 lbl_8037E11C[];
-extern u8 lbl_8037E108[];
-extern u8 lbl_8037E1E8[];
-extern u8 lbl_8037E218[];
 }
 extern "C" void fn_80058944(SProc* p) {
     int a, b, c, d;
@@ -77,13 +75,13 @@ extern "C" void fn_80058944(SProc* p) {
     fn_80081050(lbl_8037E108, ch);
     p->child = ch;
     ch->f2c |= 8;
-    fn_80084F0C(lbl_80361F9C + 0x62);
+    fn_80084F0C("E_SallyToken");
     {
         HbHelpBar* hb = new HbHelpBar(0x316);
         int one = 1;
         hb->id = -0x1000;
         hb->s.w[3] = one;
-        hb->a64 = lbl_80361F9C + 0x6f;
+        hb->a64 = "";
         hb->flags |= 0x10;
         hb->a60 = 0;
         hb->a28 = 8;

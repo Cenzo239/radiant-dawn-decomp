@@ -1,17 +1,10 @@
-#include "game/auto/m2c_prelude.h"
-#if TARGET_PC
-/* Host: the m2c draft drops the tail-call result; the function returns the block. */
-void* fn_8030E344(u32 heap, u32 size, s32 align);
+/* Allocate from the SDK heap lbl_804CBF40, bottom up (fn_80079958 allocates from its end). Size and alignment are rounded
+ * up to 32 bytes. */
+#include "game/rJ_800799AC/heap.h"
+
 extern u32 lbl_804CBF40;
+void* fn_8030E344(u32 heap, u32 size, int align); /* MEMAllocFromExpHeapEx */
 
-void* fn_80079940(s32 arg0, s32 arg1) {
-    return fn_8030E344(lbl_804CBF40, (arg0 + 0x1F) & 0xFFFFFFE0, (arg1 + 0x1F) & 0xFFFFFFE0);
+void* fn_80079940(u32 size, u32 align) {
+    return fn_8030E344(lbl_804CBF40, (size + 0x1F) & ~0x1F, (align + 0x1F) & ~0x1F);
 }
-#else
-M2C_UNK fn_8030E344();
-extern s32 lbl_804CBF40;
-
-void fn_80079940(s32 arg0, s32 arg1) {
-    fn_8030E344(lbl_804CBF40, (arg0 + 0x1F) & 0xFFFFFFE0, (arg1 + 0x1F) & 0xFFFFFFE0);
-}
-#endif

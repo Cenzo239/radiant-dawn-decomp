@@ -58,7 +58,6 @@ typedef struct GCamera {
 } GCamera;
 
 extern GCamera* lbl_804CB080;
-extern char lbl_80360BEC[]; /* "" then "GCamera.c" */
 extern void* fn_80078CCC(u32 size, const char* name, u32 flags);
 extern void fn_80312344(Mtx src, Mtx dst);                              /* PSMTXCopy */
 extern void fn_80312E5C(Mtx44 m, f32 fovy, f32 aspect, f32 n, f32 f);   /* C_MTXPerspective */
@@ -215,8 +214,6 @@ extern void fn_80312D2C(Mtx m, f32 t, f32 b, f32 l, f32 r, f32 scaleS, f32 scale
 /* GCamera_GetTexProjMtx: projection matrix for projected textures. */
 Mtx* fn_8000FEA0(GCamera* c, Mtx out);
 
-extern s8 lbl_804CB084; /* 0 none, 1 = 3D, 2 = 2D */
-extern u8 lbl_804CB085;
 extern void fn_80312318(Mtx m);                                         /* PSMTXIdentity */
 extern void fn_80312F48(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f); /* C_MTXOrtho */
 extern void fn_80307E48(Mtx m, u32 id);                                 /* GXLoadPosMtxImm */
@@ -254,26 +251,6 @@ void fn_800104DC(GCamera* c);
 extern void fn_800105AC(GCamera* c); /* GCamera_SortDisps, see wip/ */
 extern void fn_8001E008(const char* file, int line, const char* msg);
 
-static inline GDisp* GCamera_DispAlloc(int layer) {
-    GCamera* c = lbl_804CB080;
-    GDisp* d;
-    GCamera* cl = (GCamera*)((u8*)c + layer * 4);
-    d = &c->disps[c->nDisps++];
-    if (c->nDisps > c->maxDisps) {
-        fn_8001E008(lbl_80360BEC + 1, 0x212, lbl_80360BEC + 0xB);
-    }
-    d->next = NULL;
-    if (cl->lists[0] == NULL) {
-        cl->lists[0] = d;
-    } else {
-        GDisp* p;
-        for (p = cl->lists[0]; p->next != NULL; p = p->next) {
-        }
-        p->next = d;
-    }
-    return d;
-}
-
 /* GCameraDispAlloc(layer, func, arg) with the default prio 0x80 */
 void fn_800106AC(int layer, void* func, void* arg);
 
@@ -291,9 +268,6 @@ void fn_8001084C(GCamera* c);
 
 /* GCamera_IncFrame */
 void fn_8001093C(GCamera* c);
-
-extern void* lbl_804CA04C;
-extern u8 lbl_803B6700[0x10];
 
 void* fn_80010960(void);
 
@@ -317,8 +291,6 @@ typedef struct GXFogAdjTable {
     u16 r[10];
 } GXFogAdjTable;
 
-extern u8 lbl_804CB086;
-extern u32 lbl_80378768[6]; /* GXFogType per fog type */
 extern void fn_80307298(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color); /* GXSetFog */
 extern void fn_80307624(u32 enable, u16 center, GXFogAdjTable* table);   /* GXSetFogRangeAdj */
 extern void fn_803074C4(GXFogAdjTable* table, u16 width, Mtx44 proj);    /* GXInitFogAdjTable */
@@ -372,7 +344,6 @@ typedef struct GLightSet {
 } GLightSet;
 
 extern GLightSet* lbl_804CA050;
-extern GLightSet lbl_803B6710[8];
 
 /* GLightSet_Get: i < 0 means the current set */
 GLightSet* fn_80010BB0(int i);
@@ -383,21 +354,6 @@ void fn_80010C20(GLightSet* s);
 
 /* GLightSet_Copy */
 void fn_80010C38(GLightSet* src, GLightSet* dst);
-
-extern Vec lbl_80360BC8; /* {0, 0, 0}, in .rodata; read as non-const so the loop reloads it */
-
-static inline void GLight_Clear(GLight* l) {
-    l->type = 0;
-    l->x2 = 0;
-    GXColor c = {0, 0, 0, 0};
-    l->color = c;
-    Vec p = lbl_80360BC8;
-    l->pos = p;
-    Vec d = {0.0f, 0.0f, 0.0f};
-    l->dir = d;
-    l->x20 = 1.0f;
-    l->link = -1;
-}
 
 /* GLightSet_Init */
 void fn_80010CA4(GLightSet* s);
@@ -414,8 +370,6 @@ extern void fn_80312DB4(Mtx m, const Vec* src, Vec* dst);                   /* P
 
 /* GLightSet_Transform: rebuilds every light position from its rotation */
 void fn_800110F4(GLightSet* s, Mtx m);
-
-extern u32 lbl_804CB088;
 
 void fn_80011274(void);
 
@@ -436,7 +390,6 @@ extern void fn_80305568(GXLightObj* lt, u32 id);                            /* G
 /* GLightSet_Load: loads every used light into GX (once per set) */
 void fn_80011280(GLightSet* s);
 
-extern s8 lbl_804CA048;
 extern void fn_80021BA4(int type, int src, int dst, int op);   /* blend mode */
 extern void fn_800217CC(int enable);
 extern void fn_80021808(int a, int b, int c, int d, int e);
@@ -480,11 +433,6 @@ typedef struct GDoneEntry {
     GDispFunc func;
     void* arg;
 } GDoneEntry;
-
-extern GDoneEntry lbl_803B7050[256];
-extern s16 lbl_804CB08C; /* count */
-extern s16 lbl_804CB08E; /* head */
-extern s16 lbl_804CB090; /* entries that are due this frame */
 
 /* GDoneRenderEntry */
 void fn_80011CBC(GDispFunc func, void* arg);

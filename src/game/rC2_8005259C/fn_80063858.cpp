@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct Rec { u8 b0, b1; u16 h2; u32 w4; s16 h8; s16 ha; int wc; };
 struct GS { u8 pad[0x10]; u8 b10; u8 p11[0x543]; Rec recs[0x3c]; };
 struct ChapD { const char* name; };
@@ -8,7 +9,6 @@ struct UX { u8 pad[0xec]; void* ec; u8 pf0[4]; CK* f4; u8 pe[0x3f0 - 0xf8]; };
 extern "C" {
 extern GS lbl_803CAB38;
 extern UX* lbl_804CB810;
-extern char lbl_803620E4[116];
 ChapD* fn_8010B094(u8);
 Ver* fn_8024BC94(void);
 int fn_8012D07C(int);
@@ -44,9 +44,8 @@ extern "C" void fn_80063858(void) {
     GS* g = &lbl_803CAB38;
     ChapD* c = fn_8010B094(g->b10);
     if (c && (fn_8024BC94()->w24 & 0x20000) && firstFree(g) == 0 && fn_8012D07C(5) == 0) {
-        const char* s = lbl_803620E4;
-        fn_80290DDC(a, s + 0x51, c->name);
-        fn_80290DDC(b, s + 0x5c);
+        fn_80290DDC(a, "debug_%s_c", c->name);
+        fn_80290DDC(b, "zmap/debug/dispos_c.bin");
         if (fn_8023F9F4(b) != 0x40000) {
             fn_80075D78(b);
             fn_8010C8EC(a, -1);

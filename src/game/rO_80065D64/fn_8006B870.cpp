@@ -3,7 +3,6 @@
 #include "game/rO_80065D64/menu.h"
 #pragma auto_inline off
 
-struct Obj8 { u32 a; u32 b; };
 class DrawA {
 public:
     virtual void v08();
@@ -45,14 +44,6 @@ public:
 };
 
 struct Color { u8 r, g, b, a; };
-struct MsgEnt { u32 f0; const char* s; };
-struct MsgTab {
-    u8 pad0[0x50];
-    MsgEnt e[4];   /* 50 */
-    MsgEnt* t[6];  /* 70 */
-    u8 o88[0x10];  /* 88 */
-    u8 o98[0x10];  /* 98 */
-};
 extern "C" {
 extern u8* fn_80085EF8(int);
 extern int fn_800CB0FC(int, f32);
@@ -62,10 +53,7 @@ extern void fn_8007E720(f32);
 extern void fn_800712E8(int, int, int);
 extern void fn_80072ACC(int, int, int, int, int, int, int);
 extern Input* lbl_804CB5B8;
-extern char lbl_80362230[];
 extern void fn_80253EE4(void*, f32);
-extern s8 lbl_804CA388[1];
-extern s8 lbl_804CA389[1];
 extern void fn_8007265C(int, int);
 extern void fn_80072944(int, int);
 #if TARGET_PC
@@ -79,12 +67,7 @@ extern void fn_80080330(f32, f32);
 extern void fn_800804D4(int, int, int, int);
 extern void fn_80080C24(char*);
 extern void fn_80080308(void);
-extern Obj8 lbl_804CB570;
-extern Obj8 lbl_804CB578;
 struct Pos16 { u8 pad[0xC]; void* fC; u8 pad10[0x10]; };
-extern Pos16 lbl_803CB7B8;
-extern Pos16 lbl_803CB7C8;
-extern Pos16 lbl_803CB7F0;
 extern void* fn_800D5448(Pos16*, void*, int);
 extern void fn_8006A834(MenuBase*, Widget*);
 extern int fn_800CAD6C(char**, int, f32);
@@ -105,7 +88,6 @@ extern void* fn_8009E898(void);
 extern u8 lbl_803CA870[];
 extern void fn_800453B4(u8*, int);
 extern void fn_800312BC(void);
-#define lbl_803CB7B8m (*(MsgTab*)&lbl_803CB7B8)
 #define fn_800D5448b(a, b, c) ((Widget*)fn_800D5448((Pos16*)(a), (b), (c)))
 
 void fn_8006AA70(MenuBase* m, Widget* w);

@@ -3,10 +3,10 @@
    end the proc.
    Exact (check_func.py --symbol-map fn_8005D474.symbols.json --strict-references); help bar class in hb316.h. */
 #include "game/helpbar.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma auto_inline off
 typedef unsigned char u8;
 extern "C" {
-extern char lbl_80361F9C[];
 extern int lbl_803CA870[];
 void* fn_801E5640(void*, int, int);
 void fn_801E5448(void*, void*);
@@ -25,7 +25,7 @@ extern "C" void fn_8005D474(void* proc) {
         int one = 1;
         b->id = -0x1000;
         b->s.w[3] = one;
-        b->a64 = lbl_80361F9C + 0x6f;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;

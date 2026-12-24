@@ -33,17 +33,17 @@ s16 fn_80123998(MapUnit* u);
 
 #define BIG_FN_CA(name, guard, obj, dsc, call) \
     extern s8 guard; \
-    extern u8 dsc[]; \
+    extern RangeStateVt dsc; \
     void name(void* a) \
     { \
         call(lbl_803CA870.unit, *fn_80044FD0(&lbl_803CA870)); \
         if (!guard) { \
-            bigCtor(&obj, dsc); \
+            bigCtor(&obj, &dsc); \
             guard = 1; \
         } \
         obj.x8 = fn_801C8858(*fn_80044FD0(&lbl_803CA870)); \
         obj.x8 += fn_80123998(lbl_803CA870.unit); \
-        obj.xc = fn_800E3C04(lbl_803615A8, fn_800D042C(&obj, a)); \
+        obj.xc = fn_800E3C04("EID_ARROW4", fn_800D042C(&obj, a)); \
         obj.xc->x30->flags |= 4; \
         fn_800E4AD4(obj.xc, 0.03f); \
         obj.xc->x30->x8 = 0x14; \

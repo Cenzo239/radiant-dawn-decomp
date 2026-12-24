@@ -1,33 +1,8 @@
 /* fn_80077A58: advance width of the Shift-JIS character at s in the current font.
  * The current font comes from a small getter; reading the global in place swaps r4 and r5. */
-#include "game/rJ_800799AC/types.h"
-
-struct Glyph {
-    u16 code;  /* 0x00 */
-    u16 cell;  /* 0x02 */
-    u16 w;     /* 0x04 */
-    u16 h;     /* 0x06 */
-    u8 p08[4];
-    s8 adv;    /* 0x0C */
-    u8 p0D[3];
-};
-
-struct FontHdr {
-    u8 p00[0x22];
-    u16 glyphs; /* 0x22 */
-};
-
-struct Font {
-    int v0;
-    FontHdr* hdr; /* 0x04 */
-    int count;    /* 0x08 */
-    Glyph* cur;   /* 0x0C */
-};
+#include "game/rJ_800799AC/font.h"
 
 extern "C" {
-
-extern Font* lbl_804CB598;
-extern int lbl_804CA3B0;
 
 static inline Font* curFont(void) {
     return lbl_804CB598;

@@ -1,6 +1,8 @@
-#include "game/auto/m2c_prelude.h"
-s32 fn_8031DF54();
+/* Lock::tryLock, an inline virtual function of the lock class */
+#include "game/rJ_800799AC/lock.h"
 
-s32 fn_80077310(s32 arg0) {
-    return fn_8031DF54(arg0 + 4) != 0;
+int fn_8031DF54(void* mutex); /* OSTryLockMutex */
+
+int fn_80077310(LockRaw* l) {
+    return fn_8031DF54(l->mutex) != 0;
 }

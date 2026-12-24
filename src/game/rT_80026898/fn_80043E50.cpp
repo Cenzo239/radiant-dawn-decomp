@@ -1,5 +1,6 @@
 /* Map music selection per frame (names guessed). */
 #include "game/rT_80026898/types.h"
+#include "game/rT_80026898/u_80042AE8.h"
 typedef struct FlagTable {
     u8 pad0[0x11];
     u8 b11;             /* 0x11 */
@@ -30,8 +31,11 @@ public:
 };
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_80361684[0xbc];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+int lbl_804CB2D0; /* calls to skip after the tutorial event, whose music goes on for a while (fn_8004425C clears it) */
+#else
 extern int lbl_804CB2D0;
+#endif
 u32 fn_80076D18(const char*);
 int fn_80291188(const char*, const char*);
 u8* fn_8006074C(void*);
@@ -96,8 +100,8 @@ void fn_80043E50() {
         fn_80252418(name, 400.0f);
         return;
     }
-    if (fn_80085708(lbl_80361684 + 8)) {
-        name = lbl_80361684 + 0x13;
+    if (fn_80085708("E_TutEvent")) {
+        name = "BGM_LEARN1";
         lbl_804CB2D0 = 10;
     } else {
         if (lbl_804CB2D0 > 0) {
@@ -106,7 +110,7 @@ void fn_80043E50() {
         }
         name = fn_80068398(ch, lbl_803CAB38.b11);
     }
-    if (!flagGet(&lbl_803CAB38, lbl_80361684 + 0x1E)) {
+    if (!flagGet(&lbl_803CAB38, "gf_complete")) {
         o = fn_8024F3FC(0);
         if (!o || !o->v10()) {
             fn_80251838(0, name, 0.0f);
@@ -123,7 +127,7 @@ void fn_80043E50() {
         if (k == -1) return;
         o = fn_8024F3FC(k);
     }
-    if (Has(fn_80068424(fn_8006074C(&lbl_803CAB38), lbl_803CAB38.b11)) == 1 || (s8)fn_8024F92C(lbl_80361684 + 0x2A) != -1 || (s8)fn_8024F92C(lbl_80361684 + 0x3B) != -1) {
+    if (Has(fn_80068424(fn_8006074C(&lbl_803CAB38), lbl_803CAB38.b11)) == 1 || (s8)fn_8024F92C("SFX_FF_ITEM_GET1") != -1 || (s8)fn_8024F92C("SFX_FF_ITEM_LOST1") != -1) {
         if (o && !o->v34()) {
             o->v28(200);
         }

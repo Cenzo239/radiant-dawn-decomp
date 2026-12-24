@@ -15,7 +15,9 @@ typedef struct GXBlock { u32 w[8]; } GXBlock;
 /* Sine table, 0x4000 steps per turn; then the keys of GXSetTevOrder, GXSetTevOp, GXSetTevColorOp,
  * GXSetTevAlphaOp, GXSetTevColorIn, GXSetTevAlphaIn (one per stage), GXSetTexCoordGen2 (one per
  * coord), GXSetTevKColorSel, GXSetTevKAlphaSel, GXSetTevSwapMode (one per stage) and a copy of each
- * loaded texture object (GXLoadTexObj). */
+ * loaded texture object (GXLoadTexObj).
+ * The .sbss of the translation unit (0x804CB0A8-0x804CB0F0) follows: the scratch buffer of
+ * fn_80020E7C, the copy clear color and the keys of the settings that are not per stage. */
 #if TARGET_PC /* the port takes the data objects from the dtk split */
 extern "C" {
 extern s16 lbl_803B7878[0x4000];
@@ -30,6 +32,24 @@ extern u32 lbl_803BFA18[16];
 extern u32 lbl_803BFA58[16];
 extern u32 lbl_803BFA98[16];
 extern GXBlock lbl_803BFAD8[8];
+extern u32 lbl_804CB0B8;
+extern u32 lbl_804CB0BC;
+extern u32 lbl_804CB0C0;
+extern u32 lbl_804CB0C4;
+extern u32 lbl_804CB0C8;
+extern u32 lbl_804CB0CC;
+extern u32 lbl_804CB0D0;
+extern u32 lbl_804CB0D4;
+extern u8 lbl_804CB0D8;
+extern u32 lbl_804CB0DC;
+extern u32 lbl_804CB0E0;
+extern u8 lbl_804CB0E4;
+extern u8 lbl_804CB0E5;
+extern u8 lbl_804CB0E6;
+extern u8 lbl_804CB0E7;
+extern u8 lbl_804CB0E8;
+extern u8 lbl_804CB0E9;
+extern u8 lbl_804CB0EA;
 }
 #else
 s16 lbl_803B7878[0x4000];
@@ -44,6 +64,29 @@ u32 lbl_803BFA18[16];
 u32 lbl_803BFA58[16];
 u32 lbl_803BFA98[16];
 GXBlock lbl_803BFAD8[8];
+
+void* lbl_804CB0A8;    /* scratch buffer, 0x40-aligned: fn_80020E7C grows it, fn_80020E34 frees it */
+s32 lbl_804CB0AC;      /* its users: the last one that leaves frees it */
+s32 lbl_804CB0B0;      /* its size */
+GXColor8 lbl_804CB0B4; /* set by fn_80021754; main gives it to GXSetCopyClear every frame */
+u32 lbl_804CB0B8;      /* GXSetCurrentMtx */
+u32 lbl_804CB0BC;      /* GXSetZCompLoc */
+u32 lbl_804CB0C0;      /* GXSetAlphaCompare */
+u32 lbl_804CB0C4;      /* GXSetZMode */
+u32 lbl_804CB0C8;      /* GXSetChanAmbColor, the color itself */
+u32 lbl_804CB0CC;      /* GXSetChanMatColor, the same */
+u32 lbl_804CB0D0;      /* GXSetChanCtrl for GX_COLOR0 */
+u32 lbl_804CB0D4;      /* GXSetChanCtrl for GX_ALPHA0 */
+u8 lbl_804CB0D8;       /* GXSetNumChans */
+u32 lbl_804CB0DC;      /* GXSetCullMode */
+u32 lbl_804CB0E0;      /* GXSetBlendMode */
+u8 lbl_804CB0E4;       /* GXSetNumTevStages */
+u8 lbl_804CB0E5;       /* GXSetNumTexGens */
+u8 lbl_804CB0E6;       /* GXSetNumIndStages */
+u8 lbl_804CB0E7;       /* probably GXSetAlphaUpdate; only the reset writes it, nothing reads it */
+u8 lbl_804CB0E8;       /* probably GXSetColorUpdate; the same */
+u8 lbl_804CB0E9;       /* set while a konst selection may be active: fn_800220B0 has work to do */
+u8 lbl_804CB0EA;       /* set while a swap mode may be active: fn_800221BC has work to do */
 #endif
 
 extern "C" void fn_80306C18(int stage, u32 mode);
@@ -62,26 +105,6 @@ extern "C" void fn_80021EF8(int i, u32 key) {
 }
 
 extern "C" {
-extern u32 lbl_804CB0B8;
-extern u32 lbl_804CB0BC;
-extern u32 lbl_804CB0C0;
-extern u32 lbl_804CB0C4;
-extern u32 lbl_804CB0C8;
-extern u32 lbl_804CB0CC;
-extern u32 lbl_804CB0D0;
-extern u32 lbl_804CB0D4;
-extern u8 lbl_804CB0D8;
-extern u32 lbl_804CB0DC;
-extern u32 lbl_804CB0E0;
-extern u8 lbl_804CB0E4;
-extern u8 lbl_804CB0E5;
-extern u8 lbl_804CB0E6;
-extern u8 lbl_804CB0E7;
-extern u8 lbl_804CB0E8;
-/* set while a konst selection (E9) or a swap mode (EA) may be active */
-extern u8 lbl_804CB0E9;
-extern u8 lbl_804CB0EA;
-
 extern void fn_803055E4(int ch, GXColor8 c);
 extern void fn_803056BC(int ch, GXColor8 c);
 extern void fn_80306EFC(s32 stage, u32 sel);

@@ -1,4 +1,5 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80009E20.h"
 /* Per-frame node animation: updates the local matrix of every node from one animation or from blended event layers. */
 extern "C" {
 typedef f32 Mtx[3][4];
@@ -48,7 +49,6 @@ extern void fn_80313774(NQuat* a, NQuat* b, NQuat* c, f32 t);
 extern int fn_8000BE24(NActor* a, NLay* out);
 extern int fn_8000BEA8(int n, NLay* l, NEv** out);
 extern void fn_8001E008(const char* file, int line, const char* msg);
-extern char lbl_80360B08[];
 extern void fn_8000DA14(f32 t, int i, NXf* a, NXf* b);
 extern void fn_8000DA60(void* m, NNode* n, NXf* k, NQuat* out, f32 t);
 extern void fn_8000DB10(NModel* m, NAnm* o, Mtx* out, f32 t);
@@ -158,7 +158,7 @@ void fn_8000C920(NActor* a) {
         } else {
             cnt = fn_8000BE24(a, lay);
             if (cnt > 4) {
-                fn_8001E008(lbl_80360B08, 0x7D5, lbl_80360B08 + 0x80);
+                fn_8001E008("GAnim.c", 0x7D5, STR_BLEND_OVER);
             }
             for (;;) {
                 int id = fn_8000BEA8(cnt, lay, ev);

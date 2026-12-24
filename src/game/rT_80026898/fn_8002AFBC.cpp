@@ -1,5 +1,7 @@
 /* Terrain bonus of both combatants (names guessed). */
 #include "game/rB_8002E1C4/battle.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
 
 struct MapS {
     int w;
@@ -13,7 +15,6 @@ struct MapS {
 };
 extern MapS lbl_803EC898;
 #define M (&lbl_803EC898)
-extern const char lbl_80361338[];
 extern "C" {
 int fn_801148D8(MapS* m, int n);
 void* fn_80078D9C(int n, const char* s, int k);
@@ -67,8 +68,8 @@ void fn_8002AFBC(Battle* b, BU* a, BU* d) {
     void* m2;
     d->x478 = 0;
     a->x478 = 0;
-    m1 = fn_80078D9C(-fn_801148D8(M, 7), lbl_80361338, 0);
-    m2 = fn_80078D9C(-fn_801148D8(M, 9), lbl_80361338, 0);
+    m1 = fn_80078D9C(-fn_801148D8(M, 7), "", 0);
+    m2 = fn_80078D9C(-fn_801148D8(M, 9), "", 0);
     fn_80114944(M, 9, m2);
     terr(a, d, m1);
     terr(d, a, m1);

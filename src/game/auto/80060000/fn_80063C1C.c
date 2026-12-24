@@ -1,10 +1,12 @@
+/* BitSet<384>: load, slot +0xC of its class table (lbl_8037F7F0). */
 #include "game/auto/m2c_prelude.h"
+#include "game/auto/80060000/u_800607A0.h"
 #if TARGET_PC
 FE10_PROTO void fn_8008A43C(char *, int, void *);
 #else
-M2C_UNK fn_8008A43C();
+void fn_8008A43C(void* stream, int n, void* p); /* reads n bytes */
 #endif
 
-void fn_80063C1C(s32 arg0, s32 arg1) {
-    fn_8008A43C(arg1, 0x30, arg0 + 4);
+void fn_80063C1C(void* set, void* stream) {
+    fn_8008A43C(stream, 0x30, ((struct BitSet384*)set)->w);
 }

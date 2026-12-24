@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/more.h"
+#include "game/rC2_8005259C/u_80057D44.h"
 #pragma use_lmw_stmw on
 extern "C" {
 void fn_800E24F8(const char* s);
@@ -13,12 +14,6 @@ typedef struct Cell { s8 x; s8 y; u8 fc; u8 p3; int a4; int a8; } Cell;
 Cell* fn_800CFBFC(Word* w);
 void fn_8005474C(void);
 }
-extern u8 lbl_8037DD88[];
-extern s8 lbl_804CB460; extern void* lbl_804CB464; extern u8 lbl_8037EDC0[];
-extern s8 lbl_804CB468; extern void* lbl_804CB46C; extern u8 lbl_8037ED68[];
-extern s8 lbl_804CB470; extern void* lbl_804CB474; extern u8 lbl_8037ED10[];
-extern s8 lbl_804CB478; extern void* lbl_804CB47C; extern u8 lbl_8037ECB8[];
-extern s8 lbl_804CB480; extern Lazy2 lbl_804CB488; extern u8 lbl_8037E184[]; extern u8 lbl_8037F200[];
 extern "C" int fn_8005EE4C(void* a, Menu* m, MenuEntry* e) {
     if (!fn_801E7024()) {
         HELP_XY();

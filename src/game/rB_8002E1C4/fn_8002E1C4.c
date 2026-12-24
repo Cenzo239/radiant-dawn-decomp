@@ -190,52 +190,6 @@ void fn_8002E6FC(BUnit* p, BUnit* unit)
     p->unit = unit;
 }
 
-typedef struct Obj4C8 { u8 pad[0xfc]; } Obj4C8;
-typedef struct Obj5C4 {
-    u8 pad0[0xee];
-    u16 xee;
-    u8 padf0[0x104 - 0xf0];
-    u8 x104;
-    u8 pad105[0x11c - 0x105];
-} Obj5C4;
-typedef struct Holder {
-    u8 pad[0xec];
-    Obj4C8* xec;
-    Obj5C4* xf0;
-    u32 xf4;
-} Holder;
-
-extern s8 lbl_804CB178;
-extern s8 lbl_804CB179;
-extern Obj4C8 lbl_803CA4C8;
-extern Obj5C4 lbl_803CA5C4;
-#if TARGET_PC
-FE10_PROTO extern void *lbl_804CB814;
-#else
-extern u32 lbl_804CB814;
-#endif
-void fn_80118D24(Obj4C8* p);
-void fn_80118DF4(Obj5C4* p);
-void fn_800F3900(void);
-
-void fn_8002E738(Holder* h)
-{
-    if (!lbl_804CB178) {
-        fn_80118D24(&lbl_803CA4C8);
-        lbl_804CB178 = 1;
-    }
-    if (!lbl_804CB179) {
-        fn_80118DF4(&lbl_803CA5C4);
-        lbl_804CB179 = 1;
-    }
-    lbl_803CA5C4.xee |= 0x1000;
-    lbl_803CA5C4.x104 = 100;
-    fn_800F3900();
-    h->xf0 = &lbl_803CA5C4;
-    h->xec = &lbl_803CA4C8;
-    h->xf4 = lbl_804CB814;
-}
-
 extern BattleState lbl_803C8E80;
 
 void fn_80126D9C(BUnit* u, int a);

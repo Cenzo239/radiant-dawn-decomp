@@ -1,8 +1,8 @@
 #include "game/rC2_8005259C/types.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 struct BgObj { u8 pad[0x44]; void* a44; void* a48; };
 extern "C" {
-extern char lbl_80361F9C[316];
 extern u8 lbl_803CAB38[];
 struct Opt58 { u8 pad[0x11]; u8 b11; };
 Opt58* fn_80060728(void*);
@@ -20,13 +20,13 @@ extern "C" void fn_80058848(BgObj* o) {
     switch (fn_80060728(lbl_803CAB38)->b11) {
     case 0:
     case 3:
-        strcpy(buf, lbl_80361F9C + 0x26);
+        strcpy(buf, "shop/shopitem_n.bin");
         break;
     case 1:
-        strcpy(buf, lbl_80361F9C + 0x3a);
+        strcpy(buf, "shop/shopitem_h.bin");
         break;
     case 2:
-        strcpy(buf, lbl_80361F9C + 0x4e);
+        strcpy(buf, "shop/shopitem_m.bin");
         break;
     }
     if (fn_8023F880((const char*)fn_801D5DC4()) && fn_801D5F7C() && fn_8023F880(buf)) {

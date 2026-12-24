@@ -1,5 +1,6 @@
 /* fn_8003DD6C: exact (round m35). Levers: `#pragma opt_lifetimes off` with variable reuse the way the original shares registers: after the arrow draws the second column x is stored in `du` (r29) and the row y in `show` (r27), both dead by then; the y is copied to a block local right before each Act call (`int yv = show;`) so the int->float conversions keep their order. */
 #include "game/rE_800E5DE4/types.h"
+#include "game/rB_8002E1C4/statefn_str.h"
 typedef unsigned long long u64;
 #pragma inline_max_size(4000)
 #pragma inline_depth(20)
@@ -79,14 +80,11 @@ void fn_800E48AC(Cmd*, f32, f32, f32);
 #define PRN(x, y, a, s, ...) fn_800CB3A8(1.0f, 0.0f, x, y, 1, a, 0, s, __VA_ARGS__)
 #define PR3(x, y, v) fn_800CB3A8(1.0f, 0.0f, x, y, 1, 1, 0, S_NUM, v)
 #define PRS(x, y, a, s) fn_800CB3A8(1.0f, 0.0f, x, y, 1, a, 0, s)
-/* The strings are in the unit's pool lbl_803615A8, which the other files of the unit also address
-   as label + offset; literals here would give the merged unit a second pool. */
-extern char lbl_803615A8[];
-#define S_FILE (lbl_803615A8 + 0x2f) /* "window/btl_mae/btl_mae" */
-#define S_EXT (lbl_803615A8 + 0x46)  /* ".cms" */
-#define S_NUM (lbl_803615A8 + 0x4b)  /* "%3d" */
-#define S_UNK (lbl_803615A8 + 0x4f)  /* " ??" */
-#define S_NONE (lbl_803615A8 + 0x53) /* "\x81|\x81|" */
+#define S_FILE "window/btl_mae/btl_mae"
+#define S_EXT ".cms"
+#define S_NUM "%3d"
+#define S_UNK " ??"
+#define S_NONE "\x81|\x81|" /* "--" */
 static inline void Name(BU* u, int y1, int y2, f32 c) {
     f32 w = fn_800CA3DC(fn_80118C44(u->xec), -1, 1.0f);
     fn_800CB3A8(1.0f, 0.0f, c - w / 2.0f, y1, 1, 1, 0, fn_80118C44(u->xec));

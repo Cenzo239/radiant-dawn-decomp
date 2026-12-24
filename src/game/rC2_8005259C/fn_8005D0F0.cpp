@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 
 extern "C" void fn_8005D0F0(void* p) {
@@ -33,18 +34,18 @@ extern "C" void fn_8005D20C(void* p) {
 }
 
 extern "C" void fn_8005D244(void* p) {
-    Spr* r = (Spr*)fn_800D4228(lbl_80361F9C + 0x15);
+    Spr* r = (Spr*)fn_800D4228("RID_SALLY_BGMASK");
     u8* q;
     const char* str;
     Spr* t;
     if (r == 0 || r->f28 >= 0) {
-        fn_800D3BCC(fn_800D4188(lbl_80361F9C + 0x15, p), 4);
+        fn_800D3BCC(fn_800D4188("RID_SALLY_BGMASK", p), 4);
     }
     fn_8012FCB0();
-    q = fn_801DFF2C(fn_800D0864(*(const char**)lbl_804CB554));
+    q = fn_801DFF2C(fn_800D0864(lbl_804CB554[0]));
     q[0x24] = 1;
     fn_800D5448(q, p, 0);
-    str = lbl_80361F9C + 0x128;
+    str = "MESS_COMMON_HELP00";
     t = fn_801E5640(p, -0x1000, 0);
     if (t) {
         t->f64 = str;

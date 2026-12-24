@@ -1,45 +1,12 @@
 /* Font: glyph lookup by Shift-JIS code. */
-#include "game/rJ_800799AC/types.h"
-
-struct Glyph {
-    u16 code;  /* 0x00 */
-    u16 cell;  /* 0x02 */
-    u16 w;     /* 0x04 */
-    u16 h;     /* 0x06 */
-    u8 p08[4];
-    s8 adv;    /* 0x0C */
-    u8 p0D[3];
-};
-
-struct FontHdr {
-    u8 p00[0x8];
-    u16 v08;
-    u16 v0A;
-    u8 p0C[0x10 - 0xC];
-    u16 v10;
-    u16 v12;
-    u32 cellSize; /* 0x14 */
-    u8 p18[0x22 - 0x18];
-    u16 glyphs;   /* 0x22 */
-    u32 pixels;   /* 0x24 */
-};
-
-struct Font {
-    int v0;
-    FontHdr* hdr; /* 0x04 */
-    int count;    /* 0x08 */
-    Glyph* cur;   /* 0x0C */
-};
+#include "game/rJ_800799AC/font.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the unit is .rodata */
 
 extern "C" {
 
-extern const char lbl_80362350[];
-extern u8 lbl_803CD848[];
 void __register_global_object(void* o, void* dtor, void* chain);
 #pragma use_lmw_stmw on
-extern Font lbl_803CD858;
-extern Font* lbl_804CB598;
-extern int lbl_804CA3B0;
 void fn_80078E24(void* p);
 #if TARGET_PC
 FE10_PROTO void fn_8023F1A8(ptr32<const void>);
@@ -261,26 +228,20 @@ int fn_800778A8(const u8** ps) {
     }
 }
 
+/* The file of the system font: a wide screen has its own */
+static inline const char* systemFontName(void) {
+    return fn_801D09F0() ? "Fonts/system_w.cms" : "Fonts/system.cms";
+}
+
+/* Read it ahead */
 int fn_80077C08(void) {
-    int wide = fn_801D09F0();
-    const char* a = lbl_80362350;
-    const char* n = a + 0x13;
-    if (wide) {
-        n = a;
-    }
-    fn_8023F1A0(n, 0x8A0);
+    fn_8023F1A0(systemFontName(), 0x8A0);
     return 1;
 }
 
+/* Load it and make it the current font */
 int fn_80077C4C(void) {
-    FontHdr* h;
-    int wide = fn_801D09F0();
-    const char* a = lbl_80362350;
-    const char* n = a + 0x13;
-    if (wide) {
-        n = a;
-    }
-    h = (FontHdr*)fn_8023F1A4(n, 0x8A0);
+    FontHdr* h = (FontHdr*)fn_8023F1A4(systemFontName(), 0x8A0);
     fontLoad(&lbl_803CD858, h);
     lbl_804CB598 = &lbl_803CD858;
     return 1;
@@ -318,13 +279,13 @@ u16 key;
     return f->cur;
 }
 
-void* fn_80077360(Font* f, int del);
+/* Static initialiser: constructs the system font and registers its destructor */
 void fn_80077F68(void) {
     lbl_803CD858.v0 = 0;
     lbl_803CD858.hdr = 0;
     lbl_803CD858.count = 0;
     lbl_803CD858.cur = 0;
-    __register_global_object(&lbl_803CD858, fn_80077360, lbl_803CD848);
+    __register_global_object(&lbl_803CD858, fn_80077360, &lbl_803CD848);
 }
 
 }

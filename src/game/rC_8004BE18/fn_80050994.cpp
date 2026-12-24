@@ -41,6 +41,10 @@ extern "C" int fn_80050AC4(void) {
     return 0x5;
 }
 
+/* The original reaches each of the four strings by its own address: it has literals in inline functions (written like that,
+ * fn_80050B4C matches too). In ordinary functions the four would share one base register. */
+#pragma push
+#pragma pool_data off
 extern "C" const char* fn_80050AF4(Bytes8* p) {
     switch (p->b[4]) {
     case 0xb1:
@@ -66,6 +70,7 @@ extern "C" const char* fn_80050B4C(Bytes8* p) {
         return fn_800D0864(lbl_8037D6AC);
     }
 }
+#pragma pop
 
 extern "C" int fn_80050BA4(void) {
     fn_800453B4(&lbl_803CA870, 0xf);

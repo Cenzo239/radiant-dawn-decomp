@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 
 extern "C" void fn_8005BC54(void* proc) {
@@ -7,6 +8,6 @@ extern "C" void fn_8005BC54(void* proc) {
     if (s) {
         fn_801E5558(proc, s, 0);
     }
-    fn_80290D04(buf, 0x20, lbl_80361F9C + 0x119, fn_8006074C(&lbl_803CAB38)->name);
+    fn_80290D04(buf, 0x20, "ISHOP_ITEMS_%s", fn_8006074C(&lbl_803CAB38)->name);
     fn_80205AE4(proc, buf);
 }

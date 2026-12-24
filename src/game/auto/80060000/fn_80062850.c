@@ -4,15 +4,13 @@
 #if TARGET_PC
 FE10_PROTO void * fn_8010B094(int);
 #endif
-extern f32 lbl_804CCF20;
-extern f32 lbl_804CCF40;
 
 f32 fn_80062850(s8 *arg0) {
     f32 var_f1;
     u8 temp_r0;
 
     temp_r0 = M2C_FIELD(fn_8010B094(M2C_FIELD(arg0, u8 *, 0x10)), u8 *, 0x89);
-    var_f1 = lbl_804CCF20;
+    var_f1 = 0.0f;
     switch ((s32) temp_r0) {                        /* irregular */
     case 0:
         var_f1 += M2C_FIELD(arg0, f32 *, 0x24);
@@ -33,8 +31,8 @@ f32 fn_80062850(s8 *arg0) {
         var_f1 += M2C_FIELD(arg0, f32 *, 0x2C);
         break;
     }
-    if (lbl_804CCF40 < var_f1) {
-        var_f1 = lbl_804CCF40;
+    if (999999.0f < var_f1) {
+        var_f1 = 999999.0f;
     }
     return var_f1;
 }

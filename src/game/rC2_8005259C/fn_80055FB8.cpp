@@ -14,7 +14,6 @@ extern "C" {
 extern Ctx lbl_803CA870;
 extern Big lbl_803C8E80;
 extern u8 lbl_803E7320[];
-extern const int lbl_804CA348;
 Lv* fn_800CFD3C(void*);
 AUnit* fn_800CFB0C(Lv* c);
 void* fn_80030CBC(Big*);

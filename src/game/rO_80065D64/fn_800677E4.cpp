@@ -1,6 +1,8 @@
-/* Cursor unit, turn helpers, BGM tables, music fade process, 800677E4..80068EC4. */
+/* Cursor unit, turn helpers, BGM tables, the process that draws the battle map, 800677E4..80068EC4. */
 #include "game/rO_80065D64/trap.h"
 #pragma auto_inline off
+#pragma pool_strings on     /* the string pool lbl_803621D0 is .rodata */
+#pragma readonly_strings on
 
 struct FlagTable {
     u8 pad0[0x144];
@@ -56,8 +58,7 @@ extern void* fn_800D0864(const char*);
 extern void fn_800310E4(void*, int, int, int);
 extern void fn_8013F1C4(void);
 extern void fn_8013F204(void);
-extern char lbl_803621D0[];
-extern Unit* lbl_804CB568;
+extern Unit* lbl_804CB568; /* defined in fn_800679EC.cpp */
 extern Input* lbl_804CB5B8;
 extern Mode* fn_80060728(void*);
 extern void* fn_8010DD58(void*, int);
@@ -79,7 +80,7 @@ extern int fn_80060960(void*);
 extern int fn_80060988(void*);
 extern int fn_800609B0(void*);
 extern char** fn_8006074C(void*);
-extern char lbl_804CB56C[1];
+extern u8 lbl_804CB56C;     /* defined in fn_800679EC.cpp */
 extern void fn_80252738(int, f32);
 extern void fn_80252850(int, f32);
 extern void* fn_8013B9A8(void);
@@ -93,7 +94,6 @@ extern void fn_80010AE4(void*);
 extern void fn_80021754(int*);
 extern void fn_80131D38(void);
 extern void fn_80140B58(void);
-extern u8 lbl_8037F9D8[];
 extern u8 lbl_8037A1E8[];
 extern u8* fn_80083B84(void*);
 #if TARGET_PC
@@ -186,7 +186,16 @@ static inline void ShowMove(Unit* u) {
     fn_80114888(&lbl_803EC898, 6);
 }
 
+/* fn_800679EC.cpp has this function. It uses the first two strings of the pool: the helper puts them there when this
+   file is compiled alone. It is not game code, nothing calls it. */
 void fn_800679EC(Unit* u);
+#pragma push
+#pragma force_active off
+static void StringPool_800677E4(const char** p) {
+    *p++ = "MMM_REMOVE";
+    *p++ = "MMM_MOVE";
+}
+#pragma pop
 
 void fn_80067B78(void) {
     Unit* u;
@@ -336,7 +345,7 @@ static inline BOOL GroupMatch(GroupEnt* e, char** chap) {
 #pragma push
 #pragma use_lmw_stmw on
 u32 fn_800680D0(char** chap) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x14);
+    u32* t = fn_80077064("SND_CHAPTER_GROUP_DATA");
     GroupEnt* e = (GroupEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -385,7 +394,7 @@ BOOL fn_800682C4(const BgmEnt* e, char** chap) {
 #pragma push
 #pragma use_lmw_stmw on
 u32 fn_80068398(char** chap, int k) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x2B);
+    u32* t = fn_80077064("SND_MAP_BGM_DATA");
     BgmEnt* e = (BgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -402,7 +411,7 @@ u32 fn_80068398(char** chap, int k) {
 }
 
 u32 fn_80068424(char** chap, int k) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x2B);
+    u32* t = fn_80077064("SND_MAP_BGM_DATA");
     BgmEnt* e = (BgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -416,7 +425,7 @@ u32 fn_80068424(char** chap, int k) {
 #pragma pop
 
 u32 fn_800684A0(char** chap) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x2B);
+    u32* t = fn_80077064("SND_MAP_BGM_DATA");
     BgmEnt* e = (BgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -429,7 +438,7 @@ u32 fn_800684A0(char** chap) {
 }
 
 u32 fn_80068528(char** chap) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x2B);
+    u32* t = fn_80077064("SND_MAP_BGM_DATA");
     BgmEnt* e = (BgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -442,7 +451,7 @@ u32 fn_80068528(char** chap) {
 }
 
 u32 fn_800685B0(char** chap) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x2B);
+    u32* t = fn_80077064("SND_MAP_BGM_DATA");
     BgmEnt* e = (BgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -473,7 +482,7 @@ struct BattleBgmEnt {
 BOOL fn_80068638(const BattleBgmEnt* e, Unit* a, Unit* b);
 
 u32 fn_800689D4(Unit* a, Unit* b) {
-    u32* t = fn_80077064(lbl_803621D0 + 0x3C);
+    u32* t = fn_80077064("SND_BATTLE_BGM_DATA");
     BattleBgmEnt* e = (BattleBgmEnt*)(t + 1);
     u32 n = *t;
     u32 i;
@@ -487,24 +496,24 @@ u32 fn_800689D4(Unit* a, Unit* b) {
 #pragma pop
 
 void fn_80068A4C(void) {
-    lbl_804CB56C[0] = 1;
+    lbl_804CB56C = 1;
 }
 
 void fn_80068A58(void) {
-    lbl_804CB56C[0] = 0;
+    lbl_804CB56C = 0;
 }
 
 u8 fn_80068A64(void) {
-    return lbl_804CB56C[0];
+    return lbl_804CB56C;
 }
 
 void fn_80068A6C(int f) {
     fn_80252738(0, f);
-    lbl_804CB56C[0] = 1;
+    lbl_804CB56C = 1;
 }
 
 void fn_80068AB4(int f) {
-    lbl_804CB56C[0] = 0;
+    lbl_804CB56C = 0;
     fn_80252850(0, f);
 }
 
@@ -515,7 +524,63 @@ void fn_80068AFC(int v) {
     }
 }
 
-struct Fade { u8 pad[0x60]; int v60; int v64; };
+/* The process that draws the battle map (its own file in the original, 0x80068B38..) */
+struct Fade {
+    u8 pad[0x60];
+    int v60;      /* how many callers want the map hidden, 0 = it is drawn */
+    int v64;      /* the value of v60 the last frame acted on */
+};
+
+void fn_80068B38(Fade* p);
+BOOL fn_80068B54(Fade* p);
+void fn_80068BC4(void);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_8037F9D8[];
+#else
+extern void fn_801408C0(void* parent);
+extern void fn_80185658(void* parent);
+extern void fn_80131AEC(void);
+extern void fn_8012FC4C(void);
+extern void fn_80140954(void);
+extern void fn_8012D998(void);
+extern void fn_8012D158(void);
+extern void fn_8012DA3C(void);
+extern void fn_800F87CC(void);
+extern void fn_8013B9EC(void);
+extern void fn_8012DB68(void);
+extern void fn_8013F808(void);
+#pragma push
+#pragma pool_strings off    /* the name of the process is an object of its own */
+/* Its script. Bits 0-15 of a command word are the command, bits 16-31 its argument (rJ_800799AC/NOTES.md):
+     0x1001 label             0x2003 name of the process
+     0x100A wait one frame    0x2004 call when the process ends
+     0x100C goto              0x200F call
+                              0x2010 goto if the function returns other than 0 */
+void* lbl_8037F9D8[] = {
+    (void*)0x2003, (void*)"E_BMapVisualize",
+    (void*)0x54911001,                 /* a label that no goto uses */
+    (void*)0x2004, (void*)fn_80068BC4,
+    (void*)0x200F, (void*)fn_80131AEC, /* the work area of the camera */
+    (void*)0x200F, (void*)fn_801408C0, /* the actors EID_MARKING1 and EID_MARKING2 */
+    (void*)0x200F, (void*)fn_80185658, /* four other subsystems */
+    (void*)0x200F, (void*)fn_80068B38,
+    (void*)0x1001,                     /* 0: every frame */
+    (void*)0x100A,
+    (void*)0x2010, (void*)fn_80068B54, /* back to 0 while the map is hidden */
+    (void*)0x200F, (void*)fn_8012FC4C, /* the camera */
+    (void*)0x200F, (void*)fn_80140954, /* moves the two marking actors */
+    (void*)0x200F, (void*)fn_8012D998, /* the units */
+    (void*)0x200F, (void*)fn_8012D158, /* the size of their markers, from the zoom */
+    (void*)0x200F, (void*)fn_8012DA3C,
+    (void*)0x200F, (void*)fn_800F87CC,
+    (void*)0x200F, (void*)fn_8013B9EC, /* the map's model */
+    (void*)0x200F, (void*)fn_8012DB68,
+    (void*)0x200F, (void*)fn_8013F808, /* the marked tiles */
+    (void*)0x100C,
+    0,
+};
+#pragma pop
+#endif
 
 void fn_80068B38(Fade* p) {
     p->v60 = 0;

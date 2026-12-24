@@ -1,7 +1,8 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44.h"
 #pragma use_lmw_stmw on
 
-extern "C" u8 fn_8005E52C(ObjB4* a) {
+extern "C" u8 fn_8005E52C(SallyTalkItem* a) {
     int r;
     switch (fn_80083B84(lbl_8037E248)->state40) {
     case 2:
@@ -15,7 +16,7 @@ extern "C" u8 fn_8005E52C(ObjB4* a) {
         return 3;
     }
     r = fn_802428AC();
-    a->b4 = r;
+    a->talk = r;
     if (r == 0) {
         return 2;
     }

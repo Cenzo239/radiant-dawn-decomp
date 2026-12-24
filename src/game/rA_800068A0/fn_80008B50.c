@@ -3,6 +3,7 @@
    only one level of a helper chain that ends in a recursive function it has already compiled (fn_80008A38, once this
    file is merged with fn_80006CF8.c). Port note: every level is fn_80008A38 itself. */
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80006CF8.h"
 
 /* GActor.c: base actor object (size 0x9C). */
 typedef struct Mtx30 {
@@ -119,8 +120,6 @@ struct GActor {
     GKey keys[4];       /* 0x8C */
 };
 
-extern f32 lbl_804CA040;
-extern char lbl_80360AAC[];
 
 extern void fn_8001E008(const char* file, int line, const char* msg);
 extern void fn_8001E540(void* p, int n);
@@ -170,7 +169,6 @@ extern void* fn_8001D3EC(void* src, u16 x);
 extern void fn_800161E0(GActor* src, GActor* dst);
 extern s32 fn_80291188(const char* a, const char* b); /* strcmp */
 extern void fn_80009454(GActor* a, s32 n, u8 mode); /* GActor_CreateTrail, see wip/ */
-extern const Vec lbl_80360AA0;               /* {1, 1, 1} */
 
 static inline void GActor_FreeBuf(GActor* a, void** pp) {
     if (*pp != NULL) {
@@ -202,11 +200,11 @@ void fn_80006EE0(GActor* a);
 
 static inline void* GActor_Alloc(GActor* a, u32 size) {
     if (a->flags & 0x40000) {
-        return fn_80078D9C(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078D9C(size, "", 0);
     } else if (a->flags & 0x80000) {
         return fn_80079940(size, 0x40);
     } else {
-        return fn_80078CCC(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078CCC(size, "", 0);
     }
 }
 
@@ -476,7 +474,7 @@ BOOL fn_80008B50(GActor* a) {
     GActor* c3;
     GActor* c4;
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x3FC, lbl_80360AAC + 0x42);
+        fn_8001E008("GActor.c", 0x3FC, STR_GIVEN_NULL);
     }
     if (a->child == NULL) {
         return 0;

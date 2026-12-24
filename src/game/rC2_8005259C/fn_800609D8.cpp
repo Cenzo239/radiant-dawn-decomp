@@ -1,5 +1,6 @@
 /* New game: clears the save data and applies the per-difficulty table in TUT_DATA. */
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct Ver { u8 pad[0x44]; u32 a44; u8 p48[0xd]; u8 b55; };
 struct Ent { s8 id; u8 p[4]; u8 fl[3]; u8 rest[0x10]; };
 struct Tbl { u32 n; Ent e[1]; };
@@ -35,7 +36,6 @@ struct GD {
     u8 a554[0x3c0];
 };
 extern "C" {
-extern char lbl_803620E4[116];
 extern u8 lbl_803C8E80[];
 extern u8 lbl_803E9288[];
 extern u8 lbl_803CB770[];
@@ -111,7 +111,7 @@ extern "C" void fn_800609D8(GD* g, u8 k0, u8 k, u32 lv) {
     g->bits2[3] = z;
     {
         void* a = fn_80075D78(fn_801B3ABC());
-        Tbl* t = fn_80077064(lbl_803620E4 + 0x17);
+        Tbl* t = fn_80077064("TUT_DATA");
         Ent* e = t->e;
         u32 n = t->n;
         u32 i;

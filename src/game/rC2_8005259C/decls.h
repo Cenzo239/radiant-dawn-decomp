@@ -53,35 +53,86 @@ typedef struct Spr {
 
 extern u8 lbl_8038CB1C[44];
 extern u8 lbl_8038C1C0[48];
-extern char lbl_80361F9C[316];
+extern char lbl_80361F9C[316]; /* for the drafts in equiv/ and wip/ only: its unit writes literals (u_80057D44_str.h) */
 
-/* Global game state at lbl_803CAB38 (0x988 bytes; region rC calls it FlagTable). */
+/* What a side did last: the unit and where it stands (x, y: -1 = nothing yet). fn_80062A9C gives the one of a side,
+ * fn_8010E7F4 clears it. */
+typedef struct SideMark {
+    struct Unit* unit;  /* 0x0 */
+    u8 b4;
+    u8 side;            /* 0x5 */
+    s8 x;
+    s8 y;
+} SideMark;
+/* One cleared chapter */
+typedef struct ChapterRecord {
+    u8 chapter;         /* 0x0 */
+    u8 b1;
+    u16 turns;          /* 0x2 */
+    u32 seconds;        /* 0x4 */
+    s16 person;         /* 0x8 */
+    s16 ha;
+    int score;          /* 0xC */
+} ChapterRecord;
+/* Global game state at lbl_803CAB38 (0x988 bytes; region rC calls it FlagTable). fn_80062AE8 saves it and fn_80062DE0
+ * loads it: docs/formats/save.md, 4.3. */
 typedef struct GDPair { u8 a; u8 b; } GDPair;
 typedef struct GameData {
-    u8 pad0[0x10 - 0x0];
+    u16 h0[8];
     u8 b10; /* 0x10 chapter/map id? */
-    u8 b11; /* 0x11 */
-    u8 pad12[0x91 - 0x12];
+    u8 b11; /* 0x11 the force whose turn it is: 0, 3, 1, 2 (fn_800614A8) */
+    u8 pad12[2]; /* 0x12 turn (s16) */
+    u8 b14[4]; /* 0x14 per force (fn_80061A78) */
+    int gold[3]; /* 0x18 per army (fn_800615DC) */
+    f32 bonusExp[3]; /* 0x24 per army (fn_80061808) */
+    char a30[3][12]; /* 0x30 message ids, from the chapter's record (fn_80092D04) */
+    char a54[5][12]; /* 0x54 message ids, from the chapter's record (fn_80092D88) */
+    u8 b90; /* 0x90 */
     u8 b91; /* 0x91 */
     u8 b92; /* 0x92 */
-    u8 pad93[0x9c - 0x93];
+    u8 pad93;
+    u16 seeds[3]; /* 0x94 random numbers of this playthrough (fn_80089ED0) */
+    u8 b9a; /* 0x9A */
+    u8 b9b; /* 0x9B */
     u8 b9c; /* 0x9C */
     u8 b9d; /* 0x9D */
-    u8 pad9e[0xa0 - 0x9e];
+    u8 b9e; /* 0x9E */
+    u8 b9f; /* 0x9F number of the playthrough */
     u64 t_a0; /* 0xA0 play time counters (u64) */
     u64 t_a8; /* 0xA8 */
-    u8 padb0[0x104 - 0xb0];
+    int goldGained; /* 0xB0 */
+    int goldSpent; /* 0xB4 */
+    s16 hb8; /* 0xB8 */
+    s16 hba; /* 0xBA */
+    int score; /* 0xBC of the chapter */
+    u16 defeated[4]; /* 0xC0 units defeated in this chapter, per force */
+    u32 defeatedAll[4]; /* 0xC8 the same in the whole game */
+    const void* vtD8; /* 0xD8 bit set of 128 (class table lbl_8037F7E0), started from the table TUT_DATA */
+    u32 wdc[4];
+    const void* vtEC; /* 0xEC bit set of 128, started from the table TUT_DATA */
+    u32 wf0[4];
+    const void* vt100; /* 0x100 bit set of 384 (class table lbl_8037F7F0), cleared for every chapter */
     u32 w104[12]; /* 0x104 */
-    u8 pad134[0x934 - 0x134];
+    SideMark mark0; /* 0x134 of side 0 */
+    SideMark mark3; /* 0x13C of side 3 */
+    const char* flagNames[0x80]; /* 0x144 event flags, found by the hash of their name */
+    u32 flagHashes[0x80]; /* 0x344 */
+    u8 flagBits[0x10]; /* 0x544 */
+    ChapterRecord history[60]; /* 0x554 */
+    char mapName[0x18]; /* 0x914 (fn_80062380) */
+    u8 b92c; /* 0x92C */
+    u8 pad92d[7];
     f32 f934; /* 0x934 */
     f32 f938; /* 0x938 */
-    u8 pad93c[0x944 - 0x93c];
+    f32 f93c; /* 0x93C */
+    f32 f940; /* 0x940 */
     f32 f944; /* 0x944 */
     f32 f948; /* 0x948 */
-    u8 pad94c[0x954 - 0x94c];
+    f32 f94c; /* 0x94C height of the map at 0x93C, 0x940 */
+    u8 pad950[4];
     s8 n954; /* 0x954 number of pairs */
     GDPair p955[25]; /* 0x955 */
-    u8 pad987[0x988 - 0x987];
+    u8 pad987;
 } GameData;
 extern GameData lbl_803CAB38;
 
@@ -106,10 +157,6 @@ typedef struct RankData {
     int w20;
 } RankData;
 
-extern u8 lbl_8037DD18[48];
-extern u8 lbl_8037DE64[188];
-extern u8 lbl_8037DF90[184];
-extern u8 lbl_8037E048[176];
 
 /* Unit as seen by this region: same layout as Unit with more named fields. */
 typedef struct Unit2 {
@@ -200,7 +247,7 @@ typedef struct ScriptCtx {
 } ScriptCtx;
 
 extern u32 lbl_804CB700;
-extern u8 lbl_8037E248[1352];
+extern void* lbl_8037E248[338]; /* script BMapSallyProc (fn_8005F4F0.cpp) */
 extern u8 lbl_803CB770[16];
 extern u8 lbl_803EC898[88167];
 typedef struct Word { int i0; u8 pad[0x1204]; } Word;
@@ -228,13 +275,8 @@ typedef struct PairList {
     u8 b1;
 } PairList;
 
-extern char lbl_80361B8C[180];
 extern u8 lbl_804CB728;
-extern char lbl_803620E4[116];
-extern void* lbl_804CB554;
-
-extern u8 lbl_8037F7B0[48];
-extern u8 lbl_804CB558[8];
+extern const char** lbl_804CB554; /* message ids of the deployment screen */
 
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 
@@ -254,12 +296,6 @@ public:
     virtual int v58();                       /* 0x58 */
 };
 
-typedef struct ObjB4 {
-    u32 f0;
-    u8 b4;
-} ObjB4;
-
-extern u8 lbl_8037E0F8[16];
 extern u8* lbl_804CB814;
 typedef struct Color4 { u8 r, g, b, a; } Color4;
 
@@ -276,15 +312,6 @@ typedef struct Obj4CB2 {
     u8 pad0[0x4c];
     void* p4c;
 } Obj4CB2;
-
-/* Lazily built statics used by the main-menu effect callbacks. Lazy2 is a
- * derived object: the dead store of the base vtable lbl_80383F28 is kept because
- * the compiler keeps it too. */
-typedef struct Lazy2 { void* a; void* b; } Lazy2;
-extern u8 lbl_80383F28[];
-#define LAZY1(g, p, v) if (!g) { g = 1; p = v; }
-#define LAZY2(g, o, v0, v1) if (!g) { o.b = lbl_80383F28; o.a = v0; o.b = v1; g = 1; }
-
 
 /* Help popup position: entry position plus the owner's origin. */
 #define HELP_XY() \

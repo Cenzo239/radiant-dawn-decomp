@@ -1,10 +1,11 @@
-#include "game/auto/m2c_prelude.h"
-#pragma use_lmw_stmw on
-M2C_UNK fn_8031DD0C();
-extern u8 lbl_80380888[0x18];
-extern u8 lbl_803CD828[0x100];
+/* Static initialiser of the name table (fn_80076D48.cpp): constructs its lock */
+#include "game/rJ_800799AC/lock.h"
+
+extern LockRaw lbl_803CD828;
+/* OSInitMutex. It takes one argument; with the class table as a second one the address gets the original's register. */
+void fn_8031DD0C(void* mutex, LockVt* vt);
 
 void fn_800772EC(void) {
-    M2C_FIELD(lbl_803CD828, u8 **, 0) = lbl_80380888;
-    fn_8031DD0C(lbl_803CD828 + 4, lbl_80380888);
+    lbl_803CD828.vt = &lbl_80380888;
+    fn_8031DD0C(lbl_803CD828.mutex, &lbl_80380888);
 }

@@ -4,6 +4,7 @@
  * the three the original inlines here (fn_80006E1C, fn_80008F10, fn_80008F20). Those keep their own names, so the merged
  * unit has each of them once. */
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80006CF8.h"
 
 /* GActor.c: base actor object (size 0x9C). */
 typedef struct Mtx30 {
@@ -120,8 +121,6 @@ struct GActor {
     GKey keys[4];       /* 0x8C */
 };
 
-extern f32 lbl_804CA040;
-extern char lbl_80360AAC[];
 
 extern void fn_8001E008(const char* file, int line, const char* msg);
 extern void fn_8001E540(void* p, int n);
@@ -167,7 +166,6 @@ extern void* fn_8001D3EC(void* src, u16 x);
 extern void fn_800161E0(GActor* src, GActor* dst);
 extern s32 fn_80291188(const char* a, const char* b); /* strcmp */
 extern void fn_80009454(GActor* a, s32 n, u8 mode); /* GActor_CreateTrail, see wip/ */
-extern const Vec lbl_80360AA0;               /* {1, 1, 1} */
 
 static inline void GActor_FreeBuf(GActor* a, void** pp) {
     if (*pp != NULL) {
@@ -194,9 +192,9 @@ GActor* fn_80006D18(GActor* a);
 
 /* GActor_New: the same body as in fn_80006CF8.c, inlined by fn_80009454. */
 GActor* fn_80006E1C(void) {
-    GActor* a = (GActor*)fn_80078CCC(0x9C, lbl_80360AAC + 0x24, 0);
+    GActor* a = (GActor*)fn_80078CCC(0x9C, "", 0);
     if (a == NULL) {
-        fn_8001E008(lbl_80360AAC, 0x5D, lbl_80360AAC + 0x25);
+        fn_8001E008("GActor.c", 0x5D, STR_NO_MEMORY);
     }
     fn_80006D18(a);
     a->flags |= 1;
@@ -210,11 +208,11 @@ void fn_80006EE0(GActor* a);
 
 static inline void* GActor_Alloc(GActor* a, u32 size) {
     if (a->flags & 0x40000) {
-        return fn_80078D9C(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078D9C(size, "", 0);
     } else if (a->flags & 0x80000) {
         return fn_80079940(size, 0x40);
     } else {
-        return fn_80078CCC(size, lbl_80360AAC + 0x24, 0);
+        return fn_80078CCC(size, "", 0);
     }
 }
 
@@ -528,11 +526,11 @@ void fn_80009454(GActor* a, s32 n, u8 mode) {
         r48->x48 = NULL;
     }
     save44 = a->x44;
-    a->children = (GChildList*)fn_80078CCC(0xC, lbl_80360AAC + 0x24, 0);
+    a->children = (GChildList*)fn_80078CCC(0xC, "", 0);
     a->children->mode = mode;
     a->children->count = n;
     a->children->x2 = 0;
-    a->children->items = (GActor**)fn_80078CCC(n * 4, lbl_80360AAC + 0x24, 0);
+    a->children->items = (GActor**)fn_80078CCC(n * 4, "", 0);
     for (i = 0; i < n; i++) {
         c = fn_80006E1C();
         a->children->items[i] = c;

@@ -1,9 +1,10 @@
 #include "game/rA_800068A0/types.h"
-#include "game/rA_800068A0/gmtab.h"
-/* GMaterial.c: whole-material setup. Reset and the tev allocator are inlined copies from fn_80011E28.cpp. */
+#include "game/rA_800068A0/u_80011E28.h"
+/* GMaterial.c: whole-material setup. Reset and the tev allocator are inlined copies from fn_80011E28.cpp.
+ * The variables of the original file are defined here too: this file feeds only its link unit. */
 extern "C" {
-extern char lbl_80360D24[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_804CB098;
 extern u8 lbl_804CB099;
 extern u8 lbl_804CB09A;
@@ -11,6 +12,17 @@ extern u8 lbl_804CB09B;
 extern u8 lbl_804CB09C;
 extern u8 lbl_804CB09D;
 extern u8 lbl_804CB09E;
+#else
+/* .sbss 0x804CB098-0x804CB0A0: how many resources of each kind the material has allocated, which is the index of the
+ * next one in its table of gmtab.h; fn_80012268 sets them all to 0 */
+u8 lbl_804CB098; /* TEV stages */
+u8 lbl_804CB099; /* texture maps */
+u8 lbl_804CB09A; /* texture coordinates */
+u8 lbl_804CB09B; /* texture matrices */
+u8 lbl_804CB09C; /* indirect stages */
+u8 lbl_804CB09D; /* TEV registers */
+u8 lbl_804CB09E; /* TEV constant colours */
+#endif
 typedef struct GMatLayer {
     u16 flags;
     u8 stage;
@@ -46,7 +58,7 @@ extern void fn_80303634(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 
 static inline u32 AllocTev(void) {
     if (lbl_804CB098 >= 0x10) {
-        fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        fn_8001E008("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     return sTev[lbl_804CB098++];
 }
@@ -70,7 +82,7 @@ static inline u32 LastTexCoord(void) {
 }
 static inline u32 AllocTexMtx(void) {
     if (lbl_804CB09B >= 0x3C) {
-        fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        fn_8001E008("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     return sTexMtx[lbl_804CB09B++];
 }
@@ -95,17 +107,17 @@ extern void fn_8000A838(GX2* b, int id, int t, GXC* out, f32 frame);
 extern void fn_80306DDC(u32 reg, GXC c);
 #define ALLOC_TEV(x) \
     if (lbl_804CB098 >= 0x10) { \
-        fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC); \
+        fn_8001E008("GMaterial.c", 0x31, STR_TEV_OVER); \
     } \
     x = sTev[lbl_804CB098++];
 #define ALLOC_K(x) \
     if (lbl_804CB09D >= 3) { \
-        fn_8001E008(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88); \
+        fn_8001E008("GMaterial.c", 0xDD, STR_TEVREG_OVER); \
     } \
     x = sD[lbl_804CB09D++];
 static inline u32 AllocK(void) {
     if (lbl_804CB09D >= 3) {
-        fn_8001E008(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
+        fn_8001E008("GMaterial.c", 0xDD, STR_TEVREG_OVER);
     }
     return sD[lbl_804CB09D++];
 }
@@ -159,7 +171,13 @@ typedef struct GTexPair { void* tex; void* tlut; } GTexPair;
 typedef struct GTexRes { u32 x0; u32 x4; GTexPair* table; } GTexRes;
 typedef struct GTexDesc { u16 flags; u8 stage; u8 type; u16 index; u16 x6; f32 x8, xC, x10, x14, x18; } GTexDesc;
 typedef struct GTexCache { GTexRes* res; GTexDesc* desc; GXTexObj obj; } GTexCache;
+#if TARGET_PC
 extern GTexCache lbl_803B7850;
+#else
+/* .bss 0x803B7850-0x803B7878: the texture object that fn_80012308 or fn_80012F00 built last, with what it was built
+ * from; fn_800122F0 empties it */
+GTexCache lbl_803B7850;
+#endif
 extern void fn_80006A64(GTexRes* res, GXTexObj* obj, u16 index);
 extern void fn_80006B84(GTexRes* res, GXTexObj* obj, GXTlutObj* tlut, u32 name, u32 index);
 extern u8 fn_80305E40(GXTexObj* obj);
@@ -181,17 +199,17 @@ extern void fn_80022254(void* obj, u32 n);
 extern void fn_80021EF8(u32, int);
 #define ALLOC_TEX(x) \
     if (lbl_804CB09A >= 8) { \
-        fn_8001E008(lbl_80360D24, 0x76, lbl_80360D24 + 0x40); \
+        fn_8001E008("GMaterial.c", 0x76, STR_TEXCOORD_OVER); \
     } \
     x = sTexCoord[lbl_804CB09A++];
 #define ALLOC_MAP(x) \
     if (lbl_804CB099 >= 8) { \
-        fn_8001E008(lbl_80360D24, 0x55, lbl_80360D24 + 0x28); \
+        fn_8001E008("GMaterial.c", 0x55, STR_TEXMAP_OVER); \
     } \
     x = sTexMap[lbl_804CB099++];
 #define ALLOC_MTX(x) \
     if (lbl_804CB09B >= 0x3C) { \
-        fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A); \
+        fn_8001E008("GMaterial.c", 0x9C, STR_TEXMTX_OVER); \
     } \
     x = sTexMtx[lbl_804CB09B++];
 static inline u32 LastK(void) {
@@ -482,7 +500,7 @@ void fn_8001393C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     }
     if (m->flags & 0x20) {
         if (lbl_804CB098 >= 0x10) {
-        fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        fn_8001E008("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     s = sTev[lbl_804CB098++];
         fn_80021CB4(s, 0xFF, 0xFF, 4);
@@ -499,7 +517,7 @@ void fn_8001393C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     tc = sTexCoord[lbl_804CB09A - 1];
     }
     if (lbl_804CB09B >= 0x3C) {
-        fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        fn_8001E008("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     tm= sTexMtx[lbl_804CB09B++];
         fn_80019D9C(m3);
@@ -631,19 +649,19 @@ extern void fn_800140A0(u32* a, void* b);
 
 static inline u32 AllocTexMap(void) {
     if (lbl_804CB099 >= 8) {
-        fn_8001E008(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+        fn_8001E008("GMaterial.c", 0x55, STR_TEXMAP_OVER);
     }
     return sTexMap[lbl_804CB099++];
 }
 static inline u32 AllocTexCoord(void) {
     if (lbl_804CB09A >= 8) {
-        fn_8001E008(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+        fn_8001E008("GMaterial.c", 0x76, STR_TEXCOORD_OVER);
     }
     return sTexCoord[lbl_804CB09A++];
 }
 static inline u32 AllocInd(void) {
     if (lbl_804CB09C >= 4) {
-        fn_8001E008(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
+        fn_8001E008("GMaterial.c", 0xBB, STR_IND_OVER);
     }
     return sInd[lbl_804CB09C++];
 }
@@ -674,15 +692,15 @@ void fn_80014158(GMaterial* m, void* buf) {
     }
     st2 = LastTev();
     if (lbl_804CB09A >= 8) {
-        fn_8001E008(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+        fn_8001E008("GMaterial.c", 0x76, STR_TEXCOORD_OVER);
     }
     x2 = sTexCoord[lbl_804CB09A++];
     if (lbl_804CB09B >= 0x3C) {
-        fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        fn_8001E008("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     tm2 = sTexMtx[lbl_804CB09B++];
     if (lbl_804CB099 >= 8) {
-        fn_8001E008(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+        fn_8001E008("GMaterial.c", 0x55, STR_TEXMAP_OVER);
     }
     tmap2 = sTexMap[lbl_804CB099++];
     fn_80305A40(obj, img, 0x260, 0x1C0, 4, 0, 0, 0);
@@ -728,7 +746,7 @@ BOOL fn_8001444C(u32* a, void* b, void* c, GMaterial* m, void* e) {
     }
     if ((*a & 0x800) || m->nLayers == 0) {
         if (lbl_804CB098 >= 0x10) {
-        fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        fn_8001E008("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     s = sTev[lbl_804CB098++];
         fn_80021CB4(s, 0xFF, 0xFF, 4);

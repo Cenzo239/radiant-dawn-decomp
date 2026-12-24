@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 
 extern "C" void fn_800598E0(Obj4CB2* p) {
@@ -11,7 +12,7 @@ extern "C" void fn_800598E0(Obj4CB2* p) {
     q = p->p4c;
     fn_80083E18(q, fn_8005997C);
     fn_80083DC4(q, 1);
-    r = fn_800D4228(lbl_80361F9C + 0x15);
+    r = fn_800D4228("RID_SALLY_BGMASK");
     if (r) {
         fn_800D3C90(r, 4);
     }

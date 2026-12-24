@@ -1,5 +1,6 @@
 /* fn_80044284: set the default map sound levels unless a flag is set (context copied from rT_80026898/fn_80044284.cpp; flagGet takes the name as const char* const&). */
 #include "game/rT_80026898/types.h"
+#include "game/rT_80026898/u_80042AE8.h"
 #pragma use_lmw_stmw on
 typedef struct FlagTable {
     u8 pad0[0x11];
@@ -15,11 +16,6 @@ typedef struct FlagTable {
 } FlagTable;
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_80361684[0xbc];
-extern char lbl_80379FA8[];
-extern char lbl_80379F58[];
-extern char lbl_8037A1B0[];
-extern char lbl_8037A1E8[];
 extern u8 lbl_803CB770[];
 extern u8 lbl_803EC898[];
 extern void* lbl_804CA5B8;
@@ -159,7 +155,7 @@ static inline void scale(FlagTable* t) {
 
 #pragma use_lmw_stmw on
 void fn_80044284(void) {
-    if (!flagGet(&lbl_803CAB38, lbl_80361684 + 0x4d)) {
+    if (!flagGet(&lbl_803CAB38, "gf_gameover")) {
         fn_802512C4(500.0f);
         fn_80250D64(0, 1.0f, 500.0f);
         fn_80250E38(0, 1.0f, 500.0f);

@@ -3,53 +3,11 @@
    rJ_800799AC/fn_80077360.cpp, the same source file).
    The body is an inline taking the font. The bytes are read through signed
    chars and masked: the mask on the second byte makes it load first. */
-#include "game/rO_80065D64/types.h"
-
-struct Glyph {
-    u16 code;  /* 0x00 */
-    u16 cell;  /* 0x02 */
-    u16 w;     /* 0x04 */
-    u16 h;     /* 0x06 */
-    u8 p08[4];
-    s8 adv;    /* 0x0C */
-    u8 p0D[3];
-};
-
-struct FontHdr {
-    u8 p00[0x8];
-    u16 v08;
-    u16 v0A;
-    u8 p0C[0x10 - 0xC];
-    u16 v10;
-    u16 v12;
-    u32 cellSize; /* 0x14 */
-    u8 p18[0x22 - 0x18];
-    u16 glyphs;   /* 0x22 */
-    u32 pixels;   /* 0x24 */
-};
-
-struct Font {
-    int v0;
-    FontHdr* hdr; /* 0x04 */
-    int count;    /* 0x08 */
-    Glyph* cur;   /* 0x0C */
-};
+#include "game/rJ_800799AC/font.h"
 
 extern "C" {
 
-extern const char lbl_80362350[];
-extern u8 lbl_803CD848[];
-void __register_global_object(void* o, void* dtor, void* chain);
 #pragma use_lmw_stmw on
-extern Font lbl_803CD858;
-extern Font* lbl_804CB598;
-extern int lbl_804CA3B0;
-void fn_80078E24(void* p);
-void fn_8023F1A8(void* p);
-void* fn_8023F1A4(const char* name, int flags);
-int fn_8023F1A0(const char* name, int flags);
-void fn_80079210(void* p);
-int fn_801D09F0(void);
 
 static inline int dist(Glyph* const& a, Glyph* const& b) {
     return b - a;

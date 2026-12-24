@@ -6,7 +6,6 @@ extern u8 lbl_803EC898[];
 extern u8 lbl_803CB770[];
 extern u8* lbl_804CB810;
 extern Unit** lbl_804CB814;
-extern int lbl_804CA0A0;
 extern void* lbl_804CA500;
 extern void* lbl_804CA58C;
 extern char lbl_8037AE18[];

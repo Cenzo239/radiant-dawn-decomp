@@ -51,9 +51,6 @@ extern void* fn_8010B204(u8);
 extern void fn_80110BB4(void*, void*);
 extern void fn_80110D00(void*, u8);
 extern void __register_global_object(void*, void*, void*);
-extern u8 lbl_803CB790[];
-extern u8 lbl_803CB780[];
-extern char lbl_804CB560[1];
 
 void* fn_80065D64(void* p);
 
@@ -63,12 +60,14 @@ void fn_80065DF4(void);
 
 char* fn_80065E10(Trap* t);
 
+#pragma pool_strings on     /* the string pool is .rodata, see fn_80065D64.cpp */
+#pragma readonly_strings on
 static inline const char* TrapModel(Trap* t) {
     switch (t->type) {
     case 0xC:
-        return lbl_803621A8;
+        return "EID_SHINEBARRIER";
     case 0x15:
-        return lbl_803621A8 + 0x11;
+        return "EID_MASTERCROWN";
     default:
         return 0;
     }

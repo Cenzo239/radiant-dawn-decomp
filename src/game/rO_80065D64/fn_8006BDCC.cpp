@@ -7,7 +7,6 @@
 #include "game/rO_80065D64/msgbox_bss.h"
 #pragma auto_inline off
 
-struct Obj8 { u32 a; u32 b; };
 class DrawA {
 public:
     virtual void v08();
@@ -58,10 +57,7 @@ extern void fn_8007E720(f32);
 extern void fn_800712E8(int, int, int);
 extern void fn_80072ACC(int, int, int, int, int, int, int);
 extern Input* lbl_804CB5B8;
-extern char lbl_80362230[];
 extern void fn_80253EE4(void*, f32);
-extern s8 lbl_804CA388[1];
-extern s8 lbl_804CA389[1];
 extern void fn_8007265C(int, int);
 extern void fn_80072944(int, int);
 #if TARGET_PC
@@ -75,8 +71,6 @@ extern void fn_80080330(f32, f32);
 extern void fn_800804D4(int, int, int, int);
 extern void fn_80080C24(char*);
 extern void fn_80080308(void);
-extern Obj8 lbl_804CB570;
-extern Obj8 lbl_804CB578;
 struct Pos16 { u8 pad[0xC]; void* fC; u8 pad10[0x10]; };
 extern void* fn_800D5448(Pos16*, void*, int);
 extern void fn_8006A834(MenuBase*, Widget*);

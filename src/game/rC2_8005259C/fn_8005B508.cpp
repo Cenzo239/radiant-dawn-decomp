@@ -2,9 +2,9 @@
    on) to the proc, then end the proc (fn_80083B78).
    Exact (check_func.py --symbol-map fn_8005B508.symbols.json --strict-references); help bar class in hb316.h. */
 #include "game/helpbar.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma auto_inline off
 extern "C" {
-extern char lbl_80361F9C[];
 void* fn_801E5640(void*, int, int);
 void fn_801E5448(void*, void*);
 void fn_80083B78(void*);
@@ -16,7 +16,7 @@ void fn_80083B78(void*);
         int one = 1; \
         b->id = -0x1000; \
         b->s.w[3] = one; \
-        b->a64 = lbl_80361F9C + 0x6f; \
+        b->a64 = ""; \
         b->flags |= 0x10; \
         b->a60 = 0; \
         b->a28 = 8; \

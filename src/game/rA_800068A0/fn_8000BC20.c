@@ -5,6 +5,7 @@
 #include "game/rA_800068A0/types.h"
 
 #include "game/rA_800068A0/ganim.h"
+#include "game/rA_800068A0/u_80009E20.h"
 
 /* GAnim_Get */
 GAnim* fn_8000BD3C(void* res);
@@ -28,7 +29,7 @@ s32 fn_8000BEA8(s32 n, GLayer* layers, GEvent** out);
 void fn_8000BC20(GAnim* an) {
     GChunk* c;
     if (an->flags & 8) {
-        fn_8001E008(lbl_80360B08, 0x287, lbl_80360B08 + 0x5E);
+        fn_8001E008("GAnim.c", 0x287, STR_NO_DIRECT);
     }
     RELOC(an, x4);
     RELOC(an, events);

@@ -73,6 +73,22 @@ void fn_80047348(void* a) {
     fn_80108A20(lbl_803CA870.unit2->x110, lbl_803CA870.unit2, 1);
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_800472BC(int p);
+#pragma push
+#pragma readonly_strings on /* the names are .rodata */
+/* Action 27 with a pit on the tile, where the unit sets down the one it carries */
+void* lbl_8037AE48[] = {
+    (void*)0x2003, (void*)"E_GetoffPitfall",
+    (void*)0x200F, (void*)fn_800472BC, /* sets it down */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80047348, /* the pit opens */
+    (void*)0x100A,
+    0,
+};
+#pragma pop
+#endif
+
 int fn_800473A0(void* a) {
     Unit* s;
     Slot* it;
@@ -117,6 +133,19 @@ void fn_800479FC(void) {
     fn_8012A80C(lbl_803CA870.unit2, (s8)lbl_803CA870.item);
     lbl_803CA870.item = n;
 }
+
+#if !TARGET_PC
+void fn_80047974(void* p);
+void fn_80047A80(int p);
+/* Action 53: the unit takes an item from the other one and uses it. This process has no name. */
+void* lbl_8037AE70[] = {
+    (void*)0x200F, (void*)fn_80047974, /* message MNT_TRDI */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_800479FC, /* the item changes hands */
+    (void*)0x200F, (void*)fn_80047A80, /* its use */
+    0,
+};
+#endif
 
 void fn_80047AA8(u8* p) {
     void* d = lbl_803CA870.unit->items[(s8)lbl_803CA870.item].data;

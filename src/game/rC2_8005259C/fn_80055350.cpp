@@ -1,5 +1,6 @@
 /* StringPool_80055350 is scaffolding: it sets the pool offsets and is not game code. */
 #include "game/rC2_8005259C/more.h"
+#include "game/rC2_8005259C/u_80053E7C.h"
 #pragma use_lmw_stmw on
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_80361CF0) */
@@ -20,7 +21,27 @@ void* fn_8010B228(const char* s);
 void fn_8003A3BC(void* u, void* it);
 void fn_8003A664(void* u, void* it);
 }
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_8037DF20[];
+#else
+extern "C" void fn_8005525C(P6* p);
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, not part of the string pool */
+#pragma readonly_strings on
+/* E_Bless: units whose skill works on the units around them like a staff, IID_LIVE or IID_REST (list made by
+ * fn_80055350) */
+void* lbl_8037DF20[11] = {
+    (void*)0x2003, (void*)"E_Bless",
+    (void*)0x1001, /* 0: one unit */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_8005525C,
+    (void*)0x200F, (void*)fn_80113370,
+    (void*)0x100C,
+    (void*)0x631001,
+    0,
+};
+#pragma pop
+#endif
 extern void* lbl_804CA654;
 extern void* lbl_804CA658;
 typedef struct UFull3 { u8 pad[0xec]; void* ec; u8 padf0[4]; UnitSub* f4; u8 padf8[4]; u8 fc; u8 padfd[5]; s8 x; s8 y; u8 pad104[8]; u32 flags; u8 sk[0x12c-0x110]; u8 x12c[4]; } UFull3;

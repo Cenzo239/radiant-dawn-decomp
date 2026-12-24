@@ -1,5 +1,6 @@
 /* Sprite drawing from the window texture sets, 8006E098..80072ACC (part). */
 #include "game/rO_80065D64/types.h"
+#include "game/rO_80065D64/window_bss.h"
 #pragma auto_inline off
 
 struct Tex {
@@ -10,8 +11,6 @@ struct Tex {
 struct Color { u8 r, g, b, a; };
 
 extern "C" {
-extern void* lbl_804CB580;
-extern void* lbl_804CB58C;
 extern void fn_80006A64(void*, Tex*, u16);
 extern u16 fn_80305DF8(Tex*);
 extern u16 fn_80305E0C(Tex*);

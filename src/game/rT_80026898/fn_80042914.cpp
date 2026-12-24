@@ -4,11 +4,7 @@ extern "C" {
 extern GameState lbl_803CAB38;
 extern u8 lbl_803EC898[];
 extern u8 lbl_803CB770[];
-extern u8* lbl_804CB810;
-extern Unit** lbl_804CB814;
-extern int lbl_804CA0A0;
 extern void* lbl_804CA500;
-extern void* lbl_804CA58C;
 extern char lbl_8037AE18[];
 extern char lbl_8037DB60[];
 extern char lbl_803CA9A0[];
@@ -17,7 +13,6 @@ extern char lbl_804CA0B8[8];
 extern char lbl_804CA0C0[8];
 extern char* lbl_8037AB10[];
 extern u8 lbl_803E9000[];
-void* memset(void*, int, int);
 char* strcpy(char*, const char*);
 void fn_80126EB0(Unit*, int, int);
 void fn_8010354C(Unit*, Unit*, int, int, void*);
@@ -52,13 +47,6 @@ void fn_8010301C(Unit*, Unit*, int, int, int);
 void fn_80026C44(void*, Unit*, Unit*);
 void fn_8002C53C(void*, int);
 void fn_8002742C(void*, int);
-int fn_80060914(void*);
-void fn_8010E770(Unit**);
-void fn_800610A4(void*);
-void fn_8011B430(void*, void*);
-void fn_8011A36C(void*);
-void fn_8012D620(void);
-void fn_80068A58(void);
 void fn_8010E41C(char*, int);
 void fn_80122460(Unit*);
 void* fn_80062A9C(void*, u32 k);
@@ -151,7 +139,6 @@ static inline void yellPath(Yell* p, Unit* u, char* out) {
 }
 
 
-
 void fn_80042914(void* unused, u8* p) {
     void* c;
     Unit* u;
@@ -166,52 +153,6 @@ void fn_80042914(void* unused, u8* p) {
     }
 }
 
-static inline Unit* unitAt(u8 id) {
-    return id ? (Unit*)(lbl_804CB810 + (id - 1) * 0x3f0) : 0;
-}
-
-static inline void markAll(u8* m, u8* q) {
-    u8 c;
-    while ((c = *q) != 0xff) {
-        m[c] = 1;
-        q++;
-    }
-}
-
-void fn_80042AE8(void) {
-    u8 m[0x10];
-    int i;
-    Unit* u;
-    if (fn_80060914(&lbl_803CAB38) == 0) fn_8010E770(lbl_804CB814);
-    fn_800610A4(&lbl_803CAB38);
-    u8 t[8] = {0, 5, 6, 7, 8, 9, 0xa, 0xff};
-    memset(m, (u8)lbl_804CA0A0, 0xb);
-    markAll(m, t);
-    for (i = 1; i <= 0xfe; i++) {
-        u = unitAt(i);
-        if (u->ec && m[u->f4[8]]) {
-            FLAGS(u) &= ~0x4400ULL;
-            if (fn_8011B77C(u->x12c, lbl_804CA58C)) {
-                fn_8011B430(u->x12c, lbl_804CA58C);
-                fn_8011A36C(u->x12c);
-            }
-        }
-    }
-    {
-        Unit* n;
-        Unit* v;
-        for (v = *lbl_804CB814; v;) {
-            n = v->next;
-            v->f38f++;
-            v->f10c |= 0x400;
-            v = n;
-        }
-    }
-    fn_8012D620();
-    fn_80068A58();
-}
-
-
 void fn_80043048(void* a) {
     if (lbl_803CAB38.sideOn[lbl_803CAB38.side] == 1) {
         fn_80081194(lbl_8037DB60, a);
@@ -219,8 +160,6 @@ void fn_80043048(void* a) {
 }
 
 struct Group { Unit* head; u8 pad[8]; };
-
-
 
 
 void fn_800434A0(void) {
@@ -243,28 +182,6 @@ void fn_800434A0(void) {
     g = fn_8024BC94();
     f = fn_8024BCA0();
     fn_80245614(g, f, *(u32*)(f + 0x10), *(u32*)(f + 0x14), (s8)f[0x35], f[0x34], v, total, sum);
-}
-
-
-void fn_8004361C(void) {
-    u8 m[0x10];
-    int i;
-    Unit* u;
-    lbl_803CAB38.fb4 = 0;
-    lbl_803CAB38.fb0 = 0;
-    lbl_803CAB38.fb8 = 0;
-    lbl_803CAB38.fba = 0;
-    lbl_803CAB38.fbc = 0;
-    u8 t[8] = {0, 5, 6, 7, 8, 9, 0xa, 0xff};
-    memset(m, (u8)lbl_804CA0A0, 0xb);
-    markAll(m, t);
-    for (i = 1; i <= 0xfe; i++) {
-        u = unitAt(i);
-        if (u->ec && m[u->f4[8]]) {
-            FLAGS(u) &= ~0x88000ULL;
-            u->f386 = 0;
-        }
-    }
 }
 
 

@@ -1,8 +1,8 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80009E20.h"
 /* Merges two 4-entry key lists into one, padding the rest with 0xFFFF. */
 extern "C" {
 typedef struct GKey { u16 id; s16 val; } GKey;
-extern char lbl_80360B08[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
 int fn_8000A460(GKey* a, GKey* b, GKey* out) {
     GKey t[4];
@@ -21,7 +21,7 @@ int fn_8000A460(GKey* a, GKey* b, GKey* out) {
         }
     }
     if (n > 4) {
-        fn_8001E008(lbl_80360B08, 0x10A, lbl_80360B08 + 0x35);
+        fn_8001E008("GAnim.c", 0x10A, STR_COMB_OVER);
     }
     for (i = 0; i < n; i++) {
         out[i].id = t[i].id;

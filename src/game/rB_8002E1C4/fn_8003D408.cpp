@@ -43,7 +43,7 @@ void fn_8003D484(void* a)
 {
     u32 k = lbl_804CB5B8->buttons();
     if ((k & 0x400) && tileAt(lbl_803CAB38.x934, lbl_803CAB38.x938) >= 0) {
-        fn_80253EE4(lbl_803615A8 + 0xb, 0.0f);
+        fn_80253EE4("SFX_SYS_SELECT4", 0.0f);
         lbl_804CB728 = 5;
         fn_80083DC4(a, 0x63);
     } else if (k & 0x800) {

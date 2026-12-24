@@ -9,7 +9,7 @@ typedef struct Notice {
     s8 slot;   /* 0x3d */
 } Notice;
 
-extern u8 lbl_804CB184[8]; /* slot-in-use flags */
+extern u8 lbl_804CB184[4]; /* slot-in-use flags (fn_80039060.cpp) */
 void fn_80083B78(Notice* n); /* destroy */
 
 void fn_80039160(Notice* n)

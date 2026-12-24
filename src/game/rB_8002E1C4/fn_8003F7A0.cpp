@@ -59,11 +59,11 @@ void fn_8003F7A0(void* a)
 {
     u32 k = lbl_804CB5B8->buttons();
     if ((k & 0x400) && tileD18E(lbl_803CAB38.x934, lbl_803CAB38.x938) != 0) {
-        fn_80253EE4(lbl_803615A8 + 0xb, 0.0f);
+        fn_80253EE4("SFX_SYS_SELECT4", 0.0f);
         lbl_804CB728 = 5;
         fn_80083DC4(a, 0x63);
     } else if (k & 0x800) {
-        fn_80253EE4(lbl_803615A8 + 0x58, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         lbl_804CB728 = 9;
         fn_80083DC4(a, 0x63);
     }
@@ -88,7 +88,7 @@ void fn_8003F898(void)
     if (lbl_803E7320[0] == 0) return;
     void* c = fn_800CFD18(lbl_803E7320, 0);
     fn_8006214C(&lbl_803CAB38, fn_800CFB0C(c));
-    fn_801C6EAC(lbl_803615A8 + 0x2f, lbl_803615A8 + 0x46, buf);
+    fn_801C6EAC("window/btl_mae/btl_mae", ".cms", buf);
     fn_8023F1A0(buf, 0);
 }
 
@@ -126,7 +126,7 @@ void fn_8003F918(void)
     {
         ItemTmp it;
         fn_80111B34(&it);
-        fn_80110BFC(&it, lbl_803615A8 + 0x68);
+        fn_80110BFC(&it, "IID_ONAGER");
         fn_80026C44(&lbl_803C8E80, lbl_803CA870.unit, u);
         fn_80026E64(&lbl_803C8E80, &it);
         fn_8002742C(&lbl_803C8E80, 0xf);
@@ -141,11 +141,10 @@ void fn_8003F918(void)
 
 void fn_8013F1C4(void);
 void fn_80081194(void* a, void* b);
-extern u8 lbl_80379760[];
+extern void* lbl_80379760[];
 extern s8 lbl_804CB2A0;
-typedef struct StateObj18 { u32 x0; void* desc; u8 pad[0x10]; } StateObj18;
-extern StateObj18 lbl_803CA828;
-extern u8 lbl_80379850[];
+extern AttackStateObj lbl_803CA828;
+extern RangeAttackVt lbl_80379850;
 
 void fn_8003FA9C(void* a)
 {
@@ -162,19 +161,19 @@ void fn_8003FA9C(void* a)
 void* fn_8010B228(const char* name);
 void fn_80039AE4(MapUnit* u, void* t);
 extern s8 lbl_804CB2A1;
-extern StateObj18 lbl_803CA840;
-extern u8 lbl_80379818[];
+extern AttackStateObj lbl_803CA840;
+extern RangeAttackVt lbl_80379818;
 
 void fn_8003FB34(void* a)
 {
     MapUnit* u = lbl_803CA870.unit;
-    fn_80039AE4(u, fn_8010B228(lbl_803615A8 + 0x73));
+    fn_80039AE4(u, fn_8010B228("IID_FLUTTER"));
     if (!lbl_804CB2A1) INIT_GC(lbl_804CB2A1, lbl_803CA840, lbl_80379818);
     fn_800D042C(&lbl_803CA840, a);
 }
 
 void fn_8003B3DC(MapUnit* u, int n);
-extern u8 lbl_80383AF0[];
+extern RangeStateVt lbl_80383AF0; /* the base class itself (no window), in the file of fn_800D042C */
 
 #define SIMPLE_FN(name, guard, obj, n) \
     extern s8 guard; \
@@ -183,7 +182,7 @@ extern u8 lbl_80383AF0[];
     { \
         fn_8003B3DC(lbl_803CA870.unit, n); \
         if (!guard) { \
-            obj.desc = lbl_80383AF0; \
+            obj.desc = &lbl_80383AF0; \
             guard = 1; \
         } \
         fn_800D042C(&obj, a); \
