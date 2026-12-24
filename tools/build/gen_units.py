@@ -72,7 +72,7 @@ def game_unit(a, b, ok_files, renames, asm=(), asm_data=False, c_native=False, h
                                                                lit_rw=lit_rw, lit_order=lit_order, cpp_redir=cpp_redir, pp_hoist=pp_hoist, inline_copies=inline_copies)
         problems += [f"{f}: no exact definition and not listed as asm" for f in bad]
     else:
-        text, lang, problems, asm_fns, _d = G.generate(fns, ok_files, note, fallback=True, c_native=c_native,
+        text, lang, problems, asm_fns, data_names = G.generate(fns, ok_files, note, fallback=True, c_native=c_native,
                                                        hdr_fix=hdr_fix, prune_data=prune, lead_data=lead, def_data=def_data,
                                                        lit_rw=lit_rw, lit_order=lit_order, cpp_redir=cpp_redir, pp_hoist=pp_hoist, inline_copies=inline_copies)
         problems += [f"{f}: no exact definition" for f in asm_fns]
