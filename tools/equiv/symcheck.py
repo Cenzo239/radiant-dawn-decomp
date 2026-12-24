@@ -89,7 +89,7 @@ def orig(fn):
 def ours(src, fn, R):
     tmp = tempfile.mkdtemp(dir=ROOT + "/build/tmp")
     obj = tmp + "/o.o"
-    r = subprocess.run([c.WIBO, ROOT + "/build/compilers/GC/3.0a5.2/mwcceppc.exe", *shlex.split(c.DEFAULT_FLAGS),
+    r = subprocess.run([*c.CC_PREFIX, ROOT + "/build/compilers/GC/3.0a5.2/mwcceppc.exe", *shlex.split(c.DEFAULT_FLAGS),
                         "-i", f"src/game/{R}", "-i", f"src/game/{R}/wip", "-c", src, "-o", obj],
                        cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if not os.path.exists(obj):

@@ -723,7 +723,7 @@ def generate_build_ninja(
 
     # MWCC build, then cut weak functions whose single copy lives in another object (tools/build/dropfn.py)
     drop_script = config.tools_dir / "build" / "dropfn.py"
-    mwcc_drop_cmd = f"{mwcc_cmd} && $python {drop_script} $out $out $drop_names"
+    mwcc_drop_cmd = f"{CHAIN}{mwcc_cmd} && $python {drop_script} $out $out $drop_names"
     mwcc_drop_implicit: List[Optional[Path]] = [*mwcc_implicit, drop_script]
 
     n.comment("Link ELF file")
@@ -1072,8 +1072,11 @@ def generate_build_ninja(
                     sys.exit(f"{obj.name}: drop_functions needs the plain mwcc rule")
                 build_rule = "mwcc_drop"
                 build_implcit = mwcc_drop_implicit
+                # cmd.exe has no single quotes: template names (`LinkList<T,4>`) need double
+                # quotes there, or `<`/`>` are taken as redirections
                 variables["drop_names"] = " ".join(
-                    shlex.quote(x) for x in obj.options["drop_functions"]
+                    f'"{x}"' if is_windows() and shlex.quote(x) != x else shlex.quote(x)
+                    for x in obj.options["drop_functions"]
                 )
             n.comment(f"{obj.name}: {lib_name} (linked {obj.completed})")
             n.build(

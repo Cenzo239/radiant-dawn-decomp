@@ -19,6 +19,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lfopen  # noqa: E402,F401
 CFG = os.path.join(ROOT, "config/RFEE01")
 UNITS = os.path.join(CFG, "units.json")
 SPLITS_BASE = os.path.join(CFG, "splits.base.txt")

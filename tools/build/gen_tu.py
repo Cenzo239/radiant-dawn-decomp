@@ -385,7 +385,7 @@ def preprocess(path):
     import check_func as CF
     cc = os.path.join(ROOT, "build/compilers/GC/3.0a5.2/mwcceppc.exe")
     flags = [f for f in shlex.split(CF.DEFAULT_FLAGS)]
-    r = subprocess.run([CF.WIBO, cc, *flags, "-E", "-ppopt", "pragma", path], cwd=ROOT, capture_output=True, text=True,
+    r = subprocess.run([*CF.CC_PREFIX, cc, *flags, "-E", "-ppopt", "pragma", path], cwd=ROOT, capture_output=True, text=True,
                        errors="replace")
     if r.returncode != 0:
         raise RuntimeError(f"preprocess {path}: {r.stdout[-300:]}{r.stderr[-300:]}")

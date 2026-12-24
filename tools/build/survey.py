@@ -32,14 +32,14 @@ def sources():
             continue
         for f in fn:
             if f.endswith((".c", ".cpp")):
-                out.append(os.path.relpath(os.path.join(dp, f), ROOT))
+                out.append(os.path.relpath(os.path.join(dp, f), ROOT).replace(os.sep, "/"))
     return sorted(out)
 
 
 def one(src):
     obj = os.path.join(OBJ_DIR, src.replace("/", "__") + ".o")
     cc = os.path.join(ROOT, "build/compilers/GC/3.0a5.2/mwcceppc.exe")
-    cmd = [CF.WIBO, cc, *shlex.split(CF.DEFAULT_FLAGS), "-c", src, "-o", obj]
+    cmd = [*CF.CC_PREFIX, cc, *shlex.split(CF.DEFAULT_FLAGS), "-c", src, "-o", obj]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     res = {"file": src, "compiled": r.returncode == 0 and os.path.exists(obj)}
     if not res["compiled"]:

@@ -21,7 +21,7 @@ def score_text(args):
     tmp=tempfile.mkdtemp(dir=ROOT+'/build/tmp')
     try:
         src=tmp+'/t'+ext; open(src,'w').write(text); obj=tmp+'/o.o'
-        r=subprocess.run([c.WIBO,ROOT+'/build/compilers/GC/3.0a5.2/mwcceppc.exe',*FLAGS,*inc,'-c',src,'-o',obj],capture_output=True,text=True,stdin=subprocess.DEVNULL)
+        r=subprocess.run([*c.CC_PREFIX,ROOT+'/build/compilers/GC/3.0a5.2/mwcceppc.exe',*FLAGS,*inc,'-c',src,'-o',obj],capture_output=True,text=True,stdin=subprocess.DEVNULL)
         if not os.path.exists(obj): return 10**9
         secs,syms,relocs=c.parse_elf(obj)
         for s in syms:

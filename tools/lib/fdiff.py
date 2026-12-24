@@ -62,7 +62,7 @@ def main():
     man = dict(man); man["flags"] = [f for f in man["flags"] if f not in drop]
     with tempfile.TemporaryDirectory() as tmp:
         objp = os.path.join(tmp, "out.o")
-        cmd = [cf.WIBO, cc, *[x for f in man["flags"] for x in shlex.split(f)], *extra, "-c", src or ("lib/" + key), "-o", objp]
+        cmd = [*cf.CC_PREFIX, cc, *[x for f in man["flags"] for x in shlex.split(f)], *extra, "-c", src or ("lib/" + key), "-o", objp]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(objp):
             print(r.stdout + r.stderr); print("COMPILE FAILED"); return 2

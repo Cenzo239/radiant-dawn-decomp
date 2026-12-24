@@ -55,7 +55,7 @@ def dolmodel():
 def compile_src(src, cc="GC/3.0a5.2", flags=CF.DEFAULT_FLAGS, out=None):
     out = out or tempfile.mktemp(suffix=".o", dir=os.path.join(ROOT, "build/tmp/buildtree"))
     ccp = os.path.join(ROOT, "build/compilers", cc, "mwcceppc.exe")
-    r = subprocess.run([CF.WIBO, ccp, *(shlex.split(flags) if isinstance(flags, str) else flags), "-c", src, "-o", out],
+    r = subprocess.run([*CF.CC_PREFIX, ccp, *(shlex.split(flags) if isinstance(flags, str) else flags), "-c", src, "-o", out],
                        cwd=ROOT, capture_output=True, text=True)
     if r.returncode != 0 or not os.path.exists(out):
         o = r.stdout + r.stderr

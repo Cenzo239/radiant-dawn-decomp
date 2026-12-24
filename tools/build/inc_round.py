@@ -29,6 +29,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import lfopen  # noqa: E402,F401
 SEL = os.path.join(ROOT, "config/RFEE01/link_select.txt")
 SURVEY = os.path.join(ROOT, "build/tmp/buildtree/survey.json")
 UNITS = os.path.join(ROOT, "build/tmp/buildtree/tu_units.json")

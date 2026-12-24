@@ -42,6 +42,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import lfopen  # noqa: E402,F401
 import dolmodel as M  # noqa: E402
 
 DATA_SECS = [".rodata", ".data", ".bss", ".sdata", ".sbss", ".sdata2"]
