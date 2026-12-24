@@ -8,6 +8,8 @@
 #define fn_80079150 __nw__FUl
 #define fn_80079210 __dl__FPv
 #define fn_800796D8 __sys_free
+#define fn_801ECD88 __dt__11SellCatListFv
+#define fn_80204454 __ct__11SellCatListFv
 #define fn_8025EEF0 __dt__Q34nw4r3snd14Sound3DManagerFv
 #define fn_8028BE18 __construct_new_array
 #define fn_8028BFD8 __construct_array
@@ -3201,9 +3203,14 @@
 #define lbl_80388858 __vt__Q25tu_f62SS
 #define lbl_8038C1C0 __vt__9HbHelpBar
 #define lbl_8038CA88 __vt__5SbBar
+#define lbl_8038CAF0 __vt__6WgList
 #define lbl_8038CB1C __vt__8HbWidget
 #define lbl_8038CD64 __vt__6SbBase
+#define lbl_8038CED8 __vt__8SellList
 #define lbl_8038E070 __vt__Q25tu_f011HbInfoPanel
+#define lbl_8038E4E8 __vt__8SellHead
+#define lbl_8038E518 __vt__12SellHeadBase
+#define lbl_8038E548 __vt__12SellListBase
 #define lbl_8038F868 __vt__5CardW
 #define lbl_80390468 __vt__5Tab80
 #define lbl_80390F30 __vt__Q25tu_f38ConvItem

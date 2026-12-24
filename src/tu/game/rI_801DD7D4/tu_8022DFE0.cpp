@@ -5005,7 +5005,7 @@ asm void fn_802328F8(void) {
     opword 0x3C808039 /* 80232A44  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 80232A48  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 80232A4C  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3D008039 /* 80232A50  lis r8, lbl_8038CAF0@ha */
+    opword 0x3D008039 /* 80232A50  lis r8, __vt__6WgList@ha */
     opword 0x3CE08039 /* 80232A54  lis r7, lbl_8038CD00@ha */
     opword 0x90830000 /* 80232A58  stw r4, 0x0(r3) */
     opword 0x3800FFFF /* 80232A5C  li r0, -0x1 */
@@ -5020,7 +5020,7 @@ asm void fn_802328F8(void) {
     opword 0xC022B4E8 /* 80232A80  lfs f1, lbl_804CFF48@sda21(r0) */
     opword 0x39200010 /* 80232A84  li r9, 0x10 */
     opword 0xB083000C /* 80232A88  sth r4, 0xc(r3) */
-    opword 0x3908CAF0 /* 80232A8C  addi r8, r8, lbl_8038CAF0@l */
+    opword 0x3908CAF0 /* 80232A8C  addi r8, r8, __vt__6WgList@l */
     opword 0x3B630044 /* 80232A90  addi r27, r3, 0x44 */
     opword 0x38E7CD00 /* 80232A94  addi r7, r7, lbl_8038CD00@l */
     opword 0xB3C3000E /* 80232A98  sth r30, 0xe(r3) */
@@ -5120,7 +5120,7 @@ asm void fn_802328F8(void) {
     opword 0x3C808039 /* 80232BFC  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 80232C00  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 80232C04  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3CC08039 /* 80232C08  lis r6, lbl_8038CAF0@ha */
+    opword 0x3CC08039 /* 80232C08  lis r6, __vt__6WgList@ha */
     opword 0x90830000 /* 80232C0C  stw r4, 0x0(r3) */
     opword 0x3880FFFF /* 80232C10  li r4, -0x1 */
     opword 0x3D808039 /* 80232C14  lis r12, lbl_8038CDE8@ha */
@@ -5138,7 +5138,7 @@ asm void fn_802328F8(void) {
     opword 0xC002B4E8 /* 80232C44  lfs f0, lbl_804CFF48@sda21(r0) */
     opword 0x38E00010 /* 80232C48  li r7, 0x10 */
     opword 0xB083000E /* 80232C4C  sth r4, 0xe(r3) */
-    opword 0x38C6CAF0 /* 80232C50  addi r6, r6, lbl_8038CAF0@l */
+    opword 0x38C6CAF0 /* 80232C50  addi r6, r6, __vt__6WgList@l */
     opword 0x3B430044 /* 80232C54  addi r26, r3, 0x44 */
     opword 0x398CCDE8 /* 80232C58  addi r12, r12, lbl_8038CDE8@l */
     opword 0xB0030010 /* 80232C5C  sth r0, 0x10(r3) */

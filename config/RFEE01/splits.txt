@@ -6241,6 +6241,7 @@ tu/game/rI_801DD7D4/tu_8020206C.c:
 tu/game/rI_801DD7D4/tu_802020AC.cpp:
 	.text       start:0x802020AC end:0x80205584
 	.rodata     start:0x8036FBC0 end:0x8036FC88
+	.data       start:0x8038E6C0 end:0x8038E720
 	.sdata2     start:0x804CFA78 end:0x804CFAA0
 
 tu/game/rI_801DD7D4/tu_80205584.cpp:
@@ -6817,11 +6818,8 @@ tu/game/rS_8023FD30/tu_8024CCAC.c:
 tu/game/rS_8023FD30/tu_8024CCB8.c:
 	.text       start:0x8024CCB8 end:0x8024CCF8
 
-tu/game/rS_8023FD30/tu_8024CF4C.c:
-	.text       start:0x8024CF4C end:0x8024CF54
-
-tu/game/rS_8023FD30/tu_8024CF54.cpp:
-	.text       start:0x8024CF54 end:0x8025F3D0
+tu/game/rS_8023FD30/tu_8024CCF8.cpp:
+	.text       start:0x8024CCF8 end:0x8025F3D0
 	.ctors      start:0x80360A38 end:0x80360A3C
 	.bss        start:0x8042E798 end:0x804306E8
 	.sdata2     start:0x804D0028 end:0x804D0090

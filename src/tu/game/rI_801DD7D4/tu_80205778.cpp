@@ -1462,7 +1462,7 @@ asm void fn_80206310(void) {
     opword 0x3C808039 /* 80206340  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 80206344  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 80206348  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3D408039 /* 8020634C  lis r10, lbl_8038CAF0@ha */
+    opword 0x3D408039 /* 8020634C  lis r10, __vt__6WgList@ha */
     opword 0x3D208039 /* 80206350  lis r9, lbl_8038E808@ha */
     opword 0x90830000 /* 80206354  stw r4, 0x0(r3) */
     opword 0x3800FFFF /* 80206358  li r0, -0x1 */
@@ -1482,7 +1482,7 @@ asm void fn_80206310(void) {
     opword 0xC042B040 /* 80206390  lfs f2, lbl_804CFAA0@sda21(r0) */
     opword 0xB0C3000E /* 80206394  sth r6, 0xe(r3) */
     opword 0x39600010 /* 80206398  li r11, 0x10 */
-    opword 0x394ACAF0 /* 8020639C  addi r10, r10, lbl_8038CAF0@l */
+    opword 0x394ACAF0 /* 8020639C  addi r10, r10, __vt__6WgList@l */
     opword 0x3B430044 /* 802063A0  addi r26, r3, 0x44 */
     opword 0xB0030010 /* 802063A4  sth r0, 0x10(r3) */
     opword 0x3929E808 /* 802063A8  addi r9, r9, lbl_8038E808@l */
@@ -4789,7 +4789,7 @@ asm void fn_80208C98(void) {
     opword 0x3C808039 /* 80208E90  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 80208E94  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 80208E98  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3D008039 /* 80208E9C  lis r8, lbl_8038CAF0@ha */
+    opword 0x3D008039 /* 80208E9C  lis r8, __vt__6WgList@ha */
     opword 0x90830000 /* 80208EA0  stw r4, 0x0(r3) */
     opword 0x3800FFFF /* 80208EA4  li r0, -0x1 */
     opword 0x3CE08039 /* 80208EA8  lis r7, lbl_8038CD00@ha */
@@ -4804,7 +4804,7 @@ asm void fn_80208C98(void) {
     opword 0xC022B040 /* 80208ECC  lfs f1, lbl_804CFAA0@sda21(r0) */
     opword 0xB083000C /* 80208ED0  sth r4, 0xc(r3) */
     opword 0x39200010 /* 80208ED4  li r9, 0x10 */
-    opword 0x3908CAF0 /* 80208ED8  addi r8, r8, lbl_8038CAF0@l */
+    opword 0x3908CAF0 /* 80208ED8  addi r8, r8, __vt__6WgList@l */
     opword 0x3B630044 /* 80208EDC  addi r27, r3, 0x44 */
     opword 0xB3A3000E /* 80208EE0  sth r29, 0xe(r3) */
     opword 0x38E7CD00 /* 80208EE4  addi r7, r7, lbl_8038CD00@l */
@@ -4904,7 +4904,7 @@ asm void fn_80208C98(void) {
     opword 0x3C808039 /* 80209048  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 8020904C  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 80209050  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3CC08039 /* 80209054  lis r6, lbl_8038CAF0@ha */
+    opword 0x3CC08039 /* 80209054  lis r6, __vt__6WgList@ha */
     opword 0x90830000 /* 80209058  stw r4, 0x0(r3) */
     opword 0x3880FFFF /* 8020905C  li r4, -0x1 */
     opword 0x3D808039 /* 80209060  lis r12, lbl_8038CDE8@ha */
@@ -4922,7 +4922,7 @@ asm void fn_80208C98(void) {
     opword 0xC002B040 /* 80209090  lfs f0, lbl_804CFAA0@sda21(r0) */
     opword 0x38E00010 /* 80209094  li r7, 0x10 */
     opword 0xB083000E /* 80209098  sth r4, 0xe(r3) */
-    opword 0x38C6CAF0 /* 8020909C  addi r6, r6, lbl_8038CAF0@l */
+    opword 0x38C6CAF0 /* 8020909C  addi r6, r6, __vt__6WgList@l */
     opword 0x3B430044 /* 802090A0  addi r26, r3, 0x44 */
     opword 0x398CCDE8 /* 802090A4  addi r12, r12, lbl_8038CDE8@l */
     opword 0xB0030010 /* 802090A8  sth r0, 0x10(r3) */
@@ -6737,7 +6737,7 @@ asm void fn_8020B8C8(void) {
     opword 0x3C808039 /* 8020B8F8  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 8020B8FC  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 8020B900  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3D408039 /* 8020B904  lis r10, lbl_8038CAF0@ha */
+    opword 0x3D408039 /* 8020B904  lis r10, __vt__6WgList@ha */
     opword 0x3D208039 /* 8020B908  lis r9, lbl_8038E8D0@ha */
     opword 0x90830000 /* 8020B90C  stw r4, 0x0(r3) */
     opword 0x3800FFFF /* 8020B910  li r0, -0x1 */
@@ -6757,7 +6757,7 @@ asm void fn_8020B8C8(void) {
     opword 0xC042B040 /* 8020B948  lfs f2, lbl_804CFAA0@sda21(r0) */
     opword 0xB0C3000E /* 8020B94C  sth r6, 0xe(r3) */
     opword 0x39600010 /* 8020B950  li r11, 0x10 */
-    opword 0x394ACAF0 /* 8020B954  addi r10, r10, lbl_8038CAF0@l */
+    opword 0x394ACAF0 /* 8020B954  addi r10, r10, __vt__6WgList@l */
     opword 0x3B430044 /* 8020B958  addi r26, r3, 0x44 */
     opword 0xB0030010 /* 8020B95C  sth r0, 0x10(r3) */
     opword 0x3929E8D0 /* 8020B960  addi r9, r9, lbl_8038E8D0@l */
@@ -9469,7 +9469,7 @@ asm void fn_8020E250(void) {
     opword 0x3C808039 /* 8020E448  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 8020E44C  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 8020E450  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3D008039 /* 8020E454  lis r8, lbl_8038CAF0@ha */
+    opword 0x3D008039 /* 8020E454  lis r8, __vt__6WgList@ha */
     opword 0x90830000 /* 8020E458  stw r4, 0x0(r3) */
     opword 0x3800FFFF /* 8020E45C  li r0, -0x1 */
     opword 0x3CE08039 /* 8020E460  lis r7, lbl_8038CD00@ha */
@@ -9484,7 +9484,7 @@ asm void fn_8020E250(void) {
     opword 0xC022B040 /* 8020E484  lfs f1, lbl_804CFAA0@sda21(r0) */
     opword 0xB083000C /* 8020E488  sth r4, 0xc(r3) */
     opword 0x39200010 /* 8020E48C  li r9, 0x10 */
-    opword 0x3908CAF0 /* 8020E490  addi r8, r8, lbl_8038CAF0@l */
+    opword 0x3908CAF0 /* 8020E490  addi r8, r8, __vt__6WgList@l */
     opword 0x3B630044 /* 8020E494  addi r27, r3, 0x44 */
     opword 0xB3A3000E /* 8020E498  sth r29, 0xe(r3) */
     opword 0x38E7CD00 /* 8020E49C  addi r7, r7, lbl_8038CD00@l */
@@ -9584,7 +9584,7 @@ asm void fn_8020E250(void) {
     opword 0x3C808039 /* 8020E600  lis r4, __vt__8HbWidget@ha */
     opword 0x93E30004 /* 8020E604  stw r31, 0x4(r3) */
     opword 0x3884CB1C /* 8020E608  addi r4, r4, __vt__8HbWidget@l */
-    opword 0x3CC08039 /* 8020E60C  lis r6, lbl_8038CAF0@ha */
+    opword 0x3CC08039 /* 8020E60C  lis r6, __vt__6WgList@ha */
     opword 0x90830000 /* 8020E610  stw r4, 0x0(r3) */
     opword 0x3880FFFF /* 8020E614  li r4, -0x1 */
     opword 0x3D808039 /* 8020E618  lis r12, lbl_8038CDE8@ha */
@@ -9602,7 +9602,7 @@ asm void fn_8020E250(void) {
     opword 0xC002B040 /* 8020E648  lfs f0, lbl_804CFAA0@sda21(r0) */
     opword 0x38E00010 /* 8020E64C  li r7, 0x10 */
     opword 0xB083000E /* 8020E650  sth r4, 0xe(r3) */
-    opword 0x38C6CAF0 /* 8020E654  addi r6, r6, lbl_8038CAF0@l */
+    opword 0x38C6CAF0 /* 8020E654  addi r6, r6, __vt__6WgList@l */
     opword 0x3B430044 /* 8020E658  addi r26, r3, 0x44 */
     opword 0x398CCDE8 /* 8020E65C  addi r12, r12, lbl_8038CDE8@l */
     opword 0xB0030010 /* 8020E660  sth r0, 0x10(r3) */
