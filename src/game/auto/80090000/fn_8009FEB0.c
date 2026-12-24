@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 #if TARGET_PC
 FE10_PROTO void * fn_80081194(void *, void *);
 FE10_PROTO int fn_8009FC94(unsigned char *);
@@ -8,8 +9,6 @@ s8 * fn_80081194();
 s32 fn_8009FC94();
 s8 * fn_800C3BC8();
 #endif
-extern u8 lbl_80381BD4[0x1c];
-extern u8 lbl_803E50B0[0x10];
 
 s32 fn_8009FEB0(
 #if TARGET_PC
@@ -46,7 +45,7 @@ block_7:
     }
     return 0;
 block_9:
-    M2C_FIELD(lbl_803E50B0, s8 *, 0xA) = 0;
+    lbl_803E50B0.e = 0;
     temp_r3 = fn_80081194(lbl_80381BD4, arg0);
     M2C_FIELD(temp_r3, s32 *, 0x34) = 8;
     M2C_FIELD(temp_r3, s32 (**)(s8 *), 0x38) = fn_8009FC94;

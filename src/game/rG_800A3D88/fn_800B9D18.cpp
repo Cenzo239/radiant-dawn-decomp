@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: react to the animation events of the current frame.
 extern "C" {
@@ -6,8 +7,6 @@ struct ChI { u8 p[0x30]; Mdl* mdl; u8 p34[0x50 - 0x34]; u32 m50; u8 p54[0x58 - 0
 struct EffI { u8 p[0x30]; struct EffD* m30; };
 struct EffD { u8 p[0xE]; u8 mE; u8 pf[0x98 - 0xF]; void* m98; void* m9c; u8 pa0[4]; u32 mA4; };
 struct W3 { u32 a, b, c; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80008EB4(Mdl*);
 int fn_80007630(Mdl*, const char*);
 void fn_800B4000(ChI*, int, W3*, int, int);
@@ -65,8 +64,8 @@ static inline f32 Len(ChI* c, int k) {
     return v;
 }
 static inline void Shake(ChI* c, int ev, int dir) {
-    int t = (int)fn_800A84A4(STR(0x293));
-    f32 a = fn_800A84A4(STR(0x2A2));
+    int t = (int)fn_800A84A4(STR_MARK_SHAKE_TIME);
+    f32 a = fn_800A84A4(STR_MARK_SHAKE_SIZE);
     s16 v = fn_80008CF0(c->mdl, ev);
     if (v != 0) a = a * (f32)v / 100.0f;
     fn_800A4B40(fn_800A64A0(), (s16)t, dir, a);
@@ -78,7 +77,7 @@ void fn_800B9D18(ChI* c) {
     r.a = 0;
     r.b = 0;
     r.c = 0;
-    fn_800B4000(c, NodeOf(c, STR(0x26)), &r, -1, 0);
+    fn_800B4000(c, NodeOf(c, "root"), &r, -1, 0);
     t = r;
     fn_800F172C(c->mdl, &t);
     fn_800F1F88(c->mdl);
@@ -97,8 +96,8 @@ void fn_800B9D18(ChI* c) {
     EffI* e = fn_800F1820(c->mdl, c);
     if (e != NULL) {
         u32 id = e->m30->mA4 & 0xFFFF;
-        if (id == 0) strcpy(buf, STR(0x2B3));
-        else fn_80290DDC(buf, STR(0x2B7), id);
+        if (id == 0) strcpy(buf, "eff");
+        else fn_80290DDC(buf, "eff%d", id);
         int k = NodeB(c, buf);
         if (k >= 0) {
             f32 f = Len(c, k);

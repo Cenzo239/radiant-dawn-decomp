@@ -15,7 +15,6 @@ struct Unit {
     u8 pad110[0x3f0 - 0x110];
 };
 extern "C" Unit* lbl_804CB810;
-extern "C" int lbl_804CA448;
 
 static inline Unit* UnitGet(int id) {
     id = (u8)id;
@@ -25,11 +24,16 @@ static inline Unit* UnitGet(int id) {
     return 0;
 }
 
+/* A set of teams, one flag for each. The value to fill it with comes by
+   reference, so the 0 of clear() is an object of its own in .sdata
+   (lbl_804CA448), which both functions read. */
 struct TeamMask {
     u8 m[11];
+    void fill(const int& v) { memset(m, (u8)v, 11); }
+    void clear() { fill(0); }
     TeamMask(const u8* list) {
         const u8* p;
-        memset(m, (u8)lbl_804CA448, 11);
+        clear();
         for (p = list; *p != 0xff; p++) {
             m[*p] = 1;
         }

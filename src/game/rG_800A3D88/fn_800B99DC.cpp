@@ -1,12 +1,11 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: per-frame jump arc and knockback.
 extern "C" {
 struct Mtx34 { f32 m[3][4]; };
 struct ChV { u8 p[0x30]; Mdl* mdl; u8 p34[0x44 - 0x34]; Vec m44; u32 m50; u8 p54[4]; s16 m58; u8 p5a[0x84 - 0x5A]; f32 m84; f32 m88; };
 struct W3 { u32 a, b, c; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 f32 fn_80006CF8();
 int fn_80008C98(Mdl*, int);
 f32 fn_800A84A4(const char*);
@@ -38,7 +37,7 @@ void fn_800B99DC(ChV* c) {
         if (Ev(c, 0x41) && c->m84 >= 0.0f) c->mdl->flags |= 4;
         if (Ev(c, 0x42) && c->m84 <= 0.0f) c->mdl->flags |= 4;
         f32 old = c->m84;
-        f32 g = fn_800A84A4(STR(0x27F));
+        f32 g = fn_800A84A4(STR_GRAVITY);
         f32 t = g * fn_80006CF8();
         c->m84 -= t;
         if (old * c->m84 < 0.0f) Stop(c, 0x41);
@@ -52,7 +51,7 @@ void fn_800B99DC(ChV* c) {
         *(u32*)&v.y = 0;
         *(u32*)&v.z = 0;
         v.z = c->m88 * fn_80006CF8();
-        f32 d = fn_800A84A4(STR(0x28A));
+        f32 d = fn_800A84A4(STR_FRICTION);
         d = (d - 1.0f) * fn_80006CF8() + 1.0f;
         f32 a = fn_8001E064(c->m58);
         fn_80312654(&m, 0x79, 0.017453292f * -a);

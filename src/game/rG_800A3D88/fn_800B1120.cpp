@@ -4,6 +4,7 @@
 // coloured among the hoisted addresses; with the lookup in an inline it is coloured before i. Declaration order sets
 // the other saved registers; name2 and name are declared last, which gives them r18 and r31.
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 extern "C" {
 struct Bone { u8 p[0xC]; u32 mC; u8 p10[0xEC - 0x10]; u32 ec; };
@@ -34,10 +35,8 @@ struct Ripple {
     s16 m50, m52, m54;
     u16 m56;
 };
-extern char lbl_803657E8[];
-extern const char* lbl_80382538[6]; // foot bone names: lfoot, rfoot, lfoot2, rfoot2, tail, root
-extern u8 lbl_80382550[];           // ripple process class
-#define STR(n) (lbl_803657E8 + (n))
+extern const char* lbl_80382538[6]; // names of the bones that leave marks (fn_800AFC3C.cpp)
+extern void* lbl_80382550[9];       // script of the ripple process (fn_800AFC3C.cpp)
 long long OSGetTime();
 int fn_80290DDC(char*, const char*, ...);
 int fn_8023F9F4(const char*);
@@ -78,7 +77,7 @@ static inline Bone* FindBone(ChrL* c, const char* name, int& id) {
 }
 static inline BOOL PackExists(ChrL* c, char* buf) {
     if (c->data == NULL) return 0;
-    fn_80290DDC(buf, STR(0x53), c->data->name);
+    fn_80290DDC(buf, "zu/%s/pack.cmp", c->data->name);
     return fn_8023F9F4(buf) != 0x40000;
 }
 #pragma use_lmw_stmw on
@@ -107,9 +106,9 @@ int fn_800B1120(ChrL* c) {
     c->mdl = fn_80006E1C();
     c->mdl->flags |= 0x800;
     c->mdl->flags |= 0x40000;
-    fn_80290DDC(buf, STR(0x8B), c->data->name);
+    fn_80290DDC(buf, "zu/%s/body.gs", c->data->name);
     fn_80009214(c->mdl, buf, c->m50 & 0x4000000 ? 0x20 : 0x40);
-    fn_80290DDC(buf, STR(0x99), c->data->name);
+    fn_80290DDC(buf, "zu/%s/skeleton.g", c->data->name);
     fn_80009274(c->mdl, buf, c->m50 & 0x4000000 ? 0x20 : 0x40);
     fn_80006F20(c->mdl);
     fn_80009C7C(c->mdl, 0x100);
@@ -117,12 +116,12 @@ int fn_800B1120(ChrL* c) {
     fn_80014E24(fn_80007F3C(c->mdl), 0, fn_800B053C, 2);
     fn_80014E24(fn_80007F3C(c->mdl), 0, fn_800B0554, 4);
     c->mdl->m88 = c;
-    fn_80014E24(fn_80007F3C(c->mdl), STR(0xAA), fn_800B0340, 2);
+    fn_80014E24(fn_80007F3C(c->mdl), "eyema", fn_800B0340, 2);
     fn_80008F54(c->mdl, 0x87);
     fn_80008F5C(c->mdl, 2);
-    if (fn_800A7460(c->data, STR(0xB0))) c->m50 |= 2;
+    if (fn_800A7460(c->data, STR_LEFT_HANDED)) c->m50 |= 2;
     else c->m50 &= ~2;
-    c->m60 = fn_8001E044(fn_800A7370(c->data, STR(0xB7)));
+    c->m60 = fn_8001E044(fn_800A7370(c->data, STR_BLINK_RATE));
     ev = fn_800AAD2C();
     if (ev != NULL) {
         for (name = lbl_80382538, i = 0; i < 6; i++, name++) {
@@ -138,10 +137,10 @@ int fn_800B1120(ChrL* c) {
                 boneId = bone->ec >> 20;
                 rip->ev = ev;
                 rip->chr = c;
-                rip->m44 = fn_800A84A4(STR(0));
-                rip->m48 = fn_800A84A4(STR(0xB));
-                rip->m54 = (int)fn_800A84A4(STR(0x16));
-                rip->m52 = (int)fn_800A84A4(STR(0x1D));
+                rip->m44 = fn_800A84A4(STR_FOOT_LOW);
+                rip->m48 = fn_800A84A4(STR_FOOT_HIGH);
+                rip->m54 = (int)fn_800A84A4(STR_RIPPLE_COUNT);
+                rip->m52 = (int)fn_800A84A4(STR_RIPPLE_INTERVAL);
                 rip->m56 = boneId;
                 n = 0;
                 for (name2 = lbl_80382538, j = 0; j < 6; j++, name2++) {
@@ -154,7 +153,7 @@ int fn_800B1120(ChrL* c) {
             }
         }
     }
-    range = FindBone(c, STR(0xC2), id3);
+    range = FindBone(c, "range", id3);
     if (range != NULL) range->mC |= 0x20000000;
     fn_800B33F4(c, 0);
     OSGetTime();

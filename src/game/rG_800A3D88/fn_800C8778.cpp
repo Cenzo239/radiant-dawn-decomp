@@ -6,9 +6,7 @@
 
 extern "C" {
 
-extern u8 lbl_80382930[];
 extern u8 lbl_803829C8[];
-extern u8 lbl_803829D8[];
 extern u32 lbl_804CB700;
 
 struct FadeG {
@@ -46,7 +44,6 @@ FE10_PROTO void* fn_80081050(void*, p32arg);
 void* fn_80081050(void*, int);
 #endif
 void fn_800846BC(void*);
-void* fn_80083B84(void*);
 void fn_8007E154();
 void fn_8007E164();
 #if TARGET_PC
@@ -64,14 +61,6 @@ void fn_800893C4(void*);
 void fn_800893D4(void*);
 void fn_80079978(void*);
 f32 fn_8017F68C(int, f32, f32, f32, f32);
-void fn_80021F7C(int, int, int, int);
-void fn_80021EF8(int, int);
-void fn_80021CB4(int, int, int, int);
-void fn_80021E20(int, int, int, int, int);
-void fn_80021D18(int, int, int, int, int, int);
-void fn_80021E8C(int, int, int, int, int);
-void fn_80021D9C(int, int, int, int, int, int);
-void fn_80077C08(int);
 
 void fn_800C835C(int a, int b) {
     if (lbl_804CB700 & 0x8001) {
@@ -226,42 +215,6 @@ void fn_800C9280(BlurP* p) {
 
 void fn_800C96A8(BlurP* p) {
     p->m34 = fn_8017F68C(0, p->m38, p->m3c, 6 - p->m28, 6.0f);
-}
-
-void fn_800C9718() {
-    if (fn_80083B84(lbl_803829D8) != NULL) {
-        BlurP* p = (BlurP*)fn_80083B84(lbl_803829D8);
-        p->m30 = 0x7B;
-    } else {
-        fn_80081050(lbl_803829D8, 5);
-    }
-}
-
-void fn_800C9770() {
-    fn_80021F7C(0, 1, 4, 0x21);
-    fn_80021EF8(0, 0);
-    fn_80021CB4(0, 0, 1, 4);
-}
-
-void fn_800C97C0() {
-    fn_80021F7C(0, 1, 4, 0x1E);
-    fn_80021E20(0, 0xF, 0xF, 0xF, 0xA);
-    fn_80021D18(0, 0, 0, 0, 1, 0);
-    fn_80021E8C(0, 7, 4, 5, 7);
-    fn_80021D9C(0, 0, 0, 0, 1, 0);
-    fn_80021CB4(0, 0, 0, 4);
-}
-
-int fn_800C9D58() {
-    return 0;
-}
-
-int fn_800C9D60() {
-    return 0;
-}
-
-void fn_800C9EB8() {
-    fn_80077C08(0);
 }
 
 } // extern "C"

@@ -1,14 +1,10 @@
-#include "game/auto/m2c_prelude.h"
-M2C_UNK fn_80330018();
-extern s32 lbl_804CB5F4;
+/* video.cpp: wait until the alarm that fn_8008BDDC sets for progressive scan has gone off. */
+#include "game/rJ_800799AC/video.h"
+
+void fn_80330018(void); /* VIWaitForRetrace */
 
 void fn_8008BD9C(void) {
-    goto loop_2;
-block_1:
-    fn_80330018();
-loop_2:
-    if (lbl_804CB5F4 & 0x01000000) {
-        goto block_1;
+    while (lbl_804CB5F4 & 0x1000000) {
+        fn_80330018();
     }
-    return;
 }

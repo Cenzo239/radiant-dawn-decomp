@@ -1,9 +1,9 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A64AC.h"
 
 // Finds a record in table lbl_804CB654 by its name, or by its two secondary names.
 extern "C" {
 struct Rec { const char* m0; const char* m4; const char* m8; u8 pc[8]; };
-extern u8* lbl_804CB654;
 u32 fn_80109A2C(u8**);
 int fn_80291188(const char*, const char*);
 #pragma use_lmw_stmw on

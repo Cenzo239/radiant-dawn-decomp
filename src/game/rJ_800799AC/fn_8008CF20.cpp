@@ -1,19 +1,15 @@
 /* video.cpp: screen adjust menu teardown. Names guessed. */
-#include "game/rJ_800799AC/types.h"
+#include "game/rJ_800799AC/vi_adjust.h"
 
 struct Obj { virtual ~Obj(); };
-struct AdjProc {
-    u8 pad[0x30];
-    void* img;      /* 0x30 */
-    u8 dirty;       /* 0x34 */
-    void* arrow[3]; /* 0x38 */
-    Obj* o44;
+struct AdjMenu : AdjProc {
+    Obj* o44; /* the sprites that fn_8008D058 makes */
     Obj* o48;
     Obj* o4c;
     Obj* o50;
     Obj* o54;
     Obj* o58;
-    ~AdjProc() {
+    ~AdjMenu() {
         delete o4c;
         delete o50;
         delete o44;
@@ -35,6 +31,6 @@ void fn_8008CF20(AdjProc* p) {
     if (p->img) {
         fn_80006A2C(&p->img);
     }
-    p->~AdjProc();
+    ((AdjMenu*)p)->~AdjMenu();
 }
 }

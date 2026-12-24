@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: footstep and attack-hit event handling from the animation's event track.
 extern "C" {
@@ -42,8 +43,6 @@ public:
     virtual int v21(int);
     virtual int v22(int);
 };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 void fn_800BA1C0(void*);
 void* fn_800AAD2C();
 void* fn_800AABB4(void*);
@@ -83,7 +82,7 @@ static inline s16 Val(ChrU* c, int k) {
 static inline void PosY(ChrU* c, Vec* out) {
     Vec v, t;
     ZERO(t);
-    fn_800B4000(c, Node(c, STR(0x26)), &t, -1, 0);
+    fn_800B4000(c, Node(c, "root"), &t, -1, 0);
     *(W3*)&v = *(W3*)&t;
     v.y = fn_8001E064(c->m5a);
     *(W3*)out = *(W3*)&v;
@@ -91,7 +90,7 @@ static inline void PosY(ChrU* c, Vec* out) {
 static inline void PosN(ChrU* c, Vec* out) {
     Vec t;
     ZERO(t);
-    fn_800B4000(c, Node(c, STR(0x26)), &t, -1, 0);
+    fn_800B4000(c, Node(c, "root"), &t, -1, 0);
     *(W3*)out = *(W3*)&t;
 }
 static inline void Place(Eo* o, ChrU* c, f32 y) {
@@ -134,7 +133,7 @@ void fn_800BA2C8(ChrU* c) {
     blend = 0;
     if (fn_800AAC3C(sc)) {
         yy = fn_800AAAF8(sc);
-        blend = (int)fn_800A84A4(STR(0x2BD));
+        blend = (int)fn_800A84A4(STR_WATER_AHEAD);
     }
     if (blend > 0) {
         a0 = c->mdl->m8c;

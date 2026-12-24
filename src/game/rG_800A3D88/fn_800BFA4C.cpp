@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800BEEF4.h"
 
 // Attached effect: follow the bones of the model it is attached to, then apply scale and offset.
 extern "C" {
@@ -17,7 +18,6 @@ struct Eff {
     u16 m46;
     f32 m48, m4c, m50, m54;
 };
-extern char lbl_80365B64[];
 f32 fn_8001E064(int);
 u8* fn_800080B8(EMdl*);
 u8* fn_800080E4(EMdl*);
@@ -92,10 +92,10 @@ const char* n;
         n = NULL;
         switch (fn_800A6844(e->m38, -1)) {
         case 0xA:
-            n = lbl_80365B64 + 0x26;
+            n = "BW001";
             break;
         case 0xB:
-            n = lbl_80365B64 + 0x2C;
+            n = "BG001";
             break;
         }
         Link(e, src, ms, md, mc, n, c);

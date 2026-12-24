@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 extern "C" {
 struct Sc { u8 m0; u8 m1; s16 m2; u8 p4[4]; u8 m8, m9; u8 pA; u8 mB; u8 mC; u8 pD; u16 mE[1]; };
 struct Un { u8 p[0xEC]; int ec; u8 pf0[4]; struct { u8 p[8]; u8 m8; }* f4; };
@@ -33,10 +34,8 @@ struct Bat {
 #define SceneGlobal SceneGlobalX
 struct SceneGlobal { u8 p[0x15EC]; u32 flags; void* m15f0[2]; };
 extern SceneGlobal lbl_803C8E80;
-extern char lbl_80365488[];
-extern char* lbl_804CA5A0;
-extern char* lbl_804CA5AC;
-#define STR(n) (lbl_80365488 + (n))
+extern char* lbl_804CA5A0; /* "SID_MIDDLE" */
+extern char* lbl_804CA5AC; /* "SID_AURA_YUNE" */
 int fn_800BD280(Ch*);
 UP* fn_801D0784(Sc*, int);
 int fn_801D0674(Sc*, int);
@@ -124,14 +123,14 @@ int i2;
             fn_800B540C(c2, (Un*)u);
             c2->m57 = b->m78;
             fn_800B54DC(c2, -1);
-            if (fn_800A7460(c2->data, STR(0x1D)) != NULL) {
+            if (fn_800A7460(c2->data, STR_APPEAL_FIRST) != NULL) {
                 b->m82 = 1;
                 b->m85 = 0;
             }
             if (fn_8011B77C(u->a, lbl_804CA5A0)) fn_800BEBD4(c2);
             if (fn_8011B77C(u->a, lbl_804CA5AC)) {
                 fn_800BEBD4(c2);
-                int h = fn_800A8008(STR(0x2A));
+                int h = fn_800A8008(STR_RAGNELL_AURA);
                 if (h) fn_800B4744(c2, fn_800A67EC(h), 0);
             }
         }
@@ -139,7 +138,7 @@ int i2;
     b->m70 = fn_800A93B8(b, fn_801D035C(b->m88));
     b->m74 = fn_800A93B8(b, fn_801D0374(b->m88));
     if (b->m81 != 0) {
-        if (fn_800B196C(b->m70, STR(0x3B)) == 0) b->m81 = 0;
+        if (fn_800B196C(b->m70, STR_CHARGE) == 0) b->m81 = 0;
         if (b->m82 != 0) b->m81 = 0;
         if (MC(b->m88) > 0) b->m81 = 0;
     }

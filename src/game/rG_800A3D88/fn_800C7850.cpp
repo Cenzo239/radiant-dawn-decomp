@@ -1,126 +1,36 @@
 /* Round 20, exact (check_func.py --strict-references --symbol-map fn_800C7850.symbols.json: MATCH): fn_800C7850, fn_800C78FC, fn_800C79A0.
-   Self-contained: fn_800C725C.cpp with its exported bodies removed plus the three functions.
-   Key fact: the face cache at lbl_803E7200 is four pooled file statics (facecache.h), not one struct;
-   the FaceCache struct used by the other files of this region describes the same memory. */
+   Key fact: the face cache at lbl_803E7200 is four pooled file statics (facecache.h), not one struct. */
 #include "game/rG_800A3D88/types.h"
 #include "game/rG_800A3D88/facecache.h"
 
-// Face fade processes and the shared face resource cache (lbl_803E7200).
+// The face resource cache (facecache.h) and the process that frees what nobody uses any more.
 
 #pragma auto_inline off
+#pragma readonly_strings on /* the name of the process is .rodata */
+#pragma use_lmw_stmw off
 
 extern "C" {
 
-extern u8 lbl_803828B0[];
-extern u8 lbl_803828D0[];
-extern u8 lbl_803828F8[];
-extern u8 lbl_80382918[];
-extern void* lbl_803E50D0[8];
-extern u32 lbl_804CB700;
-extern const f32 lbl_804CD560;
-extern const f32 lbl_804CD588;
-
-f32 fn_8017F68C(int, f32, f32, f32, f32);
-void fn_80083B78(void*);
 void* fn_80081050(void*, void*);
-void* fn_80081194(void*, void*);
-void fn_80081A90(void*);
 void fn_800C3E70(void*, char*);
 void fn_80006A2C(void*);
 void* fn_800C3FD0(void*);
 void fn_800068EC(void*, char*, int);
-void fn_800C3EE0(void*, u16);
-void fn_800C3F64(void*);
 
-struct FaceX {
-    u8 pad[0x40];
-    u8 id;
-    u8 m41;
-    u8 m42;
+void fn_800C78FC();
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80382918[6];
+#else
+/* Process script, run by rJ_800799AC/fn_8008580C.cpp: 0x2003 name, 0x1001 label (its argument, the upper half, is also
+   the mark of the process), 0x201A call every frame, 0 end */
+void* lbl_80382918[6] = {
+    (void*)0x2003, (void*)"FaceResMan",
+    (void*)0x54911001,
+    (void*)0x201A, (void*)fn_800C78FC,
+    0,
 };
+#endif
 
-struct FadeP {
-    u8 pad[0x60];
-    int idx;
-    int n;
-    int t;
-    int from;
-};
-void fn_800C725C(FadeP* p);
-
-FadeP* fn_800C7324(int idx, int n, void* parent);
-
-void fn_800C73D0(FadeP* p);
-
-void fn_800C7400(FadeP* p);
-
-
-static inline void FaceFree(FaceX* f) {
-    if (f != NULL) {
-        void** s = &lbl_803E50D0[f->id];
-        if (*s != NULL) {
-            fn_80081A90(*s);
-        }
-        *s = NULL;
-    }
-}
-void fn_800C74F0(FadeP* p);
-
-FadeP* fn_800C755C(int idx, int n, void* parent);
-
-
-struct DimP {
-    u8 pad[0x30];
-    int idx;
-    int t;
-    int n;
-    int from;
-    int to;
-    int mode;
-};
-void fn_800C7680(DimP* p);
-
-DimP* fn_800C777C(int idx, int to, int n, void* parent);
-
-
-#pragma push
-#pragma use_lmw_stmw on
-
-#pragma pop
-
-void fn_800C7B14();
-
-void fn_800C7B18(void* name, int f);
-
-void fn_800C7B50(void* name);
-
-
-/* lbl_804CB6D4: pad/input state object */
-struct PadS {
-    u8 pad[0x30];
-    u8 m30;
-    u8 pad31;
-    u16 m32;
-};
-
-extern PadS* lbl_804CB6D4;
-u32 fn_800C7F90();
-
-BOOL fn_800C7FA0();
-
-BOOL fn_800C7FC4();
-
-u16 fn_800C7FE8();
-
-u8 fn_800C7FF4();
-
-
-} // extern "C"
-
-
-#pragma use_lmw_stmw off
-/* ---- from rG_800A3D88/wip/fn_800C7850.cpp ---- */
-extern "C" {
 void* fn_800C7850() {
     for (int i = 0; i < 8; i++) {
         sRes[i] = NULL;

@@ -1,20 +1,18 @@
 /* fn_800A6978: exact. Matched with decompdecomp agents. */
+#include "game/rG_800A3D88/u_800A64AC.h"
+
 extern void fn_80109A2C(void *);
 extern int fn_80291188(const char *, const char *);
 extern int fn_80290DDC(char *, const char *, ...);
 extern unsigned int fn_8023F9F4(const char *);
 void fn_800A6978(void *, int);
 extern void fn_8023F1A0(void *, int);
-extern const char lbl_803651B0[];
-extern unsigned long lbl_804CB650, lbl_804CB68C, lbl_804CB684;
 extern void fn_800E24F8(void *);
-extern unsigned long lbl_804CB688;
-extern unsigned long lbl_804CB680;
 unsigned char fn_800A6844(unsigned char *obj, int kind);
 static inline char *FindEntryByName_804CB608(const char *name)
 {
-    unsigned long v;
-    unsigned long w;
+    u8 *v;
+    u8 *w;
     char *e;
     int i;
     int count;
@@ -34,15 +32,15 @@ static inline char *FindEntryByName_804CB608(const char *name)
 }
 static inline unsigned char *GetData_804CB604(void)
 {
-    unsigned long t = lbl_804CB684;
+    u8 *t = lbl_804CB684;
 
     fn_80109A2C(&t);
     fn_80109A2C(&t);
-    return (unsigned char *)t;
+    return t;
 }
 static inline const char **GetEntry_804CB600(int m)
 {
-    unsigned long s;
+    u8 *s;
 
     if (m < 0) return 0;
     s = lbl_804CB680;
@@ -90,7 +88,7 @@ void fn_800A6978(void *self, int index)
                 m = (*(unsigned char **)(p + 0xc))[k];
                 q = GetEntry_804CB600(m);
                 if (q) {
-                    fn_80290DDC(buffer, lbl_803651B0 + 0x1f, q[1]);
+                    fn_80290DDC(buffer, "xcam/%s.ga", q[1]);
                     if (fn_8023F9F4(buffer) == 0x40000U) r = 0;
                     else r = buffer;
                     if (r) fn_8023F1A0(buffer, 0x40);

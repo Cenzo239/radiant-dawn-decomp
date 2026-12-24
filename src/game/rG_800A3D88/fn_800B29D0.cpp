@@ -114,7 +114,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 }
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
-extern char lbl_803657E8[];
 struct C4 { u8 r, g, b, a; };
 struct Q4 { f32 x, y, z, w; };
 struct Arc { u8 p[4]; f32 m4, m8, mC, m10, m14; };
@@ -129,8 +128,6 @@ void fn_800C11B8(Eff*, C4*);
 void fn_800B33F4(ChrE*, int);
 struct ChrY { u8 p[0x44]; Vec m44; u32 m50; u8 p54[2]; u8 m56; u8 p57; s16 m58, m5a, m5c; s8 m5e; u8 m5f; u8 p60; u8 m61; u8 p62[6]; Q4 m68; u8 p78[0x8C-0x78]; Arc* m8c; Arc* m90; Arc* m94; OwnZ* m98; };
 static inline void Cl(Arc* a) { a->m4 = 0.0f; a->m8 = 0.0f; a->mC = 0.0f; a->m10 = 0.0f; a->m14 = 0.0f; }
-#define LB lbl_804CD41C
-#define LC (*(C4*)lbl_804CD41C)
 void fn_800B29D0(ChrE* c0) {
     ChrY* cy = (ChrY*)c0;
     ChrE* c = c0;

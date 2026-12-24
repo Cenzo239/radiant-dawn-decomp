@@ -1,22 +1,10 @@
 /* Event trigger condition for kind 0x13 entries (from round 12's near miss; names guessed).
    Same declarations as fn_800A04C8.cpp. */
 #include "game/rD_8008E3B4/evflags.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 
 extern "C" {
 
-typedef struct EvFilter {
-    s16 a;
-    s16 b;
-    s16 c;
-    s16 d;
-    s16 d2;
-    u8 e;    /* 0xA */
-} EvFilter;
-extern EvFilter lbl_803E50B0;
-
-extern u8 lbl_80381BD4[];
-extern u8 lbl_80381B80[];
-extern char lbl_80364B30[];
 extern u8 lbl_803C8DA0[];
 extern u32 lbl_804CB700;
 typedef struct BattleCur {

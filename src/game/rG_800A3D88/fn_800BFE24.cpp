@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800BEEF4.h"
 
 // Attached effect in flight: move along a line or an arc until it lands.
 extern "C" {
@@ -22,8 +23,6 @@ struct Eff {
     u8 m7c[6];
     u8 m82[6];
 };
-extern W3 lbl_80365B58;
-extern char lbl_80365B64[];
 void fn_8001E0B4(W3*, void*);
 f32 fn_8001E064(int);
 void fn_800C0F44(Eff*, int);
@@ -51,10 +50,10 @@ static inline void Get(Vec* out, void* in) {
     fn_8001E0B4(&t, in);
     *(W3*)out = t;
 }
-static inline void Warn(const Vec& v) {
+static inline void PlayWhirl(const Vec& v) {
     Vec t;
     t = v;
-    fn_802549C4(lbl_80365B64 + 0x32, &t, 0.0f);
+    fn_802549C4("SFX_BTL_HANDAXE_MOVE1", &t, 0.0f);
 }
 void fn_800BFE24(Eff* e) {
     Mt m128, mf8, mc8, m98;
@@ -130,7 +129,7 @@ void fn_800BFE24(Eff* e) {
         fn_80312378(m128, mc8, mc8);
         fn_80312378(m98, mc8, mf8);
         if ((f32)__fabs(e->m68) > 720.0f) {
-            Warn(n);
+            PlayWhirl(n);
             if (e->m68 > 720.0f) e->m68 -= 720.0f;
             if (e->m68 < -720.0f) e->m68 += 720.0f;
         }

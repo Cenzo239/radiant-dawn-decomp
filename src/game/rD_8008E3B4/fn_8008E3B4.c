@@ -140,7 +140,6 @@ static inline u8* GetUnit(u8 id)
     return NULL;
 }
 
-extern f32 lbl_804CD1B8;
 extern void* lbl_804CA4EC;
 u8 fn_80126B0C(void* u);
 int fn_8011B77C(void* p, void* q);
@@ -161,6 +160,11 @@ s8 fn_801241F4(void* u);
 u8 fn_80106E30(void* p);
 s16 fn_8012C250(void* u, int stat);
 
+/* The commands of the event scripts for units, the chapter and the map. fn_80091E38 registers them: the comment of each
+ * one starts with its name there. Units are given by their number (0: none), persons, classes, items and skills by the
+ * text of their id. */
+
+/* UnitGet: a field or a stat of a unit */
 int fn_8008E3B4(int id, u32 field)
 {
     u8* unit = GetUnit(id);
@@ -205,7 +209,7 @@ int fn_8008E3B4(int id, u32 field)
     case 10:
         return *(s8*)(unit + 0x103);
     case 0xb:
-        return lbl_804CD1B8 * fn_8012786C(unit);
+        return 100.0f * fn_8012786C(unit); /* biorhythm, in percent of its amplitude */
     case 0xc:
         return fn_801278F8(unit);
     case 0xd:
@@ -288,6 +292,7 @@ int fn_8008E3B4(int id, u32 field)
     return 0;
 }
 
+/* UnitSet: the fields that a script can change */
 int fn_8008E768(int id, u32 field, int value)
 {
     u8* unit = GetUnit(id);
@@ -325,6 +330,7 @@ int fn_8008E768(int id, u32 field, int value)
     return value;
 }
 
+/* ForceGetFirst: first unit in the list of a side */
 u8 fn_8008E844(int i)
 {
     u8* p;
@@ -338,6 +344,7 @@ u8 fn_8008E844(int i)
     return p[0xfc];
 }
 
+/* ForceGetCount */
 u8 fn_8008E880(int i)
 {
     if (i < 0 || i >= 11) {
@@ -346,6 +353,7 @@ u8 fn_8008E880(int i)
     return fn_8010E2F4(lbl_804CB814 + i * 0xc);
 }
 
+/* UnitGetByPID */
 u8 fn_8008E8AC(void* pid)
 {
     u8* p = fn_8012CE54(pid);
@@ -355,6 +363,7 @@ u8 fn_8008E8AC(void* pid)
     return p[0xfc];
 }
 
+/* UnitGetParent: the unit that carries it */
 u8 fn_8008E8E0(int id)
 {
     u8* unit = GetUnit(id);
@@ -367,6 +376,7 @@ u8 fn_8008E8E0(int id)
     return 0;
 }
 
+/* UnitGetChild: the unit it carries */
 u8 fn_8008E930(int id)
 {
     u8* unit = GetUnit(id);
@@ -379,6 +389,7 @@ u8 fn_8008E930(int id)
     return 0;
 }
 
+/* ForceUnitGetByPID: UnitGetByPID among the units of one side */
 u8 fn_8008E980(int i, void* x)
 {
     void* key = fn_8010B1D8(x);
@@ -394,6 +405,7 @@ u8 fn_8008E980(int i, void* x)
     return 0;
 }
 
+/* UnitGetByPos */
 u8 fn_8008E9E8(int x, int y)
 {
     u8* p = fn_8012CF28(x, y);
@@ -403,6 +415,7 @@ u8 fn_8008E9E8(int x, int y)
     return 0;
 }
 
+/* UnitGetHero: without a hero, the leader of the player's side */
 u8 fn_8008EA1C(void)
 {
     u8* p = fn_8012D2B0(0);
@@ -415,6 +428,7 @@ u8 fn_8008EA1C(void)
     return 0;
 }
 
+/* UnitGetDie: the unit that fell in the last battle */
 u8 fn_8008EA64(void)
 {
     u8* p = fn_8002C590(lbl_803C8E80);
@@ -424,6 +438,7 @@ u8 fn_8008EA64(void)
     return 0;
 }
 
+/* UnitGetNext: the next unit in the list of its side */
 u8 fn_8008EAAC(int id)
 {
     u8* unit = GetUnit(id);
@@ -436,6 +451,7 @@ u8 fn_8008EAAC(int id)
     return 0;
 }
 
+/* UnitGetForce: the number of its side */
 u8 fn_8008EAF8(int id)
 {
     u8* unit = GetUnit(id);
@@ -445,6 +461,7 @@ u8 fn_8008EAF8(int id)
     return (*(u8**)(unit + 0xf4))[8];
 }
 
+/* UnitGetStatus: the lower half of its flags */
 u32 fn_8008EB40(int id)
 {
     u8* unit = GetUnit(id);
@@ -454,6 +471,7 @@ u32 fn_8008EB40(int id)
     return *(u32*)(unit + 0x10c);
 }
 
+/* UnitClrStatus */
 int fn_8008EB84(int id, int mask)
 {
     u8* unit = GetUnit(id);
@@ -463,6 +481,7 @@ int fn_8008EB84(int id, int mask)
     return *(unsigned long long*)(unit + 0x108) &= ~(long long)mask;
 }
 
+/* UnitSetStatus */
 int fn_8008EBE8(int id, int mask)
 {
     u8* unit = GetUnit(id);
@@ -472,6 +491,7 @@ int fn_8008EBE8(int id, int mask)
     return *(unsigned long long*)(unit + 0x108) |= (long long)mask;
 }
 
+/* UnitTstStatus */
 u32 fn_8008EC44(int id, u32 mask)
 {
     u8* unit = GetUnit(id);
@@ -481,6 +501,7 @@ u32 fn_8008EC44(int id, u32 mask)
     return *(u32*)(unit + 0x10c) & mask;
 }
 
+/* UnitBreakup: the carried unit of a pair is put down */
 int fn_8008EC8C(int id)
 {
     u8* other;
@@ -501,6 +522,7 @@ int fn_8008EC8C(int id)
     return 1;
 }
 
+/* UnitPairup: the first unit carries the second */
 int fn_8008ED74(int id1, int id2)
 {
     u8* a = GetUnit(id1);
@@ -518,6 +540,7 @@ int fn_8008ED74(int id1, int id2)
     return 1;
 }
 
+/* The unit, if it can change to a next class */
 static inline u8* GetUnitEE50(int id)
 {
     u8* unit = GetUnit(id);
@@ -533,6 +556,7 @@ static inline u8* GetUnitEE50(int id)
     return unit;
 }
 
+/* InstantUnitClassChange */
 int fn_8008EE50(int id)
 {
     u8* unit = GetUnitEE50(id);
@@ -545,6 +569,7 @@ int fn_8008EE50(int id)
     return 0;
 }
 
+/* UnitClassChange: with its scene, unless the event is being skipped */
 int fn_8008EF10(int id)
 {
     u8* unit;
@@ -561,6 +586,7 @@ int fn_8008EF10(int id)
     return 0;
 }
 
+/* UnitGetX: the tile it is on */
 int fn_8008F07C(int id)
 {
     u8* unit = GetUnit(id);
@@ -570,6 +596,7 @@ int fn_8008F07C(int id)
     return *(s8*)(unit + 0x102);
 }
 
+/* UnitGetY */
 int fn_8008F0C4(int id)
 {
     u8* unit = GetUnit(id);
@@ -579,6 +606,7 @@ int fn_8008F0C4(int id)
     return *(s8*)(unit + 0x103);
 }
 
+/* UnitGetDispX: where its model stands */
 int fn_8008F10C(int id)
 {
     u8* unit = GetUnit(id);
@@ -588,6 +616,7 @@ int fn_8008F10C(int id)
     return *(f32*)(unit + 0x4);
 }
 
+/* UnitGetDispY */
 int fn_8008F164(int id)
 {
     u8* unit = GetUnit(id);
@@ -597,6 +626,7 @@ int fn_8008F164(int id)
     return *(f32*)(unit + 0x8);
 }
 
+/* UnitGetMaxHP */
 int fn_8008F1BC(int id)
 {
     u8* unit = GetUnit(id);
@@ -606,6 +636,7 @@ int fn_8008F1BC(int id)
     return fn_801237EC(unit);
 }
 
+/* UnitGetHP */
 int fn_8008F21C(int id)
 {
     u8* unit = GetUnit(id);
@@ -615,6 +646,7 @@ int fn_8008F21C(int id)
     return *(s8*)(unit + 0x114);
 }
 
+/* UnitSetHP */
 int fn_8008F264(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -625,6 +657,7 @@ int fn_8008F264(int id, int v)
     return 0;
 }
 
+/* UnitSetEXP */
 int fn_8008F2C4(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -635,6 +668,7 @@ int fn_8008F2C4(int id, int v)
     return 0;
 }
 
+/* UnitQueryPID: is it this person? */
 BOOL fn_8008F324(int id, void* x)
 {
     u8* unit = GetUnit(id);
@@ -645,6 +679,7 @@ BOOL fn_8008F324(int id, void* x)
     return pid == fn_8010B1D8(x);
 }
 
+/* UnitQueryJID: is it of this class? */
 BOOL fn_8008F398(int id, void* x)
 {
     u8* unit = GetUnit(id);
@@ -676,19 +711,21 @@ int name(int id)                                                \
     return 1;                                                   \
 }
 
-UNIT_SET_FLAG_BY_STATE(fn_8008F410, 0x10000)
-UNIT_SET_FLAG_BY_STATE(fn_8008F494, 0x20000)
-UNIT_SET_FLAG_BY_STATE(fn_8008F518, 0x200000)
+UNIT_SET_FLAG_BY_STATE(fn_8008F410, 0x10000)  /* UnitForcedSally */
+UNIT_SET_FLAG_BY_STATE(fn_8008F494, 0x20000)  /* UnitDontMoveSally */
+UNIT_SET_FLAG_BY_STATE(fn_8008F518, 0x200000) /* UnitNeverSally */
 
+/* What a unit is about to do ("mind") */
 typedef struct UnitPair803CA870 {
-    u8* unit0;
-    u8* unit1;
+    u8* unit0; /* the unit itself */
+    u8* unit1; /* its target */
     u8 pad8[5];
-    u8 unkD;
+    u8 unkD;   /* the action */
 } UnitPair803CA870;
 
 extern UnitPair803CA870 lbl_803CA870;
 
+/* MindGetMe */
 u8 fn_8008F59C(void)
 {
     if (lbl_803CA870.unit0 != NULL) {
@@ -697,6 +734,7 @@ u8 fn_8008F59C(void)
     return 0;
 }
 
+/* MindGetTarget */
 u8 fn_8008F5BC(void)
 {
     if (lbl_803CA870.unit1 != NULL) {
@@ -705,17 +743,20 @@ u8 fn_8008F5BC(void)
     return 0;
 }
 
+/* MindSetMind */
 int fn_8008F5E0(int id)
 {
     fn_800453B4(&lbl_803CA870, id);
     return id;
 }
 
+/* MindGetMind */
 u8 fn_8008F61C(void)
 {
     return lbl_803CA870.unkD;
 }
 
+/* UnitGetRace: 2 with the skill SID_LYCANTHROPE (lbl_804CA4EC), 1 with SID_ANIMALIZE (lbl_804CA4E8), else 0 */
 int fn_8008F62C(int id)
 {
     u8* unit = GetUnit(id);
@@ -728,6 +769,7 @@ int fn_8008F62C(int id)
     return fn_8011B77C(unit + 0x12c, lbl_804CA4E8);
 }
 
+/* UnitCanParty */
 int fn_8008F6B4(int id)
 {
     u8* unit = GetUnit(id);
@@ -737,6 +779,7 @@ int fn_8008F6B4(int id)
     return fn_8011F428(unit);
 }
 
+/* PIDisAlive */
 BOOL fn_8008F6F8(void* x)
 {
     u8* unit = fn_8012CECC(fn_8010B1D8(x));
@@ -746,98 +789,115 @@ BOOL fn_8008F6F8(void* x)
     return !(*(u32*)(unit + 0x10c) & 8);
 }
 
+/* State of the chapter ("BM"), start of the game's state */
 typedef struct Struct803CAB38 {
-    s16 unk0[8];
-    u8 unk10;
-    u8 unk11;
-    s16 unk12;
-    u8 unk14[1];
+    s16 unk0[8]; /* free values of the scripts */
+    u8 unk10;    /* chapter */
+    u8 unk11;    /* phase: the side whose turn it is */
+    s16 unk12;   /* turn */
+    u8 unk14[1]; /* who is in charge ("tanto") of each side */
 } Struct803CAB38;
 
 extern Struct803CAB38 lbl_803CAB38;
 
+/* BMSetTurn */
 void fn_8008F73C(s16 v)
 {
     lbl_803CAB38.unk12 = v;
 }
 
+/* BMGetTurn */
 int fn_8008F74C(void)
 {
     return lbl_803CAB38.unk12;
 }
 
+/* BMSetPhase */
 void fn_8008F75C(u8 v)
 {
     lbl_803CAB38.unk11 = v;
 }
 
+/* BMGetPhase */
 u8 fn_8008F76C(void)
 {
     return lbl_803CAB38.unk11;
 }
 
+/* BMSetTanto: for the four sides at once */
 int fn_8008F77C(int a, int b, int c, int d)
 {
     fn_80061A78(&lbl_803CAB38, a, b, c, d);
     return 1;
 }
 
+/* BMGetTanto */
 u8 fn_8008F7C4(int i)
 {
     return lbl_803CAB38.unk14[i];
 }
 
+/* BMSetMoney */
 int fn_8008F7D8(int v)
 {
     fn_800615DC(&lbl_803CAB38, v);
     return v;
 }
 
+/* BMGetMoney */
 void fn_8008F814(void)
 {
     fn_800626E0(&lbl_803CAB38);
 }
 
+/* BMSetScore: the bonus experience */
 int fn_8008F820(int v)
 {
     fn_80061808(&lbl_803CAB38, v);
     return v;
 }
 
+/* BMGetScore */
 void fn_8008F874(void)
 {
     fn_80062780(&lbl_803CAB38);
 }
 
+/* BMSetWinTerm: message id of a condition to win */
 int fn_8008F880(int a, int b)
 {
     fn_80062318(&lbl_803CAB38, a, b);
     return 1;
 }
 
+/* BMSetLoseTerm */
 int fn_8008F8B8(int a, int b)
 {
     fn_8006234C(&lbl_803CAB38, a, b);
     return 1;
 }
 
+/* BMGetValue */
 int fn_8008F8F0(int i)
 {
     return lbl_803CAB38.unk0[i];
 }
 
+/* BMSetValue */
 int fn_8008F904(int i, int v)
 {
     lbl_803CAB38.unk0[i] = v;
     return v;
 }
 
+/* BMSetChapter */
 int fn_8008F91C(int v)
 {
     fn_80061584(&lbl_803CAB38, v);
     return v;
 }
 
+/* BMGetChapter */
 u8 fn_8008F958(void)
 {
     return lbl_803CAB38.unk10;
@@ -856,6 +916,7 @@ static inline void AddClamp803E9288(u8 i, s16 amt)
     }
 }
 
+/* BMAddForgeLevel */
 int fn_8008F968(int i)
 {
     if (i >= 0 && i < 6) {
@@ -866,11 +927,13 @@ int fn_8008F968(int i)
 
 extern s16 lbl_803E50B0[];
 
+/* EventGetX: the tile that started the event (EvFilter in u_8009DF28.h) */
 int fn_8008F9C0(void)
 {
     return lbl_803E50B0[0];
 }
 
+/* EventGetY */
 int fn_8008F9CC(void)
 {
     return lbl_803E50B0[1];
@@ -878,6 +941,7 @@ int fn_8008F9CC(void)
 
 #define UNIT_FLAGS(u) (*(unsigned long long*)((u) + 0x108))
 
+/* UnitTransferToForce: the unit changes sides and joins the group of the leader there */
 int fn_8008F9DC(int id, void* x)
 {
     u8* unit = GetUnit(id);
@@ -896,6 +960,7 @@ int fn_8008F9DC(int id, void* x)
     return 1;
 }
 
+/* UnitSetLeader */
 int fn_8008FAAC(int id, int set)
 {
     u8* unit = GetUnit(id);
@@ -910,6 +975,7 @@ int fn_8008FAAC(int id, int set)
     return 1;
 }
 
+/* UnitSetBelong: the group it belongs to */
 int fn_8008FB28(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -923,6 +989,7 @@ int fn_8008FB28(int id, int v)
     return 1;
 }
 
+/* UnitGetBelongCount */
 int fn_8008FBBC(int v)
 {
     u8 mask[16];
@@ -940,6 +1007,7 @@ int fn_8008FBBC(int v)
     return count;
 }
 
+/* UnitSetOrigin */
 int fn_8008FC7C(int id, u8 v)
 {
     u8* unit = GetUnit(id);
@@ -964,12 +1032,14 @@ int name(int id, int v)                                         \
     return 1;                                                   \
 }
 
-UNIT_CALL_IF_STATE(fn_8008FCC4, fn_801293F0)
-UNIT_CALL_IF_STATE(fn_8008FD3C, fn_80129438)
-UNIT_CALL_IF_STATE(fn_8008FDB4, fn_80129480)
-UNIT_CALL_IF_STATE(fn_8008FE2C, fn_801294C8)
-UNIT_CALL_IF_STATE(fn_8008FEA4, fn_80129510)
+/* How the computer ("Cp") moves the unit: the names of its command lists */
+UNIT_CALL_IF_STATE(fn_8008FCC4, fn_801293F0) /* UnitSetCpAttackSeq */
+UNIT_CALL_IF_STATE(fn_8008FD3C, fn_80129438) /* UnitSetCpMoveSeq */
+UNIT_CALL_IF_STATE(fn_8008FDB4, fn_80129480) /* UnitSetCpTwiceMoveSeq */
+UNIT_CALL_IF_STATE(fn_8008FE2C, fn_801294C8) /* UnitSetCpHealSeq */
+UNIT_CALL_IF_STATE(fn_8008FEA4, fn_80129510) /* UnitSetCpMTypeID */
 
+/* UnitSetCpForceNoMoveFlag */
 int fn_8008FF1C(int id, int set)
 {
     u8* unit = GetUnit(id);
@@ -996,6 +1066,7 @@ int fn_8008FF1C(int id, int set)
         return 0;                                               \
     }
 
+/* UnitSetCpFlag */
 u32 fn_8008FF9C(int id, u32 mask)
 {
     u8* unit = GetUnit(id);
@@ -1003,6 +1074,7 @@ u32 fn_8008FF9C(int id, u32 mask)
     return *(u32*)(unit + 0x3b4) |= mask;
 }
 
+/* UnitTstCpFlag */
 u32 fn_80090000(int id, u32 mask)
 {
     u8* unit = GetUnit(id);
@@ -1010,6 +1082,7 @@ u32 fn_80090000(int id, u32 mask)
     return *(u32*)(unit + 0x3b4) & mask;
 }
 
+/* UnitClrCpFlag */
 u32 fn_80090060(int id, u32 mask)
 {
     u8* unit = GetUnit(id);
@@ -1017,6 +1090,7 @@ u32 fn_80090060(int id, u32 mask)
     return *(u32*)(unit + 0x3b4) &= ~mask;
 }
 
+/* UnitSearchItem */
 int fn_800900C4(int id, void* x)
 {
     u8* unit = GetUnit(id);
@@ -1026,6 +1100,7 @@ int fn_800900C4(int id, void* x)
     return fn_8012BD30(unit, fn_8010B228(x));
 }
 
+/* UnitAddItem */
 int fn_80090138(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -1036,6 +1111,7 @@ int fn_80090138(int id, int v)
     return 1;
 }
 
+/* UnitDelItem: the item in this slot */
 int fn_80090198(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -1063,6 +1139,7 @@ typedef struct UnitItem {
     u8 pad6[0x28 - 6];
 } UnitItem;
 
+/* UnitDelAllItems */
 int fn_8009020C(int id)
 {
     u8* unit = GetUnit(id);
@@ -1077,6 +1154,7 @@ int fn_8009020C(int id)
     return 1;
 }
 
+/* UnitReplaceItem */
 int fn_800902A8(int id, int slot, int v)
 {
     u8* unit = GetUnit(id);
@@ -1087,6 +1165,7 @@ int fn_800902A8(int id, int slot, int v)
     return 1;
 }
 
+/* UnitGetWeaponCount */
 u8 fn_80090318(int id)
 {
     u8* unit = GetUnit(id);
@@ -1096,6 +1175,7 @@ u8 fn_80090318(int id)
     return fn_8012BE78(unit);
 }
 
+/* UnitGetItemCount */
 int fn_80090378(int id)
 {
     u8* unit = GetUnit(id);
@@ -1105,6 +1185,7 @@ int fn_80090378(int id)
     return (u8)fn_8012BE78(unit) + (u8)fn_8012BEF4(unit);
 }
 
+/* UnitQueryEquip: is the item in this slot equipped? */
 BOOL fn_800903FC(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1114,6 +1195,7 @@ BOOL fn_800903FC(int id, int slot)
     return ((UnitItem*)(unit + 0x1bc))[slot].flag80 != 0;
 }
 
+/* UnitCanUseIt */
 int fn_80090458(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1128,6 +1210,7 @@ int fn_80090458(int id, int slot)
     return 0;
 }
 
+/* UnitSetEquip */
 int fn_800904B4(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -1141,6 +1224,7 @@ int fn_800904B4(int id, int v)
     return 1;
 }
 
+/* UnitGetEquipWepI: slot of the equipped weapon */
 int fn_8009054C(int id)
 {
     u8* unit = GetUnit(id);
@@ -1150,6 +1234,7 @@ int fn_8009054C(int id)
     return fn_80127520(unit);
 }
 
+/* UnitGetEquipAccI: slot of the equipped accessory */
 int fn_800905AC(int id)
 {
     u8* unit = GetUnit(id);
@@ -1159,6 +1244,7 @@ int fn_800905AC(int id)
     return fn_80127640(unit);
 }
 
+/* UnitSetWeaponAway: takes the equipped weapon off; returns its slot */
 int fn_8009060C(int id)
 {
     u8* unit = GetUnit(id);
@@ -1180,6 +1266,7 @@ int fn_8009060C(int id)
     return slot;
 }
 
+/* UnitSetAccAway: the same for the accessory */
 int fn_800906D8(int id)
 {
     u8* unit = GetUnit(id);
@@ -1195,6 +1282,7 @@ int fn_800906D8(int id)
     return slot;
 }
 
+/* UnitItemSetDrop: a unit drops one item at most */
 int fn_80090764(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1217,6 +1305,7 @@ int fn_80090764(int id, int slot)
     return 1;
 }
 
+/* UnitItemSetSealSteal: the item cannot be stolen */
 int fn_8009081C(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1232,6 +1321,7 @@ int fn_8009081C(int id, int slot)
     return 1;
 }
 
+/* UnitItemGetValuation */
 int fn_80090890(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1246,6 +1336,7 @@ int fn_80090890(int id, int slot)
     return fn_801116F4(item);
 }
 
+/* UnitItemSetBless */
 int fn_800908F8(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1267,6 +1358,7 @@ int fn_800908F8(int id, int slot)
     return 1;
 }
 
+/* UnitItemClrAllSubItems */
 int fn_800909C0(int id)
 {
     u8* unit = GetUnit(id);
@@ -1285,6 +1377,7 @@ int fn_800909C0(int id)
     return 1;
 }
 
+/* UnitItemSetEndurance: the uses that are left */
 int fn_80090B1C(int id, int slot, int v)
 {
     u8* unit = GetUnit(id);
@@ -1312,6 +1405,7 @@ static inline BOOL ItemIsKept(UnitItem* item)
     return kept;
 }
 
+/* UnitItemSendtoCurrentWarehouseAll: to the convoy of the player's current party */
 int fn_80090BBC(int id)
 {
     u8* unit = GetUnit(id);
@@ -1335,6 +1429,7 @@ int fn_80090BBC(int id)
     return 1;
 }
 
+/* UnitItemSendtoCurrentWarehouse: only the item in this slot */
 int fn_80090CC0(int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1367,7 +1462,8 @@ int fn_80090CC0(int id, int slot)
     return 1;
 }
 
-/* Uses a stack UnitItem with C++ ctor (fn_80111B34) / dtor (fn_80111C24(this, -1)). */
+/* AddToCurrentWarehouseWhatever: a new item, without a unit.
+ * Uses a stack UnitItem with C++ ctor (fn_80111B34) / dtor (fn_80111C24(this, -1)). */
 int fn_80090DFC(int v)
 {
     UnitItem item;
@@ -1394,6 +1490,7 @@ int fn_80090DFC(int v)
     return 1;
 }
 
+/* UnitItemSendtoWarehouseAll: to the convoy with this number (1-5) */
 int fn_80090EDC(int army, int id)
 {
     u8* unit = GetUnit(id);
@@ -1418,6 +1515,7 @@ int fn_80090EDC(int army, int id)
     return 1;
 }
 
+/* UnitItemSendtoWarehouse */
 int fn_80090FEC(int army, int id, int slot)
 {
     u8* unit = GetUnit(id);
@@ -1451,6 +1549,7 @@ int fn_80090FEC(int army, int id, int slot)
     return 1;
 }
 
+/* AddToWarehouseWhatever */
 int fn_8009111C(int army, int v)
 {
     UnitItem item;
@@ -1477,6 +1576,7 @@ int fn_8009111C(int army, int v)
     return 1;
 }
 
+/* DelItemsFromForce: every copy of the item that the units of a side have */
 int fn_80091208(int army, void* x)
 {
     void* key = fn_8010B228(x);
@@ -1518,6 +1618,7 @@ typedef struct ItemList {
     UnitItem* items;
 } ItemList;
 
+/* DelItemsFromCurrentWarehouse */
 int fn_800912CC(void* x)
 {
     void* key = fn_8010B228(x);
@@ -1546,6 +1647,7 @@ int fn_800912CC(void* x)
     return found;
 }
 
+/* UnitGetTeam */
 u8 fn_800913A4(int id)
 {
     u8* unit = GetUnit(id);
@@ -1555,6 +1657,7 @@ u8 fn_800913A4(int id)
     return unit[0x117];
 }
 
+/* UnitSetTeam */
 int fn_800913E8(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -1565,6 +1668,7 @@ int fn_800913E8(int id, int v)
     return 1;
 }
 
+/* UnitGetTeamCommander */
 int fn_8009144C(int v)
 {
     u8 mask[16];
@@ -1584,6 +1688,7 @@ int fn_8009144C(int v)
     return -1;
 }
 
+/* UnitGetTeamCount */
 int fn_80091538(int v)
 {
     u8 mask[16];
@@ -1604,6 +1709,7 @@ int fn_80091538(int v)
     return count;
 }
 
+/* UnitAddSkill */
 int fn_80091610(int id, int v)
 {
     u8* unit = GetUnit(id);
@@ -1630,6 +1736,7 @@ typedef struct SkillEntry {
     u8 pad6[2];
 } SkillEntry;
 
+/* UnitTstSkill */
 int fn_80091854(int id, void* x)
 {
     u8* unit = GetUnit(id);
@@ -1639,6 +1746,7 @@ int fn_80091854(int id, void* x)
     return fn_8011B680(unit + 0x12c, fn_8010B23C(x));
 }
 
+/* UnitClrSkill: without a name, all the skills of kind 2 */
 int fn_800918C8(int id, s8* name)
 {
     u8* unit = GetUnit(id);
@@ -1661,6 +1769,7 @@ int fn_800918C8(int id, s8* name)
     return 1;
 }
 
+/* UnitReorderSkill */
 int fn_800919B0(int id)
 {
     u8* unit = GetUnit(id);
@@ -1671,6 +1780,7 @@ int fn_800919B0(int id)
     return 1;
 }
 
+/* ItemGetIndex */
 u16 fn_80091A14(void* x)
 {
     u8* item = fn_8010B228(x);
@@ -1680,16 +1790,19 @@ u16 fn_80091A14(void* x)
     return *(u16*)(item + 0xe);
 }
 
+/* MapGetTerrain */
 u8 fn_80091A48(s8 x, s8 y)
 {
     return fn_80118098(lbl_803EC898, x, y);
 }
 
+/* MapGetSight */
 u8 fn_80091A84(s8 x, s8 y)
 {
     return (lbl_803EC898 + 0x200d)[x + y * 64];
 }
 
+/* UnitGetMoveCost: -1 if the unit cannot get there */
 int fn_80091AA8(int id, int i)
 {
     u8* unit = GetUnit(id);
@@ -1705,32 +1818,38 @@ int fn_80091AA8(int id, int i)
     return d;
 }
 
+/* GCST: how the scripts run (0x8001: the event is being skipped) */
 u32 fn_80091B40(void)
 {
     return lbl_804CB700;
 }
 
+/* GetBattleType: the flags of the battle */
 u32 fn_80091B48(void)
 {
     return *(u32*)(lbl_803C8E80 + 0x15ec);
 }
 
+/* SysGetRound */
 int fn_80091B58(void)
 {
     return fn_802457BC(fn_8024BC94()) + 1;
 }
 
+/* SysGetEventFlag */
 int fn_80091B80(void)
 {
     return 1;
 }
 
+/* GameGetRound */
 u8 fn_80091B88(void)
 {
     return ((u8*)fn_8024BCA0())[0x34];
 }
 
 
+/* CpClrNoMoveFlag */
 u32 fn_80091DC4(int id)
 {
     u8* unit = GetUnit(id);
@@ -1740,6 +1859,7 @@ u32 fn_80091DC4(int id)
     return *(u32*)(unit + 0x3b4) &= ~0x7000000;
 }
 
+/* GetLanguage */
 int fn_80091E10(void)
 {
     return *(s8*)((u8*)fn_8024BC94() + 0x1bc8);

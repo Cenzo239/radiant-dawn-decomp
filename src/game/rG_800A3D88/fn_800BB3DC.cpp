@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: spawn the attack effect named by a battle event at the character's root.
 extern "C" {
@@ -8,8 +9,6 @@ struct ChrU { u8 p[0x30]; void* mdl; u8 p34[0x58 - 0x34]; s16 m58; };
 struct Ct { u8 p[0xE]; u8 me; };
 struct Eo { u8 p[0x30]; Ct* m30; };
 struct EfE { u8 p[8]; void* m8; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_801CFB10(void*);
 #if TARGET_PC
 FE10_PROTO void * fn_801CFF0C(void*, int);
@@ -47,7 +46,7 @@ int fn_800BB3DC(ChrU* c, void* ev) {
         *(u32*)&t.x = 0;
         *(u32*)&t.y = 0;
         *(u32*)&t.z = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &t, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &t, -1, 0);
         *(W3*)&a = *(W3*)&t;
         fn_800E48C8(o, &a);
         fn_800E49AC(o, fn_8001E064(c->m58));

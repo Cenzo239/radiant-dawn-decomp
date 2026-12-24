@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Effect following a battle character.
 extern "C" {
@@ -8,7 +9,6 @@ struct EffN { u8 p[0xA4]; ChQ* mA4; u8 pa8[0xC4 - 0xA8]; EffC* mC4; };
 struct Eff { u8 p[0x30]; EffN* m30; };
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
-extern char lbl_803657E8[];
 f32 fn_8001E064(int);
 int fn_80007630(Mdl*, const char*);
 void fn_800B4000(ChQ*, int, VU*, int, int);
@@ -31,7 +31,7 @@ void fn_800BEA14(Eff* e) {
         q1.w.a = 0;
         q1.w.b = 0;
         q1.w.c = 0;
-        fn_800B4000(c, Node(c, lbl_803657E8 + 0x26), &q1, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &q1, -1, 0);
         t.w = q1.w;
         t.v.y = fn_8001E064(c->m5a);
         *(W3*)&b = t.w;
@@ -40,7 +40,7 @@ void fn_800BEA14(Eff* e) {
         q2.w.a = 0;
         q2.w.b = 0;
         q2.w.c = 0;
-        fn_800B4000(c, Node(c, lbl_803657E8 + 0x26), &q2, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &q2, -1, 0);
         *(W3*)&d = q2.w;
         out = d;
     }

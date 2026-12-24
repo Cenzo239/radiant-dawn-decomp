@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: finish a slide-in movement, then fix up the root position.
 extern "C" {
@@ -19,8 +20,6 @@ struct ChrU {
     u8 p68[0x94 - 0x68];
     Tw* m94;
 };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 f32 fn_80006CF8();
 f32 fn_8001EF30(f32, f32, f32, f32);
 f32 fn_8001EBC8(int, f32, f32, f32, f32);
@@ -71,7 +70,7 @@ void fn_800B951C(ChrU* c) {
     *(u32*)&r.x = 0;
     *(u32*)&r.y = 0;
     *(u32*)&r.z = 0;
-    fn_800B4000(c, Node(c, STR(0x26)), &r, -1, 0);
+    fn_800B4000(c, Node(c, "root"), &r, -1, 0);
     *(W3*)&base = *(W3*)&r;
     fn_800081D4(c->mdl);
     if (c->m50 & 0x100) {
@@ -111,7 +110,7 @@ after:
         *(u32*)&o.x = 0;
         *(u32*)&o.y = 0;
         *(u32*)&o.z = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &o, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &o, -1, 0);
         *(W3*)&t = *(W3*)&o;
         c->m44.x += base.x - t.x;
     }

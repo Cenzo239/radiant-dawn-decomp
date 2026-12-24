@@ -1,7 +1,13 @@
-#include "game/auto/m2c_prelude.h"
-extern u8 lbl_804CB5E8[0x8];
+/* Static initialiser of the glyph cache, which is defined in game/rJ_800799AC/fn_8008A868.cpp. */
+#include "game/rJ_800799AC/types.h"
+
+typedef struct GlyphCache {
+    void* buf; /* the glyphs, sorted by character code */
+    int count;
+} GlyphCache;
+extern GlyphCache lbl_804CB5E8;
 
 void fn_8008B5F8(void) {
-    M2C_FIELD(lbl_804CB5E8, s32 *, 0) = 0;
-    M2C_FIELD(lbl_804CB5E8, s32 *, 4) = 0;
+    lbl_804CB5E8.buf = 0;
+    lbl_804CB5E8.count = 0;
 }

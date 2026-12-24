@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Footstep effect: spawns pooled models when the tracked bone touches the ground.
 extern "C" {
@@ -24,8 +25,6 @@ struct Fx {
     s16 m56;
     Pool* m58;
 };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_800B4000(ChrU*, int, Vec*, int, int);
 void* fn_800AABB4(void*);
 void* fn_800A6578(void*, int);
@@ -113,7 +112,7 @@ MdlF* m2;
                                 *(u32*)&v14.x = 0;
                                 *(u32*)&v14.y = 0;
                                 *(u32*)&v14.z = 0;
-                                fn_800B4000(c2, Node(c2, STR(0x26)), &v14, -1, 0);
+                                fn_800B4000(c2, Node(c2, "root"), &v14, -1, 0);
                                 *(W3*)&v8 = *(W3*)&v14;
                                 v2c.x = 0.5f * (v2c.x + v8.x);
                                 v2c.z = 0.5f * (v2c.z + v8.z);

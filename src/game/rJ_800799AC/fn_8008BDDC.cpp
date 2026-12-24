@@ -2,24 +2,7 @@
  * console settings, and arms a one-shot alarm. Names guessed (the SDK ones from behaviour).
  * The five render modes are the original table at lbl_803811D0 (values read from main.dol);
  * they are separate file statics because the code addresses them from one pooled base. */
-#include "game/rJ_800799AC/types.h"
-
-struct GXRenderModeObj {
-    u32 viTVmode;
-    u16 fbWidth;
-    u16 efbHeight;
-    u16 xfbHeight;
-    u16 viXOrigin;
-    u16 viYOrigin;
-    u16 viWidth;
-    u16 viHeight;
-    u32 xFBmode;
-    u8 field_rendering;
-    u8 aa;
-    u8 sample_pattern[12][2];
-    u8 vfilter[7];
-};
-struct OSAlarm { u8 pad[0x30]; };
+#include "game/rJ_800799AC/video.h"
 
 #define SAMPLE6 {{6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}}
 static GXRenderModeObj sNtscInt = {0, 608, 448, 448, 27, 16, 666, 448, 1, 0, 0, SAMPLE6, {8, 8, 10, 12, 10, 8, 8}};
@@ -29,11 +12,7 @@ static GXRenderModeObj sEu60Int = {0x14, 608, 448, 448, 27, 16, 666, 448, 1, 0, 
 static GXRenderModeObj sMpalInt = {8, 608, 448, 448, 27, 16, 666, 448, 1, 0, 0, SAMPLE6, {8, 8, 10, 12, 10, 8, 8}};
 
 extern "C" {
-extern volatile u32 lbl_804CB5F4;           /* display flags */
-extern GXRenderModeObj* lbl_804CB5F8;       /* interlaced mode */
-extern GXRenderModeObj* lbl_804CB5FC;       /* progressive / 60 Hz mode */
 extern u32 lbl_804CBF3C;
-extern OSAlarm lbl_803E4EC8;
 void fn_8032FAD0(void);                      /* VIInit */
 int VIGetTvFormat(void);
 void OSPanic(const char* file, int line, const char* msg, ...);
@@ -51,15 +30,10 @@ void fn_8008BDCC(void);
 void fn_80304C74(u32* color, u32 z);         /* GXSetCopyClear */
 void* fn_802356B4(void);
 void fn_80304EE4(void*, int);
+}
 
-/* Scaffolding: sets the offsets of the file's string pool at lbl_803631B0. */
 #pragma pool_strings on
-#pragma readonly_strings on
-void StringPool(const char** p) {
-    p[0] = "video.cpp";
-    p[1] = "DisplayInit: invalide TV format";
-}
-}
+#pragma readonly_strings on /* the file's string pool is .rodata, 0x803631B0 */
 
 static inline void setMode(GXRenderModeObj* m) {
     lbl_804CBF3C = 0;

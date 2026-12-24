@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -115,8 +116,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
 #pragma use_lmw_stmw off
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 struct W3 { u32 a, b, c; };
 struct Mtx34 { f32 m[3][4]; };
 union VU { Vec v; W3 w; };
@@ -145,11 +144,11 @@ static inline int Node(ChrE* c, const char* const& n) {
 struct Chr5 { u8 p[0x58]; s16 m58; u8 p5a[0x80-0x5a]; ChrE* m80; };
 #define MBASE(o,r0,ka,va,mt,base) \
     r0.w.a = 0; r0.w.b = 0; r0.w.c = 0; \
-    fn_800B4000(o, Node(o, STR(0x26)), &r0.v, -1, 0); \
+    fn_800B4000(o, Node(o, "root"), &r0.v, -1, 0); \
     *(W3*)&va = r0.w; \
     ka.x = 0.0f; \
-    ka.y = fn_800A7370(o->data, STR(0x16D)); \
-    ka.z = fn_800A7370(o->data, STR(0x176)); \
+    ka.y = fn_800A7370(o->data, STR_HIT_HEIGHT); \
+    ka.z = fn_800A7370(o->data, STR_HIT_POSITION); \
     fn_80312654(&mt, 0x79, ANG(o)); \
     fn_80312DB4(&mt, &ka, &ka); \
     fn_80313460(&va, &ka, &va);
@@ -196,7 +195,7 @@ ChrE* o;
             MBASE(c, r0b, kb, vb, m2, base)
             v2.w = *(W3*)&vb;
             res = v2.v;
-            f32 f = fn_800A84A4(STR(0x11F));
+            f32 f = fn_800A84A4(STR_PLACE_FAR);
             W3* p;
             if (c->data == 0) {
                 *(u32*)&z0.x = 0; *(u32*)&z0.y = 0; *(u32*)&z0.z = 0;
@@ -204,7 +203,7 @@ ChrE* o;
                 p = &v3.w;
             } else {
                 z1.w.a = 0; z1.w.b = 0; z1.w.c = 0;
-                z1.v.z = fn_800A7370(c->data, STR(0x1CE));
+                z1.v.z = fn_800A7370(c->data, STR_MOVE_SPEED);
                 fn_80312654(&m3, 0x79, ANG(c));
                 fn_80312DB4(&m3, &z1.v, &z1.v);
                 v3.w = z1.w;

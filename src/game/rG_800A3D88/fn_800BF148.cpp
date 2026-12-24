@@ -1,23 +1,29 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800BEEF4.h"
 
-// Attached effect: (re)load its model files named by the data entry.
+// Weapon of a battle character: its script, and the loading of its model files, named by the data entry.
 extern "C" {
 struct EData { u8 p[8]; const char* m8; u8 pc[0x21 - 0xC]; u8 m21; };
 struct EffL { u8 p[0x30]; void* m30; void* m34; EData* m38; u8 p3c[0x46 - 0x3C]; u16 m46; };
-extern const char lbl_80365B48[]; /* "E_BWeaponActor" */
-extern void* lbl_803825A8[9];
 void fn_800BEEF4(EffL*);
 void fn_800BF0B4(EffL*);
 void fn_800BEF58(EffL*);
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* script of the attached-effect process: name, init, end and per-frame functions */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_803825A8[9];
+#else
+#pragma push
+#pragma pool_strings off /* the name of the process is an object of its own */
+#pragma readonly_strings on
+/* Script of the process that a weapon is. Command words: rJ_800799AC/NOTES.md, "Script format". */
 void* lbl_803825A8[9] = {
-    (void*)0x2003, (void*)lbl_80365B48, (void*)0x200F, (void*)fn_800BEEF4, (void*)0x2004, (void*)fn_800BF0B4,
-    (void*)0x201A, (void*)fn_800BEF58, 0,
+    (void*)0x2003, (void*)"E_BWeaponActor",
+    (void*)0x200F, (void*)fn_800BEEF4, /* clears it */
+    (void*)0x2004, (void*)fn_800BF0B4, /* when it ends: releases the model */
+    (void*)0x201A, (void*)fn_800BEF58, /* every frame */
+    0,
 };
+#pragma pop
 #endif
-extern char lbl_80365B64[];
-#define S(a) (lbl_80365B64 + ((a) - 0x80365B64))
 void fn_800829CC(void*, void*);
 void fn_80011CBC(void*, void*);
 void fn_80006EE0(void*);
@@ -67,15 +73,15 @@ void fn_800BF148(EffL* e) {
         e->m46 = 0;
     }
     if (e->m38->m8 == NULL) return;
-    fn_80290DDC(buf, lbl_80365B64, e->m38->m8, e->m38->m8);
-    if (fn_8023F9F4(fn_8017F37C(buf, S(0x80365B6E), 0)) == 0x40000) return;
-    e->m30 = fn_8023F1A4(fn_8017F37C(buf, S(0x80365B6E), 0), e->m46 & 0x80 ? 0x20 : 0x40);
+    fn_80290DDC(buf, "xwp/%s/%s", e->m38->m8, e->m38->m8);
+    if (fn_8023F9F4(fn_8017F37C(buf, ".cmp", 0)) == 0x40000) return;
+    e->m30 = fn_8023F1A4(fn_8017F37C(buf, ".cmp", 0), e->m46 & 0x80 ? 0x20 : 0x40);
     e->m34 = fn_80006E1C();
-    fn_80009214(e->m34, fn_8017F37C(buf, S(0x80365B73), 0), e->m46 & 0x80 ? 0x20 : 0x40);
-    fn_80009274(e->m34, fn_8017F37C(buf, S(0x80365B77), 0), e->m46 & 0x80 ? 0x20 : 0x40);
-    fn_800092D4(e->m34, fn_8017F37C(buf, S(0x80365B7A), 0), e->m46 & 0x80 ? 0x20 : 0x40);
-    if (fn_8023F9F4(fn_8017F37C(buf, S(0x80365B7F), 0)) != 0x40000) {
-        fn_80009150(e->m34, fn_8017F37C(buf, S(0x80365B7F), 0), e->m46 & 0x80 ? 0x20 : 0x40);
+    fn_80009214(e->m34, fn_8017F37C(buf, ".gs", 0), e->m46 & 0x80 ? 0x20 : 0x40);
+    fn_80009274(e->m34, fn_8017F37C(buf, ".g", 0), e->m46 & 0x80 ? 0x20 : 0x40);
+    fn_800092D4(e->m34, fn_8017F37C(buf, ".tpl", 0), e->m46 & 0x80 ? 0x20 : 0x40);
+    if (fn_8023F9F4(fn_8017F37C(buf, ".ga", 0)) != 0x40000) {
+        fn_80009150(e->m34, fn_8017F37C(buf, ".ga", 0), e->m46 & 0x80 ? 0x20 : 0x40);
     }
     fn_80006F20(e->m34);
     fn_80009C7C(e->m34, 0x100);

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: spawn a hit effect on the opponent.
 extern "C" {
@@ -10,8 +11,6 @@ struct Ef { u8 p[0x30]; EfN* m30; };
 struct Sc { u8 m0, m1; s16 m2; };
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 void* fn_800BAB5C(ChH*, Sc*);
 Ef* fn_800E3810(void*, ChH*);
 int fn_80007630(Mdl*, const char*);
@@ -49,11 +48,11 @@ int fn_800BB074(ChH* c, Sc* s) {
         r1.w.a = 0;
         r1.w.b = 0;
         r1.w.c = 0;
-        fn_800B4000(o, Node(o, STR(0x26)), &r1, -1, 0);
+        fn_800B4000(o, Node(o, "root"), &r1, -1, 0);
         s1.w = r1.w;
         k1.x = 0.0f;
-        k1.y = fn_800A7370(o->data, STR(0x16D));
-        k1.z = fn_800A7370(o->data, STR(0x176));
+        k1.y = fn_800A7370(o->data, STR_HIT_HEIGHT);
+        k1.z = fn_800A7370(o->data, STR_HIT_POSITION);
         fn_80312654(&m1, 0x79, 0.017453292f * fn_8001E064(o->m58));
         fn_80312DB4(&m1, &k1, &k1);
         fn_80313460(&s1.v, &k1, &s1.v);
@@ -65,11 +64,11 @@ int fn_800BB074(ChH* c, Sc* s) {
         r2.w.a = 0;
         r2.w.b = 0;
         r2.w.c = 0;
-        fn_800B4000(o, Node(o, STR(0x26)), &r2, -1, 0);
+        fn_800B4000(o, Node(o, "root"), &r2, -1, 0);
         s2.w = r2.w;
         k2.x = 0.0f;
-        k2.y = fn_800A7370(o->data, STR(0x16D));
-        k2.z = fn_800A7370(o->data, STR(0x176));
+        k2.y = fn_800A7370(o->data, STR_HIT_HEIGHT);
+        k2.z = fn_800A7370(o->data, STR_HIT_POSITION);
         fn_80312654(&m2, 0x79, 0.017453292f * fn_8001E064(o->m58));
         fn_80312DB4(&m2, &k2, &k2);
         fn_80313460(&s2.v, &k2, &s2.v);
@@ -77,7 +76,7 @@ int fn_800BB074(ChH* c, Sc* s) {
         out = b1;
     }
     if (s != NULL && s->m2 == 0x70) {
-        if (fn_800B4000(o, Node(o, STR(0x304)), &sh, -1, 0)) out = sh;
+        if (fn_800B4000(o, Node(o, "shield"), &sh, -1, 0)) out = sh;
     }
     arg = *(W3*)&out;
     fn_800E48C8(e, (Vec*)&arg);

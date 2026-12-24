@@ -1,5 +1,6 @@
 /* Event trigger conditions: 0x8009F768..0x800A0330. */
 #include "game/rD_8008E3B4/evflags.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 
 extern "C" {
 
@@ -18,18 +19,6 @@ typedef struct MapSize {
     u8 pad[0x20000];
 } MapSize;
 extern MapSize lbl_803EC898;
-
-typedef struct EvFilter {
-    s16 a;
-    s16 b;
-    s16 c;
-    u8 d[4];
-    u8 e;    /* 0xA */
-} EvFilter;
-extern EvFilter lbl_803E50B0;
-
-extern char lbl_80364B30[];
-extern u8 lbl_80381BD4[];
 
 u8* fn_800C3558(void);
 u8* fn_800C3BC8(void* p);
@@ -98,7 +87,7 @@ int fn_8009F768(u8* p)
 
 int fn_8009FA1C(void)
 {
-    return !flagGet(&lbl_803CAB38, lbl_80364B30 + 0x23);
+    return !flagGet(&lbl_803CAB38, "gf_gameover");
 }
 
 int fn_8009FBF4(void* parent)

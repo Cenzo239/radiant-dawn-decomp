@@ -1,6 +1,7 @@
 // The two "last hit" blocks have their own locals and the argument is a cast copy, so all saved registers follow the
 // declaration order: hp1, hp2, p, then the long-lived locals of each block, then the short-lived ones.
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 
 // Battle scene controller: one state of the attack sequence.
 extern "C" {
@@ -25,8 +26,6 @@ struct Bat {
     u8 m83; u8 m84; u8 m85;
     Sc* m88;
 };
-extern char lbl_80365488[];
-#define STR(n) (lbl_80365488 + (n))
 void fn_800B8810(Ch*);
 int fn_800B6570(Ch*, u16*);
 int fn_800BBE94(Ch*, Sc*, u16);
@@ -111,14 +110,14 @@ int fn_800AC664(void* arg) {
             fn_800A614C(p->m44, fn_800BBB1C(p->m70, p->m88));
         }
         if ((s8)p->m88->m1 == 4) {
-            p->m6c = (int)fn_800A84A4(STR(0xEF));
+            p->m6c = (int)fn_800A84A4(STR_SHOT_CAM_DELAY);
         }
     }
     if (fn_800B8154(p->m70)) {
         if (IsLow(p)) {
             p->m6c = 0;
         } else {
-            p->m6c = (int)fn_800A84A4(STR(0xEF));
+            p->m6c = (int)fn_800A84A4(STR_SHOT_CAM_DELAY);
         }
     }
     if (p->m6c != 0 && (u8)--p->m6c == 0) {
@@ -192,7 +191,7 @@ int fn_800AC664(void* arg) {
                 u = p->m74;
                 p->m6b++;
                 if (fn_800B1B48(u, p->m69, -1, 0xFFFF, -1)) {
-                    fn_800BD024(u, STR(0x49));
+                    fn_800BD024(u, STR_STANCE);
                 }
                 if (p->m6b == p->m6a) {
                     for (i = 0, o = 0; i < p->m88->mC; o += 2, i++) {
@@ -207,7 +206,7 @@ int fn_800AC664(void* arg) {
                 }
                 fn_800B377C(&f.r1, u, -1);
                 f.a1 = f.r1;
-                fn_802549C4(STR(0xFE), &f.a1, 0.0f);
+                fn_802549C4("SFX_BTL_MISS1", &f.a1, 0.0f);
             }
         }
         break;

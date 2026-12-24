@@ -1,4 +1,5 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 #pragma use_lmw_stmw on
 class VObj {
 public:
@@ -12,9 +13,8 @@ extern "C" {
 #if TARGET_PC
 FE10_PROTO void fn_80081194(u8*, p32arg);
 #else
-void fn_80081194(u8*, s32);
+void fn_80081194(void*, s32);
 #endif
-extern u8 lbl_80381B58[0x28];
 extern VObj *lbl_804CB5B8;
 extern s32 lbl_804CB700;
 

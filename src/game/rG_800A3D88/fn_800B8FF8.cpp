@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: step forward to melee range of the opponent.
 extern "C" {
@@ -7,8 +8,6 @@ struct Mtx34 { f32 m[3][4]; };
 struct ChK { u8 p[0x30]; Mdl* mdl; u8 p34[0x50 - 0x34]; u32 m50; u8 p54[4]; s16 m58; u8 p5a[0x78 - 0x5A]; void* data; u8 p7c[4]; ChK* m80; u8 p84[0x8C - 0x84]; Arc* m8c; };
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80008E88(Mdl*, int, int);
 s16 fn_80008CF0(Mdl*, int);
 f32 fn_800A84A4(const char*);
@@ -32,13 +31,13 @@ static inline int Node(ChK* c, const char* const& n) {
 static inline void Radius(ChK* c, Vec* a, Vec* b, int fr, f32& v) {
     if (c->mdl == NULL) { v = 4.0f; return; }
     v = 0.0f;
-    if (fn_800B4000(c, Node(c, STR(0xC2)), a, fr, 1)) {
-        if (fn_800B4000(c, Node(c, STR(0x26)), b, fr, 1)) {
+    if (fn_800B4000(c, Node(c, "range"), a, fr, 1)) {
+        if (fn_800B4000(c, Node(c, "root"), b, fr, 1)) {
             fn_80313484(a, b, a);
             v = fn_80313508(a);
         }
     }
-    if (v < 0.001f) v = fn_800A7370(c->data, STR(0x18E));
+    if (v < 0.001f) v = fn_800A7370(c->data, STR_REACH);
 }
 f32 fn_800B8FF8(ChK* c) {
     Mtx34 m;
@@ -61,7 +60,7 @@ f32 fn_800B8FF8(ChK* c) {
     *(u32*)&v8c.x = 0;
     *(u32*)&v8c.y = 0;
     *(u32*)&v8c.z = 0;
-    fn_800B4000(c, Node(c, STR(0x26)), &r5c, -1, 0);
+    fn_800B4000(c, Node(c, "root"), &r5c, -1, 0);
     *(W3*)&p50 = r5c.w;
     p50.y = 0.0f;
     p50.z = 0.0f;
@@ -70,7 +69,7 @@ f32 fn_800B8FF8(ChK* c) {
     r44.w.a = 0;
     r44.w.b = 0;
     r44.w.c = 0;
-    fn_800B4000(o, Node(o, STR(0x26)), &r44, -1, 0);
+    fn_800B4000(o, Node(o, "root"), &r44, -1, 0);
     *(W3*)&p38 = r44.w;
     p38.y = 0.0f;
     p38.z = 0.0f;

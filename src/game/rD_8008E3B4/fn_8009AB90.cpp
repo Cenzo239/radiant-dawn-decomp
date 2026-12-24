@@ -39,7 +39,6 @@ void fn_801D0BAC(void* ctx, void* stack, int n);
 void fn_801D0C48(void* ctx, void* v);
 void fn_801D0C88(void* ctx, void* v);
 void fn_80081A90(void* p);
-extern u8 lbl_80381940[0x14];
 extern u8 lbl_803CAB38[];
 u8* fn_80060728(void* p);
 u32 fn_8017FA1C(void);
@@ -81,12 +80,6 @@ typedef struct MovieProc {
     u16 flags;  /* 0x38 */
 } MovieProc;
 
-extern u8 lbl_80364968[];
-extern u8 lbl_80381960[];
-extern u8 lbl_803819D8[];
-extern u8 lbl_80381A18[];
-extern u8 lbl_80381A3C[];
-extern char lbl_803649D4[];
 #if TARGET_PC
 FE10_PROTO void fn_8009E554(void* cls, void* parent);
 #else

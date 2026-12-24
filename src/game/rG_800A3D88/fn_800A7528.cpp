@@ -1,20 +1,10 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800A64AC.h"
 
 // Data table accessors. Each table blob starts with a header that
 // fn_80109A2C (stream read/skip) consumes: the first read returns the entry count.
 
 extern "C" {
-
-extern u8* lbl_804CB650;
-extern u8* lbl_804CB658;
-extern u8* lbl_804CB668;
-extern u8* lbl_804CB66C;
-extern u8* lbl_804CB670;
-extern u8* lbl_804CB674;
-extern u8* lbl_804CB678;
-extern u8* lbl_804CB67C;
-extern u8* lbl_804CB680;
-extern u8* lbl_804CB688;
 
 int fn_80109A2C(u8**);
 int fn_80291188(const char*, const char*);
@@ -309,15 +299,8 @@ struct Params {
     u8 pad[0x10];
     u32 flags;
     u8 pad14[4];
-    s16 v[1];
+    s16 v[1]; /* 8 fraction bits */
 };
-
-extern u8* lbl_804CB694;
-extern u8* lbl_804CB698;
-extern u8* lbl_804CB69C;
-extern const f32 lbl_804CD2C8;
-extern const f32 lbl_804CD2CC;
-extern const f32 lbl_804CD2D8;
 
 static inline int Index98(const char* name) {
     if (name == NULL) {
@@ -339,9 +322,9 @@ static inline int Index98(const char* name) {
 f32 fn_800A7370(Params* self, const char* name) {
     int i = Index98(name);
     if (i < 0) {
-        return lbl_804CD2C8;
+        return 0.0f;
     }
-    return lbl_804CD2CC * self->v[i];
+    return 0.00390625f * self->v[i];
 }
 
 static inline int Index94(const char* name) {
@@ -385,9 +368,6 @@ BOOL fn_800A7324(BitOwner* self, int i, int b) {
     return (self->rows[i].w[b / 32] & (1 << (b % 32))) != 0;
 }
 
-extern u8* lbl_804CB65C;
-extern u8* lbl_804CB660;
-
 struct Entry14b {
     u8 pad[4];
     u16 v[8];
@@ -403,11 +383,6 @@ u8* fn_800A85CC(int a, int b) {
     return q + p->v[b] * 0x14;
 }
 
-extern u8* lbl_804CB664;
-extern u8* lbl_804CB684;
-extern u8* lbl_804CB68C;
-extern char lbl_803651B0[];
-
 void fn_80290DDC(char*, const char*, ...);
 u32 fn_8023F9F4(char*);
 void fn_8023F1A0(char*, s32);
@@ -419,23 +394,32 @@ void fn_80320978(unsigned long long);
 
 int fn_800A64AC(const char* s) {
     if (s != NULL) {
-        if (fn_80291188(s, lbl_803651B0) == 0) {
+        if (fn_80291188(s, STR_DIST_NEAR) == 0) {
             return 0;
         }
-        if (fn_80291188(s, lbl_803651B0 + 7) == 0) {
+        if (fn_80291188(s, STR_DIST_FAR) == 0) {
             return 1;
         }
-        if (fn_80291188(s, lbl_803651B0 + 0xE) == 0) {
+        if (fn_80291188(s, STR_DIST_AIR_NEAR) == 0) {
             return 2;
         }
-        if (fn_80291188(s, lbl_803651B0 + 0x15) == 0) {
+        if (fn_80291188(s, STR_DIST_AIR_FAR) == 0) {
             return 3;
         }
-        if (fn_80291188(s, lbl_803651B0 + 0x1C) == 0) {
+        if (fn_80291188(s, STR_DIST_WALL) == 0) {
             return 4;
         }
     }
     return -1;
+}
+
+struct Arr4 {
+    void* m0;
+    void* m4[1];
+};
+
+void* fn_800A6578(Arr4* a, s32 i) {
+    return a->m4[i];
 }
 
 struct CharAnim {
@@ -519,6 +503,14 @@ void fn_800A6618(Slot4* s) {
     }
 }
 
+void fn_802573EC(void*);
+
+void fn_800A66B0(Arr4* a) {
+    if (a->m4[0] != NULL) {
+        fn_802573EC(a);
+    }
+}
+
 void fn_800A6790(Slot4* s) {
     if (s->s8 != NULL) {
         fn_800E24F8(s->s8);
@@ -531,21 +523,50 @@ void fn_800A6790(Slot4* s) {
     }
 }
 
+struct K20 {
+    u8 p[0x20];
+    u8 m20;
+};
+
+u8 fn_800A6844(K20* k, int a) {
+    u8 v = k->m20;
+    switch (v) {
+    case 8:
+        if (a == 0) v = 1;
+        else if (a == 2) v = 1;
+        break;
+    case 2: case 5:
+        if (a == 0) v = 2;
+        else if (a == 2) v = 2;
+        else if (a == 1) v = 5;
+        else if (a == 3) v = 5;
+        else if (a == 4) v = 5;
+        break;
+    case 3: case 6:
+        if (a == 0) v = 3;
+        else if (a == 2) v = 3;
+        else if (a == 1) v = 6;
+        else if (a == 3) v = 6;
+        else if (a == 4) v = 6;
+        break;
+    case 4: case 7:
+        if (a == 0) v = 4;
+        else if (a == 2) v = 4;
+        else if (a == 1) v = 7;
+        else if (a == 3) v = 4;
+        else if (a == 4) v = 7;
+        break;
+    }
+    return v;
+}
+
 struct Named4 {
     u8 pad[4];
     const char* name;
 };
 
-static inline char* MakePath(Named4* e, char* buf) {
-    fn_80290DDC(buf, lbl_803651B0 + 0x1F, e->name);
-    if (fn_8023F9F4(buf) == 0x40000) {
-        return NULL;
-    }
-    return buf;
-}
-
 char* fn_800A6BD4(Named4* e, char* buf) {
-    fn_80290DDC(buf, lbl_803651B0 + 0x1F, e->name);
+    fn_80290DDC(buf, "xcam/%s.ga", e->name);
     if (fn_8023F9F4(buf) == 0x40000) {
         return NULL;
     }
@@ -624,7 +645,7 @@ u8* fn_800A6F34(Lookups3* l, int i) {
 extern void fn_800763E0(const char*);
 
 void fn_800A8B70() {
-    fn_800763E0(lbl_803651B0 + 0x45);
+    fn_800763E0("FE10Battle.cms");
 }
 
 

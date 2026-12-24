@@ -11,9 +11,6 @@ struct Title {
     u8 pad5e[6];
     void* m64;
 };
-extern s16 lbl_804CA460;
-extern s16 lbl_804CA462;
-extern s16 lbl_804CA464;
 void fn_8007E154();
 void fn_8007E164();
 #if TARGET_PC
@@ -35,6 +32,7 @@ static inline int Cur(Title* t) {
     if (t->m54 == t->m58) return t->m52;
     return (int)fn_8017F68C(0, t->m50, t->m52, t->m54, t->m58);
 }
+// The compiler makes one .sdata object per literal bound to these references (0x804CA460-0x804CA466: 30 each).
 static inline const s16& Min(const s16& a, const s16& b) { return b < a ? b : a; }
 void fn_800C14F0(Title* t, s16 x, s16 y) {
 int o;
@@ -62,7 +60,7 @@ int i;
             fn_8007E374(t->m64, 0x14, 0x11);
             fn_8007E164();
             fn_800800D4(10);
-            fn_80080388(x2, y2 + 1, Min(b, lbl_804CA460) * 5, 14.0f);
+            fn_80080388(x2, y2 + 1, Min(b, 30) * 5, 14.0f);
             fn_800803C8(0.0f, 0.0f, 5.0f, 14.0f);
             fn_800808F8(0.0f, 0.0f);
             fn_80080308();
@@ -70,7 +68,7 @@ int i;
             fn_8007E374(t->m64, 0x15, 0x11);
             fn_8007E164();
             fn_800800D4(1);
-            fn_80080430(x2 + Min(b, lbl_804CA462) * 5, y2, 0.0f, 0.0f, 7.0f, 16.0f);
+            fn_80080430(x2 + Min(b, 30) * 5, y2, 0.0f, 0.0f, 7.0f, 16.0f);
             fn_80080578(0);
             fn_80080308();
             fn_8007E154();
@@ -78,7 +76,7 @@ int i;
             fn_8007E374(t->m64, 0x16, 0x11);
             fn_8007E164();
             fn_800800D4(10);
-            fn_80080388(x2, y2 + 3, Min(a, lbl_804CA464) * 5, 10.0f);
+            fn_80080388(x2, y2 + 3, Min(a, 30) * 5, 10.0f);
             fn_800803C8(0.0f, 0.0f, 5.0f, 10.0f);
             fn_800808F8(0.0f, 0.0f);
             fn_80080308();

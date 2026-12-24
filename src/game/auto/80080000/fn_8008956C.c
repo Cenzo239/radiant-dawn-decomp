@@ -5,7 +5,7 @@ FE10_PROTO void fn_800C835C(int, int);
 M2C_UNK fn_800C835C();
 #endif
 
-u32 fn_8008956C(s8 *arg0) {
+s32 fn_8008956C(s8 *arg0) {
     u8 temp_r31;
     s8 *temp_r4;
 

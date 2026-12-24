@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: turn the head bone towards the opponent's head.
 extern "C" {
@@ -8,8 +9,6 @@ struct BoneH { u8 p[4]; BoneH* m4; BoneH* m8; u8 pc[0xEC - 0xC]; u32 ec; };
 struct AnimH { u8 p[8]; u16 m8; };
 struct ChH { u8 p[0x30]; Mdl* mdl; u8 p34[0x50 - 0x34]; u32 m50; u8 p54[0x68 - 0x54]; Quat m68; void* data; AnimH* m7c; ChH* m80; };
 struct W3 { u32 a, b, c; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80007630(Mdl*, const char*);
 int fn_800B4000(ChH*, int, Vec*, int, int);
 void* fn_80007EE4(Mdl*);
@@ -70,9 +69,9 @@ void* w;
     if (o == NULL) return 0;
     if (o->m50 & 1) return 0;
     if (!(c->m50 & 0x40)) return 0;
-    if (!fn_800B4000(o, Node(o, STR(0x2B)), &tgt, -1, 0)) return 0;
-    k = Node(c, STR(0x2B));
-    k2 = Node(c, STR(0x30));
+    if (!fn_800B4000(o, Node(o, "head"), &tgt, -1, 0)) return 0;
+    k = Node(c, "head");
+    k2 = Node(c, "top");
     if (k < 0 || k2 < 0) return 0;
     nodes = fn_80007EE4(c->mdl);
     mats = fn_800080B8(c->mdl);
@@ -102,7 +101,7 @@ void* w;
                 f32 dot = fn_8031354C(&v48, &v3c);
                 if (dot >= 0.0f) {
                     f32 a = fn_80295A90(dot);
-                    f32 lim = 0.017453292f * fn_800A7370(c->data, STR(0x34));
+                    f32 lim = 0.017453292f * fn_800A7370(c->data, STR_GAZE_LIMIT);
                     if (a > lim) a = lim;
                     if (a < -lim) a = -lim;
                     fn_80312830(&rot, &v30, a);
@@ -111,14 +110,14 @@ void* w;
         }
     }
     fn_803135A8(&q, &rot);
-    f32 rate = fn_800A84A4(STR(0x3D));
+    f32 rate = fn_800A84A4(STR_GAZE_SPEED);
     f32 rt = rate * fn_80006CF8();
     fn_80313774(&c->m68, &q, &c->m68, rt);
     fn_803129AC(&rot, &c->m68);
     fn_8000EDEC(b, mats);
     fn_80312378(&mats[k], &rot, &mats[k]);
     fn_8000EC30(b, mats, w);
-    if (fn_800A7460(c->data, STR(0x46)) == NULL) {
+    if (fn_800A7460(c->data, STR_NECK_LINKED) == NULL) {
         fn_80312494(&rot, &rot);
         for (i = b->m8; i != NULL; i = i->m4) {
             if ((i->ec >> 20) != (u32)k2) {

@@ -1,11 +1,41 @@
 #include "game/rG_800A3D88/chr.h"
 
+#pragma pool_strings on
+#pragma readonly_strings on
+
 // Lens flare: projects the sun to the screen, fades on the Z peek, draws one sprite per element along the screen centre line.
 extern "C" {
 struct FlTex { u8 p[4]; u16 m4; u8 p6[0x10 - 6]; f32 m10; f32 m14; };
 struct FlDat { u8 p[8]; u8 c0, c1, c2, c3; u8 pC[0x14 - 0xC]; FlTex* tex; };
-struct FlEl { u8 p[4]; FlDat* d; f32 m8; };
-struct Fl { u8 p[0x30]; u8 m30; u8 p31[3]; Vec m34; void* m40; int m44; FlEl* m48; u8 m4c; };
+struct FlEl { int node; FlDat* d; f32 m8; };
+struct Fl { u8 p[0x30]; u8 m30; u8 p31[3]; Vec m34; Mdl* m40; int m44; FlEl* m48; u8 m4c; };
+void fn_80290DDC(char*, const char*, ...); /* sprintf */
+int fn_80007630(Mdl*, const char*);
+FlDat* fn_80008110(Mdl*, const char*);
+void* fn_800791B0(int);
+u8* fn_800078E4(Mdl*, int);
+// Takes the elements from the model of the sky: the nodes lens01, lens02, ... as far as they go.
+void fn_800A8B80(Fl* p, Mdl* m) {
+    char buf[0x18];
+    p->m40 = m;
+    p->m44 = 0;
+    for (;;) {
+        fn_80290DDC(buf, "lens%02d", p->m44 + 1);
+        int a = fn_80007630(p->m40, buf);
+        FlDat* b = fn_80008110(p->m40, buf);
+        if (a < 0 || b == NULL) break;
+        p->m44++;
+    }
+    if (p->m44 > 0) {
+        p->m48 = (FlEl*)fn_800791B0(p->m44 * 0xC);
+        for (int i = 0; i < p->m44; i++) {
+            fn_80290DDC(buf, "lens%02d", i + 1);
+            p->m48[i].node = fn_80007630(p->m40, buf);
+            p->m48[i].d = fn_80008110(p->m40, buf);
+            p->m48[i].m8 = *(f32*)(fn_800078E4(p->m40, p->m48[i].node) + 0x40);
+        }
+    }
+}
 void* fn_80007F68(void*);
 #if TARGET_PC
 FE10_PROTO void fn_80011C4C(p32arg, Vec*, Vec*);

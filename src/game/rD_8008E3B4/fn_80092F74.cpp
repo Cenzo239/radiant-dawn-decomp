@@ -141,8 +141,6 @@ int fn_80093254(const char* name);
 
 
 
-/* String pool: "E_Talk", "BGM_DEAD1", "BGM_DEAD2", ... (see NOTES.md) */
-extern char lbl_80363B74[];
 #if TARGET_PC
 FE10_PROTO extern unsigned int lbl_804CB878;
 #else
@@ -150,9 +148,6 @@ extern u32 lbl_804CB878[2];
 #endif
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB810;
-extern u8 lbl_80381678[0x14];
-extern u8 lbl_8038168C[0x14];
-extern u8 lbl_803816A0[0x14];
 extern u8 lbl_803E5064[0x24];
 
 #if TARGET_PC
@@ -345,9 +340,6 @@ void fn_8009401C(ProcFlags* p);
 
 
 
-extern u8 lbl_803816B4[0x14];
-extern u8 lbl_803816F0[0x14];
-extern u8 lbl_8038172C[0x14];
 void* fn_8010B228(void* x);
 void* fn_8010B23C(void* x);
 
@@ -448,7 +440,6 @@ void fn_80094898(MoveProc* proc);
 
 
 
-extern u8 lbl_80381768[0x14];
 int fn_80094A68(void* p, int x, int y, int dur, int v68, f32 scale);
 
 int fn_80094BE4(void* p, int x, int y, int pct, int dur, int v68);
@@ -690,7 +681,6 @@ typedef struct WinEntry {
 void fn_80096190(UnitProc* proc);
 
 
-extern u8 lbl_8038177C[0x14];
 int fn_80096218(void);
 
 
@@ -814,7 +804,6 @@ typedef struct FaceProc {
 void fn_80096E5C(FaceProc* proc);
 
 
-extern u8 lbl_80381790[0x14];
 int fn_80096F70(int id, int x, int y, int ms, int mode);
 
 BOOL fn_80097114(int id);
@@ -875,7 +864,6 @@ void fn_800C8C3C(int ms);
 void fn_800C8C90(int ms);
 void fn_800C8CE4(void);
 int fn_800C8CF4(void);
-extern u8 lbl_803817A4[0x14];
 void fn_80097444(void* proc);
 
 int fn_80097480(void);
@@ -892,7 +880,6 @@ void fn_80097560(void* proc);
 
 
 
-extern u8 lbl_803817B8[0x14];
 int fn_8009759C(void);
 
 int fn_800975F4(void);
@@ -1052,7 +1039,6 @@ int fn_800980A0(int x, int y, int n);
 void fn_800980E4(void* proc);
 
 
-extern u8 lbl_80381890[0x14];
 void fn_801A7BB0(void);
 void fn_801A7BE0(void* parent);
 void fn_801A7C88(void);

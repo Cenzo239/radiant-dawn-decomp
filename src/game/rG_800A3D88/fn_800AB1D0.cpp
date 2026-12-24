@@ -1,10 +1,10 @@
 #include "game/rG_800A3D88/battle.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 
 #pragma auto_inline off
 
 extern "C" {
 
-extern char lbl_80365488[];
 extern u8 lbl_80382220[];
 
 int fn_801D04AC(Scr*);
@@ -315,7 +315,7 @@ void fn_800ADE58(Battle* p) {
     fn_800BB3DC(p->m74, p->m88);
     p->m6b = 0;
     p->m6a = 1;
-    p->m7e = fn_800A84A4(lbl_80365488 + 0x10C);
+    p->m7e = fn_800A84A4(STR_COUNTER_DELAY);
 }
 
 BOOL fn_800ADECC(Battle* p) {
@@ -336,7 +336,7 @@ void fn_800ADF64(Battle* p) {
     int n = p->m88->mC;
     if (n > 0) {
         int v = 0xFFFF;
-        fn_800B26B0(p->m70, lbl_80365488 + 0x49, -1, v);
+        fn_800B26B0(p->m70, STR_STANCE, -1, v);
     }
 }
 
@@ -370,7 +370,7 @@ void fn_800AE03C(Battle* p) {
 
 void fn_800AE0A8(Battle* p) {
     if (!(p->m74->flags & 0x400000)) {
-        int id = fn_800A8208(lbl_80365488 + 0x11B);
+        int id = fn_800A8208(STR_DEATH);
         int v = 0xFFFF;
         fn_800B1B48(p->m74, id, -1, v, -1);
         fn_800A4B00(p->m44, p->m70);
@@ -387,7 +387,7 @@ void fn_800AE13C(Battle* p) {
     struct Sub { u8 pad[0xF4]; Res54* f4; };
     UnitH* u = *fn_801D0784(p->m88, fn_801D038C(p->m88));
     Sub* r = (Sub*)(u != NULL ? u->m3f0 : NULL);
-    int w = (int)fn_800A84A4(lbl_80365488 + 0x120);
+    int w = (int)fn_800A84A4(STR_DEATH_FADE_TIME);
     int t = (int)((f32)w * FrameMs());
     switch (r->f4->m8) {
     case 0:
@@ -403,19 +403,19 @@ void fn_800AE13C(Battle* p) {
 }
 
 void fn_800AE230(Battle* p) {
-    int id = fn_800A8208(lbl_80365488 + 0x131);
+    int id = fn_800A8208(STR_VICTORY);
     int v = 0xFFFF;
     if (fn_800B1B48(p->m70, id, -1, v, -1) != 0) {
         p->m4c = 0;
         fn_800B0BF4(p->m70, 1);
         p->m70->flags |= 0x01000000;
         p->m70->flags |= 0x02000000;
-        if (fn_800A7460(p->m70->m78, lbl_80365488 + 0x136) != NULL) {
-            fn_800BD024(p->m70, lbl_80365488 + 0x49);
+        if (fn_800A7460(p->m70->m78, STR_STANCE_FORCED) != NULL) {
+            fn_800BD024(p->m70, STR_STANCE);
         }
         fn_800A4B00(p->m44, p->m70);
         fn_800A5F08(p->m44, p->m70, id);
-        int w = (int)fn_800A84A4(lbl_80365488 + 0x13F);
+        int w = (int)fn_800A84A4(STR_VICTORY_FADE_TIME);
         p->m7c = (f32)w * FrameMs();
     }
 }

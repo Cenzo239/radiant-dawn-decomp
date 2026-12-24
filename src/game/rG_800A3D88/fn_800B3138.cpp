@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character: rebuild the model matrix from position, scale and facing.
 extern "C" {
@@ -6,9 +7,11 @@ struct Mtx34 { f32 m[3][4]; };
 struct ChM { u8 p[0x30]; Mdl* mdl; u8 p34[0x44 - 0x34]; Vec m44; u32 m50; u8 p54[4]; s16 m58, m5a; u8 p5c[0x78 - 0x5C]; void* data; };
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
-extern W3 lbl_80382574;
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern Vec lbl_80382574;
+#else
+Vec lbl_80382574 = {1.0f, 1.0f, 1.0f}; /* scale of a character without a data entry */
+#endif
 f32 fn_800A7370(void*, const char*);
 f32 fn_8001E064(int);
 void fn_8031292C(Mtx34*, f32, f32, f32);
@@ -29,12 +32,12 @@ void fn_800B3138(ChM* c) {
     Vec sc, p;
     Vec t;
     if (c->mdl == NULL) return;
-    Vec s = *(Vec*)&lbl_80382574;
+    Vec s = lbl_80382574;
     VU r;
     if (c->data != NULL) {
-        s.x = fn_800A7370(c->data, STR(0x147));
-        s.y = fn_800A7370(c->data, STR(0x152));
-        s.z = fn_800A7370(c->data, STR(0x15D));
+        s.x = fn_800A7370(c->data, STR_SCALE_X);
+        s.y = fn_800A7370(c->data, STR_SCALE_Y);
+        s.z = fn_800A7370(c->data, STR_SCALE_Z);
     }
     *(W3*)&sc = *(W3*)&s;
     *(W3*)&p = *(W3*)&c->m44;
@@ -53,12 +56,12 @@ void fn_800B3138(ChM* c) {
         c->mdl->flags &= ~0x8000000;
     }
     fn_80312344(&m0, (u8*)c->mdl + 0x10);
-    f32 v = fn_800A7370(c->data, STR(0x168));
+    f32 v = fn_800A7370(c->data, STR_ROTATION);
     if (v > 0.0f) {
         r.w.a = 0;
         r.w.b = 0;
         r.w.c = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &r, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &r, -1, 0);
         *(W3*)&t = r.w;
         p.x = t.x;
         p.y = t.y;

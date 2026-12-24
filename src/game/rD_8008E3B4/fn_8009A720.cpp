@@ -206,10 +206,8 @@ typedef struct MovieProc {
     u16 flags;  /* 0x38 */
 } MovieProc;
 
-extern u8 lbl_80364968[];
-extern u8 lbl_80381960[];
-extern u8 lbl_803819D8[];
-void* fn_8009E554(void* cls, void* parent);
+extern u8 lbl_80381960[]; /* script "Finale", in fn_8009C4CC.cpp */
+extern u8 lbl_803819D8[]; /* script "P_FIN", in fn_8009C4CC.cpp */
 void fn_80083B78(void* proc);
 void* fn_80083B84(void* cls);
 void fn_80272404(void* p);
@@ -265,11 +263,8 @@ void fn_80139A7C(void* p, int a, int b);
 void fn_8000866C(void* m, f32 v);
 void fn_8014C64C(void);
 
-void* fn_8009C464(void* parent)
-{
-    return fn_8009E554(lbl_80364968, parent);
-}
-
+/* (fn_8009C464 is in fn_8009C52C.c with the other user of its string: the pool of the movie player below starts with
+ * other strings.) */
 void* fn_8009C4BC(void* parent)
 {
     return fn_80081194(lbl_80381960, parent);

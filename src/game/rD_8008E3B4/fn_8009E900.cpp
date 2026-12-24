@@ -1,5 +1,6 @@
-/* Event triggers: 0x8009E900..0x8009F630. */
+/* The event process, its scripts and the first event triggers: 0x8009DF90..0x8009F630. */
 #include "game/rD_8008E3B4/types.h"
+#include "game/rD_8008E3B4/u_8009DF28.h"
 
 extern "C" {
 
@@ -20,14 +21,36 @@ int fn_80291188(const char* a, const char* b); /* strcmp */
 
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB810;
-extern char lbl_80364B30[];
-extern u8 lbl_80381B80[];
-extern u8 lbl_80381BD4[];
+extern u8 lbl_80379FA8[];  /* script of E_BMapMain */
+extern u8 lbl_80379F58[];  /* script of E_BMapBGMCtrl */
+extern u8 lbl_8037DB60[];  /* script of E_BMapPlph */
 extern u8 lbl_803C8DA0[];
 extern u8 lbl_803C8E80[];
-extern u8 lbl_803E50B0[];
+extern u8 lbl_803CA870[];
+extern u8 lbl_803E5040[];  /* VM of the events */
+extern u8 lbl_803E5088[];  /* VM while the event is suspended */
 extern u8 lbl_803EC898[];
 
+void fn_80256A78(f32 v);
+void* fn_80083B84(void* cls);
+void fn_800846BC(void* cls);
+void fn_800C900C(int a, int b);
+void fn_80250E38(int k, f32 a, f32 b);
+void fn_80250F0C(int k, f32 a, f32 b);
+void fn_80250FE0(int k, f32 a, f32 b);
+void fn_80250D64(int k, f32 a, f32 b);
+u8* fn_80251174(int k);
+u8* fn_8025121C(int k);
+void* fn_80081050(void* cls, void* parent);
+void* fn_80085708(const char* name);
+void fn_80084F0C(const char* name);
+void fn_800C3568(void* ctx);
+void fn_8012FCB0(void);
+void fn_8012FCC0(void);
+void fn_800450A4(void* p);
+void fn_800A248C(void);
+void* fn_800A2918(void);
+void fn_80083DC4(void* p, int k);
 u8* fn_800C3558(void);
 #if TARGET_PC
 FE10_PROTO void * fn_800C357C(void);
@@ -204,6 +227,224 @@ static inline int flagFindR(FlagTable*& q, const char* name, u32& h)
 
 struct RunBits { u32 pad : 29; u32 b4 : 1; u32 b2 : 1; u32 b1 : 1; };
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8009DF28(void);
+void fn_8009DF90(void);
+void fn_8009E2C8(int proc);
+void fn_8009E328(int proc);
+void fn_8009E36C(void);
+void fn_8009E3D4(void);
+void fn_8009E8CC(s8* proc);
+void fn_8009E900(EvProc* e);
+void fn_80280EA4(void);
+
+/* The scripts of the three processes. Bits 0-15 of a word are the command, bits 16-31 its argument n (the commands are
+ * in the tables lbl_80380FB0, rJ_800799AC/fn_80081050.cpp, and lbl_80381058). Commands used here:
+ *   0x2003 name of the process                0x1001 label n
+ *   0x2004 called when the process ends       0x100A wait for the next frame
+ *   0x2005 called every frame                 0x1108 wait until no fade runs (fn_800C9020)
+ *   0x1007 end if the process exists already  0x200F call
+ *                                             0x201A loop: call every frame until fn_80083B78 */
+#pragma pool_strings off /* the names are objects of their own, in front of the pool of the functions */
+/* E_EventCancelFadeOut: the player skips the event. Child of E_Event, which waits for it. */
+void* lbl_80381B58[10] = {
+    (void*)0x2003, (void*)"E_EventCancelFadeOut",
+    (void*)0x1007,
+    (void*)0x200F, (void*)fn_8009DF28, /* fade out the picture and the sound */
+    (void*)0x1108,
+    (void*)0x200F, (void*)fn_8009DF90, /* set the flag gf_canceled: from here on the script skips its commands */
+    (void*)0x100A,
+    0,
+};
+#pragma pool_strings on
+#endif
+
+void fn_8009DF90(void)
+{
+    flagSetBit(&lbl_803CAB38, flagFind(&lbl_803CAB38, "gf_canceled"));
+    lbl_804CB700 |= 1;
+    fn_80256A78(0.0f);
+}
+
+static inline BOOL flagGet2(FlagTable* t, const char* const& name)
+{
+    if (name[0] == 0) {
+        return 0;
+    }
+    return flagGetBit(t, flagFind(t, name));
+}
+
+int fn_8009E080(void)
+{
+    /*P*/
+    FlagTable* q;
+    u32 h;
+    const char* name;
+    int i;
+/*E*/
+    if ((lbl_804CB700 & 1) == 0) {
+        if (!flagGet2(&lbl_803CAB38, "gf_canceled")) {
+            if (fn_80083B84(lbl_80381B58) == NULL) {
+                return 0;
+            }
+        }
+    }
+    fn_800846BC(lbl_80381B58);
+    name = "gf_canceled";
+    i = flagFindR(q, name, h);
+    flagClrBit(&lbl_803CAB38, i);
+    lbl_804CB700 &= ~1;
+    fn_800C900C(0, 0);
+    fn_80250E38(1, 1.0f, 266.0f);
+    fn_80250F0C(1, 1.0f, 266.0f);
+    fn_80250FE0(1, 1.0f, 266.0f);
+    return 1;
+}
+
+#if !TARGET_PC
+#pragma pool_strings off
+/* E_Event: runs the script function of one event entry on the VM of the events. fn_8009E554 and fn_8009E900 start it. */
+void* lbl_80381B80[21] = {
+    (void*)0x2003, (void*)"E_Event",
+    (void*)0x54911001,                 /* a label no goto uses */
+    (void*)0x2005, (void*)fn_8009E2C8, /* START skips the event */
+    (void*)0x200F, (void*)fn_8012FCB0, /* count up lbl_804CB818 (map camera), */
+    (void*)0x2004, (void*)fn_8012FCC0, /* and down again when the event ends */
+    (void*)0x200F, (void*)fn_80280EA4,
+    (void*)0x100A,
+    (void*)0x1001,                     /* 0: ResumeEvent (fn_8009E7CC) starts the process here */
+    (void*)0x201A, (void*)fn_8009E328, /* the script function, until it is over */
+    (void*)0x200F, (void*)fn_8009E36C, /* fade in again, if the event was skipped */
+    (void*)0x1108,
+    (void*)0x200F, (void*)fn_8009E3D4, /* clear gf_canceled, the volumes back */
+    0,
+};
+#pragma pool_strings on
+#endif
+
+static inline void eventStop(void)
+{
+    int* p = (int*)fn_800C3558();
+    u8 v = 0;
+    p[8] = v;
+    lbl_803C8DA0[0xa1] = v;
+}
+
+void fn_8009E3D4(void)
+{
+    flagClrBit(&lbl_803CAB38, flagFind(&lbl_803CAB38, "gf_canceled"));
+    lbl_804CB700 &= ~1;
+    fn_800C900C(0, 0);
+    fn_80250E38(1, 1.0f, 266.0f);
+    fn_80250F0C(1, 1.0f, 266.0f);
+    fn_80250FE0(1, 1.0f, 266.0f);
+    if (1.0f != *(f32*)(fn_80251174(6) + 0x10)) {
+        fn_80250D64(6, 1.0f, 266.0f);
+    }
+    if (1.0f != *(f32*)(fn_8025121C(6) + 0x10)) {
+        fn_80250E38(6, 1.0f, 266.0f);
+    }
+    eventStop();
+}
+
+static inline void clrRun1(void)
+{
+    lbl_804CB700 &= ~1;
+}
+
+#pragma push
+#pragma use_lmw_stmw on
+void fn_8009E554(void* a, void* parent)
+{
+    /*P*/
+    const char* name;
+    FlagTable* q;
+    void* x;
+    void* p;
+    u32 h;
+    int i;
+/*E*/
+    x = fn_80076F54(a);
+    if (x != NULL) {
+        p = fn_80081194(lbl_80381B80, parent);
+        name = "gf_canceled";
+        i = flagFindR(q, name, h);
+        flagClrBit(&lbl_803CAB38, i);
+        clrRun1();
+        ((RunBits*)&lbl_804CB700)->b4 = 0;
+        *(void**)(fn_800C3558() + 0x20) = p;
+        fn_801D0D58(fn_800C3558(), x);
+        fn_801D0E18(fn_800C3558());
+        if (fn_800C357C() == 0) {
+            eventStop();
+            fn_80081A90(p);
+        }
+    }
+}
+#pragma pop
+
+void fn_8009E694(int stop)
+{
+    void* p = fn_80083B84(lbl_80381B80);
+    if (p != NULL) {
+        if (stop) {
+            eventStop();
+        }
+        fn_80081A90(p);
+    }
+}
+
+/* The script command SuspendEvent: the battle map goes on in the middle of an event, on a VM of its own */
+void fn_8009E704(void)
+{
+    u8* p;
+    lbl_804CB700 |= 0x10;
+    p = (u8*)fn_80083B84(lbl_80379FA8);
+    lbl_804CB620 = p != NULL ? *(u32*)(p + 4) : 0;
+    if (p == NULL) {
+        fn_80081050(lbl_80379F58, fn_80081194(lbl_80379FA8, fn_80085708("GameController")));
+    }
+    p = (u8*)fn_80083B84(lbl_8037DB60);
+    lbl_804CB624 = p != NULL ? *(u32*)(p + 4) : 0;
+    fn_80084F0C("E_Event");
+    fn_800C3568(lbl_803E5088);
+    fn_8012FCB0();
+}
+
+/* The script command ResumeEvent: back to the event */
+void fn_8009E7CC(void)
+{
+    u8* p;
+    fn_800450A4(lbl_803CA870);
+    fn_800A248C();
+    lbl_804CB700 &= 0xFFBFF76F;
+    p = (u8*)fn_80083B84(lbl_80379FA8);
+    if (lbl_804CB620) {
+        *(u32*)(p + 4) = lbl_804CB620;
+    } else {
+        fn_800846BC(lbl_80379FA8);
+    }
+    if (lbl_804CB624) {
+        u8* q = (u8*)fn_80081194(lbl_8037DB60, p);
+        *(u32*)(q + 4) = lbl_804CB624;
+    }
+    fn_800C3568(lbl_803E5040);
+    fn_80083DC4(fn_80081194(lbl_80381B80, fn_800A2918()), 0);
+    fn_8012FCC0();
+}
+
+#if !TARGET_PC
+#pragma pool_strings off
+/* E_EventCaller: runs the event entries of one kind (EvProc::kind) that pass the test EvProc::cond */
+void* lbl_80381BD4[7] = {
+    (void*)0x2003, (void*)"E_EventCaller",
+    (void*)0x200F, (void*)fn_8009E8CC, /* the first entry */
+    (void*)0x201A, (void*)fn_8009E900, /* the entries up to the next one that waits (E_Event); the end after the last one */
+    0,
+};
+#pragma pool_strings on
+#endif
+
 #pragma push
 #pragma use_lmw_stmw on
 void fn_8009E900(EvProc* e)
@@ -224,7 +465,7 @@ void fn_8009E900(EvProc* e)
             if ((int)(*(u8**)(s + 8))[3] != 0x53) {
                 int r;
                 p = fn_80081194(lbl_80381B80, e);
-                name = lbl_80364B30;
+                name = "gf_canceled";
                 i = flagFindR(q, name, h);
                 flagClrBit(&lbl_803CAB38, i);
                 lbl_804CB700 &= ~1;
@@ -275,7 +516,7 @@ int fn_8009EB54(u8* p)
 static inline int evRun(void* parent, int kind, EvCond c)
 {
     EvProc* q;
-    lbl_803E50B0[0xa] = 0;
+    lbl_803E50B0.e = 0;
     q = (EvProc*)fn_80081194(lbl_80381BD4, parent);
     q->kind = kind;
     q->cond = c;
@@ -408,7 +649,7 @@ int fn_8009F630(void* ctx)
         return 0;
     }
     u = *(u8**)(lbl_803C8E80 + 0x3f0);
-    fn_80290D04(buf, 0x3f, lbl_80364B30 + 0x2f, fn_80118DE8(*(void**)(u + 0xec)));
+    fn_80290D04(buf, 0x3f, "G_TRIANGLE_%s", fn_80118DE8(*(void**)(u + 0xec)));
     i = flagFindR(w, buf, h);
     flagSetBit(&lbl_803CAB38, i);
     q = fn_8011906C(*(void**)(u + 0xec));

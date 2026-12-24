@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -105,8 +106,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 }
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 struct W3 { u32 a, b, c; };
 struct Mtx34 { f32 m[3][4]; };
 union VU { Vec v; W3 w; };
@@ -145,11 +144,11 @@ static inline int Node(ChrQ* c, const char* const& n) {
 #define ZERO(r) r.w.a = 0; r.w.b = 0; r.w.c = 0;
 #define AIM(o, r, k, vv, mt) \
     ZERO(r) \
-    fn_800B4000(o, Node(o, STR(0x26)), &r.v, -1, 0); \
+    fn_800B4000(o, Node(o, "root"), &r.v, -1, 0); \
     vv.w = r.w; \
     k.x = 0.0f; \
-    k.y = fn_800A7370(o->data, STR(0x16D)); \
-    k.z = fn_800A7370(o->data, STR(0x176)); \
+    k.y = fn_800A7370(o->data, STR_HIT_HEIGHT); \
+    k.z = fn_800A7370(o->data, STR_HIT_POSITION); \
     fn_80312654(&mt, 0x79, 0.017453292f * fn_8001E064(o->m58)); \
     fn_80312DB4(&mt, &k, &k); \
     fn_80313460(&vv.v, &k, &vv.v);
@@ -227,14 +226,14 @@ ChrE* q1;
     switch (st) {
     case 9:
     case 0xD:
-        if (((EffQ*)x)->m38->m21 & 1) n = Node(c, STR(0x312));
+        if (((EffQ*)x)->m38->m21 & 1) n = Node(c, "magic");
         AIM(o, r1, k1, v1, m1)
         s1.w = v1.w;
         s1.v.y = fn_8001E064(o->m5a);
         arg1.w = s1.w;
         fn_800E48C8(p, &arg1.v);
         ZERO(r2)
-        fn_800B4000(c, Node(c, STR(0x26)), &r2.v, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &r2.v, -1, 0);
         s2.w = r2.w;
         s2.v.y = fn_8001E064(c->m5a);
         w1.w = s2.w;
@@ -246,19 +245,19 @@ ChrE* q1;
     case 8:
         if (PD(p)->mC4->m8 & 0x80) {
             ZERO(r4)
-            fn_800B4000(c, Node(c, STR(0x26)), &r4.v, -1, 0);
+            fn_800B4000(c, Node(c, "root"), &r4.v, -1, 0);
             s4.w = r4.w;
             s4.v.y = fn_8001E064(c->m5a);
             arg2.w = s4.w;
             fn_800E48C8(p, &arg2.v);
         } else {
             ZERO(r5)
-            fn_800B4000(c, Node(c, STR(0x26)), &r5.v, -1, 0);
+            fn_800B4000(c, Node(c, "root"), &r5.v, -1, 0);
             arg3.w = r5.w;
             fn_800E48C8(p, &arg3.v);
         }
         ZERO(r6)
-        fn_800B4000(c, Node(c, STR(0x26)), &r6.v, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &r6.v, -1, 0);
         s6.w = r6.w;
         s6.v.y = fn_8001E064(c->m5a);
         w3.w = s6.w;

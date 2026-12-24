@@ -1,10 +1,8 @@
 #include "game/rD_8008E3B4/types.h"
 
 #pragma use_lmw_stmw on
-
-/* String pool at 0x80363A40: "", "%s_0", "%s_0_2", "%s_1", "%s_2", "%s_3",
- * "Scripts/%s.cmb", "mess/"... Referenced by offset so the addresses match. */
-extern char lbl_80363A40[];
+#pragma pool_strings on /* the string pool of the original file, lbl_80363A40 */
+#pragma readonly_strings on
 
 int fn_80290DDC(char* buf, const char* fmt, ...); /* sprintf */
 char* fn_800D0864(const char* s);
@@ -17,27 +15,27 @@ typedef struct NamedObj {
 char* fn_8009283C(NamedObj* obj)
 {
     if (obj->name == NULL) {
-        return lbl_80363A40;
+        return "";
     }
     return fn_800D0864(obj->name);
 }
 
-#define NAME_WITH_SUFFIX(func, off)                 \
+#define NAME_WITH_SUFFIX(func, fmt)                 \
 char* func(NamedObj* obj)                           \
 {                                                   \
     char buf[72];                                   \
     if (obj->name == NULL) {                        \
-        return lbl_80363A40;                        \
+        return "";                                  \
     }                                               \
-    fn_80290DDC(buf, lbl_80363A40 + off, obj->name); \
+    fn_80290DDC(buf, fmt, obj->name);               \
     return fn_800D0864(buf);                        \
 }
 
-NAME_WITH_SUFFIX(fn_8009285C, 0x1)  /* "%s_0" */
-NAME_WITH_SUFFIX(fn_800928B0, 0x6)  /* "%s_0_2" */
-NAME_WITH_SUFFIX(fn_80092904, 0xd)  /* "%s_1" */
-NAME_WITH_SUFFIX(fn_80092958, 0x12) /* "%s_2" */
-NAME_WITH_SUFFIX(fn_800929AC, 0x17) /* "%s_3" */
+NAME_WITH_SUFFIX(fn_8009285C, "%s_0")
+NAME_WITH_SUFFIX(fn_800928B0, "%s_0_2")
+NAME_WITH_SUFFIX(fn_80092904, "%s_1")
+NAME_WITH_SUFFIX(fn_80092958, "%s_2")
+NAME_WITH_SUFFIX(fn_800929AC, "%s_3")
 
 typedef struct ChapterData {
     u8 pad0[0xc];
@@ -52,7 +50,13 @@ typedef struct ChapterData {
 extern u8 lbl_803CAB38[];
 extern char* lbl_8037AB10[]; /* per-language directory names */
 extern char lbl_804CA0C0[8]; /* "" (sdata) */
+
+/* The message file of the chapter: fn_80092A00 loads it, fn_80092BF8 frees it. NULL if the chapter has none. */
+#if TARGET_PC
 extern void* lbl_804CB610;
+#else
+void* lbl_804CB610;
+#endif
 
 void* fn_8010B094(int id);
 int fn_80290D04(char* buf, int n, const char* fmt, ...); /* snprintf */
@@ -93,7 +97,7 @@ void fn_80092A00(int id)
     ChapterData* c = fn_8010B094(id);
     char* mess;
     s8 lang;
-    fn_80290D04(buf, 0x40, lbl_80363A40 + 0x1c, c->script); /* "Scripts/%s.cmb" */
+    fn_80290D04(buf, 0x40, "Scripts/%s.cmb", c->script);
     fn_800C3840(buf, 0);
     if (GetChapterMess(c) == NULL) {
         lbl_804CB610 = NULL;
@@ -101,7 +105,7 @@ void fn_80092A00(int id)
     }
     mess = GetChapterMess(c);
     lang = *(s8*)((u8*)fn_8024BC94() + 0x1bc8);
-    fn_80290DDC(buf, lbl_80363A40 + 0x2b, lang >= 0 ? lbl_8037AB10[lang] : lbl_804CA0C0, mess); /* "mess/%s%s.m" */
+    fn_80290DDC(buf, "mess/%s%s.m", lang >= 0 ? lbl_8037AB10[lang] : lbl_804CA0C0, mess);
     lbl_804CB610 = fn_80075D78(buf);
     fn_8023F7EC(buf, 0x20);
 }

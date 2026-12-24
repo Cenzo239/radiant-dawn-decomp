@@ -3,6 +3,7 @@
 // store and the PSVECAdd argument walk with two separate pointers p and q,
 // declared, initialised and stepped in the order p, q (p for the store).
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800A4420.h"
 
 // Battle camera: target position by camera mode.
 extern "C" {
@@ -18,7 +19,6 @@ struct Body {
     u8 p9c[4];
     Tgt* mA0[2];
 };
-extern char lbl_80365064[];
 int fn_800BD280(Tgt*);
 Vec fn_800B3A1C(Tgt*, int, int);
 void fn_80313460(Vec*, Vec*, Vec*);
@@ -80,7 +80,7 @@ Vec fn_800A4D88(Body* b) {
             r[n++] = fn_800B3A1C(t, (b->m72 >> 10) & 1, -1);
         }
         if (n == 2) {
-            f32 w = fn_800A84A4(lbl_80365064 + 0x9B);
+            f32 w = fn_800A84A4(STR_CAM_LEAN);
             sum.x = fn_8001EF30(r[1].x, r[0].x, 1.0f, w);
             sum.y = fn_8001EF30(r[1].y, r[0].y, 1.0f, w);
             sum.z = 0.0f;

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Character effect hook: aim the effect at its bone, stretch it to the opponent, hand over on hit.
 extern "C" {
@@ -27,8 +28,6 @@ struct Ctx {
     void* mC4;
 };
 struct Pr { u8 p[0x30]; Ctx* m30; };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_800B4000(ChrU*, int, Vec*, int, int);
 void fn_800E48C8(Pr*, Vec*);
 void fn_803134C4(Vec*, Vec*);
@@ -57,7 +56,7 @@ static inline int Node(ChrU* c, const char* const& n) {
     return k;
 }
 static inline void Stretch(Pr* p, Mdl* m, f32 d) {
-    int k = fn_80007630(m, STR(0x30B));
+    int k = fn_80007630(m, "target");
     if (d > 0.0f && k >= 0) {
         Bone* b = fn_800078E4(m, k);
         if (b->m60 > 0.0f) p->m30->m54 = d / b->m60;
@@ -83,7 +82,7 @@ static inline void Hand2(Pr* o, ChrU* c, Vec* a) {
     *(u32*)&r.x = 0;
     *(u32*)&r.y = 0;
     *(u32*)&r.z = 0;
-    fn_800B4000(c, Node(c, STR(0x26)), &r, -1, 0);
+    fn_800B4000(c, Node(c, "root"), &r, -1, 0);
     *(W3*)&v8 = *(W3*)&r;
     v8.y = fn_8001E064(c->m5a);
     f32 f = fn_8001E064(c->m58);
@@ -131,8 +130,8 @@ void fn_800BB520(Pr* p) {
         }
         if (kind == 13) {
             Vec v98, v8c;
-            if (fn_800B4000(c, Node(c, STR(0x2B)), &v98, -1, 0)) {
-                if (fn_800B4000(c, Node(c, STR(0x30)), &v8c, -1, 0)) {
+            if (fn_800B4000(c, Node(c, "head"), &v98, -1, 0)) {
+                if (fn_800B4000(c, Node(c, "top"), &v8c, -1, 0)) {
                     fn_80313484(&v8c, &v98, &h);
                     Vec kz = {0.0f, 0.0f, 1.0f};
                     Vec d;

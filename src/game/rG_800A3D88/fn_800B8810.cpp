@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -153,8 +154,6 @@ FE10_PROTO ptr32<void> fn_800A7460(p32arg, const char*);
 #else
 void* fn_800A7460(int, const char*);
 #endif
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 const char* fn_800BAB5C(ChrE* c, Sb* s) {
     int a0; int a1; int j2; int a2; int j1; int j3; int j0; int a3; int a4; ChrE* q3; ChrE* q2; Eff* x; ChrE* q1; ChrE* qa4; ChrE* qa3; ChrE* qa2; ChrE* qa1;
     CURF(c);
@@ -170,14 +169,14 @@ const char* fn_800BAB5C(ChrE* c, Sb* s) {
         Fxc* f = fn_800A7E34(fn_801CFF0C(s, fn_801CFB7C(s)));
         if (f != NULL && f->mC != NULL) return f->mC;
     }
-    if (fn_801CFED8(s, 0x7E) != 0) return STR(0x2C8);
+    if (fn_801CFED8(s, 0x7E) != 0) return "EID_K_POISON_H";
     if (c->m80x != NULL) {
         switch (s->m2) {
         case 0x6E: case 0x6F:
-            if (fn_801CFCE0(s) != 0) return STR(0x2D7);
+            if (fn_801CFCE0(s) != 0) return "EID_K_GUARD";
             break;
         case 0x70:
-            if (fn_800A7460(c->m80x->data, STR(0x2E3)) != NULL) return STR(0x2D7);
+            if (fn_800A7460(c->m80x->data, STR_DODGE_REPEL) != NULL) return "EID_K_GUARD";
             break;
         }
     }
@@ -187,10 +186,10 @@ const char* fn_800BAB5C(ChrE* c, Sb* s) {
         switch (s->m2) {
         case 0x6F:
             if (x != NULL && fn_800C0A34(x) != NULL) return fn_800C0A34(x);
-            return STR(0x2EC);
+            return "EID_K_CRIT1";
         case 0x6E:
             if (x != NULL && fn_800C0A18(x) != NULL) return fn_800C0A18(x);
-            return STR(0x2F8);
+            return "EID_K_ATTK1";
         }
         break;
     }

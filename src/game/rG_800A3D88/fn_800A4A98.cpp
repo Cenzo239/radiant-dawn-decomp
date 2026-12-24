@@ -3,9 +3,6 @@
 
 extern "C" {
 
-extern const f32 lbl_804CD298;
-extern u8 lbl_80382138[];
-
 void* fn_80081050(void*, void*);
 void* fn_80083B84(void*);
 void fn_80081A90(void*);

@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character per-frame update: animation, tweened position offsets and velocity.
 extern "C" {
@@ -26,8 +27,6 @@ struct ChrU {
     Tw* m8c;
     Tw* m90;
 };
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 f32 fn_800081B4(Mdl*);
 int fn_800B5AB8(ChrU*);
 int fn_800B1B48(ChrU*, int, int, u16, int);
@@ -150,7 +149,7 @@ void fn_800BE3B4(ChrU* c) {
             *(u32*)&q.x = 0;
             *(u32*)&q.y = 0;
             *(u32*)&q.z = 0;
-            q.z = fn_800A7370(c->data, STR(0x1CE));
+            q.z = fn_800A7370(c->data, STR_MOVE_SPEED);
             fn_80312654(m, 0x79, 0.017453292f * fn_8001E064(c->m58));
             fn_80312DB4(m, &q, &q);
             *(W3*)&v = *(W3*)&q;
@@ -168,7 +167,7 @@ void fn_800BE3B4(ChrU* c) {
     if (c->mdl != NULL) {
         ChrU* o = c->m80;
         if (o != NULL && !(o->m50 & 1) && (c->m50 & 0x40)) {
-            fn_800B4000(o, Node(o, STR(0x26)), &r, -1, 0);
+            fn_800B4000(o, Node(o, "root"), &r, -1, 0);
         }
     }
     fn_800B0CD4(c);

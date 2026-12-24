@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -114,8 +115,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 }
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 struct W3 { u32 a, b, c; };
 union VU { Vec v; W3 w; };
 struct BfA { u32 a:9; u32 x:2; u32 r:21; };
@@ -226,7 +225,7 @@ int s;
             else {
                 DataZ* a = (DataZ*)fn_800A81AC(k);
                 Nm* b = fn_800A82C8(id);
-                fn_80290DDC(buf, STR(0x7C), c->data->m4, b->m4, a->m4);
+                fn_80290DDC(buf, "zu/%s/%s_%s.ga",c->data->m4, b->m4, a->m4);
                 ok = fn_8023F9F4(buf) != 0x40000;
             }
         }
@@ -262,16 +261,16 @@ int s;
         else if (c->m7c == NULL) fr = 0;
         else {
             f = c->m7c->mA;
-            if (c->m50 & 0x02000000) f = (int)fn_800A84A4(STR(0xC8));
-            if (c->m7c->m8 & 4) f = (int)(f * fn_800A7370(c->data, STR(0xD5)));
-            fr = (int)(f * fn_800A7370(c->data, STR(0xDE)));
+            if (c->m50 & 0x02000000) f = (int)fn_800A84A4(STR_BLEND_TIME);
+            if (c->m7c->m8 & 4) f = (int)(f * fn_800A7370(c->data, STR_MOVE_RATE));
+            fr = (int)(f * fn_800A7370(c->data, STR_BLEND_RATE));
         }
     }
     if (fr > 0xFF) fr = 0xFF;
     if (c->mdl->m44 != NULL && fr > 0) {
         to = (int)(c->mdl->frame + (f32)fr);
         r1.w.a = 0; r1.w.b = 0; r1.w.c = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &r1.v, to, 0);
+        fn_800B4000(c, Node(c, "root"), &r1.v, to, 0);
         t1.w = r1.w;
         vA = t1.v;
         fn_800088B0(c->mdl, fn_8000BDB0(buf, (c->m50 & 0x04000000) ? 0xA0 : 0x2080));
@@ -281,7 +280,7 @@ int s;
         fn_80007DE8(c->mdl);
         fn_800B3138(c);
         r2.w.a = 0; r2.w.b = 0; r2.w.c = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &r2.v, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &r2.v, -1, 0);
         t2.w = r2.w;
         c->mdl->m78 = 0.0f;
         c->mdl->frame = c->mdl->frame - (f32)fr;
@@ -298,7 +297,7 @@ int s;
         c->m50 |= 0x100;
     } else {
         r3.w.a = 0; r3.w.b = 0; r3.w.c = 0;
-        fn_800B4000(c, Node(c, STR(0x26)), &r3.v, -1, 0);
+        fn_800B4000(c, Node(c, "root"), &r3.v, -1, 0);
         t3.w = r3.w;
         vA = t3.v;
         fn_80008B50(c->mdl);
@@ -309,7 +308,7 @@ int s;
         fn_800B3138(c);
         if (c->m7c->m8 & 0x100) {
             r4.w.a = 0; r4.w.b = 0; r4.w.c = 0;
-            fn_800B4000(c, Node(c, STR(0x26)), &r4.v, -1, 0);
+            fn_800B4000(c, Node(c, "root"), &r4.v, -1, 0);
 t4.w = r4.w; pos.w = *(W3*)&c->m44; vB = t4.v;
 f32 d = vA.x - vB.x; f32 z = pos.v.z + NoOffset(); f32 y = pos.v.y + NoOffset(); c->m44.x = pos.v.x + d; c->m44.y = y; c->m44.z = z;
             fn_800B33F4(c, 1);

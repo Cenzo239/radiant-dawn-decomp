@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AAD38.h"
 extern "C" {
 struct Sc { u8 m0; u8 m1; s16 m2; u8 p4[4]; u8 m8, m9; };
 struct Ch { u8 pad[0x30]; Mdl* mdl; u8 p34[0x50-0x34]; u32 m50; u8 p54; s8 m55; u8 m56; };
@@ -20,8 +21,6 @@ struct Bat {
 #define SceneGlobal SceneGlobalX
 struct SceneGlobal { u8 p[0x15EC]; u32 flags; };
 extern SceneGlobal lbl_803C8E80;
-extern char lbl_80365488[];
-#define STR(n) (lbl_80365488 + (n))
 int fn_800BD280(Ch*);
 void* fn_801D0784(Sc*, int);
 int fn_801CE540(void*);
@@ -42,16 +41,16 @@ void fn_800ABAE4(Bat* b) {
         Ch* c = At(b, i);
         if (fn_800BD280(c)) {
             if (fn_801CE540(fn_801D0784(b->m88, c->m55))) {
-                if (fn_800B196C(c, STR(0x40))) fn_800B26B0(c, STR(0x40), -1, 0xFFFF);
-                else fn_800B26B0(c, STR(0x49), -1, 0xFFFF);
+                if (fn_800B196C(c, STR_STANCE_TIRED)) fn_800B26B0(c, STR_STANCE_TIRED, -1, 0xFFFF);
+                else fn_800B26B0(c, STR_STANCE, -1, 0xFFFF);
             } else {
-                if (fn_800B26B0(c, STR(0x4E), 0, 0xFFFF)) fn_800BD024(c, STR(0x49));
-                else fn_800B26B0(c, STR(0x49), -1, 0xFFFF);
+                if (fn_800B26B0(c, STR_APPEAL, 0, 0xFFFF)) fn_800BD024(c, STR_STANCE);
+                else fn_800B26B0(c, STR_STANCE, -1, 0xFFFF);
             }
         }
     }
     fn_800A4420(b->m44, fn_800A5DE8(b->m44), -1);
-    b->m7e = fn_800A84A4(STR(0x57));
+    b->m7e = fn_800A84A4(STR_START_WAIT);
 }
 int fn_801D038C(Sc*);
 int fn_801D040C(Sc*);
@@ -96,8 +95,8 @@ void fn_800ABE64(Bat* b) {
         fn_80083DC4(b, 5);
         return;
     }
-    if (s->m2 == 0x70) b->m7e = fn_800A84A4(STR(0x66));
-    else b->m7e = fn_800A84A4(STR(0x75));
+    if (s->m2 == 0x70) b->m7e = fn_800A84A4(STR_DODGE_WAIT);
+    else b->m7e = fn_800A84A4(STR_COUNTER_WAIT);
     fn_800A9E64(b, 100, -1);
     fn_800A9FC8(b, 100, -1);
     fn_800AA1E4(b, 0);
@@ -109,7 +108,7 @@ void fn_800ABE64(Bat* b) {
         }
         if (fn_800BD22C(b->m70)) goto L;
     }
-    fn_800B26B0(b->m70, STR(0x49), -1, 0xFFFF);
+    fn_800B26B0(b->m70, STR_STANCE, -1, 0xFFFF);
     b->m70->m56 = 0;
 L:
     fn_80083DC4(b, 4);
@@ -125,11 +124,11 @@ void fn_800AC284(Bat* b) {
     for (int i = 0; i < 2; i++) {
         Ch* c = At(b, i);
         if (fn_800BD280(c)) {
-            if (fn_801CE540(fn_801D0784(b->m88, c->m55)) != 0 && fn_800B196C(c, STR(0x40)) != 0) fn_800B26B0(c, STR(0x40), -1, 0xFFFF);
-            else fn_800B26B0(c, STR(0x49), -1, 0xFFFF);
+            if (fn_801CE540(fn_801D0784(b->m88, c->m55)) != 0 && fn_800B196C(c, STR_STANCE_TIRED) != 0) fn_800B26B0(c, STR_STANCE_TIRED, -1, 0xFFFF);
+            else fn_800B26B0(c, STR_STANCE, -1, 0xFFFF);
         }
     }
-    int k = fn_800A8208(STR(0x3B));
+    int k = fn_800A8208(STR_CHARGE);
     if (fn_800B1B48(b->m70, k, 0, 0xFFFF, -1)) {
         Vec p = fn_800B5C3C(b->m70);
         SetPos(b->m70, p);

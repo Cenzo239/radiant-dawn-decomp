@@ -23,9 +23,6 @@ struct GlyphCache {
 struct Tree;
 
 extern "C" {
-extern const u8** lbl_80381190[];
-extern const u8* lbl_803810C8[];
-extern GlyphCache lbl_804CB5E8;
 u16 fn_8031C044(void);
 Node* fn_8008BD3C(Tree* t, const u16* key, Node** out, u8* a, u8* b);
 void fn_8008B60C(Tree* t, Node* at, u8 a, u8 b, const u16* key);
@@ -38,6 +35,55 @@ void fn_8031C418(void* a, void* b);
 void fn_8031C7F8(const char* s, Glyph* g, int a, int b, int* w);
 void* memset(void* p, int c, u32 n);
 void DCFlushRange(void* p, u32 n);
+/* The file's string pool: "" and, at +1, "tree::insert length error" (fn_8008B60C). It stands right behind
+ * the disc error messages in .rodata, which stay asm, so it is read through its label. */
+extern const char lbl_803630C4[];
+
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern const char* lbl_803810C8[];
+extern const char** lbl_80381190[];
+extern GlyphCache lbl_804CB5E8;
+#else
+/* The messages of the disc error screen are text the game shows: the strings stay asm, only the tables are here. */
+extern const char lbl_803625C0[], lbl_80362618[], lbl_80362658[], lbl_803626A8[], lbl_80362734[]; /* Japanese */
+extern const char lbl_80362770[], lbl_803627C8[], lbl_80362804[], lbl_80362864[], lbl_80362900[]; /* English */
+extern const char lbl_80362940[], lbl_803629A0[], lbl_803629CC[], lbl_80362A58[];                 /* German */
+extern const char lbl_80362AF0[], lbl_80362B40[], lbl_80362B6C[], lbl_80362BEC[];                 /* French */
+extern const char lbl_80362C78[], lbl_80362CC0[], lbl_80362CE4[], lbl_80362D58[];                 /* Spanish */
+extern const char lbl_80362DDC[], lbl_80362E3C[], lbl_80362E68[], lbl_80362EE4[];                 /* Italian */
+extern const char lbl_80362F60[], lbl_80362FA8[], lbl_80362FD0[], lbl_8036303C[];                 /* Dutch */
+
+/* One table per language, indexed by the code that fn_80022CCC makes of the drive status:
+ * 0 cover open, 1 no disc, 2 wrong disc, 3 disc cannot be read, 4 fatal error, 5 press a button to go on. The other
+ * languages of Europe have the Japanese text in place 5. */
+const char* lbl_803810C8[7] = {
+    lbl_803625C0, lbl_80362618, lbl_80362618, lbl_80362658, lbl_803626A8, lbl_80362734, 0,
+};
+const char* lbl_803810E4[7] = {
+    lbl_80362770, lbl_803627C8, lbl_803627C8, lbl_80362804, lbl_80362864, lbl_80362900, 0,
+};
+const char* lbl_80381100[7] = {
+    lbl_80362940, lbl_803629A0, lbl_803629A0, lbl_803629CC, lbl_80362A58, lbl_80362734, 0,
+};
+const char* lbl_8038111C[7] = {
+    lbl_80362AF0, lbl_80362B40, lbl_80362B40, lbl_80362B6C, lbl_80362BEC, lbl_80362734, 0,
+};
+const char* lbl_80381138[7] = {
+    lbl_80362C78, lbl_80362CC0, lbl_80362CC0, lbl_80362CE4, lbl_80362D58, lbl_80362734, 0,
+};
+const char* lbl_80381154[7] = {
+    lbl_80362DDC, lbl_80362E3C, lbl_80362E3C, lbl_80362E68, lbl_80362EE4, lbl_80362734, 0,
+};
+const char* lbl_80381170[7] = {
+    lbl_80362F60, lbl_80362FA8, lbl_80362FA8, lbl_80362FD0, lbl_8036303C, lbl_80362734, 0,
+};
+/* All languages. fn_8008AECC takes the messages from [1], English. */
+const char** lbl_80381190[8] = {
+    lbl_803810C8, lbl_803810E4, lbl_80381100, lbl_8038111C, lbl_80381138, lbl_80381154, lbl_80381170, 0,
+};
+
+GlyphCache lbl_804CB5E8; /* the characters of all messages, sorted by code; fn_8008B5F8 is its static initialiser */
+#endif
 }
 
 static inline void del0(Tree* t, Node* n) {
@@ -99,25 +145,17 @@ static inline BOOL isSjis(const u8* s) {
 
 extern "C" {
 
-/* Scaffolding: sets the offsets of the file's string pool at lbl_803630C4. */
-#pragma pool_strings on
-#pragma readonly_strings on /* the pool is .rodata */
-void StringPool(const char** p) {
-    p[0] = "";
-    p[1] = "tree::insert length error";
-}
-
 #pragma use_lmw_stmw on
 void fn_8008A868(void) {
     Tree tree;
-    const u8*** pp;
-    const u8** tbl;
+    const char*** pp;
+    const char** tbl;
     const u8* s;
     void* h1;
     void* h2;
     for (pp = lbl_80381190; (tbl = *pp) != 0; pp++) {
         if (fn_8031C044() != 1 && tbl == lbl_803810C8) continue;
-        for (; (s = *tbl) != 0; tbl++) {
+        for (; (s = (const u8*)*tbl) != 0; tbl++) {
             while ((s8)*s != 0) {
                 if ((s8)*s == '\n') {
                     s++;
@@ -139,15 +177,15 @@ void fn_8008A868(void) {
         }
     }
     if (fn_8031C044() == 1) {
-        h1 = fn_80078D9C(-0x90EE4, "", 0);
-        h2 = fn_80078D9C(-0x4D000, "", 0);
+        h1 = fn_80078D9C(-0x90EE4, lbl_803630C4, 0);
+        h2 = fn_80078D9C(-0x4D000, lbl_803630C4, 0);
     } else {
-        h1 = fn_80078D9C(-0x10120, "", 0);
-        h2 = fn_80078D9C(-0x3000, "", 0);
+        h1 = fn_80078D9C(-0x10120, lbl_803630C4, 0);
+        h2 = fn_80078D9C(-0x3000, lbl_803630C4, 0);
     }
     fn_8031C418(h1, h2);
     GlyphCache* gc = &lbl_804CB5E8;
-    lbl_804CB5E8.buf = (Glyph*)fn_80078D28(0, tree.size * 0x140, "", 0);
+    lbl_804CB5E8.buf = (Glyph*)fn_80078D28(0, tree.size * 0x140, lbl_803630C4, 0);
     memset(lbl_804CB5E8.buf, 0, tree.size * 0x140);
     lbl_804CB5E8.count = tree.size;
     {

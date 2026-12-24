@@ -1,4 +1,7 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800BEEF4.h"
+
+// Weapon of a battle character: starts and ends its trail at the marks 0x50 and 0x51 of the character's motion.
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 struct Ef2 { u8 p[0x50]; u8 m50; u8 p51[5]; s16 m56; };
@@ -21,12 +24,11 @@ FE10_PROTO void fn_80177284(ptr32<const void>, Ef2*);
 void fn_80177284(void*, Ef2*);
 #endif
 void fn_800C0A88(void*);
-extern char lbl_80365B64[];
 static inline const char* Nm(Eg* e) {
     if (e->m34 == NULL) return NULL;
     switch (fn_800A6844(e->m38, -1)) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 10: case 11: case 14: case 15:
-        return lbl_80365B64 + 0xB7;
+        return "tr";
     case 0: case 9: case 12: case 13: return NULL;
     default: return NULL;
     }
@@ -41,7 +43,7 @@ void fn_800C0BD0(Eg* e, int a) {
             C4 c = {0x40, 0x40, 0x80, 0x80};
             fn_80177FCC(e->m40, &c);
             fn_80178048(e->m40, 1);
-            f32 t = fn_800A84A4(lbl_80365B64 + 0xBA);
+            f32 t = fn_800A84A4(STR_TRAIL_SPEED);
             q = e->m40;
             q->m56 = fn_8001E094(t);
             if (a != 0) {

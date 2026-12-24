@@ -1,10 +1,9 @@
-#include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/face.h"
 
-// Draws a textured quad at (x, y) with the size and colour mode set in the record.
+// Draws a picture of the ring lbl_803E5130: a textured quad at (x, y) with the size and the shade set in its record.
 extern "C" {
 typedef f32 Mt[3][4];
 struct Col { u8 r, g, b, a; };
-struct Quad { int x, y, w, h; u8 p10[4]; Mt m14; void* m44; int m48; int m4c; u8 m50; };
 void fn_80006A64(void*, void*, int);
 void fn_80022254(void*, int);
 void fn_80021784(int);
@@ -28,7 +27,7 @@ void fn_80304314(int, int, int);
 static inline void Cp(Col* d, Col s) { *d = s; }
 static const Col K1 = {0x55, 0x55, 0x55, 0xFF};
 static const Col K2 = {0x55, 0x4F, 0x35, 0xFF};
-void fn_800C43C4(Quad* q) {
+void fn_800C43C4(FaceQuad* q) {
     Mt m1, m0;
     u8 tex[0x20];
     Col c;
@@ -39,17 +38,17 @@ void fn_800C43C4(Quad* q) {
     y = q->y;
     w = q->w;
     h = q->h;
-    fn_80006A64(q->m44, tex, q->m48);
+    fn_80006A64(q->res, tex, q->idx);
     fn_80022254(tex, 0);
     fn_80021784(0);
     fn_803128AC(m0, x, y, 0.0f);
-    fn_80312378(q->m14, m0, m1);
+    fn_80312378(q->mtx, m0, m1);
     fn_80307E48(m1, 0);
     fn_80021C34(1);
     fn_80021F7C(0, 1, 4, 0x3C);
     fn_80021BF4(3);
-    if (q->m4c == 1) Cp(&c, K1);
-    else if (q->m4c == 2) Cp(&c, K2);
+    if (q->prio == 1) Cp(&c, K1);
+    else if (q->prio == 2) Cp(&c, K2);
     fn_80306DDC(1, c);
     fn_80306FD8(1, 0, 0, 0, 3);
     fn_80306FD8(2, 1, 1, 1, 3);
@@ -72,7 +71,7 @@ void fn_800C43C4(Quad* q) {
     fn_80021D9C(2, 0, 0, 0, 1, 0);
     fn_80021E20(2, 15, 2, 8, 0);
     fn_80021E8C(2, 7, 7, 7, 4);
-    if (q->m50 != 0) {
+    if (q->flip != 0) {
         u0 = 1.0f;
         u1 = 0.0f;
     } else {

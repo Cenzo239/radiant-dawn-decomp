@@ -1,4 +1,5 @@
 #include "game/rG_800A3D88/chr.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Battle character functions that inline the fn_800B5784 effect lookup.
 
@@ -115,8 +116,6 @@ static inline Eff* CurF(ChrE* c, int& a4, ChrE*& qa4, int& a3, ChrE*& qa3, int& 
 #define CURF(c) (x = CurF(c, a4, qa4, a3, qa3, a2, qa2, a1, qa1, a0, j3, q3, j2, q2, j1, q1, j0, x))
 
 #pragma use_lmw_stmw on
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_80291188(const char*, const char*);
 struct ChrX : ChrE {};
 #define LK(nm,k,x,j3,q3,j2,q2,j1,q1,j0) { k = fn_800A8208(nm); void* r; \
@@ -158,9 +157,9 @@ ChrE* q1c;
     if (c->m50 & 0x100000) return -1;
     if (c->m7c != NULL) {
     b = *(const char**)c->m7c;
-    if (fn_80291188(b, STR(0x211)) == 0) LK(STR(0x236),ka,xa,j3a,q3a,j2a,q2a,j1a,q1a,j0a)
-    if (fn_80291188(b, STR(0x22F)) == 0) LK(STR(0x23F),kb,xb,j3b,q3b,j2b,q2b,j1b,q1b,j0b)
-    if (fn_80291188(b, STR(0x221)) == 0) LK(STR(0x248),kc,xc,j3c,q3c,j2c,q2c,j1c,q1c,j0c)
+    if (fn_80291188(b, STR_ATTACK1) == 0) LK(STR_REPELLED1,ka,xa,j3a,q3a,j2a,q2a,j1a,q1a,j0a)
+    if (fn_80291188(b, STR_ATTACK2) == 0) LK(STR_REPELLED2,kb,xb,j3b,q3b,j2b,q2b,j1b,q1b,j0b)
+    if (fn_80291188(b, STR_ATTACK3) == 0) LK(STR_REPELLED3,kc,xc,j3c,q3c,j2c,q2c,j1c,q1c,j0c)
     }
     return -1;
 }

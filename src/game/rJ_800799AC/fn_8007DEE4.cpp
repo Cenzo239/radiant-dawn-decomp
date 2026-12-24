@@ -1,54 +1,15 @@
 /* Interrupt guard object and the graphics state block at lbl_804CB5C0. */
 #include "game/rJ_800799AC/proc.h"
+#include "game/rJ_800799AC/prim2d.h"
 
 struct IntGuard {
     void* vt;
     int level;
 };
 
-struct Mat8 {
-    u32 w[8];
-};
-
-struct Col3 {
-    u32 w[3];
-};
-
-struct GState {
-    GState* self;   /* 0x00 */
-    u32 size;       /* 0x04 */
-    u8 pad08[4];
-    u8* list;       /* 0x0C */
-    int v10;        /* 0x10 */
-    int v14;        /* 0x14 */
-    u32 v18;        /* 0x18 */
-    u8 pad1C[4];
-    u16 flags;      /* 0x20 */
-    u8 alpha;       /* 0x22 */
-    u8 v23;         /* 0x23 */
-    u8 v24;         /* 0x24 */
-    u8 pad25[3];
-    f32 time;       /* 0x28 */
-    int v2C;        /* 0x2C */
-    int v30;        /* 0x30 */
-    Mat8 mat;       /* 0x34 */
-    Col3 color;     /* 0x54 */
-    f32 m60[13];    /* 0x60 */
-    f32 v94;        /* 0x94 */
-    f32 v98;        /* 0x98 */
-    f32 v9C;        /* 0x9C */
-    f32 vA0;        /* 0xA0 */
-    u8 padA4[4];
-    u8 mode;        /* 0xA8 */
-    u8 vA9;         /* 0xA9 */
-};
-
 extern "C" {
 
 extern void* lbl_80380F00[];
-extern const char lbl_80362570[];
-extern GState* lbl_804CB5C0;
-extern void* (*lbl_804CA3C0)(u32);
 void fn_80079210(void* p);
 void* fn_80078CCC(int size, const char* name, int x);
 int fn_8017F418(const void* a, const void* b, int n);
@@ -77,8 +38,22 @@ IntGuard* fn_8007DEE4(IntGuard* g, int del) {
     return g;
 }
 
-void* fn_8007DF48(int size) {
-    return fn_80078CCC(size, lbl_80362570, 0);
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool is .rodata */
+
+void* fn_8007DF48(u32 size);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* (*lbl_804CA3C0)(u32);
+extern const char lbl_804CB5C4[4];
+#else
+/* The variables of Prim2D.c, in address order */
+void* (*lbl_804CA3C0)(u32) = fn_8007DF48; /* allocates the block of the 2D layer */
+GState* lbl_804CB5C0;                     /* the block, with the state at its start */
+char lbl_804CB5C4[4];                     /* "", the text that fn_80080C24 takes for a null pointer */
+#endif
+
+void* fn_8007DF48(u32 size) {
+    return fn_80078CCC(size, "", 0);
 }
 
 GState* fn_8007DF58(u32 size) {
@@ -744,8 +719,6 @@ u8** fn_8007FFDC(void) {
     return list;
 }
 
-extern const char lbl_804CB5C4[4];
-
 /* Attach a string to the current text command */
 void fn_80080C24(const char* s) {
     GState* g = lbl_804CB5C0;
@@ -930,7 +903,9 @@ void fn_800800D4(u32 type) {
         size = 0x18;
         break;
     default:
-        OSPanic(lbl_80362570 + 1, 0x5D2, lbl_80362570 + 10);
+        /* "undefined primitive" */
+        OSPanic("Prim2D.c", 0x5D2,
+                "\x96\xA2\x92\xE8\x8B\x60\x83\x76\x83\x8A\x83\x7E\x83\x65\x83\x42\x83\x75\x82\xC5\x82\xB7");
         break;
     }
     c = *(u8**)((u8*)lbl_804CB5C0 + 8);

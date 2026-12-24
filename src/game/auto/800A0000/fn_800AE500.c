@@ -2,7 +2,7 @@
 #if TARGET_PC
 FE10_PROTO int fn_800BD280(void *);
 #else
-s32 fn_800BD280();
+s32 fn_800BD280(s32);
 #endif
 
 s32 fn_800AE500(s8 *arg0) {

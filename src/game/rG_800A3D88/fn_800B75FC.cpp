@@ -1,11 +1,10 @@
 #include "game/rG_800A3D88/types.h"
+#include "game/rG_800A3D88/u_800AF120.h"
 
 // Picks the attack animation for a character from the scene state.
 extern "C" {
 struct Ch { u8 p[0x56]; s8 m56; u8 p57[0x78 - 0x57]; void* data; };
 struct Sc;
-extern char lbl_803657E8[];
-#define STR(n) (lbl_803657E8 + (n))
 int fn_800BEEC8(Sc*);
 int fn_800BEED0(Sc*);
 #if TARGET_PC
@@ -47,38 +46,38 @@ int fn_800B75FC(Ch* c, Sc* s) {
     if (c->data == NULL) return -1;
     r = -1;
     if (fn_800BEEC8(s) == 0x6F) {
-        if (fn_800A7460(c->data, STR(0x1ED)) && fn_800BEEB0(c, 0x10000)) {
-            if (fn_800BEED0(s)) r = fn_800B727C(c, STR(0x1F2));
-            if (r < 0) r = fn_800B727C(c, STR(0x1FF));
+        if (fn_800A7460(c->data, STR_BEAST) && fn_800BEEB0(c, 0x10000)) {
+            if (fn_800BEED0(s)) r = fn_800B727C(c, STR_CRITICAL_KILL_UPPER);
+            if (r < 0) r = fn_800B727C(c, STR_CRITICAL_UPPER);
         }
         if (r < 0) {
-            if (fn_800BEED0(s)) r = fn_800B727C(c, STR(0x208));
-            if (r < 0) r = fn_800B727C(c, STR(0xEE));
+            if (fn_800BEED0(s)) r = fn_800B727C(c, STR_CRITICAL_KILL);
+            if (r < 0) r = fn_800B727C(c, STR_CRITICAL);
         }
     }
-    if (fn_800BEEC8(s) == 0x70 && fn_800A7460(c->data, STR(0x218))) {
-        r = fn_800B727C(c, STR(0x211));
+    if (fn_800BEEC8(s) == 0x70 && fn_800A7460(c->data, STR_DODGE_ATTACK)) {
+        r = fn_800B727C(c, STR_ATTACK1);
     }
     if (r < 0) {
         n = 0;
-        if (fn_800A7460(c->data, STR(0x1ED))) {
+        if (fn_800A7460(c->data, STR_BEAST)) {
             if (fn_800BEEB0(c, 0x10000)) {
-                k = fn_800B727C(c, STR(0x221));
+                k = fn_800B727C(c, STR_ATTACK3);
                 if (k >= 0) { t[0] = k; n = 1; }
-                k = fn_800B727C(c, STR(0x228));
+                k = fn_800B727C(c, STR_ATTACK4);
                 if (k >= 0) { t[n] = k; n++; }
             } else {
-                k = fn_800B727C(c, STR(0x211));
+                k = fn_800B727C(c, STR_ATTACK1);
                 if (k >= 0) { t[0] = k; n = 1; }
-                k = fn_800B727C(c, STR(0x22F));
+                k = fn_800B727C(c, STR_ATTACK2);
                 if (k >= 0) { t[n] = k; n++; }
             }
         } else {
-            k = fn_800B727C(c, STR(0x211));
+            k = fn_800B727C(c, STR_ATTACK1);
             if (k >= 0) { t[0] = k; n = 1; }
-            k = fn_800B727C(c, STR(0x22F));
+            k = fn_800B727C(c, STR_ATTACK2);
             if (k >= 0) { t[n] = k; n++; }
-            k = fn_800B727C(c, STR(0x221));
+            k = fn_800B727C(c, STR_ATTACK3);
             if (k >= 0) { t[n] = k; n++; }
         }
         if (n == 0) return -1;

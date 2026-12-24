@@ -1,56 +1,64 @@
-#include "game/rG_800A3D88/types.h"
+/* Texts: the length of an escape sequence, the size of a character in a font, and the printf functions for debug and
+ * simple texts. */
+#include "game/rG_800A3D88/textfont.h"
+
 extern "C" {
-extern void* lbl_803E7260[6];
-void* fn_80077DB0(void*);
+
 int fn_80077A58(void*);
 int fn_80077BF0();
-f64 fn_80295AA4(f64, f64);
-static inline int SwapMode(int idx) {
-    void* old = fn_80077DB0(lbl_803E7260[idx]);
-    int i;
-    for (i = 0; i < 6; i++) {
-        if (lbl_803E7260[i] == old) return i;
+f64 fn_80295AA4(f64, f64); /* pow */
+
+/* Length of the escape sequence at s: 0 if there is none, -1 if it is unknown */
+int fn_800CAB40(char* s) {
+    if (s[0] != '#') return 0;
+    switch (s[1]) {
+    case 'A': case 'B': case 'C': case 'F': case 'G': case 'I': case 'R': case 'S': case 'X': case 'Y':
+        return 4;
+    case 'P':
+        return 5;
+    case '#': case 'D': case 'E': case 'K': case 'O': case 'c': case 'e': case 'i': case 'k': case 'o': case 's': case 'x': case 'y':
+        return 2;
+    default: return -1;
     }
-    return -1;
 }
 int fn_800CABA0(f32 f, void* p, int idx) {
     if (idx == -1) idx = 0;
-    int prev = SwapMode(idx);
+    int prev = UseFont(idx);
     f32 v = f * (f32)fn_80077A58(p);
     f32 d = fn_80295AA4(10.0, 0.0);
     int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
-    SwapMode(prev);
+    UseFont(prev);
     return r;
 }
 int fn_800CB0FC(f32 f, int idx) {
     if (idx == -1) idx = 0;
-    int prev = SwapMode(idx);
+    int prev = UseFont(idx);
     int r = f * (f32)fn_80077BF0();
     if (prev == -1) prev = 0;
-    SwapMode(prev);
+    UseFont(prev);
     return r;
 }
 int fn_800778A8(void*);
 int fn_80077BE0();
 int fn_800CAD6C(f32 f, void* p, int idx) {
     if (idx == -1) idx = 0;
-    int prev = SwapMode(idx);
+    int prev = UseFont(idx);
     f32 v = f * (f32)fn_800778A8(p);
     f32 d = fn_80295AA4(10.0, 0.0);
     int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
-    SwapMode(prev);
+    UseFont(prev);
     return r;
 }
 int fn_800CAF38(f32 f, int idx) {
     if (idx == -1) idx = 0;
-    int prev = SwapMode(idx);
+    int prev = UseFont(idx);
     f32 v = f * (f32)fn_80077BE0();
     f32 d = fn_80295AA4(10.0, 0.0);
     int r = (int)((f32)(int)(d * (v + 0.5f / d)) / d);
     if (prev == -1) prev = 0;
-    SwapMode(prev);
+    UseFont(prev);
     return r;
 }
 typedef struct va_list_ { char gpr; char fpr; char reserved[2]; char* input; char* reg; } va_list_;
