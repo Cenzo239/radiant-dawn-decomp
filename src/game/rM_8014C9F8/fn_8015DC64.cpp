@@ -4,20 +4,8 @@
  * What made it exact: every global read through its own typed member (no AiAct pointer local and no
  * address cast for the target), which puts the action's address last in the saved registers, and s8
  * coordinates in the prototype of fn_80160508, which order the extsb of the call's arguments. */
-#include "game/rM_8014C9F8/types.h"
+#include "game/rM_8014C9F8/u_80158C8C.h"
 #pragma auto_inline off
-
-struct Unit;
-
-/* The current script command, lbl_804CB8B8. */
-struct AiCmd {
-    int op;      /* 0x00 */
-    int a;       /* 0x04 */
-    int b;       /* 0x08 */
-    int c;       /* 0x0C */
-    int d;       /* 0x10 */
-    u32 fl;      /* 0x14 */
-};
 
 /* lbl_803CA870: the action the AI will take. */
 struct AiAct {
@@ -58,7 +46,6 @@ struct TileList {
 };
 
 extern "C" {
-extern AiCmd* lbl_804CB8B8;
 extern int lbl_804CB8B4;
 extern AiAct lbl_803CA870;
 extern AiCfg lbl_804183F0;

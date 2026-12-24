@@ -1,5 +1,5 @@
 /* Talk: open a text box slot, measuring the widest line of the script for the portrait's window. */
-#include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma use_lmw_stmw off
 
 struct R9 { s16 a, b, c, d, e, f, g, h, i; };
@@ -44,10 +44,7 @@ struct TalkA {
 };
 
 extern "C" {
-extern u32 lbl_804CB700;
-extern u32 lbl_804CB878;
 extern Pos lbl_803E50F0[];
-extern char* fn_80148728(u8**);
 extern u8* fn_80077D44(u8*);
 extern int fn_800CAD6C(u8**, int, f32);
 extern int fn_801D09F0(void);
@@ -62,8 +59,6 @@ extern void fn_80151CC4(Portrait*, int);
 extern int fn_800C4020(Slot*);
 extern Actor* fn_800C6118(Slot*, int, int, u32, int);
 extern void fn_800C4104(Actor*, int, int, int);
-extern u8 fn_800D3CF4(void*);
-extern u32 fn_800C7FE8(void);
 #if TARGET_PC
 extern FE10_PROTO void fn_800C70BC(Actor*, p32arg);
 #else
@@ -239,9 +234,9 @@ void fn_8014A6CC(TalkA* t, u8** cur) {
         }
         if (lbl_804CB700 & 3) t->x1f8 = 0x300;
         if (fn_800C4020(&t->slots[t->x200]) == 0) t->x1f8 |= 0x8000;
-        fn_800C4104(t->actor[i] = fn_800C6118(&t->slots[t->x200], 0, 0, t->x1f8, t->x0), (s8)k, dir, (lbl_804CB878 >> 21) & 1);
+        fn_800C4104(t->actor[i] = fn_800C6118(&t->slots[t->x200], 0, 0, t->x1f8, t->x0), (s8)k, dir, (lbl_804CB878.f >> 21) & 1);
         u8 a;
-        if (lbl_804CB878 & 1) {
+        if (lbl_804CB878.f & 1) {
             a = Alpha(t);
         } else {
             a = Alpha(t) - 0x4D;

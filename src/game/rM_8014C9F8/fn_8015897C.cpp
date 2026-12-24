@@ -2,7 +2,7 @@
  * the attacker's position that hold a unit not hostile to it, scaled by byte 7 of the AI profile.
  * What makes it match: the map is read directly instead of through a local pointer (order of the two addi in the
  * prologue), and the out-of-map test is the value of the || expression, not a variable set to 0 and then to 1. */
-#include "game/rM_8014C9F8/ai.h"
+#include "game/rM_8014C9F8/u_80152274.h"
 
 /* Working copy of a unit for the battle forecast. */
 struct BattleUnit {
@@ -10,16 +10,12 @@ struct BattleUnit {
     Unit* orig;  /* 0x3F0, the unit on the map */
 };
 
-/* Tile offset and its weight; a table ends with dx == 0x7F. */
-struct NearTile {
-    s8 dx;
-    s8 dy;
-    s8 weight;
-};
-
 extern "C" {
 extern BattleUnit lbl_803C8E80; /* the attacker */
-extern NearTile lbl_8036A0DC[];
+extern const NearTile lbl_8036A0DC[25];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern const NearTile lbl_8036A0DC[25] = NEAR_TILES;
+#endif
 extern int fn_8010E398(void*, void*); /* 0 same team, 1 hostile, 2 neutral */
 
 static inline BOOL Hostile(Unit* a, Unit* b) {
@@ -33,7 +29,7 @@ static inline BOOL OutOfMap(s16 x, s16 y) {
 int fn_8015897C(s8* w, AiBest* c) {
     BattleUnit* a = &lbl_803C8E80;
     int r = 0;
-    NearTile* p;
+    const NearTile* p;
     for (p = lbl_8036A0DC; p->dx != 0x7F; p++) {
         s16 x = p->dx + a->unit.x;
         s16 y = p->dy + a->unit.y;

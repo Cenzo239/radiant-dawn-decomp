@@ -6,25 +6,14 @@
  * w = m->w; s = tw / w;`) for the f6/f7 colours. Named fn_801386AC_m21.cpp because fn_801386AC.cpp is taken. */
 /* Map model: minimap render target, global object, sound and misc. queries. */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 
 extern "C" {
 
-struct MiniMap {
-    f32 x, y, w, h;  /* 0x00 */
-    f32 tw, th;      /* 0x10 */
-    u8 pad18[4];
-    void* tex;       /* 0x1C */
-};
-
-extern MiniMap* lbl_804CB85C;
-extern MapModel* lbl_804CB860;
 extern volatile u32 lbl_804CB5F4;
-extern u8 lbl_804CB830;
-extern char lbl_803694D4[];
 extern u8 lbl_803EC898[];
-extern u8 lbl_80386090[];
 
 extern void fn_8001F4D8(int, int, int, int, int, int, void*, int, int);
 extern void fn_800104DC(int);
@@ -117,7 +106,7 @@ BOOL fn_801386AC(void* a, int x, int y, Vec* out) {
     MiniMap* m = lbl_804CB85C;
     f32 s;
     f32 w;
-    f32 tw = m->tw;
+    f32 tw = m->texW;
     w = m->w;
     s = tw / w;
     f32 ox = m->x - w / 2.0f;

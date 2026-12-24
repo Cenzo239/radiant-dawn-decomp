@@ -10,7 +10,6 @@ struct Vis { void* vt; void* arg; };
 extern "C" {
 extern u8 lbl_803CB770[];
 extern u8 lbl_803E7320[];
-extern u8 lbl_80386ED0[];
 extern void* lbl_804CA510;
 extern int fn_8011B77C(void*, void*);
 extern int fn_801658E4(Unit*, int, int);
@@ -23,7 +22,6 @@ extern void fn_800CFB34(void*);
 extern u8* fn_8010B204(int);
 extern void fn_80117E30(Map*, int, int, int);
 
-extern u8 lbl_80386EA0[];
 extern int fn_8011EF78(Unit*);
 extern void* fn_80065E10(void*);
 extern void fn_801662AC(int, int, void*, int, int);

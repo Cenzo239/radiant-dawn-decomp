@@ -1,6 +1,5 @@
 /* AI: best tile for an attack, scored with the battle preview; fn_80155D2C, fn_8015639C, fn_80156A18. */
-#include "game/rM_8014C9F8/ai.h"
-struct BA { Unit* u; s8 x; s8 y; u8 p; u8 e; int a; int b; };
+#include "game/rM_8014C9F8/u_80152274.h"
 struct Cf { u8 pad[0x14]; u8 a[1]; };
 class TF {
 public:
@@ -9,17 +8,13 @@ public:
 };
 extern "C" {
 extern u8 lbl_803C8E80[];
-extern BA lbl_80386F40, lbl_80386F50;
 extern void fn_80111B34(void*);
 extern void fn_80111C24(void*, int);
 extern void fn_80110BB4(void*, void*);
 extern void* fn_8010B204(int);
-extern BA lbl_80386EE0, lbl_80386EF0, lbl_80386F00, lbl_80386F10;
 extern u8 lbl_803CAB38[];
 extern void* lbl_804CA66C;
-extern void fn_800269E4(u8*, const BA&, const BA&);
 extern void fn_8002742C(u8*, int);
-extern u8 fn_80127520(Unit*);
 extern int fn_801658E4(Unit*, int, int);
 extern u16 fn_801676D8(int, int);
 extern int fn_8016D11C(Unit*);
@@ -137,18 +132,18 @@ int fn_80155D2C(Unit* u, AiBest* c, TF* f) {
             if (fn_8016D11C(u) < cost) continue;
             if (f->at(c->t, x, y) == 0) continue;
             {
-                BA b2 = lbl_80386EF0;
-                b2.u = c->t;
-                b2.x = c->t->x;
-                b2.y = c->t->y;
-                b2.p = fn_80127520(c->t);
+                Spec target = lbl_80386EF0;
+                target.u = c->t;
+                target.x = c->t->x;
+                target.y = c->t->y;
+                target.idx = fn_80127520(c->t);
                 {
-                    BA b1 = lbl_80386EE0;
-                    b1.u = u;
-                    b1.x = x;
-                    b1.y = y;
-                    b1.p = c->item;
-                    fn_800269E4(lbl_803C8E80, b1, b2);
+                    Spec attacker = lbl_80386EE0;
+                    attacker.u = u;
+                    attacker.x = x;
+                    attacker.y = y;
+                    attacker.idx = c->item;
+                    fn_800269E4(lbl_803C8E80, attacker, target);
                 }
             }
             fn_8002742C(lbl_803C8E80, lbl_803CA870.action);
@@ -169,18 +164,18 @@ int fn_80155D2C(Unit* u, AiBest* c, TF* f) {
     r = 0;
     if (best != 0x80000000) {
         {
-            BA b2 = lbl_80386F10;
-            b2.u = c->t;
-            b2.x = c->t->x;
-            b2.y = c->t->y;
-            b2.p = fn_80127520(c->t);
+            Spec target = lbl_80386F10;
+            target.u = c->t;
+            target.x = c->t->x;
+            target.y = c->t->y;
+            target.idx = fn_80127520(c->t);
             {
-                BA b1 = lbl_80386F00;
-                b1.u = u;
-                b1.x = c->x;
-                b1.y = c->y;
-                b1.p = c->item;
-                fn_800269E4(lbl_803C8E80, b1, b2);
+                Spec attacker = lbl_80386F00;
+                attacker.u = u;
+                attacker.x = c->x;
+                attacker.y = c->y;
+                attacker.idx = c->item;
+                fn_800269E4(lbl_803C8E80, attacker, target);
             }
         }
         fn_8002742C(lbl_803C8E80, lbl_803CA870.action);
@@ -219,18 +214,18 @@ int fn_8015639C(Unit* u, AiBest* c, TF* f) {
             if (fn_8016D11C(u) < cost) continue;
             if (f->at(c->t, x, y) == 0) continue;
             {
-                BA b2 = lbl_80386EF0;
-                b2.u = c->t;
-                b2.x = c->t->x;
-                b2.y = c->t->y;
-                b2.p = fn_80127520(c->t);
+                Spec target = lbl_80386EF0;
+                target.u = c->t;
+                target.x = c->t->x;
+                target.y = c->t->y;
+                target.idx = fn_80127520(c->t);
                 {
-                    BA b1 = lbl_80386EE0;
-                    b1.u = u;
-                    b1.x = x;
-                    b1.y = y;
-                    b1.p = c->item;
-                    fn_800269E4(lbl_803C8E80, b1, b2);
+                    Spec attacker = lbl_80386EE0;
+                    attacker.u = u;
+                    attacker.x = x;
+                    attacker.y = y;
+                    attacker.idx = c->item;
+                    fn_800269E4(lbl_803C8E80, attacker, target);
                 }
             }
             fn_8002742C(lbl_803C8E80, lbl_803CA870.action);
@@ -251,18 +246,18 @@ int fn_8015639C(Unit* u, AiBest* c, TF* f) {
     r = 0;
     if (best != 0x80000000) {
         {
-            BA b2 = lbl_80386F10;
-            b2.u = c->t;
-            b2.x = c->t->x;
-            b2.y = c->t->y;
-            b2.p = fn_80127520(c->t);
+            Spec target = lbl_80386F10;
+            target.u = c->t;
+            target.x = c->t->x;
+            target.y = c->t->y;
+            target.idx = fn_80127520(c->t);
             {
-                BA b1 = lbl_80386F00;
-                b1.u = u;
-                b1.x = c->x;
-                b1.y = c->y;
-                b1.p = c->item;
-                fn_800269E4(lbl_803C8E80, b1, b2);
+                Spec attacker = lbl_80386F00;
+                attacker.u = u;
+                attacker.x = c->x;
+                attacker.y = c->y;
+                attacker.idx = c->item;
+                fn_800269E4(lbl_803C8E80, attacker, target);
             }
         }
         fn_8002742C(lbl_803C8E80, lbl_803CA870.action);
@@ -301,18 +296,18 @@ int fn_80156A18(Unit* u, AiBest* c, TF* f) {
             if (fn_8016D11C(u) < cost) continue;
             if (f->at(c->t, x, y) == 0) continue;
             {
-                BA b2 = lbl_80386EF0;
-                b2.u = c->t;
-                b2.x = c->t->x;
-                b2.y = c->t->y;
-                b2.p = fn_80127520(c->t);
+                Spec target = lbl_80386EF0;
+                target.u = c->t;
+                target.x = c->t->x;
+                target.y = c->t->y;
+                target.idx = fn_80127520(c->t);
                 {
-                    BA b1 = lbl_80386EE0;
-                    b1.u = u;
-                    b1.x = x;
-                    b1.y = y;
-                    b1.p = c->item;
-                    fn_800269E4(lbl_803C8E80, b1, b2);
+                    Spec attacker = lbl_80386EE0;
+                    attacker.u = u;
+                    attacker.x = x;
+                    attacker.y = y;
+                    attacker.idx = c->item;
+                    fn_800269E4(lbl_803C8E80, attacker, target);
                 }
             }
             fn_8002742C(lbl_803C8E80, lbl_803CA870.action);
@@ -333,18 +328,18 @@ int fn_80156A18(Unit* u, AiBest* c, TF* f) {
     r = 0;
     if (best != 0x80000000) {
         {
-            BA b2 = lbl_80386F10;
-            b2.u = c->t;
-            b2.x = c->t->x;
-            b2.y = c->t->y;
-            b2.p = fn_80127520(c->t);
+            Spec target = lbl_80386F10;
+            target.u = c->t;
+            target.x = c->t->x;
+            target.y = c->t->y;
+            target.idx = fn_80127520(c->t);
             {
-                BA b1 = lbl_80386F00;
-                b1.u = u;
-                b1.x = c->x;
-                b1.y = c->y;
-                b1.p = c->item;
-                fn_800269E4(lbl_803C8E80, b1, b2);
+                Spec attacker = lbl_80386F00;
+                attacker.u = u;
+                attacker.x = c->x;
+                attacker.y = c->y;
+                attacker.idx = c->item;
+                fn_800269E4(lbl_803C8E80, attacker, target);
             }
         }
         fn_8002742C(lbl_803C8E80, lbl_803CA870.action);

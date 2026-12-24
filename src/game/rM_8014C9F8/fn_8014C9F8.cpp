@@ -1,46 +1,11 @@
-/* Title-card banner process, event message display flags, 8014CAEC..8014D370. */
-#include "game/rM_8014C9F8/types.h"
+/* Name plate of the speaking face, brightness fades of the faces, event message display flags, 8014CAEC..8014D370
+ * (the functions before 8014CAEC belong to the talk window: rL_80133EB4/fn_8014C9C8.cpp). */
+#include "game/rM_8014C9F8/u_8014CAEC.h"
 #pragma auto_inline off
-
-struct Banner : Proc {
-    char str[0x20];  /* 0x30 */
-    u32 id;          /* 0x50 */
-    s16 x;           /* 0x54 */
-    s16 y;           /* 0x56 */
-    u8 fadeFrom;     /* 0x58 */
-    u8 fadeTo;       /* 0x59 */
-    u8 fadeCur;      /* 0x5A */
-    u8 fadeLen;      /* 0x5B */
-    u8 alpha;        /* 0x5C */
-    u8 width;        /* 0x5D */
-};
-
-struct Fade : Proc {
-    u8* target;      /* 0x30 */
-    u8 from;         /* 0x34 */
-    u8 to;           /* 0x35 */
-    u8 cur;          /* 0x36 */
-    u8 len;          /* 0x37 */
-};
-
-struct Saved {
-    u32 w;
-    u16 h;
-};
+#pragma readonly_strings on
 
 extern "C" {
 
-extern u32 lbl_804CB700;
-extern Saved lbl_804CB878;
-extern u8 lbl_80386C80[];
-extern u8 lbl_80386CBC[];
-extern char lbl_80369C20[];
-#if TARGET_PC
-FE10_PROTO extern void *lbl_804CB888;
-#else
-extern u8 lbl_804CB888[];
-#endif
-extern char lbl_80369C30[];
 class Pad5B8 {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -51,10 +16,6 @@ public:
 };
 extern Pad5B8* lbl_804CB5B8;
 
-extern void fn_80079210(void*);
-extern void fn_80079474(void*);
-extern void fn_800068A0(void*, char*);
-extern void fn_80006A2C(void*);
 extern f32 fn_8017F68C(int, f32, f32, f32, f32);
 #if TARGET_PC
 extern FE10_PROTO char* fn_800C4058(p32arg);
@@ -86,6 +47,22 @@ void fn_8014CB10(Banner* b) {
 }
 
 void fn_8014CBB8(Banner* b) { b->fadeCur++; }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8014CBC8(Banner* b);
+/* the name plate: one per script; fades in and stays, fades out when fn_80083B78 stops the wait */
+void* lbl_80386C80[15] = {
+    (void*)0x1007,                     /* end if there is one already */
+    (void*)0x2003, (void*)"E_FaceName",
+    (void*)0x2005, (void*)fn_8014CBC8, /* every frame: draw */
+    (void*)0x200F, (void*)fn_8014CAEC, /* from 0 to 0xFF in 8 frames */
+    (void*)0x201A, (void*)fn_8014CBB8,
+    (void*)0x100B,                     /* stay */
+    (void*)0x200F, (void*)fn_8014CB10, /* back to 0 */
+    (void*)0x201A, (void*)fn_8014CBB8,
+    0,
+};
+#endif
 
 void fn_8014CEBC(u32 id, int x, int y, void* parent) {
     Banner* b = (Banner*)fn_80083B84(lbl_80386C80);
@@ -160,6 +137,11 @@ void fn_8014D0DC(Fade* f) {
     }
 }
 
+#if !TARGET_PC
+/* a brightness fade: the step every frame until it stops itself */
+void* lbl_80386CBC[5] = {(void*)0x2003, (void*)"E_BriFader", (void*)0x201A, (void*)fn_8014D0DC, 0};
+#endif
+
 void fn_8014D1AC(u8* target, u32 to) {
     u8 from = target[0x41];
     if (from != to) {
@@ -192,7 +174,7 @@ void fn_8014D220(u32* p) {
     if (!(lbl_804CB5B8->v48() & 0x800)) {
         return;
     }
-    if (fn_80085708(lbl_80369C20) != NULL) {
+    if (fn_80085708("E_FaceFader") != NULL) {
         return;
     }
     if (lbl_804CB700 & 3) {

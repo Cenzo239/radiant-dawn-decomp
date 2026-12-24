@@ -15,8 +15,6 @@
 struct WVec { f32 x, y, z; };
 
 extern "C" {
-extern s8 lbl_804CB8CA;
-extern u8* lbl_804CB8CC;
 extern s16 lbl_803B7878[0x4000];    /* sine, 0x4000 steps per turn */
 int fn_80007630(void*, const char*);
 void* fn_800078E4(void*, int);

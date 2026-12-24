@@ -1,6 +1,5 @@
 /* AI: score of attacking from a trap tile, fn_80157548. */
-#include "game/rM_8014C9F8/ai.h"
-struct BA { Unit* u; s8 x; s8 y; u8 p; u8 e; int a; int b; };
+#include "game/rM_8014C9F8/u_80152274.h"
 struct Cf { u8 pad[0x14]; u8 a[1]; };
 class TF {
 public:
@@ -9,21 +8,15 @@ public:
 };
 extern "C" {
 extern u8 lbl_803C8E80[];
-extern BA lbl_80386F20;
-extern BA lbl_80386F30;
 extern u8 lbl_803CB770[];
 extern u8* fn_80066130(void*, int, int, int);
-extern void* fn_80066D18(u8*);
 extern void fn_80111B34(void*);
 extern void fn_80111C24(void*, int);
 extern void fn_80110BB4(void*, void*);
 extern void* fn_8010B204(int);
-extern BA lbl_80386EE0, lbl_80386EF0, lbl_80386F00, lbl_80386F10;
 extern u8 lbl_803CAB38[];
 extern void* lbl_804CA66C;
-extern void fn_800269E4(u8*, const BA&, const BA&);
 extern void fn_8002742C(u8*, int);
-extern u8 fn_80127520(Unit*);
 extern int fn_801658E4(Unit*, int, int);
 extern u16 fn_801676D8(int, int);
 extern int fn_8016D11C(Unit*);
@@ -118,16 +111,16 @@ static inline int Score(Unit* u, AiBest* c) {
 int fn_80157548(Unit* u, AiBest* c) {
     u8* t = fn_80066130(lbl_803CB770, (s8)c->x, (s8)c->y, 7);
     {
-        BA b2 = lbl_80386F30;
-        b2.u = c->t;
-        b2.x = c->t->x;
-        b2.y = c->t->y;
-        BA b1 = lbl_80386F20;
-        b1.u = u;
-        b1.x = c->x;
-        b1.y = c->y;
-        b1.a = (int)fn_80066D18(t);
-        fn_800269E4(lbl_803C8E80, b1, b2);
+        Spec target = lbl_80386F30;
+        target.u = c->t;
+        target.x = c->t->x;
+        target.y = c->t->y;
+        Spec attacker = lbl_80386F20;
+        attacker.u = u;
+        attacker.x = c->x;
+        attacker.y = c->y;
+        attacker.item = fn_80066D18(t);
+        fn_800269E4(lbl_803C8E80, attacker, target);
     }
     fn_8002742C(lbl_803C8E80, lbl_803CA870.action == 0x15 ? 0x15 : 0xF);
     c->score = Score(u, c);

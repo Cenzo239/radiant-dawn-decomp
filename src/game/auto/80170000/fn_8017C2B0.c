@@ -1,11 +1,11 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #if TARGET_PC
 FE10_PROTO void * fn_800893E4(void *, void *(*)(void *, void *), void *);
 #else
 M2C_UNK fn_800893E4();
 #endif
 extern u8 fn_8017C298[0x18];
-extern u8 lbl_80387B68[0x20];
 
 void
 #if TARGET_PC

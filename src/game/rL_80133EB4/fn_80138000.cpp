@@ -1,14 +1,12 @@
 /* Map model: tile data from roof panels, setup, teardown and per-frame environment. */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 
 extern "C" {
 
-extern u8 lbl_804CB830;
-extern u8 lbl_804CB834;
 extern u8 lbl_803CB770[];
-extern char lbl_803694D4[];
 
 extern int fn_801CA1E8(Mesh*);
 extern int fn_801CA228(Mesh*);
@@ -92,29 +90,29 @@ void fn_8013A35C(MapModel* mm) {
         break;
     }
     switch (mm->flags & 0x1F00000) {
-    case 0x000000: lbl_804CB834 = 0; break;
-    case 0x100000: lbl_804CB834 = 1; break;
-    case 0x1100000: lbl_804CB834 = 2; break;
-    case 0x1500000: lbl_804CB834 = 3; break;
-    case 0x200000: lbl_804CB834 = 4; break;
-    case 0x300000: lbl_804CB834 = 5; break;
-    case 0x400000: lbl_804CB834 = 6; break;
-    case 0x500000: lbl_804CB834 = 7; break;
-    case 0x600000: lbl_804CB834 = 8; break;
-    case 0x700000: lbl_804CB834 = 9; break;
-    case 0x1200000: lbl_804CB834 = 10; break;
-    case 0x800000: lbl_804CB834 = 11; break;
-    case 0x1300000: lbl_804CB834 = 12; break;
-    case 0x900000: lbl_804CB834 = 13; break;
-    case 0xA00000: lbl_804CB834 = 14; break;
-    case 0xB00000: lbl_804CB834 = 15; break;
-    case 0xC00000: lbl_804CB834 = 16; break;
-    case 0xD00000: lbl_804CB834 = 17; break;
-    case 0x1000000: lbl_804CB834 = 18; break;
-    case 0xF00000: lbl_804CB834 = 19; break;
-    case 0x1400000: lbl_804CB834 = 20; break;
-    case 0xE00000: lbl_804CB834 = 21; break;
-    default: lbl_804CB834 = 0; break;
+    case 0x000000: lbl_804CB834[0] = 0; break;
+    case 0x100000: lbl_804CB834[0] = 1; break;
+    case 0x1100000: lbl_804CB834[0] = 2; break;
+    case 0x1500000: lbl_804CB834[0] = 3; break;
+    case 0x200000: lbl_804CB834[0] = 4; break;
+    case 0x300000: lbl_804CB834[0] = 5; break;
+    case 0x400000: lbl_804CB834[0] = 6; break;
+    case 0x500000: lbl_804CB834[0] = 7; break;
+    case 0x600000: lbl_804CB834[0] = 8; break;
+    case 0x700000: lbl_804CB834[0] = 9; break;
+    case 0x1200000: lbl_804CB834[0] = 10; break;
+    case 0x800000: lbl_804CB834[0] = 11; break;
+    case 0x1300000: lbl_804CB834[0] = 12; break;
+    case 0x900000: lbl_804CB834[0] = 13; break;
+    case 0xA00000: lbl_804CB834[0] = 14; break;
+    case 0xB00000: lbl_804CB834[0] = 15; break;
+    case 0xC00000: lbl_804CB834[0] = 16; break;
+    case 0xD00000: lbl_804CB834[0] = 17; break;
+    case 0x1000000: lbl_804CB834[0] = 18; break;
+    case 0xF00000: lbl_804CB834[0] = 19; break;
+    case 0x1400000: lbl_804CB834[0] = 20; break;
+    case 0xE00000: lbl_804CB834[0] = 21; break;
+    default: lbl_804CB834[0] = 0; break;
     }
 }
 
@@ -150,7 +148,7 @@ void fn_8013A054(MapModel* mm) {
         p[6] = 0;
         fn_801CBA0C();
         fn_8001D424((void*)p[0x1F]);
-        fn_8023F4EC(lbl_803694D4 + 0x17F);
+        fn_8023F4EC(STR_COMMON_CMP);
         Reset16(mm);
         switch (mm->xb1) {
         case 0:

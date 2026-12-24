@@ -1,32 +1,20 @@
 /* Message log: load a script into the text ring, fn_8014F288. */
-#include "game/rM_8014C9F8/types.h"
-struct Msg {
-    char names[0x10][0x20]; /* 0x0000 */
-    char lines[0x100][0x40]; /* 0x0200 */
-    int who;        /* 0x4200 */
-    int last;       /* 0x4204 */
-    char cur[0x18]; /* 0x4208 */
-    u8 pad4220[0xC];
-    int cnt;        /* 0x422C */
-    int line;       /* 0x4230 */
-    int col;        /* 0x4234 */
-    u8 fresh;       /* 0x4238 */
-    u8 pad4239;
-    s16 h423A;      /* 0x423A */
-    s16 scroll;     /* 0x423C */
-    s8 dir;         /* 0x423E */
-    s8 speed;       /* 0x423F */
-    s16 alpha;      /* 0x4240 */
-    s16 dalpha;     /* 0x4242 */
-    void* obj;      /* 0x4244 */
-    u8 b4248;       /* 0x4248 */
-};
-struct CE { const char* key; int col; };
-struct CT { CE e[0x2F]; };
+#include "game/rM_8014C9F8/u_8014EE28.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369FE8) */
+
+/* Scaffolding, not game code: the strings that fn_8014EFBC (fn_8014EABC.cpp) puts in the pool before " ". */
+#pragma push
+#pragma force_active off
+void StringPool_8014EFBC(const char** p) {
+    p[0] = "-F*\x81\x40";
+    p[1] = "-F*";
+}
+#pragma pop
+
 extern "C" {
 extern u32 lbl_804CB700;
-extern char lbl_80369FE8[];
-extern CT lbl_80369E70;
+extern YellFaces lbl_80369E70; /* .rodata; not declared const, see u_8014EE28.h */
 #if TARGET_PC
 FE10_PROTO u8* fn_800D0864(p32arg);
 #else
@@ -92,7 +80,7 @@ static inline BOOL IsSjis(u8* s) {
 static inline void Pad(Msg* m) {
     int i;
     for (i = 0; i < 3 - m->cnt; i++) {
-        MsgPuts(m, lbl_80369FE8 + 0xA);
+        MsgPuts(m, " ");
         MsgEol(m);
         m->cnt--;
     }
@@ -132,14 +120,14 @@ Msg* m, int key
         }
         if (m->who != m->last) {
             Pad(m);
-            MsgPuts(m, lbl_80369FE8 + 6);
+            MsgPuts(m, "-F*");
             MsgPuts(m, m->names[m->who]);
             {
                 char* name = m->names[m->who];
-                CT t = lbl_80369E70;
+                YellFaces t = lbl_80369E70;
                 col = 7;
                 if (name) {
-                    CE* e;
+                    YellFace* e;
                     for (e = t.e; e->key; e++) {
                         if (fn_80291188(name, e->key) == 0) {
                             col = e->col;
@@ -163,6 +151,6 @@ Msg* m, int key
         }
     }
 end:
-    { const char* s; int c; for (i = 0; i < 3 - m->cnt; i++) { s = (char*)(lbl_80369FE8 + 0xA); if (!(lbl_804CB700 & 0x800)) { while (*s != 0) { c = *(u8*)s; s++; MsgPutc(m, c); } } MsgEol(m); m->cnt--; } }
+    { const char* s; int c; for (i = 0; i < 3 - m->cnt; i++) { s = " "; if (!(lbl_804CB700 & 0x800)) { while (*s != 0) { c = *(u8*)s; s++; MsgPutc(m, c); } } MsgEol(m); m->cnt--; } }
 }
 }

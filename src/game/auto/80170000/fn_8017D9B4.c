@@ -10,7 +10,6 @@ s32 fn_80007630();
 s32 fn_80008110();
 s8 * fn_80081050();
 #endif
-extern u8 lbl_80387B88[0x28];
 
 void fn_8017D9B4(
 #if TARGET_PC

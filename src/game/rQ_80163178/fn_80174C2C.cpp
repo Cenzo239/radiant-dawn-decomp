@@ -10,8 +10,6 @@ extern u8 lbl_803CAB38[];
 extern u8 lbl_80387248[];
 extern u8 lbl_80387308[];
 extern u8 lbl_80387338[];
-extern u8 lbl_80387790[];
-extern u8 lbl_80387800[];
 #if TARGET_PC
 FE10_PROTO extern void *lbl_804CA5C0;
 #else

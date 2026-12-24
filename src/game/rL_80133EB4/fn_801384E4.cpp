@@ -1,10 +1,7 @@
 /* Minimap camera setup and map view rectangle scroll. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
-struct Mini {
-    f32 x, y, sx, sy;
-    f32 w, h;
-};
 struct Cam {
     u8 pad0[0xD4];
     f32 xd4, xd8, xdc;
@@ -13,7 +10,6 @@ struct Cam {
 };
 struct MapSize { int w, h; u8 pad[0x20]; };
 extern "C" {
-extern Mini* lbl_804CB85C;
 extern Cam* fn_8000F470(void);
 extern void fn_8000F9E8(Cam*, f32, f32, f32, f32);
 extern void fn_8000F9C8(Cam*, int, int, u16, u16);
@@ -25,10 +21,10 @@ void fn_801384E4(void*) {
     z = 0.0f;
     x = lbl_804CB85C->x;
     y = lbl_804CB85C->y;
-    f32 w = lbl_804CB85C->w;
-    f32 h = lbl_804CB85C->h;
-    f32 sx = lbl_804CB85C->sx;
-    f32 sy = lbl_804CB85C->sy;
+    f32 w = lbl_804CB85C->texW;
+    f32 h = lbl_804CB85C->texH;
+    f32 sx = lbl_804CB85C->w;
+    f32 sy = lbl_804CB85C->h;
     Cam* c = fn_8000F470();
     c->xe0 = x;
     c->xe4 = y;
@@ -45,15 +41,6 @@ void fn_801384E4(void*) {
     fn_80011274();
 }
 
-extern u8 lbl_804CB84C;
-extern s8 lbl_804CB84D;
-extern s8 lbl_804CB84E;
-extern s8 lbl_804CB84F;
-extern s8 lbl_804CB850;
-extern u8 lbl_804CB851;
-extern u8 lbl_804CB852;
-extern f32 lbl_804CB854;
-extern f32 lbl_804CB858;
 extern MapSize lbl_803EC898;
 extern f32 fn_8001EBC8(f32, f32, f32, f32, int);
 

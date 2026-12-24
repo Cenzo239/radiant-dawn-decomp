@@ -11,9 +11,10 @@
  * the null result (address 0x3BE); a port should skip the comparison when t is 0.
  */
 #include "game/rQ_80163178/common.h"
+#include "game/rQ_80163178/u_8016CB18.h"
 #define ABS(a) ((a) < 0 ? -(a) : (a))
 extern "C" {
-extern u8 lbl_803878E0[];
+extern VisitorVt lbl_803878E0[1];
 extern u8 lbl_80387338[];
 extern ListHdr lbl_803E7320[];
 extern u32 lbl_804CA5C4;

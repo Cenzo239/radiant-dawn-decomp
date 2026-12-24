@@ -2,11 +2,9 @@
 #pragma use_lmw_stmw on
 struct N { s16 v[4]; void* x8; };
 struct Mp { u8 p[0x20000]; };
-struct Rain { u8 pad[0x44]; u8* x44; u8* x48; u8* x4c; f32* x50; f32* x54; f32* x58; f32* x5c; };
 extern "C" {
 extern const char lbl_803694D4[];
 extern Mp lbl_803EC898;
-extern u8 lbl_803699B0[];
 extern void fn_80290DDC(char*, const char*, ...);
 #if TARGET_PC
 extern FE10_PROTO void * fn_80076F54(char*);
@@ -18,11 +16,6 @@ extern u8 fn_8011D1E4(void*);
 extern Mesh* fn_80135934(MapModel*, int, u32, u32);
 extern void fn_801CA33C(Mesh*, int, int);
 extern void fn_80272624(void*, f32);
-extern int fn_8030585C(int, int, int, int, int);
-extern u8* fn_80078D9C(u32, void*, int);
-extern void DCFlushRange(void*, u32);
-extern void fn_8017F464(void*, int, u32);
-extern u32 fn_80089ED0(void);
 
 #define H(q) (*(s16*)((u8*)(q) + 0x15422))
 #define L(q) (*(s16*)((u8*)(q) + 0x1D42C))
@@ -66,32 +59,5 @@ int fn_8013B74C(MapModel* mm, int pct) {
     return 1;
     }
     return 0;
-}
-u32 fn_801436EC(Rain* r) {
-    if (r->x48) return 0;
-    int a = fn_8030585C(0x20, 0x20, 3, 0, 0);
-    int b = a * 2;
-    u32 sz = b + 0x4000;
-    r->x44 = fn_80078D9C(sz, lbl_803699B0, 0);
-    DCFlushRange(r->x44, sz);
-    r->x48 = r->x44;
-    r->x4c = r->x44 + a;
-    fn_8017F464(r->x44, 0x80808080, b);
-    u8* q = r->x44 + b;
-    r->x50 = (f32*)q;
-    r->x54 = (f32*)(q + 0x1000);
-    r->x58 = (f32*)(q + 0x2000);
-    r->x5c = (f32*)(q + 0x3000);
-    fn_8017F464(q, 0, 0x4000);
-    for (int y = 0; y < 0x20; y++) {
-        for (int x = 0; x < 0x20; x++) {
-            int i = x + y * 0x20;
-            r->x50[i] = ((f32)(fn_80089ED0() % 100) - 50.0f) / 200.0f;
-            r->x54[i] = ((f32)(fn_80089ED0() % 100) - 50.0f) / 200.0f;
-            r->x58[i] = ((f32)(fn_80089ED0() % 100) - 50.0f) / 200.0f;
-            r->x5c[i] = ((f32)(fn_80089ED0() % 100) - 50.0f) / 200.0f;
-        }
-    }
-    return sz;
 }
 }

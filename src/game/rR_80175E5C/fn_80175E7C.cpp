@@ -1,4 +1,5 @@
-/* Fades, wallpaper and text panel helpers (0x80175E7C..0x8017F3F0). */
+/* Fades, wallpaper and text panel helpers (0x80175E7C..0x8017F3F0). The functions are in address order, because the
+ * process scripts between them are laid out in the order of their definitions. */
 #include "game/rR_80175E5C/types.h"
 #include "game/rR_80175E5C/u_80175E7C.h"
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
@@ -26,9 +27,9 @@ public:
 
 extern "C" {
 extern Pad* lbl_804CB5B8;
-extern u8 lbl_803879F8[], lbl_80387A10[], lbl_80387A40[], lbl_80387AC8[], lbl_80387C60[];
 void* fn_80081050(void*, void*);
 void* fn_80081194(void*, void*);
+void* fn_8008580C(void*, void*);
 void fn_80083B78(void*);
 void fn_80083DC4(void*, int);
 #if TARGET_PC
@@ -40,30 +41,22 @@ f32 fn_8007E048();
 int fn_800CA3DC(const char*, int, f32);
 void fn_80080330(f32, f32);
 void fn_80080C24(const char*);
-f64 fn_80295CF0(f64);
 #if TARGET_PC
 FE10_PROTO void fn_8017735C(void* p, ptr32<const void>);
 #else
 void fn_8017735C(void* p, void* arg);
 #endif
-void* fn_80078CCC(int, const char*, int);
-void fn_8001AAB4(void*, int);
-#if TARGET_PC
-FE10_PROTO void fn_80020E7C(ptr32<const void>);
-#else
-void fn_80020E7C(void*, int);
-#endif
-f32 fn_8001EBC8(int, f32, f32, f32, f32);
 void fn_80290DDC(char*, const char*, ...);
 int fn_80007630(void*, const char*);
 void fn_8017794C(void*, void*, const char*, const char*);
-void* fn_8001D3EC(const char*, int);
 void fn_8001D424(void*);
 void fn_80081A90(void*);
 void fn_80078E24(void*);
-extern u8 lbl_804CA7C0, lbl_804CA7C1, lbl_804CA7C2, lbl_804CA7C3;
-
-
+void fn_80020EEC();
+void fn_80079978(void*);
+void* fn_80010960();
+void* fn_80010B8C(void*, const Color&);
+void fn_80010AE4(void*);
 
 void fn_80176EA8(int x, int y, int align, const char* s) {
     int w = fn_800CA3DC(s, -1, fn_8007E048());
@@ -81,19 +74,71 @@ void fn_80176EA8(int x, int y, int align, const char* s) {
     fn_80080C24(s);
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .sdata2 lbl_804CE454, between the literals of fn_80176B54 and the name in the script below: 4.0f, first loaded by
+ * fn_8017D428 (probably made by a function the link dropped). MWCC pools a float when it parses it, so a dead helper
+ * (force_active off, dead-stripped; declared, so that the TU generator keeps it) makes it here. */
+void fe10_sdata2_order_80177260(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_80177260(void) { volatile float f; f = 4.0f; }
+#pragma pop
+
+#pragma push
+#pragma pool_strings off
+void* lbl_803879E8[4] = {(void*)0x2003, (void*)"E_Child", (void*)0x100B, 0}; /* (8 bytes: the name is in .sdata2) */
+#pragma pop
+#endif
+
+void* fn_80177260(void* parent) { return fn_80081050(lbl_803879E8, parent); }
+
+#if !TARGET_PC
+void fn_80177270(u8*);
+#pragma push
+#pragma pool_strings off
+void* lbl_803879F8[6] = {
+    (void*)0x2003, (void*)"AutoProc",
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_80177270,
+    0,
+};
+#pragma pop
+#endif
+
 void
 #if TARGET_PC
 *
 #endif
 fn_80177284(int v, void* parent) {
-#if TARGET_PC
     void* p = fn_80081050(lbl_803879F8, parent);
     F(p, int, 0x30) = v;
+#if TARGET_PC
     return p;
-#else
-    F(fn_80081050(lbl_803879F8, parent), int, 0x30) = v;
 #endif
 }
+
+void fn_801772BC(u8* p) {
+    int v = F(p, int, 0x38)--;
+    if (v - 1 > 0) return;
+    fn_80083DC4(p, 0x63);
+}
+
+#if !TARGET_PC
+void fn_801772D8(u8*);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387A10[11] = {
+    (void*)0x2003, (void*)"DelayProc",
+    (void*)0x2004, (void*)fn_801772D8,
+    (void*)0x1001,
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_801772BC,
+    (void*)0x100C,
+    (void*)0x631001, /* label 0x63: the frames are over (fn_801772BC) */
+    0,
+};
+#pragma pop
+#endif
 
 void
 #if TARGET_PC
@@ -109,11 +154,27 @@ fn_801772EC(int a, int b, int c, void* parent) {
 #endif
 }
 
+#if !TARGET_PC
+void fn_80177348(void*);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387A40[6] = {
+    (void*)0x2003, (void*)"E_LeafProc",
+    (void*)0x2004, (void*)fn_80177348,
+    (void*)0x100B,
+    0,
+};
+#pragma pop
+#endif
+
 void fn_80177390(int a) {
     fn_800893E4(lbl_80387A40, fn_8017735C, a);
 }
 
-
+void fn_801773A8(u8* p) {
+    if (F(p, int, 0x30) != 0) return;
+    fn_80083B78(p);
+}
 
 void fn_80177468(u8* p) {
     if (lbl_804CB5B8->v48() & 0xFFF0) {
@@ -165,14 +226,6 @@ void* fn_80179040(void* a, int b, int c, void* parent) {
 }
 #pragma use_lmw_stmw off
 
-static inline void SetCol(u8* p, const Color& c) {
-    p[0x1B] = c.r;
-    p[0x1C] = c.g;
-    p[0x1D] = c.b;
-    p[0x1E] = c.a;
-}
-
-
 static inline void FreeTex(u8* t) {
     if (t != NULL) {
         if (F(t, int, 0x34) != 0) fn_8001D424(F(t, void*, 0x34));
@@ -220,56 +273,6 @@ void fn_80179A58(u8* p, const u8* c) {
     p[0x1E] = c[3];
 }
 
-void fn_800E4AD4(void*, f32);
-void fn_800E48AC(void*, f32, f32, f32, f32);
-void fn_800E4A40(void*, f32);
-void fn_800E515C(void*);
-void fn_800E56B8(void*);
-#if TARGET_PC
-FE10_PROTO void* fn_800E4060(const char*, p32arg);
-#else
-void* fn_800E4060(const char*, int);
-#endif
-extern char lbl_804CA440[8];
-
-
-
-extern u8 lbl_803879E8[], lbl_80387B68[], lbl_80387BE8[];
-extern u8 lbl_804CB8CA;
-extern void* lbl_804CB8CC;
-void* fn_8008580C(void*, void*);
-void fn_80020EEC();
-void fn_80079978(void*);
-void* fn_80010960();
-void* fn_80010B8C(void*, const Color&);
-void fn_80010AE4(void*);
-void* fn_80010BB0(int);
-void* fn_80010DA4(void*, int);
-#if TARGET_PC
-FE10_PROTO struct GLight * fn_80010E38(void*, int);
-#else
-int fn_80010E38(void*, int);
-#endif
-void fn_80010F94(void* p, void* arg);
-int strlen(const char*);
-struct Elem { u8 b; };
-void fn_800250B0(void*, int, int, const char*, const char*, Elem);
-
-void fn_801772BC(u8* p) {
-    int v = F(p, int, 0x38)--;
-    if (v - 1 > 0) return;
-    fn_80083DC4(p, 0x63);
-}
-
-void fn_801773A8(u8* p) {
-    if (F(p, int, 0x30) != 0) return;
-    fn_80083B78(p);
-}
-
-void* fn_80177260(void* parent) { return fn_80081050(lbl_803879E8, parent); }
-void* fn_8017C288(void* parent) { return fn_8008580C(lbl_80387B68, parent); }
-void* fn_8017E460(void* parent) { return fn_8008580C(lbl_80387BE8, parent); }
-
 void fn_8017AFF4(void** p) {
     if (p != NULL && p != NULL) {
         if (*p != NULL) fn_80079978(*p);
@@ -277,15 +280,19 @@ void fn_8017AFF4(void** p) {
     }
 }
 
+void* fn_8017C288(void* parent) { return fn_8008580C(lbl_80387B68, parent); }
+
 void fn_8017C3B0(void* a) {
     if (fn_80007630(a, STR_WAVE) >= 0) {
-        if ((s8)--lbl_804CB8CA == 0) {
+        if (--lbl_804CB8CA == 0) {
             fn_80020EEC();
             fn_80078E24(lbl_804CB8CC);
             lbl_804CB8CC = 0;
         }
     }
 }
+
+void* fn_8017E460(void* parent) { return fn_8008580C(lbl_80387BE8, parent); }
 
 void fn_8017F13C(u8* p) {
     Color c;
@@ -296,6 +303,5 @@ void fn_8017F13C(u8* p) {
     c.a = p[0x45];
     fn_80010AE4(fn_80010B8C(o, c));
 }
-
 
 }

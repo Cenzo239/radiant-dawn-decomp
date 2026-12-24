@@ -1,17 +1,6 @@
 /* AI: follow-the-leader action command, fn_8015A6B0. */
 #include "game/rM_8014C9F8/ai.h"
-struct AiCmd {
-    int op;
-    int a;
-    int b;
-    int c;
-    int d;
-    u32 fl;
-    u32 x;
-    u32 y;
-    u32 z;
-    u32 w;
-};
+#include "game/rM_8014C9F8/u_80158C8C.h"
 struct F2 { void* vt; Unit* u; };
 struct F3 { void* vt; Unit* u; u8 b; };
 struct F4 { void* vt; Unit* u; u32 x; u8 k; };
@@ -20,12 +9,9 @@ static inline void F2Set(F2* f, void* vt, Unit* u) { f->u = u; f->vt = vt; }
 static inline void F4Set(F4* f, void* vt, Unit* u, u32 x, u8 k) { f->u = u; f->vt = vt; f->x = x; f->k = k; }
 static inline void F5Set(F5* f, void* vt, Unit* u, u32 x, u32 c, u8 k) { f->u = u; f->vt = vt; f->x = x; f->c = c; f->k = k; }
 extern "C" {
-extern u8 lbl_803872B8[], lbl_803872C8[], lbl_80387278[], lbl_80387268[], lbl_80387258[], lbl_80387288[];
-extern AiCmd* lbl_804CB8B8;
+extern FilterVt lbl_803872B8[1], lbl_803872C8[1], lbl_80387278[1], lbl_80387268[1], lbl_80387258[1], lbl_80387288[1];
 #if TARGET_PC
 FE10_PROTO extern p32ret lbl_804CB8B4;
-#else
-extern int lbl_804CB8B4;
 #endif
 extern int fn_80089C88(int);
 extern void fn_80129550(Unit*, int);

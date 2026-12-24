@@ -1,10 +1,9 @@
 #include "game/rQ_80163178/common.h"
+#include "game/rQ_80163178/u_8016D070.h"
 struct Ar { void* vt; bool k; };
 extern "C" {
 extern ListHdr lbl_803E7320[];
-extern s16 lbl_8036B278[];
 extern u8 lbl_80387308[];
-extern u8 lbl_803877E0[];
 void fn_80165E18(Unit*, int, int);
 int fn_801658E4(Unit*, s8, s8);
 void fn_800CFB34(ListHdr*);
@@ -19,7 +18,7 @@ static inline s8 B5(Map* m, int x, int y) { return ((Map*)&lbl_803EC898)->b5S[(s
 static inline u8 T0(Map* m, int x, int y) { return m->ter[0][(s8)x + (s8)y * 0x40]; }
 static inline int Cnt(Map* m, Unit* u, s16 y, s16 x, Filt& g) {
     int n = 0;
-    s16* d;
+    const s16* d;
     g.u = u;
     g.vt = lbl_80387308;
     for (d = lbl_8036B278; *d != 0x7FFF; d += 2) {

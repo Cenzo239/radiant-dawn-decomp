@@ -18,8 +18,6 @@ struct Arrow {
 
 extern "C" {
 extern char lbl_804CA440[8];
-extern u8 lbl_80387C60[];
-extern u8 lbl_804CA7C0, lbl_804CA7C1, lbl_804CA7C2, lbl_804CA7C3;
 f32 fn_8001EBC8(f32, f32, f32, f32, int);
 void fn_800E4AD4(f32, void*);
 void fn_800E48AC(f32, f32, f32, void*);
@@ -153,6 +151,11 @@ Arrow* fn_8017948C(Arrow* p, int kind) {
     return p;
 }
 
+extern C4 lbl_804CA7C0; /* colour of the thumb until fn_80179A58 sets another */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+C4 lbl_804CA7C0 = {0x80, 0x80, 0xFF, 0xFF};
+#endif
+
 u8* fn_80179660(u8* p) {
     F(p, void*, 0x28) = lbl_80387C60;
     F(p, void*, 0) = fn_8001D3EC(STR_SCROLLBAR, 0x80);
@@ -166,7 +169,7 @@ u8* fn_80179660(u8* p) {
     F(p, int, 0x20) = 0;
     F(p, int, 0x24) = 0;
     p[0x1A] = 0xFF;
-    C4 c = *(C4*)&lbl_804CA7C0;
+    C4 c = lbl_804CA7C0;
     SetC(p + 0x1B, c);
     return p;
 }

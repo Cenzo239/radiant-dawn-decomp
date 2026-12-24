@@ -1,4 +1,5 @@
 /* fn_8017EA78: exact. Matched with decompdecomp agents. */
+#include "game/rR_80175E5C/u_80175E7C.h"
 void fn_80083DC4(void *, int);
 void *fn_80010BB0(void *);
 void *fn_80010DA4(void *, int);
@@ -7,8 +8,24 @@ typedef struct { unsigned char r, g, b, a; } ColorBytes;
 void *fn_80081050(void *, void *);
 extern void fn_80083DC4(void *, int);
 void *fn_8017EA60(void *p, int *value);
-extern unsigned char lbl_80387C10[40];
 #pragma use_lmw_stmw on
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+void fn_8017E9E0(unsigned char *);
+void fn_8017E9DC(int);
+#pragma push
+#pragma pool_strings off
+void *lbl_80387C10[10] = {
+    (void *)0x2003, (void *)"E_LightChange",
+    (void *)0x2004, (void *)fn_8017E9E0, /* puts the colours back */
+    (void *)0x100A,
+    (void *)0x1001, /* label 0: a new fade */
+    (void *)0x201A, (void *)fn_8017E9DC,
+    (void *)0x100B,
+    0,
+};
+#pragma pop
+#endif
 
 void *fn_8017EA78(int id, int primaryPercent, int secondaryPercent, int duration, int delay, void *parent)
 {

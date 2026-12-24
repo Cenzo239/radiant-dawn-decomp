@@ -1,14 +1,13 @@
-#include "game/rL_80133EB4/talk.h"
+/* fn_8014B650: the rest of the text at once, then the end of the conversation. */
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 extern "C" {
 struct SB { u8 l : 1; u8 n : 7; };
 static inline void F18(Talk* t) { if (t->x18) { fn_800D42A0(t->x18); t->x18 = 0; } }
 static inline void F14(Talk* t) { if (t->x14) { fn_80081A90(t->x14); t->x14 = 0; } }
-extern u8 lbl_80413F10[];
 extern void fn_8014B244(Talk*);
 
-struct TF { u32 f; u16 ctr; };
 #define CUR (*(u8**)&lbl_804181AC.cur)
 static inline BOOL IsSjisB(u8 c, const u8* p) {
     if ((c >= 0x81 && c <= 0x9F) || (c >= 0xE0 && c <= 0xFC)) {
@@ -17,13 +16,7 @@ static inline BOOL IsSjisB(u8 c, const u8* p) {
     }
     return 0;
 }
-extern u8 lbl_80386B70[], lbl_80386B64[];
 extern int fn_80149434(Talk*, char**);
-#if TARGET_PC
-extern FE10_PROTO struct Proc * fn_80085708(void*);
-#else
-extern int fn_80085708(void*);
-#endif
 extern int fn_801513E4(void*);
 extern void fn_80151818(void*, void*);
 extern void fn_80151CC4(void*, void*);
@@ -52,9 +45,9 @@ void fn_8014B650(void* proc) {
 /*E*/
     u32 f;
     u32 a;
-    while (a = *(volatile u32*)&lbl_804CB878, f = lbl_804CB878, !(a & 0x20)) {
+    while (a = *(volatile u32*)&lbl_804CB878.f, f = lbl_804CB878.f, !(a & 0x20)) {
     retry:
-        { TF* f = (TF*)&lbl_804CB878; f->ctr = f->ctr + 1; }
+        { TalkState* f = &lbl_804CB878; f->ctr = f->ctr + 1; }
         switch (fn_80149434(&lbl_804181AC, &lbl_804181AC.cur)) {
         case 2:
         case 0:
@@ -65,7 +58,7 @@ void fn_8014B650(void* proc) {
         default:
             break;
         }
-        if (fn_80085708(lbl_80386B70) || fn_80085708(lbl_80386B64)) continue;
+        if (TalkScrolls() || TalkFades()) continue;
         if (fn_801513E4(CurP(&lbl_804181AC))) {
             fn_80151818(CurP(&lbl_804181AC), lbl_804181AC.proc);
             continue;
@@ -80,19 +73,19 @@ void fn_8014B650(void* proc) {
             if ((s32)c == 0x23) {
                 n = fn_800CAB40(CUR);
                 for (i = 0; i < n; i++) {
-                    fn_8014EE28(lbl_80413F10, (s8)*CUR);
+                    fn_8014EE28(&lbl_80413F10, (s8)*CUR);
                     fn_80151360(CurP(&lbl_804181AC), (s8)*CUR++);
                 }
                 goto retry;
             } else {
                 if (!IsSjisB(c, CUR)) {
                     fn_80151360(CurP(&lbl_804181AC), (s8)c);
-                    fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                    fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
                 } else {
                     fn_80151360(CurP(&lbl_804181AC), (s8)c);
-                    fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                    fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
                     fn_80151360(CurP(&lbl_804181AC), (s8)*CUR);
-                    fn_8014EE28(lbl_80413F10, (s8)*CUR++);
+                    fn_8014EE28(&lbl_80413F10, (s8)*CUR++);
                 }
                 *(u16*)&lbl_804181AC.x1ec = *(u16*)&lbl_804181AC.x1f0;
             }
@@ -102,7 +95,7 @@ void fn_8014B650(void* proc) {
         fn_80083DC4(proc, 3);
         return;
     }
-    fn_8014EF58(lbl_80413F10);
+    fn_8014EF58(&lbl_80413F10);
     {
         a = *(volatile u32*)&lbl_804CB700;
         f = lbl_804CB700;
@@ -141,12 +134,12 @@ void fn_8014B650(void* proc) {
         lbl_804181AC.proc = 0;
         lbl_804181AC.cur = 0;
         fn_8014CFEC();
-        if (lbl_804CB878 & 0x80) {
+        if (lbl_804CB878.f & 0x80) {
             fn_80068C08();
-            lbl_804CB878 &= ~0x80;
+            lbl_804CB878.f &= ~0x80;
         }
         lbl_804CB700 &= ~0x8002;
-        fn_8014D364(&lbl_804CB878);
+        fn_8014D364(&lbl_804CB878.f);
         {
             t3 = &lbl_804181AC;
             for (i3 = 0; i3 < 8; i3++, t3 = (Talk*)((u8*)t3 + 4)) {

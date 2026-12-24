@@ -48,7 +48,6 @@ struct Trail {
 typedef void (*Fn2)(void*, void*);
 
 extern "C" {
-extern u8 lbl_80387BE8[];
 void* fn_80078CCC(int, const char*, int);
 int fn_8001AAB4();
 void fn_80020E7C(int);
@@ -88,21 +87,11 @@ void fn_80083B78(void*);
 void* fn_80081050(void*, void*);
 
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* .sdata2 between the literals of fn_80176B54 and of fn_8017751C, in the original order:
- *   lbl_804CE454  4.0f, first loaded by fn_8017D428 (probably made by a function the link dropped)
- *   lbl_804CE458  the name of the process script lbl_803879E8 (fn_80177260)
- *   lbl_804CE460  400.0f and 100.0f, first loaded by fn_8017AA08 (its "" also comes before the trail's strings in the
- *                 pool: probably an inline constructor, parsed here)
- * MWCC pools a float when it parses it, so two dead helpers (force_active off, dead-stripped; declared, so the TU
- * generator keeps them) make the three floats here; the functions that load them then use these entries. */
-void fe10_sdata2_order_80177260(void);
+/* .sdata2 lbl_804CE460, between the name "E_Child" of the script in front of fn_80177260 (fn_80175E7C.cpp) and the
+ * literals of fn_8017751C: 400.0f and 100.0f, first loaded by fn_8017AA08 (its "" also comes before the trail's strings
+ * in the pool: probably an inline constructor, parsed here). MWCC pools a float when it parses it, so a dead helper
+ * (force_active off, dead-stripped; declared, so that the TU generator keeps it) makes them here. */
 void fe10_sdata2_order_80177270(void);
-#pragma push
-#pragma force_active off
-void fe10_sdata2_order_80177260(void) { volatile float f; f = 4.0f; }
-#pragma pop
-extern const char lbl_804CE458[8];
-__declspec(section ".sdata2") const char lbl_804CE458[8] = "E_Child";
 #pragma push
 #pragma force_active off
 void fe10_sdata2_order_80177270(void) { volatile float f; f = 400.0f; f = 100.0f; }
@@ -200,19 +189,25 @@ void fn_8017751C(Trail* t) {
     fn_80011838(-1);
 }
 
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* Process script of the trail ("E_TraceProc"): end, init and step functions, wait, fade out. It lies in .data between
- * the jump tables of fn_80177A5C and fn_8017ABE4, so the unit defines it. */
+#if !TARGET_PC
 void fn_80178D44(Trail*);
 void fn_80178CC0(Trail*);
 void fn_80178DB4(Trail*);
 void fn_80178F8C(Trail*);
-extern const char lbl_8036B44C[];
+#pragma push
+#pragma pool_strings off
 void* lbl_80387AC8[14] = {
-    (void*)0x2003, (void*)lbl_8036B44C, (void*)0x100A, (void*)0x2004, (void*)fn_80178D44, (void*)0x200F,
-    (void*)fn_80178CC0, (void*)0x2005, (void*)fn_80178DB4, (void*)0x100B, (void*)0x631001, (void*)0x201A,
-    (void*)fn_80178F8C, 0,
+    (void*)0x2003, (void*)"E_TraceProc",
+    (void*)0x100A,
+    (void*)0x2004, (void*)fn_80178D44,
+    (void*)0x200F, (void*)fn_80178CC0,
+    (void*)0x2005, (void*)fn_80178DB4,
+    (void*)0x100B,
+    (void*)0x631001, /* label 0x63: fade out (fn_801780B0) */
+    (void*)0x201A, (void*)fn_80178F8C,
+    0,
 };
+#pragma pop
 #endif
 
 void fn_80178CC0(Trail* t) {
@@ -321,6 +316,23 @@ void fn_80178F8C(Trail* t) {
     int z = 0x10;
     t->c0[3] = fn_8001EBC8(t->c1[3], 0.0f, z, t->fade, 2);
 }
+
+#if !TARGET_PC
+void fn_8017E25C(u8*);
+void fn_8017E30C(u8*);
+void fn_8017E3B0(void*);
+#pragma push
+#pragma pool_strings off
+void* lbl_80387BE8[10] = {
+    (void*)0x2003, (void*)"E_PointLight",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_8017E25C, /* finds the lights and keeps their colours */
+    (void*)0x2004, (void*)fn_8017E30C, /* puts them back */
+    (void*)0x201A, (void*)fn_8017E3B0,
+    0,
+};
+#pragma pop
+#endif
 
 void
 #if TARGET_PC

@@ -1,19 +1,8 @@
-/* AI script: per-command handlers, table at lbl_804CB8B8. 80158C8C.. */
+/* AI scripts: the functions of most of the commands, the table of all of them and the state of the script that runs,
+ * 80158C8C..8015EF74 (see u_80158C8C.h). */
 #include "game/rM_8014C9F8/ai.h"
+#include "game/rM_8014C9F8/u_80158C8C.h"
 #pragma auto_inline off
-
-struct AiCmd {
-    int op;      /* 0x00 */
-    int a;       /* 0x04: often percent chance */
-    int b;       /* 0x08 */
-    int c;       /* 0x0C */
-    int d;       /* 0x10 */
-    u32 fl;      /* 0x14 */
-    u32 x;       /* 0x18 */
-    u32 y;       /* 0x1C */
-    u32 z;       /* 0x20 */
-    u32 w;       /* 0x24 */
-};
 
 struct Fn4 {
     void* vt;
@@ -35,15 +24,16 @@ static inline void Fn4Set(Fn4* f, void* vt, Unit* u, u32 x, u8 k) {
 
 extern "C" {
 
-extern u8 lbl_803872B8[];
-extern u8 lbl_803872C8[];
-extern AiCmd* lbl_804CB8B8;
-#if TARGET_PC
+extern FilterVt lbl_803872B8[1];
+extern FilterVt lbl_803872C8[1];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 FE10_PROTO extern p32ret lbl_804CB8B4;
 #else
-extern int lbl_804CB8B4;
+/* the script that runs, all of the file's .sbss */
+u8 lbl_804CB8B0;
+int lbl_804CB8B4;
+AiCmd* lbl_804CB8B8;
 #endif
-extern u8 lbl_804CB8B0;
 extern int fn_80089C88(int);
 extern void fn_80129550(Unit*, int);
 extern int fn_80152C20(void*, void*, u8);
@@ -53,11 +43,190 @@ void fn_80158C8C(void) { lbl_804CB8B8 = NULL; }
 #pragma use_lmw_stmw off
 u8* fn_80158C98(void) { return (u8*)lbl_804CB8B8; }
 
-extern u8 lbl_8036A128[];
-extern u8 lbl_8036A178[];
-extern u8 lbl_8036A1C8[];
-extern u8 lbl_8036A780[];
-extern u8 fn_80129600(Unit*, int);
+/* the commands, in this file and in the files of their names */
+void fn_80159364(Unit* u);
+void fn_8015936C(Unit* u);
+void fn_80159374(Unit* u);
+void fn_80159474(Unit* u);
+void fn_801594F0(Unit* u);
+void fn_8015960C(Unit* u);
+void fn_801596C0(Unit* u);
+void fn_801597B8(Unit* u);
+void fn_801597F8(Unit* u);
+void fn_80159810(Unit* u);
+void fn_80159888(Unit* u);
+void fn_801599E0(Unit* u);
+void fn_80159AC8(Unit* u);
+void fn_80159AD0(Unit* u);
+void fn_80159BD8(Unit* u);
+void fn_80159CBC(Unit* u);
+void fn_80159DA4(Unit* u);
+void fn_80159EAC(Unit* u);
+void fn_80159F80(Unit* u);
+void fn_8015A074(Unit* u);
+void fn_8015A07C(Unit* u);
+void fn_8015A164(Unit* u);
+void fn_8015A274(Unit* u);
+void fn_8015A388(Unit* u);
+void fn_8015A470(Unit* u);
+void fn_8015A4B4(Unit* u);
+void fn_8015A59C(Unit* u);
+void fn_8015A6B0(Unit* u);
+void fn_8015AACC(Unit* u);
+void fn_8015ABBC(Unit* u);
+void fn_8015ACD0(Unit* u);
+void fn_8015ADC8(Unit* u);
+void fn_8015AEC0(Unit* u);
+void fn_8015AFE4(Unit* u);
+void fn_8015B0D4(Unit* u);
+void fn_8015B1C4(Unit* u);
+void fn_8015B488(Unit* u);
+void fn_8015B598(Unit* u);
+void fn_8015B614(Unit* u);
+void fn_8015B738(Unit* u);
+void fn_8015B8B4(Unit* u);
+void fn_8015B95C(Unit* u);
+void fn_8015BA84(Unit* u);
+void fn_8015BBAC(Unit* u);
+void fn_8015BBB4(Unit* u);
+void fn_8015BD44(Unit* u);
+void fn_8015BF88(Unit* u);
+void fn_8015C8B8(Unit* u);
+void fn_8015CA88(Unit* u);
+void fn_8015CA90(Unit* u);
+void fn_8015CA98(Unit* u);
+void fn_8015CC24(Unit* u);
+void fn_8015CE40(Unit* u);
+void fn_8015D14C(Unit* u);
+void fn_8015D290(Unit* u);
+void fn_8015D474(Unit* u);
+void fn_8015D59C(Unit* u);
+void fn_8015D768(Unit* u);
+void fn_8015D868(Unit* u);
+void fn_8015DA04(Unit* u);
+void fn_8015DB34(Unit* u);
+void fn_8015DC64(Unit* u);
+void fn_8015DE48(Unit* u);
+void fn_8015E238(Unit* u);
+void fn_8015E61C(Unit* u);
+void fn_8015E750(Unit* u);
+void fn_8015E8B4(Unit* u);
+void fn_8015E95C(Unit* u);
+void fn_8015EA68(Unit* u);
+void fn_8015EC54(Unit* u);
+void fn_8015ECEC(Unit* u);
+void fn_8015EDC8(Unit* u);
+void fn_8015EE6C(Unit* u);
+void fn_8015EF74(Unit* u);
+void fn_8015F07C(Unit* u);
+void fn_8015F2DC(Unit* u);
+void fn_8015F408(Unit* u);
+void fn_8015F524(Unit* u);
+void fn_8015F5E8(Unit* u);
+void fn_8015F604(Unit* u);
+void fn_8015F62C(Unit* u);
+void fn_8015F654(Unit* u);
+
+extern const u8 lbl_804CE320[4]; /* side that a filter takes (Fn4::k), by the argument c of the two ...JOB... commands */
+
+#if !TARGET_PC
+extern const u8 lbl_804CE320[4] = {0, 1, 2, 3};
+
+#pragma push
+#pragma pool_strings off /* each name is an object of its own, in front of the table; the short ones are .sdata2 */
+#pragma readonly_strings on
+extern const AiCmdInfo lbl_8036A780[0x52] = {
+    {CP_NAME, fn_80159364, "CP_NAME"},
+    {CP_INDEX, fn_8015936C, "CP_INDEX"},
+    {CP_LABEL, fn_8015F654, "CP_LABEL"},
+    {CP_IF, fn_80159374, "CP_IF"},
+    {CP_CALL, fn_80159474, "CP_CALL"},
+    {CP_CHANGE, fn_801594F0, "CP_CHANGE"},
+    {CP_BRANCH, fn_8015960C, "CP_BRANCH"},
+    {CP_POKEEVENT, fn_801596C0, "CP_POKEEVENT"},
+    {CP_IFDONE, fn_801597B8, "CP_IFDONE"},
+    {CP_CANCEL, fn_801597F8, "CP_CANCEL"},
+    {CP_IFMOVED, fn_80159810, "CP_IFMOVED"},
+
+    {CP_PERSONATK, fn_80159888, "CP_PERSONATK"},
+    {CP_ALLUNITATK, fn_801599E0, "CP_ALLUNITATK"},
+    {CP_NOATTACK, fn_80159AC8, "CP_NOATTACK"},
+    {CP_NOMOVEATK, fn_80159AD0, "CP_NOMOVEATK"},
+    {CP_ALLJOBATK, fn_80159BD8, "CP_ALLJOBATK"},
+    {CP_ALLUNITROD, fn_80159CBC, "CP_ALLUNITROD"},
+    {CP_NOMOVEROD, fn_80159DA4, "CP_NOMOVEROD"},
+    {CP_ALLUNITSTEAL, fn_80159EAC, "CP_ALLUNITSTEAL"},
+    {CP_NOMOVESTEAL, fn_80159F80, "CP_NOMOVESTEAL"},
+    {CP_PARAMATTACK, fn_8015A074, "CP_PARAMATTACK"},
+    {CP_ALLUNITSKILL, fn_8015A07C, "CP_ALLUNITSKILL"},
+    {CP_NOMOVESKILL, fn_8015A164, "CP_NOMOVESKILL"},
+    {CP_ALLUNITSHOOT, fn_8015A274, "CP_ALLUNITSHOOT"},
+    {CP_ALLUNITROCK, fn_8015A388, "CP_ALLUNITROCK"},
+    {CP_FORCEROCK, fn_8015A470, "CP_FORCEROCK"},
+    {CP_ALLUNITTACKLE, fn_8015A4B4, "CP_ALLUNITTACKLE"},
+    {CP_ALLUNITATK_DIRECT, fn_8015A59C, "CP_ALLUNITATK_DIRECT"},
+    {CP_ALLUNITCROSSFIRE, fn_8015A6B0, "CP_ALLUNITCROSSFIRE"},
+    {CP_ALLUNITATK_TEAMMOVE, fn_8015AACC, "CP_ALLUNITATK_TEAMMOVE"},
+    {CP_ALLUNITATK_FLYING, fn_8015ABBC, "CP_ALLUNITATK_FLYING"},
+    {CP_ALLUNITATK_ONDST, fn_8015ACD0, "CP_ALLUNITATK_ONDST"},
+    {CP_ALLUNITROD_ONDST, fn_8015ADC8, "CP_ALLUNITROD_ONDST"},
+    {CP_ALLUNITATK_NETUZO, fn_8015AEC0, "CP_ALLUNITATK_NETUZO"},
+    {CP_ALLUNITRESCUE, fn_8015AFE4, "CP_ALLUNITRESCUE"},
+    {CP_ALLUNITFORCERESCUE, fn_8015B0D4, "CP_ALLUNITFORCERESCUE"},
+
+    {CP_POINTMOVE, fn_8015B1C4, "CP_POINTMOVE"},
+    {CP_PERSONMOVE, fn_8015B488, "CP_PERSONMOVE"},
+    {CP_NOMOVE, fn_8015B598, "CP_NOMOVE"},
+    {CP_NEARESTJOBMOVE, fn_8015B614, "CP_NEARESTJOBMOVE"},
+    {CP_LOOTERMOVE, fn_8015B738, "CP_LOOTERMOVE"},
+    {CP_SAFETYMOVE, fn_8015B8B4, "CP_SAFETYMOVE"},
+    {CP_NEARESTUNITMOVE, fn_8015B95C, "CP_NEARESTUNITMOVE"},
+    {CP_NEARESTUNIVEMOVENOCOST, fn_8015BA84, "CP_NEARESTUNIVEMOVENOCOST"},
+    {CP_RUNAWAYMOVE, fn_8015BBAC, "CP_RUNAWAYMOVE"},
+    {CP_EVENTMOVE, fn_8015BBB4, "CP_EVENTMOVE"},
+    {CP_RANDOMMOVE, fn_8015BD44, "CP_RANDOMMOVE"},
+    {CP_ESCAPEMOVE, fn_8015BF88, "CP_ESCAPEMOVE"},
+    {CP_BREAKMOVE, fn_8015C8B8, "CP_BREAKMOVE"},
+    {CP_TERRAINMOVE, fn_8015CA88, "CP_TERRAINMOVE"},
+    {CP_TERRAINGROUPMOVE, fn_8015CA90, "CP_TERRAINGROUPMOVE"},
+    {CP_TALKMOVE, fn_8015CA98, "CP_TALKMOVE"},
+    {CP_ROUTEMOVE, fn_8015CC24, "CP_ROUTEMOVE"},
+    {CP_NEARESTUNITMOVEINDIRECT, fn_8015CE40, "CP_NEARESTUNITMOVEINDIRECT"},
+    {CP_TALKNOMOVE, fn_8015D14C, "CP_TALKNOMOVE"},
+    {CP_TEAMCOMMANDERMOVE, fn_8015D290, "CP_TEAMCOMMANDERMOVE"},
+    {CP_ATTACKABLEUNITMOVE, fn_8015D474, "CP_ATTACKABLEUNITMOVE"},
+    {CP_FLYINGUNITMOVE, fn_8015D59C, "CP_FLYINGUNITMOVE"},
+    {CP_RETURNMOVE, fn_8015D768, "CP_RETURNMOVE"},
+    {CP_DETACHUNITMOVE, fn_8015D868, "CP_DETACHUNITMOVE"},
+    {CP_NEARESTUNITRESCUEMOVE, fn_8015DA04, "CP_NEARESTUNITRESCUEMOVE"},
+    {CP_NEARESTUNITFORCERESCUEMOVE, fn_8015DB34, "CP_NEARESTUNITFORCERESCUEMOVE"},
+    {CP_NEARESTTORCHMOVE, fn_8015DC64, "CP_NEARESTTORCHMOVE"},
+    {CP_RANDOMREWARPMOVE, fn_8015DE48, "CP_RANDOMREWARPMOVE"},
+    {CP_SAFETYREWARPMOVE, fn_8015E238, "CP_SAFETYREWARPMOVE"},
+    {CP_NEARESTUNITSTEALMOVE, fn_8015E61C, "CP_NEARESTUNITSTEALMOVE"},
+
+    {CP_CHECKINVADE, fn_8015E750, "CP_CHECKINVADE"},
+    {CP_CHECKLYCANTHROPE, fn_8015E8B4, "CP_CHECKLYCANTHROPE"},
+    {CP_USEITEM, fn_8015E95C, "CP_USEITEM"},
+    {CP_USETRAPITEM, fn_8015EA68, "CP_USETRAPITEM"},
+    {CP_CHECKHP, fn_8015EC54, "CP_CHECKHP"},
+    {CP_CHECKREADYTOLYCANTHROPE, fn_8015ECEC, "CP_CHECKREADYTOLYCANTHROPE"},
+    {CP_CHECKBEASTPOINT, fn_8015EDC8, "CP_CHECKBEASTPOINT"},
+    {CP_METAMORPHOSE, fn_8015EE6C, "CP_METAMORPHOSE"},
+    {CP_CHECKLINKUNIT, fn_8015EF74, "CP_CHECKLINKUNIT"},
+    {CP_CHECKDISTANCE, fn_8015F07C, "CP_CHECKDISTANCE"},
+
+    {CP_ADJUSTIDO, fn_8015F2DC, "CP_ADJUSTIDO"},
+    {CP_ADJUSTTEAMIDO, fn_8015F408, "CP_ADJUSTTEAMIDO"},
+    {CP_RESTOREIDO, fn_8015F524, "CP_RESTOREIDO"},
+
+    {CP_RET, fn_8015F604, "CP_RET"},
+    {CP_END, fn_8015F62C, "CP_END"},
+    {CP_YIELD, fn_8015F5E8, "CP_YIELD"},
+};
+#pragma pop
+#endif
+
 #if TARGET_PC
 extern FE10_PROTO AiCmd* fn_80076F54(p32arg);
 extern FE10_PROTO void* fn_80077064(p32arg);
@@ -105,56 +274,10 @@ extern FE10_PROTO u8* fn_8012CE54(p32arg);
 #else
 extern u8* fn_8012CE54(u32);
 #endif
-extern u8 lbl_803872D8[];
-extern u8 lbl_803872E8[];
-extern u8 lbl_80387298[];
-extern u8 lbl_803872A8[];
-extern char lbl_804CE320[4];
-extern void fn_8015960C(Unit*);
-
-struct Entry {
-    int key;
-    void (*fn)(Unit*);
-    int pad;
-};
-
-static inline Entry* FindOp(AiCmd* c) {
-    int n;
-    int key;
-    int h;
-    Entry* m;
-    Entry* e;
-    e = (Entry*)lbl_8036A780;
-    n = 0x52;
-    key = c->op;
-    while (n > 0) {
-        h = n / 2;
-        m = e + h;
-        if (e[h].key < key) {
-            e = m + 1;
-            n -= h + 1;
-        } else {
-            n = h;
-        }
-    }
-    return e;
-}
-
-static inline void RunCmd(Unit* u) {
-    Entry* e;
-    u32 old;
-    e = FindOp(lbl_804CB8B8);
-    old = *(volatile u32*)&u->w3B4;
-    if (lbl_804CB8B8->fl & 0x20) {
-        u->w3B4 |= 0x80000;
-    }
-    e->fn(u);
-    if (old & 0x80000) {
-        u->w3B4 |= 0x80000;
-    } else {
-        u->w3B4 &= ~0x80000;
-    }
-}
+extern FilterVt lbl_803872D8[1];
+extern FilterVt lbl_803872E8[1];
+extern FilterVt lbl_80387298[1];
+extern FilterVt lbl_803872A8[1];
 
 #pragma use_lmw_stmw off
 void fn_80159364(Unit* u) { fn_80129550(u, lbl_804CB8B4); }
@@ -658,10 +781,10 @@ void fn_8015A59C(Unit* u) {
     fn_80129550(u, lbl_804CB8B4);
 }
 
-extern u8 lbl_80387218[];
-extern u8 lbl_80387208[];
-extern u8 lbl_803871F8[];
-extern u8 lbl_80387318[];
+extern FilterVt lbl_80387218[1];
+extern FilterVt lbl_80387208[1];
+extern FilterVt lbl_803871F8[1];
+extern FilterVt lbl_80387318[1];
 extern void fn_80129170(void*, void*);
 extern void fn_80129160(void*);
 #if TARGET_PC

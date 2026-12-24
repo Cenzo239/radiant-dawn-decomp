@@ -1,5 +1,21 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 
+int fn_8017F400(void);
+int fn_8017F408(void);
+int fn_8017F410(void);
+u8* fn_80179710(u8* bar, int del);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+ScrollBarVt lbl_80387C60[1] = { { 0, 0, fn_8017F408, fn_8017F400, fn_8017F410, fn_80179710 } };
+
+/* Message of the C++ library when an allocation fails (it goes to stderr, then the program aborts). It is the string
+ * of an inline function: such strings are not pooled and every object that uses the function has a weak copy. The link
+ * kept the copy of this file; the units with fn_801FEA10, fn_80204A08, fn_8023CD24, ... use it by name. */
+__declspec(weak) char lbl_80387C78[] = "Memory allocation failure";
+#endif
+
+/* The virtual functions of the scroll bar that are inline in the original: they come after the file's last function. */
 int fn_8017F400(void) { return 1; }
 int fn_8017F408(void) { return 0; }
 int fn_8017F410(void) { return 0; }

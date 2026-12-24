@@ -10,7 +10,7 @@ extern u8* fn_80066130(void*, int, int, int);
 extern void fn_8016EFC8(Unit*, int, int, int, u16, int, int, int);
 
 #pragma use_lmw_stmw on
-u8 fn_8015FDA4(Unit* u) {
+int fn_8015FDA4(Unit* u) {
     
     s16 bx;
     int ux;

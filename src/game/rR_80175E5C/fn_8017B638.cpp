@@ -28,9 +28,6 @@ struct Filter {
 };
 
 extern "C" {
-extern char lbl_804CB8CA;
-extern void* lbl_804CB8CC;
-extern u8 lbl_80387B88[], lbl_80387BB0[], lbl_80387C38[];
 void fn_803031CC();
 void fn_80302B80(int, int);
 void fn_80303200(int, int, int, int, int);

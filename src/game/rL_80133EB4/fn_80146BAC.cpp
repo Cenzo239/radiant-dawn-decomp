@@ -1,160 +1,14 @@
+/* The weather of the map (link unit 801442E0-80146FF8; names guessed): the scripts of its processes, the start of the
+ * sandstorm and of the rain, the snow of every frame, and fn_80146BAC, which changes the weather. */
 #include "game/rL_80133EB4/map3d.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80369AF8) */
 extern "C" {
 extern MapModel* fn_8013B9A8(void);
-extern u8* fn_8000F470(void);
-extern int fn_80011F38(void);
-extern int fn_80011E28(void);
-extern int fn_80011EB4(void);
-extern int fn_80011FC4(void);
-extern void fn_80019D9C(void*);
-#if TARGET_PC
-extern FE10_PROTO void fn_8000FEA0(p32arg, void*);
-#else
-extern void fn_8000FEA0(int, void*);
-#endif
 extern void fn_80312378(void*, void*, void*);
-extern void fn_800F8810(void*);
-extern void fn_80022254(void*, int);
-extern void fn_80307F10(void*, int, int);
-extern void fn_80021F7C(int, int, int, int);
-extern void fn_80021CB4(int, int, int, int);
-extern void fn_80021E20(int, int, int, int, int);
-extern void fn_80021D18(int, int, int, int, int, int);
-extern void fn_80021E8C(int, int, int, int, int);
-extern void fn_80021D9C(int, int, int, int, int, int);
-extern void fn_80021808(int, int, int, int, int);
-struct GXC4 { u8 r, g, b, a; };
-extern void* fn_80007F10(void*);
-extern void fn_80305A40(void*, void*, int, int, int, int, int, int);
-extern void fn_80305C94(void*, int, int, int, int, int, f32, f32, f32);
-extern int fn_80012170(void);
-extern int fn_800121C8(int);
-extern void fn_80306EA0(int, GXC4);
-extern void fn_80021FF0(int, int);
-#if TARGET_PC
-extern FE10_PROTO void fn_80141334(p32arg);
-#else
-extern void fn_80141334(int);
-#endif
-extern int fn_80011E80(void);
-#if TARGET_PC
-extern FE10_PROTO void fn_800138B8(void*, void*, void*, p32arg, p32arg);
-#else
-extern void fn_800138B8(void*, void*, void*, int, int);
-#endif
-extern void fn_80313484(Vec*, Vec*, Vec*);
-extern f32 fn_80313508(Vec*);
-extern void fn_803134C4(Vec*, Vec*);
-#if TARGET_PC
-extern FE10_PROTO void fn_800125A8(void*, void*, void*, p32arg);
-extern FE10_PROTO void fn_80013CF0(void*, void*, p32arg);
-#else
-extern void fn_800125A8(void*, void*, void*, int);
-extern void fn_80013CF0(void*, void*, int);
-#endif
-extern void fn_800140A0(void*, void*);
 
-void fn_80142C44(void) {
-    u8 tex[0x20];
-    u8 view[0x30];
-    u8 cam[0x30];
-    int b;
-    int a;
-    int c;
-    int d;
-    a = fn_80011F38();
-    b = fn_80011E28();
-    c = fn_80011EB4();
-    d = fn_80011FC4();
-    fn_80019D9C(cam);
-    fn_8000FEA0(0, view);
-    fn_80312378(view, cam, view);
-    fn_800F8810(tex);
-    fn_80022254(tex, c);
-    fn_80307F10(view, d, 0);
-    fn_80021F7C(a, 0, 0, d);
-    fn_80021CB4(b, a, c, 4);
-    fn_80021E20(b, 0xF, 0xF, 0xF, 0);
-    fn_80021D18(b, 0, 0, 0, 1, 0);
-    fn_80021E8C(b, 7, 6, 4, 0);
-    fn_80021D9C(b, 1, 0, 0, 1, 0);
-    fn_80021808(4, 0, 1, 0, 0);
-}
-
-void fn_80143054(void* a, void* b, int c, int d) {
-    u8 m[0x30];
-    void* e = fn_80007F10(a);
-    MapModel* mm;
-    fn_80019D9C(m);
-    fn_800138B8(a, e, b, c, d);
-    mm = fn_8013B9A8();
-    if (mm && *(void**)((u8*)mm + 0x14)) {
-        if (((u8*)mm)[0x60] & 1) {
-            fn_80141334(fn_80011E80());
-        }
-        {
-            u8* cam = fn_8000F470();
-            Vec v = {0.0f, 1.0f, 0.0f};
-            fn_80313484((Vec*)(cam + 0xE0), (Vec*)(cam + 0xD4), &v);
-            if (fn_80313508(&v) > 0.0f) {
-                fn_803134C4(&v, &v);
-                if (v.y < 0.0f) v.y *= -1.0f;
-            }
-            fn_800125A8(a, e, b, c);
-            fn_80013CF0(a, b, c);
-            fn_800140A0(a, b);
-        }
-    }
-}
-
-void fn_80143180(void* arg) {
-    u8 tex[0x20];
-    u8 m0[0x30];
-    u8 m1[0x30];
-    MapModel* mm = fn_8013B9A8();
-    if (mm) {
-        u8* o = (u8*)mm->x10;
-        o = *(u8**)((u8*)mm + 0x14);
-        if (o && ((u8*)mm)[0x57]) {
-            int b, a, c, d, e, f;
-            fn_80007F10(arg);
-            fn_80019D9C(m0);
-            fn_8000FEA0(0, m1);
-            fn_80312378(m1, m0, m1);
-            fn_80305A40(tex, *(void**)(o + 0x3C), 0x130, 0x1C0, 4, 0, 0, 0);
-            fn_80305C94(tex, 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
-            a = fn_80011F38();
-            b = fn_80011E28();
-            c = fn_80011EB4();
-            d = fn_80011FC4();
-            e = fn_80012170();
-            f = fn_800121C8(e);
-            {
-                u8 v = ((u8*)mm)[0x57];
-                GXC4 col;
-                col.r = v;
-                col.g = v;
-                col.b = v;
-                col.a = v;
-                fn_80306EA0(e, col);
-            }
-            fn_80021FF0(b, f);
-            fn_80307F10(m1, d, 0);
-            fn_80021F7C(a, 0, 0, d);
-            fn_80022254(tex, c);
-            fn_80021CB4(b, a, c, 4);
-            fn_80021E20(b, 0, 8, 0xE, 0xF);
-            fn_80021D18(b, 0, 0, 0, 1, 0);
-            fn_80021E8C(b, 7, 7, 7, 0);
-            fn_80021D9C(b, 0, 0, 0, 1, 0);
-            if (((u8*)mm)[0x60] & 2) fn_80141334(b);
-        }
-    }
-}
-
-/* ---- Weather processes: link unit 80144324-80146FBC. */
 struct WeatherP {
     u8 pad0[0x30];
     u8 x30, x31, x32, x33, x34, pad35;
@@ -169,15 +23,14 @@ struct WeatherP {
     u8 x78, x79, x7a, pad7b;
     void* x7c;
 };
-struct ParticleList;
+class WeatherParticles; /* fn_8014531C.cpp */
 struct RainP {
     u8 pad0[0x30];
     u8 x30; s8 x31; u8 x32, pad33;
     f32 x34;
     void* x38;
-    ParticleList* x3c;
+    WeatherParticles* x3c;
 };
-extern u8 lbl_80369AF8[]; /* "zmap/common.tpl", +0x10 "rain", +0x15 "EID_AIR_WAVE_2D" */
 extern void* fn_80083B84(void*);
 extern int fn_80068D74(void);
 struct PNode { PNode* n; PNode* p; u8 x8[0x18]; };
@@ -187,6 +40,47 @@ extern void fn_80145078(RP2*, WeatherP*);
 extern int fn_80144BAC(void*, Vec*, u8);
 extern void fn_80010788(int, int, void*, void*);
 extern void fn_80144CD0(void*);
+extern void* fn_8001D3B4(const char* path); /* read a texture file */
+
+/* E_MapSandStorm */
+struct SandStorm {
+    u8 pad0[0x30];
+    u8 x30;
+    s8 sound;  /* 0x31: a sound to stop at the end, -1 = none */
+    u8 pad32[2];
+    f32 x[2];  /* 0x34: offset of its two layers, x */
+    f32 y[2];  /* 0x3C: and y */
+    Vec cam;   /* 0x44: where the camera looked in the last frame */
+    void* tpl; /* 0x50 */
+};
+
+#if TARGET_PC
+extern u8 lbl_80386540[];
+#else
+extern void* lbl_80386540[7];
+#endif
+
+/* Starts the sandstorm; fn_80144938 moves it. */
+void fn_80144888(SandStorm* p) {
+    WeatherP* w = (WeatherP*)fn_80083B84(lbl_80386540);
+    w->x34 = 0x40;
+    p->tpl = fn_8001D3B4("zmap/common.tpl");
+    p->cam.x = 0.0f;
+    p->cam.y = 0.0f;
+    p->cam.z = 0.0f;
+    p->sound = -1;
+    p->x[0] = 0.0f;
+    p->y[0] = 0.0f;
+    p->x[1] = 0.0f;
+    p->y[1] = 0.0f;
+    if (w->x32 == 0) {
+        w->x6c = 2.0f;
+        w->x70 = 1.0f;
+    } else {
+        w->x6c = 3.0f;
+        w->x70 = 0.5f;
+    }
+}
 
 #if TARGET_PC
 /* Host: fe10/gekko.h */
@@ -220,12 +114,10 @@ static inline PNode* Next(PL* l, PNode* q) {
 #if TARGET_PC
 extern u8 lbl_80386490[];
 extern u8 lbl_803864B4[];
-extern u8 lbl_80386540[];
 #define sMapSnow (lbl_803864B4 + 0x24)
 #define sKanekoRain (lbl_803864B4 + 0x44)
 #define sMapWave (lbl_803864B4 + 0x68)
 #else /* the port takes the data objects from the dtk split */
-extern void* lbl_80386540[7];
 extern void fn_801442E0(void*);
 extern void fn_80144324(void*);
 extern void fn_80144B2C(void*);
@@ -233,7 +125,7 @@ extern void fn_80144BA8(void*);
 extern void fn_801458B4(void*);
 extern void fn_8014597C(void*);
 #pragma push
-#pragma readonly_strings on /* the names are .rodata */
+#pragma pool_strings off /* the names are objects of their own, not part of the pool */
 void* lbl_80386490[9] = {
     (void*)0x2003, (void*)"E_MapCloud", (void*)0x1007, (void*)0x2004, (void*)fn_801442E0, (void*)0x100A,
     (void*)0x201A, (void*)fn_80144324, 0,
@@ -301,7 +193,6 @@ extern void fn_8031292C(void*, f32, f32, f32);
 extern void fn_80312DB4(void*, Vec*, Vec*);
 extern void* fn_800791B0(int);
 extern u32 fn_80089ED0(void);
-extern void* fn_8001D3B4(void*);
 extern void DCFlushRange(void*, u32);
 
 void fn_801461D8(void* s_) { SnowP* s = (SnowP*)s_;
@@ -338,7 +229,7 @@ void fn_801461D8(void* s_) { SnowP* s = (SnowP*)s_;
     {
         void* o = w->x7c;
         if (o) {
-            int k = fn_80007630(o, (char*)lbl_80369AF8 + 0x10);
+            int k = fn_80007630(o, "rain");
             if (k >= 0) {
                 u8* tbl = fn_800080B8(o);
                 {
@@ -356,7 +247,7 @@ void fn_801461D8(void* s_) { SnowP* s = (SnowP*)s_;
             }
         }
     }
-    s->x3c = fn_8001D3B4(lbl_80369AF8);
+    s->x3c = fn_8001D3B4("zmap/common.tpl");
     s->x40 = fn_800791B0((s->x34 << 3) * 6);
     {
         u32 a, b;
@@ -395,7 +286,7 @@ extern void fn_801469D4(void*);
 extern void fn_80146A44(void*);
 extern void fn_80146A48(void);
 #pragma push
-#pragma readonly_strings on
+#pragma pool_strings off
 static void* sKanekoRain[9] = {
     (void*)0x2003, (void*)"E_KanekoRain", (void*)0x1007, (void*)0x2004, (void*)fn_80146928, (void*)0x100A,
     (void*)0x201A, (void*)fn_801469BC, 0,
@@ -419,11 +310,9 @@ extern void fn_80135F90(MapModel*, int, void*, int, int, int);
 #endif
 extern void fn_801444B8(void);
 extern void fn_8014531C(RainP*);
-extern void fn_80144888(void*);
 extern void* fn_800E4060(const char*, void*);
 extern int fn_8013B664(MapModel*);
 struct W1 { u8 pad0[0x30]; f32 x30; f32 x34; void* x38; };
-struct WD { u8 pad0[0x30]; u8 x30; };
 struct WF { u8 pad0[0x30]; u8* x30; };
 
 void fn_80146BAC(WeatherP* w, int kind) {
@@ -444,7 +333,7 @@ void fn_80146BAC(WeatherP* w, int kind) {
                 b->x34 = 0;
                 a->x30 = 0.0f;
                 a->x34 = 0.0f;
-                a->x38 = fn_8001D3B4(lbl_80369AF8);
+                a->x38 = fn_8001D3B4("zmap/common.tpl");
                 fn_80135F90(fn_8013B9A8(), 0, (void*)fn_801444B8, 0, 0x40E0, 2);
                 break;
             }
@@ -469,7 +358,7 @@ void fn_80146BAC(WeatherP* w, int kind) {
             }
             case 0xB:
             {
-                WD* d = (WD*)fn_80081050(lbl_803864B4, w);
+                SandStorm* d = (SandStorm*)fn_80081050(lbl_803864B4, w);
                 d->x30 = 0;
                 fn_80144888(d);
                 break;
@@ -498,7 +387,7 @@ void fn_80146BAC(WeatherP* w, int kind) {
             }
             case 0xB:
             {
-                WD* d = (WD*)fn_80081050(lbl_803864B4, w);
+                SandStorm* d = (SandStorm*)fn_80081050(lbl_803864B4, w);
                 d->x30 = 0;
                 fn_80144888(d);
                 break;
@@ -507,7 +396,7 @@ void fn_80146BAC(WeatherP* w, int kind) {
             case 0x14:
             {
                 WF* f = (WF*)fn_80081050(sMapWave, w);
-                u8* e = (u8*)fn_800E4060((char*)lbl_80369AF8 + 0x15, f);
+                u8* e = (u8*)fn_800E4060("EID_AIR_WAVE_2D", f);
                 f->x30 = e;
                 if (e) {
                     *(s16*)(*(u8**)(e + 0x30) + 8) = 800;

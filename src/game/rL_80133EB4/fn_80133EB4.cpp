@@ -1,5 +1,6 @@
 /* Quadtree over mesh bounding boxes, and the save/load of map render settings. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 
 extern "C" {
 
@@ -25,8 +26,6 @@ struct QTNode {
     QTNode* kid[4];   /* 0x24 */
 };
 
-extern Vec lbl_80369450;
-extern Vec lbl_8036945C;
 extern int fn_80020F04(Vec*, Vec*);
 
 void fn_80133EB4(QTNode* n);
@@ -77,18 +76,14 @@ void fn_80133EB4(QTNode* n) {
 
 #pragma auto_inline off
 
-/* Named literals: the build links fn_80134024 alone (its own unit) and copies it
- * into the next unit's TU, where fresh 10000.0f literals would shift that pool. */
-extern const f32 lbl_804CDE40; /* 10000.0f */
-extern const f32 lbl_804CDE44; /* -10000.0f */
 int fn_80134024(QTNode* n) {
     Mesh* m;
     int i;
     if (n->count == 0) return 0;
     m = n->head;
     if (m == 0) {
-        n->min.z = lbl_804CDE40;
-        n->max.z = lbl_804CDE44;
+        n->min.z = 10000.0f;
+        n->max.z = -10000.0f;
     } else {
         n->min.z = m->minz;
         n->max.z = m->maxz;
@@ -191,37 +186,38 @@ void fn_8013450C(QTNode* n, QTNode* parent) {
     }
 }
 
-extern char lbl_803694D4[];
-extern int fn_80291188(const char*, const char*);
+extern int fn_80291188(const char*, const char*); /* strcmp */
 
+/* The name of a weather number. */
 const char* fn_80134624(u32 i) {
     switch (i) {
-    case 0: return lbl_803694D4;
-    case 1: return lbl_803694D4 + 5;
-    case 2: return lbl_803694D4 + 0xA;
-    case 3: return lbl_803694D4 + 0x13;
-    case 4: return lbl_803694D4 + 0x1C;
-    case 5: return lbl_803694D4 + 0x1F;
-    case 6: return lbl_803694D4 + 0x24;
-    case 7: return lbl_803694D4 + 0x29;
-    case 8: return lbl_803694D4 + 0x2C;
-    case 9: return lbl_803694D4 + 0x31;
-    case 10: return lbl_803694D4 + 0x36;
-    case 11: return lbl_803694D4 + 0x3B;
-    case 12: return lbl_803694D4 + 0x40;
-    case 13: return lbl_803694D4 + 0x45;
-    case 14: return lbl_803694D4 + 0x48;
-    case 15: return lbl_803694D4 + 0x4B;
-    case 16: return lbl_803694D4 + 0x4E;
-    case 17: return lbl_803694D4 + 0x51;
-    case 18: return lbl_803694D4 + 0x56;
-    case 19: return lbl_803694D4 + 0x5B;
-    case 20: return lbl_803694D4 + 0x62;
-    case 21: return lbl_803694D4 + 0x67;
-    default: return lbl_803694D4 + 0x6C;
+    case 0: return STR_CLEAR;
+    case 1: return STR_CLOUDY;
+    case 2: return STR_CLOUDY_LOW;
+    case 3: return STR_CLOUDY_CLEAR;
+    case 4: return STR_RAIN;
+    case 5: return STR_LIGHT_RAIN;
+    case 6: return STR_HEAVY_RAIN;
+    case 7: return STR_SNOW;
+    case 8: return STR_LIGHT_SNOW;
+    case 9: return STR_BLIZZARD;
+    case 10: return STR_DESERT;
+    case 11: return STR_SANDSTORM;
+    case 12: return STR_HOT_SAND;
+    case 13: return STR_STORM;
+    case 14: return STR_WAVES;
+    case 15: return STR_MIST;
+    case 16: return STR_NIGHT;
+    case 17: return STR_SUNSET;
+    case 18: return STR_SUNRISE;
+    case 19: return STR_SPARKS;
+    case 20: return STR_LAVA;
+    case 21: return STR_INDOORS;
+    default: return STR_NO_WEATHER;
     }
 }
 
+/* The weather number of a name, 21 (indoors) for an unknown one. */
 int fn_801347B0(const char* name) {
     int i;
     for (i = 0; i < 0x16; i++) {
@@ -230,26 +226,6 @@ int fn_801347B0(const char* name) {
     return 0x15;
 }
 
-struct Color { u8 r, g, b, a; };
-extern u8 lbl_804CB830;
-extern u8 lbl_804CB834[4];
-extern u8 lbl_804CB838;
-extern u8 lbl_804CB839;
-extern u8 lbl_804CB83A;
-extern u8 lbl_804CB83B;
-extern Color lbl_804CB83C;
-extern u16 lbl_804CB840;
-extern u16 lbl_804CB842;
-extern u16 lbl_804CB844;
-extern s8 lbl_804CB846;
-extern s16 lbl_804CB848;
-extern s16 lbl_804CB84A;
-extern u8 lbl_804CB84C;
-extern u8 lbl_804CB84D;
-extern u8 lbl_804CB84E;
-extern Color lbl_80413BE8[4];
-extern Color lbl_80413BF8[4];
-extern u8 lbl_80413C08[0x40];
 extern u8 lbl_80380928[];
 extern u8 lbl_80380940[];
 extern void fn_8008A5AC(void*, u8);

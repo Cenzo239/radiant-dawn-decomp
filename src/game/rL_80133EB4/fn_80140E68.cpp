@@ -16,11 +16,20 @@ struct MM {
     u8 pade0[4];
     u8 xe4[0x30];
 };
+/* A camera (GCamera of rA_800068A0/fn_8000F48C.cpp); only its view matrix is used here. */
+struct Camera {
+    u8 pad0[0xA4];
+    Mtx view; /* 0xA4 */
+    u8 padD4[0x150 - 0xD4];
+};
 #define FIFO (*(volatile f32*)0xCC008000)
 extern "C" {
 static const Color sC1 = {0, 0, 0, 0xFF};
 static const Color sC2 = {0, 0xFF, 0, 0xFF};
-extern u8 lbl_80413D50[];
+extern Camera lbl_80413D50; /* the current camera mirrored on the water */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+Camera lbl_80413D50;
+#endif
 extern MM* fn_8013B9A8(void);
 extern void* fn_8000F470(void);
 extern int fn_80140C8C(void*, Mtx*, f32);
@@ -94,14 +103,14 @@ void fn_80140E68(void) {
     f32 h = mm->x5c * (5.0f * mm->scale);
     h += v.y;
     void* cam = fn_8000F470();
-    u8* q = lbl_80413D50;
+    Camera* q = &lbl_80413D50;
     fn_80140C8C(cam, &md, h);
     fn_8000F7F4(cam, q);
     fn_8000F468(q);
     fn_8000F9C8(q, 0, 0, 0x130, 0x1C0);
     fn_8000F9E8(q, 0.0f, 0.0f, 304.0f, 448.0f);
     fn_800100C8(0);
-    fn_80312378(q + 0xA4, &md, q + 0xA4);
+    fn_80312378(&q->view, &md, &q->view);
     fn_8000FA30(q);
     fn_80011274();
     u32* p = fn_8013B260(mm, 0);

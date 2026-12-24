@@ -1,11 +1,12 @@
-#include "game/rQ_80163178/base.h"
+/* fn_80175444: draws the logos at the start of the game, every frame (process "E_OpeningLogo", fn_80175294.cpp): the picture
+   of the process over the whole screen, and while the picture changes the next one over it, more opaque every frame. */
+#include "game/rQ_80163178/u_80175294.h"
 #pragma use_lmw_stmw on
 struct GXC { u8 r, g, b, a; };
 struct Mx { f32 m[3][4]; };
 struct Mx4 { f32 m[4][4]; };
 struct TO { u32 d[8]; };
 struct TL { u32 d[3]; };
-struct Mv { u8 pad[0x30]; void* res; u32 cur; u32 next; u8 pad3C[8]; u32 total; u32 left; };
 extern "C" {
 void fn_8002230C(void);
 void fn_80308090(f32, f32, f32, f32, f32, f32);
@@ -71,7 +72,7 @@ static inline void Fog(int z) {
     fn_80307298(0, 0.0f, 0.0f, 0.0f, 0.0f, c);
 }
 #define FIFO (*(volatile s16*)0xCC008000)
-static inline void CaseA(Mv* s) {
+static inline void CaseA(LogoProc* s) {
     TL tl2;
     TL tl;
     TO to2;
@@ -117,7 +118,7 @@ static inline void CaseA(Mv* s) {
         fn_80307E98(&mv, 0);
         fn_80021784(0);
         fn_80021BA4(1, 4, 5, 0);
-        fn_80006B84(s->res, &to, &tl, 0, s->cur);
+        fn_80006B84(s->pic, &to, &tl, 0, s->page);
         fn_80022254(&to, 0);
         fn_80306054(&tl, 0);
         fn_80304314(0x80, 0, 4);
@@ -125,18 +126,18 @@ static inline void CaseA(Mv* s) {
         FIFO = 0x260; FIFO = z; FIFO = -100; FIFO = 1; FIFO = z;
         FIFO = 0x260; FIFO = 0x1c0; FIFO = -100; FIFO = 1; FIFO = 1;
         FIFO = z; FIFO = 0x1c0; FIFO = -100; FIFO = z; FIFO = 1;
-        if (s->next != s->cur) {
+        if (s->nextPage != s->page) {
             int a;
-            s->left--;
-            a = 255.9f * ((f32)(s->total - s->left) / (f32)s->total);
-            if (s->left == 0) {
-                s->cur = s->next;
+            s->fadeLeft--;
+            a = 255.9f * ((f32)(s->fadeLen - s->fadeLeft) / (f32)s->fadeLen);
+            if (s->fadeLeft == 0) {
+                s->page = s->nextPage;
             }
                     SetA(a);
             fn_80021BF4(1);
             fn_80021CB4(0, 0, 0, 4);
             fn_80021EF8(0, 0);
-            fn_80006B84(s->res, &to2, &tl2, 0, s->next);
+            fn_80006B84(s->pic, &to2, &tl2, 0, s->nextPage);
             fn_80022254(&to2, 0);
             fn_80306054(&tl2, 0);
             fn_80304314(0x80, 0, 4);
@@ -146,7 +147,7 @@ static inline void CaseA(Mv* s) {
             FIFO = 0; FIFO = 0x1c0; FIFO = -90; FIFO = 0; FIFO = 1;
         }
         }
-extern "C" void fn_80175444(Mv* s) {
+extern "C" void fn_80175444(LogoProc* s) {
     Mx4 pr2;
     Mx mv2;
     TO to3;
@@ -155,7 +156,7 @@ extern "C" void fn_80175444(Mv* s) {
     GXC d1;
     int z;
     fn_8002230C();
-    switch (s->cur) {
+    switch (s->page) {
     case 0:
     case 1:
         CaseA(s);
@@ -197,7 +198,7 @@ extern "C" void fn_80175444(Mv* s) {
         fn_80307E98(&mv2, 0);
         fn_80021784(0);
         fn_80021BA4(1, 4, 5, 0);
-        fn_80006B84(s->res, &to3, &tl3, 0, s->cur);
+        fn_80006B84(s->pic, &to3, &tl3, 0, s->page);
         fn_80022254(&to3, 0);
         fn_80306054(&tl3, 0);
         fn_80304314(0x80, 0, 4);

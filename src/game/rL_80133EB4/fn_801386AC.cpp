@@ -1,24 +1,14 @@
 /* Map model: minimap render target, global object, sound and misc. queries. */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
 
 extern "C" {
 
-struct MiniMap {
-    f32 x, y, w, h;  /* 0x00 */
-    f32 tw, th;      /* 0x10 */
-    u8 pad18[4];
-    void* tex;       /* 0x1C */
-};
-
-extern MiniMap* lbl_804CB85C;
-extern MapModel* lbl_804CB860;
 extern volatile u32 lbl_804CB5F4;
-extern u8 lbl_804CB830;
-extern char lbl_803694D4[];
 extern u8 lbl_803EC898[];
-extern u8 lbl_80386090[];
+extern void* lbl_80386090[10]; /* the process that draws the minimap, fn_80138A78.cpp */
 
 extern void fn_8001F4D8(int, int, int, int, int, int, void*, int, int);
 #if TARGET_PC
@@ -76,8 +66,8 @@ extern void fn_801CA33C(Mesh*, int, int);
 extern void fn_80272624(void*, f32);
 
 void fn_80138628(void) {
-    int w = (int)lbl_804CB85C->tw;
-    int h = (int)lbl_804CB85C->th;
+    int w = (int)lbl_804CB85C->texW;
+    int h = (int)lbl_804CB85C->texH;
     fn_8001F4D8(0, 0, w, h, w, h, lbl_804CB85C->tex, 4, 1);
     fn_800104DC(0);
     fn_80011274();
@@ -86,10 +76,10 @@ void fn_80138628(void) {
 void fn_80138764(u8* p) {
     u8* v;
     *(void**)(p + 0x54) = fn_8000F470();
-    v = (u8*)fn_80078D9C(-0x150, lbl_803694D4 + 0x103, 0);
+    v = (u8*)fn_80078D9C(-0x150, STR_NO_NAME, 0);
     fn_8000F468(v);
     fn_8000F48C(v);
-    *(void**)(v + 0x120) = fn_80078D9C(-0x4000, lbl_803694D4 + 0x103, 0);
+    *(void**)(v + 0x120) = fn_80078D9C(-0x4000, STR_NO_NAME, 0);
     *(u16*)(v + 0x126) = 0x400;
     fn_80011B58(v);
     *(u8**)(p + 0x58) = v;
@@ -123,7 +113,7 @@ void fn_80138D6C(void) {
 }
 
 void fn_80138DD4(void* a, void* b) {
-    fn_80305A40(b, lbl_804CB85C->tex, (u16)lbl_804CB85C->tw, (u16)lbl_804CB85C->th, 4, 0, 0, 0);
+    fn_80305A40(b, lbl_804CB85C->tex, (u16)lbl_804CB85C->texW, (u16)lbl_804CB85C->texH, 4, 0, 0, 0);
     fn_80305C94(b, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f);
 }
 
@@ -199,7 +189,7 @@ static inline int CountBlocks(MapModel* mm) {
 }
 
 MapModel* fn_8013B920(u8 a) {
-    lbl_804CB860 = (MapModel*)fn_80078CCC(0x294, lbl_803694D4 + 0x103, 0);
+    lbl_804CB860 = (MapModel*)fn_80078CCC(0x294, STR_NO_NAME, 0);
     fn_80138E6C(lbl_804CB860);
     lbl_804CB860->xb1 = a;
     return lbl_804CB860;

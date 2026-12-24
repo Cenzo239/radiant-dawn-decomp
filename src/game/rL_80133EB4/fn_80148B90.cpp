@@ -1,5 +1,5 @@
-
-#include "game/rL_80133EB4/talk.h"
+/* Talk window: opening and closing a conversation, faces and their names. */
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma use_lmw_stmw on
 extern "C" {
 struct SB { u8 l : 1; u8 n : 7; };
@@ -45,12 +45,12 @@ static inline void TalkEnd() {
         lbl_804181AC.proc = 0;
         lbl_804181AC.cur = 0;
         fn_8014CFEC();
-        if (lbl_804CB878 & 0x80) {
+        if (lbl_804CB878.f & 0x80) {
             fn_80068C08();
-            lbl_804CB878 &= ~0x80;
+            lbl_804CB878.f &= ~0x80;
         }
         lbl_804CB700 &= ~0x8002;
-        fn_8014D364(&lbl_804CB878);
+        fn_8014D364(&lbl_804CB878.f);
         {
             Talk* t = &lbl_804181AC;
             int i;
@@ -64,7 +64,6 @@ static inline void TalkEnd() {
 void fn_80148B90(void) { TalkEnd(); }
 } /* extern "C" */
 extern "C" {
-extern u8 lbl_80413F10[];
 extern void fn_801D0A40(const char*);
 extern void fn_8014EFBC(void*, void*);
 #if TARGET_PC
@@ -73,7 +72,6 @@ extern FE10_PROTO void fn_8014CEBC(ptr32<const void>, s16, s16, void*);
 extern void fn_8014CEBC(void*, s16, s16, void*);
 #endif
 extern void fn_8014D1AC(void*, u8);
-extern const char* fn_800D0864_1(void);
 
 void fn_8014BED4(const char* a, void* parent) {
     const char* text = ((const char*(*)(const char*))fn_800D0864)(a);
@@ -81,7 +79,7 @@ void fn_8014BED4(const char* a, void* parent) {
     u32 n;
     int i;
     if (text == a) return;
-    fn_8014D310(&lbl_804CB878);
+    fn_8014D310(&lbl_804CB878.f);
     lbl_804181AC.proc = fn_800811E4(lbl_80386A98, parent);
     {
         for (i = 0; i < 5; i++) lbl_804181AC.actor[i] = 0;
@@ -118,8 +116,8 @@ void fn_8014BED4(const char* a, void* parent) {
         t->x1e9 = 0;
         ((u8*)t)[0x1AC] = 0;
     }
-    fn_8014EEEC(lbl_80413F10);
-    fn_8014D220(&lbl_804CB878);
+    fn_8014EEEC(&lbl_80413F10);
+    fn_8014D220(&lbl_804CB878.f);
     if (lbl_804CB700 & 1) {
         fn_8014B650(lbl_804181AC.proc);
     } else {
@@ -139,7 +137,7 @@ void fn_8014B244(Talk* t) {
     t->x203 = t->x202;
     k = t->x19c[t->cur200];
     if (k >= 0) {
-        fn_8014EFBC(lbl_80413F10, &t->slots[t->cur200 * 0x18]);
+        fn_8014EFBC(&lbl_80413F10, &t->slots[t->cur200 * 0x18]);
         {
             f32 y = *(f32*)(t->actor[k] + 0x3C);
             f32 x = *(f32*)(t->actor[k] + 0x38);
@@ -154,7 +152,7 @@ void fn_8014B244(Talk* t) {
                         fn_8014D1AC(t->actor[i], c);
                     } else {
                         u8 c;
-                        if (lbl_804CB878 & 1) {
+                        if (lbl_804CB878.f & 1) {
                             c = FadeA(t);
                         } else {
                             c = FadeA(t) - 0x4D;
@@ -179,7 +177,6 @@ void fn_8014B45C(void) {
 extern void* fn_80151414(void*);
 extern void* fn_80150BE8(void*);
 extern void fn_80150AEC(void*, void*, int, int);
-struct TColor;
 extern void fn_80150AC0(void*, int, int);
 extern void fn_80150AFC(void*, int, int);
 extern void fn_80150ADC(void*, int);
@@ -188,18 +185,9 @@ extern void fn_80150AD4(void*, u8);
 extern void fn_80150AE4(void*, u8);
 extern void fn_80150B18(void*, u8);
 extern int fn_801D09F0(void);
-struct TColor { u8 r, g, b, a; };
-struct TalkCfg {
-    u8 pad0[8];
-    void* x08;
-    void* x0c;
-    TColor x10;
-    s16 x14, x16, x18, x1a, x1c, x1e, x20, x22, x24;
-    u8 x26, x27, x28, x29, x2a, x2b, x2c;
-};
 extern void fn_80150B20(void*, TColor);
 struct Port { u8 pad0[0x68]; s16 x68,x6a,x6c,x6e; u8 pad70[0x12]; u8 x82,x83; };
-void fn_80148998(TalkCfg* c, int b) {
+void fn_80148998(TalkPart* c, int b) {
     Port* p = 0;
     {
         Talk* q = &lbl_804181AC;
@@ -230,7 +218,7 @@ void fn_80148998(TalkCfg* c, int b) {
     p->x83 = c->x2b;
     fn_80150B18(p, c->x2c);
     lbl_804181AC.x1e8 = 0;
-    if (b && fn_801D09F0()) lbl_804CB878 |= 0x200000;
+    if (b && fn_801D09F0()) lbl_804CB878.f |= 0x200000;
     {
         void* x = c->x08;
         if (x) {
@@ -249,55 +237,15 @@ int fn_8014B1D8(Talk* t, u8* a) {
 
 
 void fn_8014C99C(void) {
-    u32 f = lbl_804CB878;
-    lbl_804CB878 = f & ~4;
+    u32 f = lbl_804CB878.f;
+    lbl_804CB878.f = f & ~4;
     lbl_804CB700 |= 2;
     if (f & 0x8000) lbl_804CB700 |= 0x8000;
 }
 
 
-extern char lbl_804CA780[8],lbl_804CA778[8],lbl_804CA770[8],lbl_804CA768[8],lbl_804CA760[8],lbl_804CA758[8],lbl_804CA750[8],lbl_804CA748[8],lbl_804CA740[8];
-extern char lbl_80386C24[],lbl_80386C18[],lbl_80386C0C[],lbl_80386C00[],lbl_80386BF4[],lbl_80386BE8[],lbl_80386BDC[],lbl_80386BCC[],lbl_80386BC0[],lbl_80386BB4[],lbl_80386BA8[],lbl_80386B98[],lbl_80386B8C[],lbl_80386B80[];
-extern char* strcpy(char*, const char*);
-extern char* fn_80291110(char*, const char*);
-extern int fn_80291188(const char*, const char*);
-extern void* fn_8012CE54(const char*);
-extern char* fn_801246A4(void*);
-extern char* fn_8012486C(void*);
-extern char* fn_802910CC(void*, const char*, int);
-extern u8 lbl_803CA870[0x200];
-extern u8* fn_80148728(u8**);
-#define T1(a,b) if (fn_80291188(d, a) == 0) { void* v = fn_8012CE54(b); if (v) d = fn_801246A4(v); }
-#define T2(a,b) if (fn_80291188(d, a) == 0) { void* v = fn_8012CE54(b); if (v) d = fn_8012486C(v); }
-void fn_8014AE04(Talk* t, u8** s) {
-    char buf[0x40];
-    u8* q;
-    int i;
-    u8* w;
-    char* d;
-    q = t->slots;
-    for (i = 0; i < 16; i++, q += 0x18) {
-        w = fn_80148728(s);
-        if (w == 0) return;
-        d = buf;
-        strcpy(d, lbl_804CA780);
-        fn_80291110(d, (char*)w);
-        T1(lbl_804CA778,lbl_804CA770);
-        T1(lbl_80386C24,lbl_80386C18);
-        T1(lbl_80386C0C,lbl_80386C00);
-        T1(lbl_80386BF4,lbl_80386BE8);
-        T1(lbl_804CA768,lbl_804CA760);
-        T2(lbl_80386BDC,lbl_804CA758);
-        T2(lbl_80386BCC,lbl_80386BC0);
-        T2(lbl_80386BB4,lbl_80386BA8);
-        T2(lbl_80386B98,lbl_80386B8C);
-        T2(lbl_80386B80,lbl_804CA750);
-        if (fn_80291188(d, lbl_804CA748) == 0) { void* v = *(void**)lbl_803CA870; if (v) d = fn_801246A4(v); }
-        if (fn_80291188(d, lbl_804CA740) == 0) { void* v = *(void**)lbl_803CA870; if (v) d = fn_8012486C(v); }
-        fn_802910CC(q, d, 0x18);
-    }
-}
-extern int fn_8014D070(void*);
+void fn_8014AE04(Talk* t, u8** s) { TalkReadFaces(t, s); }
+
 void fn_8014B0C8(Talk* t, int* n) {
     int k;
     (*n)++;

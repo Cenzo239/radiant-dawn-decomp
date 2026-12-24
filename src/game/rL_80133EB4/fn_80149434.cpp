@@ -1,5 +1,5 @@
 /* Talk script control-code interpreter (one script token per call). */
-#include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80148604.h"
 #pragma use_lmw_stmw off
 #pragma auto_inline off
 
@@ -49,33 +49,8 @@ public:
     virtual void v6();
     virtual void v7(int);
 };
-class Inp {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual u32 v16();
-};
 
 extern "C" {
-extern u32 lbl_804CB878;
-extern u32 lbl_804CB700;
-extern Inp* lbl_804CB5B8;
-extern u8 lbl_80413F10[];
-
 extern int fn_8014CA74(u32*, u32);
 extern void fn_8014CA80(u32*, u32);
 extern void fn_8014CA64(u32*, u32);
@@ -91,18 +66,9 @@ extern void fn_8014CAC4(void*, int);
 extern void fn_8014CACC(void*);
 extern void fn_8014CAD8(void*);
 extern f32 fn_8014CAE4(void);
-extern void fn_8014CF98(void);
-#if TARGET_PC
-extern FE10_PROTO ptr32<void> fn_8014A4C8(TalkI*);
-#else
 extern void* fn_8014A4C8(TalkI*);
-#endif
 extern Portrait* fn_8014A504(TalkI*);
-#if TARGET_PC
-extern FE10_PROTO ptr32<void> fn_8014A578(TalkI*);
-#else
 extern void* fn_8014A578(TalkI*);
-#endif
 extern int fn_8014A5A8(TalkI*, u8**);
 extern void fn_8014A63C(TalkI*, u8**);
 extern void fn_8014A6CC(TalkI*, u8**);
@@ -112,7 +78,6 @@ extern void* fn_8014ADEC(TalkI*);
 extern void fn_8014AE04(TalkI*, u8**);
 extern void fn_8014B0C8(TalkI*, u8**);
 extern u8 fn_8014B1D8(TalkI*, void*);
-extern char* fn_80148728(u8**);
 extern int fn_80148858(u8**);
 extern int fn_8014893C(s8);
 extern void fn_8014EE88(void*);
@@ -137,10 +102,7 @@ extern void fn_80151AA0(void*, int, int);
 #endif
 extern void fn_800C660C(void*, int, int);
 extern int fn_800C7FA0(void);
-extern void* fn_800D4228(void*);
 extern void fn_800D3C30(void*, int);
-extern void fn_800D3BCC(void*, int);
-extern void fn_800C835C(int, int);
 extern Snd* fn_8024F594(int);
 #if TARGET_PC
 extern FE10_PROTO int fn_802502E0(p32arg);
@@ -148,13 +110,6 @@ extern FE10_PROTO int fn_802502E0(p32arg);
 extern int fn_802502E0(int);
 #endif
 extern void fn_80255E48(int, char*, f32);
-extern void fn_80253EE4(char*, f32);
-#if TARGET_PC
-extern FE10_PROTO void* fn_800D4188(char*, p32arg);
-#else
-extern void* fn_800D4188(char*, int);
-#endif
-extern void fn_800D42A0(char*);
 extern void fn_80094648(char*, int, int, int, int, int);
 #if TARGET_PC
 extern FE10_PROTO ptr32<void> fn_800DEAE8(char*);
@@ -163,15 +118,13 @@ extern FE10_PROTO void fn_800DF56C(ptr32<const void>, int);
 extern void* fn_800DEAE8(char*);
 extern void fn_800DF56C(void*, int);
 #endif
-extern int fn_80291188(void*, void*);
-extern void fn_802910CC(void*, void*, int);
 extern void* fn_800C409C(int);
 
 int fn_80149434(TalkI* t, u8** cur) {
     u8* p = *cur;
     switch ((s8)*p) {
     case 0:
-        fn_8014CA80(&lbl_804CB878, 0x20);
+        fn_8014CA80(&lbl_804CB878.f, 0x20);
         return 0;
     case 1: {
         *cur = p + 2;
@@ -194,43 +147,43 @@ int fn_80149434(TalkI* t, u8** cur) {
             }
             return 1;
         case '*':
-            if (fn_8014CA74(&lbl_804CB878, 2)) return 1;
-            fn_8014CA80(&lbl_804CB878, 0x100);
+            if (fn_8014CA74(&lbl_804CB878.f, 2)) return 1;
+            fn_8014CA80(&lbl_804CB878.f, 0x100);
         case '@':
-            if (fn_8014CA74(&lbl_804CB878, 2)) return 1;
+            if (fn_8014CA74(&lbl_804CB878.f, 2)) return 1;
             fn_8014CAC0(t->x0);
             return 1;
         case 'H':
-            if (fn_8014CA74(&lbl_804CB878, 2)) return 1;
+            if (fn_8014CA74(&lbl_804CB878.f, 2)) return 1;
             *cur -= 2;
             t->x1ec = 8;
-            fn_8014CA80(&lbl_804CB878, 0x30);
+            fn_8014CA80(&lbl_804CB878.f, 0x30);
             return 2;
         case 'g': {
-            fn_8014CA80(&lbl_804CB878, 0x30000);
+            fn_8014CA80(&lbl_804CB878.f, 0x30000);
             Portrait* q = fn_8014A504(t);
             if (!q) q = t->x21c[0];
             q->x7b = 0;
             return 1;
         }
         case 'I':
-            fn_8014CA80(&lbl_804CB878, 0x30000);
+            fn_8014CA80(&lbl_804CB878.f, 0x30000);
             return 1;
         case 'c':
-            fn_8014CA80(&lbl_804CB878, 0xD0000);
+            fn_8014CA80(&lbl_804CB878.f, 0xD0000);
             return 1;
         case 'S':
-            fn_8014CA80(&lbl_804CB878, 0x10000);
+            fn_8014CA80(&lbl_804CB878.f, 0x10000);
             return 1;
         case 'P':
-            fn_8014EE88(lbl_80413F10);
+            fn_8014EE88(&lbl_80413F10);
             fn_80151548(fn_8014A578(t), t->x0);
             return 2;
         case 'G':
             fn_801520C0(fn_8014A578(t), t->x0);
             return 2;
         case 'J':
-            fn_8014CA80(&lbl_804CB878, 1);
+            fn_8014CA80(&lbl_804CB878.f, 1);
             return 1;
         default:
             return 4;
@@ -242,7 +195,7 @@ int fn_80149434(TalkI* t, u8** cur) {
         switch ((s8)p[1]) {
         case 'w':
             t->x1ec = 8;
-            if (fn_8014CA74(&lbl_804CB878, 0x200)) return 1;
+            if (fn_8014CA74(&lbl_804CB878.f, 0x200)) return 1;
             fn_80151DE8(fn_8014A578(t), t->x0, 1 << ((s8)(*cur)[-1] - '0'));
             return 2;
         case 'b':
@@ -339,10 +292,10 @@ int fn_80149434(TalkI* t, u8** cur) {
         case 's':
             switch ((s8)q[-1]) {
             case 'e':
-                fn_8014CA64(&lbl_804CB878, 8);
+                fn_8014CA64(&lbl_804CB878.f, 8);
                 return 1;
             case 'd':
-                fn_8014CA80(&lbl_804CB878, 8);
+                fn_8014CA80(&lbl_804CB878.f, 8);
                 return 1;
             default:
                 return 4;
@@ -373,7 +326,7 @@ int fn_80149434(TalkI* t, u8** cur) {
         }
         case 'n':
             if (q[-1] == 'c') {
-                fn_8014CA90(&lbl_804CB878, 0x40);
+                fn_8014CA90(&lbl_804CB878.f, 0x40);
                 return 1;
             }
         case 'v': {
@@ -387,10 +340,10 @@ int fn_80149434(TalkI* t, u8** cur) {
         case 'W':
             switch ((s8)q[-1]) {
             case 'O':
-                fn_8014CA80(&lbl_804CB878, 0x1000);
+                fn_8014CA80(&lbl_804CB878.f, 0x1000);
                 break;
             case 'X':
-                fn_8014CA64(&lbl_804CB878, 0x1000);
+                fn_8014CA64(&lbl_804CB878.f, 0x1000);
                 break;
             }
             return 1;
@@ -400,7 +353,7 @@ int fn_80149434(TalkI* t, u8** cur) {
         case 'V':
             if (q[-1] == 'W') {
                 t->x1ec = 8;
-                if (lbl_804CB5B8->v16() & 0x400) return 1;
+                if (lbl_804CB5B8->v48() & 0x400) return 1;
                 if (fn_802502E0(0)) {
                     *cur -= 3;
                     return 2;
@@ -410,7 +363,7 @@ int fn_80149434(TalkI* t, u8** cur) {
         case 'B':
             switch ((s8)q[-1]) {
             case 'O':
-                if (fn_8014CA74(&lbl_804CB700, 0x10) == 0) fn_8014CA80(&lbl_804CB878, 0x8000);
+                if (fn_8014CA74(&lbl_804CB700, 0x10) == 0) fn_8014CA80(&lbl_804CB878.f, 0x8000);
             }
             return 1;
         case 'K':
@@ -451,7 +404,7 @@ int fn_80149434(TalkI* t, u8** cur) {
         *cur = p + 4;
         if (p[1] == 'D' && (*cur)[-2] == 'F' && (*cur)[-1] == 'C') {
             t->x1e9 = 0;
-            fn_8014CA80(&lbl_804CB878, 8);
+            fn_8014CA80(&lbl_804CB878.f, 8);
             return 1;
         }
         return 4;
@@ -582,14 +535,14 @@ L:
         old = t->x200;
         t->x200 = fn_8014893C(p[1]);
         t->x202 = fn_8014893C((*cur)[2]);
-        if (fn_80291188(t->x1ac, fn_8014ADEC(t)) == 0) goto L;
+        if (fn_80291188((char*)t->x1ac, (char*)fn_8014ADEC(t)) == 0) goto L;
         if (old != t->x200) {
             fn_8014CF98();
             fn_8014ADCC(t, t->x202);
             fn_801518C4(fn_8014A578(t), t->x0);
         }
         *cur += 3;
-        fn_802910CC(t->x1ac, fn_8014ADEC(t), 0x18);
+        fn_802910CC(t->x1ac, (char*)fn_8014ADEC(t), 0x18);
         return 1;
     }
     case 8:
@@ -623,13 +576,13 @@ L:
     case 10:
         t->x1f3 = 1;
         *cur += 1;
-        fn_8014EE88(lbl_80413F10);
+        fn_8014EE88(&lbl_80413F10);
         fn_801513B0(fn_8014A578(t));
         return 1;
     case 16:
         t->x1f3 = 1;
         *cur += 1;
-        fn_8014EE88(lbl_80413F10);
+        fn_8014EE88(&lbl_80413F10);
         fn_801518C4(fn_8014A578(t), t->x0);
         return 2;
     case 17:

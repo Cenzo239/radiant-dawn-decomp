@@ -1,6 +1,6 @@
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
-struct Color { u8 r, g, b, a; };
 struct Mat { u8 pad[0x25]; u8 x25; u8 pad26[2]; u16 x28; u8 pad2a; Color x2b; };
 struct Obj { u8 pad[0x30]; Mat* x30; };
 struct MM {
@@ -15,7 +15,6 @@ struct MM {
     char name[1];
 };
 extern "C" {
-extern const char lbl_803694D4[];
 extern int fn_80290DDC(char*, const char*, ...);
 #if TARGET_PC
 extern FE10_PROTO void * fn_80076F54(const char*);
@@ -37,7 +36,7 @@ static inline void SetM2(Obj* o, Color* c) { SetM1(o, c); }
 void fn_801369BC(MM* mm) {
     char path[0x40];
     u8* r;
-    fn_80290DDC(path, lbl_803694D4 + 0xD0, mm->name);
+    fn_80290DDC(path, STR_MAPSHADER, mm->name);
     if (fn_80076F54(path)) {
         r = fn_80077064(path);
         u8 ver = fn_80109A18(&r);

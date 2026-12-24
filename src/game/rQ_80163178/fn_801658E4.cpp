@@ -1,36 +1,7 @@
 /* AI: skill item actions, retreat, phase helpers. */
 #include "game/rQ_80163178/common.h"
 struct WW { u32 v; };
-class Pad5B8 {
-public:
-    virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual u32 v48();
-};
-struct B4 { int x; };
-class Cl4 : public B4 {
-public:
-    virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94();
-    virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
-    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4();
-    virtual void vc8(); virtual void vcc();
-};
-struct Tm {
-    u8 pad[0x34];
-    int d;    /* 0x34 */
-    int c;    /* 0x38 */
-    u32 a;    /* 0x3C */
-    u32 b;    /* 0x40 */
-    int e;    /* 0x44 */
-    int f;    /* 0x48 */
-};
 extern "C" {
-extern Pad5B8* lbl_804CB5B8;
 extern u8 lbl_803CB770[];
 int fn_8011EE3C(Unit*, Unit*);
 void fn_801151BC(Map*, Unit*);
@@ -43,11 +14,6 @@ FE10_PROTO void fn_800CFC50(ListHdr*, int, int, u8, p32arg);
 void fn_800CFC50(ListHdr*, int, int, u8, int);
 #endif
 void fn_80165F94(Unit*, int, int);
-#if TARGET_PC
-FE10_PROTO void fn_8016FEE8(Unit*, int, int, void*, int, int, int, int, u8, int);
-#else
-void fn_8016FEE8(Unit*, int, int, int, int, int, int, int, u8, int);
-#endif
 extern ListHdr lbl_803E7320[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_80387308[];
@@ -93,19 +59,6 @@ void fn_8013BED8(void);
 u8* fn_80116294(Map*, u32, int, int, int);
 int fn_8016510C(Unit*, u8*, s16*, s16*);
 void fn_80045120(AiAct*, Unit*);
-void fn_80168BC0(void*);
-extern void* lbl_803878F0[][2];
-int fn_801D09F0(void);
-s8 fn_80244CDC(void);
-void fn_800068EC(void*, void*, int);
-void fn_8033111C(int);
-void fn_8030818C(int, int);
-void fn_80304C74(int*, int);
-void* fn_802356B4(void);
-void fn_80304EE4(void*, int);
-void fn_80303CB4(void);
-void fn_80330F9C(void);
-void fn_80330018(void);
 
 int fn_801658E4(Unit* u, s8 x, s8 y) {
     u8* s;
@@ -228,54 +181,5 @@ u8 fn_80164D18(Unit* u) {
         }
     }
     return lbl_804183F0.done;
-}
-void fn_801729C0(FF* f, Unit* v);
-void fn_80175C3C(Tm* t);
-void fn_80175D38(Tm* t) {
-    if (840.00006f <= (f32)++t->a || (lbl_804CB5B8->v48() & 0xFFF0)) {
-        t->a = 0;
-        fn_80083B78(t);
-    }
-}
-void fn_801705A8(
-#if TARGET_PC
-Unit* u, int a, int b, void* c, int d, int e, int f, int g, u8 h, int r
-#else
-Unit* u, int a, int b, int c, int d, int e, int f, int g, u8 h, int r
-#endif
-) {
-    fn_80165F94(u, 6, r);
-    fn_8016FEE8(u, a, b, c, d, e, f, g, h, r);
-}
-
-int fn_8017517C(void* a, Cl4* c) {
-    return ((s8*)c)[0xA4];
-}
-void fn_80174F90(void* p) {
-    if (lbl_804183F0.done) {
-        fn_80168BC0(p);
-    }
-}
-void fn_801751C0(Cl4* c) {
-    c->vcc();
-}
-
-void fn_8017534C(u8* p) {
-    int c;
-    *(int*)(p + 0x30) = 0;
-    fn_800068EC(p + 0x30, lbl_803878F0[fn_80244CDC()][fn_801D09F0()], 0xA0);
-    *(int*)(p + 0x34) = 0;
-    *(int*)(p + 0x44) = 0xF;
-    *(int*)(p + 0x38) = 0;
-    *(int*)(p + 0x3C) = 0;
-    *(int*)(p + 0x40) = 0;
-    fn_8033111C(0);
-    fn_8030818C(0, 0);
-    c = 0;
-    fn_80304C74(&c, 0xFFFFFF);
-    fn_80304EE4(fn_802356B4(), 1);
-    fn_80303CB4();
-    fn_80330F9C();
-    fn_80330018();
 }
 }

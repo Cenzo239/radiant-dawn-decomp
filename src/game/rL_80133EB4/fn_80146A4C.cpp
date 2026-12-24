@@ -13,7 +13,10 @@ struct WP {
 struct MM { u8 pad[0xB1]; u8 xb1; };
 extern "C" {
 extern u8 lbl_80386540[];
-extern Color lbl_804CA720;
+extern Color lbl_804CA720; /* of the particles before fn_8014531C chooses one: white */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+Color lbl_804CA720 = {0xFF, 0xFF, 0xFF, 0xFF};
+#endif
 extern WP* fn_80081050(void*, void*);
 extern MM* fn_8013B9A8(void);
 static inline void SetC(WP* w, Color c) { w->x78 = c; }

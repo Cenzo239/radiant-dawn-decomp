@@ -12,7 +12,6 @@ struct MM { u8 pad[0x4C]; u8 x4c, x4d; u8 pad4e[0x8A - 0x4E]; char name[1]; };
 struct N { s16 v[4]; void* x8; };
 struct Map { u8 p[0x20000]; };
 extern "C" {
-extern const char lbl_803694D4[];
 extern u8 lbl_803EC898[];
 extern void fn_80290DDC(char*, const char*, ...);
 extern int fn_80076F54(char*);
@@ -46,20 +45,18 @@ void fn_80137BC8(MM* mm) {
     int y;
     N* n1;
     N* n2;
-    const char* s;
     u16* b;
 /*E*/
     base = 0;
     a = 0;
-    fn_80290DDC(path, lbl_803694D4 + 0x104, mm->name);
+    fn_80290DDC(path, STR_UNIQUEPANEL, mm->name);
     if (fn_80076F54(path)) base = (N*)fn_80077064(path);
-    fn_80290DDC(path, lbl_803694D4 + 0x113, mm->name);
+    fn_80290DDC(path, STR_PANELINDEX, mm->name);
     if (fn_80076F54(path)) a = (u16*)fn_80077064(path);
-    s = lbl_803694D4;
-    fn_80290DDC(path, s + 0x121, mm->name);
+    fn_80290DDC(path, STR_BASEPANEL, mm->name);
     if (fn_80076F54(path)) {
         extra = (N*)fn_80077064(path);
-        fn_80290DDC(path, s + 0x12E, mm->name);
+        fn_80290DDC(path, STR_BASEINDEX, mm->name);
         b = (u16*)fn_80077064(path);
     } else {
         extra = base;
