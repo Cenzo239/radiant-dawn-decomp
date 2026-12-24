@@ -1,11 +1,13 @@
-/* Battle-preview style commands: both build two descriptors on the stack and call fn_800269E4 inside a guard. */
+/* Step of the process E_WHOLECONDATK (lbl_8037E048): sets up a battle (fn_800269E4) and rolls for the
+ * status condition. The two battle records are compound literals in the call, so the second one is built
+ * first. */
 #include "game/rC2_8005259C/base.h"
 struct AUnit { u8 pad[0x102]; s8 x; s8 y; };
 struct Ctx { AUnit* p0; u8 pad4[8]; u8 bc; u8 pad[4]; s8 b11; s8 b12; u8 p13[3]; s8 b16; u8 p17; int x18; int x1c; int x20; };
 struct SubU { u8 pad[0x44a]; s16 h44a; };
 struct Big { u8 pad[0x448]; s16 h448; u8 p[0x4a0 - 0x44a]; SubU sub; };
-struct Desc1 { AUnit* u; s8 x; s8 y; u8 z; u8 k; int w; u8 m; };
-struct Desc2 { AUnit* u; s8 x; s8 y; s8 z; u8 k; void* g; u8 m; };
+/* One side of a battle to set up; layout from fn_800269E4.cpp. */
+struct Spec { AUnit* u; s8 x; s8 y; s8 idx; u8 f7; void* item; u8 fc; };
 struct Gd { u8 pad[0x28]; };
 struct Lv { u8 pad[4]; int x4; };
 extern "C" {
@@ -19,7 +21,7 @@ void* fn_80030CBC(Big*);
 void fn_80111B64(Gd*, void*);
 void fn_80111C24(Gd*, int);
 u8 fn_80127520(AUnit*);
-void fn_800269E4(Big*, Desc2*, Desc1*);
+void fn_800269E4(Big*, const Spec&, const Spec&);
 void fn_8002742C(Big*, int);
 s16 fn_801237EC(SubU*);
 void fn_8002BDA0(Big*, s16);
@@ -39,13 +41,6 @@ void fn_8002C06C(Big*, int);
 static inline const int& minR(const int& a, const int& b) { return a < b ? a : b; }
 static inline const int& maxR(const int& a, const int& b) { return a < b ? b : a; }
 
-static inline void fire(AUnit* u, AUnit* a0, Gd* g) {
-    Desc1 d1 = {u, u->x, u->y, fn_80127520(u), 1, 0, 1};
-    Desc2 d2 = {a0, lbl_803CA870.b11, lbl_803CA870.b12, -1, 0, g, 1};
-    fn_800269E4(&lbl_803C8E80, &d2, &d1);
-}
-
-
 extern "C" void fn_80055FB8(void) {
     Gd g;
     AUnit* a0;
@@ -55,7 +50,9 @@ extern "C" void fn_80055FB8(void) {
     a0 = lbl_803CA870.p0;
     u = fn_800CFB0C(c);
     fn_80111B64(&g, fn_80030CBC(&lbl_803C8E80));
-    fire(u, a0, &g);
+    fn_800269E4(&lbl_803C8E80,
+                (Spec){a0, lbl_803CA870.b11, lbl_803CA870.b12, -1, 0, &g, 1},
+                (Spec){u, u->x, u->y, fn_80127520(u), 1, 0, 1});
     fn_8002C170(&lbl_803C8E80);
     {
         int b = lbl_803CA870.x18;

@@ -21,6 +21,7 @@ extern s16 lbl_804CA3D0;
 extern s16 lbl_804CA3D2;
 extern u8 lbl_804CA3D4;
 extern const char* lbl_80381300[][2];
+extern char lbl_804CA440[8]; /* "", shared with other units */
 RenderMode* fn_802356AC(void);
 int fn_801D09F0(void);
 G1BC8* fn_8024BC94(void);
@@ -47,7 +48,7 @@ void fn_8008CD0C(AdjProc* p) {
         fn_800068A0(&p->img, lbl_80381300[fn_8024BC94()->lang][wide]);
     }
     for (i = 0; i < 3; i++) {
-        void* m = fn_80078CCC(100, "", 0);
+        void* m = fn_80078CCC(100, lbl_804CA440, 0);
         if (m) {
             m = fn_8017948C(m, 2);
         }

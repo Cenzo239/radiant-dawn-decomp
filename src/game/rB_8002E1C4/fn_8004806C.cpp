@@ -1,6 +1,7 @@
 /* Support conversation start: builds the line name from the pair table and the support level suffix (names guessed). */
 #include "game/rT_80026898/types.h"
 #pragma use_lmw_stmw on
+#pragma readonly_strings on /* the level suffixes are .sdata2 (lbl_804CCE88..lbl_804CCE94), shared by both functions */
 extern "C" {
 int fn_8012E9B4(Unit*, Unit*);
 int fn_8012E8BC(Unit*, int);
@@ -10,10 +11,6 @@ void* fn_80118C44(void*);
 void fn_800D0B38(int, const void*);
 void fn_8014BED4(char*, void*);
 void fn_8014C2AC(char*);
-extern char lbl_804CCE88[];
-extern char lbl_804CCE8C[];
-extern char lbl_804CCE90[];
-extern char lbl_804CCE94[];
 struct Seq { char* s0; char* s4; char* s8; };
 struct SeqTbl {
     u8 pad[0x38];
@@ -39,7 +36,7 @@ static inline char* textB(SeqTbl* p, Unit* a, Unit* b, int& x) {
 }
 
 void fn_8004806C(SeqTbl* p) {
-    const char* t[4] = {lbl_804CCE88, lbl_804CCE8C, lbl_804CCE90, lbl_804CCE94};
+    const char* t[4] = {"_N", "_C", "_B", "_A"};
     char buf[0x40];
     int k = fn_8012E8BC(lbl_803CA870.unit, (s8)fn_8012E9B4(lbl_803CA870.unit, lbl_803CA870.unit2)) & 0xFF;
     strcpy(buf, textA(p, lbl_803CA870.unit, lbl_803CA870.unit2));
@@ -49,7 +46,7 @@ void fn_8004806C(SeqTbl* p) {
 }
 
 void fn_80048168(SeqTbl* p) {
-    const char* t[4] = {lbl_804CCE88, lbl_804CCE8C, lbl_804CCE90, lbl_804CCE94};
+    const char* t[4] = {"_N", "_C", "_B", "_A"};
     char buf[0x40];
     int k = fn_8012E8BC(lbl_803CA870.unit2, (s8)fn_8012E9B4(lbl_803CA870.unit2, lbl_803CA870.unit)) & 0xFF;
     int x;

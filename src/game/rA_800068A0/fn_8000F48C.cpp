@@ -724,15 +724,19 @@ void fn_80010C38(GLightSet* src, GLightSet* dst) {
     dst->body = src->body;
 }
 
-extern Vec lbl_80360BC8; /* {0, 0, 0}, in .rodata; read as non-const so the loop reloads it */
+/* Default position (0, 0, -1). Its initializer is lbl_80360BC8, which GLight_Clear and fn_80011680 share, so both
+ * go through this helper. */
+static inline void GLight_ResetPos(GLight* l) {
+    Vec p = {0.0f, 0.0f, -1.0f};
+    l->pos = p;
+}
 
 static inline void GLight_Clear(GLight* l) {
     l->type = 0;
     l->x2 = 0;
     GXColor c = {0, 0, 0, 0};
     l->color = c;
-    Vec p = lbl_80360BC8;
-    l->pos = p;
+    GLight_ResetPos(l);
     Vec d = {0.0f, 0.0f, 0.0f};
     l->dir = d;
     l->x20 = 1.0f;
@@ -801,6 +805,12 @@ extern void fn_80312654(Mtx m, char axis, f32 rad);                         /* P
 extern void fn_80312A50(Mtx m, const Vec* p, const Vec* n);                 /* C_MTXReflect */
 extern void fn_80312DB4(Mtx m, const Vec* src, Vec* dst);                   /* PSMTXMultVec */
 
+/* Reflection in the horizontal plane through p. */
+static inline void MTXReflectY(Mtx m, const Vec* p) {
+    Vec n = {0.0f, 1.0f, 0.0f};
+    fn_80312A50(m, p, &n);
+}
+
 /* GLightSet_Transform: rebuilds every light position from its rotation */
 void fn_800110F4(GLightSet* s, Mtx m) {
     GLight* l;
@@ -828,8 +838,7 @@ void fn_800110F4(GLightSet* s, Mtx m) {
             fn_80312378(rz, r, r);
             if (l->x2) {
                 Vec p = {0.0f, 0.0f, 0.0f};
-                Vec n = {0.0f, 1.0f, 0.0f};
-                fn_80312A50(refl, &p, &n);
+                MTXReflectY(refl, &p);
                 fn_80312378(refl, r, r);
             }
             if (m != NULL) {
@@ -943,6 +952,46 @@ void fn_80011280(GLightSet* s) {
         }
         l++;
     }
+}
+
+/* fn_80010CA4 (GLightSet_Init) written flat for fn_80011680: with the two vectors in sibling inlines the stack slots
+ * come out as in the original (amb, c, d, p). */
+static inline void GLight_ResetDir(GLight* l) {
+    Vec d = {0.0f, 0.0f, 0.0f};
+    l->dir = d;
+}
+
+static inline void GLightSet_InitFlat(GLightSet* s) {
+    GLight* l;
+    int i;
+    if (s == NULL) {
+        s = lbl_804CA050;
+    }
+    GXColor amb = {0, 0, 0, 0};
+    s->ambient = amb;
+    s->x0 = 0;
+    s->x1 = 0;
+    for (i = 0; i < 8; i++) {
+        l = &s->body.lights[i];
+        l->type = 0;
+        l->x2 = 0;
+        GXColor c = {0, 0, 0, 0};
+        l->color = c;
+        GLight_ResetPos(l);
+        GLight_ResetDir(l);
+        l->x20 = 1.0f;
+        l->link = -1;
+        l->id = i;
+    }
+}
+
+/* GLight_InitAll */
+void fn_80011680(void) {
+    int i;
+    for (i = 0; i < 8; i++) {
+        GLightSet_InitFlat(&lbl_803B6710[i]);
+    }
+    lbl_804CA050 = lbl_803B6710;
 }
 
 extern s8 lbl_804CA048;

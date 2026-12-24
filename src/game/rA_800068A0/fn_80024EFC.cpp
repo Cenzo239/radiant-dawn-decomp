@@ -1,4 +1,6 @@
-/* fn_80024EFC: exact (round m4, m4-c). From equiv/fn_80024EFC.cpp: the reserve length error is a pooled string literal (StringPool is a pool-order helper reproducing lbl_80361118 up to +0xEF, as in rJ fn_8008B60C.cpp), err() inline, declaration order by full permutation. */
+/* fn_80024EFC: exact (round m4, m4-c). The reserve length error is a literal of the unit's string pool (lbl_80361118 + 0xEF):
+ * read through the label, its address is computed after __files instead of before. err() inline, declaration order by full
+ * permutation. */
 #include "game/rA_800068A0/types.h"
 
 /* Sally (battle preparation) / bgm-related procs. Strings at lbl_80361118 and
@@ -298,11 +300,14 @@ void fn_80025510(void* p);
 
 
 #pragma use_lmw_stmw on
-/* ---- from rA_800068A0/wip/fn_80024EFC.cpp ---- */
 extern "C" {
-/* fn_80024EFC: near miss, 39 of 109 words differ. Depends on types and helpers from ../fn_800235B8.cpp; goes there in address order. */
 #pragma pool_strings on
-void StringPool(const char** p) {
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+#pragma push
+#pragma force_active off
+void StringPool_80024EFC(const char** p) {
     p[0] = "";
     p[1] = "RID_SALLY_BGMASK";
     p[2] = "MESS_AUXILIARY_HELP00";
@@ -316,6 +321,7 @@ void StringPool(const char** p) {
     p[10] = "SFX_SYS_CANCEL1";
     p[11] = "MESS_COMMON_HELP00";
 }
+#pragma pop
 static inline void err(const char* msg) { fn_80290B48(__files + 0xA0, msg); fn_80291BD0(); }
 void fn_80024EFC(Str* s, u32 n) {
     //BEGIN

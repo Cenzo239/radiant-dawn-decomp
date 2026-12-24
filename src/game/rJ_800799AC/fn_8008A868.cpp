@@ -101,6 +101,7 @@ extern "C" {
 
 /* Scaffolding: sets the offsets of the file's string pool at lbl_803630C4. */
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata */
 void StringPool(const char** p) {
     p[0] = "";
     p[1] = "tree::insert length error";

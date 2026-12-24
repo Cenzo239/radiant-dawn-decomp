@@ -1,8 +1,9 @@
 #include "game/rC2_8005259C/base.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361CF0) */
 struct FlagTable { u8 pad[0x144]; const char* names[0x80]; u32 hashes[0x80]; u8 bits[0x10]; };
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_80361CF0[];
 extern u8 lbl_803E7320[];
 u32 fn_80076D18(const char*);
 int fn_80291188(const char*, const char*);
@@ -38,10 +39,10 @@ static inline bool flagGet(FlagTable* t, const char* const& name) {
     return flagGetBit(t, flagFind(t, name));
 }
 
-static inline bool at0(){ return flagGet(&lbl_803CAB38, lbl_80361CF0);}
+static inline bool at0(){ return flagGet(&lbl_803CAB38, "gf_gameover");}
 static inline bool at1(const char* s){ return flagGet(&lbl_803CAB38, s);}
 extern "C" void fn_80053F34(void) {
-    if (at0() || at1(lbl_80361CF0 + 0xc)) {
+    if (at0() || at1("gf_complete")) {
         fn_800CFD74(lbl_803E7320);
     } else {
         fn_800CFD64(lbl_803E7320);

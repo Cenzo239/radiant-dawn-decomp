@@ -5,6 +5,8 @@
    Exact (check_func.py --symbol-map fn_80023360.symbols.json --strict-references). */
 #include "game/rA_800068A0/types.h"
 #include "game/helpbar.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
 
 extern "C" {
 struct SsoStr {
@@ -16,7 +18,6 @@ struct SsoStr {
 struct Sub2C { u8 pad[0x2C]; u8 b2C; };
 struct SallyM { u8 pad[0x40]; SsoStr s; void* p4c; Sub2C* p50; };
 struct Fld { u8 pad[0x21]; u8 b21; u8 b22; u8 pad2[5]; u32 w28; };
-extern char lbl_80361118[];
 extern int lbl_803E7320[0x20];
 extern u8 lbl_80378968[];
 extern u8 lbl_803CAB38[];
@@ -59,7 +60,7 @@ void fn_80023360(SallyM* p) {
         HbHelpBar* x;
         b->id = -0x1000;
         b->s.w[3] = one;
-        b->a64 = lbl_80361118;
+        b->a64 = "";
         b->flags |= 0x10;
         b->a60 = 0;
         b->a28 = 8;

@@ -1,6 +1,7 @@
-/* fn_8005586C: exact. Matched with decompdecomp agents. */
+/* fn_8005586C: exact. Matched with decompdecomp agents.
+ * The sort takes its empty comparator by value (as in fn_80055DE8). */
 typedef struct { unsigned char v; } Byte55DA8;
-extern void fn_80056338(void *, void *, void *);
+extern void fn_80056338(void *, void *, Byte55DA8);
 extern void fn_800E8844(void *, int);
 extern unsigned char lbl_803E7320[4616];
 extern unsigned char *lbl_804CB810;
@@ -12,7 +13,7 @@ extern unsigned char lbl_803CA870[304];
 
 void fn_8005586C(void *arg) {
     unsigned char local[16];
-    Byte55DA8 empty, copy;
+    Byte55DA8 compare;
     unsigned char *p;
     int i;
     fn_800CFB34(lbl_803E7320);
@@ -31,7 +32,6 @@ void fn_8005586C(void *arg) {
             }
         }
     }
-    copy = empty;
-    fn_80056338(lbl_803E7320 + 8, lbl_803E7320 + 8 + *(int *)lbl_803E7320 * 0x24, &copy);
+    fn_80056338(lbl_803E7320 + 8, lbl_803E7320 + *(int *)lbl_803E7320 * 0x24 + 8, compare);
     fn_800E8844(arg, 0);
 }

@@ -1,9 +1,10 @@
 /* Round 20, exact (check_func.py --strict-references --symbol-map fn_8006BDCC.symbols.json: MATCH): fn_8006BDCC, fn_8006BE30, fn_8006BEA0, fn_8006BF64
    (message box with 2, 3, 3+flags and 4 lines). Self-contained: fn_8006AA70.cpp with exported bodies removed plus the four functions.
    Key facts: the entries (+0x50) and the entry pointer table (+0x70) inside lbl_803CB7B8 are separate pooled file statics, and the table is
-   filled through a walking pointer (*t++ = &e[i]). Port caveat: sHead is a 0x50-byte stand-in for the statics in front of them. */
+   filled through a walking pointer (*t++ = &e[i]). The statics are the unit's .bss, shared with fn_8006C19C: msgbox_bss.h. */
 /* Choice and text boxes, 8006AA70..8006B9CC. */
 #include "game/rO_80065D64/menu.h"
+#include "game/rO_80065D64/msgbox_bss.h"
 #pragma auto_inline off
 
 struct Obj8 { u32 a; u32 b; };
@@ -48,14 +49,6 @@ public:
 };
 
 struct Color { u8 r, g, b, a; };
-struct MsgEnt { u32 f0; const char* s; };
-struct MsgTab {
-    u8 pad0[0x50];
-    MsgEnt e[4];   /* 50 */
-    MsgEnt* t[6];  /* 70 */
-    u8 o88[0x10];  /* 88 */
-    u8 o98[0x10];  /* 98 */
-};
 extern "C" {
 extern u8* fn_80085EF8(int);
 extern int fn_800CB0FC(int, f32);
@@ -85,9 +78,6 @@ extern void fn_80080308(void);
 extern Obj8 lbl_804CB570;
 extern Obj8 lbl_804CB578;
 struct Pos16 { u8 pad[0xC]; void* fC; u8 pad10[0x10]; };
-extern Pos16 lbl_803CB7B8;
-extern Pos16 lbl_803CB7C8;
-extern Pos16 lbl_803CB7F0;
 extern void* fn_800D5448(Pos16*, void*, int);
 extern void fn_8006A834(MenuBase*, Widget*);
 extern int fn_800CAD6C(char**, int, f32);
@@ -108,7 +98,6 @@ extern void* fn_8009E898(void);
 extern u8 lbl_803CA870[];
 extern void fn_800453B4(u8*, int);
 extern void fn_800312BC(void);
-#define lbl_803CB7B8m (*(MsgTab*)&lbl_803CB7B8)
 #define fn_800D5448b(a, b, c) ((Widget*)fn_800D5448((Pos16*)(a), (b), (c)))
 
 void fn_8006AA70(MenuBase* m, Widget* w);
@@ -187,30 +176,21 @@ int fn_8006C18C(void);
 }
 
 #pragma use_lmw_stmw off
-/* ---- from build/tmp/r20small/rO/frag_fn_8006BE30.cpp ---- */
-/* lbl_803CB7B8 is the pooled .bss of this translation unit. The original addresses the message entries (+0x50) and
-   the entry pointer table (+0x70) through their own base registers, so they are separate file statics. sHead stands
-   for the 0x50 bytes of statics in front of them (the widget templates fn_8006AA70.cpp reaches as lbl_803CB7B8). */
-static u8 sHead[0x50];
-static MsgEnt sEnt[4];
-static MsgEnt* sTab[6];
-static u8 sTpl88[0x10];
-static u8 sTpl98[0x10];
 extern "C" {
 void fn_8006BDCC(const char* a, const char* b) {
-    MsgEnt* e = sEnt;
-    MsgEnt** t = sTab;
+    MsgLine* e = sLines;
+    MsgLine** t = sLineTab;
     e[0].s = a;
     *t++ = &e[0];
     *t++ = &e[1];
     e[1].s = b;
     *t = 0;
-    fn_800D5448b(sTpl88, fn_8009E898(), 0);
+    fn_800D5448b(&sBox3, fn_8009E898(), 0);
 }
 
 void fn_8006BE30(const char* a, const char* b, const char* c) {
-    MsgEnt* e = sEnt;
-    MsgEnt** t = sTab;
+    MsgLine* e = sLines;
+    MsgLine** t = sLineTab;
     e[0].s = a;
     *t++ = &e[0];
     *t++ = &e[1];
@@ -218,12 +198,12 @@ void fn_8006BE30(const char* a, const char* b, const char* c) {
     *t++ = &e[2];
     e[2].s = c;
     *t = 0;
-    fn_800D5448b(sTpl88, fn_8009E898(), 0);
+    fn_800D5448b(&sBox3, fn_8009E898(), 0);
 }
 
 void fn_8006BEA0(const char* a, const char* b, const char* c, u8 d, u8 f, u8 g2) {
-    MsgEnt* e = sEnt;
-    MsgEnt** t = sTab;
+    MsgLine* e = sLines;
+    MsgLine** t = sLineTab;
     e[0].s = a;
     *t++ = &e[0];
     *t++ = &e[1];
@@ -231,7 +211,7 @@ void fn_8006BEA0(const char* a, const char* b, const char* c, u8 d, u8 f, u8 g2)
     *t++ = &e[2];
     e[2].s = c;
     *t = 0;
-    Widget* w = fn_800D5448b(sTpl88, fn_8009E898(), 0);
+    Widget* w = fn_800D5448b(&sBox3, fn_8009E898(), 0);
     if (w != 0) {
         ((Widget*)fn_80085EF8(w->ids[0]))->b39 = d;
         ((Widget*)fn_80085EF8(w->ids[1]))->b39 = f;
@@ -240,8 +220,8 @@ void fn_8006BEA0(const char* a, const char* b, const char* c, u8 d, u8 f, u8 g2)
 }
 
 void fn_8006BF64(const char* a, const char* b, const char* c, const char* d) {
-    MsgEnt* e = sEnt;
-    MsgEnt** t = sTab;
+    MsgLine* e = sLines;
+    MsgLine** t = sLineTab;
     e[0].s = a;
     *t++ = &e[0];
     *t++ = &e[1];
@@ -251,6 +231,6 @@ void fn_8006BF64(const char* a, const char* b, const char* c, const char* d) {
     *t++ = &e[3];
     e[3].s = d;
     *t = 0;
-    fn_800D5448b(sTpl98, fn_8009E898(), 0);
+    fn_800D5448b(&sBox4, fn_8009E898(), 0);
 }
 }

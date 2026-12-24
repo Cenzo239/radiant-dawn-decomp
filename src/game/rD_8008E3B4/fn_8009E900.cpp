@@ -255,7 +255,9 @@ void fn_8009E900(EvProc* e)
 }
 #pragma pop
 
-static inline BOOL evCheck(u8* p)
+/* Trigger condition: 0x18 against b11 (negative: any), then s12 inside 0x14..0x16 (0: always).
+   The callers below inline it and also pass it as their EvCond. */
+int fn_8009EB54(u8* p)
 {
     s16 m = *(s16*)(p + 0x18);
     if (m >= 0 && m != lbl_803CAB38.b11) {
@@ -285,7 +287,7 @@ int fn_8009EBC4(void* parent)
     u8* p = fn_800C3BC8(NULL);
     BOOL found;
     while (p != NULL) {
-        if ((int)p[0xc] == 3 && evCheck(p)) {
+        if ((int)p[0xc] == 3 && fn_8009EB54(p)) {
             found = 1;
             goto done;
         }
@@ -304,7 +306,7 @@ int fn_8009ECD8(void* parent)
     u8* p = fn_800C3BC8(NULL);
     BOOL found;
     while (p != NULL) {
-        if ((int)p[0xc] == 6 && evCheck(p)) {
+        if ((int)p[0xc] == 6 && fn_8009EB54(p)) {
             found = 1;
             goto done;
         }

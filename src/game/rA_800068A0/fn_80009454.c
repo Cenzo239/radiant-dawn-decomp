@@ -1,6 +1,8 @@
 /* fn_80009454 (GActor_CreateTrail): exact (round m27a, sibling of fn_80009A2C). The trail-colour update
  * (GActor_SetTrailColorP) is written in place with function-level `off, l2` declared first and the child pointer read
- * through the byte offset `off` stepped beside i. Built from equiv/fn_80009454.c: Self-contained: fn_80006CF8.c with its exported bodies removed (the ones the original inlines are kept as static inline copies named *_inl) plus wip/fn_80009454.c. */
+ * through the byte offset `off` stepped beside i. Self-contained: fn_80006CF8.c with its exported bodies removed, except
+ * the three the original inlines here (fn_80006E1C, fn_80008F10, fn_80008F20). Those keep their own names, so the merged
+ * unit has each of them once. */
 #include "game/rA_800068A0/types.h"
 
 /* GActor.c: base actor object (size 0x9C). */
@@ -190,10 +192,8 @@ f32 fn_80006D08(GActor* a);
 /* GActor_Init */
 GActor* fn_80006D18(GActor* a);
 
-/* GActor_New */
-
-#define fn_80006E1C fn_80006E1C_inl
-static inline GActor* fn_80006E1C(void) {
+/* GActor_New: the same body as in fn_80006CF8.c, inlined by fn_80009454. */
+GActor* fn_80006E1C(void) {
     GActor* a = (GActor*)fn_80078CCC(0x9C, lbl_80360AAC + 0x24, 0);
     if (a == NULL) {
         fn_8001E008(lbl_80360AAC, 0x5D, lbl_80360AAC + 0x25);
@@ -405,19 +405,15 @@ s32 fn_80008E88(GActor* a, s32 x, u32 id);
 /* GActor_HasAnyKey */
 BOOL fn_80008EB4(GActor* a);
 
-/* GActor_SetColor */
-
-#define fn_80008F10 fn_80008F10_inl
-static inline void fn_80008F10(GActor* a, s32 r, s32 g, s32 b) {
+/* GActor_SetColor: the same body as in fn_80006CF8.c, inlined by fn_80009454. */
+void fn_80008F10(GActor* a, s32 r, s32 g, s32 b) {
     a->color.r = r;
     a->color.g = g;
     a->color.b = b;
 }
 
-/* GActor_SetAlpha */
-
-#define fn_80008F20 fn_80008F20_inl
-static inline void fn_80008F20(GActor* a, u8 alpha) {
+/* GActor_SetAlpha: the same body as in fn_80006CF8.c, inlined by fn_80009454. */
+void fn_80008F20(GActor* a, u8 alpha) {
     a->color.a = alpha;
     if (alpha != 0xFF) {
         a->flags |= 0x100;

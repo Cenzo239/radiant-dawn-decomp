@@ -1,6 +1,8 @@
 /* fn_80009A2C (GActor_UpdateTrail): exact (round m27a). The fn_8000987C trail-colour update is written in place
  * (not through the inline) with function-level locals `list, i, off, l2`, and the child pointer is read through an
- * explicit byte offset `off` stepped beside i (this puts i in r3 and the offset in r4). Built from equiv/fn_80009A2C.c: Self-contained: fn_80006CF8.c with its exported bodies removed (the ones the original inlines are kept as static inline copies named *_inl) plus wip/fn_80009A2C.c. */
+ * explicit byte offset `off` stepped beside i (this puts i in r3 and the offset in r4). Self-contained: fn_80006CF8.c
+ * with its exported bodies removed, except the two the original inlines here (fn_80008F10, fn_80008F20). Those keep
+ * their own names, so the merged unit has each of them once. */
 #include "game/rA_800068A0/types.h"
 
 /* GActor.c: base actor object (size 0x9C). */
@@ -395,19 +397,15 @@ s32 fn_80008E88(GActor* a, s32 x, u32 id);
 /* GActor_HasAnyKey */
 BOOL fn_80008EB4(GActor* a);
 
-/* GActor_SetColor */
-
-#define fn_80008F10 fn_80008F10_inl
-static inline void fn_80008F10(GActor* a, s32 r, s32 g, s32 b) {
+/* GActor_SetColor: the same body as in fn_80006CF8.c, inlined by fn_80009A2C. */
+void fn_80008F10(GActor* a, s32 r, s32 g, s32 b) {
     a->color.r = r;
     a->color.g = g;
     a->color.b = b;
 }
 
-/* GActor_SetAlpha */
-
-#define fn_80008F20 fn_80008F20_inl
-static inline void fn_80008F20(GActor* a, u8 alpha) {
+/* GActor_SetAlpha: the same body as in fn_80006CF8.c, inlined by fn_80009A2C. */
+void fn_80008F20(GActor* a, u8 alpha) {
     a->color.a = alpha;
     if (alpha != 0xFF) {
         a->flags |= 0x100;
@@ -454,22 +452,7 @@ void fn_800097B0(GActor* a, s32 n);
 #pragma use_lmw_stmw off
 
 /* GActor_SetTrailColor */
-
-#define fn_8000987C fn_8000987C_inl
-static inline void fn_8000987C(GActor* a, const GColor* c) {
-    GChildList* list;
-    s32 i;
-    if (a == NULL || (list = a->children) == NULL) {
-        return;
-    }
-    list->color = *c;
-    for (i = 0; i < list->count; i++) {
-        s32 al = a->color.a - (a->color.a * i) / list->x2;
-        al = al * c->a / 255;
-        fn_80008F20(list->items[i], al);
-        fn_80008F10(list->items[i], c->r, c->g, c->b);
-    }
-}
+void fn_8000987C(GActor* a, const GColor* c);
 
 #pragma use_lmw_stmw on
 /* GActor_DeleteTrail */

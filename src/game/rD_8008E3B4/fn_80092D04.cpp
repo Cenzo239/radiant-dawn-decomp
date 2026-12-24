@@ -1201,30 +1201,8 @@ int name(int v)                               \
 WIN_CALL_INT(fn_800953C4, fn_80183F74)
 WIN_CALL_INT(fn_8009546C, fn_80183FB0)
 
-typedef struct GXColor {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} GXColor;
-
-void fn_80183944(void* q, int a, int b, int c, GXColor col, f32 v);
-
-struct Color2 {
-    GXColor c;
-    Color2(u32 color)
-    {
-        GXColor t = { (u8)(color >> 16), (u8)(color >> 8), (u8)color, 0xff };
-        c = t;
-    }
-};
-
-static inline void callColor(void* q, int a, int b, int c, GXColor col, f32 v)
-{
-    fn_80183944(q, a, b, c, col, v);
-}
-
-
+/* (fn_80095514, the colour command, is in fn_80095514.cpp with its colour class: a second copy of the class
+ * here would leave its {0, 0, 0, 0xFF} template unreferenced in the .sdata2 of the unit.) */
 
 /* GMap commands on the map named by lbl_803E5028 (GMapSetCurrentGID), skipped while fast-forwarding. */
 #define WIN_F_CALL1(name, func)               \
@@ -1937,7 +1915,16 @@ void fn_80097560(void* proc)
 }
 
 
+/* Class of the proc that waits for the end of a wipe. The original TU defines it here, before
+ * the jump table of fn_80097694 (its .data is 8-aligned, the jump table alone is at 4 mod 8). */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u8 lbl_803817B8[0x14];
+#else
+extern char lbl_80363B14[]; /* "E_WipeWait" */
+void* lbl_803817B8[5] = {
+    (void*)0x2003, (void*)lbl_80363B14, (void*)0x201A, (void*)fn_80097560, 0,
+};
+#endif
 
 int fn_8009759C(void)
 {
@@ -2488,6 +2475,17 @@ int fn_800986E8(int ch, int t)
     return 1;
 }
 
+
+/* Length of a frame in milliseconds, for the script commands that convert between frames and
+ * milliseconds (fn_800994E8, fn_8009A39C, fn_8009A3D8, fn_8009AB90; their files repeat it). Every
+ * call is inlined and MWLD strips the function, but its literal stays: 16.666666f (lbl_804CD1FC)
+ * comes before the 0.5f of fn_800987D0 (lbl_804CD200) in .sdata2. (Declared, so the TU generator
+ * keeps it: it drops helpers nobody names.) */
+static f32 MsPerFrame(void);
+#pragma push
+#pragma force_active off
+static f32 MsPerFrame(void) { return 1000.0f / 60.0f; }
+#pragma pop
 
 void fn_80250D64(int ch, f32 vol, f32 time);
 

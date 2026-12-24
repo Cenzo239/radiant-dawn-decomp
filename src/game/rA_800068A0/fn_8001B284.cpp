@@ -7,7 +7,6 @@ typedef struct GNd { u8 x0[4]; struct GNd* next; struct GNd* child; u32 flags; M
 typedef struct GPrim { u8 x0[0x10]; u32 x10; u8 x14[0x1C - 0x14]; u8* pal; } GPrim;
 typedef struct GMd { u8 x0[8]; int count; } GMd;
 extern char lbl_80360EEC[];
-static const u32 sPad[17] = {0x3BA3D70A, 0x3BA3D70A, 0x3BA3D70A, 0, 0, 0x3F800000, 0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14, 0, 0xBF800000, 0};
 extern void fn_8001E008(const char* file, int line, const char* msg);
 extern void* fn_8000FB88(void);
 extern GNd* fn_8000F3D4(GMd* m, s32 idx);
@@ -45,7 +44,17 @@ extern void fn_80312344(const void* a, void* b);
 typedef struct W3 { u32 x, y, z; } W3;
 #define SETK(t, k) *(W3*)&t = *(W3*)&k; v = t
 #define SETZ(t) ((u32*)&t)[0] = 0; ((u32*)&t)[1] = 0; ((u32*)&t)[2] = 0; v = t
-void rodata_dummy(void) { fn_80021784(sPad[0]); }
+/* Not a game function: the initialisers of the functions before this one in the original TU
+ * (0x80360E30..0x80360E74: lbl_80360E30, fn_80018208, fn_80019AB0, fn_8001A644), so that those of
+ * fn_8001B284 fall at their original offsets. In the merged source the real functions bring them. */
+void poolOrder(void) {
+    Vec scale = {0.005f, 0.005f, 0.005f};
+    Vec up = {0.0f, 0.0f, 1.0f};
+    u32 attr[8] = {0xD, 0xE, 0xF, 0x10, 0x11, 0x12, 0x13, 0x14};
+    Vec down = {0.0f, -1.0f, 0.0f};
+    fn_80312DB4(attr, &scale, &up);
+    fn_80312DB4(attr, &down, &up);
+}
 static inline void h40000(GNd* nd, Mtx view, Mtx mb0, Mtx mid, Mtx world, Mtx m670, Mtx m6a0, Mtx m6d0, Mtx m700) {
     Vec v838;
         v838 = nd->pivot;

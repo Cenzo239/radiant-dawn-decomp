@@ -1,9 +1,8 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/auto/80060000/u_800607A0.h"
 #pragma use_lmw_stmw on
 #if TARGET_PC
 FE10_PROTO void * fn_8010B094(int);
-#else
-s8 * fn_8010B094();
 #endif
 extern f32 lbl_804CCF20;
 extern f32 lbl_804CCF40;

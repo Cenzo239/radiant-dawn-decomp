@@ -37,7 +37,13 @@ extern void fn_8031292C(Mtx, f32, f32, f32);
 extern void fn_8001EACC(const Vec*, const Vec*, Mtx);
 extern void fn_80312378(const Mtx, const Mtx, Mtx);
 extern void fn_80018888(GA*, int);
-extern Vec lbl_80360E3C;
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The .rodata of the original TU starts with this scale, which fn_80018F74 and fn_80019504 copy. The
+ * initialisers of the functions follow it: fn_80018208, fn_80019AB0, fn_8001A644, fn_8001B284 and
+ * fn_8001BD34; the last two address them all from here. */
+const Vec lbl_80360E30 = {0.005f, 0.005f, 0.005f};
+#endif
 
 int fn_80018208(GA* a, int pass) {
     St* st = a->st;
@@ -55,7 +61,6 @@ int fn_80018208(GA* a, int pass) {
                     Mtx sc;
                     Mtx q;
                     Mtx o;
-                    Vec up;
                     GColor c;
                     Part* p = b->parts;
                     int i;
@@ -64,7 +69,7 @@ int fn_80018208(GA* a, int pass) {
                     fn_8001E638(saved, rot);
                     for (i = 0; i < s->count; i++, p++) {
                         if (p->age >= 0.0f) {
-                            up = lbl_80360E3C;
+                            Vec up = {0.0f, 0.0f, 1.0f};
                             fn_803128AC(t, p->p.x, p->p.y, p->p.z);
                             fn_8031292C(sc, p->size, p->size, p->size);
                             fn_8001EACC(&up, &p->v, q);
@@ -207,10 +212,7 @@ extern int fn_80015070(GRes48*, int, int);
 extern f32 fn_8001E064(s16);
 extern LightC* fn_80010C18(void);
 extern CamI* fn_80010DA4(LightC*, int);
-extern Vec lbl_80360E68;
 
-void fn_8001A644(GA2* a);
-/* fn_8001A644: near miss, 6 of 196 words differ. Depends on types and helpers from ../fn_80018208.c; goes there in address order. */
 void fn_8001A644(GA2* a) {
     GRes48* m = fn_80007F3C(a);
     if (fn_80015070(m, 0x100, 0) > 0) {
@@ -218,7 +220,6 @@ void fn_8001A644(GA2* a) {
         Mtx sh;
         Mtx t;
         Mtx o;
-        Vec d;
         GColor c;
         u32 fl;
         u8 x80;
@@ -233,22 +234,24 @@ void fn_8001A644(GA2* a) {
         fl = a->flags;
         c = a->c;
         a->flags = (fl & 0x200000) | 0xC001F800;
-        d = lbl_80360E68;
-        x80 = a->x80;
-        h = fn_8001E064(a->x84);
-        fn_803128AC(t, 0.0f, -h, 0.0f);
-        fn_80312378(t, a->m, o);
-        l = fn_80010C18();
-        cam = fn_80010DA4(l, 1);
-        if (cam != 0) {
-            d.x = -cam->x;
-            d.y = 2.0f * -cam->y;
-            d.z = -cam->z;
+        {
+            Vec d = {0.0f, -1.0f, 0.0f};
+            x80 = a->x80;
+            h = fn_8001E064(a->x84);
+            fn_803128AC(t, 0.0f, -h, 0.0f);
+            fn_80312378(t, a->m, o);
+            l = fn_80010C18();
+            cam = fn_80010DA4(l, 1);
+            if (cam != 0) {
+                d.x = -cam->x;
+                d.y = 2.0f * -cam->y;
+                d.z = -cam->z;
+            }
+            fn_80312318(sh);
+            sh[0][1] = -d.x / d.y;
+            sh[1][1] = 0.0f;
+            sh[2][1] = -d.z / d.y;
         }
-        fn_80312318(sh);
-        sh[0][1] = -d.x / d.y;
-        sh[1][1] = 0.0f;
-        sh[2][1] = -d.z / d.y;
         fn_80312378(sh, o, o);
         fn_803128AC(t, 0.0f, h + 0.025, 0.0f);
         fn_80312378(t, o, a->m);

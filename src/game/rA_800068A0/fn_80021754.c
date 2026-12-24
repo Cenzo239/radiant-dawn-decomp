@@ -1,7 +1,9 @@
-#include "game/rA_800068A0/types.h"
+#include "game/auto/m2c_prelude.h"
 
 /* GX state cache: each wrapper builds a key from its arguments and calls the
- * GX setter only when the key differs from the cached one. */
+ * GX setter only when the key differs from the cached one. The setters used
+ * here are declared with the types their m2c neighbours in the same link unit
+ * use (M2C_UNK is s32), so that the files merge into one source. */
 
 typedef struct GXColor8 { u8 r, g, b, a; } GXColor8;
 
@@ -14,7 +16,7 @@ void fn_80021754(GXColor8 c) {
     lbl_804CB0B4.a = c.a;
 }
 
-extern void fn_80307054();
+extern void fn_80307054(int, int, int, int, int);
 extern u32 lbl_804CB0C0;
 
 void fn_80021808(int a0, u8 a1, int a2, int a3, u8 a4) {
@@ -25,7 +27,7 @@ void fn_80021808(int a0, u8 a1, int a2, int a3, u8 a4) {
     }
 }
 
-extern void fn_803077F0();
+extern void fn_803077F0(int, int, int);
 extern u32 lbl_804CB0C4;
 
 void fn_80021860(int a0, int a1, u8 a2) {
@@ -36,8 +38,8 @@ void fn_80021860(int a0, int a1, u8 a2) {
     }
 }
 
-extern void fn_803055E4();
-extern void fn_803056BC();
+extern void fn_803055E4(int ch, GXColor8 c);
+extern void fn_803056BC(int ch, GXColor8 c);
 extern u32 lbl_804CB0C8;
 extern u32 lbl_804CB0CC;
 
@@ -75,7 +77,7 @@ void fn_80021958(int ch, GXColor8 c) {
     }
 }
 
-extern void fn_803057B8();
+extern void fn_803057B8(int, int, int, int, int, int, int);
 extern u32 lbl_804CB0D0;
 extern u32 lbl_804CB0D4;
 
@@ -112,7 +114,7 @@ void fn_80021A08(int ch, int a1, int a2, int a3, int a4, int a5, int a6) {
     }
 }
 
-extern void fn_80307748();
+extern void fn_80307748(int, int, int, int);
 extern u32 lbl_804CB0E0;
 
 void fn_80021BA4(int a0, int a1, int a2, int a3) {
@@ -123,8 +125,17 @@ void fn_80021BA4(int a0, int a1, int a2, int a3) {
     }
 }
 
-extern void fn_80307118();
+/* The per-stage key arrays are .bss of this translation unit; fn_80021EF8.cpp
+ * defines them. */
 extern u32 lbl_803BF878[16];
+extern u32 lbl_803BF8B8[16];
+extern u32 lbl_803BF8F8[16];
+extern u32 lbl_803BF938[16];
+extern u32 lbl_803BF978[16];
+extern u32 lbl_803BF9B8[16];
+extern u32 lbl_803BF9F8[8];
+
+extern void fn_80307118(int, int, int, int);
 
 void fn_80021CB4(int i, int a1, int a2, int a3) {
     u32 key = a1 | (a2 << 8) | (a3 << 16);
@@ -134,18 +145,10 @@ void fn_80021CB4(int i, int a1, int a2, int a3) {
     }
 }
 
-extern void fn_80306D2C();
-extern void fn_80306D84();
-extern void fn_80306CAC();
-extern void fn_80306CEC();
-extern void fn_80306C18();
-extern void fn_80303634();
-extern u32 lbl_803BF8B8[16];
-extern u32 lbl_803BF8F8[16];
-extern u32 lbl_803BF938[16];
-extern u32 lbl_803BF978[16];
-extern u32 lbl_803BF9B8[16];
-extern u32 lbl_803BF9F8[16];
+extern void fn_80306D2C(int, int, int, int, u8, int);
+extern void fn_80306D84(int, int, int, int, u8, int);
+extern void fn_80306CAC(int, int, int, int, int);
+extern void fn_80306CEC(int, int, int, int, int);
 
 void fn_80021D18(int i, int a1, int a2, int a3, u8 a4, int a5) {
     u32 key = a1 | (a2 << 4) | (a3 << 8) | (a4 << 12) | (a5 << 16);
@@ -181,24 +184,7 @@ void fn_80021E8C(int i, int a1, int a2, int a3, int a4) {
     }
 }
 
-/* The sine table (0x8000 bytes) and the state caches share one object. */
-typedef struct GXCache {
-    s16 sinTbl[0x4000];
-    u32 a8000[16];
-    u32 a8040[16];
-    u32 a8080[16];
-    u32 a80C0[16];
-    u32 a8100[16];
-    u32 a8140[16];
-    u32 a8180[8];
-    u32 a81A0[16];
-    u32 a81E0[16];
-    u32 a8220[16];
-    u32 a8260[64];
-} GXCache;
-extern GXCache lbl_803B7878;
-
-void fn_80021EF8(int i, u32 key);
+extern void fn_80303634(int, int, int, int, int, int);
 
 void fn_80021F7C(int i, int a1, int a2, int a3) {
     u32 lo = a1 | (a2 << 8);
@@ -210,14 +196,14 @@ void fn_80021F7C(int i, int a1, int a2, int a3) {
     }
 }
 
-extern void fn_80306EFC();
-extern void fn_80306F4C();
-extern void fn_80306F9C();
+extern void fn_80306EFC(s32, u32);
+extern M2C_UNK fn_80306F4C(s32, u32);
+extern M2C_UNK fn_80306F9C(s32, s32, s32);
 extern u8 lbl_804CB0E9;
 extern u8 lbl_804CB0EA;
 extern u32 lbl_803BFA18[16];
-extern u32 lbl_803BFA58[16];
-extern u32 lbl_803BFA98[16];
+extern u32 lbl_803BFA58[0x10];
+extern u32 lbl_803BFA98[0x10];
 
 #pragma use_lmw_stmw on
 void fn_800220B0(void) {
@@ -253,11 +239,13 @@ void fn_800221BC(void) {
 }
 
 typedef struct GXBlock { u32 w[8]; } GXBlock;
-extern GXBlock lbl_803BFAD8[];
+extern GXBlock lbl_803BFAD8[8];
 extern void fn_80305FC4(const GXBlock*, int);
 
-void fn_80022254(const GXBlock* p, int n) {
+/* (the const of the parameter decides the order of the word copies) */
+void fn_80022254(const void* obj, int n) {
     GXBlock* c = &lbl_803BFAD8[n];
+    const GXBlock* p = obj;
     int i;
     for (i = 0; i < 8; i++) {
         if (p->w[i] != c->w[i]) {
@@ -267,21 +255,3 @@ void fn_80022254(const GXBlock* p, int n) {
         }
     }
 }
-
-extern void fn_803055E4(int ch, GXColor8 c);
-extern void fn_803056BC(int ch, GXColor8 c);
-extern void fn_803077C4(int);
-extern void fn_80307798(int);
-extern u32 lbl_804CB0B8;
-extern u32 lbl_804CB0BC;
-extern u32 lbl_804CB0DC;
-extern u8 lbl_804CB0D8;
-extern u8 lbl_804CB0E4;
-extern u8 lbl_804CB0E5;
-extern u8 lbl_804CB0E6;
-extern u8 lbl_804CB0E7;
-extern u8 lbl_804CB0E8;
-
-#pragma use_lmw_stmw on
-void fn_8002230C(void);
-#pragma use_lmw_stmw off

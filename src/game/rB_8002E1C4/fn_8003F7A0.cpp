@@ -1,5 +1,6 @@
 extern "C" {
 #include "game/rB_8002E1C4/statefn.h"
+extern RangeState lbl_803CA870;
 }
 
 class Pad {

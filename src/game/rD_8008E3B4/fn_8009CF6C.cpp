@@ -28,10 +28,17 @@ extern u8 lbl_803CA870[];
 extern u32 lbl_804CB620;
 extern u32 lbl_804CB624;
 
-/* Three 0x24-byte script contexts at 0x803E5040. */
-static u8 sCtx0[0x24];
-static u8 sCtx1[0x24];
-static u8 sCtx2[0x24];
+/* Three 0x24-byte script contexts (scriptCtx0..2): .bss of this file's original TU, defined here so
+   that fn_8009CF6C reaches them through one base register. Other files use them by name. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_803E5040[0x24];
+extern u8 lbl_803E5064[0x24];
+extern u8 lbl_803E5088[0x24];
+#else
+u8 lbl_803E5040[0x24];
+u8 lbl_803E5064[0x24];
+u8 lbl_803E5088[0x24];
+#endif
 
 void fn_800C3784(int a, int b);
 void fn_801D0B20(void* ctx, int n);
@@ -206,10 +213,10 @@ void fn_8009CF6C(void)
 {
     int i;
     fn_800C3784(0x20, 0x300);
-    fn_801D0B20(sCtx0, 0x80);
-    fn_801D0B20(sCtx1, 0x80);
-    fn_801D0B20(sCtx2, 0x80);
-    fn_800C3560(sCtx0);
+    fn_801D0B20(lbl_803E5040, 0x80);
+    fn_801D0B20(lbl_803E5064, 0x80);
+    fn_801D0B20(lbl_803E5088, 0x80);
+    fn_800C3560(lbl_803E5040);
     fn_80091E38();
     fn_8009AE54();
     fn_800A35E0();
@@ -466,7 +473,7 @@ void fn_8009E704(void)
     p = (u8*)fn_80083B84(lbl_8037DB60);
     lbl_804CB624 = p != NULL ? *(u32*)(p + 4) : 0;
     fn_80084F0C(lbl_80364B30 + 0x1b);
-    fn_800C3568(sCtx2);
+    fn_800C3568(lbl_803E5088);
     fn_8012FCB0();
 }
 
@@ -486,7 +493,7 @@ void fn_8009E7CC(void)
         u8* q = (u8*)fn_80081194(lbl_8037DB60, p);
         *(u32*)(q + 4) = lbl_804CB624;
     }
-    fn_800C3568(sCtx0);
+    fn_800C3568(lbl_803E5040);
     fn_80083DC4(fn_80081194(lbl_80381B80, fn_800A2918()), 0);
     fn_8012FCC0();
 }

@@ -1,6 +1,7 @@
 extern "C" {
 #include "game/rB_8002E1C4/statefn.h"
 
+extern RangeState lbl_803CA870;
 void fn_8003B04C(MapUnit* u, void* t);
 
 STATE_FN(fn_8003D408, INIT_CG, lbl_804CB268, lbl_804CB270, lbl_80379AC8, fn_8003B04C(lbl_803CA870.unit, TARGET))

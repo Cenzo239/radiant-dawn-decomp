@@ -1,5 +1,6 @@
-// Process scripts from 0x80379F58 through 0x8037A1AF. Keeping them as
-// separate file statics preserves the original pooled address calculations.
+// Process scripts from 0x80379F58 through 0x8037A1AF: the first .data of the original file, so
+// fn_80044530 reaches all three from the section's pooled base. They stay separate objects (a struct
+// would fold the offsets); the main and the parent script are also used by other files.
 extern "C" {
 extern char lbl_80361628[];
 extern char lbl_80361638[];
@@ -69,8 +70,9 @@ void fn_8019FEFC(void* p);
 void* fn_80081194(void*,void*);
 void* fn_80081050(void*,void*);
 void fn_800CD4A4(int);
-// 0x80379F58: main process script.
-static void* mainScript[] = {
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+// main process script
+void* lbl_80379F58[13] = {
     (void*)0x2003,
     (void*)lbl_80361628,
     (void*)0x2004,
@@ -85,8 +87,8 @@ static void* mainScript[] = {
     (void*)0x100C,
     (void*)0x0
 };
-// 0x80379F8C: child process script.
-static void* childScript[] = {
+// 0x80379F8C: child process script
+static void* childScript[7] = {
     (void*)0x2003,
     (void*)lbl_80361638,
     (void*)0x201A,
@@ -95,8 +97,8 @@ static void* childScript[] = {
     (void*)fn_800441F0,
     (void*)0x0
 };
-// 0x80379FA8: parent process script.
-static void* parentScript[] = {
+// parent process script
+void* lbl_80379FA8[130] = {
     (void*)0x2003,
     (void*)lbl_80361650,
     (void*)0x54911001,
@@ -228,8 +230,13 @@ static void* parentScript[] = {
     (void*)fn_800787E4,
     (void*)0x0
 };
+#else
+extern char lbl_80379F58[];
+extern char lbl_80379FA8[];
+#define childScript (lbl_80379F58 + 0x34)
+#endif
 void fn_80044530(void* parent) {
-    fn_80081194(childScript, fn_80081050(mainScript, fn_80081194(parentScript, parent)));
+    fn_80081194(childScript, fn_80081050(lbl_80379F58, fn_80081194(lbl_80379FA8, parent)));
     fn_800CD4A4(0x13);
 }
 }

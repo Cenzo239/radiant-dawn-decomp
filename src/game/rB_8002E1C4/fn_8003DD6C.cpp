@@ -1,7 +1,6 @@
 /* fn_8003DD6C: exact (round m35). Levers: `#pragma opt_lifetimes off` with variable reuse the way the original shares registers: after the arrow draws the second column x is stored in `du` (r29) and the row y in `show` (r27), both dead by then; the y is copied to a block local right before each Act call (`int yv = show;`) so the int->float conversions keep their order. */
 #include "game/rE_800E5DE4/types.h"
 typedef unsigned long long u64;
-#pragma pool_strings on
 #pragma inline_max_size(4000)
 #pragma inline_depth(20)
 typedef GXColor C4;
@@ -78,12 +77,16 @@ int fn_801D09F0(void);
 void fn_800E48AC(Cmd*, f32, f32, f32);
 #define B ((BU*)lbl_803C8E80)
 #define PRN(x, y, a, s, ...) fn_800CB3A8(1.0f, 0.0f, x, y, 1, a, 0, s, __VA_ARGS__)
-#define PR3(x, y, v) fn_800CB3A8(1.0f, 0.0f, x, y, 1, 1, 0, "%3d", v)
+#define PR3(x, y, v) fn_800CB3A8(1.0f, 0.0f, x, y, 1, 1, 0, S_NUM, v)
 #define PRS(x, y, a, s) fn_800CB3A8(1.0f, 0.0f, x, y, 1, a, 0, s)
-void pool_15a8(void) {
-    const char* volatile s;
-    s = "EID_ARROW4"; s = "SFX_SYS_SELECT4"; s = "IID_REST"; s = "IID_RELIVE"; s = "window/btl_mae/btl_mae"; s = ".cms"; s = "%3d"; s = " ??"; s = "\x81|\x81|";
-}
+/* The strings are in the unit's pool lbl_803615A8, which the other files of the unit also address
+   as label + offset; literals here would give the merged unit a second pool. */
+extern char lbl_803615A8[];
+#define S_FILE (lbl_803615A8 + 0x2f) /* "window/btl_mae/btl_mae" */
+#define S_EXT (lbl_803615A8 + 0x46)  /* ".cms" */
+#define S_NUM (lbl_803615A8 + 0x4b)  /* "%3d" */
+#define S_UNK (lbl_803615A8 + 0x4f)  /* " ??" */
+#define S_NONE (lbl_803615A8 + 0x53) /* "\x81|\x81|" */
 static inline void Name(BU* u, int y1, int y2, f32 c) {
     f32 w = fn_800CA3DC(fn_80118C44(u->xec), -1, 1.0f);
     fn_800CB3A8(1.0f, 0.0f, c - w / 2.0f, y1, 1, 1, 0, fn_80118C44(u->xec));
@@ -213,7 +216,7 @@ static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char
     opt = fn_80060728(lbl_803CAB38);
     un = 0;
     if (du->x3f0 && (du->x3f0->x10c & 0x10000000)) un = 1;
-    fn_801C6EAC("window/btl_mae/btl_mae", ".cms", buf);
+    fn_801C6EAC(S_FILE, S_EXT, buf);
     if (sh == 0) return;
     if (opt->k == 2) return;
     if (!fn_8023F880(buf)) return;
@@ -252,21 +255,21 @@ static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char
         PR3(0x8a, 0x90, au->x452);
         PR3(0x8a, 0xae, au->x458);
         if (un) {
-            PRS(0xc, 0x54, 0, " ??");
-            PRS(0xc, 0x72, 1, " ??");
-            PRS(0xc, 0x90, 1, " ??");
-            PRS(0xc, 0xae, 1, " ??");
+            PRS(0xc, 0x54, 0, S_UNK);
+            PRS(0xc, 0x72, 1, S_UNK);
+            PRS(0xc, 0x90, 1, S_UNK);
+            PRS(0xc, 0xae, 1, S_UNK);
         } else {
-            fn_800CB3A8(1.0f, 0.0f, 0xc, 0x54, 1, 0, 0, "%3d", du->x114);
+            fn_800CB3A8(1.0f, 0.0f, 0xc, 0x54, 1, 0, 0, S_NUM, du->x114);
             if (fn_8002C84C(lbl_803C8E80, 1)) {
                 int dm = du->x448 - au->x44a;
                 PR3(0xc, 0x72, dm < 0 ? 0 : dm);
                 PR3(0xc, 0x90, du->x452);
                 PR3(0xc, 0xae, du->x458);
             } else {
-                PRS(0xc, 0x72, 1, "\x81|\x81|");
-                PRS(0xc, 0x90, 1, "\x81|\x81|");
-                PRS(0xc, 0xae, 1, "\x81|\x81|");
+                PRS(0xc, 0x72, 1, S_NONE);
+                PRS(0xc, 0x90, 1, S_NONE);
+                PRS(0xc, 0xae, 1, S_NONE);
             }
         }
         fn_801BCA94();
@@ -331,12 +334,12 @@ static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char
         PR3(0x8a, 0xfe, au->x458);
         PR3(0x8a, 0x11c, au->x44c);
         if (un) {
-            PRS(0xc, 0x86, 1, " ??");
-            PRS(0xc, 0xc2, 1, " ??");
-            PRS(0xc, 0x11c, 1, " ??");
-            PRS(0xc, 0xa4, 1, " ??");
-            PRS(0xc, 0xe0, 1, " ??");
-            PRS(0xc, 0xfe, 1, " ??");
+            PRS(0xc, 0x86, 1, S_UNK);
+            PRS(0xc, 0xc2, 1, S_UNK);
+            PRS(0xc, 0x11c, 1, S_UNK);
+            PRS(0xc, 0xa4, 1, S_UNK);
+            PRS(0xc, 0xe0, 1, S_UNK);
+            PRS(0xc, 0xfe, 1, S_UNK);
         } else {
             PR3(0xc, 0x86, du->x114);
             PR3(0xc, 0xc2, du->x44a);
@@ -346,9 +349,9 @@ static inline void body(Arw* o, int sh, int x, int y, int alpha, int& show, char
                 PR3(0xc, 0xe0, du->x452);
                 PR3(0xc, 0xfe, du->x458);
             } else {
-                PRS(0xc, 0xa4, 1, "\x81|\x81|");
-                PRS(0xc, 0xe0, 1, "\x81|\x81|");
-                PRS(0xc, 0xfe, 1, "\x81|\x81|");
+                PRS(0xc, 0xa4, 1, S_NONE);
+                PRS(0xc, 0xe0, 1, S_NONE);
+                PRS(0xc, 0xfe, 1, S_NONE);
             }
         }
         fn_801BCA94();

@@ -5,9 +5,31 @@
 
 typedef unsigned long long u64;
 
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
+
 extern "C" {
 
-extern char lbl_80361118[];
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+#pragma push
+#pragma force_active off
+void StringPool_800235B8(const char** p) {
+    p[0] = "";
+    p[1] = "RID_SALLY_BGMASK";
+    p[2] = "MESS_AUXILIARY_HELP00";
+    p[3] = "MESS_AUXILIARY_HELP01";
+    p[4] = "MESS_AUXILIARY_HELP02";
+    p[5] = "MESS_AUXILIARY_HELP03";
+    p[6] = "MESS_AUXILIARY_HELP04";
+    p[7] = "MESS_AUXILIARY_HELP05";
+    p[8] = "SFX_SYS_ENEMY_UNIT_SELECT1";
+    p[9] = "SFX_SYS_ENEMY_UNIT_CANCEL1";
+    p[10] = "SFX_SYS_CANCEL1";
+    p[11] = "MESS_COMMON_HELP00";
+}
+#pragma pop
+
 extern char lbl_80361260[];
 
 struct Unit {
@@ -93,7 +115,7 @@ void fn_8002386C(void) {
     fn_801856C8();
     fn_801930DC();
     fn_80280EE0();
-    x = fn_800D4228(lbl_80361118 + 1);
+    x = fn_800D4228("RID_SALLY_BGMASK");
     if (x != 0) {
         fn_800D3C90(x, 4);
     }
@@ -130,18 +152,18 @@ extern Y24* fn_801DFF2C(void*);
 extern void fn_800D5448(void*, void*, int);
 
 void fn_80024090(void* p) {
-    X28* x = (X28*)fn_800D4228(lbl_80361118 + 1);
+    X28* x = (X28*)fn_800D4228("RID_SALLY_BGMASK");
     Y24* y;
     const char* s;
     Z64* z;
     if (x == 0 || x->s28 >= 0) {
-        fn_800D3BCC(fn_800D4188(lbl_80361118 + 1, p), 4);
+        fn_800D3BCC(fn_800D4188("RID_SALLY_BGMASK", p), 4);
     }
     fn_8012FCB0();
     y = fn_801DFF2C(fn_800D0864(lbl_80378EA8));
     y->b24 = 1;
     fn_800D5448(y, p, 0);
-    s = lbl_80361118 + 0xDC;
+    s = "MESS_COMMON_HELP00";
     z = (Z64*)fn_801E5640(p, -0x1000, 0);
     if (z != 0) {
         z->s64 = s;
@@ -341,25 +363,6 @@ extern void* fn_80079150(u32);
 extern void fn_801E5448(void*, void*, int);
 extern void fn_800893AC(void*);
 
-static inline void mnuAdd(Mnu* p) {
-    WB* b = (WB*)fn_80079150(0x68);
-    WB* x;
-    if (b != 0) {
-        wbInit(b, 0, 0x190, 0x260, 0x1C0, 0x260, 0x30, 0x316, 0x10);
-    }
-    b->w.id = -0x1000;
-    b->a4c = 1;
-    b->a64 = lbl_80361118;
-    b->w.flags |= 0x10;
-    b->a60 = 0;
-    b->w.a28 = 8;
-    fn_801E5448(p, b, b->a60);
-    x = (WB*)fn_801E5640(p, -0x1000, 0);
-    if (x != 0) {
-        x->a60 = 1;
-    }
-}
-
 void fn_80023E2C(Mnu* p);
 
 void fn_8002421C(Mnu* p);
@@ -432,11 +435,11 @@ void fn_800236AC(void* p) {
     }
     fn_800453B4(lbl_803CA870, 0);
     fn_800D5448(&lbl_804CB138, p, 0);
-    x = (X28*)fn_800D4228(lbl_80361118 + 1);
+    x = (X28*)fn_800D4228("RID_SALLY_BGMASK");
     if (x == 0 || x->s28 >= 0) {
-        fn_800D3BCC(fn_800D4188(lbl_80361118 + 1, p), 4);
+        fn_800D3BCC(fn_800D4188("RID_SALLY_BGMASK", p), 4);
     }
-    s = lbl_80361118 + 0x12;
+    s = "MESS_AUXILIARY_HELP00";
     z = (Z64*)fn_801E5640(p, -0x1000, 0);
     if (z != 0) {
         z->s64 = s;

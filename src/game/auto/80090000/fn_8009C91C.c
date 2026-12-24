@@ -14,8 +14,6 @@ FE10_PROTO void fn_8017DE4C(char *, float, float);
 M2C_UNK fn_80176A34();
 M2C_UNK fn_8017DE4C();
 #endif
-extern f32 lbl_804CD230;
-extern f32 lbl_804CD234;
 
 void fn_8009C91C(s8 *arg0) {
     s8 *temp_r3;
@@ -28,8 +26,8 @@ void fn_8009C91C(s8 *arg0) {
         fn_8001A954(M2C_FIELD(arg0, s8 **, 0x30));
         fn_80176A34(0x89);
         if (M2C_FIELD(arg0, u16 *, 0x38) & 2) {
-            a = lbl_804CD230;
-            b = lbl_804CD234;
+            a = 30.0f;
+            b = 10.0f;
             fn_8017DE4C(M2C_FIELD(arg0, s8 **, 0x30), a, b);
         }
     }
