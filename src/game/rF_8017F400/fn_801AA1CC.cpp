@@ -1,10 +1,6 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "MMR_NAVI_SELECT"; p[1] = "%s%s %s%s %s%s"; p[2] = "MMR_SELECT"; p[3] = "MMR_END"; p[4] = "MMR_PLAY";
-}
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
 struct Ent { s16 x, y, z; };
@@ -18,6 +14,10 @@ extern SData* lbl_804CB98C;
 extern s8 lbl_804CB990;
 extern s16 lbl_804CB998[4];
 extern Row lbl_80389010[];
+/* the TU's string pool: it stays in asm, so the strings are reached through its label, as in
+   fn_801AAF10.cpp; the text is only documentation */
+extern const char lbl_8036D4B8[];
+#define STR(off, text) (lbl_8036D4B8 + (off))
 extern void fn_801AA1B4(void* p, void* arg);
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
@@ -159,7 +159,7 @@ void fn_801AA1CC(void) {
     A1(1, 18.0f, 16.0f);
     A1(2, 0.0f, 62.0f);
     fn_801BCA5C(-1.0f);
-    s = fn_800D0864("MMR_NAVI_SELECT");
+    s = fn_800D0864(STR(0, "MMR_NAVI_SELECT"));
     fn_801BCA94();
     fn_800CB3A8(0.8f, 0.0f, 0x130 - fn_800CA3DC(s, -1, 0.8f) / 2, 0x43, 0x3E, 0, 0, s);
     fn_801BCA5C(2.0f);
@@ -205,7 +205,7 @@ void fn_801AA1CC(void) {
     fn_801BCA5C(-5.0f);
     fn_800712E8(lbl_804CB98C->xC, lbl_804CB98C->xE, 1);
     fn_801BCA5C(5.0f);
-    fn_80290DDC(lbl_804CB98C->buf, "%s%s %s%s %s%s", fn_800CF3A4(), fn_800D0864("MMR_SELECT"), fn_800CEC24(), fn_800D0864("MMR_END"), fn_800CEB4C(), fn_800D0864("MMR_PLAY"));
+    fn_80290DDC(lbl_804CB98C->buf, STR(0x10, "%s%s %s%s %s%s"), fn_800CF3A4(), fn_800D0864(STR(0x1F, "MMR_SELECT")), fn_800CEC24(), fn_800D0864(STR(0x2A, "MMR_END")), fn_800CEB4C(), fn_800D0864(STR(0x32, "MMR_PLAY")));
     fn_801C6D9C(lbl_804CB98C->buf, 0xFF, 0xFF, 0);
     fn_80179888(lbl_804CB98C->xD0, (int)lbl_804CB98C->x1C);
     fn_8017985C(lbl_804CB98C->xD0, 0xB);

@@ -26,7 +26,6 @@ struct Trail {
 extern "C" {
 char* strcpy(char*, const char*);
 }
-extern "C" C4 lbl_804CE470;
 static inline void SetCol(Trail* t, C4 c) {
     t->c0 = c;
     t->c1 = c;
@@ -56,5 +55,6 @@ extern "C" void fn_8017794C(Trail* t, void* arch, const char* n0, const char* n1
     t->segs = 0;
     t->verts = 0;
     t->tex = 0;
-    SetCol(t, lbl_804CE470);
+    C4 c = {0x40, 0x40, 0xFF, 0xFF};
+    SetCol(t, c);
 }

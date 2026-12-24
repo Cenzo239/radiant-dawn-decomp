@@ -2,6 +2,19 @@
 #include "game/rL_80133EB4/types.h"
 #pragma use_lmw_stmw off
 extern "C" {
+#if !TARGET_PC
+/* .rodata order: the original has the name of the cloud process (lbl_80369A38) between the vectors of fn_80144324 and
+   the quad of the function below; the class that uses it, lbl_80386490, is with the others in fn_80146BAC.cpp. This dead
+   helper (force_active off, dead-stripped; declared, so the TU generator keeps it) makes the string here, and the class
+   gets the same one (-str reuse). */
+const char* fe10_rodata_order_801445E8(void);
+#pragma push
+#pragma force_active off
+#pragma pool_strings off
+#pragma readonly_strings on
+const char* fe10_rodata_order_801445E8(void) { return "E_MapCloud"; }
+#pragma pop
+#endif
 extern void fn_80304314(int, int, int);
 
 static inline void C4(volatile f32* f, u8* c) {

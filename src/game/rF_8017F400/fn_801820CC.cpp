@@ -1,5 +1,6 @@
 /* fn_801820CC: world map draw, one label per country. */
 #include "game/rF_8017F400/types.h"
+#pragma readonly_strings on /* the country names are .rodata (lbl_8036B948..) */
 extern "C" {
 typedef struct TexH { u16 x0, x2; } TexH;
 extern void* fn_80006A0C(void*, int);

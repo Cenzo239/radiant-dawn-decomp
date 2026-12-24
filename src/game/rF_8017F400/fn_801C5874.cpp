@@ -1,86 +1,9 @@
 #include "game/rF_8017F400/drawinl.h"
+#include "game/rF_8017F400/uinfo_str.h"
 #pragma auto_inline off
 #pragma pool_strings on
+#pragma readonly_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "EID_FLAG1";
-    p[1] = "EID_ARROW1";
-    p[2] = "EID_BIORHYTHM_P";
-    p[3] = "SFX_SYS_INFO_WINDOW_OPEN1";
-    p[4] = "";
-    p[5] = "SFX_SYS_CANCEL1";
-    p[6] = "SFX_SYS_INFO_WINDOW_SELECT1";
-    p[7] = "SFX_SYS_INFO_WINDOW_UNIT_SELECT1";
-    p[8] = "\x83""_\x83""~\x81""[";
-    p[9] = "%d";
-    p[10] = "%s%s %s%s %s%s %s%s ";
-    p[11] = "MD_PAGE";
-    p[12] = "MD_HLP";
-    p[13] = "MD_RTN";
-    p[14] = "MD_NXTCHA";
-    p[15] = "MD_LNKCHA";
-    p[16] = "MP_LV";
-    p[17] = "MP_EX";
-    p[18] = "\x81""|\x81""|";
-    p[19] = "MP_HP";
-    p[20] = "\x81""^";
-    p[21] = "MP_ATK";
-    p[22] = "MP_ATSPD";
-    p[23] = "MP_HIT";
-    p[24] = "MP_AVO";
-    p[25] = "MP_CRIT";
-    p[26] = "MP_CAVO";
-    p[27] = "MP_RNG";
-    p[28] = "MP_SFX";
-    p[29] = "%d\x81""|%d";
-    p[30] = "MP_STR";
-    p[31] = "MP_MPOW";
-    p[32] = "MP_TECH";
-    p[33] = "MP_QUICK";
-    p[34] = "MP_LUCK";
-    p[35] = "MP_DEF";
-    p[36] = "MP_MDEF";
-    p[37] = "%3d >>";
-    p[38] = "%3d";
-    p[39] = "%2d";
-    p[40] = "MP_BUILD";
-    p[41] = "MP_WGT";
-    p[42] = "MP_IDO";
-    p[43] = "MP_DIV";
-    p[44] = "MP_RACE";
-    p[45] = "MRACE_HUM";
-    p[46] = "MRACE_ANI";
-    p[47] = "MRACE_???";
-    p[48] = "MP_LINK";
-    p[49] = "MP_COND";
-    p[50] = "MP_POISON";
-    p[51] = "%s %d";
-    p[52] = "MP_SLEEP";
-    p[53] = "MP_SILENCE";
-    p[54] = "MP_SHOCK";
-    p[55] = "MP_PARALYZE";
-    p[56] = "MP_STONE";
-    p[57] = "-";
-    p[58] = "--";
-    p[59] = "/";
-    p[60] = "MD_SPT";
-    p[61] = "+%d";
-    p[62] = "MP_GUARD";
-    p[63] = "MD_BOND_B";
-    p[64] = "MD_BELONG";
-    p[65] = "\x81""\x9A"" ";
-    p[66] = "MD_DIRECTION";
-    p[67] = "MD_COMMANDER";
-    p[68] = "MD_BOND";
-    p[69] = "MD_BIO_BEST";
-    p[70] = "MD_BIO_WORST";
-    p[71] = "MD_BIO_GOOD";
-    p[72] = "MD_BIO_BAD";
-    p[73] = "MD_BIO_NORMAL";
-    p[74] = "SFX_SYS_INFO_WINDOW_MOVE1";
-    p[75] = "_en";
-    p[76] = "_w";
-}
 typedef struct C4 { union { u32 v; struct { u8 r, g, b, a; } c; } u; } C4;
 struct C5 { union { u32 v; struct { u8 r, g, b, a; } c; } u; C5(u32 x) { u.v = x; } C5(u32 x, u8 a) { u.v = x; u.c.a = a; } };
 extern void fn_80080940(C5, C5, C5, C5);
@@ -144,13 +67,6 @@ static inline BOOL Chk(void* b) {
 }
 #define CX(s, cx) ((cx) - fn_800CA3DC(s, -1, 1.0f) / 2)
 
-static inline GXColor2 mk7F(u8 a) { GXColor2 c = {0x7F, 0x7F, 0x7F, a}; return c; }
-static inline GXColor2 G0a(void){ GXColor2 c = {0x04, 0xA4, 0x04, 0xFF}; return c; }
-static inline GXColor2 G1a(void){ GXColor2 c = {0xC8, 0x18, 0x00, 0xFF}; return c; }
-static inline GXColor2 G0b(void){ return G0a(); }
-static inline GXColor2 G1b(void){ return G1a(); }
-static inline GXColor2 G0(void){ return G0b(); }
-static inline GXColor2 G1(void){ return G1b(); }
 
 extern void fn_801BF50C(const char* name, int a, int b, int mode, f32 x, f32 y);
 
@@ -326,7 +242,6 @@ extern void fn_80106F98(f32*, f32);
 extern f32 fn_80127868(void*);
 extern f32 fn_801071C4(void*, s16);
 extern void fn_801BE154(const GXColor2&, f32, f32, f32, f32);
-extern int lbl_804CB9EC;
 
 static inline void Pair(const char* label, const char* val, f32 x, f32 y) {
     SetScale(-1.0f);
@@ -396,7 +311,7 @@ extern void fn_801C2828(u8* o, int i, f32 x, f32 y);
 static inline u8 RngP(void** ls, void* bs) { if (*ls != 0) return fn_801107C0(*ls, bs); return 0; }
 static inline u8 RngQ(void** ls, void* bs) { if (*ls != 0) return fn_801107A0(*ls, bs); return 0; }
 void fn_801C5874(u8* d) {
-static int cnt;
+static int cnt; /* lbl_804CB9EC; only a function-local static gives the original schedule */
 /*P*/
     f32 q;
     f32 bx;

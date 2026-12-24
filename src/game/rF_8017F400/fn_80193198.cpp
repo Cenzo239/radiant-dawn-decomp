@@ -1,5 +1,7 @@
 #include "game/rF_8017F400/types.h"
 
+#pragma readonly_strings on /* the strings are .rodata (0x8036C3D8..0x8036C478) */
+
 extern "C" {
 
 /* battle combatant (0x4A0 bytes), three of them at lbl_803C8E80 */
@@ -158,8 +160,13 @@ public:
 };
 
 extern Pad* lbl_804CB5B8;
+#if TARGET_PC
 extern u8 lbl_8038862C[0x74];
 extern u8 lbl_803886A0[0x38];
+#else
+extern void* lbl_8038862C[29];
+extern void* lbl_803886A0[14];
+#endif
 extern SoundChan* fn_8024F3FC(s8 ch);
 extern void fn_80253EE4(f32 vol, const char* name); /* play SFX */
 extern void fn_8001D424(void* p);
@@ -314,6 +321,46 @@ void fn_80193404(BResult* r)
     r->x9 = fn_800262F4(&lbl_803C8E80.q, 0x30);
     fn_80193294(&r->stats);
 }
+
+extern void fn_801774DC(void* p, int a);
+void fn_80193A2C(ExpProc* p);
+void fn_80193DD8(ExpProc* p);
+void fn_80193E24(ExpProc* p);
+void fn_80193ED0(ExpProc* p);
+void fn_80193F54(ExpProc* p);
+void fn_80193F60(ExpProc* p);
+void fn_80194108(ExpProc* p);
+void fn_80194114(ExpProc* p);
+void fn_80194198(ExpProc* p);
+int fn_80194234(void* parent);
+int fn_80194288(void* parent);
+void fn_801943D8(ExpProc* p);
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* exp window texture, per language */
+char* lbl_80388610[7] = {
+    "window/exp.cms", "window/exp_en.cms", "window/exp_de.cms", "window/exp_fr.cms",
+    "window/exp_es.cms", "window/exp_it.cms", "window/exp_en.cms",
+};
+
+/* class of the exp window process (ExpProc) */
+void* lbl_8038862C[29] = {
+    (void*)0x2003, (void*)"E_ExpWindow", (void*)0x100A, (void*)0x200F, (void*)fn_80193A2C,
+    (void*)0x2004, (void*)fn_80194198, (void*)0x1110, (void*)0x200F, (void*)fn_80193DD8,
+    (void*)0x2005, (void*)fn_80193E24, (void*)0x201A, (void*)fn_80193ED0,
+    (void*)0xA2016, (void*)fn_801774DC, (void*)0x200F, (void*)fn_80193F54,
+    (void*)0x201A, (void*)fn_80193F60, (void*)0x3C2016, (void*)fn_801774DC,
+    (void*)0xA1001, (void*)0x200F, (void*)fn_80194108, (void*)0x201A, (void*)fn_80194114,
+    (void*)0x631001, 0,
+};
+
+/* class of the process that shows the level-up and exp windows one after the other */
+void* lbl_803886A0[14] = {
+    (void*)0x2003, (void*)"E_GrowSeq", (void*)0x100A, (void*)0x200F, (void*)fn_801943D8,
+    (void*)0x1206, (void*)0x1001, (void*)0x200F, (void*)fn_80194234, (void*)0x100A,
+    (void*)0x200F, (void*)fn_80194288, (void*)0x100A, 0,
+};
+#endif
 
 void fn_80193590(void* tex, int x, int y, int max, int cur)
 {

@@ -129,6 +129,7 @@ static inline BOOL InvB(Inv* e) {
 }
 
 #pragma pool_strings on
+#pragma readonly_strings on /* the TU's string pool is .rodata (lbl_80369010) */
 const char* dumS() { return "PID_SOTHE"; }
 
 #pragma push

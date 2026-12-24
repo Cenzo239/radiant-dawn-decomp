@@ -1,80 +1,73 @@
 /* Map camera object (global at lbl_804CB81C), 8012F558..8012FF30. */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 
 extern "C" {
 
-extern f32 lbl_804CDD74;
-extern f32 lbl_804CDD64;
-extern f32 lbl_804CDD88;
-extern f32 lbl_804CDD8C;
-extern f32 lbl_804CDD90;
-extern f32 lbl_804CDDB8;
 extern u8 lbl_804CB820;
 extern u8 lbl_804CB838;
 extern u8 lbl_804CB818;
+extern u8 lbl_804CB819;
 extern u8 lbl_804CA718;
 extern u8 lbl_803CAB38[];
+extern MapCam* lbl_804CB81C;
+extern MapView* fn_8000F470(void);
+extern void fn_8012F800(MapCam*);
 
-struct CamBase {
-    u8 pad0[4];
-    Vec a;       /* 0x04 */
-    Vec b;       /* 0x10 */
-    int mode;    /* 0x1C */
-    f32 v20;     /* 0x20 */
-    u8 pad24[8];
-    f32 v2C;     /* 0x2C */
-    u8 pad30[8];
-    Vec cur;     /* 0x38 */
-    Vec tgt;     /* 0x44 */
-    u8 pad50[0xC];
-    Vec col;     /* 0x5C */
-    f32 v68;     /* 0x68 */
-};
+/* The camera's Init has its place here in the original file: fn_8012FA44 is the only caller and
+   inlines it (see there), so the linker drops this copy, but its 40.0f is in the literal pool,
+   ahead of fn_8012F558's 1.0f. */
+#pragma push
+#pragma force_active off
+static void CamInit(MapCam* c) {
+    c->mode = 0;
+    c->view = fn_8000F470();
+    c->a.x = c->b.x = 0.0f;
+    c->a.y = c->b.y = 40.0f;
+    c->a.z = c->b.z = c->v4(c->mode);
+    lbl_804CB818 = 0;
+    lbl_804CB819 = 0;
+    c->tgt.x = c->cur.x = c->v50.x = 0.0f;
+    c->tgt.y = c->cur.y = c->v50.y = 0.0f;
+    c->tgt.z = c->cur.z = c->v50.z = 0.0f;
+    c->mx.x = c->mn.x = -1000.0f;
+    c->col.x = 0.0f;
+    c->col.y = 0.0f;
+    c->col.z = 0.0f;
+    c->v68 = 1.0f;
+}
+#pragma pop
 
-class Cam : public CamBase {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual f32 v4();
-    virtual void v5();
-};
-
-extern Cam* lbl_804CB81C;
-extern void fn_8012F800(Cam*);
-
-void fn_8012F558(Cam* c) {
-    c->v20 = -1000.0f;
-    c->v2C = -1000.0f;
+void fn_8012F558(MapCam* c) {
+    c->mn.x = -1000.0f;
+    c->mx.x = -1000.0f;
     c->col.x = 0.0f;
     c->col.y = 0.0f;
     c->col.z = 0.0f;
     c->v68 = 1.0f;
 }
 
-void fn_8012F580(Cam* c, f32 v) {
+void fn_8012F580(MapCam* c, f32 v) {
     c->a.z = v;
     c->b.z = v;
 }
 
-void fn_8012F58C(Cam* c) {
-    if (c->a.z < lbl_804CDD8C) {
+void fn_8012F58C(MapCam* c) {
+    if (c->a.z < 18.5f) {
         c->mode = 0;
-    } else if (c->a.z > lbl_804CDD90) {
+    } else if (c->a.z > 23.5f) {
         c->mode = 2;
     } else {
         c->mode = 1;
     }
 }
 
-void fn_8012F610(Cam* c, Vec* v) {
+void fn_8012F610(MapCam* c, Vec* v) {
     f32 z; f32 y; f32 x; x = v->x; y = v->y; z = v->z; c->col.x = x; c->col.y = y; c->col.z = z;
 }
 
-void fn_8012F62C(Cam* c) {
-    f32 k = lbl_804CDD74;
+void fn_8012F62C(MapCam* c) {
+    f32 k = 0.0f;
     c->col.x = k;
     c->col.y = k;
     c->col.z = k;
@@ -108,11 +101,11 @@ void fn_8012FCC0(void) {
     lbl_804CB818--;
 }
 
-Cam* fn_8012FCD0(void) {
+MapCam* fn_8012FCD0(void) {
     return lbl_804CB81C;
 }
 
-static inline void CamSync(Cam* c) {
+static inline void CamSync(MapCam* c) {
     if ((lbl_804CB838 & 8) == 0) {
         c->tgt.x = *(f32*)(lbl_803CAB38 + 0x93c);
         c->tgt.y = *(f32*)(lbl_803CAB38 + 0x940);
@@ -121,7 +114,7 @@ static inline void CamSync(Cam* c) {
 }
 
 BOOL fn_8012FCD8(int k) {
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     f32 t;
     if (c == 0) {
         return 0;
@@ -130,9 +123,9 @@ BOOL fn_8012FCD8(int k) {
         CamSync(c);
     }
     c = lbl_804CB81C;
-    t = lbl_804CDD88;
+    t = 1.0f;
     if (k) {
-        t = lbl_804CDDB8;
+        t = 0.1f;
     }
     if ((f32)__fabs((f64)(c->tgt.x - c->cur.x)) > t) {
         return 1;
@@ -141,7 +134,7 @@ BOOL fn_8012FCD8(int k) {
 }
 
 void fn_8012FED4(void) {
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     if (c) {
         CamSync(c);
         c->cur.x = c->tgt.x;
@@ -152,7 +145,7 @@ void fn_8012FED4(void) {
 }
 
 void fn_8012FF30(void) {
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     if (c) {
         CamSync(c);
         c->cur.x = c->tgt.x;

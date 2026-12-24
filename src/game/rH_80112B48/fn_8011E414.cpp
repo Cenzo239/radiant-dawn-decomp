@@ -193,6 +193,7 @@ static inline void Purge4(Unit* u) { BOOL t2; int i; Inv* e = u->inv;
                 }
                  }
 #pragma pool_strings on
+#pragma readonly_strings on /* the TU's string pool is .rodata (lbl_80369010) */
 const char* dumS() { return "PID_SOTHE"; }
 #pragma push
 #pragma use_lmw_stmw on

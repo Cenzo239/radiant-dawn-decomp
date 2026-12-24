@@ -1,42 +1,9 @@
 /* Add missing start keys to a camera script and start it, 8013067C. */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_804CB820;
-extern u8 lbl_804CB838;
-extern u8 lbl_804CB818;
-extern u8 lbl_804CB819;
-extern u8 lbl_803CAB38[];
-struct View {
-    u16 flags;
-    u8 pad[0xd2];
-    Vec d4; Vec e0; Vec ec; Vec f8;
-    f32 v104; f32 v108; f32 v10c;
-};
-struct CamBase {
-    View* view;
-    Vec a;       /* 0x04 */
-    Vec b;       /* 0x10 */
-    int mode;    /* 0x1C */
-    Vec mn;      /* 0x20 */
-    Vec mx;      /* 0x2C */
-    Vec cur;     /* 0x38 */
-    Vec tgt;     /* 0x44 */
-    Vec v50;     /* 0x50 */
-    Vec col;     /* 0x5C */
-    f32 v68;     /* 0x68 */
-};
-class Cam : public CamBase {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual f32 v4(int);
-    virtual void v5();
-};
-extern Cam* lbl_804CB81C;
-struct Fl { u8 pad[0x93c]; f32 x; f32 y; u8 pad2[8]; f32 z; };
+extern MapCam* lbl_804CB81C;
 struct Ev {
     u8 kind;
     s16 key;
@@ -57,7 +24,6 @@ struct Evs {
     u8 pad4b;
     Ev* first[5];
 };
-extern u8 lbl_8041349C[];
 extern u32 lbl_804CB700;
 extern void fn_801301DC(Evs*);
 extern void fn_80130BB4(Evs*, f32);
@@ -84,14 +50,14 @@ static inline void Add(Evs* s, int k, Vec v) {
 struct W3 { u32 a, b, c; };
 #define WC(d,s) *(W3*)&(d) = *(W3*)&(s)
 static inline void AddZ(Evs* s) { Vec z = {0.0f, 0.0f, 0.0f}; Add(s, 3, z); }
-static inline void AddV(Evs* s, Cam* c) { Add(s, 1, c->v50); }
-static inline void AddV2(Evs* s, Cam* c) { AddV(s, c); }
+static inline void AddV(Evs* s, MapCam* c) { Add(s, 1, c->v50); }
+static inline void AddV2(Evs* s, MapCam* c) { AddV(s, c); }
 static inline void AddZ2(Evs* s) { AddZ(s); }
 static inline void AddQ(Evs* s, const Vec* q) { Add(s, 3, *q); }
 static inline void AddZ3(Evs* s) { Vec z = {0.0f, 0.0f, 0.0f}; AddQ(s, &z); }
 static inline void AddZ4(Evs* s) { Vec z = {0.0f, 0.0f, 0.0f}; { Vec y = z; Add(s, 3, y); } }
 static inline Vec MkZ() { Vec z = {0.0f, 0.0f, 0.0f}; return z; }
-static inline void Rst(Cam* c) {
+static inline void Rst(MapCam* c) {
     c->mn.x = -1000.0f;
     c->mx.x = -1000.0f;
     c->col.x = 0.0f;
@@ -102,19 +68,19 @@ static inline void Rst(Cam* c) {
 void fn_8013067C(Evs* s, u32 x) {
     Vec t2;
     Vec t1;
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     s->v30 = x;
     fn_801301DC(s);
-    Rst((Cam*)lbl_8041349C);
+    Rst((MapCam*)&sMapCam2);
     if (s->cnt[0] == 0) {
         WC(t1, c->cur);
-        ((Cam*)lbl_8041349C)->tgt = t1;
-        ((Cam*)lbl_8041349C)->cur = t1;
+        ((MapCam*)&sMapCam2)->tgt = t1;
+        ((MapCam*)&sMapCam2)->cur = t1;
     } else if (!Has(s, 0, 0.0f)) {
         Add(s, 0, c->cur);
     }
     if (s->cnt[2] == 0) {
-        Cam* k = (Cam*)lbl_8041349C;
+        MapCam* k = (MapCam*)&sMapCam2;
         f32 q;
         q = c->a.x; k->a.x = q; k->b.x = q;
         q = c->a.y; k->a.y = q; k->b.y = q;
@@ -133,7 +99,7 @@ void fn_8013067C(Evs* s, u32 x) {
     }
     fn_801301DC(s);
     lbl_804CB820 = 3;
-    lbl_804CB81C = (Cam*)lbl_8041349C;
+    lbl_804CB81C = (MapCam*)&sMapCam2;
     if (lbl_804CB700 & 0x8001) {
         s->t34 = s->maxk;
     }

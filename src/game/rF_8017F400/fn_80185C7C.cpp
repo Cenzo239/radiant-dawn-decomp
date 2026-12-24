@@ -7,7 +7,6 @@ extern "C" {
 extern void fn_80185A10(void* p, int mode);
 extern void fn_80251838(f32 vol, int ch, const char* name); /* play BGM */
 extern const char lbl_8036BCAC[]; /* "BGM_EVT_CLASS_CH..." */
-extern const f32 lbl_804CE768;    /* 0.0f */
 extern void fn_8023FC00(void);
 
 /* sound-channel object (C++ class, vtable at +0) */
@@ -36,7 +35,7 @@ void fn_80185C84(void* p)
 
 void fn_80185C8C(void)
 {
-    fn_80251838(lbl_804CE768, 3, lbl_8036BCAC);
+    fn_80251838(0.0f, 3, lbl_8036BCAC);
 }
 
 /* fade out BGM channel 3 over 1s */

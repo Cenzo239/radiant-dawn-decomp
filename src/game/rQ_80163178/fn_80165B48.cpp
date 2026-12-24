@@ -27,11 +27,6 @@ static inline BOOL SameT(Unit* a, Unit* b, int w) {
 }
 
 struct Bf110 { u8 pad[0x110]; u16 a : 9; u16 s : 3; };
-class Pad5B8 {
-public:
-    virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual u32 v34();
-};
 struct Filt {
     void* vt;
     Unit* u;
@@ -40,10 +35,8 @@ struct Tb { void* n; void (*f)(Unit*, int); };
 struct Cmp { int (*f)(u32, u32); };
 extern "C" {
 extern Side* lbl_804CB814;
-extern Pad5B8* lbl_804CB5B8;
 extern Tb lbl_80387768[];
 extern u8 lbl_80387338[];
-void fn_80133034(void);
 void fn_8004564C(AiAct*, void*);
 int fn_8011B680(void*, u8* skill);
 void* fn_8010B23C(void*);
@@ -65,7 +58,6 @@ extern u32 lbl_804CA5C4;
 #endif
 extern int lbl_804CA7B0;
 extern SkillAct lbl_80387690[];
-extern u8 lbl_80387468[];
 extern s16 lbl_8036B218[];
 void* fn_8010B228(char*);
 u8* fn_8010B240(u8);
@@ -93,7 +85,6 @@ int fn_8011B77C(void*, u32);
 Unit* fn_80127CA0(Unit*);
 int fn_8012BB48(Unit*, void*);
 void fn_80081194_(void);
-void fn_80053A7C(void);
 int fn_8015804C(Unit*, int, int);
 int fn_801658E4(Unit*, s8, s8);
 void fn_80083DC4(void*, int);
@@ -435,11 +426,6 @@ void fn_80169510(void) {
     }
 }
 
-void fn_80168BC0(void* parent) {
-    fn_80081194(lbl_80387468, parent);
-    fn_80053A7C();
-}
-
 void fn_80168A90_unused(void);
 void fn_801689C8(f32* p);
 
@@ -498,14 +484,6 @@ void fn_80169C70(Unit* u, Filter* f) {
     }
 }
 
-void fn_80168B54(u8* p) {
-    if ((lbl_804CB5B8->v34() & 0x4400) != 0 || *(int*)(p + 100) > 0x2d) {
-        fn_80083B78(p);
-    } else {
-        fn_80133034();
-        *(int*)(p + 100) += 1;
-    }
-}
 void fn_80169254(u8* p) {
     AiAct* a = &lbl_803CA870;
     *(u32*)(p + 0x30) = 0;

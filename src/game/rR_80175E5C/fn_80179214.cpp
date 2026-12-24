@@ -1,6 +1,6 @@
 /* Scroll arrows of the text panel. */
 #include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/strpool.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 
 struct C4 { u8 r, g, b, a; };
@@ -130,15 +130,15 @@ Arrow* fn_8017948C(Arrow* p, int kind) {
     p->x38 = kind;
     switch (kind) {
     case 0:
-        p->obj = (u8*)fn_800E4060("EID_ARROW1", 4);
+        p->obj = (u8*)fn_800E4060(STR_ARROW1, 4);
         F(p, f32, 0x48) = 0.05f;
         break;
     case 1:
-        p->obj = (u8*)fn_800E4060("EID_ARROW1", 4);
+        p->obj = (u8*)fn_800E4060(STR_ARROW1, 4);
         F(p, f32, 0x48) = 0.025f;
         break;
     case 2:
-        p->obj = (u8*)fn_800E4060("EID_ARROW3", 4);
+        p->obj = (u8*)fn_800E4060(STR_ARROW3, 4);
         F(p, f32, 0x48) = 0.05f;
         break;
     default:
@@ -155,7 +155,7 @@ Arrow* fn_8017948C(Arrow* p, int kind) {
 
 u8* fn_80179660(u8* p) {
     F(p, void*, 0x28) = lbl_80387C60;
-    F(p, void*, 0) = fn_8001D3EC("window/scrollbar.cms", 0x80);
+    F(p, void*, 0) = fn_8001D3EC(STR_SCROLLBAR, 0x80);
     F(p, s16, 0x12) = 0;
     F(p, s16, 0x14) = 0;
     F(p, s16, 0x16) = 0;

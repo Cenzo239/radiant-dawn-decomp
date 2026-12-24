@@ -16,8 +16,6 @@ struct Emit : Proc {
     s8 s2, s3;    /* 0x4E */
 };
 extern "C" {
-extern u8 lbl_80386D04[];
-void* fn_800791B0(int);
 double fn_80295534(double);
 double fn_80295940(double);
 double fn_802952C8(double);
@@ -61,11 +59,6 @@ static inline void Spawn(Part* q, u8 ang, f32 x, f32 y, u8 spd) {
     q->spd = spd;
 }
 
-extern const f32 lbl_804CE1D8;
-static inline void Set(Emit* p, f32 c1, f32 arg) { p->x = 296.0f * c1 + 304.0f; p->y = 216.0f * (f32)fn_80295940(arg) + 224.0f; }
-static inline void Set2(Emit* p, f32 arg, f32 c1) { p->x = 296.0f * c1 + 304.0f; p->y = 216.0f * (f32)fn_80295940(arg) + 224.0f; }
-static inline f32 Y(f32 arg) { return 216.0f * (f32)fn_80295940(arg) + 224.0f; }
-static inline void Set3(Emit* p, f32 c1) { f32 arg = 0.0003834952f * p->a2; p->x = 296.0f * c1 + 304.0f; p->y = 216.0f * (f32)fn_80295940(arg) + 224.0f; }
 static inline void Update(Part* q2) {
     if (q2->life != 0) {
         q2->age++;
@@ -118,23 +111,23 @@ static inline void Draw(Part* d) {
     }
 }
 
+/* Direction of the emitter's last move as a byte angle. The factor (128 / pi) is a local: MWCC puts a literal
+ * written in the product first. */
 static inline f32 Heading(Emit* p) {
     f32 dx = p->x - p->px;
     f32 tt = fn_802952C8((p->y - p->py) / dx);
-    f32 a = tt * lbl_804CE1D8;
+    f32 k = 40.743664f;
+    f32 a = tt * k;
     if (dx < 0.0f) {
         a += 128.0f;
     }
     return a;
 }
-static inline void Heading2(Emit* p, f32& a) {
-    f32 dx = p->x - p->px;
-    f32 tt = fn_802952C8((p->y - p->py) / dx);
-    a = tt * lbl_804CE1D8;
-    if (dx < 0.0f) {
-        a += 128.0f;
-    }
-}
+/* cosine and sine of a byte angle (2 pi / 256). As inlines they put their factor into the .sdata2 pool before
+ * the 32.0f of the products they are used in, the order of the original pool (lbl_804CE1E0, lbl_804CE1E4). */
+static inline f32 CosByte(f32 a) { return fn_80295534(0.024543693f * a); }
+static inline f32 SinByte(f32 a) { return fn_80295940(0.024543693f * a); }
+
 void fn_8014DC50(Emit* p) {
     /*P*/
     f32 dx;
@@ -179,8 +172,8 @@ void fn_8014DC50(Emit* p) {
         q->age = 0;
     }
     if (p->dbg) {
-        c = 32.0f * (f32)fn_80295534(0.024543693f * ang);
-        s = 32.0f * (f32)fn_80295940(0.024543693f * ang);
+        c = 32.0f * CosByte(ang);
+        s = 32.0f * SinByte(ang);
         fn_8007E154();
         fn_8007E4E4(0.0f, 0.0f, 300.0f, 1.0f);
         fn_8007E174(0, 0);

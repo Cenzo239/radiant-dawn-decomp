@@ -1,14 +1,8 @@
-/* fn_80134F90: exact (round m35). Lever: the zero for the Vec stores is a real variable, kept alive by a cast self-copy inside the loop (`zero = (u32)(int)zero;`, no code). Without it CW propagates the constant and re-hoists it as a temp that is coloured before every inline local; as a variable it follows the inline's reverse declaration order (k, n, zero, ww -> ww r23, zero r24) and its `li` is emitted in source order. Uses non-const statics and nested Hit inlines for slot order. */
+/* fn_80134F90: exact (round m35). Lever: the zero for the Vec stores is a real variable, kept alive by a cast self-copy inside the loop (`zero = (u32)(int)zero;`, no code). Without it CW propagates the constant and re-hoists it as a temp that is coloured before every inline local; as a variable it follows the inline's reverse declaration order (k, n, zero, ww -> ww r23, zero r24) and its `li` is emitted in source order. The boxes are read through a non-const view (read as const Vecs the function comes out 0x60 bytes longer) and nested Hit inlines give the slot order. */
 /* Map fade: applies distance fade to meshes flagged 0x4000000 from where they sit on screen. */
 #include "game/rL_80133EB4/map3d.h"
+#include "game/rL_80133EB4/u_80134140.h"
 #pragma use_lmw_stmw off
-
-static Vec sA = {10000.0f, 10000.0f, 10000.0f};
-static Vec sB = {-10000.0f, -10000.0f, -10000.0f};
-static Vec s0 = {-0.25f, -0.25f, 0.0f};
-static Vec s1 = {0.25f, 0.25f, 0.0f};
-static Vec s2 = {-1.0f, -1.0f, 0.0f};
-static Vec s3 = {1.0f, 1.0f, 0.0f};
 
 static inline void Put(Vec& q, const Vec& v) { q.x = v.x; q.y = v.y; q.z = v.z; }
 extern "C" {
@@ -112,8 +106,8 @@ void fn_80134F90(MapModel* mm) {
         f32 d = mn.z;
         if (d < mone) d = mone;
         if (mx.z > zero) d = -1.0f;
-        if (!Hit3(mn, mx, s0, s1) && d < c05) d = c05;
-        if (!HitX(mn, mx, s2, s3) && d < c025) d = c025;
+        if (!Hit3(mn, mx, *(Vec*)&sMidMin, *(Vec*)&sMidMax) && d < c05) d = c05;
+        if (!HitX(mn, mx, *(Vec*)&sScreenMin, *(Vec*)&sScreenMax) && d < c025) d = c025;
         if (d >= c025) fn_801CB3B4(m, cam, 0);
         if (d >= c05) fn_801CB3B4(m, cam, 0x10);
         if (d <= c075) fn_801CB2CC(m, cam, 0x10);

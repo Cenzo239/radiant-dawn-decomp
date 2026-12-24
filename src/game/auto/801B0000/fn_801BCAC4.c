@@ -4,10 +4,11 @@ FE10_PROTO void fn_800E24F8(char *);
 #else
 M2C_UNK fn_800E24F8();
 #endif
-extern u8 lbl_8036E118[0x2c8];
+#pragma pool_strings on
+#pragma readonly_strings on
 
 void fn_801BCAC4(void) {
-    fn_800E24F8(lbl_8036E118);
-    fn_800E24F8(lbl_8036E118 + 0xA);
-    fn_800E24F8(lbl_8036E118 + 0x15);
+    fn_800E24F8("EID_FLAG1");
+    fn_800E24F8("EID_ARROW1");
+    fn_800E24F8("EID_BIORHYTHM_P");
 }

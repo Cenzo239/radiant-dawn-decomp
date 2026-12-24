@@ -29,11 +29,8 @@ struct Panel {
     u8 b40;
 };
 
-
-static C4 kTint = {0xFF, 0xC0, 0x6C, 0xFF};
 extern "C" {
 extern char lbl_804CA7C8[4];
-extern C4 lbl_804CE4E0;
 void* fn_80078CCC(int, const char*, int);
 int fn_8030585C(int, int, int, int, int);
 void fn_80079978(void*);
@@ -52,7 +49,7 @@ static inline Filter* newFilter() {
         f->n = 3;
         f->x28 = 0;
         f->a2 = 0;
-        C4 c = lbl_804CE4E0;
+        C4 c = {0xFF, 0xFF, 0xFF, 0xFF};
         f->col = c;
         f->a = 0;
         f->b = 0;
@@ -138,7 +135,8 @@ void fn_8017ABE4(Panel* p, u32 mode) {
     case 12: {
         p->f->a = 0;
         sz = fn_8030585C(0x260, 0x1C0, 0x28, 0, 0);
-        SetCol(p->f, kTint);
+        C4 c = {0xFF, 0xC0, 0x6C, 0xFF};    /* sepia tint */
+        SetCol(p->f, c);
         break;
     }
     }

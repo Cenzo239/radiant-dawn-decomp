@@ -4,6 +4,8 @@
    and the second use keeps `row` from folding +0x32 into the lha displacement). */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the TU's string pool is .rodata (lbl_80369010), after the table of this function */
 extern "C" {
 struct Sl { u8* item; u8 uses; u8 flags; void clear(); };
 typedef void (Sl::*SlMF)();
@@ -56,7 +58,6 @@ extern void fn_8011F70C(Unit*);
 extern void fn_8011F9C4(Unit*);
 extern void fn_801282F0(Unit*, void*);
 extern Gr* fn_8026D02C(void*, char*);
-extern char lbl_80369010[];
 extern u8 fn_8012246C(Unit*);
 extern u8 fn_801224BC(Unit*);
 extern u8 fn_8012250C(Unit*);
@@ -96,7 +97,6 @@ extern void fn_8011A36C(void*);
 extern u8 fn_80126B0C(Unit*);
 extern void fn_80126B80(Unit*, int);
 extern void* lbl_804CA4E8;
-extern f32 lbl_804CDCD8;
 extern void* lbl_804CA4EC;
 extern void* lbl_804CA4F8;
 extern void* lbl_804CA594;
@@ -215,7 +215,7 @@ void fn_8011D580(Unit* u, UDef* d) {
     if (gg.p && fn_8026D02C(gg.p, u->person->name)) {
         St8 s;
         g = fn_8026D02C(gg.p, u->person->name);
-        if (u->person != fn_8010B1D8(lbl_80369010)) {
+        if (u->person != fn_8010B1D8((void*)"PID_SOTHE")) {
             if (g->lv >= 40) {
                 if (g->mask & 1) s.v[0] = 5;
                 if (g->mask & 2) s.v[1] = 2;

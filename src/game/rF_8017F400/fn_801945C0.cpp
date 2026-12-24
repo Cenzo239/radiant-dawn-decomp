@@ -122,6 +122,21 @@ extern void fn_801791D8(void* w, int n);
 extern f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d); /* interpolate */
 extern int fn_802450BC(SysInfo* s);
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The .sbss of the original TU (0x804CB928..0x804CB948), in address order; its last word,
+   lbl_804CB944, is a static of fn_8019AEA8. */
+int lbl_804CB928;         /* last selection of the extras menu */
+void* lbl_804CB92C;       /* window texture archive */
+void* lbl_804CB930;       /* file menu process */
+HelpBar* lbl_804CB934;    /* file menu state */
+s8 lbl_804CB938;          /* guard of lbl_8041CA08 */
+s8 lbl_804CB939;          /* guard of lbl_8041DA88 */
+s16 lbl_804CB93A;         /* difficulty chosen */
+s16 lbl_804CB93C;
+s16 lbl_804CB93E;
+int lbl_804CB940;         /* last state of the memory card slot */
+#endif
+
 void fn_801945C0(WaitProc* p)
 {
     p->cur += 1.0f;

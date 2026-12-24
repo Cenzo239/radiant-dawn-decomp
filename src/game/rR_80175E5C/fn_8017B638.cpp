@@ -6,7 +6,6 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-#include "game/rR_80175E5C/strpool.h"
 #define FIFOF (*(volatile f32*)0xCC008000)
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 

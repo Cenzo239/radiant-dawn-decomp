@@ -1,10 +1,9 @@
-/* fn_80177A5C (0x570): exact (round m23). From equiv/fn_80177A5C.cpp. The nine preset colours are read as the
- * .sdata2 words lbl_804CE470+4..+0x24 (declared here as extern C4 objects at those addresses, like fn_8017794C.cpp
- * reads entry 0 as lbl_804CE470); `static const` copies get their loads hoisted to the function top, an extern
- * array gets its base hoisted. Register lever: `void* anim; int end;` declared before `int f = (int)h->frame;`
- * (f r25, h/anim r26 like the original). */
+/* fn_80177A5C (0x570): exact (round m23). From equiv/fn_80177A5C.cpp. The nine preset colours are local initialisers,
+ * one per case (.sdata2 lbl_804CE470+4..+0x24, after the default colour of fn_8017794C); `static const` copies get
+ * their loads hoisted to the function top, an extern array gets its base hoisted. Register lever: `void* anim;
+ * int end;` declared before `int f = (int)h->frame;` (f r25, h/anim r26 like the original). */
 /* Trail events: scans the animation events between the current frame and the frame fn_80008E88 returns,
-   and applies the trail commands 0xC8..0xD3 (alpha 0 / 0x80 / 0xFF, then nine preset colours from lbl_804CE470). */
+   and applies the trail commands 0xC8..0xD3 (alpha 0 / 0x80 / 0xFF, then nine preset colours). */
 #include "game/rR_80175E5C/types.h"
 struct C4 { u8 r, g, b, a; };
 struct Trail {
@@ -44,18 +43,6 @@ int fn_80008E88(TrHost*, int, int);
 void* fn_80007F10(TrHost*);
 EvList* fn_80009CD0(void*, int);
 }
-/* Preset trail colours: lbl_804CE470+4 .. +0x24 in .sdata2 (entry 0, the default, is read by fn_8017794C). */
-extern "C" {
-extern C4 lbl_804CE474;
-extern C4 lbl_804CE478;
-extern C4 lbl_804CE47C;
-extern C4 lbl_804CE480;
-extern C4 lbl_804CE484;
-extern C4 lbl_804CE488;
-extern C4 lbl_804CE48C;
-extern C4 lbl_804CE490;
-extern C4 lbl_804CE494;
-}
 static inline void SetCol(Trail* t, C4 c) {
     t->c0 = c;
     t->c1 = c;
@@ -82,15 +69,15 @@ extern "C" void fn_80177A5C(Trail* t, TrHost* h) {
                 case 0xC8: t->x54 = 0; break;
                 case 0xC9: t->x54 = 0x80; break;
                 case 0xCA: t->x54 = 0xFF; break;
-                case 0xCB: SetCol(t, lbl_804CE474); break;
-                case 0xCC: SetCol(t, lbl_804CE478); break;
-                case 0xCD: SetCol(t, lbl_804CE47C); break;
-                case 0xCE: SetCol(t, lbl_804CE480); break;
-                case 0xCF: SetCol(t, lbl_804CE484); break;
-                case 0xD0: SetCol(t, lbl_804CE488); break;
-                case 0xD1: SetCol(t, lbl_804CE48C); break;
-                case 0xD2: SetCol(t, lbl_804CE490); break;
-                case 0xD3: SetCol(t, lbl_804CE494); break;
+                case 0xCB: { C4 c = {0xFF, 0xFF, 0xFF, 0xFF}; SetCol(t, c); break; }
+                case 0xCC: { C4 c = {0x00, 0x00, 0x00, 0xFF}; SetCol(t, c); break; }
+                case 0xCD: { C4 c = {0x80, 0x80, 0x80, 0xFF}; SetCol(t, c); break; }
+                case 0xCE: { C4 c = {0xFF, 0x00, 0x00, 0xFF}; SetCol(t, c); break; }
+                case 0xCF: { C4 c = {0x00, 0xFF, 0x00, 0xFF}; SetCol(t, c); break; }
+                case 0xD0: { C4 c = {0x00, 0x00, 0xFF, 0xFF}; SetCol(t, c); break; }
+                case 0xD1: { C4 c = {0xFF, 0xFF, 0x00, 0xFF}; SetCol(t, c); break; }
+                case 0xD2: { C4 c = {0xFF, 0x00, 0xFF, 0xFF}; SetCol(t, c); break; }
+                case 0xD3: { C4 c = {0x00, 0xFF, 0xFF, 0xFF}; SetCol(t, c); break; }
                 }
             }
         }

@@ -1,10 +1,7 @@
-/* GMap init. StringPool is scaffolding: it sets the pool offsets and is not game code. The zero stores are written out one by one; the source was probably array member constructors or loops. */
+/* GMap init. The zero stores are written out one by one; the source was probably array member constructors or loops. */
 #include "game/rF_8017F400/types.h"
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "gmap/tpl/gmap.tpl"; p[1] = "gmap/tpl/gmap_w.tpl"; p[2] = "mess/e_%s.m"; p[3] = "GID_0105"; p[4] = "gmap/rect/%s_w.bin"; p[5] = "gmap/rect/%s.bin"; p[6] = "gmap/curve/linedefine%d.bin"; p[7] = "gmap/curve/%s.bin"; p[8] = "EID_POINT_APP";
-}
+extern const char lbl_8036BA4C[]; /* gmap string pool */
 typedef struct GN { u8 pad[8]; s16 x8; u8 padA[0x18-0xA]; u32 x18; } GN;
 typedef struct GM { u8 pad[0x30]; GN* node; } GM;
 typedef struct GR { u8 pad[4]; u16 x4; } GR;
@@ -28,20 +25,20 @@ void fn_80183FE8(GMap* g, int idx, GR* r, void* arch) {
 *(s16*)((u8*)g + 0x198) = 0; *(s16*)((u8*)g + 0x1a8) = 0; *(s16*)((u8*)g + 0x1b8) = 0; *(s16*)((u8*)g + 0x1c8) = 0; *(s16*)((u8*)g + 0x1d8) = 0; *(s16*)((u8*)g + 0x1e8) = 0; *(s16*)((u8*)g + 0x1f8) = 0; *(s16*)((u8*)g + 0x208) = 0;
     switch (r->x4) {
     case 0:
-        if (fn_801D09F0() == 0) strcpy(g->x220, "gmap/tpl/gmap_zentai.cms"); else strcpy(g->x220, "gmap/tpl/gmap_zentai_w.cms");
-        strcpy(b, "EID_GMAP_HAZE");
+        if (fn_801D09F0() == 0) strcpy(g->x220, lbl_8036BA4C + 0x9B /* "gmap/tpl/gmap_zentai.cms" */); else strcpy(g->x220, lbl_8036BA4C + 0xB4 /* "gmap/tpl/gmap_zentai_w.cms" */);
+        strcpy(b, lbl_8036BA4C + 0xCF /* "EID_GMAP_HAZE" */);
         break;
     case 1:
-        if (fn_801D09F0() == 0) strcpy(g->x220, "gmap/tpl/gmap_dayne.cms"); else strcpy(g->x220, "gmap/tpl/gmap_dayne_w.cms");
-        strcpy(b, "EID_GMAP_HAZE_RU");
+        if (fn_801D09F0() == 0) strcpy(g->x220, lbl_8036BA4C + 0xDD /* "gmap/tpl/gmap_dayne.cms" */); else strcpy(g->x220, lbl_8036BA4C + 0xF5 /* "gmap/tpl/gmap_dayne_w.cms" */);
+        strcpy(b, lbl_8036BA4C + 0x10F /* "EID_GMAP_HAZE_RU" */);
         break;
     case 2:
-        if (fn_801D09F0() == 0) strcpy(g->x220, "gmap/tpl/gmap_crimea.cms"); else strcpy(g->x220, "gmap/tpl/gmap_crimea_w.cms");
-        strcpy(b, "EID_GMAP_HAZE_LU");
+        if (fn_801D09F0() == 0) strcpy(g->x220, lbl_8036BA4C + 0x120 /* "gmap/tpl/gmap_crimea.cms" */); else strcpy(g->x220, lbl_8036BA4C + 0x139 /* "gmap/tpl/gmap_crimea_w.cms" */);
+        strcpy(b, lbl_8036BA4C + 0x154 /* "EID_GMAP_HAZE_LU" */);
         break;
     case 3:
-        if (fn_801D09F0() == 0) strcpy(g->x220, "gmap/tpl/gmap_tokasakusen.cms"); else strcpy(g->x220, "gmap/tpl/gmap_tokasakusen_w.cms");
-        strcpy(b, "EID_GMAP_HAZE");
+        if (fn_801D09F0() == 0) strcpy(g->x220, lbl_8036BA4C + 0x165 /* "gmap/tpl/gmap_tokasakusen.cms" */); else strcpy(g->x220, lbl_8036BA4C + 0x183 /* "gmap/tpl/gmap_tokasakusen_w.cms" */);
+        strcpy(b, lbl_8036BA4C + 0xCF /* "EID_GMAP_HAZE" */);
         break;
     }
     g->x21c = fn_800E3C04(b, arch);

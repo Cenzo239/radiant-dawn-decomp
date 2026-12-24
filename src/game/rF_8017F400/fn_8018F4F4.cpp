@@ -2,6 +2,7 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036C0A8) */
 extern "C" {
 /* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
    other files' StringPool scaffolding in the link) */

@@ -1,53 +1,15 @@
 /* Map camera smoothing toward its target, 8012F640. */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 
 extern "C" {
 
-extern f32 lbl_804CDD74;
-extern f32 lbl_804CDD64;
-extern f32 lbl_804CDD88;
-extern f32 lbl_804CDD8C;
-extern f32 lbl_804CDD90;
-extern f32 lbl_804CDDB8;
-extern u8 lbl_804CB820;
 extern u8 lbl_804CB838;
 extern u8 lbl_804CB818;
-extern u8 lbl_804CA718;
-extern u8 lbl_803CAB38[];
-
-struct CamBase {
-    u8 pad0[4];
-    Vec a;       /* 0x04 */
-    Vec b;       /* 0x10 */
-    int mode;    /* 0x1C */
-    f32 v20;     /* 0x20 */
-    u8 pad24[8];
-    f32 v2C;     /* 0x2C */
-    u8 pad30[8];
-    Vec cur;     /* 0x38 */
-    Vec tgt;     /* 0x44 */
-    u8 pad50[0xC];
-    Vec col;     /* 0x5C */
-    f32 v68;     /* 0x68 */
-};
-
-class Cam : public CamBase {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual f32 v4();
-    virtual void v5();
-};
-
-extern Cam* lbl_804CB81C;
-extern void fn_8012F800(Cam*);
-
 extern u8 lbl_804CB819;
+extern u8 lbl_803CAB38[];
 struct Fl { u8 pad[0x93c]; f32 x; f32 y; u8 pad2[8]; f32 z; };
-void fn_8012F640(Cam* c) {
+void fn_8012F640(MapCam* c) {
     f32 kxy, kz;
     c->v68 = (7.0f * c->v68 + 1.0f) / 8.0f;
     if ((lbl_804CB838 & 8) == 0) {
