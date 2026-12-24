@@ -1,4 +1,5 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_8000F48C.h"
 
 extern "C" {
 
@@ -54,8 +55,105 @@ typedef struct GCamera {
     f32 fovy;           /* 0x14C */
 } GCamera;
 
+typedef struct GXColor {
+    u8 r, g, b, a;
+} GXColor;
+
+/* Fog; lbl_804CA04C points at the current one */
+typedef struct GFog {
+    u8 type;            /* 0 = off, 1..5 index into lbl_80378768 */
+    u8 r, g, b;
+    f32 start;
+    f32 end;
+} GFog;
+
+typedef struct GLight {
+    u8 id;              /* 0x00 */
+    u8 type;            /* 0x01: 0 = free */
+    u8 x2;
+    s8 link;            /* 0x03: id of the light this one was allocated for */
+    GXColor color;      /* 0x04 */
+    Vec pos;            /* 0x08 */
+    Vec dir;            /* 0x14 */
+    f32 x20;            /* 0x20 */
+} GLight;
+
+typedef struct GLightSetBody {
+    GLight lights[8];
+} GLightSetBody;
+
+typedef struct GLightSet {
+    u8 x0;
+    u8 x1;
+    GXColor ambient;    /* 0x02 */
+    u8 x6[2];
+    GLightSetBody body; /* 0x08 */
+} GLightSet;
+
+typedef void (*GDispFunc)(void* arg);
+
+/* GDoneRender: ring buffer of callbacks run once drawing has finished */
+typedef struct GDoneEntry {
+    GDispFunc func;
+    void* arg;
+} GDoneEntry;
+
+typedef enum GXFogType {
+    GX_FOG_NONE = 0,
+    GX_FOG_PERSP_LIN = 2,
+    GX_FOG_PERSP_EXP = 4,
+    GX_FOG_PERSP_EXP2 = 5,
+    GX_FOG_PERSP_REVEXP = 6,
+    GX_FOG_PERSP_REVEXP2 = 7
+} GXFogType;
+
+/* The data of GCamera.c, defined here once: the other files of the unit (0x8000F48C-0x80011E28) only declare what they
+ * use. The setters and getters of lbl_804CB080 and lbl_804CA048 are in fn_8000F328.c. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern GCamera* lbl_804CB080;
-extern char lbl_80360BEC[]; /* "" then "GCamera.c" */
+extern s8 lbl_804CB084;
+extern u8 lbl_804CB085;
+extern u8 lbl_804CB086;
+extern GLightSet* lbl_804CB088;
+extern s16 lbl_804CB08C;
+extern s16 lbl_804CB08E;
+extern s16 lbl_804CB090;
+extern GFog lbl_803B6700;
+extern GLightSet lbl_803B6710[8];
+extern GDoneEntry lbl_803B7050[256];
+extern s8 lbl_804CA048;
+extern GFog* lbl_804CA04C;
+extern GLightSet* lbl_804CA050;
+extern GXFogType lbl_80378768[6];
+#else
+
+/* ---- .sbss 0x804CB080-0x804CB098 ---- */
+GCamera* lbl_804CB080;   /* current camera */
+s8 lbl_804CB084;         /* mode before the last Begin, for fn_800104DC to go back to: 0 none, 1 = 3D, 2 = 2D */
+u8 lbl_804CB085;         /* fog allowed: 0 while 2D is drawn */
+u8 lbl_804CB086;         /* GFog.type that GX has now (fn_800109B8) */
+GLightSet* lbl_804CB088; /* light set that GX has now (fn_80011280) */
+s16 lbl_804CB08C;        /* GDoneRender: number of entries, */
+s16 lbl_804CB08E;        /* index of the first one */
+s16 lbl_804CB090;        /* and how many the next fn_80011D50 calls: those that were there when it last ran */
+
+/* ---- .bss 0x803B6700-0x803B7850 ---- */
+GFog lbl_803B6700;            /* default fog */
+GLightSet lbl_803B6710[8];    /* the first one is the default */
+GDoneEntry lbl_803B7050[256]; /* GDoneRender */
+
+/* ---- .sdata 0x804CA048-0x804CA058 ---- */
+s8 lbl_804CA048 = -1;                   /* current draw mode (fn_80011838), none yet */
+GFog* lbl_804CA04C = &lbl_803B6700;     /* current fog */
+GLightSet* lbl_804CA050 = lbl_803B6710; /* current light set */
+
+/* ---- .data 0x80378768-0x80378780 ---- */
+/* By GFog.type */
+GXFogType lbl_80378768[6] = {
+    GX_FOG_NONE, GX_FOG_PERSP_LIN, GX_FOG_PERSP_EXP, GX_FOG_PERSP_EXP2, GX_FOG_PERSP_REVEXP, GX_FOG_PERSP_REVEXP2,
+};
+#endif
+
 extern void* fn_80078CCC(u32 size, const char* name, u32 flags);
 extern void fn_80312344(Mtx src, Mtx dst);                              /* PSMTXCopy */
 extern void fn_80312E5C(Mtx44 m, f32 fovy, f32 aspect, f32 n, f32 f);   /* C_MTXPerspective */
@@ -189,10 +287,10 @@ static inline void GCamera_ClearDisps(GCamera* c) {
 /* GCamera_Create: allocates a camera with room for maxDisps display entries and makes
  * it current. */
 GCamera* fn_8000F748(s32 maxDisps) {
-    GCamera* c = (GCamera*)fn_80078CCC(0x150, lbl_80360BEC, 0);
+    GCamera* c = (GCamera*)fn_80078CCC(0x150, "", 0);
     lbl_804CB080 = c;
     fn_8000F48C(c);
-    c->disps = (GDisp*)fn_80078CCC(maxDisps << 4, lbl_80360BEC, 0);
+    c->disps = (GDisp*)fn_80078CCC(maxDisps << 4, "", 0);
     c->maxDisps = maxDisps;
     GCamera_ClearDisps(c);
     return c;
@@ -363,8 +461,6 @@ Mtx* fn_8000FEA0(GCamera* c, Mtx out) {
     return (Mtx*)out;
 }
 
-extern s8 lbl_804CB084; /* 0 none, 1 = 3D, 2 = 2D */
-extern u8 lbl_804CB085;
 extern void fn_80312318(Mtx m);                                         /* PSMTXIdentity */
 extern void fn_80312F48(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f); /* C_MTXOrtho */
 extern void fn_80307E48(Mtx m, u32 id);                                 /* GXLoadPosMtxImm */
@@ -479,7 +575,7 @@ static inline GDisp* GCamera_DispAlloc(int layer) {
     GCamera* cl = (GCamera*)((u8*)c + layer * 4);
     d = &c->disps[c->nDisps++];
     if (c->nDisps > c->maxDisps) {
-        fn_8001E008(lbl_80360BEC + 1, 0x212, lbl_80360BEC + 0xB);
+        fn_8001E008("GCamera.c", 0x212, STR_DISP_OVER);
     }
     d->next = NULL;
     if (cl->lists[0] == NULL) {
@@ -543,18 +639,17 @@ void fn_8001093C(GCamera* c) {
     }
 }
 
-extern void* lbl_804CA04C;
-extern u8 lbl_803B6700[0x10];
-
-void* fn_80010960(void) {
+/* GFog_GetCurrent */
+GFog* fn_80010960(void) {
     return lbl_804CA04C;
 }
 
-void fn_80010968(void* p) {
-    if (p == NULL) {
-        p = lbl_803B6700;
+/* GFog_SetCurrent: NULL means the default one */
+void fn_80010968(GFog* f) {
+    if (f == NULL) {
+        f = &lbl_803B6700;
     }
-    lbl_804CA04C = p;
+    lbl_804CA04C = f;
 }
 
 void fn_80010980(void) {
@@ -564,31 +659,17 @@ void fn_80010980(void) {
     lbl_804CB085 = save;
 }
 
-/* GFog (lbl_804CA04C points at the current one) */
-typedef struct GXColor {
-    u8 r, g, b, a;
-} GXColor;
-
-typedef struct GFog {
-    u8 type;            /* 0 = off, 1..5 index into lbl_80378768 */
-    u8 r, g, b;
-    f32 start;
-    f32 end;
-} GFog;
-
 typedef struct GXFogAdjTable {
     u16 r[10];
 } GXFogAdjTable;
 
-extern u8 lbl_804CB086;
-extern u32 lbl_80378768[6]; /* GXFogType per fog type */
 extern void fn_80307298(u32 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color); /* GXSetFog */
 extern void fn_80307624(u32 enable, u16 center, GXFogAdjTable* table);   /* GXSetFogRangeAdj */
 extern void fn_803074C4(GXFogAdjTable* table, u16 width, Mtx44 proj);    /* GXInitFogAdjTable */
 
 /* GFog_Apply */
 void fn_800109B8(void) {
-    GFog* f = (GFog*)lbl_804CA04C;
+    GFog* f = lbl_804CA04C;
     int type = f->type;
     if (!lbl_804CB085) {
         type = 0;
@@ -612,7 +693,7 @@ void fn_800109B8(void) {
 
 /* GFog_Reset */
 void fn_80010AB8(void) {
-    GFog* f = (GFog*)lbl_804CA04C;
+    GFog* f = lbl_804CA04C;
     f->type = 0;
     f->r = 0xFF;
     f->g = 0xFF;
@@ -633,7 +714,7 @@ static inline GXColor GFog_Color(GFog* f) {
 
 /* GFog_SetClearColor */
 void fn_80010AE4(void) {
-    GFog* f = (GFog*)lbl_804CA04C;
+    GFog* f = lbl_804CA04C;
     if (f->type == 0) {
         GXColor c0 = {0, 0, 0, 0};
         fn_80021754(c0);
@@ -662,39 +743,13 @@ void fn_80010B8C(GFog* f, GXColor c) {
     }
 }
 
-typedef struct GLight {
-    u8 id;              /* 0x00 */
-    u8 type;            /* 0x01: 0 = free */
-    u8 x2;
-    s8 link;            /* 0x03: id of the light this one was allocated for */
-    GXColor color;      /* 0x04 */
-    Vec pos;            /* 0x08 */
-    Vec dir;            /* 0x14 */
-    f32 x20;            /* 0x20 */
-} GLight;
-
-typedef struct GLightSetBody {
-    GLight lights[8];
-} GLightSetBody;
-
-typedef struct GLightSet {
-    u8 x0;
-    u8 x1;
-    GXColor ambient;    /* 0x02 */
-    u8 x6[2];
-    GLightSetBody body; /* 0x08 */
-} GLightSet;
-
-extern GLightSet* lbl_804CA050;
-extern GLightSet lbl_803B6710[8];
-
 /* GLightSet_Get: i < 0 means the current set */
 GLightSet* fn_80010BB0(int i) {
     if (i < 0) {
         return lbl_804CA050;
     }
     if (i > 8) {
-        fn_8001E008(lbl_80360BEC + 1, 0x362, lbl_80360BEC + 0xC0);
+        fn_8001E008("GCamera.c", 0x362, STR_LIGHT_OVER);
     }
     return &lbl_803B6710[i];
 }
@@ -851,10 +906,8 @@ void fn_800110F4(GLightSet* s, Mtx m) {
     }
 }
 
-extern u32 lbl_804CB088;
-
 void fn_80011274(void) {
-    lbl_804CB088 = 0;
+    lbl_804CB088 = NULL;
 }
 
 typedef struct GXLightObj {
@@ -882,10 +935,10 @@ void fn_80011280(GLightSet* s) {
     if (s == NULL) {
         s = lbl_804CA050;
     }
-    if ((GLightSet*)lbl_804CB088 == s) {
+    if (lbl_804CB088 == s) {
         return;
     }
-    lbl_804CB088 = (u32)s;
+    lbl_804CB088 = s;
     s->x0 = 0;
     s->x1 = 0;
     l = s->body.lights;
@@ -994,7 +1047,6 @@ void fn_80011680(void) {
     lbl_804CA050 = lbl_803B6710;
 }
 
-extern s8 lbl_804CA048;
 extern void fn_80021BA4(int type, int src, int dst, int op);   /* blend mode */
 extern void fn_800217CC(int enable);
 extern void fn_80021808(int a, int b, int c, int d, int e);
@@ -1047,7 +1099,6 @@ void fn_80011838(int mode) {
     fn_800220B0();
 }
 
-typedef void (*GDispFunc)(void* arg);
 extern BOOL fn_8001AB10(void);
 extern void fn_8001AC30(void);
 
@@ -1147,22 +1198,11 @@ void fn_80011C60(GCamera* c, const Vec* src, Vec* dst) {
     fn_803133E8(inv, src, dst);
 }
 
-/* GDoneRender: ring buffer of callbacks run once drawing has finished */
-typedef struct GDoneEntry {
-    GDispFunc func;
-    void* arg;
-} GDoneEntry;
-
-extern GDoneEntry lbl_803B7050[256];
-extern s16 lbl_804CB08C; /* count */
-extern s16 lbl_804CB08E; /* head */
-extern s16 lbl_804CB090; /* entries that are due this frame */
-
 /* GDoneRenderEntry */
 void fn_80011CBC(GDispFunc func, void* arg) {
     GDoneEntry* e;
     if (lbl_804CB08C >= 0x100) {
-        fn_8001E008(lbl_80360BEC + 1, 0x616, lbl_80360BEC + 0xD9);
+        fn_8001E008("GCamera.c", 0x616, STR_DONE_OVER);
     }
     e = &lbl_803B7050[(lbl_804CB08E + lbl_804CB08C++) % 256];
     e->func = func;

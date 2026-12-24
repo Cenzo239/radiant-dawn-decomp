@@ -1,17 +1,17 @@
 /* fn_8004564C: command action start, per-kind setup dispatch (names guessed). Exact.
    What made it exact, from the regs/sched draft in equiv/:
-   - The attack specs of cases 87/88 are initialised by copying their template (`SpecB b = lbl_8037B188;`),
+   - The attack specs of cases 87/88 are initialised by copying their template (`Spec b = lbl_8037B188;`),
      not word by word; the copy's dead words are what kept `o` out of r31.
    - Every case body with locals is a small inline. Saved registers are handed out by inline depth, then call
      order, then reverse declaration order, and each value takes the lowest-numbered one already in use, so
      the depth of a value's owner decides its register. The one-line wrappers below (Enc, Rec, Act27, ...)
      only give that depth; the original layering is unknown.
-   - Stack slots of inline locals follow depth in the same way (SpecA/SpecB in Shoot87/Fire87/...).
+   - Stack slots of inline locals follow depth in the same way (the Specs in Shoot87/Fire87/...).
    - The unit flags at +0x108 are one u64 (`|= 0x2000`): the dead high half takes a register. */
-#include "game/rT_80026898/types.h"
+#include "game/rB_8002E1C4/battle.h" /* Spec (and types.h of rT_80026898) */
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 struct W3 { u32 a, b, c; };
-struct SpecA { Unit* u; u8 x, y, r, k; void* it; u8 m, m1, m2, m3; };
-struct SpecB { Unit* u; u8 x, y, r, k; Item* it; u8 m, m1, m2, m3; };
 struct Cel { u8 b0, b1, b2, b3; void* w4; };
 struct Mark { Unit* u; u8 b4; u8 b5; u8 b6; u8 b7; };
 struct Map2 { u8 pad[0xD]; u8 occ[0x3000]; u8 flags[0x10000]; };
@@ -19,9 +19,11 @@ extern "C" {
 extern Map2 lbl_803EC898;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803CB770[];
-extern const SpecB lbl_8037B188, lbl_8037B1F0;
-extern const SpecA lbl_8037B198, lbl_8037B200;
-extern u8 lbl_8037AE48[], lbl_8037AE70[], lbl_8037AE90[], lbl_8037AED0[], lbl_8037AF08[], lbl_8037AF80[], lbl_8037B058[], lbl_8037B118[], lbl_8037B140[], lbl_8037B168[];
+/* The scripts and the Spec templates are defined behind this function, next to their callbacks (fn_80047B18.cpp and
+   rT_80026898/fn_80047164.cpp, fn_80048260.cpp), so it reaches each of them by name. */
+extern Spec lbl_8037B188, lbl_8037B198, lbl_8037B1F0, lbl_8037B200;
+extern void *lbl_8037AE48[], *lbl_8037AE70[], *lbl_8037AE90[], *lbl_8037AED0[], *lbl_8037AF08[];
+extern void *lbl_8037AF80[], *lbl_8037B058[], *lbl_8037B118[], *lbl_8037B140[], *lbl_8037B168[];
 void* fn_800E3A10(const char*, void*);
 void fn_80253EE4(const char*, f32);
 void fn_800E48AC(void*, f32, f32, f32);
@@ -106,17 +108,17 @@ int fn_801237EC(Unit*);
    original file's .data starts with it, right before the jump table of fn_8004564C, and its .sdata2 with the
    strings. */
 #pragma push
-#pragma readonly_strings on
+#pragma pool_strings off /* the strings of an initialiser are objects of their own */
 #pragma explicit_zero_data on /* keeps the "" in .sdata2 */
 const char* lbl_8037AB10[7] = {"", "E_", "D_", "F_", "S_", "I_", "E_"};
 #pragma pop
 #endif
 
 static inline void Enc1(void* p) {
-    void* e = fn_800E3A10(lbl_803619D0, p);
+    void* e = fn_800E3A10("EID_ENCOUNT", p);
     if (e) {
         Unit* u = lbl_803CA870.unit;
-        fn_80253EE4(lbl_803619D0 + 0xC, 0.0f);
+        fn_80253EE4("SFX_SYS_BIKKURI_MARK1", 0.0f);
         f32 z = *(f32*)((u8*)u + 0xC);
         f32 y = *(f32*)((u8*)u + 8);
         f32 x = *(f32*)((u8*)u + 4);
@@ -190,7 +192,7 @@ static inline void SetCel(Cel* c, CmdState* o) {
 }
 static inline void Pre34(CmdState* o) {
     Unit* u = o->unit;
-    fn_8003A3BC(u, fn_8010B228(lbl_803619D0 + 0x2B));
+    fn_8003A3BC(u, fn_8010B228("IID_LIVE"));
 }
 static inline u8* Front47(int& nx, int& ny) {
     u8 y = lbl_803CA870.cy;
@@ -231,12 +233,12 @@ static inline void Rec(CmdState* o, int k) { Rec1(o, k); }
 static inline W3 Get(Unit* u) { W3 v = fn_800F7790(u); return v; }
 #define B lbl_803C8E80
 #define COUNT (*(int*)lbl_803E7320)
-static inline void Shoot87(Unit* u1, CmdState* c, Item* it, SpecA& a) {
-    SpecB b = lbl_8037B188;
+static inline void Shoot87(Unit* u1, CmdState* c, Item* it, Spec& a) {
+    Spec b = lbl_8037B188;
     b.u = u1;
     b.x = c->cx;
     b.y = c->cy;
-    b.it = it;
+    b.item = (Slot*)it;
     fn_800269E4(B, &b, &a);
 }
 static inline void Fire87x(void* p, Item* it) {
@@ -244,12 +246,12 @@ static inline void Fire87x(void* p, Item* it) {
     Unit* u1 = c->unit;
     Unit* u2 = c->unit2;
     fn_80111B34(it);
-    fn_80110BFC(it, lbl_803619D0 + 0x50);
-    SpecA a = lbl_8037B198;
+    fn_80110BFC(it, "IID_SPRT_HEAL");
+    Spec a = lbl_8037B198;
     a.u = u2;
     a.x = u2->x102;
     a.y = u2->y103;
-    a.r = fn_80127520(u2);
+    a.idx = fn_80127520(u2);
     Shoot87(u1, c, it, a);
     fn_8002C170(B);
     fn_8002BDA0(B, fn_80123998(lbl_803CA870.unit) / 2);
@@ -257,12 +259,12 @@ static inline void Fire87x(void* p, Item* it) {
     fn_800E7670(p, 0);
     fn_80111C24(it, -1);
 }
-static inline void Shoot88(Unit* u1, CmdState* c, Item* it, SpecA& a) {
-    SpecB b = lbl_8037B1F0;
+static inline void Shoot88(Unit* u1, CmdState* c, Item* it, Spec& a) {
+    Spec b = lbl_8037B1F0;
     b.u = u1;
     b.x = c->cx;
     b.y = c->cy;
-    b.it = it;
+    b.item = (Slot*)it;
     fn_800269E4(B, &b, &a);
 }
 static inline void Fire88x(void* p, Item* it) {
@@ -270,12 +272,12 @@ static inline void Fire88x(void* p, Item* it) {
     Unit* u1 = c->unit;
     Unit* u2 = c->unit2;
     fn_80111B34(it);
-    fn_80110BFC(it, lbl_803619D0 + 0x5E);
-    SpecA a = lbl_8037B200;
+    fn_80110BFC(it, "IID_SPRT_HEAL_SP");
+    Spec a = lbl_8037B200;
     a.u = u2;
     a.x = u2->x102;
     a.y = u2->y103;
-    a.r = fn_80127520(u2);
+    a.idx = fn_80127520(u2);
     Shoot88(u1, c, it, a);
     fn_8002C170(B);
     int h = c->unit2->s114;
@@ -319,7 +321,7 @@ static inline void Act33(CmdState* o, void* p) {
 }
 static inline void Act35i(CmdState* o, void* p) {
     Unit* u = o->unit;
-    fn_8003A664(u, fn_8010B228(lbl_803619D0 + 0x22));
+    fn_8003A664(u, fn_8010B228("IID_REST"));
     if (COUNT) {
         fn_80026CD8(B, lbl_803CA870.unit, -1);
         fn_8002C170(B);
@@ -496,7 +498,7 @@ int fn_8004564C(CmdState* o, void* p) {
     case 30:
         *(u64*)&o->unit->f108 |= 0x2000;
         fn_80111B34(&it30);
-        fn_80110BFC(&it30, lbl_803619D0 + 0x34);
+        fn_80110BFC(&it30, "IID_FLUTTER");
         fn_80026C44(B, o->unit, o->unit2);
         fn_80026E64(B, &it30);
         fn_8002B2AC(B, 0xF, 0);
@@ -533,7 +535,7 @@ int fn_8004564C(CmdState* o, void* p) {
         }
         if ((s8)lbl_803CA870.item < 0) {
             Unit* u = o->unit;
-            fn_80111A0C(u, fn_8010B228(lbl_803619D0 + 0x40), p);
+            fn_80111A0C(u, fn_8010B228("IID_TREASUREKEY"), p);
         } else {
             fn_80111A0C(o->unit, o->unit->items[(s8)o->item].data, p);
         }

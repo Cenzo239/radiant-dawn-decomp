@@ -14,11 +14,8 @@ typedef struct FlagTable {
 } FlagTable;
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_80361684[0xbc];
 extern char lbl_80379FA8[];
 extern char lbl_80379F58[];
-extern char lbl_8037A1B0[];
-extern char lbl_8037A1E8[];
 extern u8 lbl_803CB770[];
 extern u8 lbl_803EC898[];
 extern void* lbl_804CA5B8;

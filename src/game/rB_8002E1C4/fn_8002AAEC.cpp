@@ -13,7 +13,6 @@ struct Roll { u8 pad[0xa3]; u8 xa3; };
 extern MapS lbl_803EC898;
 #define M ((MapS*)&lbl_803EC898)
 extern Roll lbl_803C8DA0;
-extern const char lbl_80361338[];
 extern u8* lbl_804CB810;
 extern void* lbl_804CA590;
 extern void* lbl_804CA6DC;

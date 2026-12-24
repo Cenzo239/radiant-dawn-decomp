@@ -155,7 +155,6 @@ extern void fn_800186C8(MatX*);
 extern void fn_800167B0(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_8001762C(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_80018684(GAct*, int);
-extern Vec lbl_80360DEC;
 void fn_80017B08(GAct* a);
 
 

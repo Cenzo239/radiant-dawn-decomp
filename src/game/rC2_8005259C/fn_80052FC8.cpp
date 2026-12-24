@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_8005259C.h"
 class Pad { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
@@ -13,7 +14,6 @@ extern Pad* lbl_804CB5B8;
 extern Ctx lbl_803CA870;
 extern GD lbl_803CAB38;
 extern u8 lbl_803EC898[];
-extern char lbl_80361B8C[];
 void* fn_800677E4(void);
 void fn_80083DC4(void*, int);
 #if TARGET_PC
@@ -45,7 +45,7 @@ static inline void tl() {
     int k = fn_8012408C(u);
     fn_8014083C(x, y, (s8)k);
     fn_800620A8(&lbl_803CAB38, u->x, u->y);
-    fn_80253EE4(lbl_80361B8C + 0x85, 0.0f);
+    fn_80253EE4("SFX_SYS_UNIT_CANCEL1", 0.0f);
 }
 extern "C" void fn_80052FC8(void* p) {
     u32 m;
@@ -63,13 +63,13 @@ extern "C" void fn_80052FC8(void* p) {
     }
     if (m & 0x400) {
         {s8 fy=lbl_803CAB38.y; s8 fx=lbl_803CAB38.x; if (!fn_80067D74(fx,fy)) {
-            fn_80253EE4(lbl_80361B8C + 0x67, 0.0f);
+            fn_80253EE4("SFX_SYS_MISS1", 0.0f);
             return;
         }}
         fn_80083DC4(p, 6);
         fn_8013F204();
         fn_800312BC();
-        fn_80253EE4(lbl_80361B8C + 0x75, 0.0f);
+        fn_80253EE4("SFX_SYS_SELECT1", 0.0f);
         return;
     }
     if (m & 0x800) {
@@ -78,7 +78,7 @@ extern "C" void fn_80052FC8(void* p) {
             fn_80083DC4(p, 0xa);
             fn_8013F204();
             fn_800312BC();
-            fn_80253EE4(lbl_80361B8C + 0x85, 0.0f);
+            fn_80253EE4("SFX_SYS_UNIT_CANCEL1", 0.0f);
             return;
         }
     } else if (!(m & 0x1000)) {

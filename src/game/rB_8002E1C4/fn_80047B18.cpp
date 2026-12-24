@@ -1,6 +1,27 @@
 #include "game/rT_80026898/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 #pragma use_lmw_stmw on
 extern "C" {
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+#pragma push
+#pragma force_active off
+void StringPool_80047B18(const char** p) {
+    p[0] = "EID_ENCOUNT";
+    p[1] = "SFX_SYS_BIKKURI_MARK1";
+    p[2] = "IID_REST";
+    p[3] = "IID_LIVE";
+    p[4] = "IID_FLUTTER";
+    p[5] = "IID_TREASUREKEY";
+    p[6] = "IID_SPRT_HEAL";
+    p[7] = "IID_SPRT_HEAL_SP";
+    p[8] = "%s%s#P%03X";
+    p[9] = "MNT_BROKEN";
+    p[10] = "SFX_FF_ITEM_LOST1";
+}
+#pragma pop
+
 extern GameState lbl_803CAB38;
 extern u8 lbl_803EC898[];
 extern u8 lbl_803CB770[];
@@ -12,9 +33,11 @@ extern void* lbl_804CA58C;
 extern char lbl_8037AE18[];
 extern char lbl_8037DB60[];
 extern char lbl_803CA9A0[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern char lbl_804CA0B0[8];
 extern char lbl_804CA0B8[8];
 extern char lbl_804CA0C0[8];
+#endif
 extern char* lbl_8037AB10[];
 extern u8 lbl_803E9000[];
 void* memset(void*, int, int);
@@ -108,6 +131,40 @@ struct Yell {
     int n;
 };
 
+#if !TARGET_PC
+void fn_80047AA8(u8* p);
+void fn_80047AD8(u8* p);
+int fn_800474C8(void* p);
+int fn_8004763C(int p);
+void fn_80049558(void);
+int fn_80049618(int p);
+/* The strings of an initialiser are objects of their own, not part of the unit's pool. */
+#pragma push
+#pragma pool_strings off
+/* Action 16: the unit uses a staff */
+void* lbl_8037AE90[] = {
+    (void*)0x2003, (void*)"E_RodSeq",
+    (void*)0x200F, (void*)fn_80047AA8, /* the effect of the staff */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80049558, /* the units take over the result */
+    (void*)0x2012, (void*)fn_80049618, /* class change */
+    (void*)0x2012, (void*)fn_8004763C, /* message MNT_WL, a weapon level went up */
+    (void*)0x2012, (void*)fn_800474C8, /* message MNT_BROKEN */
+    (void*)0x200F, (void*)fn_80047AD8, /* the closing function of the staff */
+    0,
+};
+#pragma pop
+
+/* The strings of yellPath: the path of a file of the current language, with and without a folder, and its prefix if
+   there is none (l < 0). Units that build such a path with the prefix table lbl_8037AB10 use lbl_804CA0C0 as well. */
+#pragma push
+#pragma explicit_zero_data on /* keeps the "" in .sdata */
+char lbl_804CA0B0[] = "%s/%s%s";
+char lbl_804CA0B8[] = "%s%s";
+char lbl_804CA0C0[] = "";
+#pragma pop
+#endif
+
 static inline u8* cellY(Yell* p, s8 row) { int rr = row * 0xc; u8* r = p->base + rr * (p->n + 1); return r; }
 static inline void yellPath(Yell* p, Unit* u, char* out) {
     char* c;
@@ -134,7 +191,7 @@ void fn_80047B18(Yell* p) {
     int* d;
     p->a = 0;
     p->b = 0;
-    d = fn_80077064(lbl_803619D0 + 0x97);
+    d = fn_80077064("CONVERSATION_MINI_YELL_DATA");
     p->base = (u8*)d;
     p->n = *d;
     p->base = (u8*)(d + 1);

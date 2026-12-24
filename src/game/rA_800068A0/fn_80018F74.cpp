@@ -1,13 +1,20 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80018208.h"
 extern "C" {
 typedef f32 Mtx[3][4];
 typedef struct Vec { f32 x, y, z; } Vec;
 typedef struct GNd { u8 x0[0xC]; u32 flags; Mtx m; u8 x40[0x7C - 0x40]; Vec pivot; } GNd;
 typedef struct GPrim { u8 x0[0x10]; u32 x10; u8 x14[0x1C - 0x14]; u8* pal; } GPrim;
 typedef struct GMd { u8 x0[8]; int count; } GMd;
-extern char lbl_80360EEC[];
 extern Vec lbl_80360E30;
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern s16 lbl_803788A8[];
+#else
+/* .data 0x803788A8-0x803788C0: ids of the ten position matrices of the GX, in the order in which the bones of a
+ * primitive (here) or the nodes of a list of primitives (fn_80019504) take them. An id is the first of the three rows
+ * of its matrix. */
+s16 lbl_803788A8[10] = {0, 3, 6, 9, 12, 15, 18, 21, 24, 27};
+#endif
 extern void fn_8001E008(const char* file, int line, const char* msg);
 extern void* fn_8000FB88(void);
 extern GNd* fn_8000F3D4(GMd* m, s32 idx);
@@ -75,13 +82,13 @@ void fn_80018F74(u32* a, GPrim* p, GMd* md, const Mtx view, const Mtx* bones) {
     n = pal[1];
     pal += 2;
     if (tag != 0x10) {
-        fn_8001E008(lbl_80360EEC, 0x393, lbl_80360EEC + 0x3F);
+        fn_8001E008("GShape.c", 0x393, STR_STITCH_FORMAT);
     }
     if (n > 10) {
-        fn_8001E008(lbl_80360EEC, 0x394, lbl_80360EEC + 0x5F);
+        fn_8001E008("GShape.c", 0x394, STR_STITCH_USED);
     }
     if (md->count >= 0x100) {
-        fn_8001E008(lbl_80360EEC, 0x395, lbl_80360EEC + 0x85);
+        fn_8001E008("GShape.c", 0x395, STR_STITCH_BONES);
     }
     id = lbl_803788A8;
     for (i = 0; i < n; id++, i++) {

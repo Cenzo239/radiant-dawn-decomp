@@ -1,4 +1,5 @@
 #include "game/rT_80026898/types.h"
+#include "game/rT_80026898/sideset.h"
 #pragma use_lmw_stmw on
 extern "C" {
 extern GameState lbl_803CAB38;
@@ -6,7 +7,6 @@ extern u8 lbl_803EC898[];
 extern u8 lbl_803CB770[];
 extern u8* lbl_804CB810;
 extern Unit** lbl_804CB814;
-extern int lbl_804CA0A0;
 extern void* lbl_804CA500;
 extern void* lbl_804CA58C;
 extern char lbl_8037AE18[];
@@ -17,7 +17,6 @@ extern char lbl_804CA0B8[8];
 extern char lbl_804CA0C0[8];
 extern char* lbl_8037AB10[];
 extern u8 lbl_803E9000[];
-void* memset(void*, int, int);
 char* strcpy(char*, const char*);
 void fn_80126EB0(Unit*, int, int);
 void fn_8010354C(Unit*, Unit*, int, int, void*);
@@ -129,13 +128,6 @@ static inline Unit* unitAt(u8 id) {
     return id ? (Unit*)(lbl_804CB810 + (id - 1) * 0x3f0) : 0;
 }
 
-static inline void markAll(u8* m, u8* q) {
-    u8 c;
-    while ((c = *q) != 0xff) {
-        m[c] = 1;
-        q++;
-    }
-}
 
 struct Group { Unit* head; u8 pad[8]; };
 
@@ -177,9 +169,6 @@ char** fn_8006074C(void*);
 int fn_80291188(const char*, const char*);
 u8* fn_8024BCA0x(void);
 extern void* lbl_804CA4D8;
-extern char lbl_80361684[];
-extern char lbl_804CA0A4[];
-extern char lbl_80361684[];
 struct G2 { Unit* head; Unit* tail; u8 pad[4]; };
 #pragma use_lmw_stmw on
 #pragma push
@@ -189,7 +178,7 @@ void fn_80043BAC(void) {
     int i;
     Unit* u;
     u8 t[7] = {0, 5, 7, 8, 9, 0xa, 0xff};
-    memset(m, (u8)lbl_804CA0A0, 0xb);
+    clearSides(m);
     markAll(m, t);
     for (i = 1; i <= 0xfe; i++) {
         u = unitAt(i);

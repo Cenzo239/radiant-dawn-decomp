@@ -26,7 +26,6 @@ struct Stack { u8 data[0x28]; };
 extern MapS lbl_803EC898;
 #define M ((MapS*)&lbl_803EC898)
 extern Roll lbl_803C8DA0;
-extern const char lbl_80361338[];
 extern void* lbl_804CA698;
 extern "C" {
 int fn_801148D8(MapS* m, int n);

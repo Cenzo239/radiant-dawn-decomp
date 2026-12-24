@@ -1,10 +1,8 @@
-#include "game/auto/m2c_prelude.h"
-#if TARGET_PC
-FE10_PROTO void fn_8031DE20(void *);
-#else
-M2C_UNK fn_8031DE20();
-#endif
+/* Lock::unlock, an inline virtual function of the lock class */
+#include "game/rJ_800799AC/lock.h"
 
-void fn_80077308(s32 arg0) {
-    fn_8031DE20(arg0 + 4);
+void fn_8031DE20(void* mutex); /* OSUnlockMutex */
+
+void fn_80077308(LockRaw* l) {
+    fn_8031DE20(l->mutex);
 }

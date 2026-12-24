@@ -6,7 +6,6 @@ typedef struct Vec { f32 x, y, z; } Vec;
 typedef struct GNd { u8 x0[0xC]; u32 flags; Mtx m; u8 x40[0x7C - 0x40]; Vec pivot; } GNd;
 typedef struct GPrim { u8 x0[4]; struct GPrim* next; u16 x8; s16 x0A; s16 node; s16 xE; u32 x10; u8 x14[0x1C - 0x14]; u8* pal; } GPrim;
 typedef struct GMd { u8 x0[8]; int count; } GMd;
-extern char lbl_80360EEC[];
 extern Vec lbl_80360E30;
 extern s16 lbl_803788A8[];
 extern void fn_8001E008(const char* file, int line, const char* msg);

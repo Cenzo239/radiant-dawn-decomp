@@ -1,8 +1,8 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80011E28.h"
 
 /* GMaterial hook slots and GActor particle copy. */
 
-extern char lbl_80360D24[];
 extern void* fn_80078CCC(u32, const char*, u32);
 
 typedef struct MatHook { u8 type; u8 b1; u16 h2; void* func; } MatHook;
@@ -15,7 +15,7 @@ void fn_800148C0(GMat* m, void* func, u8 type) {
         return;
     }
     if (m->hooks == 0) {
-        h = fn_80078CCC(0x40, lbl_80360D24 + 0xBB, 0);
+        h = fn_80078CCC(0x40, "", 0);
         m->hooks = h;
         for (i = 0; i < 8; i++) {
             h[i].type = 0;

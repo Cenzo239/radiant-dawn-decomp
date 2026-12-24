@@ -1,4 +1,6 @@
 #include "game/rA_800068A0/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool of fn_8001528C is .rodata (lbl_80360DF8), see u_8001528C.h */
 extern "C" {
 extern void fn_80078E24(void* p);
 struct GHook {
@@ -78,7 +80,6 @@ void fn_800149F4(GEnt* e, void* f) {
     }
 }
 
-extern char lbl_80360DF8[];
 extern void* fn_80078D9C(u32 size, const char* name, int flags);
 extern void fn_80312318(void* m);
 typedef struct GVert { s16 x0, x2, x4, x, y, z; } GVert;
@@ -183,9 +184,9 @@ void fn_8001528C(GA* a) {
         if (h != 0 && h->magic == 0x12345678) {
             fn_800151EC(r, h);
             if (h->count != 0) {
-                s = (GState*)fn_80078D9C(0x38, lbl_80360DF8, 0);
+                s = (GState*)fn_80078D9C(0x38, "", 0);
                 a->st = s;
-                en = (GTrailEnt*)fn_80078D9C(h->count * 0x14, lbl_80360DF8, 0);
+                en = (GTrailEnt*)fn_80078D9C(h->count * 0x14, "", 0);
                 s->ents = en;
                 sg = h->segs;
                 for (i = 0; i < h->count; i++, sg++, en++) {
@@ -199,10 +200,10 @@ void fn_8001528C(GA* a) {
                     if (sg->count == 0) {
                         en->parts = 0;
                     } else {
-                        p = (GPart*)fn_80078D9C(sg->count * 0x4C, lbl_80360DF8, 0);
+                        p = (GPart*)fn_80078D9C(sg->count * 0x4C, "", 0);
                         en->parts = p;
                         if ((sg->flags & 7) == 5) {
-                            en->buf = fn_80078D9C(sg->count * 0xC0, lbl_80360DF8, 0);
+                            en->buf = fn_80078D9C(sg->count * 0xC0, "", 0);
                             j = 0;
                             k = 0;
                             for (; j < sg->count; j++, p++) {

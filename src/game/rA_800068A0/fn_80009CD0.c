@@ -24,8 +24,10 @@ typedef struct GKeyTable {
 /* GChunk, GAnim (chunks at 0x00): shared with fn_8000BD3C.c in one link unit */
 #include "game/rA_800068A0/ganim.h"
 
-extern char lbl_80360B08[]; /* "GAnim.c" + messages */
 extern void fn_8001E008(const char* file, int line, const char* msg);
+
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360B08), see u_80009E20.h */
 
 static inline void* GAnim_FindChunk(GAnim* an, u32 type) {
     GChunk* c;
@@ -94,7 +96,9 @@ s32 fn_80009E20(GAnim* an, GKeySet** out) {
         return 0;
     }
     if (t->count > 0x40) {
-        fn_8001E008(lbl_80360B08, 0x60, lbl_80360B08 + 8);
+        /* "...: more flags than fit" */
+        fn_8001E008("GAnim.c", 0x60,
+                    "GAnimGetFlagListByAll():\x93\x6F\x98\x5E\x83\x74\x83\x89\x83\x4F\x82\xAA\x83\x49\x81\x5B\x83\x6F\x81\x5B");
     }
     for (i = 0; i < t->count; i++) {
         *out++ = GKeyTable_Get(t, i);

@@ -177,7 +177,6 @@ extern void fn_8011A0A8(void*);
 extern void fn_800722B8(void*, int, int);
 extern void fn_8007265C(int, int);
 extern void fn_800804D4(int, int, int, int);
-extern s8 lbl_804CA389[1];
 extern u8 lbl_8037A1E8[];
 extern u8* fn_80083B84(void*);
 extern void fn_80192FD4(u8*);

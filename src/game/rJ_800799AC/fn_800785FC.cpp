@@ -2,69 +2,10 @@
  * for the prev store), and heapIndex written out in a block with `int k` declared before `Heap** p`
  * and its own result local (r: counter r3, pointer r4; i lands in r31, h in r30). */
 /* Game heaps: a table of 16 named heaps, each a sorted free list of 32-byte-aligned blocks. */
-#include "game/rJ_800799AC/types.h"
-
-struct Heap;
-
-#if TARGET_PC
-/* Host: the heap keeps the Wii layout (32-byte block header, fn_80078484 walks it by
-   raw offset), so the links are 32-bit window offsets. */
-struct Block {
-    u32 v0;
-    u32 v4;
-    FE10_P32(Block) prev;  /* 0x08 */
-    FE10_P32(Block) next;  /* 0x0C */
-    int size;     /* 0x10 negative before alloc means from the top */
-    FE10_P32(Heap) heap;   /* 0x14 */
-    u8 p18[8];
-};
-
-struct Heap {
-    u32 magic;    /* 0x00 "HEAP" */
-    char name[12]; /* 0x04 */
-    FE10_P32(Heap) below;  /* 0x10 */
-    FE10_P32(Block) used;  /* 0x14 */
-    FE10_P32(Block) free;  /* 0x18 */
-    u32 size;     /* 0x1C */
-    u8 p20[0x2C - 0x20];
-    u32 v2C;      /* 0x2C */
-};
-static_assert(sizeof(Block) == 0x20, "Block");
-static_assert(sizeof(Heap) == 0x30, "Heap");
-
-#else
-struct Block {
-    u32 v0;
-    u32 v4;
-    Block* prev;  /* 0x08 */
-    Block* next;  /* 0x0C */
-    int size;     /* 0x10 negative before alloc means from the top */
-    Heap* heap;   /* 0x14 */
-    u8 p18[8];
-};
-
-struct Heap {
-    u32 magic;    /* 0x00 "HEAP" */
-    char name[12]; /* 0x04 */
-    Heap* below;  /* 0x10 */
-    Block* used;  /* 0x14 */
-    Block* free;  /* 0x18 */
-    u32 size;     /* 0x1C */
-    u8 p20[0x2C - 0x20];
-    u32 v2C;      /* 0x2C */
-};
-#endif
+#include "game/rJ_800799AC/heap.h"
 
 extern "C" {
 
-extern Heap* lbl_803CD868[16];
-extern u8 lbl_803CD8A8[0x38];
-extern u8* lbl_804CB5A0;
-extern u8* lbl_804CB5A4;
-extern Heap* lbl_804CB5A8;
-extern Heap* lbl_804CB5AC;
-extern Heap* lbl_804CB5B0;
-extern u32 lbl_804CBF40;
 void fn_8031DD44(void* m);
 void fn_8031DE20(void* m);
 void* OSGetArenaLo(void);
@@ -160,7 +101,7 @@ extern "C" {
 int fn_800785FC(const char* name, u32 size) {
     int i;
     Heap* h;
-    fn_8031DD44(lbl_803CD8A8 + 4);
+    fn_8031DD44(lbl_803CD8A8.mutex);
     size = (size + 0x1F) & ~0x1F;
     h = lbl_804CB5A8 ? (Heap*)((u8*)lbl_804CB5A8 + lbl_804CB5A8->size) : (Heap*)lbl_804CB5A0;
     { int k; Heap** p = lbl_803CD868; int r = -1; for (k = 0; k < 16; k++) { if (*p == 0) { r = k; break; } p++; } i = r; }
@@ -179,7 +120,7 @@ int fn_800785FC(const char* name, u32 size) {
     fn_8023FBEC(i);
     h->below = lbl_804CB5A8;
     lbl_804CB5A8 = h;
-    fn_8031DE20(lbl_803CD8A8 + 4);
+    fn_8031DE20(lbl_803CD8A8.mutex);
     return i;
 }
 }

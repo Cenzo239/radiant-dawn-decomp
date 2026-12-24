@@ -1,6 +1,7 @@
 /* fn_80056338 / fn_80056B70 / fn_800573A8 (round 16): quicksort of the 0x24-byte entries of the
  * lbl_803E7320 list by the key at +4 (two instantiations of one sort template, each with its own
  * pivot-jitter counter, plus the median-of-three helper). Selection sort below 21 entries. */
+#include "game/rC2_8005259C/u_80053E7C.h"
 typedef signed char s8;
 typedef unsigned char u8;
 struct UP { s8 x; s8 y; u8 c; u8 d; int k[4]; int e, f, g, h; };
@@ -9,8 +10,6 @@ struct Sort1 {
     bool operator()(const UP& a, const UP& b) const { return a.k[0] < b.k[0]; }
 };
 extern "C" {
-extern int lbl_804CA340;
-extern int lbl_804CA344;
 void fn_80056B70(UP* first, UP* last, Sort1& comp);
 void fn_800573A8(UP* a, UP* b, UP* c, Sort1& comp);
 }

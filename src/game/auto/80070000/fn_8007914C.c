@@ -1,4 +1,3 @@
-#include "game/auto/m2c_prelude.h"
+/* Called when an allocation fails; does nothing */
 void fn_8007914C(void) {
-
 }

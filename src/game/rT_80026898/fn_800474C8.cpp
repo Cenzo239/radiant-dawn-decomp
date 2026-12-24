@@ -1,6 +1,24 @@
 #include "game/rT_80026898/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_803619D0) */
 #pragma use_lmw_stmw on
 extern "C" {
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+#pragma push
+#pragma force_active off
+void StringPool_800474C8(const char** p) {
+    p[0] = "EID_ENCOUNT";
+    p[1] = "SFX_SYS_BIKKURI_MARK1";
+    p[2] = "IID_REST";
+    p[3] = "IID_LIVE";
+    p[4] = "IID_FLUTTER";
+    p[5] = "IID_TREASUREKEY";
+    p[6] = "IID_SPRT_HEAL";
+    p[7] = "IID_SPRT_HEAL_SP";
+}
+#pragma pop
+
 void fn_8011EED4(Unit*, Unit*, int, u8*, u8*);
 void fn_80126EB0(Unit*, int, int);
 void fn_800F39DC(Unit*);
@@ -122,9 +140,9 @@ int fn_800474C8(void* proc) {
     if (d) m = *(u16*)(d + 0x16); else m = 0;
     v = fn_80110F08(it);
     w = fn_801110C4(it, 1);
-    fn_80290D04(buf, 0x80, lbl_803619D0 + 0x6f, w, v, (u8)m + 0x80);
+    fn_80290D04(buf, 0x80, "%s%s#P%03X", w, v, (u8)m + 0x80);
     fn_800D0B38(0, buf);
-    fn_801ABBA8(fn_800D08B4(lbl_803619D0 + 0x7a, fn_8011B77C(s->x12c, lbl_804CA4DC)), lbl_803619D0 + 0x85, proc, 1);
+    fn_801ABBA8(fn_800D08B4("MNT_BROKEN", fn_8011B77C(s->x12c, lbl_804CA4DC)), "SFX_FF_ITEM_LOST1", proc, 1);
     return 1;
 }
 }

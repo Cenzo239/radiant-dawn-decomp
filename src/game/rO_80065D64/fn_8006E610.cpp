@@ -1,5 +1,6 @@
 /* Window frames with shadow, bars, and pulsing sprites: fn_8006E610, fn_8006FB94, fn_800712E8, fn_80072ACC. */
 #include "game/rO_80065D64/types.h"
+#include "game/rO_80065D64/window_bss.h"
 #pragma auto_inline off
 struct Tex {
     u32 d[8];
@@ -7,7 +8,6 @@ struct Tex {
     u16 h;
 };
 extern "C" {
-extern void* lbl_804CB58C;
 extern void fn_80006A64(void*, Tex*, u16);
 extern u16 fn_80305DF8(Tex*);
 extern u16 fn_80305E0C(Tex*);
@@ -188,7 +188,6 @@ void fn_8006FB94(int color, f32 x, f32 y, f32 w, f32 h) {
 }
 
 extern int fn_801D09F0(void);
-extern void* lbl_804CB580;
 extern void fn_80080348(f32, f32, f32, f32);
 struct Color { u8 r, g, b, a; };
 extern Color* fn_800CD204(u8);

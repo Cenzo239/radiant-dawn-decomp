@@ -1,6 +1,6 @@
 #include "game/rB_8002E1C4/types.h"
 
-/* Gradient palette process (lbl_80379470) and the on-screen notice (lbl_803794D0). */
+/* Notice frame: a rectangle with a moving colour gradient (process lbl_80379470; event command CreateNoticeFrame). */
 extern const char lbl_80361390[0x200];
 struct Col {
     u8 r, g, b, a;
@@ -12,7 +12,6 @@ struct PalProc {
     Col* tbl;
     int x38, x3c, x40, x44;
 };
-extern u8 lbl_80379470[];
 extern "C" {
 Col* fn_80078D9C(int n, const char* s, int k);
 PalProc* fn_80083B84(void* cls);
@@ -57,6 +56,30 @@ static inline void setup(PalProc* p, int a, int b, int c, int d, int m) {
     p->x44 = d;
     p->mode = m;
 }
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80379470[];
+#else
+void fn_800355C0(PalProc* p);
+void fn_80035604(PalProc* p);
+
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the name stands in .rodata, before the pool lbl_80361390 */
+/* Process of the frame, started by the two functions below. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x1008 ends another process of the same script. */
+void* lbl_80379470[] = {
+    (void*)0x2003, (void*)"E_NoticeFrame",
+    (void*)0x1008,
+    (void*)0x2004, (void*)fn_800355C0, /* frees the palette */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80035364, /* makes the palette */
+    (void*)0x100A,
+    (void*)0x201A, (void*)fn_80035604, /* draws the frame */
+    0,
+};
+#pragma pop
+#endif
+
 #pragma use_lmw_stmw on
 int fn_80036398(int a, int b, int c, int d) {
     if (fn_80083B84(lbl_80379470)) {

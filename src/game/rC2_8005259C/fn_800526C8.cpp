@@ -1,5 +1,30 @@
+/* Virtual functions of the five entries of the menu behind the commands Order (0x33) and Demand (0x34); the class
+ * tables are lbl_8037D990, lbl_8037D9EC, lbl_8037DA48, lbl_8037DAA4 and lbl_8037DB00. For each entry: v58 the order it
+ * gives, v10 the message id of the help line, v0C the one of the text, and v24 whether the entry is shown.
+ * lbl_804CB3F8 is the command the menu was opened with. */
 #include "game/rC2_8005259C/decls.h"
 #pragma use_lmw_stmw on
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The message ids: MM_ text, MH_ help line; then O for Order or D for Demand, and the letter of the entry. In the
+ * original they are the literals of inline functions, which the compiler lays out last one first in each class. */
+char lbl_804CA2C0[6] = "MM_DS";
+char lbl_804CA2C8[6] = "MM_OS";
+char lbl_804CA2D0[6] = "MH_DS";
+char lbl_804CA2D8[6] = "MH_OS";
+char lbl_804CA2E0[6] = "MM_DM";
+char lbl_804CA2E8[6] = "MM_OM";
+char lbl_804CA2F0[6] = "MH_DM";
+char lbl_804CA2F8[6] = "MH_OM";
+char lbl_804CA300[6] = "MM_DN";
+char lbl_804CA308[6] = "MM_ON";
+char lbl_804CA310[6] = "MH_DN";
+char lbl_804CA318[6] = "MH_ON";
+char lbl_804CA320[6] = "MM_DE";
+char lbl_804CA328[6] = "MH_DE";
+char lbl_804CA330[6] = "MM_OF";
+char lbl_804CA338[6] = "MH_OF";
+#endif
 
 extern "C" int fn_800526C8(void) {
     return 0x4;
@@ -85,22 +110,4 @@ extern "C" const char* fn_800527E8(void) {
 
 extern "C" const char* fn_800527F0(void) {
     return fn_800D0864(lbl_804CA330);
-}
-
-extern "C" void fn_800527F8(void) {
-    if (fn_80068D74() && !(lbl_804CB700 & 0x80)) {
-        fn_80131DE4();
-        fn_80133034();
-    }
-}
-
-extern "C" void fn_80052834(void) {
-    s8 y;
-    s8 x;
-    fn_80131DE4();
-    fn_80133034();
-    y = lbl_803CAB38.f938;
-    x = lbl_803CAB38.f934;
-    fn_80140864(x, y);
-    fn_80140880();
 }

@@ -1,6 +1,9 @@
-/* Named data files: tag check, symbol table, global name hash, 80075AC0..800772EC. */
+/* Named data files: tag check, relocation, symbol table, 80075874..80076C28 (part). The table of the names of all loaded
+ * files is in fn_80076D48.cpp. */
 #include "game/rO_80065D64/types.h"
 #pragma auto_inline off
+#pragma pool_strings off
+#pragma readonly_strings on /* the tag is in .sdata2 */
 
 struct Hdr {
     u32 f0;
@@ -15,39 +18,13 @@ struct Hdr {
 
 struct Sym { u32 key; u32 off; };
 
-struct Node {
-    Node* next;
-    u32 hash;
-    const char* name;
-    void* data;
-};
-
-struct NameTab {
-    int n;
-    void* heap;   /* 4 */
-    void* mem;    /* 8 */
-    Node* b[0x7EB]; /* C */
-};
-
-class Lock {
-public:
-    virtual void lock();
-    virtual void v0C();
-    virtual void unlock();
-};
-
 extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern s8* lbl_804CA3A8;
-extern NameTab lbl_803CB870;
-extern u8 lbl_803CD828[];
-#define LOCK ((Lock*)lbl_803CD828)
-extern u32 fn_8030EC9C(int, int, int);
-extern void* fn_80079940(u32, int);
-extern void fn_8017F44C(void*, int, u32);
-extern void* fn_8030EA0C(void*, u32, int, int, int);
-extern Node* fn_8030EB98(void*);
-extern void fn_8030EC2C(void*, Node*);
-extern int fn_80077174(const char*);
+#else
+/* Tag in the header (Hdr::tag) of a data file whose pointers are relocated */
+s8* lbl_804CA3A8 = (s8*)"HSDArc";
+#endif
 
 static inline BOOL TagOk(Hdr* h, const s8* m) {
     int i;
@@ -197,168 +174,4 @@ void fn_800763E0(void* a) {
 u32 fn_800767DC(Hdr* h) {
     return GetHdr(h)->nSym;
 }
-
-const char* fn_800769D0(Hdr* h, int idx);
-
-void fn_80076C28(void) {
-    lbl_803CB870.n = 0;
-    int i;
-    for (i = 0; i < 0x7EB; i++) {
-        lbl_803CB870.b[i] = 0;
-    }
-#if TARGET_PC
-    /* the unit size is sizeof(Node): 0x10 on the Wii, 0x20 with 64-bit pointers */
-    u32 sz = fn_8030EC9C(sizeof(Node), 0x4000, 4);
-    void* m = fn_80079940(sz, 0x40);
-    fn_8017F44C(m, 0, sz);
-    lbl_803CB870.mem = (u8*)m + (sz - 0x40000);
-    lbl_803CB870.heap = fn_8030EA0C(m, sz, sizeof(Node), 4, 4);
-#else
-    u32 sz = fn_8030EC9C(0x10, 0x4000, 4);
-    void* m = fn_80079940(sz, 0x40);
-    fn_8017F44C(m, 0, sz);
-    lbl_803CB870.mem = (u8*)m + (sz - 0x40000);
-    lbl_803CB870.heap = fn_8030EA0C(m, sz, 0x10, 4, 4);
-#endif
-}
-
-u32 fn_80076D18(const char* s) {
-    u32 h = 0;
-    while (*s) {
-        h = *s++ + h * 37;
-    }
-    return h;
-}
-
-#pragma push
-#pragma use_lmw_stmw on
-static inline u32 Hash31(const char* s0) {
-    const char* s = s0;
-    u32 k;
-    k = 0;
-    while (*s) {
-        k = *s++ + k * 31;
-    }
-    return k;
-}
-
-static inline Node* NewNode(const char* name, void* data) {
-    LOCK->lock();
-    Node* n = fn_8030EB98(lbl_803CB870.heap);
-    lbl_803CB870.n++;
-    LOCK->unlock();
-    n->next = 0;
-    n->hash = Hash31(name);
-    n->name = name;
-    n->data = data;
-    return n;
-}
-
-struct HK { u32 h; u32 g; };
-
-void fn_80076D48(const char* name, void* data);
-#pragma pop
-
-void* fn_80076F54(const char* s) {
-    u32 g;
-    void* r;
-    Lock* l;
-    u32 h;
-    if (s == 0) {
-        return 0;
-    }
-    h = 0;
-    g = 0;
-    while (*s) {
-        h = *s + h * 37;
-        g = *s + g * 31;
-        s++;
-    }
-    r = 0;
-    l = LOCK;
-    l->lock();
-    Node* n;
-    for (n = lbl_803CB870.b[h % 0x7EB]; n != 0; n = n->next) {
-        if (g == n->hash) {
-            r = n->data;
-        }
-    }
-    l->unlock();
-    return r;
-}
-
-void* fn_80077064(const char* s) {
-    u32 g;
-    u32 h;
-    Lock* l;
-    void* r;
-    if (s == 0) {
-        r = 0;
-    } else {
-        h = 0;
-        g = 0;
-        while (*s) {
-            h = *s + h * 37;
-            g = *s + g * 31;
-        s++;
-        }
-        r = 0;
-        l = LOCK;
-        l->lock();
-        Node* n;
-        for (n = lbl_803CB870.b[h % 0x7EB]; n != 0; n = n->next) {
-            if (g == n->hash) {
-                r = n->data;
-            }
-        }
-        l->unlock();
-    }
-    return r;
-}
-
-#pragma push
-#pragma use_lmw_stmw on
-int fn_80077174(const char* s) {
-    u32 g;
-    int r;
-    Lock* l;
-    u32 h;
-    Node* n;
-    h = 0;
-    g = 0;
-    while (*s) {
-        h = *s + h * 37;
-        g = *s + g * 31;
-        s++;
-    }
-    r = 0;
-    l = LOCK;
-    l->lock();
-    Node** b = &lbl_803CB870.b[h % 0x7EB];
-    Node* first = *b;
-    for (n = first; n != 0; n = n->next) {
-        if (g == n->hash) {
-            if (first == n) {
-                *b = n->next;
-                r = 1;
-            } else {
-                Node* q = first;
-                while (q->next != n) {
-                    q = q->next;
-                }
-                q->next = n->next;
-                r = 1;
-            }
-            n->name = 0;
-            LOCK->lock();
-            fn_8030EC2C(lbl_803CB870.heap, n);
-            lbl_803CB870.n--;
-            LOCK->unlock();
-            break;
-        }
-    }
-    l->unlock();
-    return r;
-}
-#pragma pop
 }

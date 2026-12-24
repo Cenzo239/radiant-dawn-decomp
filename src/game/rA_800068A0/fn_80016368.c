@@ -295,7 +295,6 @@ extern void fn_800186C8(MatX*);
 extern void fn_800167B0(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_8001762C(GAct*, BufE*, Seg*, MatX*, void*);
 extern void fn_80018684(GAct*, int);
-extern Vec lbl_80360DEC;
 
 void fn_80017B08(GAct* a) {
     ResM* res = fn_80007F3C(a);
@@ -322,9 +321,8 @@ void fn_80017B08(GAct* a) {
             }
         }
         if (!(m->x7 & 0x10)) {
-            Vec v;
+            Vec v = {1.0f, 1.0f, 1.0f};
             Mtx t;
-            v = lbl_80360DEC;
             fn_8001E6D0((void*)(nodes + s->node * 0x30), t);
             fn_80312DB4(t, &v, &v);
             if (0.0f != v.x * v.x + v.y * v.y + v.z * v.z) {

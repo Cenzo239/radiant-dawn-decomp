@@ -12,7 +12,7 @@ struct Act2 {
     int x1C;
 };
 extern "C" {
-extern u8 lbl_8037AF38[], lbl_8037B098[], lbl_8037B1A8[], lbl_8037B210[];
+extern void *lbl_8037AF38[], *lbl_8037B098[], *lbl_8037B1A8[], *lbl_8037B210[]; /* scripts: fn_80048260.cpp */
 extern u8 lbl_803E7320[];
 extern u8* lbl_804CB814;
 void fn_80047164(Act2*, void*);

@@ -1,4 +1,6 @@
 #include "game/rC2_8005259C/more.h"
+#include "game/rC2_8005259C/u_80057D44.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 
 extern "C" void fn_800595A8(void* p) {

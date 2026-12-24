@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 #pragma use_lmw_stmw on
 
 extern "C" void fn_80058604(void) {
@@ -13,7 +14,7 @@ extern "C" void fn_80058638(void) {
     if (p) {
         fn_801E5860(fn_801FBEB0(p));
     }
-    p = fn_800D4228(lbl_80361F9C + 0x15);
+    p = fn_800D4228("RID_SALLY_BGMASK");
     if (p) {
         fn_8008939C(p);
     }
@@ -25,7 +26,7 @@ extern "C" void fn_8005868C(void) {
     if (p) {
         fn_801E5870(fn_801FBF08(p));
     }
-    p = fn_800D4228(lbl_80361F9C + 0x15);
+    p = fn_800D4228("RID_SALLY_BGMASK");
     if (p) {
         fn_800893AC(p);
     }
@@ -40,7 +41,7 @@ extern "C" int fn_80058718(void) {
 }
 
 extern "C" void fn_8005874C(void* parent) {
-    u8* p = fn_801DFF2C(fn_800D0864(*(const char**)lbl_804CB554));
+    u8* p = fn_801DFF2C(fn_800D0864(lbl_804CB554[0]));
     p[0x24] = 1;
     fn_800D5448(p, parent, 0);
 }
@@ -51,13 +52,13 @@ extern "C" void fn_80058798(void) {
     switch (((u8*)fn_80060728(&lbl_803CAB38))[0x11]) {
     case 0:
     case 3:
-        strcpy(buf, lbl_80361F9C + 0x26);
+        strcpy(buf, "shop/shopitem_n.bin");
         break;
     case 1:
-        strcpy(buf, lbl_80361F9C + 0x3a);
+        strcpy(buf, "shop/shopitem_h.bin");
         break;
     case 2:
-        strcpy(buf, lbl_80361F9C + 0x4e);
+        strcpy(buf, "shop/shopitem_m.bin");
         break;
     }
     fn_8023F1A0(buf, 0x80);

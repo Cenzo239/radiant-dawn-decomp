@@ -1,5 +1,6 @@
 /* Weapon triangle and frame icon draw with animated arrows, split from fn_8006E610.cpp's helpers. */
 #include "game/rO_80065D64/types.h"
+#include "game/rO_80065D64/window_bss.h"
 #pragma auto_inline off
 struct Tex {
     u32 d[8];
@@ -7,7 +8,6 @@ struct Tex {
     u16 h;
 };
 extern "C" {
-extern void* lbl_804CB58C;
 extern void fn_80006A64(void*, Tex*, u16);
 extern u16 fn_80305DF8(Tex*);
 extern u16 fn_80305E0C(Tex*);
@@ -96,7 +96,6 @@ static const T9 sOx = {{{32, 30, 28}, {9, 10, 11}, {55, 56, 57}}};
 static const T9 sOy = {{{58, 58, 58}, {20, 19, 18}, {18, 19, 20}}};
 extern u8 lbl_803CAB38[];
 extern u8* fn_80060728(u8*);
-extern int lbl_804CB590;
 extern int fn_801D09F0(void);
 class DB { u8 pad[0x44]; };
 class Drawer : public DB {

@@ -1,6 +1,6 @@
 #include "game/rB_8002E1C4/types.h"
 
-/* On-screen notice frame (class lbl_803794D0). */
+/* Popup notice: a line of text that slides in from below, up to four at a time (process lbl_803794D0). */
 struct Notice {
     u8 pad[0x30];
     f32 x30;
@@ -12,10 +12,13 @@ struct Notice {
     char text[0x30];
     u8 pad6e;
 };
-extern u8 lbl_803794D0[];
-
-extern u8 lbl_804CB184[4];
 extern "C" {
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_804CB184[4];
+#else
+u8 lbl_804CB184[4]; /* 1: the place on the screen with that number (Notice.slot) is taken */
+#endif
+
 #if TARGET_PC
 FE10_PROTO Notice* fn_80081050(void* cls, p32arg);
 #else
@@ -53,11 +56,32 @@ void fn_80039060(Notice* n) {
     }
 }
 
-/* Class name of the notice (in lbl_803794D0); the TU emits it here in .sdata2,
- * after fn_80039060's literals and before fn_800391E0's. */
-extern const char lbl_804CCD50[8];
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-__declspec(section ".sdata2") const char lbl_804CCD50[8] = "E_Popup";
+#if TARGET_PC
+extern void* lbl_803794D0[];
+#else
+void fn_80039160(Notice* n);
+void fn_80039178(Notice* n);
+void fn_80039194(Notice* n);
+void fn_800391B0(Notice* n);
+
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* 8 bytes: the name is in .sdata2, between the literals of fn_80039060 and fn_800391E0 */
+/* Process of a notice, started by fn_800391E0. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x101B sets how many frames the 0x100B after it waits. */
+void* lbl_803794D0[] = {
+    (void*)0x2003, (void*)"E_Popup",
+    (void*)0x2004, (void*)fn_80039160, /* gives its place back */
+    (void*)0x2005, (void*)fn_80039060, /* draws */
+    (void*)0x200F, (void*)fn_80039178, /* slides in */
+    (void*)0x201A, (void*)fn_800391B0,
+    (void*)0x0078101B,                 /* stays for two seconds */
+    (void*)0x100B,
+    (void*)0x200F, (void*)fn_80039194, /* slides out */
+    (void*)0x201A, (void*)fn_800391B0,
+    0,
+};
+#pragma pop
 #endif
 
 void fn_800391E0(const char* key) {

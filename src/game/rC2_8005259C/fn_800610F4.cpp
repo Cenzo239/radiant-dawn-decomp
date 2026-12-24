@@ -2,6 +2,7 @@
 /* New-game and new-chapter setup of the global game data. Bits at +0x544 are looked up by name through a
  * hashed string table (names at +0x144, hashes at +0x344). */
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct Ver { u8 pad[0x40]; u32 w40; };
 struct Big { u8 pad[0x1d428]; f32 lim; };
 struct GD {
@@ -29,7 +30,6 @@ struct GD {
     f32 x934, y938, x93c, y940, x944, y948, z94c;
 };
 extern "C" {
-extern char lbl_803620E4[0x60];
 extern u8 lbl_803C8E80[];
 extern u8 lbl_803E9288[];
 extern u8 lbl_803CB770[];
@@ -109,8 +109,8 @@ extern "C" void fn_800610F4(GD* g) {
     fn_800615DC(g, 0x3e8);
     fn_80061808(g, 1000.0f);
     fn_80063C30(g->names);
-    clearBit(g, flagFind(g, lbl_803620E4 + 0x20));
-    c1(g, lbl_803620E4 + 0x2c);
+    clearBit(g, flagFind(g, "gf_gameover"));
+    c1(g, "gf_complete");
     fn_8002697C(lbl_803C8E80);
     fn_8012CBF0();
     if (hasCur()) {

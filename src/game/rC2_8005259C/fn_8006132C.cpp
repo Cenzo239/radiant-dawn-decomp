@@ -1,12 +1,11 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct CK { u8 pad[8]; u8 b8; };
 struct UX { u8 pad[0xe8]; UX* next; void* ec; u8 pf0[4]; CK* f4; u8 pf8[0x10]; u64 flags; u8 p[0x386 - 0x110]; u16 h386; u8 pe[0x3f0 - 0x388]; };
 struct UL { u8 pad[0x48]; UX* h48; };
 extern "C" {
 extern UX* lbl_804CB810;
 extern UL* lbl_804CB814;
-extern int lbl_804CA378;
-void* memset(void*, int, u32);
 }
 static inline UX* unitAt(u8 id) {
     if (id) {
@@ -20,7 +19,7 @@ extern "C" void fn_8006132C(void) {
     u8 ids[8] = {0x0, 0x5, 0x6, 0x7, 0x8, 0x9, 0xa, 0xff};
     u8* p;
     int i;
-    memset(mask, (u8)lbl_804CA378, 0xb);
+    ClearClassMask(mask);
     {
         u8 c;
         p = ids;

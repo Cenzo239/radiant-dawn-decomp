@@ -20,7 +20,7 @@ M2C_UNK fn_8006C440();
 M2C_UNK fn_8006DE18();
 M2C_UNK fn_80081194();
 #endif
-extern u8 lbl_8037AF80[0xd8];
+extern void *lbl_8037AF80[54];
 extern u8 lbl_803C8E80[0x1648];
 #ifndef RT_TYPES_H /* a merged unit has the region header's declaration (CmdState) */
 extern u8 lbl_803CA870[0x130];

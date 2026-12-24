@@ -1,13 +1,13 @@
 /* fn_800437D0: end-of-phase clean-up of the map units (names guessed). The list cursor q is scoped to
    each walk; e, p, o, s are declared before the counters, which decides the saved registers. */
 #include "game/rT_80026898/types.h"
+#include "game/rT_80026898/sideset.h"
+#include "game/rT_80026898/u_80042AE8.h"
 #pragma use_lmw_stmw on
 extern "C" {
 extern GameState lbl_803CAB38;
 extern u8* lbl_804CB810;
 extern Unit** lbl_804CB814;
-extern int lbl_804CA0A0;
-void* memset(void*, int, int);
 int fn_8011B77C(void*, void*);
 u8* fn_8024BCA0(void);
 u32* fn_80060728(void*);
@@ -24,13 +24,6 @@ static inline Unit* unitAt(u8 id) {
     return id ? (Unit*)(lbl_804CB810 + (id - 1) * 0x3f0) : 0;
 }
 
-static inline void markAll(u8* m, u8* q) {
-    u8 c;
-    while ((c = *q) != 0xff) {
-        m[c] = 1;
-        q++;
-    }
-}
 
 void fn_800CD4A4(int);
 void fn_8011FDD8(Unit*, int);
@@ -41,8 +34,12 @@ void fn_80067EE8(void);
 char** fn_8006074C(void*);
 int fn_80291188(const char*, const char*);
 extern void* lbl_804CA4D8;
-extern char lbl_80361684[];
+/* Name of the last chapter (fn_8009C47C reads it too). */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+char lbl_804CA0A4[] = "CFINAL";
+#else
 extern char lbl_804CA0A4[7];
+#endif
 static inline bool streq(const char* a, const char* const* b) { return fn_80291188(a, *b) == 0; }
 #pragma push
 #pragma opt_common_subs off
@@ -74,7 +71,7 @@ void fn_800437D0(void) {
     }
     {
         u8 t[7] = {0, 5, 7, 8, 9, 0xa, 0xff};
-        memset(m, (u8)lbl_804CA0A0, 0xb);
+        clearSides(m);
         markAll(m, t);
     }
     for (i = 1; i <= 0xfe; i++) {
@@ -92,7 +89,7 @@ void fn_800437D0(void) {
     }
     {
         u8 t2[8] = {0, 5, 6, 7, 8, 9, 0xa, 0xff};
-        memset(m2, (u8)lbl_804CA0A0, 0xb);
+        clearSides(m2);
         markAll(m2, t2);
     }
     for (i2 = 1; i2 <= 0xfe; i2++) {
@@ -131,7 +128,7 @@ void fn_800437D0(void) {
         }
     }
     {
-        Unit* z = fn_8012CE54(lbl_80361684);
+        Unit* z = fn_8012CE54("PID_IKE");
         if (z) fn_8011FDD8(z, z->f4[8]);
     }
     fn_80060580(lbl_803CAB38.x554, 0);

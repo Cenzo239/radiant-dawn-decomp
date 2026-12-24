@@ -1,5 +1,6 @@
 /* fn_80059B18: deployment-phase map cursor handler (help text, unit panel, select/toggle/cancel). Round 16. */
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_80057D44_str.h"
 class Pad { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual u32 v34();
@@ -29,7 +30,6 @@ extern int lbl_803E7320[];
 Sel* fn_800CFD18(void*, int);
 extern Cc lbl_803CA870;
 extern Map lbl_803EC898;
-extern char lbl_80361F9C[316];
 UX* fn_800677E4(void);
 u8 fn_8010E314(int, u8);
 Spr* fn_801E5640(void*, int, int);
@@ -170,10 +170,10 @@ extern "C" void fn_80059B18(Pr* p) {
                     c->flags |= 0x800;
                     fn_80114D00(&lbl_803EC898);
                     fn_80067168(c);
-                    fn_80253EE4(lbl_80361F9C + 0x7c, 0.0f);
+                    fn_80253EE4("SFX_SYS_ENEMY_UNIT_SELECT1", 0.0f);
                     return;
                 }
-                fn_80253EE4(lbl_80361F9C + 0x97, 0.0f);
+                fn_80253EE4("SFX_SYS_MISS1", 0.0f);
                 return;
             }
         }
@@ -183,7 +183,7 @@ extern "C" void fn_80059B18(Pr* p) {
             lbl_803CA870.b11 = x;
             lbl_803CA870.b12 = y;
             fn_80083DC4(p, 0xb);
-            fn_80253EE4(lbl_80361F9C + 0xa5, 0.0f);
+            fn_80253EE4("SFX_SYS_UNIT_SELECT1", 0.0f);
             return;
         }
     } else if (m & 0x800) {
@@ -196,7 +196,7 @@ extern "C" void fn_80059B18(Pr* p) {
                 c->flags &= ~0x800ULL;
                 fn_80114D00(&lbl_803EC898);
                 fn_80067168(c);
-                fn_80253EE4(lbl_80361F9C + 0xba, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 return;
             }
         }
@@ -215,7 +215,7 @@ extern "C" void fn_80059B18(Pr* p) {
                 u = n;
             }
             if (any) {
-                fn_80253EE4(lbl_80361F9C + 0xba, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 fn_80114D00(&lbl_803EC898);
             }
         }
@@ -224,7 +224,7 @@ extern "C" void fn_80059B18(Pr* p) {
         goto other;
     }
     PANEL_OFF()
-    fn_80253EE4(lbl_80361F9C + 0xd5, 0.0f);
+    fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
     fn_80083DC4(p, 1);
     return;
 other:

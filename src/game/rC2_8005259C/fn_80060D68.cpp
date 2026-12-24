@@ -2,6 +2,7 @@
 /* New-game and new-chapter setup of the global game data. Bits at +0x544 are looked up by name through a
  * hashed string table (names at +0x144, hashes at +0x344). */
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct Ver { u8 pad[0x40]; u32 w40; };
 struct Big { u8 pad[0x1d428]; f32 lim; };
 struct GD {
@@ -29,8 +30,6 @@ struct GD {
     f32 x934, y938, x93c, y940, x944, y948, z94c;
 };
 extern "C" {
-extern char lbl_803620E4[0x60];
-extern f32 lbl_804CCF20;
 extern u8 lbl_803C8E80[];
 extern u8 lbl_803E9288[];
 extern u8 lbl_803CB770[];
@@ -83,7 +82,6 @@ static inline void clearBit(GD* g, int i) {
 }
 
 static inline void c1(GD* g, const char* s) { clearBit(g, flagFind(g, s)); }
-static inline f32 half(f32 v) { return v + 0.5f; }
 
 extern "C" void fn_80060D68(GD* g) {
     int z = 0;
@@ -140,18 +138,18 @@ extern "C" void fn_80060D68(GD* g) {
     fn_8010E7F4(g->a134, 0);
     fn_8010E7F4(g->a13c, 3);
     fn_80063C30(g->names);
-    clearBit(g, flagFind(g, lbl_803620E4 + 0x20));
-    c1(g, lbl_803620E4 + 0x2c);
+    clearBit(g, flagFind(g, "gf_gameover"));
+    c1(g, "gf_complete");
     fn_800660C4(lbl_803CB770);
     {
-        fn_801D0C88(fn_800C3558(), lbl_803620E4 + 0x38);
-        if (fn_801D0E68(fn_800C3558(), lbl_803620E4 + 0x40)) {
-            fn_801D0C88(fn_800C3558(), lbl_803620E4 + 0x40);
+        fn_801D0C88(fn_800C3558(), "Startup");
+        if (fn_801D0E68(fn_800C3558(), "RegistLocationTT")) {
+            fn_801D0C88(fn_800C3558(), "RegistLocationTT");
         }
     }
     {
         f32 x, y;
-        x = y = lbl_804CCF20;
+        x = y = 0.0f;
         x += 0.5f;
         y += 0.5f;
         f32 z;

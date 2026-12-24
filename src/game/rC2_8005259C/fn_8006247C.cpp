@@ -1,8 +1,8 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/auto/80060000/u_800607A0.h"
 struct FlagTable { u8 pad[0x144]; const char* names[0x80]; u32 hashes[0x80]; u8 bits[0x10]; };
 extern "C" {
 extern FlagTable lbl_803CAB38;
-extern char lbl_803620E4[116];
 extern u8 lbl_803CB770[];
 u32 fn_80076D18(const char*);
 int fn_80291188(const char*, const char*);
@@ -41,7 +41,7 @@ static inline bool at1(const char* s) { return flagGet(&lbl_803CAB38, s); }
 
 extern "C" void fn_8006247C(void) {
     fn_8013B974();
-    if (at1(lbl_803620E4 + 0x2c)) {
+    if (at1("gf_complete")) {
         fn_80066968(lbl_803CB770);
     }
 }

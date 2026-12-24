@@ -51,7 +51,6 @@ public:
 
 extern "C" {
 extern u8 lbl_803CAB38[];
-extern f32 lbl_804CD008;
 extern u32 lbl_803CB860[];
 extern u8 lbl_8037FA70[];
 extern u8 fn_8010E398(u8*, u8*);
@@ -94,8 +93,9 @@ int fn_8006C2E4(VThing* t) {
 int fn_8006C2F4(void) { return 0x10; }
 int fn_8006C2FC(void) { return 0x72; }
 
-extern char lbl_804CA3A0[8];
-char* fn_8006C304(void) { return lbl_804CA3A0; }
+/* No second line in a question. The string is writable (.sdata), like all the ones of these small inline functions: no
+   readonly_strings here */
+char* fn_8006C304(void) { return ""; }
 
 struct G { u32 f0; char* s4; u32 f8; char* sC; s16 hC_; };
 struct G2 { u32 f0; char* s4; u32 f8; s16 hC; s16 hE; s16 h10; s16 h12; };
@@ -136,7 +136,7 @@ int fn_8006C400(void) { return 8; }
 int fn_8006C408(void) { return 0x62; }
 int fn_8006C410(void) { return 0x90; }
 int fn_8006C418(void) { return 0x1B0; }
-f32 fn_8006C420(void) { return lbl_804CD008; }
+f32 fn_8006C420(void) { return 95.0f; }
 int fn_8006C428(void) { return 0x64; }
 int fn_8006C430(void) { return 0x190; }
 int fn_8006C438(void) { return 0x1D; }
@@ -186,6 +186,12 @@ static inline u8 CalcExp(BU* w, BU* l) {
     }
     return exp;
 }
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Score of the four sides on a map of kind 2: the experience that the attacks of a side are worth. fn_801ACB9C lists the
+   sides in this order ("1st" to "4th"), and the AI looks for the leading one (fn_8017450C). */
+u32 lbl_803CB860[4];
+#endif
 
 void fn_8006C440(Battle* b) {
     u8 e;
@@ -580,70 +586,5 @@ void fn_8006DE7C(BU* u) {
     if (r != 0 && u->b484 != 0) {
         fn_80128558(r, fn_801284C4(u));
     }
-}
-
-extern char lbl_803622BC[];
-extern void fn_8023F1A0(const char*, int);
-extern void fn_801C6EAC(const char*, const char*, char*);
-extern void fn_800068A0(void*, const char*);
-extern void fn_80006A2C(void*);
-extern void* lbl_804CB580;
-extern void* lbl_804CB584;
-extern void* lbl_804CB588;
-extern void* lbl_804CB58C;
-extern void fn_8007E154(void);
-extern void fn_8007E164(void);
-extern void fn_8007E720(f32);
-#if TARGET_PC
-extern FE10_PROTO void fn_8007E174(p32arg, int);
-#else
-extern void fn_8007E174(int, int);
-#endif
-
-void fn_8006DECC(void) {
-    char buf[0x60];
-    fn_8023F1A0(lbl_803622BC, 0xC00);
-    fn_8023F1A0(lbl_803622BC + 0x11, 0xC00);
-    fn_801C6EAC(lbl_803622BC + 0x20, lbl_803622BC + 0x33, buf);
-    fn_8023F1A0(buf, 0xC00);
-    fn_801C6EAC(lbl_803622BC + 0x38, lbl_803622BC + 0x33, buf);
-    fn_8023F1A0(buf, 0xC00);
-}
-
-void fn_8006DF48(void) {
-    char buf[0x60];
-    fn_800068A0(&lbl_804CB580, lbl_803622BC);
-    fn_800068A0(&lbl_804CB584, lbl_803622BC + 0x11);
-    fn_801C6EAC(lbl_803622BC + 0x20, lbl_803622BC + 0x33, buf);
-    fn_800068A0(&lbl_804CB588, buf);
-    fn_801C6EAC(lbl_803622BC + 0x38, lbl_803622BC + 0x33, buf);
-    fn_800068A0(&lbl_804CB58C, buf);
-}
-
-void fn_8006DFC4(void) {
-    if (lbl_804CB580 != 0) {
-        fn_80006A2C(&lbl_804CB580);
-    }
-    if (lbl_804CB584 != 0) {
-        fn_80006A2C(&lbl_804CB584);
-    }
-    if (lbl_804CB588 != 0) {
-        fn_80006A2C(&lbl_804CB588);
-    }
-    if (lbl_804CB58C != 0) {
-        fn_80006A2C(&lbl_804CB58C);
-    }
-}
-
-void fn_8006E030(f32 v) {
-    fn_8007E154();
-    fn_8007E720(v);
-    fn_8007E164();
-}
-
-void fn_8006E068(void) {
-    fn_8007E154();
-    fn_8007E174(0, 0x13);
-    fn_8007E164();
 }
 }

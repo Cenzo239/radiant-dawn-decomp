@@ -1,14 +1,11 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80053E7C.h"
 #pragma use_lmw_stmw on
 
-typedef struct UnitVisitor {
-    void* vt;
-    Unit2* u;
-} UnitVisitor;
 extern "C" int fn_800542D8(void) {
     UnitVisitor v;
     Unit2* u;
-    v.vt = lbl_8037E0F8;
+    v.vt = &lbl_8037E0F8;
     u = *(Unit2**)(lbl_804CB814 + lbl_803CAB38.b11 * 0xc);
     while (u) {
         if (u->pers->wdc) {

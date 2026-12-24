@@ -318,10 +318,10 @@ void fn_80031078(Tween* w)
     w->mode = 3;
 }
 
-/* stack of on-screen popup messages (Tween objects with a text at 0x5c) */
+/* stack of on-screen popup messages (Tween objects with a text at 0x5c); defined in fn_80030F28.c */
 extern Tween* lbl_803CA6E0[16];
 extern int lbl_804CB180;
-extern u8 lbl_80379448[];
+extern void* lbl_80379448[]; /* script of their process */
 int fn_80291188(const char* a, const char* b); /* strcmp */
 char* strcpy(char* d, const char* s);
 #if TARGET_PC

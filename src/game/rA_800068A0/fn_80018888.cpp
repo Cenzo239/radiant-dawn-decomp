@@ -1,4 +1,5 @@
 #include "game/rA_800068A0/types.h"
+#include "game/rA_800068A0/u_80018208.h"
 extern "C" {
 typedef struct GMat { u8 x0[4]; u16 x4; u8 x6; u8 x7; u8 x8[0x18]; } GMat;
 typedef struct GPrim {
@@ -14,7 +15,6 @@ typedef struct GPrim {
 } GPrim;
 typedef struct GMdl { u8 x0[0x24]; void* x24; void* x28; void* x2C; void* x30; GMat* mats; u8 x38[4]; GPrim* x3C; GPrim* x40; GPrim* x44; u8* x48; u8 x4c[0x5C-0x4C]; u8 x5C, x5D, x5E; } GMdl;
 typedef struct GNd { u8 x0[8]; void* x8; u32 xC; } GNd;
-extern char lbl_80360EEC[];
 extern GMdl* fn_80007F3C(u32* a);
 extern void* fn_80007F10(u32* a);
 extern void* fn_80007F94(u32* a);
@@ -45,8 +45,14 @@ extern void fn_80307B58(u32, u32);
 #endif
 extern BOOL fn_80014818(u32* a, GPrim* p, GMat* m, void* d);
 extern void fn_80012268(void);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern u32* lbl_804CB0A0;
 extern GPrim* lbl_804CB0A4;
+#else
+/* .sbss 0x804CB0A0-0x804CB0A8: what fn_80018888 is drawing; fn_80019D9C computes the matrix of it for GMaterial.c */
+u32* lbl_804CB0A0;   /* the actor */
+GPrim* lbl_804CB0A4; /* and the primitive of its model */
+#endif
 #if TARGET_PC
 /* Host: OSInitFastCast, fe10/gekko.h */
 static inline void FastCast(void) { fe10_fastcast_init(); }
@@ -125,7 +131,7 @@ void fn_80018888(u32* a, int k) {
         p = md->x44;
         break;
     default:
-        fn_8001E008(lbl_80360EEC, 0x1E5, lbl_80360EEC + 9);
+        fn_8001E008("GShape.c", 0x1E5, STR_BAD_GROUP);
         break;
     }
     {

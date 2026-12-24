@@ -1,4 +1,5 @@
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_8005259C.h"
 class Pad { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
@@ -15,7 +16,6 @@ extern UX* lbl_804CB810;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803CA870[];
 extern Map lbl_803EC898;
-extern char lbl_80361B8C[];
 UX* fn_800677E4(void);
 UX* fn_80067880(UX*);
 void fn_80083DC4(void*, int);
@@ -74,7 +74,7 @@ extern "C" void fn_80052B64(void* p) {
         if (u) {
             fn_800620A8(lbl_803CAB38, u->x, u->y);
             fn_80083DC4(p, 0);
-            fn_80253EE4(lbl_80361B8C, 0.0f);
+            fn_80253EE4("SFX_SYS_NOMOVE_UNIT_SELECT1", 0.0f);
             return;
         }
     }
@@ -95,7 +95,7 @@ extern "C" void fn_80052B64(void* p) {
             c->flags |= 0x800;
             fn_80114D00(&lbl_803EC898);
             fn_80067168(c);
-            fn_80253EE4(lbl_80361B8C + 0x1c, 0.0f);
+            fn_80253EE4("SFX_SYS_ENEMY_UNIT_SELECT1", 0.0f);
             return;
         case 3:
         case 4:
@@ -103,7 +103,7 @@ extern "C" void fn_80052B64(void* p) {
         case 6:
             fn_80045120(lbl_803CA870, c);
             lbl_803EC898.id[c->x + c->y * 0x40] = c->fc;
-            fn_80253EE4(lbl_80361B8C + 0x37, 0.0f);
+            fn_80253EE4("SFX_SYS_UNIT_SELECT1", 0.0f);
             fn_80083DC4(p, 2);
             return;
         case 5:
@@ -125,7 +125,7 @@ extern "C" void fn_80052B64(void* p) {
                 c->flags &= ~0x800ULL;
                 fn_80114D00(&lbl_803EC898);
                 fn_80067168(c);
-                fn_80253EE4(lbl_80361B8C + 0x4c, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 return;
             }
             break;
@@ -143,7 +143,7 @@ extern "C" void fn_80052B64(void* p) {
             }
             fn_80114D00(&lbl_803EC898);
             if (any) {
-                fn_80253EE4(lbl_80361B8C + 0x4c, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
             }
             return;
         }

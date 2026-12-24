@@ -1,11 +1,11 @@
 /* fn_800581F4: exact. Matched with decompdecomp agents.
  * Written to compile as C++ too: the rest of its translation unit is C++. */
+#include "game/rC2_8005259C/u_80057D44_str.h"
 void *fn_80081194(void *, void *);
 void *fn_8006074C(void *);
-extern unsigned char lbl_80361F9C[316];
 extern unsigned char lbl_803CAB38[];
 extern unsigned int lbl_804CB700;
-extern unsigned char lbl_8037E248[368];
+extern void *lbl_8037E248[];
 unsigned int fn_80076D18(const char *);
 int fn_80291188(const char *, const char *);
 static inline int FE10FindNamedFlag_8006243C(const char *name) {
@@ -58,8 +58,8 @@ extern int fn_80085708(const void *);
 static inline void *FE10CreateChecked_800583CC(void *owner, void *parent) {
     int *p;
     if (!owner) return 0;
-    if (FE10NamedFlagExists_800583CC((const char *)lbl_80361F9C) && FE10ReadNamedFlag_800583CC((const char *)lbl_80361F9C)) {
-        if (!fn_80085708(lbl_80361F9C + 0xd)) return 0;
+    if (FE10NamedFlagExists_800583CC(STR_EVENT_ADVANCE) && FE10ReadNamedFlag_800583CC(STR_EVENT_ADVANCE)) {
+        if (!fn_80085708("E_Event")) return 0;
     }
     if (parent) p = (int *)fn_80081194(lbl_8037E248, parent);
     else p = (int *)fn_80081050(lbl_8037E248, parent);

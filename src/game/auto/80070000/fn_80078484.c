@@ -1,14 +1,15 @@
-#include "game/auto/m2c_prelude.h"
+/* Walk both block lists of a heap, to the last block and back: what is left of a consistency check */
+#include "game/rJ_800799AC/heap.h"
 #if TARGET_PC
 /* Host: Heap/Block keep the Wii layout with 32-bit link fields (window offsets). */
-#define P32F(p, off) ((s8*)fe10_p32(M2C_FIELD(p, u32*, off)))
-void fn_80078484(s8 *arg0) {
+#define P32F(p, off) ((s8*)fe10_p32(*(u32*)((s8*)(p) + (off))))
+void fn_80078484(Heap* h) {
     s8 *var_r3;
     s8 *var_r4;
     s8 *var_r4_2;
     s8 *var_r5;
 
-    var_r4 = P32F(arg0, 0x14);
+    var_r4 = P32F(h, 0x14);
     var_r5 = NULL;
     while (var_r4 != NULL) {
         var_r5 = var_r4;
@@ -16,7 +17,7 @@ void fn_80078484(s8 *arg0) {
     }
     for (var_r4_2 = var_r5; var_r4_2 != NULL; var_r4_2 = P32F(var_r4_2, 8)) {
     }
-    var_r3 = P32F(arg0, 0x18);
+    var_r3 = P32F(h, 0x18);
     while (var_r3 != NULL) {
         var_r5 = var_r3;
         var_r3 = P32F(var_r3, 0xC);
@@ -25,46 +26,21 @@ void fn_80078484(s8 *arg0) {
     }
 }
 #else
-void fn_80078484(s8 *arg0) {
-    s8 *var_r3;
-    s8 *var_r4;
-    s8 *var_r4_2;
-    s8 *var_r5;
-
-    var_r4 = M2C_FIELD(arg0, s8 **, 0x14);
-    var_r5 = NULL;
-    goto loop_2;
-block_1:
-    var_r5 = var_r4;
-    var_r4 = M2C_FIELD(var_r4, s8 **, 0xC);
-loop_2:
-    if (var_r4 != NULL) {
-        goto block_1;
+void fn_80078484(Heap* h) {
+    Block* b = h->used;
+    Block* last = 0;
+    while (b != 0) {
+        last = b;
+        b = b->next;
     }
-    var_r4_2 = var_r5;
-    goto loop_5;
-block_4:
-    var_r4_2 = M2C_FIELD(var_r4_2, s8 **, 8);
-loop_5:
-    if (var_r4_2 != NULL) {
-        goto block_4;
+    for (b = last; b != 0; b = b->prev) {
     }
-    var_r3 = M2C_FIELD(arg0, s8 **, 0x18);
-    goto loop_8;
-block_7:
-    var_r5 = var_r3;
-    var_r3 = M2C_FIELD(var_r3, s8 **, 0xC);
-loop_8:
-    if (var_r3 != NULL) {
-        goto block_7;
+    b = h->free;
+    while (b != 0) {
+        last = b;
+        b = b->next;
     }
-    goto loop_11;
-block_10:
-    var_r5 = M2C_FIELD(var_r5, s8 **, 8);
-loop_11:
-    if (var_r5 != NULL) {
-        goto block_10;
+    for (; last != 0; last = last->prev) {
     }
-    return;
 }
 #endif

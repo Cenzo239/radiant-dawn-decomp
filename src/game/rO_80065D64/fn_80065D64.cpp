@@ -50,9 +50,6 @@ extern void* fn_8010B204(u8);
 extern void fn_80110BB4(void*, void*);
 extern void fn_80110D00(void*, u8);
 extern void __register_global_object(void*, void*, void*);
-extern u8 lbl_803CB790[];
-extern u8 lbl_803CB780[];
-extern char lbl_804CB560[1];
 
 void* fn_80065D64(void* p) {
     fn_80111B34((u8*)p + 4);
@@ -80,12 +77,19 @@ char* fn_80065E10(Trap* t) {
     return lbl_803CB770.strs + v;
 }
 
+#pragma pool_strings on     /* the model names are the string pool lbl_803621A8, in .rodata */
+#pragma readonly_strings on
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+TrapList lbl_803CB770;      /* the map objects of the current map */
+#endif
+
+/* Model of the map objects that have an actor of their own */
 static inline const char* TrapModel(Trap* t) {
     switch (t->type) {
     case 0xC:
-        return lbl_803621A8;
+        return "EID_SHINEBARRIER";
     case 0x15:
-        return lbl_803621A8 + 0x11;
+        return "EID_MASTERCROWN";
     default:
         return 0;
     }
@@ -332,15 +336,46 @@ void fn_80066B84(TrapList* l, void* f);
 
 void fn_80066C48(void);
 
+/* An item in a unit's hands or in the convoy, as in rP_80105B04/u_8010F4F0.h (0x28 bytes). */
+struct ItemSlot {
+    const void* item;    /* 0x00: the item record, 0 = no item */
+    u8 uses;             /* 0x04: uses left */
+    u8 flags;            /* 0x05: 0x20 forged (name, bonuses and colour below are its own), 0x10 never runs out */
+    char name[0x18];     /* 0x06 */
+    s8 mt, hit, crt, wt; /* 0x1E */
+    u8 r, g, b, a;       /* 0x22 */
+    u8 x26;
+};
+
+/* The record with which __register_global_object chains the destructor of a static object. */
+struct DtorRecord {
+    DtorRecord* next;
+    void* dtor;
+    void* object;
+};
+
+/* The item slot is a static local of fn_80066D18 in the original (constructor fn_80111B34, destructor
+   fn_80111C24): its destructor record, the object, and the guard the compiler tests. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern DtorRecord lbl_803CB780;
+extern ItemSlot lbl_803CB790;
+extern char lbl_804CB560;
+#else
+DtorRecord lbl_803CB780;
+ItemSlot lbl_803CB790;
+char lbl_804CB560;
+#endif
+
+/* The item a type 7 map object holds, as an item slot */
 void* fn_80066D18(u8* p) {
-    if (!lbl_804CB560[0]) {
-        fn_80111B34(lbl_803CB790);
-        __register_global_object(lbl_803CB790, (void*)fn_80111C24, lbl_803CB780);
-        lbl_804CB560[0] = 1;
+    if (!lbl_804CB560) {
+        fn_80111B34(&lbl_803CB790);
+        __register_global_object(&lbl_803CB790, (void*)fn_80111C24, &lbl_803CB780);
+        lbl_804CB560 = 1;
     }
-    fn_80110BB4(lbl_803CB790, fn_8010B204(p[4]));
-    fn_80110D00(lbl_803CB790, p[5]);
-    return lbl_803CB790;
+    fn_80110BB4(&lbl_803CB790, fn_8010B204(p[4]));
+    fn_80110D00(&lbl_803CB790, p[5]);
+    return &lbl_803CB790;
 }
 #pragma pop
 

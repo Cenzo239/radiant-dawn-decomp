@@ -1,4 +1,6 @@
 #include "game/rB_8002E1C4/battle.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the string pool of the file is .rodata (0x80361338) */
 
 struct MapS {
     int w;
@@ -18,7 +20,6 @@ extern MapS lbl_803EC898;
 #define M ((MapS*)&lbl_803EC898)
 extern Roll lbl_803C8DA0;
 extern u8 lbl_803CAB38[];
-extern const char lbl_80361338[];
 extern u8 lbl_804CB834;
 extern void* lbl_804CA500;
 extern void* lbl_804CA698;
@@ -76,7 +77,7 @@ void fn_8002CEB0(Battle* b) {
         int y = b->a.u.y103;
         int tx = b->b.u.x102;
         int ty = b->b.u.y103;
-        void* buf = fn_80078D9C(-fn_801148D8(M, 9), lbl_80361338, 0);
+        void* buf = fn_80078D9C(-fn_801148D8(M, 9), "", 0);
         Slot* w;
         fn_80114944(M, 9, buf);
         w = fn_80030CBC(&b->a);

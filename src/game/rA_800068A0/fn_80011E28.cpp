@@ -2,14 +2,17 @@
 #include "game/rA_800068A0/gmtab.h"
 
 /* GMaterial.c: allocators for the GX TEV stage / tex map / tex coord / tex mtx
- * / channel / indirect resources used by one material, and texture binding.
- * lbl_80360D24 is the assert string pool ("GMaterial.c" + messages). */
+ * / channel / indirect resources used by one material, and texture binding. */
+
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80360D24), see gmtab.h */
 
 extern "C" {
 
-extern char lbl_80360D24[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
 
+/* The number of allocated resources of each kind; defined in fn_800125A8.cpp, because this file feeds several link
+ * units */
 extern u8 lbl_804CB098;
 extern u8 lbl_804CB099;
 extern u8 lbl_804CB09A;
@@ -21,7 +24,7 @@ extern u8 lbl_804CB09E;
 /* GMaterial_AllocTevStage */
 u32 fn_80011E28(void) {
     if (lbl_804CB098 >= 0x10) {
-        fn_8001E008(lbl_80360D24, 0x31, lbl_80360D24 + 0xC);
+        fn_8001E008("GMaterial.c", 0x31, STR_TEV_OVER);
     }
     return sTev[lbl_804CB098++];
 }
@@ -41,7 +44,7 @@ u32 fn_80011EAC(void) {
 /* GMaterial_AllocTexMap */
 u32 fn_80011EB4(void) {
     if (lbl_804CB099 >= 8) {
-        fn_8001E008(lbl_80360D24, 0x55, lbl_80360D24 + 0x28);
+        fn_8001E008("GMaterial.c", 0x55, STR_TEXMAP_OVER);
     }
     return sTexMap[lbl_804CB099++];
 }
@@ -57,7 +60,7 @@ u32 fn_80011F0C(void) {
 /* GMaterial_AllocTexCoord */
 u32 fn_80011F38(void) {
     if (lbl_804CB09A >= 8) {
-        fn_8001E008(lbl_80360D24, 0x76, lbl_80360D24 + 0x40);
+        fn_8001E008("GMaterial.c", 0x76, STR_TEXCOORD_OVER);
     }
     return sTexCoord[lbl_804CB09A++];
 }
@@ -77,7 +80,7 @@ u32 fn_80011FBC(void) {
 /* GMaterial_AllocTexMtx */
 u32 fn_80011FC4(void) {
     if (lbl_804CB09B >= 0x3C) {
-        fn_8001E008(lbl_80360D24, 0x9C, lbl_80360D24 + 0x5A);
+        fn_8001E008("GMaterial.c", 0x9C, STR_TEXMTX_OVER);
     }
     return sTexMtx[lbl_804CB09B++];
 }
@@ -92,7 +95,7 @@ u32 fn_8001201C(void) {
 
 u32 fn_80012048(void) {
     if (lbl_804CB09C >= 4) {
-        fn_8001E008(lbl_80360D24, 0xBB, lbl_80360D24 + 0x73);
+        fn_8001E008("GMaterial.c", 0xBB, STR_IND_OVER);
     }
     return sInd[lbl_804CB09C++];
 }
@@ -110,7 +113,7 @@ u32 fn_800120CC(void) {
 
 u32 fn_800120D4(void) {
     if (lbl_804CB09D >= 3) {
-        fn_8001E008(lbl_80360D24, 0xDD, lbl_80360D24 + 0x88);
+        fn_8001E008("GMaterial.c", 0xDD, STR_TEVREG_OVER);
     }
     return sD[lbl_804CB09D++];
 }
@@ -130,7 +133,7 @@ u32 fn_8001212C(s32 i) {
 
 u32 fn_80012170(void) {
     if (lbl_804CB09E >= 4) {
-        fn_8001E008(lbl_80360D24, 0x11B, lbl_80360D24 + 0xA0);
+        fn_8001E008("GMaterial.c", 0x11B, STR_KCOLOR_OVER);
     }
     return sE[lbl_804CB09E++];
 }
@@ -220,7 +223,7 @@ typedef struct GTexCache {
     GXTexObj obj;
 } GTexCache;
 
-extern GTexCache lbl_803B7850;
+extern GTexCache lbl_803B7850; /* defined in fn_800125A8.cpp */
 
 /* GMaterial_ClearTexCache */
 void fn_800122F0(void) {

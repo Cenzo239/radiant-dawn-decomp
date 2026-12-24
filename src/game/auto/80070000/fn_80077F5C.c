@@ -1,6 +1,6 @@
-#include "game/auto/m2c_prelude.h"
-extern s8 *lbl_804CB598;
+/* The file of the current font */
+#include "game/rJ_800799AC/font.h"
 
-s32 fn_80077F5C(void) {
-    return M2C_FIELD(lbl_804CB598, s32 *, 4);
+FontHdr* fn_80077F5C(void) {
+    return lbl_804CB598->hdr;
 }

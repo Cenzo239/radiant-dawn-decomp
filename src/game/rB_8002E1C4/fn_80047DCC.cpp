@@ -15,10 +15,12 @@ struct Unit;
 #endif
 #pragma use_lmw_stmw on
 extern "C" {
+#if TARGET_PC
 extern char lbl_803CA9A0[];
+#endif
 extern char lbl_804CA0B0[8];
-extern char lbl_804CA0B8[8];
-extern char lbl_804CA0C0[8];
+extern char lbl_804CA0B8[5];
+extern char lbl_804CA0C0[1];
 extern char* lbl_8037AB10[];
 char* strcpy(char*, const char*);
 int fn_8012E9B4(Unit*, Unit*);
@@ -38,6 +40,9 @@ struct CmdHead {
 CmdHead lbl_803CA870;
 static char sBuf30[0x80];
 static char sBufB0[0x80];
+/* The file name yellName splits. Weak: the original reaches it by name, not from the pooled base of the three
+   objects above, as it does with a static of an inline function. */
+__declspec(weak) char lbl_803CA9A0[0x80];
 #endif
 
 struct Yell {

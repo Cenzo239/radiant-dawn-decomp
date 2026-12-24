@@ -1,6 +1,6 @@
-#include "game/auto/m2c_prelude.h"
-extern s8 *lbl_804CB598;
+/* Width of a full-size character in the current font */
+#include "game/rJ_800799AC/font.h"
 
 u16 fn_80077BE0(void) {
-    return M2C_FIELD(M2C_FIELD(lbl_804CB598, s8 **, 4), u16 *, 0xC);
+    return lbl_804CB598->hdr->v0C;
 }

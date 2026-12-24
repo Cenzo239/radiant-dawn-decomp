@@ -98,8 +98,29 @@ struct SeqTbl {
 
 }
 
-/* ---- from build/tmp/r19hpbs/frag_7164.cpp ---- */
 extern "C" {
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The process scripts of this unit stand behind the functions they call, here and in rT_80026898/fn_80047164.cpp,
+   fn_80047B18.cpp and rT_80026898/fn_80048260.cpp. Commands: rJ_800799AC/NOTES.md, "The process system". */
+void fn_80046E9C(u8* p);
+void fn_80046F3C(s8* p);
+void fn_80046F80(void);
+#pragma push
+#pragma readonly_strings on /* the names are .rodata */
+/* A unit is pushed onto a pit. fn_80046FE4 starts it and leaves the tile at +0x30 / +0x34 of the process. */
+void* lbl_8037AE18[] = {
+    (void*)0x2003, (void*)"E_FallSeq",
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046E9C, /* the push */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046F3C, /* the pit opens */
+    (void*)0x100A,
+    (void*)0x200F, (void*)fn_80046F80, /* the pushed unit is on the tile; the action becomes 1 */
+    0,
+};
+#pragma pop
+#endif
+
 /* Finish a rescue/shove-type action: move the target, drain its counter n times, then clean up. */
 void fn_80047164(Act* q, void* proc) {
     u8 x, y;

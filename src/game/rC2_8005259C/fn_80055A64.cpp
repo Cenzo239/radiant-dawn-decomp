@@ -1,8 +1,10 @@
 /* Step of the process E_WHOLEATK (lbl_8037DF90): sets up a battle (fn_800269E4) and applies the HP change.
  * The two battle records are compound literals in the call, so the second one is built first.
  * min() takes (value, limit) rvalues from getters and compares `b < a`: the limit is then evaluated
- * first and its temporaries are coloured after the HP difference. */
+ * first and its temporaries are coloured after the HP difference. The literal 0 bound to a reference is an object of
+ * its own, lbl_804CA348 (.sdata). */
 #include "game/rC2_8005259C/base.h"
+#include "game/rC2_8005259C/u_80053E7C.h"
 struct AUnit { u8 pad[0x102]; s8 x; s8 y; };
 struct Ctx { AUnit* p0; u8 pad4[8]; u8 bc; u8 pad[4]; s8 b11; s8 b12; u8 p13[3]; s8 b16; u8 p17; int x18; int x1c; int x20; };
 struct SubU { u8 pad[0x44a]; s16 h44a; };
@@ -15,7 +17,6 @@ extern "C" {
 extern Ctx lbl_803CA870;
 extern Big lbl_803C8E80;
 extern u8 lbl_803E7320[];
-extern const int lbl_804CA348;
 Lv* fn_800CFD3C(void*);
 AUnit* fn_800CFB0C(Lv* c);
 void* fn_80030CBC(Big*);
@@ -57,7 +58,7 @@ extern "C" void fn_80055A64(void* p) {
         SubU* s = &lbl_803C8E80.sub;
         int d = lbl_803C8E80.h448 - s->h44a;
         d -= lbl_803CA870.x1c *
-             maxR(minR(valueOf(lv), limitOf(&lbl_803CA870)) - lbl_803CA870.x18, lbl_804CA348);
+             maxR(minR(valueOf(lv), limitOf(&lbl_803CA870)) - lbl_803CA870.x18, 0);
         if (d > fn_801237EC(s)) {
             d = fn_801237EC(s);
         }

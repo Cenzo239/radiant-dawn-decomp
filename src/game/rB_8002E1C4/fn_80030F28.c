@@ -140,10 +140,33 @@ void fn_8007E7F4(void);
 void fn_80031078(Tween* w);
 
 
-/* stack of on-screen popup messages (Tween objects with a text at 0x5c) */
+void fn_80030F28(Tween* w);
+
+/* The command plates: texts that slide in at a side of the map screen. Their data is defined here because
+   fn_800300B4.c, which holds the other functions of the plates, also feeds the units before this one. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern Tween* lbl_803CA6E0[16];
 extern int lbl_804CB180;
-extern u8 lbl_80379448[];
+extern void* lbl_80379448[];
+#else
+Tween* lbl_803CA6E0[16]; /* plates on the screen, the oldest first (fn_80031490 clears 8 of them) */
+int lbl_804CB180;        /* number of plates */
+
+#pragma push
+#pragma pool_strings off
+#pragma readonly_strings on /* the names of the processes stand in .rodata, before the pool lbl_80361390 */
+/* Process of a plate, started by fn_800310E4. The command words are explained above lbl_803789A0 in
+   rA_800068A0/fn_80023360.cpp; 0x101B sets after how many frames the next loop ends. */
+void* lbl_80379448[] = {
+    (void*)0x2003, (void*)"E_CmdPlate",
+    (void*)0x201A, (void*)fn_80030F28, /* slides in and stays, until fn_80083B78 or the frames set by fn_80031344 */
+    (void*)0x200F, (void*)fn_80031078, /* from here back to the side */
+    (void*)0x0008101B,
+    (void*)0x201A, (void*)fn_80030F28, /* slides out */
+    0,
+};
+#pragma pop
+#endif
 int fn_80291188(const char* a, const char* b); /* strcmp */
 char* strcpy(char* d, const char* s);
 #if TARGET_PC

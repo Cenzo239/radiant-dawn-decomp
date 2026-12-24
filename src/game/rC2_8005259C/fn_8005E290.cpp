@@ -1,19 +1,6 @@
 #include "game/rC2_8005259C/decls.h"
+#include "game/rC2_8005259C/u_80057D44.h"
 #pragma use_lmw_stmw on
-
-extern s8 lbl_804CB41C;
-extern void* lbl_804CB420;
-extern u8 lbl_8037EA50[];
-extern s8 lbl_804CB424;
-extern void* lbl_804CB428;
-extern u8 lbl_8037E9F8[];
-extern s8 lbl_804CB42C;
-extern void* lbl_804CB430;
-extern u8 lbl_8037E9A0[];
-extern s8 lbl_804CB434;
-extern Lazy2 lbl_804CB438;
-extern u8 lbl_8037E168[];
-extern u8 lbl_8037F0D8[];
 
 extern "C" int fn_8005E290(void* a, Menu* m) {
     MenuProc* p;

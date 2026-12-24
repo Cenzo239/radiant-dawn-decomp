@@ -58,7 +58,6 @@ extern u32 fn_8023F7B8(void* res);
 extern void fn_8023F7EC(void* res, u32 flags);
 extern void fn_8000BC20(GAnim* an); /* GAnim_Relocate, see wip/ */
 extern GAnim* fn_80007F10(GActor* a);
-extern char lbl_80360B08[];
 extern void fn_8001E008(const char* file, int line, const char* msg);
 
 #endif
