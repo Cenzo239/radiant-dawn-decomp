@@ -57,8 +57,8 @@ static inline void lockInit(SndLockRaw& l) {
 
 void fn_8025EBF0(void) {
     lockInit(sMutexRaw);
-    fn_802B1628(sHeap);
-    __register_global_object(sHeap, fn_802B1670, sChain01C);
+    fn_802B1628(&sHeap);
+    __register_global_object(&sHeap, fn_802B1670, sChain01C);
     fn_802ACE64(sMember60);
     __register_global_object(sMember60, fn_8025EEF0, sChain054);
     fn_802ACC2C(sPad098);

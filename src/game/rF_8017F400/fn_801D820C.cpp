@@ -1,9 +1,11 @@
-/* Exact (round m31): fn_801D820C. Draw a selectable icon frame: background sprite 0xA at (x, y),
+/* Exact: fn_801D820C. Draw a selectable icon frame: background sprite 0xA at (x, y),
  * then sprite idx of the icon sheet (fn_80006B84) tinted white when `on` (grey 80 80 80 E4 when off).
  * With `on` and `pulse` the tint pulses once a second. Drawn squeezed (0.7638191 * width) at
  * (x+6, y+6) when fn_801D09F0() returns non-zero, else at (x+4, y+4).
- * Replaces equiv/fn_801D820C.cpp (round 22, 25 words): the squeezed branch takes the width and
- * the height as block locals (`s16 w = 0.7638191f * RW(*r); s16 h = RH(*r);`) before the call. */
+ * The squeezed branch takes the width and the height as locals (`s16 w = 0.7638191f * RW(*r);
+ * s16 h = RH(*r);`) before the call. Each of the two final draws is its own inline: the colour
+ * temporaries of inlines get descending stack slots in expansion order (pulse 0x10, squeezed 0xC,
+ * plain 8); written straight in the function body they are placed above the pulse colour. */
 /* Window parts built from the sheet sprite primitives. The primitives are declared here
    with s16 and u16 arguments, which is what the callers extend to; the definitions in
    fn_801D60D0.cpp take int. */
@@ -179,7 +181,6 @@ void fn_80006B84(void*, void*, void*, int, int);
 /* ---- from build/tmp/r22b/fr_20c.cpp ---- */
 extern "C" {
 extern "C" {
-/* fn_801D820C: 161 of 212 words differ */
 struct GC { u8 r, g, b, a; };
 /* the pulse colour's template (00 00 00 FF, lbl_804CF7FC) comes first in the pool, before the
    two base colours: the original builds it in an inline defined before baseCol */
@@ -194,6 +195,14 @@ static inline GC baseCol(int on) {
     }
     GC t = {0x80, 0x80, 0x80, 0xE4};
     return t;
+}
+static inline void drawIconSqueezed(s16 x, s16 y, u16 fl, Rect* r, const GC& c) {
+    s16 w = 0.7638191f * RW(*r);
+    s16 h = RH(*r);
+    fn_801D6D68(x + 6, y + 6, w, h, fl, r, Color(c.r, c.g, c.b, c.a), 0);
+}
+static inline void drawIcon(s16 x, s16 y, u16 fl, Rect* r, const GC& c) {
+    fn_801D6A4C(x + 4, y + 4, RW(*r), RH(*r), fl, r, Color(c.r, c.g, c.b, c.a), 0);
 }
 void fn_801D820C(s16 x, s16 y, int idx, int on, int pulse, u16 fl) {
     ALPHAQ(on ? -1.0f : -0.0f);
@@ -211,11 +220,9 @@ void fn_801D820C(s16 x, s16 y, int idx, int on, int pulse, u16 fl) {
     }
     fn_80006B84(lbl_804CBDF8, lbl_8041EF60, lbl_8041EF80, 0, idx);
     if (fn_801D09F0()) {
-        s16 w = 0.7638191f * RW(*r);
-        s16 h = RH(*r);
-        fn_801D6D68(x + 6, y + 6, w, h, fl, r, Color(c.r, c.g, c.b, c.a), 0);
+        drawIconSqueezed(x, y, fl, r, c);
     } else {
-        fn_801D6A4C(x + 4, y + 4, RW(*r), RH(*r), fl, r, Color(c.r, c.g, c.b, c.a), 0);
+        drawIcon(x, y, fl, r, c);
     }
     ALPHAQ(on ? 1.01f : 0.01f);
 }
