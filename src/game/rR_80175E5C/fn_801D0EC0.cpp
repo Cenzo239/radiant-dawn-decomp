@@ -1,20 +1,6 @@
 /* The event script bytecode interpreter. */
 #include "game/rR_80175E5C/types.h"
-
-struct VM {
-    int* stackBase;
-    int s04;
-    u8* fn;
-    u8* pc;
-    int globalsTop;
-    int* locals;
-    int* sp;
-    s8 halt;
-    s8 argc;
-    u8 s1E;
-    s8 s1F;
-
-};
+#include "game/rF_8017F400/event_vm.h"
 
 #define Push(v) (*vm->sp++ = (v))
 #define Pop() (*--vm->sp)

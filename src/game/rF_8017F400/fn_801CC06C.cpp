@@ -34,7 +34,6 @@ extern void fn_80007C58(void*);
 extern int fn_800A05B0(int, int, int);
 extern void fn_80008F5C(void*, int);
 extern int fn_8000A168(void*, int, u16*);
-extern char lbl_8036E9AC[];
 
 
 typedef struct Vc { f32 x, y, z; } Vc;
@@ -66,7 +65,6 @@ extern void fn_80307F10(void*, int, int);
 extern void fn_80021F7C(int, int, int, int);
 extern void fn_800F3360(f32, f32, C4, int);
 extern void fn_80011838(int);
-extern const Vc lbl_8036E988;
 extern void fn_800081D4(void*);
 extern int fn_80008C98(void*, int);
 extern void fn_80008F20(void*, u8);
@@ -105,7 +103,7 @@ void fn_801CC06C(u8* o) {
     fn_80021EF8(0, 0);
     fn_8001D44C(o + 0x20, mtx);
     {
-    Vc v = lbl_8036E988;
+    Vc v = {2.5f, 2.0f, 2.5f};
     f32 x, y;
     fn_80312DB4(mtx, &v, &v);
     x = v.x;

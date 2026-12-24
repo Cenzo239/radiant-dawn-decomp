@@ -1,7 +1,20 @@
 /* fn_801CA688: map object animation state set (0 closed, 1 open, 5 play to the last key and re-anchor). */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CA688(const char** p) {
+    p[0] = ".g";
+    p[1] = ".gs";
+    p[2] = "texpack";
+    p[3] = ".tpl";
+    p[4] = ".ga";
+}
+#pragma pop
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct Mdl { u32 flags; u8 pad[0x58]; f32 x5C; u8 pad60[0x18]; f32 x78; } Mdl;
 typedef struct MInn { u8 pad[0xA]; s16 xA; u8 padC[0xAC]; u32 xB8; u8 padBC[0]; } MInn;
@@ -54,7 +67,6 @@ extern int fn_80007630(void*, const char*);
 extern void fn_80007860(void*, int, void*);
 extern void fn_80312494(void*, void*);
 extern void fn_80312378(void*, void*, void*);
-extern char lbl_8036E9AC[];
 typedef struct Mtx34 { f32 m[3][4]; } Mtx34;
 typedef struct MdlM { u32 flags; u8 pad[0xc]; Mtx34 mtx; } MdlM;
 void fn_801CA688(PX* p) {
@@ -91,7 +103,7 @@ void fn_801CA688(PX* p) {
         }
         if (in->xB8 & 0x01000000) a->flags |= 0x20;
         else a->flags |= 0x10;
-        j = fn_80007630(a, lbl_8036E9AC + 0x18);
+        j = fn_80007630(a, "root");
         if (j >= 0) {
             fn_80007C58(a);
             fn_80007860(a, j, &m1);

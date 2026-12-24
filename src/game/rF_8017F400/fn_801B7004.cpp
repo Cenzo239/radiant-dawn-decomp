@@ -3,7 +3,21 @@
  * zero high word (`srawi r0,r25,31; or.`); case 3 is an explicit empty case. */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DEB0) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801B6B18, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801B7004(const char** p) {
+    p[0] = "MESS_SALLY_NOREST";
+    p[1] = "#C0c%2d\x81\x5E%2d";
+    p[2] = "MESS_SALLY_REST";
+    p[3] = "#C02%2d#C0c\x81\x5E%2d";
+    p[4] = "MESS_AUXILIARY_NOREST";
+    p[5] = "MESS_AUXILIARY_REST";
+}
+#pragma pop
 
 /* same layout as fn_801B78F0 */
 struct W2 { u32 a, b; };
@@ -56,7 +70,6 @@ public:
 };
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_804CB700;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803CAB38[];
 extern u32 lbl_8041EB20[];
 extern void fn_80253EE4(const char* s, f32 v);
@@ -112,7 +125,6 @@ extern LHead* lbl_804CB814;
 extern s32 lbl_803E7320[0x10];
 
 static inline const char* Help0(LPage* g, void* a, int k) { return g->name(a, k); }
-#define STR(o) (lbl_8036DEB0 + (o))
 typedef struct va_list_ { char gpr; char fpr; char reserved[2]; char* input_arg_area; char* reg_save_area; } va_list_;
 void fn_801B6EBC(int x, int y, u32 col, const char* fmt, ...);
 
@@ -171,9 +183,9 @@ void fn_801B7004(LView* p) {
     fn_8007E7B4();
     fn_8007E7DC(0xFF);
     fn_8007E164();
-    fn_801B6EBC(0, 0, 2, lbl_8036DEB0 + 0x6A, p->x63 + 1);
-    fn_801B6EBC(0xC, 0, 2, lbl_8036DEB0 + 0x6D);
-    fn_801B6EBC(0x18, 0, 2, lbl_8036DEB0 + 0x6A, p->x6D);
+    fn_801B6EBC(0, 0, 2, "%d", p->x63 + 1);
+    fn_801B6EBC(0xC, 0, 2, "/");
+    fn_801B6EBC(0x18, 0, 2, "%d", p->x6D);
     if (p->x67 < 0) fn_801791D8(p->x48, 4);
     else fn_801791D8(p->x48, 8);
 }

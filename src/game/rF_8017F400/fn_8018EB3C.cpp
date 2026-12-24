@@ -1,65 +1,13 @@
-/* Config menu: read options into the menu (fn_8018EB3C) and menu init (fn_8018F19C). StringPool is scaffolding: it sets the pool offsets and is not game code. */
-#include "game/rF_8017F400/types.h"
+/* Config menu: read options into the menu (fn_8018EB3C) and menu init (fn_8018F19C). */
+#include "game/rF_8017F400/u_80186F8C.h"
 #pragma auto_inline off
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036C0A8) */
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_8018EB3C(const char** p) {
-    p[0] = "%s %s %s";
-    p[1] = "MCFG_SELE_ITEMS";
-    p[2] = "MCFG_SELE_CONTENTS";
-    p[3] = "MCFG_RETURN";
-    p[4] = "MCFG_CHANGE";
-    p[5] = "[%s]";
-    p[6] = "MCFG_MAP";
-    p[7] = "MCFG_IDENT";
-    p[8] = "dummy";
-    p[9] = "MCFG_OFF";
-    p[10] = "MCFG_NORMAL_2";
-    p[11] = "MCFG_HORIZON";
-    p[12] = "MCFG_NORMAL";
-    p[13] = "MCFG_MANUAL";
-    p[14] = "MCFG_FAST";
-    p[15] = "MCFG_SLOW";
-    p[16] = "MCFG_MAXSPEED";
-    p[17] = "MCFG_ON";
-    p[18] = "1";
-    p[19] = "2";
-    p[20] = "3";
-    p[21] = "4";
-    p[22] = "5";
-    p[23] = "6";
-    p[24] = "MCFG_SIMPLE";
-    p[25] = "MCFG_DETAIL";
-    p[26] = "MCFG_CAPTION";
-    p[27] = "MCFG_RM_VERTICAL";
-    p[28] = "MCFG_RM_HORIZON";
-    p[29] = "MCFG_NORMAL_E";
-    p[30] = "MCFG_REVERSE";
-    p[31] = "MCFG_WIDE";
-    p[32] = "MCFG_ADJUST_A";
-    p[33] = "MCFG_MONO";
-    p[34] = "MCFG_STEREO";
-    p[35] = "MCFG_SURROUND";
-    p[36] = "MCFG_AUTO";
-    p[37] = "window/configmode/configmode";
-    p[38] = ".cms";
-    p[39] = "SFX_SYS_CURSOR_WINDOW_MOVE2";
-    p[40] = "SFX_SYS_CANCEL1";
-    p[41] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
-    p[42] = "SFX_SYS_SELECT1";
-}
-#pragma pop
 
 typedef struct COpt { u32 a:2; u32 p2:1; u32 x68:2; u32 b5:1; u32 b6:1; u32 b7:1; u32 x6b:2; u32 p10:1; u32 b11:1; u32 x6c:2; u32 b14:1; u32 b15:1; u32 b16:1; u32 b17:1; u32 b18:1; u32 b19:1; u32 x70:2; u32 p22:1; u32 b23:1; u32 p24:2; u32 b26:1; u32 b27:1; u32 b28:1; u32 p29:3;
  u32 q0:5; u32 x6d:1; u32 x67:2; u32 x75:2; u32 q10:22; s8 x8; s8 x9; u8 pada[3]; s8 xd; s8 xe; s8 xf; s8 x10; } COpt;
 typedef struct Cfg { u8 pad[0x30]; void* arch; u8 x34; u8 pad35; s16 x36; s16 x38; u8 pad3a[2]; f32 x3c; s16 x40, x42, x44, x46; u8 x48; u8 x49; s16 x4a; s16 x4c; u8 pad4e[0x60-0x4e]; void* x60; u8 pad64[0]; u16 fl; u8 x66, x67, x68; s8 x69; s8 x6A; u8 x6B, x6C, x6D; u8 pad6E[2]; u8 x70; s8 x71, x72, x73, x74; u8 x75; u8 x76; u8 pad77; void* x78; u8 x7c; u8 x7D[1]; } Cfg;
-typedef struct CfgEnt { u8 k; u8 a; u8 b; u8 pad[9]; const char* name; } CfgEnt;
-extern u8 lbl_803881E8[];
 extern u8 lbl_803CAB38[];
 extern char lbl_804CA798[8];
 extern COpt* fn_80060728(void*);
@@ -117,18 +65,18 @@ void fn_8018EB3C(Cfg* c) {
     o->x75 = 1;
     fn_801097FC(o);
 }
-static inline CfgEnt* Ent2(int k) { if (k < 0) return 0; if (k >= 0x1D) return 0; return &((CfgEnt*)lbl_803881E8)[k]; }
-static inline u8 Vis(CfgEnt* e) {
+static inline ConfigItem* Ent2(int k) { if (k < 0) return 0; if (k >= 0x1D) return 0; return &lbl_803881E8[k]; }
+static inline u8 Vis(ConfigItem* e) {
     u32 f;
     int t;
     if (e == 0) return 0;
-    f = *(u32*)(fn_8024BC94() + 0x20);
+    f = *(u32*)(fn_8024BC94() + 0x20); /* bits 0..3: the difficulties on which the game was cleared */
     t = f & 1;
     if (t == 0) t = (f >> 1) & 1;
     if (t == 0) t = (f >> 2) & 1;
     if (t == 0) t = (f >> 3) & 1;
-    if (t) return e->b;
-    return e->a;
+    if (t) return e->showCleared;
+    return e->show;
 }
 void fn_8018F19C(Cfg* c) {
     char b[0x88];

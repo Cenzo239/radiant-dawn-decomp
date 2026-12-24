@@ -28,11 +28,6 @@ static inline const char* N(int i) {
     return fn_800D0864(t[i]);
 }
 #pragma pool_strings on
-#if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* lbl_8036C348: class name of lbl_803885F0 (the process that draws with fn_801912E0); the TU's .rodata has it
-   between N's table and the string pool. */
-extern const char lbl_8036C348[] = "E_CtrlInfo";
-#endif
 void fn_801912E0(CI* d) {
     u32* st = fn_80060728(lbl_803CAB38);
     const char* a = fn_800CEB4C();

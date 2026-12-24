@@ -1,14 +1,10 @@
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(40000)
-#include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/rects.h"
+#include "game/rR_80175E5C/u_801D5DC4.h"
 extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern void* lbl_804CBDF8;
 void fn_801D60D0(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D620C(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D6388(s16 x, s16 y, s16 w, s16 h, int fl, const Color& c, int flip);
-#define SPR(i) fn_80006A64(lbl_804CBDF8, lbl_8041EF60, i)
 static inline void Alpha(f32 v) { fn_8007E154(); fn_8007E720(v); fn_8007E164(); }
 struct PC { u8 r, g, b, a; };
 static inline void Fill(s16 x, s16 y, s16 w, s16 h, int fl, const PC& c) {

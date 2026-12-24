@@ -53,7 +53,6 @@ public:
 };
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_804CB700;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803CAB38[];
 extern u32 lbl_8041EB20[];
 extern void fn_80253EE4(const char* s, f32 v);
@@ -113,7 +112,6 @@ extern LHead* lbl_804CB814;
 extern s32 lbl_803E7320[0x10];
 
 static inline const char* Help0(LPage* g, void* a, int k) { return g->name(a, k); }
-#define STR(o) (lbl_8036DEB0 + (o))
 typedef struct va_list_ { char gpr; char fpr; char reserved[2]; char* input_arg_area; char* reg_save_area; } va_list_;
 void fn_801B6EBC(int x, int y, u32 col, const char* fmt, ...) {
 #if TARGET_PC

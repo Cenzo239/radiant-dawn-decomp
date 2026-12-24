@@ -1,67 +1,13 @@
-/* Config menu: write options back. StringPool is scaffolding, and IGuard stands in for the interrupt guard class with vtable lbl_80380F00. */
+/* Config menu: write options back. IGuard stands in for the interrupt guard class with vtable lbl_80380F00. */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
 #pragma use_lmw_stmw on
-#pragma pool_strings on
 extern "C" {
-/* (not force_active, and a name of its own: MWLD strips it, and the global name does not clash with the
-   other files' StringPool scaffolding in the link) */
-#pragma push
-#pragma force_active off
-void StringPool_8018ED90(const char** p) {
-    p[0] = "%s %s %s";
-    p[1] = "MCFG_SELE_ITEMS";
-    p[2] = "MCFG_SELE_CONTENTS";
-    p[3] = "MCFG_RETURN";
-    p[4] = "MCFG_CHANGE";
-    p[5] = "[%s]";
-    p[6] = "MCFG_MAP";
-    p[7] = "MCFG_IDENT";
-    p[8] = "dummy";
-    p[9] = "MCFG_OFF";
-    p[10] = "MCFG_NORMAL_2";
-    p[11] = "MCFG_HORIZON";
-    p[12] = "MCFG_NORMAL";
-    p[13] = "MCFG_MANUAL";
-    p[14] = "MCFG_FAST";
-    p[15] = "MCFG_SLOW";
-    p[16] = "MCFG_MAXSPEED";
-    p[17] = "MCFG_ON";
-    p[18] = "1";
-    p[19] = "2";
-    p[20] = "3";
-    p[21] = "4";
-    p[22] = "5";
-    p[23] = "6";
-    p[24] = "MCFG_SIMPLE";
-    p[25] = "MCFG_DETAIL";
-    p[26] = "MCFG_CAPTION";
-    p[27] = "MCFG_RM_VERTICAL";
-    p[28] = "MCFG_RM_HORIZON";
-    p[29] = "MCFG_NORMAL_E";
-    p[30] = "MCFG_REVERSE";
-    p[31] = "MCFG_WIDE";
-    p[32] = "MCFG_ADJUST_A";
-    p[33] = "MCFG_MONO";
-    p[34] = "MCFG_STEREO";
-    p[35] = "MCFG_SURROUND";
-    p[36] = "MCFG_AUTO";
-    p[37] = "window/configmode/configmode";
-    p[38] = ".cms";
-    p[39] = "SFX_SYS_CURSOR_WINDOW_MOVE2";
-    p[40] = "SFX_SYS_CANCEL1";
-    p[41] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
-    p[42] = "SFX_SYS_SELECT1";
-}
-#pragma pop
 
 typedef struct COpt { u32 a:2; u32 p2:1; u32 x68:2; u32 b5:1; u32 b6:1; u32 b7:1; u32 x6b:2; u32 p10:1; u32 b11:1; u32 x6c:2; u32 b14:1; u32 b15:1; u32 b16:1; u32 b17:1; u32 b18:1; u32 b19:1; u32 x70:2; u32 p22:1; u32 b23:1; u32 p24:2; u32 b26:1; u32 b27:1; u32 b28:1; u32 p29:3;
  u32 q0:5; u32 x6d:1; u32 x67:2; u32 x75:2; u32 q10:22; s8 x8; s8 x9; u8 pada[3]; s8 xd; s8 xe; s8 xf; s8 x10; } COpt;
 typedef struct Cfg { u8 pad[0x30]; void* arch; u8 x34; u8 pad35; s16 x36; s16 x38; u8 pad3a[2]; f32 x3c; s16 x40, x42, x44, x46; u8 x48; u8 x49; s16 x4a; s16 x4c; u8 pad4e[0x60-0x4e]; void* x60; u8 pad64[0]; u16 fl; u8 x66, x67, x68; s8 x69; s8 x6A; u8 x6B, x6C, x6D; u8 pad6E[2]; u8 x70; s8 x71, x72, x73, x74; u8 x75; u8 x76; u8 pad77; void* x78; u8 x7c; u8 x7D[1]; } Cfg;
-typedef struct CfgEnt { u8 k; u8 a; u8 b; u8 pad[5]; const char* name; } CfgEnt;
-extern u8 lbl_803881E8[];
 extern u8 lbl_803CAB38[];
-extern char lbl_804CA798[8];
 extern COpt* fn_80060728(void*);
 extern int fn_801D09F0(void);
 extern void fn_801097FC(COpt*);

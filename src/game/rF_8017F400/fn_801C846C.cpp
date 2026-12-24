@@ -1,6 +1,20 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E538) */
 extern "C" {
+/* Scaffolding, not game code: the strings of fn_801C7B94..fn_801C7EFC, which come first in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_801C846C(const char** p) {
+    p[0] = "IID_HERB";
+    p[1] = "IID_VULNERARY";
+    p[2] = "IID_CONCOCTION";
+    p[3] = "IID_ELIXIR";
+    p[4] = "IID_OLIVI";
+}
+#pragma pop
+
 struct Vec3 { f32 x, y, z; };
 struct V3 : Vec3 { V3(const Vec3& o) { x = o.x; y = o.y; z = o.z; } };
 struct UQ { u32 x0; u8 p4[0xA]; s8 xE; u8 pF[4]; s8 x13; s8 x14; };
@@ -9,7 +23,6 @@ extern UQ lbl_803CA870;
 extern u8 lbl_803CB770[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803EC898[];
-extern char lbl_8036E538[];
 #if TARGET_PC
 extern FE10_PROTO void fn_80026CD8(u8*, p32arg, int);
 #else
@@ -38,7 +51,7 @@ int fn_801C846C(void) {
     }
     {
     Vec3 t = fn_80118B94(lbl_803EC898, x, y);
-    fn_802549C4(lbl_8036E538 + 0x3B, 0.0f, V3(t));
+    fn_802549C4("SFX_BMP_ITEM_KEKKAI1", 0.0f, V3(t));
     }
     }
     return 1;

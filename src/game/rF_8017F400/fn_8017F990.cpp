@@ -8,9 +8,16 @@ extern int fn_8028DB54(int x); /* abs */
 #define OS_BUS_CLOCK (*(u32*)0x800000F8)
 #define OS_TIMER_CLOCK (OS_BUS_CLOCK / 4)
 
+/* The variables of the original file are .sbss 0x804CB8D8-0x804CB900: the clock's here, those of the decompression
+   thread before fn_8017FCE0. MWCC lays them out in the order of their definitions. */
 extern int lbl_804CB8D8;    /* frame counter */
 extern OSTime lbl_804CB8E0; /* previous frame time */
 extern OSTime lbl_804CB8E8; /* current frame time */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+int lbl_804CB8D8;
+OSTime lbl_804CB8E0;
+OSTime lbl_804CB8E8;
+#endif
 
 /* random-ish int in [min(a,b), ...) from the timer */
 int fn_8017F990(int a, int b)
@@ -143,6 +150,11 @@ void fn_8017FC60(void)
 extern DecompRequest* lbl_804CB8F0; /* request pool */
 extern OSMessage* lbl_804CB8F4;     /* requestQ buffer */
 extern OSMessage* lbl_804CB8F8;     /* freeQ buffer */
+#if !TARGET_PC
+DecompRequest* lbl_804CB8F0;
+OSMessage* lbl_804CB8F4;
+OSMessage* lbl_804CB8F8;
+#endif
 
 extern void* fn_80079940(u32 size, u32 align); /* alloc */
 extern void fn_8031D224(OSMessageQueue* q, OSMessage* buf, int count); /* OSInitMessageQueue */

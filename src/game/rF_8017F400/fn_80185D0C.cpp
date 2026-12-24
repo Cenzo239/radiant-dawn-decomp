@@ -1,5 +1,7 @@
-/* fn_80185D0C: class change event setup, with the battle unit constructor inlined three times. */
-#include "game/rF_8017F400/types.h"
+/* fn_80185D0C: sets up the scene of the class change, with the battle unit constructor inlined three times. */
+#include "game/rF_8017F400/u_80185C8C.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036BCAC) */
 extern "C" {
 struct Slot {
     u8* item;
@@ -22,22 +24,12 @@ typedef struct BU {
 } BU;
 typedef struct BMem { BU u[3]; u8 pad[0x15ec - 0xde0]; int x15ec; u8 pad2[0x1648 - 0x15f0]; } BMem;
 typedef struct BGlob { u8 pad[0x15fc]; s8 x15fc; u8 x15fd; u8 pad15fe[0x1624 - 0x15fe]; char x1624[1]; } BGlob;
-typedef struct PS { u8 pad[0x30]; u8 x30; } PS;
 typedef struct EvE { u8 pad[0x98]; void* x98; void* x9c; } EvE;
-typedef struct MdlD { u8 pad[8]; u8 x8; } MdlD;
-typedef struct Mdl { u8 pad[0x54]; MdlD* x54; } Mdl;
-typedef struct Vec3 { f32 x, y, z; } Vec3;
-typedef struct W3 { u32 a, b, c; } W3;
-typedef struct Act { u8 pad[0x44]; W3 pos; int x50; s8 x54; u8 pad55[2]; u8 x57; s16 x58; u8 pad5a[0x78 - 0x5a]; void* x78; u8 pad7c[4]; int x80; } Act;
-typedef struct Cam { u8 pad[0x48]; Vec3 rot; u8 pad54[0x75 - 0x54]; u8 x75, x76; } Cam;
 typedef struct GfxQ { u8 pad[4]; s16 x4; u8 pad6[0x18 - 6]; u32 x18; } GfxQ;
 typedef struct SprQ { u8 pad[0x30]; GfxQ* g; } SprQ;
-typedef struct Ev { u8 pad[0x30]; Mdl* x30; void* x34; u8 pad38[4]; Act* act[2]; Cam* x44; u8 x48[4]; u8 x4c; u8 pad4d[0x54 - 0x4d]; void* x54; BMem* x58; } Ev;
 extern u8 lbl_803C8E80[];
 extern u8 lbl_803CAB38[];
 extern char lbl_80379438[];
-extern char lbl_80388140[];
-extern const char lbl_8036BCAC[]; /* the original file's string pool */
 extern void* fn_80079150(u32);
 extern void fn_8028BFD8(void*, void*, void*, u32, u32);
 extern void fn_80111B34(void*);
@@ -47,10 +39,10 @@ extern void* fn_8002E3D4(void*);
 extern void fn_80026898(void*, void*);
 extern void fn_8006CE30(void*, void*);
 extern void fn_8011FFD0(void*);
-extern void fn_800A947C(Ev*);
+extern void fn_800A947C(CCScene*);
 extern void* fn_800A75E8(void*, int);
 extern void fn_80083DC4(void*, int);
-extern PS* fn_80083B84(void*);
+extern CCProc* fn_80083B84(void*);
 extern EvE* fn_8006074C(void*);
 extern int fn_801347B0(void*);
 extern void* fn_80030CF4(void*);
@@ -75,7 +67,7 @@ extern SprQ* fn_800E3810(const char*, void*);
 extern void fn_800E48C8(void*, void*);
 extern f32 fn_8001E064(int);
 extern void fn_800E49AC(void*, f32);
-extern void fn_800B377C(W3*, void*, int);
+extern void fn_800B377C(CCWords3*, void*, int);
 extern void fn_800A9E64(void*, int, int);
 static inline void* Ctor(BU* const& u) {
     u32 z = 0;
@@ -105,22 +97,22 @@ static inline void* Ctor(BU* const& u) {
     return fn_8002E3D4(u);
 }
 static inline BOOL Active(void) {
-    PS* s = fn_80083B84(lbl_80388140);
+    CCProc* s = fn_80083B84(lbl_80388140);
     if (s) {
-        switch (s->x30) {
+        switch (s->mode) {
         case 1: case 2: case 3: case 4:
             return TRUE;
         }
     }
     return FALSE;
 }
-static inline Act* At(Ev* p, int i) {
+static inline CCActor* At(CCScene* p, int i) {
     if (i < 0) return 0;
-    return p->act[i];
+    return p->actor[i];
 }
-void fn_80185D0C(Ev* p) {
+void fn_80185D0C(CCScene* p) {
     /*P*/
-    Cam* c;
+    CCCamera* c;
     int k2;
     BU* u2;
     BU* u3;
@@ -147,10 +139,10 @@ void fn_80185D0C(Ev* p) {
         m->x15ec = (int)Ctor(u3) * 0;
         }
     }
-    p->x58 = m;
+    p->saved = m;
     fn_80026898(m, lbl_803C8E80);
-    fn_8006CE30(lbl_803C8E80, p->x54);
-    fn_8011FFD0(p->x54);
+    fn_8006CE30(lbl_803C8E80, p->unit);
+    fn_8011FFD0(p->unit);
     fn_800A947C(p);
     a = fn_800A75E8(lbl_803C8E80, 0);
     b = fn_800A75E8(lbl_803C8E80 + 0x4a0, 0);
@@ -171,62 +163,63 @@ void fn_80185D0C(Ev* p) {
         j = 0;
     }
     d = fn_80030CF4(lbl_803C8E80);
-    p->x4c = 0;
-    fn_800AAB14(p->x30, 2);
-    if (fn_800AA548(p->x30, name, 0)) {
-        if (!(p->x30->x54->x8 & 2)) {
-            fn_800AAB1C(p->x30, k);
-            fn_800AE940(p->x34, k);
+    p->unk4C = 0;
+    fn_800AAB14(p->stage, 2);
+    if (fn_800AA548(p->stage, name, 0)) {
+        if (!(p->stage->model->flags & 2)) {
+            fn_800AAB1C(p->stage, k);
+            fn_800AE940(p->sky, k);
         }
-        fn_800AAB38(p->x30, j);
+        fn_800AAB38(p->stage, j);
     }
-    p->act[0]->x78 = a;
-    p->act[1]->x78 = b;
+    p->actor[0]->data = a;
+    p->actor[1]->data = b;
     {
     k2 = 0x10000;
     for (i = 0; i < 2; i++) {
-        At(p, i)->x50 |= 0x04000000;
+        At(p, i)->flags |= 0x04000000;
         fn_800B1120(At(p, i));
         fn_800B1628(At(p, i), lbl_803C8E80);
         fn_800B540C(At(p, i), lbl_803C8E80);
-        At(p, i)->x57 = 0;
+        At(p, i)->unk57 = 0;
         fn_800B4574(At(p, i), d, 0);
         fn_800B54DC(At(p, i), -1);
-        fn_800B26B0(At(p, i), lbl_8036BCAC + 0x16 /* "\x8d\\\x82\xa6" */, -1, k2 - 1);
-        At(p, i)->x54 = -1;
-        At(p, i)->x80 = 0;
+        fn_800B26B0(At(p, i), "\x8D\x5C\x82\xA6", -1, k2 - 1); /* kamae: they stand ready */
+        At(p, i)->unk54 = -1;
+        At(p, i)->unk80 = 0;
         fn_800B2958(At(p, i), 0.0f);
         fn_800B29D0(At(p, i));
     }
     }
-    p->x44->x76 = 0;
-    p->x44->x75 = 0;
-    fn_800A4B00(p->x44, p->act[0]);
+    p->camera->unk76 = 0;
+    p->camera->unk75 = 0;
+    fn_800A4B00(p->camera, p->actor[0]);
     {
-    Vec3 r = { 0.0f, -90.0f, 0.0f };
-    c = p->x44; c->rot = r;
+    Vec r = { 0.0f, -90.0f, 0.0f };
+    c = p->camera; c->rot = r;
     }
-    fn_800A4420(p->x44, fn_800A8324(lbl_8036BCAC + 0x1B /* "\x83N\x83\x89\x83X\x8f\xe3\x8b\x89" */), -1);
-    fn_800A5D34(p->x44, 1);
+    /* the camera of the change to an advanced class */
+    fn_800A4420(p->camera, fn_800A8324("\x83\x4E\x83\x89\x83\x58\x8F\xE3\x8B\x89"), -1);
+    fn_800A5D34(p->camera, 1);
     {
-    q = fn_800E3810(lbl_8036BCAC + 0x26 /* "EID_CLASSCHANGE1" */, p);
+    q = fn_800E3810("EID_CLASSCHANGE1", p);
     if (q) {
-        W3 w = p->act[0]->pos;
+        CCWords3 w = p->actor[0]->pos;
         fn_800E48C8(q, &w);
-        fn_800E49AC(q, fn_8001E064(p->act[0]->x58));
+        fn_800E49AC(q, fn_8001E064(p->actor[0]->angle));
         q->g->x18 &= ~0x8000;
         q->g->x4 = 6;
     }
     }
     {
-    q2 = fn_800E3810(lbl_8036BCAC + 0x37 /* "EID_CLASSCHANGE1_ROOT" */, p);
+    q2 = fn_800E3810("EID_CLASSCHANGE1_ROOT", p);
     if (q2) {
-        W3 w;
-        W3 t;
-        fn_800B377C(&t, p->act[0], -1);
+        CCWords3 w;
+        CCWords3 t;
+        fn_800B377C(&t, p->actor[0], -1);
         w = t;
         fn_800E48C8(q2, &w);
-        fn_800E49AC(q2, fn_8001E064(p->act[0]->x58));
+        fn_800E49AC(q2, fn_8001E064(p->actor[0]->angle));
         q2->g->x18 &= ~0x8000;
     }
     }

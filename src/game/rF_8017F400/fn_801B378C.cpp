@@ -1,11 +1,39 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801B00C0.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DCE0) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of the unit's other functions. */
+#pragma push
+#pragma force_active off
+void StringPool_801B378C(const char** p) {
+    p[0] = "TUT_CHAPTER";
+    p[1] = "TUT_CATEGORY";
+    p[2] = "TUT_INITIAL";
+    p[3] = "TUT_DATA";
+    p[4] = "MH_TUT_CHAPTER_TAB";
+    p[5] = "MH_TUT_CATEGORY_TAB";
+    p[6] = "MH_TUT_INITIAL_TAB";
+    p[7] = "MH_TUT_TAG";
+    p[8] = "MH_TUT_ITEM";
+    p[9] = "SFX_SYS_CANCEL1";
+    p[10] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
+    p[11] = "SFX_SYS_MISS1";
+    p[12] = "SFX_SYS_SELECT3";
+    p[13] = "AllPush";
+    p[14] = "AllPop";
+    p[15] = "Startup";
+    p[16] = "MapReload";
+    p[17] = "UnitDispReload";
+    p[18] = "MapUpdate";
+    p[19] = "TutEntryCommon";
+    p[20] = "ComebackFunc";
+}
+#pragma pop
+
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
-typedef struct LData { void* arch; u8 p4[0x10]; void* x14; u8 p18[0x10]; int x28; } LData;
-extern LData* lbl_804CB9BC;
-extern char lbl_8036DCE0[];
 extern void fn_801B2150(void);
 extern void fn_801B3688(void);
 extern void fn_801BCA5C(f32);
@@ -50,8 +78,7 @@ void fn_801B378C(void) {
     }
     }
     {
-    char* b = lbl_8036DCE0;
-    s = fn_800D0864(b + 0x11F);
+    s = fn_800D0864("MT_EX");
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
     fn_800CB3A8(0.8f, 0.0f, 0x1D8 - fn_800CA3DC(s, -1, 1.0f) / 2, 0x1E, 0x37, 1, 0, s);
@@ -59,15 +86,15 @@ void fn_801B378C(void) {
     fn_801B2150();
     fn_801B3688();
     switch (lbl_804CB9BC->x28) {
-    case 2: s = fn_800D0864(b + 0x125); break;
-    case 1: s = fn_800D0864(b + 0x131); break;
-    case 0: s = fn_800D0864(b + 0x13C); break;
+    case 2: s = fn_800D0864("MT_CAP_ITEM"); break;
+    case 1: s = fn_800D0864("MT_CAP_TAG"); break;
+    case 0: s = fn_800D0864("MT_CAP_TAB"); break;
     }
     }
     fn_801BCA5C(-7.0f);
     fn_801C6D9C(s, 0xFF, 0xFF, 0);
     fn_801BCA5C(7.0f);
-    fn_80179A84(lbl_804CB9BC->x14);
+    fn_80179A84(lbl_804CB9BC->bar);
     fn_8007E154();
     fn_8007E7DC(0xFF);
     fn_8007E164();

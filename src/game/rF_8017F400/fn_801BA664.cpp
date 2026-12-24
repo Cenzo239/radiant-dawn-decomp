@@ -25,7 +25,7 @@ extern const char* fn_80118C44(UEc*);
 extern int fn_80290DDC(char*, const char*, ...);
 extern char lbl_80389B48[], lbl_80389B3C[], lbl_80389B30[];
 extern char lbl_80389BA0[], lbl_80389B94[];
-extern char lbl_804CA804[4], lbl_804CA800[4];
+extern char lbl_804CA804[3], lbl_804CA800[3];
 extern char lbl_80389BC0[], lbl_80389BAC[];
 extern void fn_801B5EB4(int, int, void*, f32, f32);
 
@@ -82,6 +82,24 @@ const void* fn_801BA760(void* self, Row* e, int col) {
     return 0;
 }
 
+/* Virtual tables of the page classes of the unit list (the pages are made by fn_801B78F0). Slots: 0x08 text of a cell,
+ * 0x0C sort key, 0x10 help message of a column, 0x14 draw the column headings, 0x18 draw the page title, 0x1C draw a
+ * cell, 0x20 rectangle of a column heading in the texture. The original file has each table behind the functions of its
+ * class; pages 2 to 6 are in fn_801BB530.cpp and fn_801BBE68.c. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern void fn_801BA5C4(void* self, int col, int* a, int* b, int* c, int* d);
+extern const char* fn_801BA628(void* self, int col);
+extern void fn_801B6DD0(void* self, void* tex, f32 x, f32 y);
+extern void fn_801B7554(void* self, void* tex, f32 x, f32 y);
+extern void fn_801B7644(void* self, void* row, void* e, int col, f32 x, f32 y);
+extern void fn_801BA814(void* self, void* row, void* e, int col, f32 x, f32 y);
+/* the only page of the list of fn_801BA354: class, battle animation setting */
+void* lbl_80389848[9] = {
+    0, 0, (void*)fn_801BA760, (void*)fn_801BA664, (void*)fn_801BA628, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801B7644, (void*)fn_801BA5C4,
+};
+#endif
+
 char* fn_801BA8C0(char* buf, Row* e, int col) {
     switch (col) {
     case 0:
@@ -134,6 +152,14 @@ int fn_801BAA04(void* self, Row* e, int col) {
     }
     return 0;
 }
+
+#if !TARGET_PC
+/* page 7: talk partners */
+void* lbl_8038986C[9] = {
+    0, 0, (void*)fn_801BA8C0, (void*)fn_801BAA04, (void*)fn_801BA9E0, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801BA814, (void*)fn_801BA994,
+};
+#endif
 
 void fn_801BAAA4(void* self, int col, int* a, int* b, int* c, int* d) {
     switch (col) {
@@ -210,7 +236,7 @@ extern u8 lbl_803E72D8[];
 
 extern int fn_8012C250(U* u, int i);
 extern const char* fn_801113DC(int);
-extern char lbl_804CA834[4], lbl_804CA830[4], lbl_804CA82C[4], lbl_804CA828[4], lbl_804CA824[4], lbl_804CA820[4], lbl_804CA81C[4], lbl_804CA818[4], lbl_804CA814[4], lbl_804CA810[4], lbl_804CA80C[4], lbl_804CA808[4];
+extern char lbl_804CA834[3], lbl_804CA830[3], lbl_804CA82C[3], lbl_804CA828[3], lbl_804CA824[3], lbl_804CA820[3], lbl_804CA81C[3], lbl_804CA818[3], lbl_804CA814[3], lbl_804CA810[3], lbl_804CA80C[3], lbl_804CA808[3];
 extern char lbl_80389CC4[], lbl_80389CB0[], lbl_80389C9C[], lbl_80389C88[], lbl_80389C74[], lbl_80389C60[], lbl_80389C4C[], lbl_80389C38[], lbl_80389C24[], lbl_80389C10[], lbl_80389BFC[], lbl_80389BE8[], lbl_80389BD4[];
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
@@ -236,7 +262,7 @@ extern u8 fn_8012E8A0(U*, int);
 extern int fn_80109174(void*);
 extern int fn_801091E0(void*, int);
 extern void fn_80291110(char*, char*);
-extern char lbl_804CA844[4], lbl_804CA840[4], lbl_804CA838[8];
+extern char lbl_804CA844[3], lbl_804CA840[1], lbl_804CA838[7];
 extern char lbl_80389D4C[], lbl_80389D40[], lbl_80389CD8[];
 
 const char* fn_801BAB7C(void* self, int col) {
@@ -392,7 +418,7 @@ int fn_801BBBA4(void* self, Row* e, int col) {
     return 0;
 }
 
-extern char lbl_804CA874[4], lbl_804CA870[4], lbl_804CA868[8], lbl_804CA860[8], lbl_804CA858[8], lbl_804CA854[4], lbl_804CA850[4], lbl_804CA84C[4], lbl_804CA848[4];
+extern char lbl_804CA874[4], lbl_804CA870[4], lbl_804CA868[5], lbl_804CA860[6], lbl_804CA858[6], lbl_804CA854[4], lbl_804CA850[4], lbl_804CA84C[4], lbl_804CA848[4];
 extern char lbl_80389D94[];
 char* fn_801BBC84(char* buf, Row* e, int col) {
     U* u = e->u;
@@ -431,7 +457,7 @@ int fn_801BBECC(void* self, Row* e, int col) {
     return 0;
 }
 extern const char* fn_8010F5E0(void*);
-extern char lbl_80389E3C[], lbl_804CA894[4], lbl_804CA88C[8], lbl_804CA888[4], lbl_804CA880[8], lbl_804CA87C[4], lbl_804CA878[4];
+extern char lbl_80389E3C[], lbl_804CA894[3], lbl_804CA88C[5], lbl_804CA888[4], lbl_804CA880[5], lbl_804CA87C[4], lbl_804CA878[4];
 char* fn_801BBF8C(char* buf, Row* e, int col) {
     switch (col) {
     case 0: return 0;
@@ -492,6 +518,14 @@ int fn_801BC1B0(void* self, Row* e, int col) {
     }
     return 0;
 }
+#if !TARGET_PC
+extern char* fn_801BC29C(char* buf, Row* e, int col);
+/* page 1: strength, magic, skill, speed, luck, defence, resistance */
+void* lbl_80389AE8[9] = {
+    0, 0, (void*)fn_801BC29C, (void*)fn_801BC1B0, (void*)fn_801BC130, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801B7644, (void*)fn_801BC094,
+};
+#endif
 void fn_801BC548(void* self, int col, int* a, int* b, int* c, int* d) {
     switch (col) {
     case 0: *b = 0; break;
@@ -517,7 +551,174 @@ int fn_801BC654(void* self, Row* e, int col) {
     }
     return 0;
 }
-extern char lbl_804CA8EC[4], lbl_804CA8E4[8], lbl_804CA8E0[4], lbl_804CA8DC[4], lbl_804CA8D8[4], lbl_804CA8D0[8], lbl_80389FA8[];
+extern char lbl_804CA8EC[4], lbl_804CA8E4[5], lbl_804CA8E0[4], lbl_804CA8DC[4], lbl_804CA8D8[3], lbl_804CA8D0[5], lbl_80389FA8[];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern const char* fn_801BC5E0(void* self, int col);
+const char* fn_801BC740(char* buf, Row* e, int col);
+/* page 0: class, level, experience, HP, maximum HP. The last function of this class is the last one of the original file:
+   the table and the strings go in front of it only because nothing can follow it in the merged source. */
+void* lbl_80389B0C[9] = {
+    0, 0, (void*)fn_801BC740, (void*)fn_801BC654, (void*)fn_801BC5E0, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801B7644, (void*)fn_801BC548,
+};
+
+/* The strings of the functions of the page classes, in the original order. Unlike the strings of the other functions, which
+   share one read-only pool, each of these is an object of its own behind the last table, and equal ones are not merged
+   (the functions must have been inline members of the classes; their order in the file is reversed too). */
+/* fn_801BA760: battle animations off, on the map, in the battle scene (guessed) */
+char lbl_80389B30[] = "MCFG_OFF";
+char lbl_80389B3C[] = "MCFG_MAP";
+char lbl_80389B48[] = "MCFG_CHANGE";
+/* fn_801BA628: help messages of the columns, as in the other functions with these names */
+char lbl_80389B54[] = "Mess_Help_list_Name";
+char lbl_80389B68[] = "Mess_Help_list_Anim";
+char lbl_80389B7C[] = "Mess_Help_list_Class";
+/* fn_801BA8C0: no second, no first partner */
+char lbl_80389B94[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+char lbl_80389BA0[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+/* fn_801BA9E0 */
+char lbl_80389BAC[] = "Mess_Help_list_Name";
+char lbl_80389BC0[] = "Mess_Help_list_Talk";
+/* fn_801BAB7C: the weapon types */
+char lbl_80389BD4[] = "Mess_Help_list_Name";
+char lbl_80389BE8[] = "Mess_Help_list_RD";
+char lbl_80389BFC[] = "Mess_Help_list_DK";
+char lbl_80389C10[] = "Mess_Help_list_LT";
+char lbl_80389C24[] = "Mess_Help_list_WD";
+char lbl_80389C38[] = "Mess_Help_list_TH";
+char lbl_80389C4C[] = "Mess_Help_list_FR";
+char lbl_80389C60[] = "Mess_Help_list_BL";
+char lbl_80389C74[] = "Mess_Help_list_KN";
+char lbl_80389C88[] = "Mess_Help_list_BW";
+char lbl_80389C9C[] = "Mess_Help_list_AX";
+char lbl_80389CB0[] = "Mess_Help_list_SP";
+char lbl_80389CC4[] = "Mess_Help_list_SW";
+/* fn_801BB530: no bond partner */
+char lbl_80389CD8[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+/* fn_801BB2E0 */
+char lbl_80389CE4[] = "Mess_Help_list_Name";
+char lbl_80389CF8[] = "Mess_Help_list_Reliance";
+char lbl_80389D10[] = "Mess_Help_list_Divine";
+char lbl_80389D28[] = "Mess_Help_list_Skill";
+/* fn_801BB958: no condition, no linked unit */
+char lbl_80389D40[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+char lbl_80389D4C[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+/* fn_801BB87C */
+char lbl_80389D58[] = "Mess_Help_list_Name";
+char lbl_80389D6C[] = "Mess_Help_list_Cond";
+char lbl_80389D80[] = "Mess_Help_list_Link";
+/* fn_801BBC84: a range that depends on the magic of the unit */
+char lbl_80389D94[] = "MP_MPOW_HF";
+/* fn_801BBB1C */
+char lbl_80389DA0[] = "Mess_Help_list_Name";
+char lbl_80389DB4[] = "Mess_Help_list_Weight";
+char lbl_80389DCC[] = "Mess_Help_list_Build";
+char lbl_80389DE4[] = "Mess_Help_list_Move";
+char lbl_80389DF8[] = "Mess_Help_list_Range";
+char lbl_80389E10[] = "Mess_Help_list_CritAvo";
+char lbl_80389E28[] = "Mess_Help_list_Crit";
+/* fn_801BBF8C: no weapon */
+char lbl_80389E3C[] = "\x81\x7C\x81\x7C\x81\x7C\x81\x7C";
+/* fn_801BBE68 */
+char lbl_80389E48[] = "Mess_Help_list_Name";
+char lbl_80389E5C[] = "Mess_Help_list_Avo";
+char lbl_80389E70[] = "Mess_Help_list_Hit";
+char lbl_80389E84[] = "Mess_Help_list_At";
+char lbl_80389E98[] = "Mess_Help_list_Equip";
+/* fn_801BC29C: a stat at its limit, in another colour: resistance, ..., strength */
+char lbl_80389EB0[] = "#C%02x%2d%s";
+char lbl_80389EBC[] = "#C%02x%2d%s";
+char lbl_80389EC8[] = "#C%02x%2d%s";
+char lbl_80389ED4[] = "#C%02x%2d%s";
+char lbl_80389EE0[] = "#C%02x%2d%s";
+char lbl_80389EEC[] = "#C%02x%2d%s";
+char lbl_80389EF8[] = "#C%02x%2d%s";
+/* fn_801BC130 */
+char lbl_80389F04[] = "Mess_Help_list_Name";
+char lbl_80389F18[] = "Mess_Help_list_Mdef";
+char lbl_80389F2C[] = "Mess_Help_list_Def";
+char lbl_80389F40[] = "Mess_Help_list_Luck";
+char lbl_80389F54[] = "Mess_Help_list_Quick";
+char lbl_80389F6C[] = "Mess_Help_list_Tech";
+char lbl_80389F80[] = "Mess_Help_list_Mpow";
+char lbl_80389F94[] = "Mess_Help_list_Str";
+/* fn_801BC740: maximum HP at its limit */
+char lbl_80389FA8[] = "/#C%02x%2d%s";
+/* fn_801BC5E0 */
+char lbl_80389FB8[] = "Mess_Help_list_Name";
+char lbl_80389FCC[] = "Mess_Help_list_MHP";
+char lbl_80389FE0[] = "Mess_Help_list_HP";
+char lbl_80389FF4[] = "Mess_Help_list_EXP";
+char lbl_8038A008[] = "Mess_Help_list_LV";
+char lbl_8038A01C[] = "Mess_Help_list_Class";
+
+/* The strings of up to 8 bytes of the same functions (.sdata). */
+#pragma push
+#pragma explicit_zero_data on /* keeps the two "" in .sdata */
+/* fn_801BA8C0: name of the second and of the first partner */
+char lbl_804CA800[] = "%s";
+char lbl_804CA804[] = "%s";
+/* fn_801BAD90: weapon rank of the last type, ..., of the first type */
+char lbl_804CA808[] = "%s";
+char lbl_804CA80C[] = "%s";
+char lbl_804CA810[] = "%s";
+char lbl_804CA814[] = "%s";
+char lbl_804CA818[] = "%s";
+char lbl_804CA81C[] = "%s";
+char lbl_804CA820[] = "%s";
+char lbl_804CA824[] = "%s";
+char lbl_804CA828[] = "%s";
+char lbl_804CA82C[] = "%s";
+char lbl_804CA830[] = "%s";
+char lbl_804CA834[] = "%s";
+/* fn_801BB958: icon of a condition, start of the list of icons, name of the linked unit */
+char lbl_804CA838[] = "#P%03X";
+char lbl_804CA840[] = "";
+char lbl_804CA844[] = "%s";
+/* fn_801BBC84: weight, build, movement; range (one distance, two, up to a stat of the unit, no weapon); critical avoid,
+   critical */
+char lbl_804CA848[] = "%2d";
+char lbl_804CA84C[] = "%2d";
+char lbl_804CA850[] = "%2d";
+char lbl_804CA854[] = "%2d";
+char lbl_804CA858[] = "%d-%d";
+char lbl_804CA860[] = "%d-%s";
+char lbl_804CA868[] = "\x81\x7C\x81\x7C";
+char lbl_804CA870[] = "%2d";
+char lbl_804CA874[] = "%2d";
+/* fn_801BBF8C: avoid; hit and none; attack and none; name of the weapon */
+char lbl_804CA878[] = "%3d";
+char lbl_804CA87C[] = "%3d";
+char lbl_804CA880[] = "\x81\x7C\x81\x7C";
+char lbl_804CA888[] = "%3d";
+char lbl_804CA88C[] = "\x81\x7C\x81\x7C";
+char lbl_804CA894[] = "%s";
+/* fn_801BC29C: a stat, and the end of the colour of one at its limit: resistance, ..., strength */
+char lbl_804CA898[] = "%2d";
+char lbl_804CA89C[] = "#c";
+char lbl_804CA8A0[] = "%2d";
+char lbl_804CA8A4[] = "#c";
+char lbl_804CA8A8[] = "%2d";
+char lbl_804CA8AC[] = "#c";
+char lbl_804CA8B0[] = "%2d";
+char lbl_804CA8B4[] = "#c";
+char lbl_804CA8B8[] = "%2d";
+char lbl_804CA8BC[] = "#c";
+char lbl_804CA8C0[] = "%2d";
+char lbl_804CA8C4[] = "#c";
+char lbl_804CA8C8[] = "%2d";
+char lbl_804CA8CC[] = "#c";
+/* fn_801BC740: maximum HP and the end of its colour; HP; experience and none; level */
+char lbl_804CA8D0[] = "/%2d";
+char lbl_804CA8D8[] = "#c";
+char lbl_804CA8DC[] = "%2d";
+char lbl_804CA8E0[] = "%2d";
+char lbl_804CA8E4[] = "\x81\x7C\x81\x7C";
+char lbl_804CA8EC[] = "%2d";
+/* LangName in fn_801B603C.cpp and fn_801B78F0.cpp: no language, no suffix */
+char lbl_804CA8F0[] = "";
+#pragma pop
+#endif
 const char* fn_801BC740(char* buf, Row* e, int col) {
     U* u = e->u;
     switch (col) {

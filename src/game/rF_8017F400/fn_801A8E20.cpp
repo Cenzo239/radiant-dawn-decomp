@@ -1,26 +1,12 @@
 /* fn_801A8E20: status window with its counters and the popped-up gains. Levers: the rectangle values are int locals
-   before the stores; the popup alpha reads x34[i] itself and the local scale is loaded after it. */
-#include "game/rF_8017F400/types.h"
+   before the stores; the popup alpha reads scale[i] itself and the local scale is loaded after it. */
+#include "game/rF_8017F400/u_801A7D34.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D360) */
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
-struct Fx { int on; u8 p[0x10]; };
-struct Win {
-    u8 pad[0x10]; int x10; void* x14; void* arch; s8 x1C; s8 x1D[10]; s8 x27[10];
-    u8 p31[3];
-    f32 x34[10];
-    int x5C[3]; /* in fact overlaps */
-    u8 p68[8];
-    Fx fx[1];
-    u8 p84[0xB4];
-    f32 x138; void* x13C;
-};
-extern s8 lbl_804CB978;
-extern s16 lbl_804CB980[4];
-extern char lbl_8036D360[];
-extern s16 lbl_80388F00[];
-extern s16 lbl_80388F14[];
 extern void fn_801A7D34(void* p, void* arg);
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
@@ -34,7 +20,7 @@ extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E174(int, int);
 extern void fn_8007E7B4(void);
-extern void fn_8007E74C(void (*)(void*, void*), s16*);
+extern void fn_8007E74C(void (*)(void*, void*), void*);
 extern const char* fn_80118F00(void*);
 extern char* strcpy(char*, const char*);
 extern int fn_80290DDC(char*, const char*, ...);
@@ -50,7 +36,7 @@ extern void fn_80080308(void);
 extern void fn_801C6DA0(f32, f32, int, const char*);
 extern void fn_801C6D98(f32, f32, int, int);
 
-static inline void Dr1(Win* p, int tile, f32 x, f32 y, f32 ax, f32 ay, f32 sx, f32 sy) {
+static inline void Dr1(LevelUp* p, int tile, f32 x, f32 y, f32 ax, f32 ay, f32 sx, f32 sy) {
     C4 c;
     C4 t;
     const u8* cp = fn_800CD204(1);
@@ -63,7 +49,7 @@ static inline void Dr1(Win* p, int tile, f32 x, f32 y, f32 ax, f32 ay, f32 sx, f
     f32 y1 = ay * (0.5f * h) + y;
     fn_801BC88C(p->arch, tile, &t, 0x11, 0, x1, y1, w * sx + x1, h * sy + y1, 0.0f, 0.0f, w, h);
 }
-static inline void Dr2(Win* p, int tile, f32 x, f32 y, f32 ax, f32 ay, f32 sx, f32 sy) {
+static inline void Dr2(LevelUp* p, int tile, f32 x, f32 y, f32 ax, f32 ay, f32 sx, f32 sy) {
     C4 t;
     C4 c;
     const u8* cp = fn_800CD204(1);
@@ -86,32 +72,31 @@ static inline void SetC6(void) {
 
 #pragma inline_max_size(8000)
 static inline f32 Sc(int v, int a30) { if (v >= 30) return fn_8017F68C(4, 5.0f, 1.0f, 60 - v, a30); return 1.0f; }
-static inline void Mid(Win* me, f32 x, f32 y, char* buf, C4& k, f32& sca, int& alpha, s16& th1, int& i, s16& w0, s16& tw1, int& tw) {
+static inline void Mid(LevelUp* me, ClipRect& clip, f32 x, f32 y, char* buf, C4& k, f32& sca, int& alpha, s16& th1, int& i, s16& w0, s16& tw1, int& tw) {
     int a30;
     s16 h0;
-    if (me->x138 >= 0.15f) {
-        f32 s2 = me->x138;
-        s16* R = lbl_804CB980;
+    if (me->open >= 0.15f) {
+        f32 s2 = me->open;
         int v0, v3, v1;
         v3 = (int)(25.0f * s2);
         v1 = (int)(14.0f * (1.0f - s2) + (12.0f + y));
         v0 = (int)x;
-        R[0] = v0; R[1] = v1; R[2] = 0x120; R[3] = v3;
-        if (me->x10 != 0) {
+        clip.x = v0; clip.y = v1; clip.w = 0x120; clip.h = v3;
+        if (me->mode != 0) {
             fn_8007E154();
-            fn_8007E74C(fn_801A7D34, lbl_804CB980);
+            fn_8007E74C(fn_801A7D34, &clip);
             fn_8007E164();
         }
         fn_801BCA94();
-        strcpy(buf, fn_80118F00(me->x13C));
-        if (me->x10 == 0) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 11.0f + y, 0x38, 1, 0, buf);
-        if (me->x10 == 1) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 9.0f + y, 0x38, 1, 0, buf);
-        if (me->x10 == 2) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 13.0f + y, 0x38, 1, 0, buf);
-        fn_80290DDC(buf, lbl_8036D360 + 0x69, me->x1C);
+        strcpy(buf, fn_80118F00(me->job));
+        if (me->mode == 0) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 11.0f + y, 0x38, 1, 0, buf);
+        if (me->mode == 1) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 9.0f + y, 0x38, 1, 0, buf);
+        if (me->mode == 2) fn_800CB3A8(1.0f, 0.0f, (100.0f + x) - 0.5f * fn_800CA3DC(buf, -1, 1.0f), 13.0f + y, 0x38, 1, 0, buf);
+        fn_80290DDC(buf, "%d", me->level);
         {
         w0 = fn_800CA3DC(buf, -1, 1.0f);
         h0 = fn_800CA7A4(buf, -1, 1.0f);
-        int m = me->x10;
+        int m = me->mode;
         if (m == 0) tw = (int)((23.0f + y) - (f32)(h0 / 2));
         if (m == 1) tw = (int)((21.0f + y) - (f32)(h0 / 2));
         if (m == 2) tw = (int)((25.0f + y) - (f32)(h0 / 2));
@@ -121,13 +106,13 @@ static inline void Mid(Win* me, f32 x, f32 y, char* buf, C4& k, f32& sca, int& a
         {
         a30 = 0x1E;
         for (i = 0; i < 3; i++) {
-            if (me->x5C[i] > 0) {
-                if (me->x5C[i] <= 60) {
-                    int v = me->x5C[i] - 1;
-                    me->x5C[i] = v;
+            if (me->levelTime[i] > 0) {
+                if (me->levelTime[i] <= 60) {
+                    int v = me->levelTime[i] - 1;
+                    me->levelTime[i] = v;
                     sca = Sc(v, a30);
-                    if (me->x5C[i] >= 30) alpha = (int)fn_8017F68C(0, 0.0f, 128.0f, 60 - me->x5C[i], a30);
-                    else alpha = (int)fn_8017F68C(0, 128.0f, 0.0f, 30 - me->x5C[i], 30.0f);
+                    if (me->levelTime[i] >= 30) alpha = (int)fn_8017F68C(0, 0.0f, 128.0f, 60 - me->levelTime[i], a30);
+                    else alpha = (int)fn_8017F68C(0, 128.0f, 0.0f, 30 - me->levelTime[i], 30.0f);
                     {
                     tw1 = fn_800CA3DC(buf, -1, sca);
                     th1 = fn_800CA7A4(buf, -1, sca);
@@ -147,21 +132,21 @@ static inline void Mid(Win* me, f32 x, f32 y, char* buf, C4& k, f32& sca, int& a
                     fn_80080308();
                     }
                 } else {
-                    me->x5C[i] = me->x5C[i] - 1;
+                    me->levelTime[i] = me->levelTime[i] - 1;
                 }
             }
         }
         }
         fn_801BCA5C(10.0f);
         fn_801BCA94();
-        if (me->x10 != 0) {
+        if (me->mode != 0) {
             fn_8007E154();
             fn_8007E7B4();
             fn_8007E164();
         }
     }
 }
-void fn_801A8E20(Win* p0, f32 x, f32 y, f32 ox, f32 oy) {
+void fn_801A8E20(LevelUp* p0, f32 x, f32 y, f32 ox, f32 oy) {
     char buf[0x20];
     C4 k;
     s16 tw1;
@@ -183,40 +168,40 @@ void fn_801A8E20(Win* p0, f32 x, f32 y, f32 ox, f32 oy) {
     int tw;
     s16 th0;
     int alpha;
-    Win* me;
+    LevelUp* me;
     int cnt;
     me = p0;
-    if (!lbl_804CB978) lbl_804CB978 = 1;
-    cnt = me->x10 == 0 ? 8 : 10;
+    static ClipRect clip; /* lbl_804CB980; its guard, lbl_804CB978, is what the empty constructor leaves */
+    cnt = me->mode == 0 ? 8 : 10;
     fn_801BCA5C(-3.0f);
-    if (me->x10 == 0) {
-        s = me->x138;
+    if (me->mode == 0) {
+        s = me->open;
         Dr1(me, 2, x - 1.0f, y, 0.0f, 1.0f - s, 1.0f, s);
         Dr2(me, 5, ox, oy, 0.0f, 0.0f, 1.0f, 1.0f);
     }
-    if (me->x10 == 1) {
-        s = me->x138;
+    if (me->mode == 1) {
+        s = me->open;
         Dr1(me, 3, x, y, 0.0f, 1.0f - s, 1.0f, s);
         Dr2(me, 6, ox, oy, 0.0f, 0.0f, 1.0f, 1.0f);
     }
-    if (me->x10 == 2) {
-        s = me->x138;
+    if (me->mode == 2) {
+        s = me->open;
         Dr1(me, 4, x, y, 0.0f, 1.0f - s, 1.0f, s);
         Dr2(me, 7, ox, oy, 0.0f, 0.0f, 1.0f, 1.0f);
     }
     fn_801BCA5C(-1.0f);
     fn_801BCA5C(-1.0f);
-    Mid(me, x, y, buf, k, sca, alpha2, th1, i2, w0, tw1, tw2_);
-    r21 = me->x10 == 2 ? 4 : 0;
+    Mid(me, clip, x, y, buf, k, sca, alpha2, th1, i2, w0, tw1, tw2_);
+    r21 = me->mode == 2 ? 4 : 0;
     for (i = 0; i < cnt; i++) {
-        Fx* f = &me->fx[i];
+        StatMark* f = &me->mark[i];
         fn_801BCA94();
-        if (f->on != 0) { fn_80290DDC(buf, lbl_8036D360 + 0x69, me->x1D[i] + me->x27[i]); }
-        else { fn_80290DDC(buf, lbl_8036D360 + 0x69, me->x1D[i]); }
+        if (f->on != 0) { fn_80290DDC(buf, "%d", me->stat[i] + me->gain[i]); }
+        else { fn_80290DDC(buf, "%d", me->stat[i]); }
         {
         tw2 = fn_800CA3DC(buf, -1, 1.0f);
         th0 = fn_800CA7A4(buf, -1, 1.0f);
-        if (me->x10 == 0) fn_801C6DA0((52.0f + (ox + (f32)lbl_80388F00[i])) - (f32)(tw2 / 2), (f32)r21 + (12.0f + (oy + (f32)lbl_80388F14[i])) - (f32)(th0 / 2), 0x39, buf);
+        if (me->mode == 0) fn_801C6DA0((52.0f + (ox + (f32)lbl_80388F00[i])) - (f32)(tw2 / 2), (f32)r21 + (12.0f + (oy + (f32)lbl_80388F14[i])) - (f32)(th0 / 2), 0x39, buf);
         else fn_800CB3A8(1.0f, 0.0f, (52.0f + (ox + (f32)lbl_80388F00[i])) - (f32)(tw2 / 2), (f32)r21 + (12.0f + (oy + (f32)lbl_80388F14[i])) - (f32)(th0 / 2), 1, 1, 0, buf);
         }
         if (f->on != 0) {
@@ -225,10 +210,10 @@ void fn_801A8E20(Win* p0, f32 x, f32 y, f32 ox, f32 oy) {
             fn_8007E174(0, 0x23);
             fn_8007E164();
             {
-            tw3 = fn_800CA3DC(buf, -1, me->x34[i]);
-            th3 = fn_800CA7A4(buf, -1, me->x34[i]);
-            alpha = (int)(255.0f * (me->x34[i] - 1.0f));
-            sc3 = me->x34[i];
+            tw3 = fn_800CA3DC(buf, -1, me->scale[i]);
+            th3 = fn_800CA7A4(buf, -1, me->scale[i]);
+            alpha = (int)(255.0f * (me->scale[i] - 1.0f));
+            sc3 = me->scale[i];
             fy = (f32)r21 + (12.0f + (oy + (f32)lbl_80388F14[i])) - (f32)(th3 / 2);
             fx = (52.0f + (ox + (f32)lbl_80388F00[i])) - (f32)(tw3 / 2);
             fn_800800D4(5);
@@ -239,12 +224,12 @@ void fn_801A8E20(Win* p0, f32 x, f32 y, f32 ox, f32 oy) {
             fn_80080A94(sc3);
             fn_80080C24(buf);
             fn_80080308();
-            if (me->x34[i] > 1.0f) {
-                me->x34[i] = me->x34[i] - 0.05f;
-                if (me->x34[i] < 1.0f) me->x34[i] = 1.0f;
+            if (me->scale[i] > 1.0f) {
+                me->scale[i] = me->scale[i] - 0.05f;
+                if (me->scale[i] < 1.0f) me->scale[i] = 1.0f;
             }
             fn_801BCA5C(10.0f);
-            { f32 yb = (f32)r21 + (oy + (f32)lbl_80388F14[i]); f32 xc = 66.0f + (ox + (f32)lbl_80388F00[i]); fn_801C6D98(xc, yb, me->x27[i], 1); }
+            { f32 yb = (f32)r21 + (oy + (f32)lbl_80388F14[i]); f32 xc = 66.0f + (ox + (f32)lbl_80388F00[i]); fn_801C6D98(xc, yb, me->gain[i], 1); }
             }
         }
     }

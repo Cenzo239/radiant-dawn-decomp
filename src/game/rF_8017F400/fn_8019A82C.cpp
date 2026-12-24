@@ -1,30 +1,17 @@
 /* fn_8019A82C: difficulty select window draw. */
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801945C0.h"
 extern "C" {
-typedef struct DEnt { s16 flags; s16 x2; s16 x4; s16 x6; s16 x8; s16 xa; s16 xc; u8 pade[0x1a-0xe]; s16 x1a; f32 x1c; void* x20; void* x24; } DEnt;
 typedef struct TexH { u16 x0, x2; } TexH;
 typedef struct Sys { u8 pad[0x20]; u32 x20; } Sys;
 extern void* lbl_804CB92C;
-extern char lbl_80388874[];
 extern void* fn_80006A0C(void*, int);
-extern u8* fn_800CD204(int);
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E4E4(f32, f32, f32, f32);
 extern void fn_801BCA5C(f32);
-extern void fn_801BCA94(void);
 extern void fn_801BC88C(void* a, int b, GXColor c, int d, u32 fl, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8);
-extern int fn_800CA3DC(const char*, int, f32);
-extern void fn_800CB278(s16, s16, int, const char*, ...);
-extern char* fn_800D0864(const char*);
 extern Sys* fn_8024BC94(void);
-extern void fn_800800D4(int);
-extern void fn_80080308(void);
-extern void fn_80080330(f32, f32);
-extern void fn_800804D4(int, int, int, int);
-extern void fn_80080508(GXColor);
 extern void fn_80080B00(int, void*, f32);
-extern void fn_80080C24(const char*);
 extern void* memcpy(void*, const void*, u32);
 extern void fn_80075124(int, int, int, int);
 extern void fn_8017918C(void*, int, int);
@@ -38,13 +25,7 @@ static inline void DrawC(void* arch, int tile, GXColor c, u32 fl, f32 x, f32 y, 
 static inline void Sprite2(int col, u8 alpha, int tile, u32 fl, f32 x, f32 y, f32 w, f32 h) {
     DrawC(lbl_804CB92C, tile, mk(fn_800CD204(col), alpha), fl, x, y, w, h);
 }
-/* The two tables' strings are const objects of the original TU: the long ones (and the templates,
-   lbl_8036C578/lbl_8036C5B0) in .rodata in this order, "FM_HARD" (8 bytes) in .sdata2, where
-   fn_801945C0.cpp defines it (lbl_804CE8E0, created before this function in the original). */
-extern const char lbl_804CE8E0[8];
-#pragma push
-#pragma readonly_strings on
-void fn_8019A82C(DEnt* e) {
+void fn_8019A82C(RankWindow* e) {
     /*P*/
     Sys* sys;
     f32 w;
@@ -71,19 +52,19 @@ void fn_8019A82C(DEnt* e) {
     sys = fn_8024BC94();
     if (!(e->flags & 1)) return;
     fn_8007E154();
-    fn_8007E4E4(e->x6 + hw, e->x8 + hh, 120.0f, e->x1c);
+    fn_8007E4E4(e->x + hw, e->y + hh, 120.0f, e->scale);
     fn_8007E164();
     fn_801BCA5C(-9.0f);
     Sprite2(1, 0xFF, 0x14, 0, -hw, -hh, w, h);
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    s = fn_800D0864(lbl_80388874);
+    s = fn_800D0864(e->titleId());
     tw = fn_800CA3DC(s, -1, 1.0f);
     {f32 q = tw/2; int x = 208.0f + -hw - q; fn_800CB278(x, 30.0f + -hh, 8, s);}
     {
-    const char* t[3] = { "FM_NORMAL", lbl_804CE8E0, "FM_MANIAC" };
+    RankTexts t = sRankNames;
     for (i = 0; i < 3; i++) {
-        s2 = fn_800D0864(t[i]);
+        s2 = fn_800D0864(t.id[i]);
         fn_800800D4(5);
         tw2 = fn_800CA3DC(s2, -1, 1.0f);
         {f32 m = tw2/2; fn_80080330(85.0f + -hw + i*0x73 - m, 80.0f + -hh);}
@@ -95,8 +76,8 @@ void fn_8019A82C(DEnt* e) {
     }
     }
     {
-    const char* t2[3] = { "FM_NORMAL_EX", "FM_HARD_EX", "FM_MANIAC_EX" };
-    p = fn_800D0864(t2[e->x1a]);
+    RankTexts t2 = sRankHelp;
+    p = fn_800D0864(t2.id[e->sel]);
     start = p;
     dst = lines[0];
     n = 0;
@@ -121,18 +102,17 @@ void fn_8019A82C(DEnt* e) {
         fn_800CB278(40.0f + -hw, 140.0f + -hh + j * 24, 8, lines[j]);
     }
     fn_801BCA5C(10.0f);
-    if (e->x2 == 3) {
+    if (e->state == 3) {
         fn_8007E154();
         fn_8007E4E4(0.0f, 0.0f, 120.0f, 1.0f);
         fn_8007E164();
         fn_801BCA5C(-11.0f);
-        fn_80075124(e->xa - 0x37, e->xc - 0xe, 0x6e, 0x1c);
+        fn_80075124(e->curX - 0x37, e->curY - 0xe, 0x6e, 0x1c);
         fn_801BCA5C(11.0f);
-        fn_8017918C(e->x20, e->xa - 0x37, e->xc);
-        fn_8017918C(e->x24, e->xa + 0x37, e->xc);
-        fn_80179214(e->x20);
-        fn_80179214(e->x24);
+        fn_8017918C(e->arrow[0], e->curX - 0x37, e->curY);
+        fn_8017918C(e->arrow[1], e->curX + 0x37, e->curY);
+        fn_80179214(e->arrow[0]);
+        fn_80179214(e->arrow[1]);
     }
 }
-#pragma pop
 }

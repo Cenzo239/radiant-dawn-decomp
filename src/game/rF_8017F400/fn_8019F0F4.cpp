@@ -1,29 +1,8 @@
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801945C0.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036C5E8) */
 
 extern "C" {
-
-/* file menu window (0x28 bytes, see fn_801958C0.cpp WinAnim) */
-typedef struct FMWin {
-    s16 flags; /* 0x0 */
-    s16 id;    /* 0x2 */
-    s16 x4;    /* 0x4 */
-    s16 x;     /* 0x6 */
-    s16 y;     /* 0x8 */
-    s16 fromX; /* 0xa */
-    s16 toX;   /* 0xc */
-    s16 fromY; /* 0xe */
-    s16 toY;   /* 0x10 */
-    s16 mode;  /* 0x12 */
-    s16 t;     /* 0x14 */
-    s16 dur;   /* 0x16 */
-    s16 a0;    /* 0x18 */
-    s16 a1;    /* 0x1a */
-    s16 a2;    /* 0x1c */
-    s16 at;    /* 0x1e */
-    s16 adur;  /* 0x20 */
-    u8 pad22[2];
-    char* msg; /* 0x24 */
-} FMWin;
 
 typedef struct Mover {
     s16 flags; /* 0x0 */
@@ -48,10 +27,6 @@ typedef struct Fade2 {
     s16 t;     /* 0xc */
     s16 dur;   /* 0xe */
 } Fade2;
-
-typedef struct MsgTable {
-    const char* ids[13];
-} MsgTable;
 
 /* 0x7c-byte file menu entry */
 typedef struct FMEntry {
@@ -107,58 +82,15 @@ extern void* lbl_804CB92C;
 extern FMProc* lbl_804CB930;
 extern int lbl_804CB928;
 extern u32 lbl_804CB700;
-extern u8 lbl_803887F8[0x60];
 extern u8 lbl_803EC180[0x50];
 extern void fn_80105EA0(void* p);
 extern void* fn_80081194(void* cls, void* parent);
 extern void fn_80081A90(void* proc);  /* delete process */
-extern void fn_80078E24(void* p);     /* free */
 extern void fn_80006A2C(void* handle); /* release resource handle */
 extern void* fn_8024BC94(void);
 extern int fn_802450BC(void* s);
-extern int lbl_804CBFCC;
 extern s16 lbl_804CC0CC;
-extern const char lbl_8036C9C4[0x3C];
 extern void fn_80079210(void* p); /* delete */
-extern int fn_801D09F0(void);
-extern void* fn_800D433C(const char* id);
-extern void fn_802512C4(f32 ms);
-extern void fn_80251838(f32 vol, int ch, const char* name); /* play BGM */
-#if TARGET_PC
-extern FE10_PROTO void fn_800D4188(const char* id, p32arg);
-#else
-extern void fn_800D4188(const char* id, int x);
-#endif
-extern void fn_800D42A0(const char* id);
-extern void fn_8018569C(void);
-extern void fn_80192FC8(void);
-extern void fn_80083B78(void* proc);
-extern void fn_80252984(f32 ms);
-extern u8 lbl_80388A10[0x60];
-extern u8 lbl_8041EB20[0x128];
-extern void fn_8019FFE4(void* p, void* arg);
-
-class Pad {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual u32 getTrigger(); /* vtable +0x34 */
-    virtual void v38();
-    virtual u32 getRepeat();  /* vtable +0x3c */
-    virtual void v40();
-    virtual void v44();
-    virtual u32 getHeld();    /* vtable +0x48 */
-};
-extern Pad* lbl_804CB5B8;
 
 class SoundChan {
 public:
@@ -174,11 +106,6 @@ public:
     virtual void fadeOut(int ms); /* vtable +0x2c */
 };
 extern SoundChan* fn_8024F3FC(int ch);
-extern const char lbl_8036C5E8[0x3D0];
-extern char lbl_803889E8[9]; /* "FM_CLEAR" */
-extern char lbl_803889F4[9]; /* "FM_BASES" */
-extern char lbl_80388A00[9]; /* "FM_CLEAR" */
-extern char* strcpy(char* d, const char* s);
 extern void fn_801C6EAC(const char* a, const char* b, char* out);
 extern void fn_800068EC(void* handle, const char* path, int flags);
 extern void fn_80250D64(f32 a, f32 b, int ch);
@@ -192,9 +119,6 @@ extern void fn_80197928(void);
 extern void* fn_80078CCC(u32 size, const char* tag, int arg); /* alloc */
 extern s16 lbl_804CB93A;
 extern s16 lbl_804CB93E;
-extern const MsgTable lbl_8036C52C;
-extern void* memset(void* p, int c, u32 n);
-extern char* fn_800D0864(const char* id);
 extern void fn_80253EE4(f32 vol, const char* name); /* play SFX */
 
 s16 fn_8019F0F4(void)
@@ -347,13 +271,13 @@ void fn_8019F534(void)
     char path[0x80];
     lbl_804CB934->draw = NULL;
     lbl_804CB934->res = NULL;
-    fn_801C6EAC(lbl_8036C5E8 + 0x3B1 /* "window/filemenu/filemenu" */, lbl_8036C5E8 + 0x3CA /* ".cms" */, path);
+    fn_801C6EAC("window/filemenu/filemenu", ".cms", path);
     fn_800068EC(&lbl_804CB934->res, path, 0x2080);
     lbl_804CB92C = lbl_804CB934->res;
     fn_80250D64(0.5f, 500.0f, 6);
     lbl_804CB934->draw = fn_80177284(fn_80197BF0, lbl_804CB930);
     fn_80197928();
-    lbl_804CB934->buf = fn_80078CCC(0x1000, lbl_8036C5E8 + 0x3CF /* "" */, 0);
+    lbl_804CB934->buf = fn_80078CCC(0x1000, "", 0);
 }
 
 #define FM_FREE(p) \
@@ -390,10 +314,41 @@ void fn_8019F6D8(void)
     lbl_804CB934 = NULL;
 }
 
+extern int fn_800C7FA0(void);  /* is the screen dark? */
+extern void fn_80068C58(void); /* volume of sound channel 2 down: the map is hidden */
+extern void fn_80068C08(void); /* and up again */
+extern void fn_8019AEA8(void);
+extern void fn_8019F5E8(void);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_803887F8[0x60];
+#else
+#pragma push
+#pragma pool_strings off /* the name is an object of its own, in front of the pool */
+/* Process of the save file menu (commands: see lbl_803886D8 in u_801945C0.h) */
+void* lbl_803887F8[] = {
+    (void*)0x2003, (void*)"E_FileMenu",
+    (void*)0x100A,
+    (void*)0x00632010, (void*)fn_800C7FA0,
+    (void*)0x00032102, (void*)200,
+    (void*)0x1104,
+    (void*)0x00631001,                 /* 99: the screen is dark */
+    (void*)0x200F, (void*)fn_80068C58,
+    (void*)0x1104,
+    (void*)0x2004, (void*)fn_8019F6D8, /* frees everything */
+    (void*)0x200F, (void*)fn_8019F534, /* reads the pictures, sets the menu up */
+    (void*)0x201A, (void*)fn_8019AEA8, /* the menu */
+    (void*)0x200F, (void*)fn_8019F5E8, /* fades the music */
+    (void*)0x1104,
+    (void*)0x200F, (void*)fn_80068C08,
+    0,
+};
+#pragma pop
+#endif
+
 static inline void FM_Alloc(void* parent)
 {
     lbl_804CB930 = (FMProc*)fn_80081194(lbl_803887F8, parent);
-    lbl_804CB930->g = (FMGlobal*)fn_80078CCC(0x4F0, lbl_8036C5E8 + 0x3CF /* "" */, 0);
+    lbl_804CB930->g = (FMGlobal*)fn_80078CCC(0x4F0, "", 0);
     lbl_804CB934 = lbl_804CB930->g;
     memset(lbl_804CB934, 0, 0x4F0);
 }
@@ -549,49 +504,6 @@ u8 fn_8019FDB0(u8* obj)
 void fn_8019FDB8(u8* obj, u8 v)
 {
     obj[0x9F] = v;
-}
-
-void fn_8019FDC0(void)
-{
-    fn_800D433C(fn_801D09F0() ? lbl_8036C9C4 : lbl_8036C9C4 + 0x1A);
-    fn_802512C4(2000.0f);
-}
-
-static inline const char* GameOverRID(void)
-{
-    return fn_801D09F0() ? lbl_8036C9C4 : lbl_8036C9C4 + 0x1A;
-}
-
-void fn_8019FE04(void)
-{
-    fn_802512C4(0.0f);
-    fn_80251838(0.0f, 0, lbl_8036C9C4 + 0x2D /* "BGM_GAMEOVER1" */);
-    fn_800D4188(GameOverRID(), 0);
-    fn_8018569C();
-    fn_80192FC8();
-}
-
-void fn_8019FE6C(void* p)
-{
-    if (lbl_804CB5B8->getHeld() & 0xC00) {
-        fn_80083B78(p);
-        fn_80252984(2000.0f);
-    }
-}
-
-void fn_8019FEC0(void)
-{
-    fn_800D42A0(GameOverRID());
-}
-
-void* fn_8019FEFC(void* parent)
-{
-    return fn_80081194(lbl_80388A10, parent);
-}
-
-void fn_8019FFD4(void* arg)
-{
-    fn_8019FFE4(lbl_8041EB20, arg);
 }
 
 }

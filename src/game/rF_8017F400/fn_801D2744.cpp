@@ -4,13 +4,7 @@
    Exact (check_func.py --symbol-map fn_801D2744.symbols.json --strict-references). */
 #include "game/rF_8017F400/types.h"
 #include "game/helpbar.h"
-
-/* Plain 0x40 widget with its own vtable (lbl_8038BD90) directly over HbWidget. */
-class HbPanel : public HbWidget {
-public:
-    virtual void v0();
-    HbPanel() : HbWidget(0x1ae, 0x24, 0x260, 0x38, 0xb2, 0x14, 0x320, 0x10) {}
-};
+#include "game/rF_8017F400/hb_panel.h"
 
 struct Scn { u8 pad0[0x40]; const char* bg; u8 pad44[0x10]; HbWidget* x54; };
 struct Chap { u8 pad0[0x94]; const char* bgName; };
@@ -18,7 +12,11 @@ extern "C" {
 extern u32 lbl_804CB700;
 extern u8 lbl_8038C10C[], lbl_8038C100[];
 extern u8 lbl_803CAB38[];
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern char lbl_8041EEE0[0x80];
+#else
+char lbl_8041EEE0[0x80]; /* name of the background; only fn_801D2744 uses it */
+#endif
 extern char lbl_804CA928[8]; /* "-wide" in Shift-JIS */
 extern char lbl_804CA920[8]; /* "" */
 extern char lbl_8036EA88[];

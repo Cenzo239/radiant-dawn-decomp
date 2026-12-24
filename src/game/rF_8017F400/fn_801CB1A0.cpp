@@ -64,7 +64,6 @@ void NAME(MObj* m, void* parent, RGBA c, int t) { \
 
 typedef struct Pt { f32 x, y, z; } Pt;
 typedef struct PV { u8 pad[0x30]; struct { u8 pad[0xA4]; void* xA4; }* x30; } PV;
-extern char lbl_8036EA00[];
 extern BOOL fn_800B41C0(void*, const char*, Pt*, int, int);
 extern void fn_800E48C8(void*, Pt*);
 

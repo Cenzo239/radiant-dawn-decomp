@@ -1,5 +1,5 @@
-/* fn_801846D0: per-chapter score list. */
-#include "game/rF_8017F400/types.h"
+/* fn_801846D0: the awards of the chapter, their amounts and the sum. */
+#include "game/rF_8017F400/u_801846D0.h"
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036BC00) */
 extern "C" {
@@ -30,13 +30,11 @@ extern void fn_80080A94(f32);
 extern void fn_80080C24(const char*);
 extern int fn_801D09F0(void);
 extern int fn_80290DDC(char*, const char*, ...);
-typedef struct BoxD { u8 pad[0x38]; int x38[5]; int x4c; u8 pad50[0x60-0x50]; void* arch; } BoxD;
-typedef struct BD { u8 pad[0x124]; int n; } BD;
-extern BD* fn_8008D750(void);
+extern BonusTally* fn_8008D750(void);
 #if TARGET_PC
 extern FE10_PROTO const char* fn_8008DB4C(p32arg, int);
 #else
-extern const char* fn_8008DB4C(BD*, int);
+extern const char* fn_8008DB4C(BonusTally*, int);
 #endif
 extern void fn_801C6DA0(int, const char*, f32, f32);
 extern char* fn_800D0864(const char*);
@@ -64,9 +62,9 @@ static inline void Num(int v, int x, int y) {
     fn_80080C24(buf);
     fn_80080308();
 }
-void fn_801846D0(BoxD* p, f32 x, f32 y) {
+void fn_801846D0(ArchieveProc* p, f32 x, f32 y) {
     /*P*/
-    BD* d;
+    BonusTally* d;
     int i;
     int ofs;
     f32 ry;
@@ -76,15 +74,15 @@ void fn_801846D0(BoxD* p, f32 x, f32 y) {
     Tile(p->arch, 1, x, y);
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    for (i = 0; i < d->n; i++) {
+    for (i = 0; i < d->count; i++) {
         ry = 84.0f + y + i * 0x20;
         fn_801C6DA0(8, fn_8008DB4C(d, i), 40.0f + x, ry);
-        if (fn_801D09F0() == 0) Num(p->x38[i], 380.0f + x, ry);
-        else Num(p->x38[i], 395.0f + x, ry);
+        if (fn_801D09F0() == 0) Num(p->shown[i], 380.0f + x, ry);
+        else Num(p->shown[i], 395.0f + x, ry);
     }
     fn_801C6DA0(8, fn_800D0864("MS_ACH_GOUKEI"), 324.0f + x, 264.0f + y);
-    if (fn_801D09F0() == 0) Num(p->x4c, 380.0f + x, 264.0f + y);
-    else Num(p->x4c, 395.0f + x, 264.0f + y);
+    if (fn_801D09F0() == 0) Num(p->sum, 380.0f + x, 264.0f + y);
+    else Num(p->sum, 395.0f + x, 264.0f + y);
     fn_801C6DA0(8, "P", 464.0f + x, 264.0f + y);
     fn_801BCA5C(2.0f);
 }

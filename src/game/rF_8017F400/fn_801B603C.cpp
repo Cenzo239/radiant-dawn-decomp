@@ -1,8 +1,28 @@
 #include "game/rF_8017F400/types.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DEB0) */
 
 extern "C" {
+
+/* Scaffolding, not game code: the pool offsets of the strings of the functions before and between those of this file. */
+#pragma push
+#pragma force_active off
+void StringPool_801B603C(const char** p) {
+    p[0] = "MESS_SALLY_NOREST";
+    p[1] = "#C0c%2d\x81\x5E%2d";
+    p[2] = "MESS_SALLY_REST";
+    p[3] = "#C02%2d#C0c\x81\x5E%2d";
+    p[4] = "MESS_AUXILIARY_NOREST";
+    p[5] = "MESS_AUXILIARY_REST";
+    p[6] = "%d";
+    p[7] = "/";
+    p[8] = "SFX_SYS_UNIT_WINDOW_SELECT1";
+    p[9] = "window/butai%s.cms";
+    p[10] = "\x91\xD2\x8B\x40";
+}
+#pragma pop
 
 class Face {
 public:
@@ -45,7 +65,6 @@ typedef struct GView {
     u8 x6F;
 } GView;
 
-extern char lbl_8036DEB0[];
 extern void fn_8007E154(void);
 extern void fn_8007E164(void);
 extern void fn_8007E4E4(f32 x, f32 y, f32 z, f32 w);
@@ -327,13 +346,18 @@ int fn_801B76F8(GView* p) {
     p->x64 = 0;
     fn_801791E0(p->x40);
     fn_80083DC4(p, 4);
-    fn_80253EE4(lbl_8036DEB0 + 0x6F, 0.0f);
+    fn_80253EE4("SFX_SYS_UNIT_WINDOW_SELECT1", 0.0f);
     return 1;
 }
 
 extern char lbl_8041EC48[];
-extern const char* lbl_80389528[];
-extern char lbl_804CA8F0[8];
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Path of the list's texture file, also used by fn_801B78F0. Too short: "window/butai_E.cms" takes 19 bytes, so the end
+   of the string runs into the next object (lbl_8041EC58, of another file). */
+char lbl_8041EC48[0x10];
+#endif
+extern const char* lbl_80389528[]; /* suffixes by language, defined in fn_801B5EB4.cpp */
+extern char lbl_804CA8F0[1];       /* "" */
 extern void fn_80290DDC(char* out, const char* fmt, ...);
 extern void fn_8023F1A0(const char* path, int a);
 extern int fn_8023F880(const char* path);
@@ -347,12 +371,12 @@ static inline const char* LangName(void) {
 }
 
 void fn_801B7808(void) {
-    fn_80290DDC(lbl_8041EC48, lbl_8036DEB0 + 0x8B, LangName());
+    fn_80290DDC(lbl_8041EC48, "window/butai%s.cms", LangName());
     fn_8023F1A0(lbl_8041EC48, 0x2080);
 }
 
 BOOL fn_801B7874(void) {
-    fn_80290DDC(lbl_8041EC48, lbl_8036DEB0 + 0x8B, LangName());
+    fn_80290DDC(lbl_8041EC48, "window/butai%s.cms", LangName());
     if (fn_8023F880(lbl_8041EC48) != 0) {
         return FALSE;
     }
@@ -415,26 +439,26 @@ void fn_801B9384(GView* p) {
         switch (p->x6C) {
         case 1:
         case 2:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xA3);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY2");
             break;
         case 5:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xB4);
+            fn_8017A968(p->x50, "MESS_LIST_ANIM2");
             break;
         default:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xC4);
+            fn_8017A968(p->x50, "MESS_LIST_CAP2");
             break;
         }
     } else {
         switch (p->x6C) {
         case 1:
         case 2:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xD3);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY1");
             break;
         case 5:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xE4);
+            fn_8017A968(p->x50, "MESS_LIST_ANIM1");
             break;
         default:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xF4);
+            fn_8017A968(p->x50, "MESS_LIST_CAP1");
             break;
         }
     }
@@ -446,26 +470,26 @@ static inline void SetTitle(GView* p) {
         switch (p->x6C) {
         case 1:
         case 2:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xA3);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY2");
             break;
         case 5:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xB4);
+            fn_8017A968(p->x50, "MESS_LIST_ANIM2");
             break;
         default:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xC4);
+            fn_8017A968(p->x50, "MESS_LIST_CAP2");
             break;
         }
     } else {
         switch (p->x6C) {
         case 1:
         case 2:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xD3);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY1");
             break;
         case 5:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xE4);
+            fn_8017A968(p->x50, "MESS_LIST_ANIM1");
             break;
         default:
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0xF4);
+            fn_8017A968(p->x50, "MESS_LIST_CAP1");
             break;
         }
     }
@@ -490,10 +514,10 @@ extern FE10_PROTO void* fn_80177284(ptr32<const void>, void* arg);
 extern void* fn_80177284(void* cb, void* arg);
 #endif
 extern GView* fn_80081194(void* cls, void* parent);
-extern u8 lbl_80389548[];
-extern u8 lbl_80389570[];
-extern u8 lbl_8038966C[];
-extern u8 lbl_80389758[];
+extern void* lbl_80389548[]; /* the process scripts, defined in fn_801B5EB4.cpp */
+extern void* lbl_80389570[];
+extern void* lbl_8038966C[];
+extern void* lbl_80389758[];
 extern u8 lbl_803CA870[];
 extern void fn_801BA20C(void* p, void* arg);
 

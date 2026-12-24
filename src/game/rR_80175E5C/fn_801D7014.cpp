@@ -1,17 +1,12 @@
 /* Window parts built on the sheet primitives, with int flags: fl | 2 then keeps its clrlwi. */
-#include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/rects.h"
+#include "game/rR_80175E5C/u_801D5DC4.h"
 extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern void* lbl_804CBDF8;
-extern u8 lbl_804CBA88[8];
 void fn_801D087C();
 void fn_801D08E4();
 void fn_8007E84C(int);
 void fn_801D60D0(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D620C(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D6388(s16 x, s16 y, s16 w, s16 h, int fl, const Color& c, int flip);
-#define SPR(i) fn_80006A64(lbl_804CBDF8, lbl_8041EF60, i)
 static inline void Alpha(f32 v) { fn_8007E154(); fn_8007E720(v); fn_8007E164(); }
 void fn_801D7014(s16 x, s16 y, s16 w, s16 h, u16 fl) {
     /*P*/
@@ -106,7 +101,7 @@ void fn_801D77BC(s16 x, s16 y, int fl) {
     fn_801D087C();
     fn_8007E84C(3);
     SPR(0);
-    fn_801D60D0(x + w + 4, y, RW(*(Rect*)lbl_804CBA88), RH(*(Rect*)lbl_804CBA88), fl, (Rect*)lbl_804CBA88, 0);
+    fn_801D60D0(x + w + 4, y, RW(lbl_804CBA88), RH(lbl_804CBA88), fl, &lbl_804CBA88, 0);
     SPR(6);
     fn_801D60D0(x, y + 0xC, RW(*r), RH(*r), fl, r, 0);
     s16 yy = y + 0x13;

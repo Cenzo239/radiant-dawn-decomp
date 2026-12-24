@@ -70,7 +70,6 @@ extern u8 lbl_803C8E80[0x1648];
 
 
 extern u8 lbl_804CB9F0;
-extern const f32 lbl_804CF770;
 extern u32 fn_803080DC(u32, u32, u32, u32);
 
 extern void* fn_8010B23C(u32);

@@ -2,20 +2,11 @@
    fn_80076D48. Items that work alike share one effect; the six effects are lbl_8038A990 (.data), in
    declaration order. */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/item_ufx.h"
 #pragma auto_inline off
 #pragma pool_strings on
 #pragma readonly_strings on /* the pool is .rodata (lbl_8036E3E0) */
 extern "C" {
-/* one item effect (as in fn_801C864C.cpp): whether the unit can use the item, the target choice, the effect itself */
-typedef struct ItemUfx {
-    BOOL (*usable)(u8* unit, u8* item); /* 0x00 */
-    u8 x4;
-    u8 x5;
-    void* select;              /* 0x08 */
-    int (*apply)(void* proc);  /* 0x0C */
-    void* x10;
-} ItemUfx;
-
 extern void fn_80076D48(const char* name, void* cls);
 extern BOOL fn_801C6F48(u8* unit, u8* item);
 extern BOOL fn_801C6FB8(u8* unit, u8* item);

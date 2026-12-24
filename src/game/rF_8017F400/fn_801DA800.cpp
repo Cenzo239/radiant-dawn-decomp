@@ -5,19 +5,15 @@
    with `yy = y + 3` moved after xx (round 18; fixes the schedule after fn_8007E4C4). */
 /* fn_801DA800: 9 of 399 words differ: the sel * 0x1C temporary wants r18 and one yb sum wants other volatile registers. Behind a one-line wrapper the temporary gets r18, but the loop counter and stack slots then change. Compiles on its own. */
 /* Tabbed window parts. */
-#include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/rects.h"
+#include "game/rR_80175E5C/u_801D5DC4.h"
 
 extern "C" {
-extern u8 lbl_8041EF60[0x20];
-extern void* lbl_804CBDF8;
 void fn_801D60D0(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D620C(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, int flip);
 void fn_801D68E4(s16 x, s16 y, s16 w, s16 h, int fl, Rect* src, const Color& c, int flip);
 void fn_800808F8(f32, f32);
 void fn_801D6388(s16 x, s16 y, s16 w, s16 h, int fl, const Color& c, int flip);
 
-#define SPR(i) fn_80006A64(lbl_804CBDF8, lbl_8041EF60, i)
 static inline void Alpha(f32 v) { fn_8007E154(); fn_8007E720(v); fn_8007E164(); }
 static inline int Add(int a, int b) { return a + b; }
 static inline s16 RectH(const Rect& r) { return r.y1 - r.y0; }
@@ -106,7 +102,7 @@ void fn_801DA800(s16 x, s16 y, s16 h, int sel, int n, int fl) {
     SPR(0x62);
     s16 w = RW(lbl_804CBCC0);
     if (w != 0 && h != 0) {
-        Tex(lbl_8041EF60, fl | 1);
+        Tex(&lbl_8041EF60, fl | 1);
         fn_800800D4(10);
         fn_80080388(x, y, w, h);
         fn_800803C8(lbl_804CBCD0.x0, lbl_804CBCD0.y0, RW(lbl_804CBCD0), RH(lbl_804CBCD0));

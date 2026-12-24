@@ -1,15 +1,9 @@
-/* near miss: fn_801A32BC, about 45 lines of volatile-register differences (ScrollTo o/t; c block; last block). Saved registers and shape right. */
-#include "game/rF_8017F400/types.h"
+/* fn_801A39AC: keys while a picture is on the screen (back to the list, or on to the previous or next known person). */
+#include "game/rF_8017F400/u_801A2588.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D10C) */
 extern "C" {
-/* 3-column grid menu input */
-typedef struct GD {
-    u8 pad[0x10];
-    s16 sel; s16 x12; s16 x14; s16 x16; s16 x18; s16 x1A; s16 x1C; s16 x1E;
-    u8 n; u8 pad21[3];
-    f32 scroll;
-    s16 x28; s16 x2A; s16 x2C; s16 x2E;
-} GD;
 class Pad { public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
@@ -18,38 +12,33 @@ class Pad { public:
     virtual void v40(); virtual void v44();
     virtual u32 held();
 };
-extern GD* lbl_804CB94C;
-extern void* lbl_804CB948;
 extern Pad* lbl_804CB5B8;
-extern char lbl_8036D10C[];
-extern const char* lbl_80388AA0[][2];
 extern int fn_800C7F90(void);
 extern int fn_8025F6A0(const char*);
 extern void fn_80253EE4(const char*, f32);
 extern void fn_80083DC4(void*, int);
 extern void fn_800C835C(int, int);
-extern double fn_80295CF0(double);
 
-static inline int Rows(GD* d, int& q) {
-    q = d->n / 3;
-    if (d->n % 3 > 0) q++;
+static inline int Rows(PicRoom* d, int& q) {
+    q = d->count / 3;
+    if (d->count % 3 > 0) q++;
     return q;
 }
 #define ST(o, to, a, v) \
-    o->x28 = o->scroll; \
+    o->scrollFrom = o->scroll; \
     a = to; \
-    o->x2A = a; \
-    o->x2E = 0; \
-    o->x2C = 0; \
+    o->scrollTo = a; \
+    o->scrollLength = 0; \
+    o->scrollTime = 0; \
     v = to; \
-    o->x28 = v; \
+    o->scrollFrom = v; \
     o->scroll = v;
-static inline void Clamp(GD* d) {
+static inline void Clamp(PicRoom* d) {
 /*P*/
-    GD* o;
+    PicRoom* o;
     s16 a;
     s16 a2;
-    GD* p;
+    PicRoom* p;
     s16 sl;
     int q;
     s16 v2;
@@ -64,23 +53,23 @@ static inline void Clamp(GD* d) {
     }
     {
     int k;
-   int x2=lbl_804CB94C->x2A; lbl_804CB94C->x16=0;
+   int x2=lbl_804CB94C->scrollTo; lbl_804CB94C->moveTime=0;
     k = sl - x2*3;
-    lbl_804CB94C->x12 = (k % 3) * 0x92 + 0x4D;
-    lbl_804CB94C->x14 = (k / 3) * 0x1C + 0x98;
-    fn_80253EE4(lbl_8036D10C + 0xD1, 0.0f);
+    lbl_804CB94C->x = (k % 3) * 0x92 + 0x4D;
+    lbl_804CB94C->y = (k / 3) * 0x1C + 0x98;
+    fn_80253EE4("SFX_SYS_INFO_WINDOW_SELECT1", 0.0f);
     fn_80083DC4(lbl_804CB948, 2);
     }
 }
 void fn_801A39AC(void) {
     u32 held;
-    GD* d;
+    PicRoom* d;
     u32 trig;
     d = lbl_804CB94C;
     held = lbl_804CB5B8->held();
     trig = lbl_804CB5B8->trig();
     if (((held & 0x400) && fn_800C7F90() == 0) || ((held & 0x800) && fn_800C7F90() == 0)) {
-        fn_80253EE4(lbl_8036D10C + 0x7C, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083DC4(lbl_804CB948, 0);
         fn_800C835C(3, 0xB4);
         return;
@@ -88,14 +77,14 @@ void fn_801A39AC(void) {
     if ((trig & 0x800008) && fn_800C7F90() == 0) {
         do {
             lbl_804CB94C->sel--;
-            if (lbl_804CB94C->sel < 0) lbl_804CB94C->sel = d->n - 1;
-        } while (fn_8025F6A0(lbl_80388AA0[lbl_804CB94C->sel][0]) == 0);
+            if (lbl_804CB94C->sel < 0) lbl_804CB94C->sel = d->count - 1;
+        } while (fn_8025F6A0(lbl_80388AA0[lbl_804CB94C->sel].person) == 0);
         Clamp(d);
     } else if ((trig & 0x400004) && fn_800C7F90() == 0) {
         do {
             lbl_804CB94C->sel++;
-            if (lbl_804CB94C->sel >= d->n) lbl_804CB94C->sel = 0;
-        } while (fn_8025F6A0(lbl_80388AA0[lbl_804CB94C->sel][0]) == 0);
+            if (lbl_804CB94C->sel >= d->count) lbl_804CB94C->sel = 0;
+        } while (fn_8025F6A0(lbl_80388AA0[lbl_804CB94C->sel].person) == 0);
         Clamp(d);
     }
 }

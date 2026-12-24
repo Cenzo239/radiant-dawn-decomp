@@ -1,8 +1,9 @@
 /* fn_801805E0: per-frame update of a map path trail (Track). Advances the head along the key range, resamples the
    key points with a Catmull-Rom spline (16 steps per segment) into pts[], builds 2D normals into nrm[], trims the
-   last point to the fractional head position and reports the head position to the game data.
-   Compiled as C like fn_8017FDC8.c: only C keeps the dead stack copy of the default colour. */
-#include "game/rF_8017F400/types.h"
+   last point to the fractional head position and reports the head position to the game data. */
+#include "game/rF_8017F400/u_8017FDC8.h"
+extern "C" {
+/* Track with the curve */
 typedef struct Track2 {
     GXColor color; u8 unk4; s16 unk6; u8 count; s16 unkA;
     f32 unkC, unk10, unk14, unk18, unk1C;
@@ -11,7 +12,6 @@ typedef struct Track2 {
     Vec pts[514];
     Vec nrm[514];
 } Track2;
-extern u8 lbl_804CA7D0, lbl_804CA7D1, lbl_804CA7D2, lbl_804CA7D3;
 extern u8 lbl_803CAB38[];
 extern f32 fn_8001EBC8(int, f32, f32, f32, f32);
 extern f32 fn_8001EF30(f32, f32, f32, f32);
@@ -19,24 +19,6 @@ extern f32 fn_8001EFE4(f32, f32, f32, f32, f32);
 extern void fn_803134C4(const Vec* a, Vec* b);
 extern void fn_800620A8(void*, f32 x, f32 y);
 
-
-static inline void Reset(Track2* p) {
-    GXColor c;
-    p->count = 0;
-    p->unkA = 0;
-    p->unkC = 0.0f;
-    p->unk10 = 0.0f;
-    p->unk14 = 0.0f;
-    p->unk18 = 0.0f;
-    p->unk1C = 0.0f;
-    p->unk4 = 0;
-    p->unk6 = 0;
-    c.r = lbl_804CA7D0;
-    c.g = lbl_804CA7D1;
-    c.b = lbl_804CA7D2;
-    c.a = lbl_804CA7D3;
-    p->color = c;
-}
 static inline f32 KeyPos(Track2* t, f32 x) {
     int i;
     if (t->count < 2) return 0.0f;
@@ -67,7 +49,7 @@ void fn_801805E0(Track2* t) {
     if (t->unk6 > 0) {
         t->unk6++;
         if (t->unk6 == 0x1e) {
-            Reset(t);
+            Track_Reset((Track*)t);
         }
     }
     if (t->count < 2) return;
@@ -141,4 +123,5 @@ void fn_801805E0(Track2* t) {
         if (t->unk10 >= t->unk18) return;
         fn_800620A8(lbl_803CAB38, t->pts[t->unkA - 1].x, t->pts[t->unkA - 1].y);
     }
+}
 }

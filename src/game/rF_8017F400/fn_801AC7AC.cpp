@@ -1,14 +1,23 @@
-#include "game/rF_8017F400/drawinl.h"
+/* The terrain window: the strip under a goal of the chapter, the text on it, and the number of the turn. */
+#include "game/rF_8017F400/u_801ABC34.h"
 #pragma auto_inline off
 extern "C" {
+extern void fn_8007E154(void);
+extern void fn_8007E164(void);
 #if TARGET_PC
 extern FE10_PROTO void fn_8007E374(void*, p32arg, int);
 #else
 extern void fn_8007E374(void*, int, int);
 #endif
+extern void fn_8007E4E4(f32, f32, f32, f32);
+extern void fn_8007E7DC(int);
 extern void fn_8007E7F4(void);
+extern void fn_800800D4(int);
+extern void fn_80080308(void);
 extern void fn_80080430(f32, f32, f32, f32, f32, f32);
+extern void fn_80080578(int);
 extern void fn_801BCA94(void);
+extern void fn_800CB3A8(f32 a, f32 b, s16 x, s16 y, u8 c, int d, int e, const char* fmt, ...);
 void fn_801AC7AC(void* tex, int n, int a, f32 x, f32 y) {
     fn_8007E154();
     fn_8007E4E4(x, y, 105.0f, 1.0f);

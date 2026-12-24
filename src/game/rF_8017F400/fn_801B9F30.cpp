@@ -51,7 +51,6 @@ public:
 };
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_804CB700;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803CAB38[];
 extern u32 lbl_8041EB20[];
 extern void fn_80253EE4(const char* s, f32 v);

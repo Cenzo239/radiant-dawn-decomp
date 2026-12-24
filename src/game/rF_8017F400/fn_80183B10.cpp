@@ -1,4 +1,4 @@
-#include "game/rF_8017F400/gmap.h"
+#include "game/rF_8017F400/u_801813D0.h"
 
 #pragma auto_inline off
 
@@ -91,7 +91,8 @@ BOOL fn_80183CF4(GMap* p, int i)
 
 extern int fn_801D09F0(void); /* widescreen? */
 
-void fn_80183D14(GMap* g, int i, int x, s16 dur, u8 u6, BOOL flag)
+/* fades in the name of a country at (x, y) */
+void fn_80183D14(GMap* g, int i, int x, s16 y, u8 country, BOOL flag)
 {
     GMapEntC* e = &g->c[i];
     f32 fx;
@@ -111,9 +112,9 @@ void fn_80183D14(GMap* g, int i, int x, s16 dur, u8 u6, BOOL flag)
         fx = 0.76381909847f * ((f32)x - base) + base;
     }
     e->x = fx;
-    e->dur = dur;
-    e->unk6 = u6;
-    e->unk7 = 0;
+    e->y = y;
+    e->country = country;
+    e->alpha = 0;
 }
 
 static inline void GMapEntC_Stop(GMapEntC* e)

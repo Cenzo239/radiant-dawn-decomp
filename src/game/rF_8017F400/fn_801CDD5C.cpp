@@ -1,9 +1,21 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994, fn_801CDA08 and fn_801CDAF8, which come
+ * first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CDD5C(const char** p) {
+    p[0] = "r_hand";
+    p[1] = "EID_HANDPOWDER";
+    p[2] = "\x8D\x82\x82\xB3";
+    p[3] = "\x94\xAD\x93\xAE\x8D\x82\x93\x78";
+}
+#pragma pop
 struct C4 { u8 r, g, b, a; };
 struct Lab { u8 p0[0x40]; char x40[0x20]; void* x60; };
-extern char lbl_8036EA00[];
 extern int fn_800CA3DC(const char*, int, f32);
 #if TARGET_PC
 extern FE10_PROTO void fn_8000FF74(p32arg);
@@ -78,6 +90,6 @@ void fn_801CDD5C(Lab* p) {
     fn_8001F4D8(0, 0, 0x80, 0x20, 0x80, 0x20, tex, 6, 1);
     fn_800104DC(0);
     fn_80011838(-1);
-    strcpy(p->x40, lbl_8036EA00 + 0x24);
+    strcpy(p->x40, "");
 }
 }

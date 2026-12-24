@@ -4,10 +4,10 @@
  * with the scale as an inline parameter, the model colour as `C4 m; C4 n;` with fields stored one by one and
  * a u32 copy, and s8 x102/x103 fields passed without casts.
  * Notes for a port:
- *   - `lum` is a u8 parameter (fn_801A4068.cpp already declares it so; fn_801A3068.cpp says int).
+ *   - `lum` is a u8 parameter (fn_801A4068.cpp already declares it so; fn_801A4614.cpp says int).
  *   - The colour temporaries only reproduce the original's stack copies; `mdl->s->col = {..}` is what they mean.
- *   - Struct names and fields are local guesses: MMap is the object at lbl_804CB964 (TDraw in fn_801A3068.cpp),
- *     MUnit the 0x3F0-byte unit of lbl_804CB810; use the shared definitions in a port.
+ *   - Struct names and fields are guesses: the object at lbl_804CB964 is in u_801A4068.h, MUnit is the 0x3F0-byte
+ *     unit of lbl_804CB810; use the shared definitions in a port.
  *   - fn_801BC88C takes the colour by pointer in fn_801A4068.cpp and by value here; the Frame call uses the
  *     pointer form through the BCP cast. */
 /* fn_801A4744: draws the minimap panel at (x, y): a shaded backdrop quad, then for every unit id 1..0xFE that is
@@ -15,7 +15,7 @@
  * in the four model groups) or draws a four-quadrant side-coloured icon (tile 0x13 mirrored four ways), and last
  * the frame (tile 1). `lum` scales the colours (0..255). Names guessed. */
 #pragma auto_inline off
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801A4068.h"
 extern "C" {
 typedef struct C4 { u8 r, g, b, a; } C4;
 typedef struct TexH { u16 x0, x2; } TexH;
@@ -27,13 +27,6 @@ typedef struct MUnit {
     u8 p0[0xEC]; int xEC; u8 pF0[4]; Side* side; u8 pF8[0x102 - 0xF8]; s8 x102; s8 x103; u8 p104[8]; u32 x10C;
     u8 p110[0x3F0 - 0x110];
 } MUnit;
-typedef struct MItem { u8 p0[0x14]; MUnit* u; Mdl* mdl; u8 p1C[8]; } MItem;       /* 0x24 */
-typedef struct MGrp { u8 p0[0xC]; int n; MItem it[5]; } MGrp;                     /* 0xC4 */
-typedef struct MMap {
-    u8 p0[4]; u32 show; u8 p8[4]; void* arch; MGrp grp[4]; u8 p320[0x338 - 0x320]; u8 x338; u8 x339; u8 p33A[6];
-    s16 x340; u8 p342[2]; f32 scale; u8 p348[0x358 - 0x348]; u16 w;
-} MMap;
-extern MMap* lbl_804CB964;
 extern MUnit* lbl_804CB810;
 extern void* fn_8013B9A8(void);
 extern void fn_80138DD4(void* a, void* b);
@@ -106,12 +99,12 @@ void fn_801A4744(u8 lum, f32 x, f32 y) {
     fn_8007E154();
     fn_8007E174(view, 0x11);
     fn_8007E164();
-    px = 156.0f + (16.0f + x) - (int)((u32)lbl_804CB964->w >> 1);
+    px = 156.0f + (16.0f + x) - (int)((u32)lbl_804CB964->mapWidth >> 1);
     py = 31.0f + y;
     fn_800800D4(1);
     fn_8008031C(0.0f);
     fn_80080348(px, py, 0.0f, 0.0f);
-    fn_80080368(px + lbl_804CB964->w, py + 0x106, lbl_804CB964->w, 262.0f);
+    fn_80080368(px + lbl_804CB964->mapWidth, py + 0x106, lbl_804CB964->mapWidth, 262.0f);
     Grey(lum);
     fn_80080578(0);
     fn_80080308();
@@ -143,11 +136,11 @@ void fn_801A4744(u8 lum, f32 x, f32 y) {
             mdl = 0;
             c = *(C4*)fn_800CD204(col);
             for (k = 0; k < 4; k++) {
-                MGrp* g = &lbl_804CB964->grp[k];
-                MItem* it = g->it;
+                JyokyoSide* g = &lbl_804CB964->side[k];
+                JyokyoLine* it = g->line;
                 for (j = 0; j < g->n; j++, it++) {
-                    if (u == it->u) {
-                        mdl = it->mdl;
+                    if (u == (MUnit*)it->unit) {
+                        mdl = (Mdl*)it->mark;
                         k = 4;
                         break;
                     }
@@ -164,7 +157,7 @@ void fn_801A4744(u8 lum, f32 x, f32 y) {
                     n.r = (c.r >> 1) * lum / 255;
                     n.g = (c.g >> 1) * lum / 255;
                     n.b = (c.b >> 1) * lum / 255;
-                    n.a = 0xFF - lbl_804CB964->x339;
+                    n.a = 0xFF - lbl_804CB964->infoAlpha;
                     *(u32*)&m = *(u32*)&n;
                     mdl->s->col = m;
                 }
@@ -180,7 +173,7 @@ void fn_801A4744(u8 lum, f32 x, f32 y) {
         }
         ix = px + pos.x;
         iy = py + pos.y;
-        al = lbl_804CB964->x340;
+        al = lbl_804CB964->blink;
         Spr(0x13, withA(c, al), 2, ix - 0.7f * lbl_804CB964->scale, iy - 0.7f * lbl_804CB964->scale, sc);
         Spr(0x13, withA(c, al), 3, ix, iy - 0.7f * lbl_804CB964->scale, sc);
         Spr(0x13, withA(c, al), 0, ix - 0.7f * lbl_804CB964->scale, iy, sc);

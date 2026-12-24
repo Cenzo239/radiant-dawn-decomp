@@ -1,17 +1,21 @@
-#include "game/rF_8017F400/drawinl.h"
+#include "game/rF_8017F400/u_801A4068.h"
 #pragma auto_inline off
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D22C) */
 extern "C" {
-/* The unit's strings live in one readonly pool at lbl_8036D22C (fn_801A4068..fn_801A7CCC share it, and the
-   asm-only fn_801A6220 uses it too): reached through the label with the offset, the string in a comment. */
+typedef struct GXColor2 { u8 r,g,b,a; } GXColor2;
+typedef struct TexH { u16 x0, x2; } TexH;
+extern void* fn_80006A0C(void*, int);
+extern u8* fn_800CD204(int);
+extern void fn_801BC88C(void* a, int b, GXColor2 c, int d, u32 fl, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8);
+extern void fn_800CB3A8(f32 a, f32 b, s16 x, s16 y, u8 c, int d, int e, const char* fmt, ...);
+extern int fn_800CA3DC(const char*, int, f32);
+extern const char* fn_800D0864(const char*);
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
 extern int fn_800625F0(void*, int*, int*, int*);
 extern u8 lbl_803CAB38[];
-extern char lbl_8036D22C[];
 extern u8* fn_80060728(void*);
-typedef struct OvA { u8 pad[0xC]; void* arch; } OvA;
-extern OvA* lbl_804CB964;
 static inline void TileK(int tile, u8 alpha, f32 x, f32 y, f32 sc) {
     u8* p = fn_800CD204(1);
     GXColor2 c;
@@ -34,11 +38,11 @@ void fn_801A5C80(f32 x, f32 y) {
         b = 0x3B;
         c = 0x3B;
     }
-    fn_800CB3A8(0.8f, 0.0f, 6.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, a);
-    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 30.0f + x, y - 2.0f, 1, 1, 0, lbl_8036D22C + 0x64 /* ":" */);
-    fn_800CB3A8(0.8f, 0.0f, 38.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, b);
-    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 62.0f + x, y - 2.0f, 1, 1, 0, lbl_8036D22C + 0x64 /* ":" */);
-    fn_800CB3A8(0.8f, 0.0f, 70.0f + x, y, 1, 1, 0, lbl_8036D22C + 0x5F /* "%02d" */, c);
+    fn_800CB3A8(0.8f, 0.0f, 6.0f + x, y, 1, 1, 0, "%02d", a);
+    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 30.0f + x, y - 2.0f, 1, 1, 0, ":");
+    fn_800CB3A8(0.8f, 0.0f, 38.0f + x, y, 1, 1, 0, "%02d", b);
+    if (f != 0) fn_800CB3A8(0.8f, 0.0f, 62.0f + x, y - 2.0f, 1, 1, 0, ":");
+    fn_800CB3A8(0.8f, 0.0f, 70.0f + x, y, 1, 1, 0, "%02d", c);
     fn_801BCA5C(1.0f);
 }
 
@@ -129,20 +133,20 @@ static inline void SprK(int tile, u8 alpha, f32 x, f32 y, f32 w, f32 h) {
     fn_801BC88C(lbl_804CB964->arch, tile, c, 0x11, 0, x, y, x + w, y + h, 0.0f, 0.0f, tw, th);
     }
 }
-typedef struct MsgE { u8 pad[0xC]; const char* s; int v; u8 pad14[0x10]; } MsgE;
-typedef struct OvW { u8 pad[0x14]; f32 x, y; int n; MsgE e[1]; } OvW;
+/* The window of side i, seen from the start of the screen's data + i * sizeof(JyokyoSide) */
+typedef struct OvW { u8 pad[0x10]; JyokyoSide s; } OvW;
 static inline void MsgList(OvW* w, f32 x, f32 y) {
     int j, m;
-    MsgE* e = w->e;
-    for (j = 0, m = 0; j < w->n; e++, m += 0x18, j++) {
-        fn_800CB278(16.0f + x, 20.0f + y + m, 1, e->s);
-        fn_800CB278(178.0f + x, 20.0f + y + m, 1, lbl_8036D22C + 0x5B /* "%3d" */, e->v);
+    JyokyoLine* e = w->s.line;
+    for (j = 0, m = 0; j < w->s.n; e++, m += 0x18, j++) {
+        fn_800CB278(16.0f + x, 20.0f + y + m, 1, e->name);
+        fn_800CB278(178.0f + x, 20.0f + y + m, 1, "%3d", e->count);
     }
 }
 void fn_801A53DC(void) {
     OvW* w;
     int k;
-    MsgE* e;
+    JyokyoLine* e;
     int i;
     f32 x;
     f32 y;
@@ -154,17 +158,17 @@ void fn_801A53DC(void) {
     for (i = 0, k = 0; i < 4; i++, k += 4) {
         kind = *(int*)((u8*)lbl_804CB964 + k + 0x348);
         w = (OvW*)((u8*)lbl_804CB964 + kind * 0xC4);
-        if (w->n != 0) {
-            x = w->x;
-            y = w->y;
-            h = w->n * 0x18 + 0x1C;
+        if (w->s.n != 0) {
+            x = w->s.x;
+            y = w->s.y;
+            h = w->s.n * 0x18 + 0x1C;
             fn_801BCA5C(-1.0f);
             wd = 224.0f;
             SprK((u16)(kind + 0xB), 0xC4, x, y, wd, h);
             fn_801BCA5C(-1.0f);
             fn_8006FED4(x, y, wd, h);
             TileK((u16)(kind + 7), 0xFF, 6.0f + x, 8.0f + y, 1.0f);
-            for (j = 0, m = 0; j < w->n; m += 0x18, j++) {
+            for (j = 0, m = 0; j < w->s.n; m += 0x18, j++) {
                 fn_80074EB4((int)(8.0f + x), (int)(20.0f + (20.0f + y) + m), 0xD0, 0xA0);
             }
             fn_801BCA5C(-1.0f);
@@ -201,14 +205,14 @@ void fn_801A50C4(f32 x, f32 y) {
     y2 = 46.0f + x;
     fn_801BCA5C(-1.0f);
     fn_801BCA94();
-    if (fn_80085708(lbl_8036D22C + 0x2F /* "E_TutEvent" */) == 0) {
+    if (fn_80085708("E_TutEvent") == 0) {
         Ctr(fn_8009285C(m), x0, y0);
         { const char* s = fn_80092904(m); Ctr(s, x1, y1); }
         { const char* s = fn_80092958(m); Ctr(s, x2, y2); }
     } else {
-        Ctr(fn_800D0864(lbl_8036D22C + 0x3A /* "MCTTUT00_0" */), x0, y0);
-        { const char* s = fn_800D0864(lbl_8036D22C + 0x45 /* "MCTTUT00_1" */); Ctr(s, x1, y1); }
-        { const char* s = fn_800D0864(lbl_8036D22C + 0x50 /* "MCTTUT00_2" */); Ctr(s, x2, y2); }
+        Ctr(fn_800D0864("MCTTUT00_0"), x0, y0);
+        { const char* s = fn_800D0864("MCTTUT00_1"); Ctr(s, x1, y1); }
+        { const char* s = fn_800D0864("MCTTUT00_2"); Ctr(s, x2, y2); }
     }
     fn_801BCA5C(1.0f);
 }

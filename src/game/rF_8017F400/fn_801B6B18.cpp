@@ -1,5 +1,5 @@
-/* EXACT (round m8): fn_801B6B18. Lever: mode 1 passes the limit through an `s16 n` local declared after `d`/`m`/`u` (a temp for the (s16) cast argument), which swaps d and n into the original's r30/r29.
- * (Earlier: class `regs`, 10 words differ.)
+/* fn_801B6B18: exact. The two modes are written out, not one inline: the string pool has their strings in this order, and
+ * the limit is an `s16 n` declared after `d`/`m`/`u` in both.
  * Unit list window draw. Mode 1: count the units of list 0 without flag 0x10 (deployed
  * count), mode 2: the units of list 5 with flag 0x400000; then print "label  d/n" against
  * the limit lbl_803E7320[0], with a different label when the count is short (and
@@ -17,6 +17,8 @@
  */
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DEB0) */
 extern "C" {
 
 /* unit list window: input handling. Same layout as fn_801B78F0. */
@@ -70,7 +72,6 @@ public:
 };
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_804CB700;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803CAB38[];
 extern u32 lbl_8041EB20[];
 extern void fn_80253EE4(const char* s, f32 v);
@@ -126,7 +127,6 @@ extern LHead* lbl_804CB814;
 extern s32 lbl_803E7320[0x10];
 
 static inline const char* Help0(LPage* g, void* a, int k) { return g->name(a, k); }
-#define STR(o) (lbl_8036DEB0 + (o))
 typedef struct va_list_ { char gpr; char fpr; char reserved[2]; char* input_arg_area; char* reg_save_area; } va_list_;
 void fn_801B6EBC(int x, int y, u32 col, const char* fmt, ...);
 
@@ -149,20 +149,6 @@ void fn_801B739C(LPage* g, LView* p, int page);
 /* ---- from build/tmp/r22b/fr_b18.cpp ---- */
 extern "C" {
 extern "C" {
-static inline void Count(int d, int n, const char* full, const char* rest) {
-    fn_8007E154();
-    fn_8007E720(-0.1f);
-    fn_8007E174(0, 0x13);
-    fn_8007E164();
-    if (d == n) {
-        fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864(full));
-        fn_800CB278(0xE8, 0x17, 1, STR(0x12), d, n);
-    } else {
-        fn_800D0AE4(0, n - d);
-        fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864(rest));
-        fn_800CB278(0xE8, 0x17, 1, STR(0x2F), d, n);
-    }
-}
 void fn_801B6B18(LView* p) {
     switch (p->x6C) {
     case 1: {
@@ -181,7 +167,18 @@ void fn_801B6B18(LView* p) {
             if (!(f & m)) d++;
         }
         s16 n = lbl_803E7320[0];
-        Count(d, n, STR(0), STR(0x1F));
+        fn_8007E154();
+        fn_8007E720(-0.1f);
+        fn_8007E174(0, 0x13);
+        fn_8007E164();
+        if (d == n) {
+            fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864("MESS_SALLY_NOREST"));
+            fn_800CB278(0xE8, 0x17, 1, "#C0c%2d\x81\x5E%2d", d, n);
+        } else {
+            fn_800D0AE4(0, n - d);
+            fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864("MESS_SALLY_REST"));
+            fn_800CB278(0xE8, 0x17, 1, "#C02%2d#C0c\x81\x5E%2d", d, n);
+        }
         break;
     }
     case 2: {
@@ -197,7 +194,19 @@ void fn_801B6B18(LView* p) {
             u = *(u8**)(u + 0xE8);
             if (f & 0x400000) d++;
         }
-        Count(d, (s16)lbl_803E7320[0], STR(0x40), STR(0x56));
+        s16 n = lbl_803E7320[0];
+        fn_8007E154();
+        fn_8007E720(-0.1f);
+        fn_8007E174(0, 0x13);
+        fn_8007E164();
+        if (d == n) {
+            fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864("MESS_AUXILIARY_NOREST"));
+            fn_800CB278(0xE8, 0x17, 1, "#C0c%2d\x81\x5E%2d", d, n);
+        } else {
+            fn_800D0AE4(0, n - d);
+            fn_800CB278(0x2C, 0x17, 0x33, fn_800D0864("MESS_AUXILIARY_REST"));
+            fn_800CB278(0xE8, 0x17, 1, "#C02%2d#C0c\x81\x5E%2d", d, n);
+        }
         break;
     }
     default:

@@ -1,14 +1,8 @@
-#include "game/rF_8017F400/types.h"
-#include "game/rF_8017F400/fm_bss.h"
+#include "game/rF_8017F400/u_801945C0.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036C5E8) */
 
 extern "C" {
-
-/* simple frame-count wait process (class lbl_803886D8) */
-typedef struct WaitProc {
-    u8 pad[0x30];
-    f32 cur; /* 0x30 */
-    f32 end; /* 0x34 */
-} WaitProc;
 
 /* menu/help-bar global, pointed to by lbl_804CB934 */
 typedef struct HelpBar {
@@ -50,51 +44,7 @@ typedef struct SysInfo {
     u32 flags; /* 0x20 */
 } SysInfo;
 
-class Pad {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual u32 getTrigger(); /* vtable +0x34 */
-    virtual void v38();
-    virtual u32 getRepeat();  /* vtable +0x3c */
-    virtual void v40();
-    virtual void v44();
-    virtual u32 getHeld();    /* vtable +0x48 */
-};
-
-/* static save-file buffers built on first use */
-typedef struct DtorChain {
-    void* next;
-    void* dtor;
-    void* obj;
-} DtorChain;
-
 extern HelpBar* lbl_804CB934;
-extern const char lbl_8036C5E8[0x3D0];
-extern u8 lbl_803886D8[0x14];
-extern s8 lbl_804CB938;
-extern s8 lbl_804CB939;
-extern int lbl_804CBFCC;
-extern void fn_8019FAC8(void* p, int del);
-extern void fn_80245C88(void* p);
-extern void* __register_global_object(void* obj, void* dtor, void* chain);
-#if TARGET_PC
-extern FE10_PROTO void fn_8024B978(int slot, ptr32<const void>, p32arg);
-extern FE10_PROTO void fn_8024BB8C(int slot, ptr32<const void>, p32arg);
-#else
-extern void fn_8024B978(int slot, void* buf, int x);
-extern void fn_8024BB8C(int slot, void* buf, int x);
-#endif
-extern void fn_80246494(void);
 extern void* fn_80081194(void* cls, void* parent);
 extern void fn_80083B78(void* proc);
 extern void fn_8007E154(void);
@@ -104,22 +54,9 @@ extern char* fn_800CEB4C(void);
 extern char* fn_800CEC24(void);
 extern char* fn_800CF3A4(void);
 extern char* fn_800CF470(void);
-extern char* fn_800D0864(const char* id);
-extern int fn_80290DDC(char* buf, const char* fmt, ...);
 extern SysInfo* fn_8024BC94(void);
-extern Pad* lbl_804CB5B8;
 extern s16 lbl_804CB93A;
-extern void fn_80253EE4(f32 vol, const char* name); /* play SFX */
 extern void fn_801795E8(void* w, int x);
-extern void* memset(void* p, int c, u32 n);
-extern char lbl_804CA440[8];
-extern void* fn_80078CCC(u32 size, const char* tag, int arg); /* alloc */
-extern void* fn_8017948C(void* w, int type);
-extern void fn_8017918C(void* w, int x, int y);
-extern void fn_801791D0(void* w, f32 v);
-extern void fn_8017920C(void* w, int a);
-extern void fn_801791D8(void* w, int n);
-extern f32 fn_8017F68C(int mode, f32 from, f32 to, f32 t, f32 d); /* interpolate */
 extern int fn_802450BC(SysInfo* s);
 
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
@@ -201,31 +138,31 @@ void fn_80194840(void)
     char* b = fn_800CEC24();
     char* c = fn_800CF3A4();
     char* d = fn_800CF470();
-    char* select = fn_800D0864(lbl_8036C5E8 + 0x0 /* "FM_SELECT" */);
-    char* decide = fn_800D0864(lbl_8036C5E8 + 0xA /* "FM_DECIDE" */);
-    char* cancel = fn_800D0864(lbl_8036C5E8 + 0x14 /* "FM_CANCEL" */);
-    char* check = fn_800D0864(lbl_8036C5E8 + 0x1E /* "FM_CHECK" */);
-    char* remain = fn_800D0864(lbl_8036C5E8 + 0x27 /* "FM_REMAIN" */);
-    char* suspend = fn_800D0864(lbl_8036C5E8 + 0x31 /* "FM_SUSPEND" */);
-    char* wiimenu = fn_800D0864(lbl_8036C5E8 + 0x3C /* "FM_WIIMENU" */);
+    char* select = fn_800D0864("FM_SELECT");
+    char* decide = fn_800D0864("FM_DECIDE");
+    char* cancel = fn_800D0864("FM_CANCEL");
+    char* check = fn_800D0864("FM_CHECK");
+    char* remain = fn_800D0864("FM_REMAIN");
+    char* suspend = fn_800D0864("FM_SUSPEND");
+    char* wiimenu = fn_800D0864("FM_WIIMENU");
     switch (lbl_804CB934->mode) {
     case 0:
         lbl_804CB934->text[0] = 0;
         break;
     case 1:
-        fn_80290DDC(lbl_804CB934->text, lbl_8036C5E8 + 0x47 /* "%s%s  %s%s  %s%s" */, c, select, b, cancel, a, decide);
+        fn_80290DDC(lbl_804CB934->text, "%s%s  %s%s  %s%s", c, select, b, cancel, a, decide);
         break;
     case 2:
-        fn_80290DDC(lbl_804CB934->text, lbl_8036C5E8 + 0x47 /* "%s%s  %s%s  %s%s" */, d, select, b, cancel, a, decide);
+        fn_80290DDC(lbl_804CB934->text, "%s%s  %s%s  %s%s", d, select, b, cancel, a, decide);
         break;
     case 3:
-        fn_80290DDC(lbl_804CB934->text, lbl_8036C5E8 + 0x58 /* "%s%s  %s%s" */, b, remain, a, check);
+        fn_80290DDC(lbl_804CB934->text, "%s%s  %s%s", b, remain, a, check);
         break;
     case 4:
-        fn_80290DDC(lbl_804CB934->text, lbl_8036C5E8 + 0x58 /* "%s%s  %s%s" */, b, suspend, a, check);
+        fn_80290DDC(lbl_804CB934->text, "%s%s  %s%s", b, suspend, a, check);
         break;
     case 5:
-        fn_80290DDC(lbl_804CB934->text, lbl_8036C5E8 + 0x58 /* "%s%s  %s%s" */, b, wiimenu, a, remain);
+        fn_80290DDC(lbl_804CB934->text, "%s%s  %s%s", b, wiimenu, a, remain);
         break;
     }
 }
@@ -336,10 +273,9 @@ static inline void FM_CloseCursor(void)
 }
 
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-/* The 8-byte strings of the file menu tables lbl_8036C52C (fn_8019F108) and lbl_8036C578
-   (fn_8019A82C) went to .sdata2 at this point of the original TU (after fn_8019467C's literals,
-   before fn_801951BC's); the tables and their longer strings are in .rodata. */
-extern const char lbl_804CE8D0[8], lbl_804CE8D8[8], lbl_804CE8E0[8];
+/* The 8-byte strings of the tables in FMWin_Init (fm_win.h) and sRankNames (u_801945C0.h) went to .sdata2 at this point
+   of the original TU (after fn_8019467C's literals, before fn_801951BC's): that is where the classes of the menu are
+   defined there. The tables and their longer strings are in .rodata. */
 __declspec(section ".sdata2") const char lbl_804CE8D0[8] = "FM_LOAD";
 __declspec(section ".sdata2") const char lbl_804CE8D8[8] = "FM_COPY";
 __declspec(section ".sdata2") const char lbl_804CE8E0[8] = "FM_HARD";

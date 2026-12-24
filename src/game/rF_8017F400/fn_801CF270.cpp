@@ -85,7 +85,6 @@ int fn_801D02FC(void);
 int fn_801D038C(void);
 
 extern u8 lbl_804CB9F0;
-extern const f32 lbl_804CF770;
 extern u32 fn_803080DC(u32, u32, u32, u32);
 void fn_801D0940(u32 x, u32 y, u32 w, u32 h);
 

@@ -1,16 +1,8 @@
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801A2588.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D10C) */
 extern "C" {
-struct Pic { const char* x0; const char* x4; };
-typedef struct IData {
-    u8 p0[4]; void* x4; void* x8; int xC; s16 x10; s16 x12; s16 x14; s16 x16; u8 p18[8]; u8 x20; u8 p21; s16 x22; u8 p24[6]; s16 x2A; u8 p2C[4]; Pic* x30; char x34[0x80];
-} IData;
-extern IData* lbl_804CB94C;
-extern Pic lbl_80388AA0[];
-/* the TU's string pool: it stays in asm (its .rodata starts with the names of the table lbl_80388AA0),
-   so the strings are reached through its label; the text is only documentation */
-extern const char lbl_8036D10C[];
-#define STR(off, text) (lbl_8036D10C + (off))
 extern const char* fn_800D0864(const char*);
 #if TARGET_PC
 extern FE10_PROTO char * fn_800CEB4C(void);
@@ -32,55 +24,55 @@ extern void fn_800068A0(void**, char*);
 
 #pragma use_lmw_stmw on
 void fn_801A3104(void) {
-    IData* d = lbl_804CB94C;
+    PicRoom* d = lbl_804CB94C;
     int z = 0;
-    Pic* q = lbl_80388AA0;
-    d->xC = 3;
-    lbl_804CB94C->x34[0] = z;
-    d->x30 = q;
-    d->x20 = z;
-    for (; q->x0; q++) d->x20++;
+    PicEntry* q = lbl_80388AA0;
+    d->show = 3;
+    lbl_804CB94C->help[0] = z;
+    d->list = q;
+    d->count = z;
+    for (; q->person; q++) d->count++;
     {
-    int r = d->x20 / 3;
-    if (d->x20 % 3 > 0) r++;
-    d->x22 = r * 0x1C + 0x30;
-    if (d->x22 > 0xF0) d->x22 = 0xF0;
+    int r = d->count / 3;
+    if (d->count % 3 > 0) r++;
+    d->height = r * 0x1C + 0x30;
+    if (d->height > 0xF0) d->height = 0xF0;
     }
     {
     int i;
     int z2 = 0;
-    i = lbl_804CB94C->x10 - lbl_804CB94C->x2A * 3;
-    lbl_804CB94C->x16 = z2;
-    lbl_804CB94C->x12 = (i % 3) * 0x92 + 0x4D;
-    lbl_804CB94C->x14 = (i / 3) * 0x1C + 0x98;
-    fn_80290DDC(lbl_804CB94C->x34, STR(0x3F, "%s%s %s%s %s%s"), fn_800CF53C(), fn_800D0864(STR(0x4E, "MIR_SELECT")), fn_800CEC24(), fn_800D0864(STR(0x59, "MIR_END")), fn_800CEB4C(), fn_800D0864(STR(0x61, "MIR_DECIDE")));
-    if (lbl_804CB94C->x4) {
-        fn_80006A2C(&lbl_804CB94C->x4);
-        lbl_804CB94C->x4 = (void*)z2;
+    i = lbl_804CB94C->sel - lbl_804CB94C->scrollTo * 3;
+    lbl_804CB94C->moveTime = z2;
+    lbl_804CB94C->x = (i % 3) * 0x92 + 0x4D;
+    lbl_804CB94C->y = (i / 3) * 0x1C + 0x98;
+    fn_80290DDC(lbl_804CB94C->help, "%s%s %s%s %s%s", fn_800CF53C(), fn_800D0864("MIR_SELECT"), fn_800CEC24(), fn_800D0864("MIR_END"), fn_800CEB4C(), fn_800D0864("MIR_DECIDE"));
+    if (lbl_804CB94C->pic) {
+        fn_80006A2C(&lbl_804CB94C->pic);
+        lbl_804CB94C->pic = (void*)z2;
     }
-    if (lbl_804CB94C->x8) {
-        fn_80006A2C(&lbl_804CB94C->x8);
-        lbl_804CB94C->x8 = 0;
+    if (lbl_804CB94C->oldPic) {
+        fn_80006A2C(&lbl_804CB94C->oldPic);
+        lbl_804CB94C->oldPic = 0;
     }
     }
 }
 #pragma use_lmw_stmw on
 void fn_801A3898(void) {
     char buf[0x48];
-    IData* d = lbl_804CB94C;
+    PicRoom* d = lbl_804CB94C;
     int z = 0;
-    d->xC = 4;
-    lbl_804CB94C->x34[0] = z;
-    fn_80290DDC(lbl_804CB94C->x34, STR(0xA8, "%s%s %s\x81^%s%s"), fn_800CF3A4(), fn_800D0864(STR(0x4E, "MIR_SELECT")), fn_800CEB4C(), fn_800CEC24(), fn_800D0864(STR(0xB6, "MIR_RETURN")));
-    if (lbl_804CB94C->x8) {
-        fn_80006A2C(&lbl_804CB94C->x8);
-        lbl_804CB94C->x8 = (void*)z;
+    d->show = 4;
+    lbl_804CB94C->help[0] = z;
+    fn_80290DDC(lbl_804CB94C->help, "%s%s %s\x81\x5E%s%s", fn_800CF3A4(), fn_800D0864("MIR_SELECT"), fn_800CEB4C(), fn_800CEC24(), fn_800D0864("MIR_RETURN")); /* with a wide slash */
+    if (lbl_804CB94C->oldPic) {
+        fn_80006A2C(&lbl_804CB94C->oldPic);
+        lbl_804CB94C->oldPic = (void*)z;
     }
-    lbl_804CB94C->x8 = lbl_804CB94C->x4;
-    strcpy(buf, STR(0xC1, "illust/akatuki/"));
-    fn_80291110(buf, d->x30[lbl_804CB94C->x10].x4);
-    fn_801C6EAC(buf, STR(0x3A, ".cms"), buf);
-    fn_800068A0(&lbl_804CB94C->x4, buf);
+    lbl_804CB94C->oldPic = lbl_804CB94C->pic;
+    strcpy(buf, "illust/akatuki/");
+    fn_80291110(buf, d->list[lbl_804CB94C->sel].file);
+    fn_801C6EAC(buf, ".cms", buf);
+    fn_800068A0(&lbl_804CB94C->pic, buf);
 }
 #pragma use_lmw_stmw off
 }

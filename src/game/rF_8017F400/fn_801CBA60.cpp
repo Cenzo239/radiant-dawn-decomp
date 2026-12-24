@@ -1,6 +1,20 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036E9AC) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801C9FC4 and fn_801CA688, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CBA60(const char** p) {
+    p[0] = ".g";
+    p[1] = ".gs";
+    p[2] = "texpack";
+    p[3] = ".tpl";
+    p[4] = ".ga";
+    p[5] = "root";
+}
+#pragma pop
 /* map object init from the map stream */
 typedef struct MDef { u8 pad[0xB8]; u32 fl; } MDef;
 typedef struct MH { u32 fl; void* x4; u8 pad[0x54]; f32 x5C; u8 pad60[0xC8 - 0x74]; } MH;
@@ -34,7 +48,6 @@ extern void fn_80007C58(void*);
 extern int fn_800A05B0(int, int, int);
 extern void fn_80008F5C(void*, int);
 extern int fn_8000A168(void*, int, u16*);
-extern char lbl_8036E9AC[];
 
 static inline void L4(MObj* o, int& any) { int y; int x; for (y = o->x5; y <= o->x7; y++) { for (x = o->x4; x <= o->x6; x++) { if (fn_800A05B0(9, (s8)x, (s8)y)) any = 1; } } }
 void* fn_801CBA60(MObj* o, void* st) {
@@ -87,14 +100,14 @@ void* fn_801CBA60(MObj* o, void* st) {
         if (d->fl & 0x20000) fn_80008F54(h, 0x8A);
         if (d->fl & 0x2000) {
             fn_80008F54(h, 0x93);
-            if (fn_80008110(h, lbl_8036E9AC + 0x1D) == 0) h->fl |= 0x80, h->fl |= 0xA0000000;
+            if (fn_80008110(h, "map_trans") == 0) h->fl |= 0x80, h->fl |= 0xA0000000;
         }
         if (d->fl & 0x800) fn_80008F54(h, 0x94);
         if (d->fl & 0x20) fn_80008F54(h, 0x95);
         break;
     case 1: case 2: case 3:
         fn_80008F54(h, 0x86);
-        if (fn_80014D40(mdl, lbl_8036E9AC + 0x27, 0) >= 0) fn_80008F54(h, 0x82);
+        if (fn_80014D40(mdl, "kbsand", 0) >= 0) fn_80008F54(h, 0x82);
         if (d->fl & 0x4000000) fn_80008F54(h, 0x93);
         if (d->fl & 0x20) fn_80008F54(h, 0x95);
         if (d->fl & 0x80) fn_80008F54(h, 0x8B);

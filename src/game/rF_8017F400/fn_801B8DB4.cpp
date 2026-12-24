@@ -1,6 +1,31 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DEB0) */
 extern "C" {
+/* Scaffolding, not game code: the pool offsets of the strings of the functions before these two. */
+#pragma push
+#pragma force_active off
+void StringPool_801B8DB4(const char** p) {
+    p[0] = "MESS_SALLY_NOREST";
+    p[1] = "#C0c%2d\x81\x5E%2d";
+    p[2] = "MESS_SALLY_REST";
+    p[3] = "#C02%2d#C0c\x81\x5E%2d";
+    p[4] = "MESS_AUXILIARY_NOREST";
+    p[5] = "MESS_AUXILIARY_REST";
+    p[6] = "%d";
+    p[7] = "/";
+    p[8] = "SFX_SYS_UNIT_WINDOW_SELECT1";
+    p[9] = "window/butai%s.cms";
+    p[10] = "\x91\xD2\x8B\x40";
+    p[11] = "MESS_LIST_SALLY2";
+    p[12] = "MESS_LIST_ANIM2";
+    p[13] = "MESS_LIST_CAP2";
+    p[14] = "MESS_LIST_SALLY1";
+    p[15] = "MESS_LIST_ANIM1";
+    p[16] = "MESS_LIST_CAP1";
+}
+#pragma pop
 
 /* unit list window: input handling. Same layout as fn_801B78F0. */
 struct W2 { u32 a, b; };
@@ -51,7 +76,6 @@ public:
 };
 extern Pad* lbl_804CB5B8;
 extern u32 lbl_804CB700;
-extern char lbl_8036DEB0[];
 extern u8 lbl_803CAB38[];
 extern u32 lbl_8041EB20[];
 extern void fn_80253EE4(const char* s, f32 v);
@@ -78,7 +102,7 @@ extern void fn_8017AB5C(void* p, int a);
 extern void fn_801795E8(void* p, int a);
 extern void fn_8001D424(void* p);
 
-#define SFX(off) fn_80253EE4(lbl_8036DEB0 + (off), 0.0f)
+#define SFX(name) fn_80253EE4(name, 0.0f)
 static inline void SlideUp(LView* p) {
     p->x64++;
     p->x68 = fn_8001EBC8(2, (p->x63 + 1) * 0x150, p->x63 * 0x150, 16.0f, p->x64);
@@ -115,7 +139,7 @@ static inline BOOL NextPage(LView* p) {
     p->x64 = 0;
     fn_801791E0(p->x44);
     fn_80083DC4(p, 5);
-    SFX(0x6F);
+    SFX("SFX_SYS_UNIT_WINDOW_SELECT1");
     return 1;
 }
 
@@ -132,12 +156,12 @@ void fn_801B8DB4(LView* p) {
         switch (p->x6C) {
         case 1:
             fn_8005874C(p);
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0x103);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY3");
             fn_80083DC4(p, 8);
             break;
         case 2:
             fn_80024640(p);
-            fn_8017A968(p->x50, lbl_8036DEB0 + 0x103);
+            fn_8017A968(p->x50, "MESS_LIST_SALLY3");
             fn_80083DC4(p, 8);
             break;
         }
@@ -159,11 +183,11 @@ void fn_801B8DB4(LView* p) {
         if (p->x62 == 0) {
             if (held & 0x800008) {
                 fn_80083DC4(p, 6);
-                SFX(0x114);
+                SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
             }
         } else {
             p->x62--;
-            SFX(0x114);
+            SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
             if (p->x62 != 0 && p->x62 - p->x6A / 32 == 0) {
                 p->x6A -= p->x6F;
                 fn_80179888(p->x4C, p->x6A);
@@ -176,11 +200,11 @@ void fn_801B8DB4(LView* p) {
                 p->x62 = 0;
                 p->x6A = 0;
                 fn_80179888(p->x4C, 0);
-                SFX(0x114);
+                SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
             }
         } else {
             p->x62++;
-            SFX(0x114);
+            SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
             if (p->x62 != p->n - 1 && p->x62 - p->x6A / 32 == 8) {
                 p->x6A += p->x6F;
                 fn_80179888(p->x4C, p->x6A);
@@ -188,15 +212,15 @@ void fn_801B8DB4(LView* p) {
             }
         }
     } else if (held & 0x800) {
-        SFX(0x135);
+        SFX("SFX_SYS_CANCEL1");
         fn_80083DC4(p, 0);
     } else if (held & 0x400) {
         u8* u = p->ents[p->x62].u;
         if (p->cb != 0) {
-            if (p->cb(p, u)) SFX(0x145);
-            else SFX(0x155);
+            if (p->cb(p, u)) SFX("SFX_SYS_SELECT1");
+            else SFX("SFX_SYS_MISS1");
         } else {
-            SFX(0x145);
+            SFX("SFX_SYS_SELECT1");
             fn_800FAFF0(u, 1);
             fn_80083DC4(p, 0);
         }
@@ -244,7 +268,7 @@ void fn_801B9454(LView* p) {
     }
     if (held & 0x400004) {
         p->x62 = 0;
-        SFX(0x114);
+        SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
         fn_801A1CFC(lbl_8041EB20);
         fn_80083B78(p);
     } else if (held & 0x800008) {
@@ -253,7 +277,7 @@ void fn_801B9454(LView* p) {
         if (n > 9) p->x6A = (n - 9) * 32;
         else p->x6A = 0;
         fn_80179888(p->x4C, p->x6A);
-        SFX(0x114);
+        SFX("SFX_SYS_UNIT_WINDOW_UNIT_SELECT1");
         fn_801A1CFC(lbl_8041EB20);
         fn_80083B78(p);
     } else if (rep & 0x100001) {
@@ -261,7 +285,7 @@ void fn_801B9454(LView* p) {
             if (fn_801B76F8(p)) SlideUp(p);
         } else {
             p->x65--;
-            SFX(0x163);
+            SFX("SFX_SYS_CURSOR_WINDOW_MOVE2");
         }
         HelpMove(p);
     } else if (rep & 0x200002) {
@@ -269,7 +293,7 @@ void fn_801B9454(LView* p) {
             if (NextPage(p)) SlideDn(p);
         } else {
             p->x65++;
-            SFX(0x163);
+            SFX("SFX_SYS_CURSOR_WINDOW_MOVE2");
         }
         HelpMove(p);
     } else if (held & 0x400) {
@@ -282,7 +306,7 @@ void fn_801B9454(LView* p) {
             p->x67 = 1;
         }
         LSort(p);
-        SFX(0x17F);
+        SFX("SFX_SYS_UNIT_WINDOW_SORT_SELECT1");
     } else if (held & 0x800) {
         if (fn_801A2224(lbl_8041EB20)) fn_801A1CFC(lbl_8041EB20);
         else fn_80083DC4(p, 0);

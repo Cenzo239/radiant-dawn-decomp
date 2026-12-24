@@ -1,6 +1,8 @@
 #include "game/rF_8017F400/types.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA00) */
 
 extern "C" {
 typedef struct Pt { f32 x, y, z; } Pt;
@@ -19,7 +21,18 @@ typedef struct PS {
     int x60;
 } PS;
 
-extern char lbl_8036EA00[];
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801CD994 .. fn_801CE068, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801CE2F4(const char** p) {
+    p[0] = "r_hand";
+    p[1] = "EID_HANDPOWDER";
+    p[2] = "\x8D\x82\x82\xB3";
+    p[3] = "\x94\xAD\x93\xAE\x8D\x82\x93\x78";
+    p[4] = "";
+    p[5] = "font";
+}
+#pragma pop
 extern void* fn_800E4278(const char*, void*);
 extern char* strcpy(char*, const char*);
 extern void fn_800E48C8(void*, Pt*);
@@ -49,7 +62,7 @@ void fn_801CE2F4(const char* s, u32 f, void* parent) {
     if (f & 8) y = 0x50;
     if (f & 4) { y = 0x190; z = 1; }
     if (f) {
-        p = (PS*)fn_800E4278(lbl_8036EA00 + 0x2A, parent);
+        p = (PS*)fn_800E4278("EID_SKILLPANEL", parent);
         p->x60 = 0;
         p->x30->x98 = (void*)fn_801CE068;
         p->x30->x9C = (void*)fn_801CE174;

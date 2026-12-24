@@ -58,6 +58,19 @@ void fn_801B4638(LNode** it, u32 n) {
     }
 }
 
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DE44) */
+/* Scaffolding, not game code: the pool offsets of the strings of fn_801B486C, which come first. */
+#pragma push
+#pragma force_active off
+void StringPool_801B5794(const char** p) {
+    p[0] = "??";
+    p[1] = "/";
+    p[2] = "%d";
+    p[3] = "\x81""|\x81""|";
+}
+#pragma pop
+
 /* cursor-unit info window */
 typedef struct UWin {
     u8 pad[0x30];
@@ -74,11 +87,9 @@ typedef struct UWin {
     s16 x46;   /* 0x46 */
 } UWin;
 
-extern char lbl_8036DE44[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803EC898[];
 extern u8* lbl_804CB810;
-extern u8 lbl_80389480[];
 extern void fn_801C6EAC(const char* a, const char* b, char* out);
 extern void* fn_8001D3EC(const char* path, int a);
 #if TARGET_PC
@@ -100,7 +111,7 @@ extern void fn_803080DC(int a, int b, int c, int d);
 
 void fn_801B5794(UWin* p) {
     char path[0x60];
-    fn_801C6EAC(lbl_8036DE44 + 0xD, lbl_8036DE44 + 0x26, path);
+    fn_801C6EAC("window/fukidasi/fukidasi", ".cms", path);
     p->tex = fn_8001D3EC(path, 0x80);
 }
 
@@ -116,7 +127,7 @@ void fn_801B57E4(UWin* p) {
     p->x44 = -1;
     p->x46 = -1;
     p->tex = NULL;
-    fn_801C6EAC(lbl_8036DE44 + 0xD, lbl_8036DE44 + 0x26, path);
+    fn_801C6EAC("window/fukidasi/fukidasi", ".cms", path);
     fn_8017DAD4(path, (void*)fn_801B5794, p, 0x80);
     fn_80177284((void*)fn_801B486C, p);
 }
@@ -210,6 +221,46 @@ void fn_801B5C60(UWin* p) {
         p->unit = NULL;
     }
 }
+
+/* process script of the window (UWin), created by fn_801B5D14; fn_80083DC4 sends it to one of its labels */
+#if TARGET_PC
+extern void* lbl_80389480[]; /* the port takes the data objects from the dtk split */
+#else
+#pragma pool_strings off /* the name is an object of its own, not part of the functions' pool */
+void* lbl_80389480[42] = {
+    (void*)0x2003, (void*)"E_UnitInfo",
+    (void*)0x1007,
+    (void*)0x2004, (void*)fn_801B5884,
+    (void*)0x200F, (void*)fn_801B57E4,
+    (void*)0x100A,
+    (void*)0x1001,
+    (void*)0x100B,
+    (void*)0x11001,
+    (void*)0x201A, (void*)fn_801B5988,
+    (void*)0x21001,
+    (void*)0x201A, (void*)fn_801B5B14,
+    (void*)0x1100C,
+    (void*)0x31001,
+    (void*)0x201A, (void*)fn_801B5C60,
+    (void*)0x1100C,
+    (void*)0x41001,
+    (void*)0x200F, (void*)fn_801B5A74,
+    (void*)0x201A, (void*)fn_801B5B14,
+    (void*)0x1100C,
+    (void*)0x51001,
+    (void*)0x200F, (void*)fn_801B5BC8,
+    (void*)0x201A, (void*)fn_801B5C60,
+    (void*)0x100C,
+    (void*)0x61001,
+    (void*)0x200F, (void*)fn_801B58E4,
+    (void*)0x1100C,
+    (void*)0x71001,
+    (void*)0x200F, (void*)fn_801B58C8,
+    (void*)0x100C,
+    0,
+};
+#pragma pool_strings on
+#endif
 
 void fn_801B5D14(void* parent) {
     fn_80081050(lbl_80389480, parent);

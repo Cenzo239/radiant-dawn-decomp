@@ -4,8 +4,6 @@ extern "C" {
 typedef struct Vec3 { f32 x, y, z; } Vec3;
 typedef struct BDef { u8 pad[0xa0]; Vec3 lo; Vec3 hi; u32 fl; } BDef;
 typedef struct BObj { u8 pad[0x10]; BDef* def; u8 pad14[0x24 - 0x14]; f32 mtx[3][4]; u8 pad54[0xb0 - 0x54]; Vec3 mn; Vec3 mx; } BObj;
-extern Vec3 lbl_8036E994;
-extern Vec3 lbl_8036E9A0;
 extern void fn_80312DB4(void*, Vec3*, Vec3*);
 void fn_801CCA38(BObj* o, f32 t) {
     BDef* d = o->def;
@@ -23,8 +21,8 @@ void fn_801CCA38(BObj* o, f32 t) {
     c[5].x = b.x; c[5].y = a.y; c[5].z = b.z;
     c[6].x = a.x; c[6].y = b.y; c[6].z = b.z;
     c[7].x = b.x; c[7].y = b.y; c[7].z = b.z;
-    { Vec3 k = lbl_8036E994; o->mn = k; }
-    { Vec3 k = lbl_8036E9A0; o->mx = k; }
+    { Vec3 k = {10000.0f, 10000.0f, 10000.0f}; o->mn = k; }
+    { Vec3 k = {-10000.0f, -10000.0f, -10000.0f}; o->mx = k; }
     for (i = 0, p = c; i < 8; i++, p++) {
         Vec3 r;
         fn_80312DB4(o->mtx, p, &r);

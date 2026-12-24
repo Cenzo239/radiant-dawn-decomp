@@ -127,12 +127,12 @@ done:
     return r;
 }
 extern u8 lbl_804CB9F0;
-extern const f32 lbl_804CF770;
 extern u32 fn_803080DC(u32, u32, u32, u32);
 void fn_801D0940(u32 x, u32 y, u32 w, u32 h) {
     if (lbl_804CB9F0) {
-        x = (u32)((f32)x * lbl_804CF770) + 0x48;
-        w = (u32)((f32)w * lbl_804CF770);
+        x *= 0.7638191f; /* 608 / 796: width of the picture / of the wide one */
+        x += 0x48;
+        w *= 0.7638191f;
     }
     fn_803080DC(x, y, w, h);
 }

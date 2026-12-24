@@ -15,12 +15,6 @@ extern void* lbl_8038AD88[];
 extern void* lbl_8038ADA8[];
 extern void* lbl_8038ADD0[];
 #if !TARGET_PC /* the port takes the data objects from the dtk split */
-extern char lbl_8036E930[]; /* "E_BuildAnim" */
-extern char lbl_8036E93C[]; /* "E_BuildRotate" */
-extern char lbl_8036E94C[]; /* "E_BuildColor" */
-extern char lbl_8036E95C[]; /* "E_BuildFade" */
-extern char lbl_8036E968[]; /* "E_BuildBright" */
-extern char lbl_8036E978[]; /* "E_BuildFlash" */
 extern void fn_801CA688(void*);
 extern void fn_801CA858(void*);
 extern void fn_801CA920(void*);
@@ -39,31 +33,35 @@ extern void fn_801CB504(void*);
 extern void fn_801CB6A4(void*);
 extern void fn_801CB6D4(void*);
 extern void fn_801CB734(void*);
+#pragma push
+#pragma pool_strings off /* the names are objects of their own, in front of the functions' pool */
+#pragma readonly_strings on /* .rodata */
 void* lbl_8038ACF8[16] = {
-    (void*)0x2003, lbl_8036E930, (void*)0x100A, (void*)0x1001, (void*)0x200F, (void*)fn_801CA688,
+    (void*)0x2003, (void*)"E_BuildAnim", (void*)0x100A, (void*)0x1001, (void*)0x200F, (void*)fn_801CA688,
     (void*)0x2004, (void*)fn_801CA9C4, (void*)0x201A, (void*)fn_801CA858, (void*)0x63100C, (void*)0xA1001,
     (void*)0x201A, (void*)fn_801CA920, (void*)0x631001, 0,
 };
 void* lbl_8038AD38[10] = {
-    (void*)0x2003, lbl_8036E93C, (void*)0x100A, (void*)0x2004, (void*)fn_801CAC38,
+    (void*)0x2003, (void*)"E_BuildRotate", (void*)0x100A, (void*)0x2004, (void*)fn_801CAC38,
     (void*)0x200F, (void*)fn_801CABAC, (void*)0x201A, (void*)fn_801CAC64, 0,
 };
 void* lbl_8038AD60[10] = {
-    (void*)0x2003, lbl_8036E94C, (void*)0x100A, (void*)0x2004, (void*)fn_801CAE28,
+    (void*)0x2003, (void*)"E_BuildColor", (void*)0x100A, (void*)0x2004, (void*)fn_801CAE28,
     (void*)0x200F, (void*)fn_801CADE0, (void*)0x201A, (void*)fn_801CAE88, 0,
 };
 void* lbl_8038AD88[8] = {
-    (void*)0x2003, lbl_8036E95C, (void*)0x100A, (void*)0x2004, (void*)fn_801CB190,
+    (void*)0x2003, (void*)"E_BuildFade", (void*)0x100A, (void*)0x2004, (void*)fn_801CB190,
     (void*)0x201A, (void*)fn_801CB1A0, 0,
 };
 void* lbl_8038ADA8[10] = {
-    (void*)0x2003, lbl_8036E968, (void*)0x100A, (void*)0x2004, (void*)fn_801CB4B8,
+    (void*)0x2003, (void*)"E_BuildBright", (void*)0x100A, (void*)0x2004, (void*)fn_801CB4B8,
     (void*)0x200F, (void*)fn_801CB4A0, (void*)0x201A, (void*)fn_801CB504, 0,
 };
 void* lbl_8038ADD0[10] = {
-    (void*)0x2003, lbl_8036E978, (void*)0x100A, (void*)0x2004, (void*)fn_801CB6D4,
+    (void*)0x2003, (void*)"E_BuildFlash", (void*)0x100A, (void*)0x2004, (void*)fn_801CB6D4,
     (void*)0x200F, (void*)fn_801CB6A4, (void*)0x201A, (void*)fn_801CB734, 0,
 };
+#pragma pop
 #endif
 
 void fn_801CBA0C(void) {

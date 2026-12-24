@@ -1,7 +1,9 @@
 /* fn_801A7FDC: class change / level up screen: per-frame state machine (fade in, stat growth one stat at a time with the
  * "up" markers, wait for input, fade out), then the backdrop and the two draw passes. */
-#include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801A7D34.h"
 #pragma use_lmw_stmw off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D360) */
 extern "C" {
 class Pad {
 public:
@@ -11,39 +13,18 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual u32 held(); /* +0x48 */
 };
-typedef struct UEnt { int st; u8 pad4[0xC]; void* m; } UEnt;
-typedef struct UData {
-    int x0, x4, x8, xC; /* 0x00 */
-    int mode;      /* 0x10 */
-    u8* unit;      /* 0x14 */
-    void* res;     /* 0x18 */
-    u8 stat[11];   /* 0x1C */
-    s8 diff[10];   /* 0x27 */
-    u8 pad31[3];
-    f32 scale[10]; /* 0x34 */
-    u32 x5C, x60, x64;
-    u8 x68;
-    u8 pad69[3];
-    u32 x6C;       /* 0x6C */
-    UEnt ent[10];  /* 0x70 */
-    f32 x138;      /* 0x138 */
-    u32 x13C;      /* 0x13C */
-} UData;
-typedef struct UProc { u8 pad[0x30]; UData* d; } UProc;
 typedef struct GNode { u8 pad[8]; s16 x8; u8 padA[0x64 - 0xA]; u8 r, g, b, a; } GNode;
 typedef struct GMdl { u8 pad[0x30]; GNode* n; } GMdl;
 typedef struct LC4 { u8 r, g, b, a; } LC4;
-/* x and y of each stat in the window (fn_801A8E20 draws at them too), and the order they grow in */
-#if TARGET_PC /* the port takes the shared data objects from the dtk split */
-extern s16 lbl_80388F00[];
-extern s16 lbl_80388F14[];
-#else
+#if !TARGET_PC /* the port takes the shared data objects from the dtk split */
+/* x and y of each stat in the window (fn_801A8E20 draws at them too): four in the left column, four in the right one,
+   then the two of a class change below them */
 s16 lbl_80388F00[10] = { 0x2A, 0x2A, 0x2A, 0x2A, 0xAB, 0xAB, 0xAB, 0xAB, 0x2A, 0xAB };
 s16 lbl_80388F14[10] = { 0x20, 0x42, 0x63, 0x84, 0x20, 0x42, 0x63, 0x84, 0xA5, 0xA5 };
 #endif
-static u8 sOrd[12] = { 0, 1, 2, 3, 8, 4, 5, 6, 7, 9, 0, 0 };
+/* the order in which they grow: down the left column, then down the right one */
+static u8 sOrd[10] = { 0, 1, 2, 3, 8, 4, 5, 6, 7, 9 };
 extern Pad* lbl_804CB5B8;
-extern char lbl_8036D360[];
 extern f32 fn_8017F68C(int, f32, f32, f32, f32);
 extern void fn_80253EE4(const char*, f32);
 extern GMdl* fn_800E3C04(const char*, void*);
@@ -68,10 +49,10 @@ extern void fn_80080368(f32, f32, f32, f32);
 extern void fn_800804D4(int, int, int, int);
 extern void fn_80080578(int);
 extern void fn_80080308(void);
-extern void fn_801A88A4(UData*, f32, f32);
-extern void fn_801A8E20(UData*, f32, f32, f32, f32);
+extern void fn_801A88A4(LevelUp*, f32, f32);
+extern void fn_801A8E20(LevelUp*, f32, f32, f32, f32);
 static inline void SetC(GNode* n, LC4 c) { n->r = c.r; n->g = c.g; n->b = c.b; n->a = c.a; }
-void fn_801A7FDC(UProc* p) {
+void fn_801A7FDC(LevelUpProc* p) {
     /*P*/
     f32 bx;
     f32 by;
@@ -79,7 +60,7 @@ void fn_801A7FDC(UProc* p) {
     f32 cy;
     f32 ay;
     int k;
-    UData* d;
+    LevelUp* d;
     u32 held;
     f32 ax;
     GMdl* m;
@@ -92,80 +73,80 @@ void fn_801A7FDC(UProc* p) {
     if (d->mode == 0) { ax = 445.0f; ay = 363.0f; bx = 27.0f; by = 105.0f; cx = 26.0f; cy = 159.0f; }
     if (d->mode == 1) { ax = 445.0f; ay = 361.0f; bx = 20.0f; by = 80.0f; cx = 22.0f; cy = 129.0f; }
     if (d->mode == 2) { ax = 445.0f; ay = 359.0f; bx = 22.0f; by = 76.0f; cx = 23.0f; cy = 126.0f; }
-    if (d->x4 >= 9 && (held & 0xFFF0)) d->x0 |= 1;
-    switch (d->x4) {
+    if (d->state >= 9 && (held & 0xFFF0)) d->flags |= 1;
+    switch (d->state) {
     case 0:
-        d->x4 = 1;
-        d->xC = 0;
+        d->state = 1;
+        d->timer = 0;
         break;
     case 1:
-        if (++d->xC >= 20) { d->x4 = 2; d->xC = 0; }
+        if (++d->timer >= 20) { d->state = 2; d->timer = 0; }
         break;
     case 2:
-        ax = fn_8017F68C(4, ax, ax, ++d->xC, 10.0f);
-        d->x68 = fn_8017F68C(0, 0.0f, 255.0f, d->xC, 15.0f);
-        if (d->xC >= 15) { d->x4 = 5; d->xC = 0; }
+        ax = fn_8017F68C(4, ax, ax, ++d->timer, 10.0f);
+        d->alpha = fn_8017F68C(0, 0.0f, 255.0f, d->timer, 15.0f);
+        if (d->timer >= 15) { d->state = 5; d->timer = 0; }
         break;
     case 5:
-        if (++d->xC >= 30) {
-            if (d->mode == 0) { d->x4 = 6; d->xC = 0; }
-            else { d->x4 = 7; d->xC = 0; fn_80253EE4(lbl_8036D360 + 0x18, 0.0f); }
+        if (++d->timer >= 30) {
+            if (d->mode == 0) { d->state = 6; d->timer = 0; }
+            else { d->state = 7; d->timer = 0; fn_80253EE4("SFX_SYS_CLASS_CHANGE1", 0.0f); }
         }
         break;
     case 6: {
-        fn_80253EE4(lbl_8036D360 + 0x2E, 0.0f);
-        m6 = fn_800E3C04(lbl_8036D360 + 0x3D, p);
+        fn_80253EE4("SFX_SYS_LV_UP1", 0.0f);
+        m6 = fn_800E3C04("EID_STATUS", p);
         fn_800E48AC(m6, 255.0f + bx, 23.0f + by, 0.0f);
         m6->n->x8 = 0;
-        d->x5C = 0x3C;
-        d->x60 = 0x41;
-        d->x64 = 0x46;
-        d->x4 = 9;
-        d->xC = 0x23;
-        d->stat[0]++;
+        d->levelTime[0] = 0x3C;
+        d->levelTime[1] = 0x41;
+        d->levelTime[2] = 0x46;
+        d->state = 9;
+        d->timer = 0x23;
+        d->level++;
         break;
     }
     case 7:
-        d->x138 = fn_8017F68C(0, 1.0f, 0.0f, ++d->xC, 10.0f);
-        if (d->xC >= 10) {
-            d->x4 = 8;
-            d->xC = 0;
-            d->stat[0] = 1;
-            d->x13C = *(u32*)(d->x13C + 0x14);
+        d->open = fn_8017F68C(0, 1.0f, 0.0f, ++d->timer, 10.0f);
+        if (d->timer >= 10) {
+            d->state = 8;
+            d->timer = 0;
+            d->level = 1;
+            d->job = *(u8**)(d->job + 0x14);
         }
         break;
     case 8:
-        d->x138 = fn_8017F68C(0, 0.0f, 1.0f, ++d->xC, 10.0f);
-        if (d->xC >= 10) { d->x4 = 9; d->xC = 0x19; }
+        d->open = fn_8017F68C(0, 0.0f, 1.0f, ++d->timer, 10.0f);
+        if (d->timer >= 10) { d->state = 9; d->timer = 0x19; }
         break;
     case 9:
-        if (--d->xC <= 0) { d->x4 = 10; d->xC = 0; }
+        if (--d->timer <= 0) { d->state = 10; d->timer = 0; }
         break;
     case 10:
     next:
         for (;;) {
-            if (d->x8 >= 10) { d->x4 = 0x13; goto end; }
-            o = sOrd[d->x8];
+            if (d->step >= 10) { d->state = 0x13; goto end; }
+            o = sOrd[d->step];
             lim = d->mode == 0 ? 8 : 10;
-            if (o < lim && d->diff[o] != 0) {
-                d->x4 = 0xF;
-                d->xC = 0;
-                if (!(d->x0 & 1)) goto end;
+            if (o < lim && d->gain[o] != 0) {
+                d->state = 0xF;
+                d->timer = 0;
+                if (!(d->flags & 1)) goto end;
                 break;
             }
-            d->x8++;
+            d->step++;
         }
     case 15:
     c15: {
-        k = sOrd[d->x8];
-        if (!(d->x0 & 2)) fn_80253EE4(lbl_8036D360 + 0x48, 0.0f);
-        if (d->x0 & 1) d->x0 |= 2;
-        m = fn_800E3C04(lbl_8036D360 + 0x3D, p);
+        k = sOrd[d->step];
+        if (!(d->flags & 2)) fn_80253EE4("SFX_SYS_PARAMETER_UP1", 0.0f);
+        if (d->flags & 1) d->flags |= 2;
+        m = fn_800E3C04("EID_STATUS", p);
         fn_800E48AC(m, 52.0f + (cx + lbl_80388F00[k]), 12.0f + (cy + lbl_80388F14[k]), 0.0f);
         m->n->x8 = 0;
-        d->ent[k].st = 5;
-        m = fn_800E3C04(lbl_8036D360 + 0x5E, p);
-        d->ent[k].m = m;
+        d->mark[k].on = 5;
+        m = fn_800E3C04("EID_ARROW2", p);
+        d->mark[k].arrow = m;
         fn_800E48AC(m, 105.0f + (cx + lbl_80388F00[k]), 7.0f + (cy + lbl_80388F14[k]), 0.0f);
         m->n->x8 = 0;
         fn_800E4AD4(m, 0.05f);
@@ -174,59 +155,59 @@ void fn_801A7FDC(UProc* p) {
             c.r = m->n->r; c.g = m->n->g; c.b = m->n->b; c.a = 0xFF;
             SetC(m->n, c);
         }
-        d->x4 = 0x10;
-        d->xC = 0;
+        d->state = 0x10;
+        d->timer = 0;
         d->scale[k] = 2.0f;
-        if (d->x0 & 1) {
-            d->x4 = 10;
-            d->x8++;
-            d->xC = 0;
+        if (d->flags & 1) {
+            d->state = 10;
+            d->step++;
+            d->timer = 0;
             goto next;
         }
         break;
     }
     case 16:
-        if (++d->xC >= 20 || (d->x0 & 1)) {
-            d->x4 = 10;
-            d->x8++;
-            d->xC = 0;
+        if (++d->timer >= 20 || (d->flags & 1)) {
+            d->state = 10;
+            d->step++;
+            d->timer = 0;
         }
         break;
     case 19:
-        d->xC++;
+        d->timer++;
         switch (d->mode) {
         case 1:
         case 2:
-            if (d->xC >= 1200 || (d->xC >= 20 && (held & 0xFFF0))) { d->xC = 0; d->x4 = 0x14; }
+            if (d->timer >= 1200 || (d->timer >= 20 && (held & 0xFFF0))) { d->timer = 0; d->state = 0x14; }
             break;
         case 0:
-            if (d->xC >= 180 || (d->xC >= 20 && (held & 0xFFF0))) { d->xC = 0; d->x4 = 0x14; }
+            if (d->timer >= 180 || (d->timer >= 20 && (held & 0xFFF0))) { d->timer = 0; d->state = 0x14; }
             break;
         }
         break;
     case 20:
         fn_8004B120(fn_80193198(), p);
-        d->x4 = 0x15;
+        d->state = 0x15;
         break;
     case 21:
-        ax = fn_8017F68C(4, ax, ax, ++d->xC, 10.0f);
-        if (d->xC >= 10) {
-            d->x4 = 0x19;
-            d->xC = 0;
+        ax = fn_8017F68C(4, ax, ax, ++d->timer, 10.0f);
+        if (d->timer >= 10) {
+            d->state = 0x19;
+            d->timer = 0;
             if (d->mode) fn_800C835C(3, 500);
         }
         break;
     case 25:
-        d->xC++;
-        if (d->mode == 0) d->x68 = fn_8017F68C(0, 255.0f, 0.0f, d->xC > 15 ? 15 : d->xC, 15.0f);
-        else d->x68 = 0xFF;
-        if (d->xC >= 30) fn_80083B78(p);
+        d->timer++;
+        if (d->mode == 0) d->alpha = fn_8017F68C(0, 255.0f, 0.0f, d->timer > 15 ? 15 : d->timer, 15.0f);
+        else d->alpha = 0xFF;
+        if (d->timer >= 30) fn_80083B78(p);
         break;
     }
 end:
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 8.0f, 1.0f);
-    fn_8007E7DC(d->x68);
+    fn_8007E7DC(d->alpha);
     fn_8007E164();
     fn_8007E154();
     fn_8007E174(0, 0x12);

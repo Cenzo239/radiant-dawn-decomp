@@ -1,7 +1,7 @@
 #include "game/auto/m2c_prelude.h"
-extern u8 lbl_8041EDE8[0xd0];
-extern s8 *lbl_804CA900;
+#include "game/rF_8017F400/u_801D0868.h"
 
+/* Empties the stack of 2D matrices. */
 void fn_801D0868(void) {
-    lbl_804CA900 = lbl_8041EDE8 + 0xD0;
+    lbl_804CA900 = lbl_8041EDE8 + 4;
 }

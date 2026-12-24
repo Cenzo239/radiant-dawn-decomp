@@ -1,9 +1,8 @@
-/* fn_80186768: class change event teardown; the three unit destructors are inlined. */
-#include "game/rF_8017F400/types.h"
+/* fn_80186768: end of the class change scene; the three unit destructors are inlined. */
+#include "game/rF_8017F400/u_80185C8C.h"
 extern "C" {
-typedef struct Ev { u8 pad[0x58]; u8* x58; } Ev;
 extern u8 lbl_803C8E80[];
-extern void fn_800A99C4(Ev*);
+extern void fn_800A99C4(CCScene*);
 extern void fn_80026898(void*, void*);
 #if TARGET_PC
 extern FE10_PROTO void fn_8002E3D4(void*);
@@ -24,11 +23,11 @@ static inline void Dtor(u8* u) {
         }
     }
 }
-void fn_80186768(Ev* p) {
+void fn_80186768(CCScene* p) {
     u8* m;
     fn_800A99C4(p);
-    fn_80026898(lbl_803C8E80, p->x58);
-    m = p->x58;
+    fn_80026898(lbl_803C8E80, p->saved);
+    m = (u8*)p->saved;
     if (m) {
         if (m) {
             Dtor(m + 0x940);
@@ -36,7 +35,7 @@ void fn_80186768(Ev* p) {
             Dtor(m);
             fn_80079210(m);
         }
-        p->x58 = 0;
+        p->saved = 0;
     }
     fn_800E4548();
 }

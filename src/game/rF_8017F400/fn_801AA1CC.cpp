@@ -1,24 +1,41 @@
-#include "game/rF_8017F400/types.h"
+/* fn_801AA1CC: draws the movie room: the list with its cursor and scroll bar, the picture of the chosen movie, the help. */
+#include "game/rF_8017F400/u_801AA1B4.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D4B8) */
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" {
+#pragma push
+#pragma pool_strings off /* the strings of the table are objects of their own, in front of the pool */
+
+/* The movies in the order of the list: those of the story, then the three previews ("yokoku") */
+MovieEntry lbl_80389010[] = {
+    { "movie/s1.thp", "MMR_S01", 7 },
+    { "movie/s3.thp", "MMR_S02", 8 },
+    { "movie/s4.thp", "MMR_S03", 9 },
+    { "movie/s6.thp", "MMR_S04", 10 },
+    { "movie/s6_2.thp", "MMR_S05", 11 },
+    { "movie/s7.thp", "MMR_S06", 12 },
+    { "movie/s8.thp", "MMR_S07", 13 },
+    { "movie/s9.thp", "MMR_S08", 14 },
+    { "movie/yokoku2.thp", "MMR_S09", 15 },
+    { "movie/yokoku3.thp", "MMR_S10", 16 },
+    { "movie/yokoku4.thp", "MMR_S11", 17 },
+};
+#pragma pop
+}
+#endif
+
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 struct TexH { u16 x0, x2; };
-struct Ent { s16 x, y, z; };
-typedef struct SData {
-    u32 x0; int x4; s16 x8, xA, xC, xE; s16 x10, x12, x14, x16, x18; u8 p1A[2];
-    f32 x1C; s16 x20, x22, x24, x26; u8 p28[2]; Ent ent[11]; u8 p6C_[0x6C - 0x2A - 66];
-    void* arch; char buf[0x60]; void* xD0;
-} SData;
-struct Row { u32 x0; const char* x4; u8 x8; };
-extern SData* lbl_804CB98C;
-extern s8 lbl_804CB990;
-extern s16 lbl_804CB998[4];
-extern Row lbl_80389010[];
-/* the TU's string pool: it stays in asm, so the strings are reached through its label, as in
-   fn_801AAF10.cpp; the text is only documentation */
-extern const char lbl_8036D4B8[];
-#define STR(off, text) (lbl_8036D4B8 + (off))
-extern void fn_801AA1B4(void* p, void* arg);
+/* the rectangle that fn_801AA1B4 gives to GXSetScissor */
+struct ClipRect {
+    s16 x, y, w, h;
+    ClipRect() {}
+};
+extern void fn_803080DC(int x, int y, int w, int h); /* GXSetScissor */
 extern void fn_801BCA5C(f32);
 extern void fn_801BCA94(void);
 extern void* fn_80006A0C(void*, int);
@@ -36,7 +53,7 @@ extern void fn_8007E7B4(void);
 #if TARGET_PC
 extern FE10_PROTO void fn_8007E74C(ptr32<const void>, ptr32<const void>);
 #else
-extern void fn_8007E74C(void (*)(void*, void*), s16*);
+extern void fn_8007E74C(void (*)(void*, s16*), void*);
 #endif
 extern f32 fn_8017F68C(int a, f32 x, f32 y, f32 t, f32 d);
 extern void fn_80070688(f32, f32, f32, f32);
@@ -114,17 +131,22 @@ static inline void Last(int x, int y) {
     C4 t;
     f32 sc, h, w;
     int tile;
-    TexH* q = *(TexH**)fn_80006A0C(lbl_804CB98C->arch, lbl_80389010[lbl_804CB98C->x4].x8);
+    TexH* q = *(TexH**)fn_80006A0C(lbl_804CB98C->arch, lbl_80389010[lbl_804CB98C->sel].pic);
     w = q->x2;
     h = q->x0;
     if (fn_801D09F0()) sc = 0.764f; else sc = 1.0f;
-    tile = lbl_80389010[lbl_804CB98C->x4].x8;
+    tile = lbl_80389010[lbl_804CB98C->sel].pic;
     COL1(c);
     q = *(TexH**)fn_80006A0C(lbl_804CB98C->arch, tile);
     f32 tw = q->x2;
     f32 th = q->x0;
     *(u32*)&t = *(u32*)&c;
     fn_801BC88C(lbl_804CB98C->arch, tile, &t, 0x11, 0, 0.5f * (w * (1.0f - sc)) + x, y, w * sc + (0.5f * (w * (1.0f - sc)) + x), y + h, 0.0f, 0.0f, tw, th);
+}
+
+/* draw callback: clips what follows to a rectangle */
+void fn_801AA1B4(void* unused, s16* r) {
+    fn_803080DC(r[0], r[1], r[2], r[3]);
 }
 
 void fn_801AA1CC(void) {
@@ -137,18 +159,18 @@ void fn_801AA1CC(void) {
     int by;
     const char* s;
 /*E*/
-    if (!lbl_804CB990) lbl_804CB990 = 1;
-    if (lbl_804CB98C->x0 & 1) return;
-    if (lbl_804CB98C->x24 > 0) {
-        lbl_804CB98C->x24--;
-        lbl_804CB98C->x1C = fn_8017F68C(0, lbl_804CB98C->x20, lbl_804CB98C->x22, lbl_804CB98C->x26 - lbl_804CB98C->x24, lbl_804CB98C->x26);
+    static ClipRect clip; /* lbl_804CB998; its guard, lbl_804CB990, is what the empty constructor leaves */
+    if (lbl_804CB98C->flags & 1) return;
+    if (lbl_804CB98C->scrollTime > 0) {
+        lbl_804CB98C->scrollTime--;
+        lbl_804CB98C->scroll = fn_8017F68C(0, lbl_804CB98C->scrollFrom, lbl_804CB98C->scrollTo, lbl_804CB98C->scrollLength - lbl_804CB98C->scrollTime, lbl_804CB98C->scrollLength);
     }
-    if (lbl_804CB98C->x10 > 0) {
+    if (lbl_804CB98C->moveTime > 0) {
         int k = 4;
-        lbl_804CB98C->x10--;
-        t = k - lbl_804CB98C->x10;
-        lbl_804CB98C->xC = (int)fn_8017F68C(k, lbl_804CB98C->x12, lbl_804CB98C->x16, t, k);
-        lbl_804CB98C->xE = (int)fn_8017F68C(k, lbl_804CB98C->x14, lbl_804CB98C->x18, t, k);
+        lbl_804CB98C->moveTime--;
+        t = k - lbl_804CB98C->moveTime;
+        lbl_804CB98C->x = (int)fn_8017F68C(k, lbl_804CB98C->fromX, lbl_804CB98C->toX, t, k);
+        lbl_804CB98C->y = (int)fn_8017F68C(k, lbl_804CB98C->fromY, lbl_804CB98C->toY, t, k);
     }
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 100.0f, 1.0f);
@@ -159,35 +181,35 @@ void fn_801AA1CC(void) {
     A1(1, 18.0f, 16.0f);
     A1(2, 0.0f, 62.0f);
     fn_801BCA5C(-1.0f);
-    s = fn_800D0864(STR(0, "MMR_NAVI_SELECT"));
+    s = fn_800D0864("MMR_NAVI_SELECT");
     fn_801BCA94();
     fn_800CB3A8(0.8f, 0.0f, 0x130 - fn_800CA3DC(s, -1, 0.8f) / 2, 0x43, 0x3E, 0, 0, s);
     fn_801BCA5C(2.0f);
-    bx = lbl_804CB98C->x8;
-    by = lbl_804CB98C->xA;
+    bx = lbl_804CB98C->listX;
+    by = lbl_804CB98C->listY;
     fn_801BCA5C(-1.0f);
     {
     int w = 0x18A, h = 0xFA;
-    F0(3, lbl_804CB98C->x8 + 3, lbl_804CB98C->xA + 3, w, h);
+    F0(3, lbl_804CB98C->listX + 3, lbl_804CB98C->listY + 3, w, h);
     }
     fn_801BCA5C(-1.0f);
     {
     int w = 0x190, h = 0x100;
-    fn_80070688(lbl_804CB98C->x8, lbl_804CB98C->xA, w, h);
+    fn_80070688(lbl_804CB98C->listX, lbl_804CB98C->listY, w, h);
     }
     fn_801BCA5C(-1.0f);
-    lbl_804CB998[0] = 0;
-    lbl_804CB998[1] = by + 6;
-    lbl_804CB998[2] = 0x260;
-    lbl_804CB998[3] = 0xF4;
+    clip.x = 0;
+    clip.y = by + 6;
+    clip.w = 0x260;
+    clip.h = 0xF4;
     fn_8007E154();
-    fn_8007E74C(fn_801AA1B4, lbl_804CB998);
+    fn_8007E74C(fn_801AA1B4, &clip);
     fn_8007E164();
     for (i = 0; i < 11; i++) {
-        int x = lbl_804CB98C->ent[i].x;
-        int y = (int)((f32)lbl_804CB98C->ent[i].y - 30.0f * lbl_804CB98C->x1C);
+        int x = lbl_804CB98C->pos[i].x;
+        int y = (int)((f32)lbl_804CB98C->pos[i].y - 30.0f * lbl_804CB98C->scroll);
         fn_801BCA94();
-        fn_800CB278(x, y, 1, fn_800D0864(lbl_80389010[i].x4));
+        fn_800CB278(x, y, 1, fn_800D0864(lbl_80389010[i].title));
         fn_801BCA5C(1.0f);
         A2(4, x - 8, y + 0x14);
         F1(5, x - 5, y + 0x14, 212.0f, 8.0f);
@@ -200,18 +222,18 @@ void fn_801AA1CC(void) {
     Last(bx + 0xF8, by + 0x10);
     fn_801BCA5C(3.0f);
     fn_801BCA5C(-2.5f);
-    fn_80072ACC(lbl_804CB98C->xC + 0x68, lbl_804CB98C->xE + 0xC, 0xE4, 0x17, 0x28, 0x4B, 1);
+    fn_80072ACC(lbl_804CB98C->x + 0x68, lbl_804CB98C->y + 0xC, 0xE4, 0x17, 0x28, 0x4B, 1);
     fn_801BCA5C(2.5f);
     fn_801BCA5C(-5.0f);
-    fn_800712E8(lbl_804CB98C->xC, lbl_804CB98C->xE, 1);
+    fn_800712E8(lbl_804CB98C->x, lbl_804CB98C->y, 1);
     fn_801BCA5C(5.0f);
-    fn_80290DDC(lbl_804CB98C->buf, STR(0x10, "%s%s %s%s %s%s"), fn_800CF3A4(), fn_800D0864(STR(0x1F, "MMR_SELECT")), fn_800CEC24(), fn_800D0864(STR(0x2A, "MMR_END")), fn_800CEB4C(), fn_800D0864(STR(0x32, "MMR_PLAY")));
-    fn_801C6D9C(lbl_804CB98C->buf, 0xFF, 0xFF, 0);
-    fn_80179888(lbl_804CB98C->xD0, (int)lbl_804CB98C->x1C);
-    fn_8017985C(lbl_804CB98C->xD0, 0xB);
-    fn_80179864(lbl_804CB98C->xD0, 8);
-    fn_80179854(lbl_804CB98C->xD0, 95.0f);
-    fn_80179A84(lbl_804CB98C->xD0);
+    fn_80290DDC(lbl_804CB98C->help, "%s%s %s%s %s%s", fn_800CF3A4(), fn_800D0864("MMR_SELECT"), fn_800CEC24(), fn_800D0864("MMR_END"), fn_800CEB4C(), fn_800D0864("MMR_PLAY"));
+    fn_801C6D9C(lbl_804CB98C->help, 0xFF, 0xFF, 0);
+    fn_80179888(lbl_804CB98C->bar, (int)lbl_804CB98C->scroll);
+    fn_8017985C(lbl_804CB98C->bar, 0xB);
+    fn_80179864(lbl_804CB98C->bar, 8);
+    fn_80179854(lbl_804CB98C->bar, 95.0f);
+    fn_80179A84(lbl_804CB98C->bar);
     fn_8007E154();
     fn_8007E7DC(0xFF);
     fn_8007E164();

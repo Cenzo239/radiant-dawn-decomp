@@ -1,16 +1,35 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_801B00C0.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036DCE0) */
 extern "C" {
-/* picture list: open the selected picture, and mark it seen */
-struct PInfo { s8 id; u8 pad[0xF]; const char* x10; const char* x14; };
-struct LNode { LNode* prev; LNode* next; PInfo* val; };
-struct PList { u32 x0; LNode s; };
-typedef struct LData { u8 pad[0x18]; PList* list; u8 p1C[8]; int x24; u8 p28[4]; int x2C; u8 p30[8]; int x38; } LData;
-extern LData* lbl_804CB9BC;
-extern void* lbl_804CB9B8;
-extern int lbl_804CB9C0, lbl_804CB9C4, lbl_804CB9C8;
-extern u8 lbl_803CAB38[];
-extern char lbl_8036DCE0[];
+/* Scaffolding, not game code: the pool offsets of the strings of the unit's other functions. */
+#pragma push
+#pragma force_active off
+void StringPool_801B1B10(const char** p) {
+    p[0] = "TUT_CHAPTER";
+    p[1] = "TUT_CATEGORY";
+    p[2] = "TUT_INITIAL";
+    p[3] = "TUT_DATA";
+    p[4] = "MH_TUT_CHAPTER_TAB";
+    p[5] = "MH_TUT_CATEGORY_TAB";
+    p[6] = "MH_TUT_INITIAL_TAB";
+    p[7] = "MH_TUT_TAG";
+    p[8] = "MH_TUT_ITEM";
+    p[9] = "SFX_SYS_CANCEL1";
+    p[10] = "SFX_SYS_CURSOR_WINDOW_MOVE1";
+    p[11] = "SFX_SYS_MISS1";
+    p[12] = "SFX_SYS_SELECT3";
+    p[13] = "AllPush";
+    p[14] = "AllPop";
+    p[15] = "Startup";
+    p[16] = "MapReload";
+    p[17] = "UnitDispReload";
+    p[18] = "MapUpdate";
+}
+#pragma pop
+
 extern void fn_80083DC4(void*, int);
 extern void fn_80253EE4(const char*, f32);
 extern void* fn_800C3558(void);
@@ -22,7 +41,7 @@ extern void fn_801D0C68(void*, const char*);
 extern void fn_801D0C88(void*, const char*);
 extern void fn_8009E554(const char*, void*);
 
-static inline LNode* Adv(LNode* it, int n) {
+static inline TutNode* Adv(TutNode* it, int n) {
     if (n >= 0) {
         for (int k = n; k > 0; k--) it = it->next;
     } else {
@@ -34,31 +53,33 @@ static inline u32 Lk(u32* w, u32 k) {
     while (k >= 32) { k -= 32; w++; }
     return *w & (1 << k);
 }
+/* opens the chosen tutorial, if the player has met it */
 void fn_801B1B10(void) {
-    LNode* it = Adv(lbl_804CB9BC->list->s.next, lbl_804CB9BC->x2C);
+    TutNode* it = Adv(lbl_804CB9BC->list->first, lbl_804CB9BC->x2C);
     if (Lk((u32*)(lbl_803CAB38 + 0xDC), it->val->id) == 0) {
         fn_80083DC4(lbl_804CB9B8, 1);
-        fn_80253EE4(lbl_8036DCE0 + 0xAB, 0.0f);
+        fn_80253EE4("SFX_SYS_MISS1", 0.0f);
     } else if (it->val->x10 == 0 || it->val->x14 == 0) {
         fn_80083DC4(lbl_804CB9B8, 1);
-        fn_80253EE4(lbl_8036DCE0 + 0xAB, 0.0f);
+        fn_80253EE4("SFX_SYS_MISS1", 0.0f);
     } else {
         lbl_804CB9C0 = lbl_804CB9BC->x24;
         lbl_804CB9C4 = lbl_804CB9BC->x2C;
         lbl_804CB9C8 = lbl_804CB9BC->x38;
-        fn_80253EE4(lbl_8036DCE0 + 0xB9, 0.0f);
+        fn_80253EE4("SFX_SYS_SELECT3", 0.0f);
     }
 }
 static inline void Bit(u32* w, u32 k) {
     while (k >= 32) { k -= 32; w++; }
     *w |= 1 << k;
 }
+/* marks it seen and runs its scripts */
 void fn_801B1EE4(void) {
-    LNode* it = Adv(lbl_804CB9BC->list->s.next, lbl_804CB9BC->x2C);
+    TutNode* it = Adv(lbl_804CB9BC->list->first, lbl_804CB9BC->x2C);
     Bit((u32*)(lbl_803CAB38 + 0xF0), it->val->id);
     fn_801D0C68(fn_800C3558(), it->val->x10);
     fn_801D0C68(fn_800C3558(), it->val->x14);
-    fn_801D0C88(fn_800C3558(), lbl_8036DCE0 + 0x103);
-    fn_8009E554(lbl_8036DCE0 + 0x112, lbl_804CB9B8);
+    fn_801D0C88(fn_800C3558(), "TutEntryCommon");
+    fn_8009E554("ComebackFunc", lbl_804CB9B8);
 }
 }
