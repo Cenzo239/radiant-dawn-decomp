@@ -18,7 +18,7 @@ desktop app.
 2. **Never commit game data.** That means no disc image, no `main.dol`, no extracted or converted
    files, no `build/` output, no generated assembly or Ghidra output from the game. Dialogue and other
    visible game text, images, fonts, sound and keys don't belong here either, also not as arrays in
-   source files or as examples in docs. The guard can't detect those, so check them yourself. Before your
+   source files or as examples in docs. The guard finds many of these, but not all, so check them yourself. Before your
    first commit, install the guard hooks once per clone:
 
    ```sh

@@ -4,4 +4,17 @@
 # (orig/RFEE01, private/, mods/, ...). Only add files you made yourself.
 
 assets/objdiff.png
-docs/images/*.png
+docs/images/github_actions_secrets.png
+docs/images/github_build_repo_create.png
+docs/images/github_build_repo_packages.png
+docs/images/github_package_settings.png
+docs/images/github_package_settings_access.png
+
+# "text:" and "table:" skip only that rule (game text / large number tables).
+text:docs/formats/text.md                                   # invented example
+text:lib/*/dvdFatal.c                                       # SDK error screen
+text:lib/wii-ipl/libs/RVL_SDK/src/axfx/AXFXReverbHiExp.c    # SDK debug messages
+text:lib/*/pf_cp932*.h                                      # character set table
+table:lib/*/pf_cp932*.h
+table:lib/petari/src/RVL_SDK/wpad/WPADEncrypt.c             # Wii Remote extension tables
+text:tools/guard/test_content_rules.py                       # invented examples

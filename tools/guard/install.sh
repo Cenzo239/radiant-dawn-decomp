@@ -12,7 +12,7 @@ hooks=$(git rev-parse --git-path hooks)
 case "$hooks" in /*) ;; *) hooks="$PWD/$hooks" ;; esac
 dest="$common/fe10-guard"
 mkdir -p "$dest" "$hooks"
-cp tools/guard/check_game_data.py tools/guard/allow.txt "$dest/"
+cp tools/guard/check_game_data.py tools/guard/content_rules.py tools/guard/allow.txt "$dest/"
 
 for hook in pre-commit pre-push; do
     f="$hooks/$hook"

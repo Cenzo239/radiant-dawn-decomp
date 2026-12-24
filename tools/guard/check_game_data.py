@@ -20,9 +20,13 @@ the repository and rejects it when
             tools/port/gen_data.py", "Do not commit", the id/en/ja header of text_export.py)
   7. size   it is larger than --max-size (default 3 MiB)
   8. link   (pre-commit) it is a symlink into the disc, the mods folder or another absolute path
+  9. copy   it repeats a passage of the real game messages (only with orig/RFEE01 on this machine)
+ 10. text   it looks like game text: sentences in string literals, message dumps
+ 11. table  it has a large number table, base64 or hex blob that may be an image, font or sound
+            (rules 9-11: see content_rules.py)
 
 tools/guard/allow.txt lists path globs that may skip rules 3-7 (e.g. documentation
-screenshots). Nothing skips rule 1 or 2.
+screenshots), 10 and 11. Nothing skips rule 1, 2 or 9.
 
 Modes:
   pre-commit                  staged changes (git hook)
@@ -42,6 +46,9 @@ import os
 import subprocess
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content_rules  # noqa: E402
 
 MAX_SIZE_DEFAULT = 3 * 1024 * 1024
 MIN_HASH_SIZE = 32          # tiny files (empty, "1\n", ...) collide with harmless content
@@ -373,13 +380,21 @@ def read_allow(mode):
         return []
 
 
-def matches(path, pats):
-    return any(fnmatch.fnmatchcase(path, p) for p in pats)
+def matches(path, pats, rule=None):
+    """A plain glob skips every skippable rule, "text:glob" and "table:glob" only that one."""
+    for p in pats:
+        kind, sep, glob = p.partition(":")
+        if sep and kind in ("text", "table"):
+            if kind == rule and fnmatch.fnmatchcase(path, glob):
+                return True
+        elif fnmatch.fnmatchcase(path, p):
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- checks
 
-def check_blob(path, oid, data, allow, lookup, max_size, mode=None):
+def check_blob(path, oid, data, allow, lookup, max_size, mode=None, game=None):
     """Returns a list of reasons why this blob must not be committed."""
     reasons = []
     lpath = path.lower()
@@ -395,6 +410,10 @@ def check_blob(path, oid, data, allow, lookup, max_size, mode=None):
                 or "Application Support" in target or "fe10_host" in target:
             reasons.append("symlink to %s (game data stays outside git)" % target)
         return reasons
+    if b"\0" not in data[:8000]:
+        for rule, why in content_rules.check_content(path, data, game):
+            if rule == "copy" or not matches(path, allow, rule):
+                reasons.append(why)
     if matches(path, allow):
         return reasons
     base = os.path.basename(lpath)
@@ -487,7 +506,7 @@ def pre_push_revs(stdin_text):
     return revs
 
 
-def run_checks(entries, allow, lookup, max_size):
+def run_checks(entries, allow, lookup, max_size, game=None):
     problems = []
     seen = set()
     reader = BlobReader()
@@ -500,7 +519,7 @@ def run_checks(entries, allow, lookup, max_size):
             kind, data = reader.read(oid)
             if kind != "blob":
                 continue
-            reasons = check_blob(path, oid, data, allow, lookup, max_size, mode)
+            reasons = check_blob(path, oid, data, allow, lookup, max_size, mode, game)
             if reasons:
                 problems.append((path, oid, reasons))
     finally:
@@ -526,7 +545,7 @@ def report(problems, mode):
     elif mode == "pre-push":
         w("Remove the files from the commits that are not pushed yet (git rebase -i / --amend)\n"
           "before pushing. Do not push them 'just once': git history keeps them forever.\n")
-    w("A harmless source/doc file that trips rules 3-7 can be listed in tools/guard/allow.txt.\n\n")
+    w("A harmless source/doc file that trips rules 3-7, 10 or 11 can be listed in tools/guard/allow.txt.\n\n")
     return 1
 
 
@@ -538,7 +557,7 @@ def main():
     ap.add_argument("--tree", nargs="?", const="HEAD", metavar="REV", help="check one whole tree")
     ap.add_argument("--history", action="store_true", help="check every blob on every ref")
     ap.add_argument("--index", action="store_true", help="rebuild the hash index and show stats")
-    ap.add_argument("--no-hash", action="store_true", help="skip the hash index (rules 2-8 only)")
+    ap.add_argument("--no-hash", action="store_true", help="skip the rules that need the disc (1 and 9)")
     ap.add_argument("--max-size", type=int, default=int(os.environ.get("FE10_GUARD_MAX_SIZE", MAX_SIZE_DEFAULT)))
     a = ap.parse_args()
 
@@ -548,9 +567,10 @@ def main():
             print("no game-data folders found on this machine (hash rule inactive)", file=sys.stderr)
         return 0
 
-    lookup = {}
+    lookup, game = {}, None
     if not a.no_hash and not os.environ.get("CI"):
-        lookup, _ = build_index(verbose=False)
+        lookup, roots = build_index(verbose=False)
+        game = content_rules.GameText(os.path.join(r, "files", "Mess") for r in roots)
 
     if a.mode == "pre-commit":
         entries = staged_entries()
@@ -568,11 +588,11 @@ def main():
         ap.print_help()
         return 2
     mode = a.mode or ("history" if a.history else "tree " + a.tree if a.tree else "range")
-    problems = run_checks(entries, read_allow(a.mode), lookup, a.max_size)
+    problems = run_checks(entries, read_allow(a.mode), lookup, a.max_size, game)
     rc = report(problems, mode)
     if rc == 0 and not a.mode:
         print("fe10 game-data guard: %d blob(s) checked, nothing refused%s"
-              % (len(entries), "" if lookup else " (no hash index on this machine)"))
+              % (len(entries), "" if lookup else " (no disc files on this machine: rules 1 and 9 are off)"))
     return rc
 
 
