@@ -60,8 +60,7 @@ compiler).
   [dtk-template](https://github.com/encounter/dtk-template) and
   [objdiff](https://github.com/encounter/objdiff) by encounter and contributors
 - [popzol](https://github.com/popzol) for matching hundreds of functions and much of the linking and
-  data work, and [MisterPxl](https://github.com/MisterPxl) and
-  [kappuzino](https://github.com/kappuzino) for more matched functions
+  data work, and [MisterPxl](https://github.com/MisterPxl) for more matched functions
 - An anonymous donor for the library code in `lib/donor/` and help with the last open functions
 - [doldecomp/ogws](https://github.com/doldecomp/ogws),
   [koopthekoopa/wii-ipl](https://github.com/koopthekoopa/wii-ipl),
