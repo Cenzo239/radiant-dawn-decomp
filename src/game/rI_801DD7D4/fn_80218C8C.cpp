@@ -38,6 +38,14 @@ class LW { public:
 };
 struct Ctx { u8 p[0x2d]; u8 a2d; u8 a2e; u8 p2f[5]; int a34; struct { u8 p[8]; void* a8; }* a38; };
 static inline int mn(const int& a, const int& b) { return *(b < a ? &b : &a); }
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The 8-byte strings of fn_80218B38's table lbl_8038F788, in the TU's .sdata2 before this function's 0.1f (the longer
+   ones are in .rodata, from lbl_80371908). */
+extern const char lbl_804CFBE0[] = "MH_BATK";
+extern const char lbl_804CFBE8[] = "MH_BHIT";
+extern const char lbl_804CFBF0[] = "MH_BWGT";
+extern const char lbl_804CFBF8[] = "MH_BCOL";
+#endif
 void fn_80218C8C(LW* o, int x, int y, s8 k, const char* name, int n, int d, int e) {
 /*P*/
     s16 w;

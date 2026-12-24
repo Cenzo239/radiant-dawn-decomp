@@ -1,14 +1,19 @@
+#include "game/rI_801DD7D4/fn_wf.h"
 #pragma auto_inline off
 #pragma inline_max_size(20000)
 extern "C" {
-#include "game/rI_801DD7D4/fn_shop.h"
-extern u8 lbl_8038CDE8[], lbl_8038C9C8[], lbl_8038E758[], lbl_8038F494[], lbl_8038CEA8[], lbl_8038E120[];
+extern u8 lbl_8038CDE8[], lbl_8038E758[], lbl_8038F494[], lbl_8038CEA8[], lbl_8038E120[];
+extern u8 lbl_803CAB38[];
+void* fn_801E5640(void*, int, int);
+void fn_801EA538(void*, void*);
+int fn_80060754(void*);
 void* fn_800CD204(int);
 struct C4 { u8 r, g, b, a; };
+struct HB { u8 p[0x64]; void* a64; }; /* help bar */
 struct L44 { WF w; void* a40; };
 struct L50 { WF w; u8 c[4]; int a44; u8 p48[8]; };
 struct L7C { WF w; int a40; LN l44; u8 a4c, a4d, a4e; u8 p4f[5]; s16 a54, a56, a58; u8 p5a[2]; int a5c, a60; u8 p64[4]; u8 a68; u8 p69[0xb]; int a74; };
-class VA { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(void*); virtual int v34(int); virtual int v38(void*); };
+class VA { public: virtual int v08(); virtual int v0C(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(void*); virtual int v34(void*); virtual int v38(void*); };
 static inline void g2(G40* g, LN* q,  s16 x0, s16 y0, s16 x1, s16 y1, s16 ix1, s16 iy1, s16 a26, int fl) {
     wfInit(&g->w, x0, y0, x1, y1, ix1, iy1, a26, fl);
     g->w.vt = lbl_8038CAF0;
@@ -118,7 +123,7 @@ void fn_802328F8(S28* o) {
     n = newN(s3);
     n->w.id = 7;
     n->w.a28 = 8;
-    ((VA*)n)->v34((int)fn_801E7A28(l));
+    ((VA*)n)->v34(fn_801E7A28(l));
     n->a4c = 0;
     n->a68 = 0;
     n->a4e = 1;
@@ -142,8 +147,8 @@ void fn_802328F8(S28* o) {
     fn_801E5448(o, c);
     {
         void* v = *(void**)(o->a88 + 0x90);
-        W* h = fn_801E5640(o, -0x1000, 0);
-        if (h != NULL) h->x64 = (const char*)v;
+        HB* h = (HB*)fn_801E5640(o, -0x1000, 0);
+        if (h != NULL) h->a64 = v;
     }
 }
 }

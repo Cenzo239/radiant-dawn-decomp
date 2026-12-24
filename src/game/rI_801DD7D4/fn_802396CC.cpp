@@ -1,11 +1,10 @@
 /* Archive/file entry manager: open an entry from the disc (DVDOpen-style task at +0x6C), allocate its
    buffer and start the first read. Same allocation inlines as fn_8023AC14.cpp. */
-#include "game/rI_801DD7D4/fn_fe.h"
+#include "game/rI_801DD7D4/fe_tu.h"
 extern "C" {
 extern s8 lbl_804CAA9C;
 extern void* lbl_804CBF90;
 extern void* lbl_804CBF94;
-extern char lbl_80372758[];
 void fn_8023B5B0(FE*, const char*);
 char* fn_80291314(const char*, int);
 int fn_80291188(const char*, const char*);
@@ -102,6 +101,8 @@ static inline void* head2(u32 size, int& h, int& p, int& m) {
     if (p == 0) { fn_8007914C(); fn_8023DE84(); }
     return (void*)p;
 }
+#pragma pool_strings on
+#pragma readonly_strings on
 static inline BOOL hasExt(const char* name, const char* const& ext) {
     char* p = fn_80291314(name, '.');
     if (p != NULL) return fn_80291188(p, ext) == 0;
@@ -109,9 +110,9 @@ static inline BOOL hasExt(const char* name, const char* const& ext) {
 }
 static inline u32 getFl(const char* name) {
     u32 x = 0;
-    if (hasExt(name, lbl_80372758)) x |= 0x0C000000;
-    if (hasExt(name, lbl_80372758 + 5)) x |= 0x08000000;
-    if (hasExt(name, lbl_80372758 + 10)) x |= 0x04000000;
+    if (hasExt(name, ".cmp")) x |= 0x0C000000;
+    if (hasExt(name, ".pak")) x |= 0x08000000;
+    if (hasExt(name, ".cms")) x |= 0x04000000;
     return x;
 }
 extern "C" {

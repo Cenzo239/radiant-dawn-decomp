@@ -1,38 +1,13 @@
-/* Archive/file entry manager: file statics at lbl_80425478 (two entry lists, a lock object, queues, loader thread). */
-#include "game/rI_801DD7D4/fn_thp.h"
-#include "game/rI_801DD7D4/vobj.h"
+/* Archive/file entry manager: small functions (init, name normalisation, unpacking an archive, messages to the
+   loader thread, lookups). The unit's variables are in fe_tu.h. */
+#include "game/rI_801DD7D4/fe_tu.h"
 #pragma auto_inline off
 
-struct FE {
-    void* vt;
-    int a4;
-    int a8;
-    char name[0x3F];
-    u8 a4b;
-    u32 hash;
-    volatile u32 flags;
-    u16 rc;
-    u8 a56;
-    u8 p57;
-    u32 a58;
-    FE* parent;
-    u32 data;
-    u32 size;
-    u32 pos;
-};
 struct Ent { int a0; char* name; u32 data; u32 size; };
 struct Hdr { int a0; u16 count; u16 a6; Ent ent[1]; };
 struct Lmsg { u8 kind; u8 p[3]; int a4; int a8; };
 
 extern "C" {
-static u8 sA[0xC];
-static u8 sB[0xC];
-static u8 sPad[0xC];
-static u8 sLock[0x1C];
-static u8 sQ1[0x20];
-static u8 sQ2[0x20];
-static u8 sThread[0x318];
-static u8 sStack[0x2000];
 extern u8 lbl_804CBF98;
 extern void* lbl_804CBF9C;
 extern void* lbl_804CBFA0;
@@ -171,7 +146,6 @@ void fn_8023BE80(int, int b, int, int a) {
     m->a8 = b;
     fn_8031D284(sQ1, m, 1);
 }
-extern u8 lbl_80390C58[];
 void fn_80079210(void*);
 #if TARGET_PC
 FE10_PROTO FE* fn_8023DCC0(p32arg);

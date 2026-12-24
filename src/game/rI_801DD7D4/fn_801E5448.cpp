@@ -217,6 +217,16 @@ void fn_801E6D0C(void) {
     }
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* The empty string that starts the name table lbl_8038CC64 (fn_801E7204: "", "MPID_MUSTON", ...); its
+   longer strings are in .rodata. It went to .sdata2 here in the original TU, before fn_801E6D40's 0.0f. */
+extern const char lbl_804CF908[4];
+#pragma push
+#pragma explicit_zero_data on
+__declspec(section ".sdata2") const char lbl_804CF908[4] = "";
+#pragma pop
+#endif
+
 void fn_801E6D40(void) { fn_80253EE4(lbl_8038CC80, 0.0f); }
 
 void fn_801E6D50(void* a, void* parent) {

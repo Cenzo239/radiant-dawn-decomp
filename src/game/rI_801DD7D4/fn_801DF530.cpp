@@ -61,7 +61,6 @@ class WV { public: virtual void v08(); virtual void v0C(); virtual void v10(); v
 static inline void ALPHA(f32 f) { fn_8007E154(); fn_8007E720(f); fn_8007E164(); }
 
 extern "C" {
-extern char lbl_8036ED60[];
 extern u8 lbl_8041EB20[0x100];
 int fn_800CA3DC(const char*, f32, int);
 void fn_80080B70(int, f32);
@@ -72,9 +71,26 @@ void fn_80253EE4(const char*, f32);
 }
 class AV { public: void* x0; virtual int v8(); virtual int vC(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1C(); virtual int v20(); virtual int v24(); virtual int v28(); virtual int v2C(); virtual int v30(); virtual int v34(); virtual int v38(); virtual int v3C(); virtual int v40(); virtual int v44(); virtual int v48(); virtual int v4C(); virtual int v50(); virtual int v54(); virtual int v58(); virtual int v5C(); virtual int v60(); virtual int v64(); virtual int v68(); virtual int v6C(); virtual int v70(); virtual int v74(); virtual int v78(); virtual int v7C(); virtual int v80(); virtual int v84(); virtual int v88(); virtual int v8C(); virtual int v90(); virtual int v94(); virtual int v98(); virtual int v9C(); virtual int vA0(); virtual int vA4(); virtual int vA8(); virtual int vAC(); virtual int vB0(); virtual int vB4(); virtual int vB8(); virtual int vBC(); virtual u32 vC0(int); virtual int vC4(); virtual int vC8(); virtual int vCC(); virtual int vD0(); 
   u8 p8[0x18]; const char* x20; };
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036ED60: "M_ASK_Y", "M_ASK_N", "") */
+#if !TARGET_PC
+/* Pool order: the TU's strings start with the two labels of fn_801DFF2C, ahead of the "" used
+   here, and its .sdata2 has that function's 10.0f (lbl_804CF8A0) ahead of fn_801DF814's 0.5f
+   (probably made by an earlier sibling of fn_801DFF2C that the link dropped). This dead helper
+   (force_active off, dead-stripped; declared, so the TU generator keeps it) makes the three. */
+extern "C" void fe10_pool_order_801DF530(const char** s, volatile f32* f);
+#pragma push
+#pragma force_active off
+extern "C" void fe10_pool_order_801DF530(const char** s, volatile f32* f) {
+    s[0] = "M_ASK_Y";
+    s[1] = "M_ASK_N";
+    f[0] = 10.0f;
+}
+#pragma pop
+#endif
 static inline const char* txt(AV* o) {
     if (o->x20) return fn_800D0864(o->x20);
-    return lbl_8036ED60 + 0x10;
+    return "";
 }
 extern "C" void fn_801DF530(AV* o) {
     /*P*/
@@ -126,11 +142,8 @@ extern char lbl_804CA940[4];
 unsigned long strlen(const char*);
 char* strcpy(char*, const char*);
 char* fn_8029135C(char*, const char*);
-#if TARGET_PC
-/* Host: __alloca is __builtin_alloca (mwcc_compat.h) */
-#else
-void* __alloca(unsigned int);
-#endif
+/* (__alloca is the compiler's: declared here it would be an ordinary function of this file's
+   namespace in the generated TU; host: __builtin_alloca, mwcc_compat.h) */
 }
 static inline f32 yOf(AV* o, int a) { s16 h7 = o->vC4(); int dd = h7 - (s16)o->vCC(); return dd + a; }
 static inline f32 xOf(AV* o, const char* s) { s16 h7 = o->v50(); return (h7 - fn_800CA3DC(s, 1.0f, -1)) >> 1; }

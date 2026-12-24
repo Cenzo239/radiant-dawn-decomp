@@ -1,16 +1,9 @@
-/* THP read thread: file statics at lbl_804209C0 (queues, messages, thread, stack). */
+/* THP read thread: creates and starts it. Its queues, messages, thread and stack are in thp_read_bss.h. */
 #include "game/rI_801DD7D4/fn_thp.h"
+#include "game/rI_801DD7D4/thp_read_bss.h"
 #pragma auto_inline off
 
 extern "C" {
-static u8 sFree[0x20];
-static u8 sRead[0x20];
-static u8 sRead2[0x20];
-static u32 mFree[10];
-static u32 mRead[10];
-static u32 mRead2[10];
-static u8 sThread[0x318];
-static u8 sStack[0x1000];
 void fn_80237B78(void*);
 extern int lbl_804CBF70;
 int fn_802F6C90(void*, void*, int, int, int);

@@ -1,14 +1,9 @@
-/* THP video decode thread: file statics at lbl_80421DB0. */
+/* THP video decode thread. Its thread, stack, queues and messages are in thp_video_bss.h. */
 #include "game/rI_801DD7D4/fn_thp.h"
+#include "game/rI_801DD7D4/thp_video_bss.h"
 #pragma auto_inline off
 
 extern "C" {
-static u8 sThread[0x318];
-static u8 sStack[0x1000];
-static u8 sQ1[0x20];
-static u8 sQ2[0x20];
-static u32 mQ1[3];
-static u32 mQ2[3];
 void fn_80237E24(void*);
 void fn_80237EF0(void*);
 extern int lbl_804CBF78;

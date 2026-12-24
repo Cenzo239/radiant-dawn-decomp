@@ -62,19 +62,7 @@ void fn_8022EF60(PO* o) {
     fn_801E5448(o, o->x6c);
 }
 
-#pragma pool_strings on
-const char* dummy1(int i) {
-    switch (i) {
-    case 0: return "";
-    case 1: return "MJID_FSHOP";
-    case 2: return "RID_BASE_SHOP_TALK_CHIP";
-    case 3: return "SFX_SYS_MISS1";
-    case 4: return "SFX_SYS_SELECT1";
-    case 5: return "SFX_SYS_CANCEL1";
-    case 6: return "SFX_SYS_MSG_OK1";
-    }
-    return 0;
-}
+extern char lbl_80372600[]; /* string pool of the shop scene */
 void* fn_8010B228(const char*);
 extern void** lbl_804CB814;
 extern u8 lbl_803CAB38[];
@@ -95,7 +83,7 @@ void fn_802319E8(void) {
     void* k;
     int i;
     Un* u;
-    k = fn_8010B228("IID_COIN");
+    k = fn_8010B228(lbl_80372600 + 0x62); /* "IID_COIN" */
     for (u = (Un*)lbl_804CB814[0]; u; u = nx) {
         nx = u->next;
         if (fn_80231968(u, k)) return;

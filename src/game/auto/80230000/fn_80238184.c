@@ -1,6 +1,6 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/rI_801DD7D4/thp_video_bss.h"
 s32 fn_8031D34C();
-extern u8 lbl_804230E8[0x38];
 
 s32 fn_80238184(s32 arg0) {
     s32 sp8;

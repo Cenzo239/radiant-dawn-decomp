@@ -398,7 +398,6 @@ struct S4C2 { u8 p[0x40]; void* a40; u8 p44[4]; int a48; };
 /* fn_8021D964: near miss, see wip/fn_8021D0BC.cpp */
 bool fn_8021D964(const S4C2* o);
 
-extern "C" double __fabs(double);
 struct S48 { u8 p[0x40]; f32 a40; u8* a44; };
 bool fn_8021E9A4(const S48* o) {
     int n = fn_8011B8A4(o->a44 + 0x12c); f32 a = o->a40; return (f32)__fabs((f32)n - a) >= 1.1920929e-07f;

@@ -258,19 +258,21 @@ extern char lbl_8038D668[];
 void fn_801E40B0(void*, int);
 
 typedef struct RS { u32 x0; u32 x4; u32 x8; u8 xc; u8 xd; u8 xe; } RS;
+/* The same state block with its fields. A macro at file scope, not inside fn_801FB560: the link unit emits the functions
+   in address order, so a macro defined in a body would stay in force for the functions of this file that follow it. */
+#define RSTATE ((RS*)lbl_803CA870)
 
 #pragma use_lmw_stmw on
 void fn_801FB560(Proc* o) {
-    #define s ((RS*)lbl_803CA870)
-    switch (s->xc) {
+    switch (RSTATE->xc) {
     case 0x81: {
         UnitH* u;
         LM* m = o->x4c;
         u = (UnitH*)fn_801E9B28(m);
         if (u != NULL) {
-            s->x4 = lbl_803CA870[0];
-            fn_800453B4(s, 5);
-            s->xe = m->x50;
+            RSTATE->x4 = lbl_803CA870[0];
+            fn_800453B4(RSTATE, 5);
+            RSTATE->xe = m->x50;
             if (u->h && (fn_801116B8(u)->x0 & 0x100) && (*(u32*)((u8*)lbl_803CA870[0] + 0x10c) & 0x800000)) {
                 u->h = 0;
                 fn_80081194(lbl_8038D668, o);
@@ -352,8 +354,6 @@ void fn_801FBC34(PR* o) {
     }
 }
 
-
-#undef s
 typedef struct Pt { s16 x, y; } Pt;
 class WV {
 public:

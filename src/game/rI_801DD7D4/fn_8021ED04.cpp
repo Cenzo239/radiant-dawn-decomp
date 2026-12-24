@@ -1,6 +1,5 @@
 #include "game/rI_801DD7D4/types.h"
 #pragma auto_inline off
-#pragma pool_strings on
 extern "C" {
 struct C4 { u8 r, g, b, a; };
 void fn_8007E154(void);
@@ -34,6 +33,8 @@ int fn_801E733C(void*);
 #endif
 void fn_80291CEC(int, char*, int);
 extern u8 lbl_803E7290[];
+extern char lbl_80371B80[]; /* string pool: +0xc6 "MESS_EDU_SKL_SKILLITEM", +0xdd "\x81\x7c\x81\x7c\x81\x7c" (three full-width
+                               minus signs), +0xe4 "MESS_SHOPINFO_NUM", +0xf6 "MESS_SHOPINFO_HAVE" */
 struct D44 { u8 p[0x44]; };
 struct FontV : D44 { virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(int, int, int); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual int v4c(); };
 #define FONT ((FontV*)lbl_803E7290)
@@ -44,32 +45,14 @@ struct MV {
 };
 #define SCALE(k) fn_8007E154(); fn_8007E720(k); fn_8007E164();
 #define FLAGS(o, m) fn_8007E154(); fn_8007E174(0, (u16)(o->flags | m)); fn_8007E164();
-void dummy1(const char** p) {
-    *p = "+0000";
-    *p = "+%4d";
-    *p = "MESS_EDU_EXP_BONUS";
-    *p = "%s #C%02x%6d#c P";
-    *p = "%s #C%02x%9d#c P";
-    *p = "--";
-    *p = "%2d";
-    *p = "        ";
-    *p = "    ";
-    *p = "%s #C01%2d#c%s%s #C01%s";
-    *p = "BMI_LV";
-    *p = "BMI_EX";
-    *p = "%s #C%02x%2d#c%s%s #C01%s";
-    *p = "SFX_SYS_ALLOT_EVENT_EXP1";
-    *p = "\x0a";
-    *p = "";
-    *p = "SFX_SYS_CAPACITY_UP1";
-}
-
 static inline s16 gx(MV* o) { return o->tx; }
 void fn_8021ED04(MV* o) {
 /*P*/
+const char* b1;
 s16 x;
 s16 w;
 int e;
+const char* b2; /* declared after e: it takes the higher register */
 int r2;
 s16 y;
 int y3;
@@ -95,7 +78,8 @@ int k;
     fn_8007E164();
     w = (s16)((s16)(o->ix1 - o->ix0) - o->tx * 2);
     ty = (0x1c - fn_800CB0FC(1.0f, -1)) >> 1;
-    s0 = fn_800D0864("MESS_EDU_SKL_SKILLITEM");
+    b1 = lbl_80371B80;
+    s0 = fn_800D0864(b1 + 0xc6);
     fn_800CB278((s16)(x + ((w - (s16)fn_800CA3DC(1.0f, s0, -1)) >> 1)), (s16)(y + ty), 0x1e, s0);
     y = y + 0x1a;
     if (o->a40 != NULL) {
@@ -108,15 +92,16 @@ int k;
         FONT->v18(xx, yy, o->a40->a16 + 0x81);
         FLAGS(o, 3)
     } else {
-        s4 = "\x81\x7c\x81\x7c\x81\x7c";
+        s4 = b1 + 0xdd;
         k = (s16)fn_800CA3DC(1.0f, s4, -1);
         fn_801E6DA0((s16)(x + ((w - k) >> 1)), (s16)(y + ty), 0x1f, s4);
     }
     y3 = y + 0x1c;
-    s2 = fn_800D0864("MESS_SHOPINFO_NUM");
+    b2 = lbl_80371B80;
+    s2 = fn_800D0864(b2 + 0xe4);
     cw = (s16)fn_800CA3DC(1.0f, s2, -1);
     y2 = (s16)y3 + ty;
-    fn_800CB278(x, (s16)y2, 0x1e, fn_800D0864("MESS_SHOPINFO_HAVE"));
+    fn_800CB278(x, (s16)y2, 0x1e, fn_800D0864(b2 + 0xf6));
     e = x + w;
     r2 = e - cw;
     fn_800CB278((s16)r2, (s16)y2, 0x1e, s2);
@@ -127,7 +112,7 @@ int k;
         fn_80176F7C(r2 - 8, y2, 0, 0, fn_801E733C(o->a40));
         fn_80080308();
     } else {
-        s3 = "\x81\x7c\x81\x7c\x81\x7c";
+        s3 = b2 + 0xdd;
         k2 = (s16)fn_800CA3DC(1.0f, s3, -1);
         fn_800800D4(5);
         fn_80080508(*fn_800CD204(0x1f));

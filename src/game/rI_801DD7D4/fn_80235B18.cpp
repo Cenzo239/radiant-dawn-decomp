@@ -25,6 +25,17 @@ void fn_80022158(int,int,int);
 void fn_80306E3C(int, C2);
 void fn_80306EA0(int, C4);
 void fn_80306FD8(int,int,int,int,int);
+void fn_80305C94(void*, int, int, int, int, int, f32, f32, f32);
+/* GXInitTexObjLOD of one plane, inlined three times in fn_80235FF4. The original pool has the
+ * 0.0f (0x804CFF78) before the colours below, although only fn_80235FF4 uses it: a plain static
+ * function here pools it in that place. The linker strips the out-of-line copy. */
+#pragma push
+#pragma auto_inline on
+#pragma force_active off
+static void planeLOD(void* obj, int filter) {
+    fn_80305C94(obj, filter, filter, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+}
+#pragma pop
 static const C2 kA = {-90, 0, -114, 135};
 static const C4 kB = {0, 0, 0xE2, 0x58};
 static const C4 kC = {0xB3, 0, 0, 0xB6};
@@ -91,7 +102,6 @@ void fn_80235B18(void) {
 }
 void DCInvalidateRange(void*, u32);
 void fn_80305A40(void*, void*, u16, u16, int, int, int, int);
-void fn_80305C94(void*, int, int, int, int, int, f32, f32, f32);
 void fn_80022254(void*, int);
 void fn_80304314(int, int, int);
 #define FF (*(volatile s16*)0xCC008000)
@@ -110,14 +120,14 @@ void* y, void* u, void* v, s16 x0, s16 y0, s16 z0, const C4* c, s16 w, s16 h, s1
     if (w == tw && h == th) same = 1;
     wr = same == 0;
     fn_80305A40(ty, y, w, h, 1, 0, 0, 0);
-    fn_80305C94(ty, wr, wr, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+    planeLOD(ty, wr);
     fn_80022254(ty, 0);
     h2 = h >> 1; w2 = w >> 1;
     fn_80305A40(tu, u, w2, h2, 1, 0, 0, 0);
-    fn_80305C94(tu, wr, wr, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+    planeLOD(tu, wr);
     fn_80022254(tu, 1);
     fn_80305A40(tv, v, w2, h2, 1, 0, 0, 0);
-    fn_80305C94(tv, wr, wr, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+    planeLOD(tv, wr);
     fn_80022254(tv, 2);
     fn_80306EA0(3, *c);
     fn_80304314(0x80, 7, 4);
