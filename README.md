@@ -17,11 +17,13 @@ port for macOS, Linux and Windows, built from this decompilation.
 - **About half of the data** is defined in C so far. The build takes the rest from your own
   `main.dol`.
 
-## No game data
+## No game files
 
-This repository contains no game data: no disc image, `main.dol`, assets, text or generated
-assembly. You need your own legally obtained copy of the game. A guard (`tools/guard/`) checks
-every push and pull request.
+This repository contains no disc image, no `main.dol` and no game assets: no graphics, fonts, music,
+videos or story text. The source does contain the tables and internal strings that are compiled into
+`main.dol`, such as IDs, file names and debug messages, and a small amount of assembly. You need your
+own legally obtained copy of the game. A guard (`tools/guard/`) checks every push and pull request for
+game files.
 
 ## Building
 

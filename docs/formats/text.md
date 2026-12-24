@@ -31,12 +31,13 @@ control commands; `0x0A` is a line break inside a balloon. `#` starts an
 inline formatting code (UI text). `@{0}` style placeholders appear in UI
 strings that are filled by the game (`MESS_EDU_EXP_ASSIGN_CONFIRM`).
 
-Example (`e_c0314.m`, `MS_0314_OP_01_04`), rendered by `mess.py`:
+Example with invented text (the layout is that of a real scene message), as
+`mess.py` renders it:
 
 ```
-[FL:MICAIAH,PELLEAS,TAURONEO][BO][R上下会話][Speaker:01][ec][Say:1D]You can't
-be serious, Your Majesty![eo][A][F:*][F:H]
-[Speaker:10][F:s][Say:0D]But, I am. [W3]Don't you see?![W4]
+[FL:MICAIAH,PELLEAS,TAURONEO][BO][R上下会話][Speaker:01][ec][Say:1D]This is
+the first example line.[eo][A][F:*][F:H]
+[Speaker:10][F:s][Say:0D]And this one [W3]has two pauses.[W4]
 ```
 
 ### Control commands
