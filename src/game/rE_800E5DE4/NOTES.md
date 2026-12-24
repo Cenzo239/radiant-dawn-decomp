@@ -1,5 +1,10 @@
 # Region E: 0x800E5DE4..0x801059EC
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 121 source files in
+> this folder define 466 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 389 functions match byte for byte (`python3 -I tools/check_func.py <file>` prints MATCH for every file).
 
 | File | Functions | Range |
@@ -32,6 +37,8 @@ Shared headers: `types.h` (basic types and core structs), `mapunit.h` (the `MapU
 The full list of matched functions is the `OK` output of the checker for each file. Every function from 800E5DE4 to 800E7CC4 and from 800E7E70 to 800E9DA4 is matched except the ones listed below.
 
 ## Not matched / wip
+
+*History: all of these functions match now.*
 - `wip/fn_800EB410.c`: 3 of 39 words differ. The original emits `addi r31,r31,lbl@l; addi r3,r31,0`. The 14 class descriptors at `lbl_80384300..` are separate statics in the same TU, and MWCC addresses them all off one base register. I couldn't reproduce this with externs.
 - `wip/fn_800F7BF4.c`: 5 of 68 words, a register swap only.
 - `wip/fn_800F8294.c`: instruction order after the `fn_801142F0` call (the `frsp` copy).
@@ -65,7 +72,7 @@ The full list of matched functions is the `OK` output of the checker for each fi
 | `fn_800ECCCC_c.cpp`, `fn_800ED7E4.cpp`, `fn_800ED24C.cpp`, `fn_800EBB74.cpp`, `fn_800EE324.cpp` | 800ECCCC, 800ED7E4, 800ED24C, 800EBB74, 800EE324 |
 | `fn_800EAD10.c`, `fn_800EC0C8.c`, `fn_800E7DDC.c` | 800EAD10, 800EB274, 800EC0C8, 800E7DDC |
 
-`wip/round6_near_misses.txt` still lists the functions above: its entries for them are out of date. The wips `fn_800E7DDC.c` and `fn_800F634C.c` were solved and removed.
+`wip/round6_near_misses.txt` still lists the functions above: its entries for them are out of date. The wips `fn_800E7DDC.c` and `fn_800F634C.cpp` were solved and removed.
 
 Caveats on round 8 matches (they match, but may not be the original source):
 - Files with a string pool define a dummy function (`pool_7d50`, `pool_7ba4`, `pool_707c`, `pool_72a0`) that exists only to place the strings at the right offsets. It isn't in symbols.txt and must not be linked as real code.

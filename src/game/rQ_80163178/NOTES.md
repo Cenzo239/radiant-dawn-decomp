@@ -1,5 +1,10 @@
 # Region rQ_80163178 (0x80163178..0x8016CAEC, 0x8016CB18..0x80175E40)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 68 source files in
+> this folder define 226 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 89 functions match byte for byte here (0x52A0 bytes). The script pass in `src/game/auto` had already matched 72 of the region's 224, so 63 functions (0xCBE4 bytes) are left. Each file below prints `MATCH` with `python3 -I tools/check_func.py <file>`.
 
 Shared headers: `base.h` (basic types, `Proc`, copied from rM), `types.h` (`Unit`, `Map`, `AiAct`, `AiCfg`), `common.h` (filter classes, `UnitGet`, `MapOutU`).

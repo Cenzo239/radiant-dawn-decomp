@@ -1,5 +1,10 @@
 # Region rM_8014C9F8 (0x8014C9F8..0x80163164)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 78 source files in
+> this folder define 290 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 254 of 302 functions match byte for byte: 0x11AF4 of 0x1676C bytes (78.8%). Each of the 10 files below, and the 20 files listed under Round 13, prints `MATCH` with `python3 -I tools/check_func.py <file>`. The region has no real paired-single math, so every `psq_st`/`psq_l` here is an FP save or restore.
 
 Shared headers: `types.h` (basic types, `Proc`, process API), `win.h` (talk window), `ai.h` (`Unit`, `Map`, AI state).

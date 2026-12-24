@@ -1,5 +1,10 @@
 # Region rT: 0x80026898..0x8002DDD4, 0x80042914..0x8004A6F4, 0x8004A70C..0x8004B870
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 23 source files in
+> this folder define 118 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 111 functions match, 0x4930 bytes (18,736). Each file below prints MATCH with
 `python3 -I tools/check_func.py <file> -v`. In 0x80042914..0x8004B870, 19 functions are still open
 (14,132 bytes). The 0x80026898..0x8002DDD4 range wasn't worked on in the latest round.

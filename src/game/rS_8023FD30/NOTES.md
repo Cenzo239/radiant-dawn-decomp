@@ -1,5 +1,10 @@
 # Region S: 0x8023FD30..0x8024C57C and 0x8024CAD0..0x8025EBF0
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 56 source files in
+> this folder define 269 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 239 functions match (101,928 bytes). Every `.cpp` directly in this directory prints `MATCH`. Attempts that don't match are in `wip/`.
 
 ## Files

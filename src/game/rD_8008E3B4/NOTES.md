@@ -1,5 +1,10 @@
 # Region 0x8008E3B4..0x800A3D24 notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 34 source files in
+> this folder define 509 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 ## Status
 
 506 functions match: 131 from round 1, 260 from round 2 and 115 (25,444 bytes) from round 12. Each
@@ -254,7 +259,7 @@ file's declarations by `tools/equiv/mkself.py`:
 | `equiv/fn_8009999C.cpp` | fn_8009999C | 244 | fragment + `fn_80098AB8.cpp` |
 | `equiv/fn_8009AB90.cpp` | fn_8009AB90 | 76 | 1 word: `fmuls` operand order |
 | `equiv/fn_8009EEEC.cpp` | fn_8009EEEC, fn_8009F1A8 | 700 + 488 | `evAny` and `clearUnitFlags` rewritten (the round 12 copies were lost); EEEC needs `use_lmw_stmw on` |
-| `equiv/fn_800A0998.cpp` | fn_800A0998 | 388 | needs `use_lmw_stmw on` |
+| `equiv/fn_800A04C8.cpp` | fn_800A0998 | 388 | needs `use_lmw_stmw on` |
 | `equiv/fn_800A1848.cpp` | fn_800A1848 | 268 | |
 | `equiv/fn_800A3D24.cpp` | fn_800A3D24 | 100 | new, hand-written static initialiser (base vtable, three table pointers, derived vtable) |
 

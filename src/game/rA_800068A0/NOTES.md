@@ -1,5 +1,10 @@
 # Region A (0x800068A0..0x80025A74) notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 90 source files in
+> this folder define 373 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 322 functions match here (180 + 100 in the fifth round + 24 in the ninth + 11 in the tenth + 7 in the fourteenth), not counting the
 script-matched ones in `src/game/auto`. Every main file prints `MATCH` with
 `python3 -I tools/check_func.py src/game/rA_800068A0/<file> -v`.

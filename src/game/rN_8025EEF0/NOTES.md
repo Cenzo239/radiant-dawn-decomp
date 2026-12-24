@@ -1,5 +1,10 @@
 # Region 0x8025EEF0..0x8028BC54 notes
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 136 source files in
+> this folder define 376 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 ## Status
 
 316 of 380 functions match, 84464 (0x149F0) of 0x2CD64 bytes (46%). Before round 13 the count was 298 functions and 57636 bytes (taken from `matched_names`; this header had said 295 and 0xDF9C). Round 13 added 18 functions and 26828 bytes (0x68CC). Every `.cpp` directly in this folder prints
@@ -41,7 +46,7 @@ The region is game code, not a library. The only library trace is the NW4R asser
 | `fn_8027F7DC.cpp` | 4 | Three proc teardowns with an inlined vector destructor; `fn_8028BBD0` |
 | `fn_80286FC0.cpp` | 1 | Item preview model draw |
 | `fn_802758B0.cpp` | 1 | Conversation room: header bar |
-| `fn_8026BBE8.cpp` | 1 | Title press-start screen setup |
+| `fn_8026B96C.cpp` | 1 | Title press-start screen setup |
 | `fn_802676A0.cpp` | 1 | Unit slot menu: swap two slots, close the gap |
 | `fn_802692FC.cpp` | 1 | Unit slot menu: fill the three groups, create bars |
 | `fn_80271EF8.cpp` | 1 | Slide proc setup: allocates three drawer objects per side |
@@ -282,7 +287,7 @@ Added 7 functions, 6784 bytes (0x1A80). All print MATCH with `python3 -I tools/c
 | `fn_80280DF8.cpp` | fn_80280DF8 | 0x64 | Create a proc unless the boot string matches (old wip, 1 extra word) |
 | `fn_80280CB4.cpp` | fn_80280CB4 | 0xF4 | Countdown bars: state block and window/deadcount.cms (old wip, 2) |
 
-New or improved `wip/` near misses (comment in each file): `fn_802828B4_r17.cpp` (31 positional, the 0x1A flag term is solved), `fn_8027C5CC_r17.cpp` (2 words), `fn_80270348_r17.cpp` (26 lines, from 38), `fn_80287358.cpp` (93 lines, registers only), `fn_8026E9DC.cpp` (95 lines, fresh), `fn_802811E8.cpp` (225 lines, registers only, fresh), `fn_80280060_r17.cpp` (16 lines). The older wip copies of the matched functions are left as they were.
+New or improved `wip/` near misses (comment in each file): `fn_802828B4_r17.cpp` (31 positional, the 0x1A flag term is solved), `fn_8027C5CC_r17.cpp` (2 words), `fn_80270348_r17.cpp` (26 lines, from 38), `fn_80287358.cpp` (93 lines, registers only), `fn_8026E9DC.cpp` (95 lines, fresh), `fn_802811E8.cpp` (225 lines, registers only, fresh), `fn_80280060.cpp` (16 lines). The older wip copies of the matched functions are left as they were.
 
 Lessons:
 - **Assignment in the loop condition** (`if (k >= (st = lbl_804CC004)->listCount) break;`) swapped two volatile registers in a loop that no declaration or statement order fixed (fn_802644CC, 9 words to 0).

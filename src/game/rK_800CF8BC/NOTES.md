@@ -1,5 +1,10 @@
 # Region rK_800CF8BC (0x800CF8BC..0x800E1DDC)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 41 source files in
+> this folder define 452 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 330 of 381 functions match byte for byte: 0xD42C of 0x12520 bytes (72%). Each `.cpp` file here prints `MATCH` with `python3 -I tools/check_func.py <file> -v`.
 
 | File | Matches | Bytes | Contents |
@@ -38,7 +43,7 @@ Shared headers: `types.h` (`Pad`, `TileList`, `Menu`, `MapSelProc`) and `menu.h`
 | `fn_800CCF84.cpp` | 12 | 0x62C | Startup and shutdown: archive load lists, reset state |
 | `fn_800CE04C.cpp` | 7 | 0xA60 | Sprite sheet object: file load, palette tint, blink, three draws |
 | `fn_800CEB4C.cpp` | 16 | 0xD44 | Button prompt strings per controller type |
-| `fn_800D3218.cpp` | 1 | 0x184 | Layout part fade |
+| `fn_800D2690.cpp` | 1 | 0x184 | Layout part fade |
 | `fn_800D5448.cpp` | 1 | 0x23C | Menu create |
 | `fn_800D5798.cpp` | 1 | 0x164 | Menu item list build |
 | `fn_800D9AC8.cpp` | 2 | 0x388 | UnitMovePos and UnitMoveRoute, with the unit lookup in place |
@@ -62,6 +67,8 @@ Near misses from this round: `wip/fn_800CCF84.cpp`, `wip/fn_800DC770.cpp`, `wip/
 **Next leads:** `fn_800D70F4` (2 words), `fn_800CD5F4` and `fn_800DC770` (10 and 5), `fn_800DE534` (9), `fn_800DA430` (8), then `fn_800D6EE4`, `fn_800D724C` and `fn_800D7778`, which are still not attempted. `fn_800D724C` is `fn_800D6EE4`'s loop inlined several times, so it should follow once that one matches. It needs the pool at `lbl_8036651C`.
 
 ## Near misses in `wip/`
+
+*History: all of these functions match now.*
 
 One file per source file, each function with a comment giving the words that differ. They were cut from the compiled files by script, so they aren't compiled and use the declarations of the matching `.cpp`.
 
@@ -145,7 +152,7 @@ as const& or re-reading p->name did not help.
 
 From this round a function is done at one of two levels: exact (`check_func.py --strict-references` prints MATCH, file in this folder) or functionally equal (`check_regs.py <file> --extra "-i src/game/rK_800CF8BC -i src/game/rK_800CF8BC/wip"` prints `renamed` or `regs`, file in `equiv/`). Every `equiv/` file compiles on its own: it is the parent file's helper block with the exported bodies turned into prototypes, plus the function.
 
-Exact (1 function, 512 bytes): `fn_800D194C.cpp` (movie process draw). The old 10-word miss was the stack order of the two bar colours; a wrapper around `BarTop` (`BarTopW`) fixed it.
+Exact (1 function, 512 bytes): `fn_800D1818.cpp` (movie process draw). The old 10-word miss was the stack order of the two bar colours; a wrapper around `BarTop` (`BarTopW`) fixed it.
 
 Functionally equal (14 functions, 6,608 bytes):
 
@@ -169,7 +176,7 @@ Still class `other`: 800D9FA8 (one prologue `mr` placed differently; both wip ve
 Caveats for a port:
 - `fn_800CFCB4_i` and `fn_800D5B4C_i` are local `static inline` copies of matched functions that the original inlines. A port should call the real ones.
 - `fn_800E28E4`: `*(VW3*)&t = *(VW3*)&v` and the early declaration of `t` only reproduce a word copy at the original stack slot; the source most likely has `Vec t = v;`.
-- `BarTopW` in `fn_800D194C.cpp` and the buffer order in `fn_800E24F8` are stack-slot fixes.
+- `BarTopW` in `fn_800D1818.cpp` and the buffer order in `fn_800E24F8` are stack-slot fixes.
 
 Lessons:
 - A fragment that comes out much shorter than the original usually calls a neighbour the original inlined. Removing the exported bodies from the parent removes that inlining; put the callee back as a `static inline` copy (three functions, 1.5 KB).

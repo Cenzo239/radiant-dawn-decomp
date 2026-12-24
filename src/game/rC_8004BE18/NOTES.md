@@ -1,5 +1,10 @@
 # Region rC_8004BE18 (0x8004BE18..0x80052534)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 38 source files in
+> this folder define 292 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 276 of 291 functions match byte for byte. They're spread over 23 files (`fn_*.cpp`, one per run of
 neighbouring matched functions). Every file prints `MATCH` with `python3 -I tools/check_func.py <file>`.
 The files are **C++** (`.cpp`), and every function is `extern "C"` so it keeps its `fn_` name.

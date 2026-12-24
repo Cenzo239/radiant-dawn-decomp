@@ -6,6 +6,10 @@ Every further exact function (or fixed library source) should be able to replace
 touching anything by hand. The per-function files under `src/game/` stay the source of truth; all
 build config is generated.
 
+**State on 2026-12-24:** all 12,787 functions link from the sources, and so does about 98 % of the data. The
+sections from "Prototype result" to "Incremental integration" are the history of how the build got there. "Data
+pass" at the end has the current advice for work on data.
+
 ## Pipeline
 
 ```
@@ -31,6 +35,14 @@ python3 -I tools/build/try_units.py -j 14 --asm --write-select
 python3 -I tools/build/gen_units.py -j 14     # ~2 min: sources + units.json for link_select.txt
 python3 -I tools/build/gen_config.py          # splits.txt / symbols.txt
 python3 configure.py && ninja                 # 5 min: build + SHA1 check (prints "main.dol: OK")
+```
+
+Checks for a single change, without a build:
+
+```
+python3 -I tools/build/check_unit.py fn_X     # seconds: does the link unit of fn_X still place? (--opts, --data)
+python3 -I tools/build/check_cover.py         # after survey.py: does every function still have an exact source?
+python3 -I tools/build/exact_sizes.py         # after a build: data symbols whose size is not the compiled one
 ```
 
 No step needs a hand edit: `try_units.py --write-select` writes `config/RFEE01/link_select.txt` from
@@ -853,7 +865,7 @@ Two build agents and one library agent, then one pipeline run. Result: `main.dol
 
 ## Round m31 (2026-11-29)
 
-- rH file closure redone with the real TU boundaries from the data sections (every MWCC .data/.sdata2 section starts 8-aligned): no cut at 0x80122770 or 0x80122460 (fn_801221E8's lbl_80385D70 and fn_80122E8C's jump table are contiguous); cuts at 0x8011D580, 0x8012C260, 0x8012D158, 0x8012F070 kept. fn_empty.cpp split into its four real functions.
+- rH file closure redone with the real TU boundaries from the data sections (every MWCC .data/.sdata2 section starts 8-aligned): no cut at 0x80122770 or 0x80122460 (fn_801221E8's lbl_80385D70 and fn_80122E8C's jump table are contiguous); cuts at 0x8011D580, 0x8012C260, 0x8012D158, 0x8012F070 kept (0x8012D158 turned out to be no cut in the data pass). fn_empty.cpp split into its four real functions.
 - HBM text: wii-ipl ut_CharWriter.cpp gets the out-of-line `~CharWriter()` the DOL has at 0x8035C2A8 (map.json had named it the identical ColorMapping dtor); map.json HBM vtable names nw4r -> nw4hbm (Font, ResFontBase); lyt_textBox DrawSelf calls `Print`, not `PrintMutable`. MSL printf.c links once `__pformatter` is `scope:global` in symbols.base.txt.
 - dtk mis-split at lbl_804CF7F8/lbl_804CF7FF (really 0.1f and three colours): fix written (build/tmp/m29b/b/symbols_2328.patch.txt) but not applied: no gain, and files still use the old labels.
 - Result: no hand removals after try_units; `main.dol: OK`, 69.92% code, 88.18% functions.
@@ -900,3 +912,71 @@ bytes / 11,433 functions (73.03%). The 168-byte string pool moves from C
 data back to assembly; its bytes and address remain unchanged. No new
 per-function implementation is claimed: these two existing exact sources
 are now actually linked as C.
+
+## Data pass (2026-12-24)
+
+String pools, tables, class tables and file statics moved from `lbl_` references into the sources, typed and at
+their original place. About 2,130 game units became 801, because most of the old cuts ran through the data of one
+original file. The points below come from placing those units.
+
+### Finding the original file
+
+- Every data section of an original file starts 8-aligned, and the files keep one order in all sections.
+- Who uses an object is a better guide than the unit map, which cuts `.rodata` and `.data` too early or too late in
+  many places. A class table or script belongs to the file whose functions it points at.
+- Another string pool base means another file. So does a literal that the previous pool already holds.
+- A 4-byte gap in front of an object whose size is a multiple of 8 proves nothing.
+- With one unit per original file, functions in address order and each table right before its first user, most units
+  place without options. Joining units removed nearly every `def=`, `lead=` and `rw=`.
+
+### Strings
+
+- One pool per original file. A header with all strings in order, inside a function that is never called (`#pragma
+  force_active off`), gives every file of the unit the same offsets.
+- A function that uses another file's pool belongs to another unit.
+- Strings in tables and scripts are objects of their own: `#pragma pool_strings off` around them. Strings that stay
+  in `.data` also need `#pragma readonly_strings off`.
+- Strings in inline methods of a class are separate writable objects at the end of `.data`: one per use, and within a
+  function the last literal comes first. Plain and static inline functions use the pool.
+- An empty string in `.sdata` needs `#pragma explicit_zero_data on`.
+
+### Constants and small objects
+
+- An object of 1 to 8 bytes in `.sdata` that code reads through its address is a literal bound to a `const T&`
+  parameter, as in `Min(x, 30)` or a fill.
+- `&Class::vNN` makes its `{0, slot, 0}` constant at the function that uses it. Tables behind it must be defined in a
+  later file of the unit.
+- When a label plus an offset becomes a literal, first remove the base pointers and temporaries that existed only for
+  the label.
+
+### Class tables
+
+- The compiler writes them after all explicit data, the last class first, and puts the `@N@` thunks at the end of
+  `.text`.
+- For a table whose methods have `fn_` names, declare the virtual functions `virtual inline` without a body in one
+  header, and map the mangled names in the `.symbols.json` of the file that constructs the objects.
+- A table that some code reaches by its label, while the rest goes through the base of the section, needs
+  `__declspec(weak)`.
+
+### What a green check does not show
+
+- `PLACES` does not show data that two units define. Compare the `ranges` of neighbouring lines.
+- `place.py` drops a run of weak objects at the end of `.data` from the first gap on. Look at `dead_stripped`, and end
+  the run with an object that is not weak.
+- An alignment that is too small is not reported. Work buffers of the SDK need `aligned(32)`.
+- `main.dol: OK` does not show a function without a source while `src/tu/` still has the generated copy. That is what
+  `check_cover.py` is for.
+
+### Reading the progress report
+
+objdiff counts a data section only when all its symbols match in place and size. A size in `symbols.base.txt` that
+includes padding, or one symbol for two objects, hides the whole section, although it links from C. `exact_sizes.py`
+takes the sizes from the compiled objects. After it, the report went from 54 % to 96 % of the data without a change to
+`main.dol`.
+
+About 23 KB still come from the original:
+
+- the DSP program (8 KB) and the compressor table (4 KB);
+- text that the game shows, such as the memory card messages, which does not belong in this repository;
+- the data of the units at 0x800A2200, 0x80105BBC, 0x8010F4F0, 0x80242920 and 0x8025F6B8 that shares a string pool
+  with such text, or with text that may be shown.

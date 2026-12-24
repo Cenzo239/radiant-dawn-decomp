@@ -1,5 +1,10 @@
 # Region rR_80175E5C (0x80175E5C..0x8017F3F0 and 0x801D0A40..0x801DCE18)
 
+> **State on 2026-12-24: every function of this region matches and links from its source.** The 34 source files in
+> this folder define 162 functions; the rest of the region is in `src/game/auto/`. The notes below were written
+> during the matching. Their counts, open functions and near misses are history, kept because they say why a
+> form was needed.
+
 The region has 349 functions, 0x1596C bytes. 173 of them were already matched by script under `src/game/auto` (`build/m2c/matched_names.txt`), and the 176 left came to 0x135FC bytes. This directory matches 104 of those, 0x74E8 bytes (29,928). Each `.cpp` prints `MATCH` with `python3 -I tools/check_func.py <file> -v`. None of the 104 duplicates a name in `matched_names.txt`.
 
 | File | Matches | Bytes | Contents |
@@ -26,6 +31,8 @@ Headers: `types.h` (`Rect`, `Color`, Prim2D prototypes), `rects.h` (all the spri
 - **Text widget:** vptr at +0, s16 rect at +0xA, +0x38 flags, +0x40 a string whose top bit means heap (+0x48), otherwise inline at +0x41. +0x4C alignment, +0x54 scale.
 
 ## Near misses in `wip/`
+
+*History: all of these functions match now.*
 
 This section and the resume point below date from round 5. See "Round 12" for the current state. Each has a comment with the words that differ. They aren't compiled and use the declarations of the matching `.cpp`.
 
