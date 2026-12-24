@@ -1,12 +1,28 @@
 /* Talk window: draw the background bar and the text lines. 80150F0C, called for each open window by fn_8014B45C.
    Proposed name: TalkWindow_Draw. */
-#include "game/rM_8014C9F8/win.h"
+#include "game/rM_8014C9F8/u_80150AC0.h"
+
+struct Rgb {
+    u8 r, g, b;
+};
+
+/* a Color made of a record and an alpha (same layout as Color) */
+struct RgbA {
+    Rgb rgb;
+    u8 a;
+    RgbA(const Rgb& c, u8 alpha) : rgb(c), a(alpha) {}
+};
 
 extern "C" {
 
-extern void* lbl_804CB8A8;
-extern u8 lbl_804CA7A0, lbl_804CA7A1, lbl_804CA7A2; /* bar colour, left end: r, g, b */
-extern u8 lbl_804CA7A4, lbl_804CA7A5, lbl_804CA7A6; /* bar colour, right end: r, g, b */
+/* end colours of the translucent bar; the alpha is chosen when it is drawn. The code copies r, g and b straight from
+   the two records, which are .sdata: not constant parts of an initialiser, those would be .sdata2. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern Rgb lbl_804CA7A0, lbl_804CA7A4;
+#else
+Rgb lbl_804CA7A0 = {0x06, 0x09, 0x14}; /* left */
+Rgb lbl_804CA7A4 = {0x0A, 0x0D, 0x45}; /* right */
+#endif
 
 extern void* fn_800C409C(int);
 extern u8 fn_8014C83C(void);
@@ -34,6 +50,7 @@ extern void fn_80150CC4(u32 flag);
 extern void fn_80151328(void* unused, s16* r);
 /* Horizontal gradient bar, both colours by value. */
 extern void fn_802291A8(int x, int y, int n, Color left, Color right);
+typedef void (*DrawBarRgbA)(int x, int y, int n, RgbA left, RgbA right);
 
 static inline void SetRect(s16* r, s16 x0, s16 y0, s16 x1, s16 y1) {
     r[0] = x0;
@@ -49,9 +66,9 @@ static inline void DrawBack(Win* w) {
         if (lbl_804CB878.has(0x1000)) {
             a = 0xFF;
         }
-        fn_802291A8(w->bx, w->by, w->bw,
-                    (Color){lbl_804CA7A0, lbl_804CA7A1, lbl_804CA7A2, a},
-                    (Color){lbl_804CA7A4, lbl_804CA7A5, lbl_804CA7A6, a});
+        ((DrawBarRgbA)fn_802291A8)(w->bx, w->by, w->bw,
+                                   RgbA(lbl_804CA7A0, a),
+                                   RgbA(lbl_804CA7A4, a));
     } else {
         fn_802291A8(w->bx, w->by, w->bw,
                     (Color){0x0E, 0x12, 0x0E, 0xFF},

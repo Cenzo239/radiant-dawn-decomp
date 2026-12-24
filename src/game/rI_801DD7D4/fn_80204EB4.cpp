@@ -13,7 +13,24 @@ int fn_800CB0FC(int, f32);
 int fn_800CA3DC(const char*, int, f32);
 const char* fn_800D0864(const char*);
 void fn_800CB3A8(s16, s16, int, int, int, const char*, f32, f32, ...);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern char lbl_804CAA00[8], lbl_804CA9F8[8], lbl_804CA9F0[8], lbl_804CA9E8[8], lbl_804CA9E0[8], lbl_804CA9D8[8], lbl_804CA9D0[8], lbl_804CA9C8[8], lbl_804CA9C0[8];
+#else
+/* Message names of the weapon types. The original function is probably an inline one: the compiler makes the strings of
+   those writable objects of their own, outside the string pool, and writes the last one first. */
+#pragma push
+#pragma explicit_zero_data on /* keeps the "" in .sdata */
+char lbl_804CA9C0[] = "";
+#pragma pop
+char lbl_804CA9C8[] = "MIK_ITM"; /* items */
+char lbl_804CA9D0[] = "MIK_RD";  /* staves */
+char lbl_804CA9D8[] = "MIK_MG";  /* magic */
+char lbl_804CA9E0[] = "MIK_KN";  /* knives */
+char lbl_804CA9E8[] = "MIK_BW";  /* bows */
+char lbl_804CA9F0[] = "MIK_AX";  /* axes */
+char lbl_804CA9F8[] = "MIK_LA";  /* lances */
+char lbl_804CAA00[] = "MIK_SW";  /* swords */
+#endif
 }
 struct Nd { u8 p[8]; void* x8; };
 struct Ctx { u8 p[0x2d]; u8 x2d, x2e; u8 p2f[5]; int x34; Nd* x38; };

@@ -1,11 +1,11 @@
 /* fn_80204A08: removes from the eight category lists every entry owned by `owner` (called by fn_802038BC). Eight-list
  * sibling of fn_801FEA10: only the list count, the offsets and the string pool differ. Proposed name:
  * eraseByOwner(owner). See fn_801FEA10.cpp for the guessed classes and for the levers, which are the same here
- * (the error text through the label of the shared string pool and the cast self-copy in lengthError included). */
+ * except for the error text: it is a plain string, and the cast self-copy in lengthError is not needed. */
 #include "game/rI_801DD7D4/types.h"
+#include "game/rI_801DD7D4/sshop_str.h"
 extern "C" {
-extern char lbl_8036FBC0[]; /* the string pool of this translation unit */
-extern char lbl_80387C78[];
+extern char lbl_80387C78[]; /* "Memory allocation failure", the copy of an earlier unit (see fn_80203838.cpp) */
 extern char __files[];
 int fn_80290B48(void*, const char*, ...);
 void fn_80291BD0(void) __attribute__((noreturn)); /* abort */
@@ -40,11 +40,7 @@ static inline void msgOut(const char* m, void* f) {
     fn_80291BD0();
 }
 static inline void lengthError() {
-    const char* why = lbl_8036FBC0 + 0x68; /* "vector length error" */
-#if !TARGET_PC
-    why = (const char*)(int)why;
-#endif
-    msgOut(why, __files + 0xa0);
+    msgOut("vector length error", __files + 0xa0);
 }
 struct PVec {
     T* data;
