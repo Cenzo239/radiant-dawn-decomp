@@ -1,5 +1,6 @@
 #include "game/rB_8002E1C4/statefn_bss.h"
 
+extern RangeState lbl_803CA870;
 void fn_8003A664(MapUnit* u, void* t);
 void fn_8003AFF8(MapUnit* u);
 void fn_8003A7B8(MapUnit* u, void* t);

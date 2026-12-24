@@ -31,7 +31,9 @@ typedef struct Seg {
     u16 flags;    /* 0x06 */
     u8 pad8[2];
     s16 mat;      /* 0x0A */
-    u8 padC[0x10];
+    u8 padC[4];
+    s16 x10, x12, x14; /* 0x10, fixed point, 6 fraction bits */
+    u8 pad16[6];
     u16 node;     /* 0x1C */
     u16 count;    /* 0x1E */
     s16 s20, s22; /* unused here */

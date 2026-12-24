@@ -1,4 +1,6 @@
-/* video.cpp: draw the screen position / width adjust menu. Names guessed. */
+/* video.cpp: draw the screen position / width adjust menu. Names guessed.
+ * The body is an inline method: the string literals of an inline are separate writable objects,
+ * the last one first, which is how the format strings sit at 0x804CA3D8..0x804CA43F. */
 #include "game/rJ_800799AC/types.h"
 
 struct C4 { u8 r, g, b, a; };
@@ -9,6 +11,7 @@ struct AdjProc {
     void* img;      /* 0x30 */
     u8 dirty;       /* 0x34 */
     void* arrow[3]; /* 0x38 */
+    void draw();
 };
 
 extern "C" {
@@ -52,28 +55,27 @@ const char* fn_800CEC24(void);
 const char* fn_800CECFC(void);
 const char* fn_800CEB4C(void);
 void fn_8008CA90(void);
+}
 
-void fn_8008C594(AdjProc* p) {
+inline void AdjProc::draw() {
     TexWH t;
     char buf[0x80];
     int w;
     int v;
-    int y;
-    int i;
-    if (p->dirty) {
+    if (dirty) {
         fn_8007E154();
         fn_8007E174(0, 0x410);
         fn_8007E164();
         fn_800800D4(0xb);
         fn_80080910(fn_8008CA90, 0);
         fn_80080308();
-        p->dirty = 0;
+        dirty = 0;
     }
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 10.0f, 1.0f);
     fn_8007E7DC(0xff);
     fn_8007E164();
-    fn_80006A64(p->img, &t.tex, 0);
+    fn_80006A64(img, &t.tex, 0);
     t.w = fn_80305DF8(&t.tex);
     t.h = fn_80305E0C(&t.tex);
     fn_8007E154();
@@ -137,9 +139,12 @@ void fn_8008C594(AdjProc* p) {
     fn_80290DDC(buf, lbl_80381474, fn_800CEB4C(), fn_800D0864(lbl_80381460), fn_800CECFC(),
                 fn_800D0864(lbl_8038144C), fn_800CEC24(), fn_800D0864(lbl_80381438));
     fn_801C6D9C(buf, 0xff, 0xff, 0);
-    for (i = 0, y = 0xb1; i < 3; i++, y += 0x40) {
-        fn_80179214(p->arrow[i]);
-        fn_8017918C(p->arrow[i], 0x19a, y);
+    for (int i = 0, y = 0xb1; i < 3; i++, y += 0x40) {
+        fn_80179214(arrow[i]);
+        fn_8017918C(arrow[i], 0x19a, y);
     }
 }
+
+extern "C" void fn_8008C594(AdjProc* p) {
+    p->draw();
 }

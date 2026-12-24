@@ -1,8 +1,19 @@
 #include "game/rA_800068A0/types.h"
 /* Enemy-range / unit-mark selection proc: updates the help text, the info window and handles the pad. */
 typedef unsigned long long u64;
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
 extern "C" {
-extern char lbl_80361118[];
+/* Scaffolding: sets the offsets of the unit's string pool in this file, not game code. It is not force_active, so
+   the linker strips it, and it has a name of its own. */
+#pragma push
+#pragma force_active off
+void StringPool_800238C8(const char** p) {
+    p[0] = "";
+    p[1] = "RID_SALLY_BGMASK";
+    p[2] = "MESS_AUXILIARY_HELP00";
+}
+#pragma pop
 extern volatile u32 lbl_804CB700;
 extern u8 lbl_803EC898[];
 extern u8 lbl_803CAB38[];
@@ -81,12 +92,12 @@ void fn_800238C8(Proc* p) {
     if (sel != 0) {
         if (fn_8010E314(0, sel->def->x8) == 1) {
             if (!(sel->flags & MARK)) {
-                { const char* s = lbl_80361118 + 0x28; setHelp(p, s); }
+                { const char* s = "MESS_AUXILIARY_HELP01"; setHelp(p, s); }
             } else {
-                { const char* s = lbl_80361118 + 0x3E; setHelp(p, s); }
+                { const char* s = "MESS_AUXILIARY_HELP02"; setHelp(p, s); }
             }
         } else {
-            { const char* s = lbl_80361118 + 0x54; setHelp(p, s); }
+            { const char* s = "MESS_AUXILIARY_HELP03"; setHelp(p, s); }
         }
     } else {
         int any = 0;
@@ -100,9 +111,9 @@ void fn_800238C8(Proc* p) {
             }
         }
         if (!any) {
-            { const char* s = lbl_80361118 + 0x6A; setHelp(p, s); }
+            { const char* s = "MESS_AUXILIARY_HELP04"; setHelp(p, s); }
         } else {
-            { const char* s = lbl_80361118 + 0x80; setHelp(p, s); }
+            { const char* s = "MESS_AUXILIARY_HELP05"; setHelp(p, s); }
         }
     }
     if (fn_80060728(lbl_803CAB38)->b11 != 2) {
@@ -141,7 +152,7 @@ void fn_800238C8(Proc* p) {
                 sel->flags |= MARK;
                 fn_80114D00(lbl_803EC898);
                 fn_80067168(sel);
-                fn_80253EE4(lbl_80361118 + 0x96, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_SELECT1", 0.0f);
             }
             return;
         }
@@ -152,7 +163,7 @@ void fn_800238C8(Proc* p) {
                 sel->flags &= ~(u64)MARK;
                 fn_80114D00(lbl_803EC898);
                 fn_80067168(sel);
-                fn_80253EE4(lbl_80361118 + 0xB1, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
             }
         } else if (sel == 0) {
             Unit* n;
@@ -167,7 +178,7 @@ void fn_800238C8(Proc* p) {
                 }
             }
             if (any) {
-                fn_80253EE4(lbl_80361118 + 0xB1, 0.0f);
+                fn_80253EE4("SFX_SYS_ENEMY_UNIT_CANCEL1", 0.0f);
                 fn_80114D00(lbl_803EC898);
             }
         }
@@ -176,7 +187,7 @@ void fn_800238C8(Proc* p) {
         if (lbl_804CB700 & 0x400) {
             fn_8013F204();
         }
-        fn_80253EE4(lbl_80361118 + 0xCC, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083DC4(p, 1);
     } else if (in & 0x4000) {
         if (lbl_804CB700 & 0x400) {

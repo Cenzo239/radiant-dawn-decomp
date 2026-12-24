@@ -8,10 +8,18 @@ struct WiiData {
     u8 p5E[0x840 - 0x5E];
 };
 
-/* The file statics at lbl_803D7918 */
-static Pad* pads[4];
-static PadStatus status[4];
-static WiiData data[4];
+/* The pooled .bss of this translation unit (lbl_803D7918, 0x2140 bytes): three objects, reached through one base
+   register. The first one carries the DOL label because fn_8007A734 and fn_8007B594 use it by name. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern "C" { extern Pad* lbl_803D7918[4]; }
+#define sStatus ((PadStatus*)((u8*)lbl_803D7918 + 0x10))
+#define sData ((WiiData*)((u8*)lbl_803D7918 + 0x40))
+#else
+extern "C" { Pad* lbl_803D7918[4]; }    /* +0x00 */
+static PadStatus sStatus[4];            /* +0x10 */
+static WiiData sData[4];                /* +0x40 */
+#endif
+#define sPads lbl_803D7918
 
 extern "C" {
 
@@ -169,20 +177,20 @@ static inline void mkPad(Pad*& slot, int i) {
 void fn_8007A528(void) {
     int i;
     fn_80323064();
-    memset(status, 0, 0x30);
+    memset(sStatus, 0, 0x30);
     SISetSamplingRate(1);
     fn_8032FAD0();
     fn_80335A94(fn_8007A4FC, fn_8007A504);
     fn_8030D310();
-    memset(data, 0, 0x2100);
+    memset(sData, 0, 0x2100);
     for (i = 0; i < 4; i++) {
-        mkPad(pads[i], i);
+        mkPad(sPads[i], i);
     }
     if (fn_80337348() != 0) {
         lbl_804CB5BC |= 2;
     }
     lbl_804CB5BC |= 1;
-    lbl_804CB5B8 = pads[0];
+    lbl_804CB5B8 = sPads[0];
 }
 
 void fn_8007A868(void) {
@@ -190,13 +198,13 @@ u32 conn = 0;
 u32 reset;
 Pad** pp;
 int i;
-    pp = pads;
+    pp = sPads;
     for (i = 0; i < 4; i++, pp++) {
         (*pp)->vB0(-1);
     }
     for (i = 0; i < 4; i++) {
         u32 type = 0xFF;
-        WiiData* w = &data[i];
+        WiiData* w = &sData[i];
         int n;
         w->err = fn_80336D18(i, &type);
         w->type = type;
@@ -213,55 +221,55 @@ int i;
                 w->type = 0;
             case 0:
                 conn |= 1 << i;
-                if (pads[i]->v14() != 0) {
-                    REPLACE(pads[i], i, lbl_80380C3C, 0);
+                if (sPads[i]->v14() != 0) {
+                    REPLACE(sPads[i], i, lbl_80380C3C, 0);
                 }
                 break;
             case 1:
                 conn |= 1 << i;
-                if (pads[i]->v14() != 1) {
-                    REPLACE(pads[i], i, lbl_80380B50, 1);
+                if (sPads[i]->v14() != 1) {
+                    REPLACE(sPads[i], i, lbl_80380B50, 1);
                 }
                 break;
             case 2:
                 conn |= 1 << i;
-                if (pads[i]->v14() != 2) {
-                    REPLACE(pads[i], i, lbl_80380A64, 2);
+                if (sPads[i]->v14() != 2) {
+                    REPLACE(sPads[i], i, lbl_80380A64, 2);
                 }
                 break;
             case 0xFE:
                 break;
             }
-            pads[i]->vB0(0);
+            sPads[i]->vB0(0);
             break;
         case -1:
-            pads[i]->vB0(-1);
+            sPads[i]->vB0(-1);
             break;
         case -2:
             conn |= 1 << i;
-            pads[i]->vB0(-2);
+            sPads[i]->vB0(-2);
             break;
         case -3:
             conn |= 1 << i;
-            pads[i]->vB0(-3);
+            sPads[i]->vB0(-3);
             break;
         case -4:
             conn |= 1 << i;
-            pads[i]->vB0(-4);
+            sPads[i]->vB0(-4);
             break;
         case -5:
         case -6:
             break;
         case -7:
             conn |= 1 << i;
-            pads[i]->vB0(-5);
+            sPads[i]->vB0(-5);
             break;
         }
     }
     reset = 0;
-    fn_803231C0(status);
+    fn_803231C0(sStatus);
     for (i = 0; i < 4; i++) {
-        PadStatus* s = &status[i];
+        PadStatus* s = &sStatus[i];
         ClampStick(&s->stickX, &s->stickY, 72, 47, 15);
         ClampStick(&s->substickX, &s->substickY, 59, 31, 15);
         ClampTrigger(&s->triggerL, 30, 180);
@@ -270,28 +278,28 @@ int i;
         case 0:
             if (!(conn & (1 << i))) {
                 conn |= 1 << i;
-                if (pads[i]->v14() != 3) {
-                    REPLACE(pads[i], i, lbl_80380978, 3);
+                if (sPads[i]->v14() != 3) {
+                    REPLACE(sPads[i], i, lbl_80380978, 3);
                 }
-                pads[i]->vB0(0);
+                sPads[i]->vB0(0);
             }
             break;
         case -1:
             reset |= lbl_80362560[i];
             if (!(conn & (1 << i))) {
-                pads[i]->vB0(-1);
+                sPads[i]->vB0(-1);
             }
             break;
         case -2:
             if (!(conn & (1 << i))) {
                 conn |= 1 << i;
-                pads[i]->vB0(-2);
+                sPads[i]->vB0(-2);
             }
             break;
         case -3:
             if (!(conn & (1 << i))) {
                 conn |= 1 << i;
-                pads[i]->vB0(-3);
+                sPads[i]->vB0(-3);
             }
             break;
         }
@@ -301,8 +309,8 @@ int i;
     }
     for (i = 0; i < 4; i++) {
         if (!(conn & (1 << i))) {
-            if (pads[i]->v14() != 4) {
-                REPLACE(pads[i], i, lbl_80380D28, 4);
+            if (sPads[i]->v14() != 4) {
+                REPLACE(sPads[i], i, lbl_80380D28, 4);
             }
         }
     }
@@ -312,7 +320,7 @@ void fn_8007B2F4(void) {
     int i;
     fn_8007A868();
     for (i = 0; i < 4; i++) {
-        Pad* p = pads[i];
+        Pad* p = sPads[i];
         if (p->v14() != 4) {
             switch (p->vB4()) {
             case 0:
@@ -320,10 +328,10 @@ void fn_8007B2F4(void) {
                 case 0:
                 case 1:
                 case 2:
-                    p->vC4(&data[i], &status[i]);
+                    p->vC4(&sData[i], &sStatus[i]);
                     break;
                 case 3:
-                    p->vC4(&data[i], &status[i]);
+                    p->vC4(&sData[i], &sStatus[i]);
                     break;
                 }
                 break;
@@ -344,7 +352,7 @@ void fn_8007B458(void) {
     int i;
     fn_8007A868();
     for (i = 0; i < 4; i++) {
-        Pad* p = pads[i];
+        Pad* p = sPads[i];
         if (p->v14() != 4) {
             switch (p->vB4()) {
             case 0:
@@ -352,10 +360,10 @@ void fn_8007B458(void) {
                 case 0:
                 case 1:
                 case 2:
-                    p->vC4(&data[i], &status[i]);
+                    p->vC4(&sData[i], &sStatus[i]);
                     break;
                 case 3:
-                    p->vC4(&data[i], &status[i]);
+                    p->vC4(&sData[i], &sStatus[i]);
                     break;
                 }
                 break;

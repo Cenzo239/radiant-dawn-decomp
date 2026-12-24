@@ -1,10 +1,12 @@
-#include "game/rB_8002E1C4/statefn_bss.h"
+#include "game/rB_8002E1C4/statefn.h"
 
 /* Map-action range setup: highlight the range, then push a menu/state
  * object (a lazily initialised static {x0, desc}) with fn_800D042C. */
 
-/* Types, STATE_FN and the state objects of fn_8003CD54/fn_8003CE54 come from
- * statefn.h / statefn_bss.h (see there). */
+/* Types and STATE_FN come from statefn.h; the state objects of
+ * fn_8003CD54/fn_8003CE54 from statefn_bss.h, included right before them:
+ * the functions above are link units of their own and own no .bss. */
+extern RangeState lbl_803CA870;
 void fn_80039F2C(MapUnit* u, int n);
 void fn_8003A03C(MapUnit* u);
 void fn_8003A250(MapUnit* u);
@@ -21,6 +23,8 @@ STATE_FN(fn_8003CBB8, INIT_CG, lbl_804CB1D8, lbl_804CB1E0, lbl_80379D04, fn_8003
 STATE_FN(fn_8003CC1C, INIT_CG, lbl_804CB1E8, lbl_804CB1F0, lbl_80379CD0, fn_8003A0C4(lbl_803CA870.unit))
 STATE_FN(fn_8003CC80, INIT_CG, lbl_804CB1F8, lbl_804CB200, lbl_80379C9C, fn_80039FB4(lbl_803CA870.unit))
 STATE_FN(fn_8003CCE4, INIT_CG, lbl_804CB208, lbl_804CB210, lbl_80379C68, fn_800399B0(lbl_803CA870.unit, lbl_803CA870.xe))
+
+#include "game/rB_8002E1C4/statefn_bss.h"
 
 static inline void bigCtor(BigStateObj* o, void* d) { o->desc = lbl_StateBaseVt; o->desc = d; }
 

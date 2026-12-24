@@ -1,9 +1,8 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/auto/80060000/u_800607A0.h"
 s32 fn_800626E0(void *);
 #if TARGET_PC
 FE10_PROTO void * fn_8010B094(int);
-#else
-s8 * fn_8010B094();
 #endif
 extern f32 lbl_804CCF20;
 

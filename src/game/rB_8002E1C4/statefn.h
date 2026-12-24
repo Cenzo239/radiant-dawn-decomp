@@ -9,6 +9,9 @@
  * real one. Writing both stores is what gives the original register
  * choice. lbl_StateBaseVt never appears in the output. */
 
+#ifdef __cplusplus
+extern "C" { /* C files that include this header are also merged into a C++ source */
+#endif
 typedef struct MapUnit MapUnit;
 typedef struct RangeState {
     MapUnit* unit;
@@ -22,7 +25,9 @@ typedef struct RangeState {
     u8 x17;
     u8 pad[0x130 - 0x18];
 } RangeState;
-extern RangeState lbl_803CA870;
+/* Every file that includes this header declares `extern RangeState lbl_803CA870;` itself: the
+ * merged unit 0x8003CD54..0x80042AC4 also includes rT_80026898/types.h, where the same object is
+ * a CmdState, and two declarations at global scope clash. */
 void* fn_800D042C(void* a, void* b);
 void** fn_80044FD0(RangeState* s);
 
@@ -57,6 +62,9 @@ typedef struct BigStateObj {
 } BigStateObj;
 
 extern u8 lbl_StateBaseVt[];
+#ifdef __cplusplus
+}
+#endif
 #define CTOR(o, d) ((o)->desc = lbl_StateBaseVt, (o)->desc = (d))
 
 #define INIT_CG(guard, obj, dsc) do { CTOR(&obj, dsc); guard = 1; } while (0)

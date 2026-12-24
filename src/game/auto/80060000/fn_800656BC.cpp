@@ -9,7 +9,6 @@ struct Context {u8* a;u8* b;u8 pad8[4];u8 mode,padD,index;};
 extern Context lbl_803CA870;
 extern u8 lbl_803CAB38[],lbl_8037F800[],lbl_8037F8E4[];
 extern char lbl_804CA380[8];
-extern float lbl_804CCF54,lbl_804CCF88,lbl_804CCF8C;
 struct Pad { virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(int); };
 extern Pad* lbl_804CB5B8;
 O* fn_80081194(void*,void*);
@@ -26,6 +25,12 @@ static inline int find(int row) {
  Slot* p=lbl_803CB4D0[0];int i=0;
  for(;;p++,i++) {if(i>=7){i=-1;break;}if(p[row*7].enabled)break;} return i;
 }
+#if !TARGET_PC
+/* Name string of the proc script lbl_8037F800. It is in .sdata2 at this point of the original TU: after
+ * fn_80063DFC's literals, before the ones of fn_800656BC. */
+extern const char lbl_804CCF80[8];
+__declspec(section ".sdata2") const char lbl_804CCF80[8] = "E_Trade";
+#endif
 void fn_800656BC(void* parent) {
  O* o;
  int j;
@@ -56,7 +61,7 @@ void fn_800656BC(void* parent) {
  o->side=0;o->index=find(0);if((signed char)o->index<0){o->side=1;o->index=find(1);}
  o->oldSide=0;o->oldIndex=0;fn_80193054();lbl_803CAB38[0x92c]=15;
  void* m=fn_80078CCC(0x30,lbl_804CA380,0);if(m)m=fn_8017AA08(m);o->child=m;
- fn_8017A9F8(m,lbl_804CCF54,lbl_804CCF88,lbl_804CCF8C);fn_8017A968(o->child,lbl_8037F8E4);
+ fn_8017A9F8(m,0.0f,400.0f,100.0f);fn_8017A968(o->child,lbl_8037F8E4);
  o->phase=1;o->state=4;o->x45=0x9a;o->x42=0;
  if(lbl_803CA870.mode==0x29){lbl_804CB5B8->v88(0x400);o->side=0;o->index=lbl_803CA870.index;fn_80083DC4(o,3);}
 }

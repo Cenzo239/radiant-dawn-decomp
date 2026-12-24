@@ -32,10 +32,19 @@ extern u8 lbl_80379DD8[];
 extern VP lbl_804CB188;
 extern VP lbl_804CB190;
 
-static Obj18 sObjA;         /* +0xa0 (after statefn_bss.h's objects) */
-static Obj18 sObjB;         /* +0xb8 */
+/* Named as in symbols.txt: fn_8003F6BC, fn_8003F918 and fn_800405A4 use lbl_803CA7C0,
+   fn_8003F744 lbl_803CA7D8, fn_8004068C and fn_800406D0 lbl_803CA800. */
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern Obj18 lbl_803CA7C0;
+extern Obj18 lbl_803CA7D8;
+static u32 sChain[4];
+extern SItem lbl_803CA800;
+#else
+Obj18 lbl_803CA7C0;         /* sObjA, +0xa0 (after statefn_bss.h's objects) */
+Obj18 lbl_803CA7D8;         /* sObjB, +0xb8 */
 static u32 sChain[4];       /* +0xd0 */
-static SItem sItem;          /* +0xe0 */
+SItem lbl_803CA800;         /* sItem, +0xe0 */
+#endif
 
 /* base constructor: its vtable store dies at once (see fn_8013157C) */
 static inline void* Base(void* o){ ((VP*)o)->vt = 0; return o; }
@@ -45,9 +54,9 @@ static inline Obj18* CtorObj(Obj18* p, void* v){ Base(p); p->vt = v; return p; }
 void fn_8004288C(void) {
     Ctor188(&lbl_804CB188);
     Ctor190(&lbl_804CB190);
-    CtorObj(&sObjA, lbl_80379888);
-    CtorObj(&sObjB, lbl_80379DD8);
-    fn_80111B34(&sItem);
-    __register_global_object(&sItem, fn_80111C24, sChain);
+    CtorObj(&lbl_803CA7C0, lbl_80379888);
+    CtorObj(&lbl_803CA7D8, lbl_80379DD8);
+    fn_80111B34(&lbl_803CA800);
+    __register_global_object(&lbl_803CA800, fn_80111C24, sChain);
 }
 }

@@ -1,5 +1,5 @@
-/* Round 23 (r23b), exact: fn_8009AB90. From equiv/fn_8009AB90.cpp; the 16.666666f constant (lbl_804CD1FC, .sdata2)
- * is read through an extern and the call result named first, which gives fmuls f0,f1,f0. */
+/* Exact: fn_8009AB90. The frame length 16.666666f (lbl_804CD1FC, .sdata2) comes from an inlined call, which gives
+ * fmuls f0,f1,f0. */
 /* Script commands and procs, 0x8009A720..0x8009CE68. */
 #include "game/rD_8008E3B4/script.h"
 
@@ -206,11 +206,13 @@ int fn_8009CE68(int v0);
 
 /* ---- from build/tmp/r19hpbs/frag_dab90.cpp ---- */
 extern "C" {
-/* fn_8009AB90 (from ../fn_8009A720.cpp): 1 of 19 words: want fmuls f0,f1,f0 (same open puzzle as fn_8009A3D8). Needs fn_8017FA1C. */
-extern const f32 lbl_804CD1FC;
+/* Length of a frame in milliseconds: a function of the original TU that is inlined everywhere (see
+ * fn_80092D04.cpp). A plain literal gives fmuls f0, f0, f1: the operand order needs the call. */
+static inline f32 MsPerFrame(void) { return 1000.0f / 60.0f; }
+
+/* The frame counter fn_8017FA1C in milliseconds. */
 int fn_8009AB90(void)
 {
-    f32 v = fn_8017FA1C();
-    return (int)(v * lbl_804CD1FC);
+    return fn_8017FA1C() * MsPerFrame();
 }
 }

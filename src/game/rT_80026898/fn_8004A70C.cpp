@@ -63,7 +63,6 @@ void* fn_8011A158(void*);
 void fn_80111B34(Item*);
 void fn_80110BB4(Item*, void*);
 void fn_80111B64(Item*, Item*);
-struct Slot;
 void fn_80111C24(Item*, int);
 void fn_8011ABCC(void*, void*);
 u8 fn_8011AB30(void*);

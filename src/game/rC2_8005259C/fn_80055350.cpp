@@ -1,5 +1,19 @@
+/* StringPool_80055350 is scaffolding: it sets the pool offsets and is not game code. */
 #include "game/rC2_8005259C/more.h"
 #pragma use_lmw_stmw on
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361CF0) */
+extern "C" {
+#pragma push
+#pragma force_active off
+void StringPool_80055350(const char** p) {
+    p[0] = "gf_gameover";
+    p[1] = "gf_complete";
+    p[2] = "IID_LIVE";
+    p[3] = "IID_REST";
+}
+#pragma pop
+}
 extern "C" {
 int fn_8010931C(void* p);
 void* fn_8010B228(const char* s);
@@ -7,7 +21,6 @@ void fn_8003A3BC(void* u, void* it);
 void fn_8003A664(void* u, void* it);
 }
 extern u8 lbl_8037DF20[];
-extern char lbl_80361CF0[48];
 extern void* lbl_804CA654;
 extern void* lbl_804CA658;
 typedef struct UFull3 { u8 pad[0xec]; void* ec; u8 padf0[4]; UnitSub* f4; u8 padf8[4]; u8 fc; u8 padfd[5]; s8 x; s8 y; u8 pad104[8]; u32 flags; u8 sk[0x12c-0x110]; u8 x12c[4]; } UFull3;
@@ -40,7 +53,7 @@ extern "C" int fn_80055350(void* parent) {
         if (u->flags & 4) continue;
         if (fn_8010931C(u->sk)) continue;
         if (fn_8011B77C(u->x12c, lbl_804CA654)) {
-            fn_8003A3BC(u, fn_8010B228(lbl_80361CF0 + 0x18));
+            fn_8003A3BC(u, fn_8010B228("IID_LIVE"));
             if (lbl_803E7320.i0 != 0 && p->n != 0xb) {
                 p->v[p->n] = u;
                 p->b[p->n] = 1;
@@ -48,7 +61,7 @@ extern "C" int fn_80055350(void* parent) {
             }
         }
         if (fn_8011B77C(u->x12c, lbl_804CA658)) {
-            fn_8003A664(u, fn_8010B228(lbl_80361CF0 + 0x21));
+            fn_8003A664(u, fn_8010B228("IID_REST"));
             if (lbl_803E7320.i0 != 0 && p->n != 0xb) {
                 p->v[p->n] = u;
                 p->b[p->n] = 2;

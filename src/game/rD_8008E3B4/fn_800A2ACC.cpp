@@ -200,6 +200,21 @@ int fn_800A2F34(u32 n)
     return 1;
 }
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .sdata2 of this translation unit, in the original order: after the 300.0f of fn_800A230C and
+   fn_800A2348 come the name of the process class lbl_80381C1C (.data, started by fn_800A25CC)
+   and then 0.0f, 1.0f, 10.0f and pi (lbl_804CD264..lbl_804CD270), ahead of the int-to-float
+   conversion constant of fn_800A3D88, although their first loads are in fn_800A3CE4,
+   fn_800A3D88, fn_800A30AC and fn_800A3FA4. This dead helper (force_active off, dead-stripped;
+   declared, so the TU generator keeps it) makes them here. */
+extern const char lbl_804CD25C[] = "E_Bind";
+void fe10_sdata2_order_800A30AC(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_800A30AC(void) { volatile float f; f = 0.0f; f = 1.0f; f = 10.0f; f = 3.1415927f; }
+#pragma pop
+#endif
+
 void* fn_800A30AC(void* parent)
 {
     List3* o = fn_801E041C(lbl_80364C1C + 0xfe, lbl_80364C1C + 0x106);

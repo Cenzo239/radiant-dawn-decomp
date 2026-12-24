@@ -4,8 +4,12 @@ FE10_PROTO void * fn_80083B84(void *);
 #else
 s8 * fn_80083B84();
 #endif
+#if TARGET_PC
 extern u8 lbl_80381A18[0x24];
-extern s32 lbl_804CB700;
+#else
+extern void *lbl_80381A18[9]; /* defined in rD_8008E3B4/fn_8009A720.cpp */
+#endif
+extern u32 lbl_804CB700;
 
 s32 fn_8009CD9C(void) {
     s8 *temp_r3;

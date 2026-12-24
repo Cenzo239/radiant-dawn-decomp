@@ -1,6 +1,7 @@
-/* fn_800581F4: exact. Matched with decompdecomp agents. */
+/* fn_800581F4: exact. Matched with decompdecomp agents.
+ * Written to compile as C++ too: the rest of its translation unit is C++. */
 void *fn_80081194(void *, void *);
-void *fn_8006074C(void *), *fn_800685B0(void *);
+void *fn_8006074C(void *);
 extern unsigned char lbl_80361F9C[316];
 extern unsigned char lbl_803CAB38[];
 extern unsigned int lbl_804CB700;
@@ -60,8 +61,8 @@ static inline void *FE10CreateChecked_800583CC(void *owner, void *parent) {
     if (FE10NamedFlagExists_800583CC((const char *)lbl_80361F9C) && FE10ReadNamedFlag_800583CC((const char *)lbl_80361F9C)) {
         if (!fn_80085708(lbl_80361F9C + 0xd)) return 0;
     }
-    if (parent) p = fn_80081194(lbl_8037E248, parent);
-    else p = fn_80081050(lbl_8037E248, parent);
+    if (parent) p = (int *)fn_80081194(lbl_8037E248, parent);
+    else p = (int *)fn_80081050(lbl_8037E248, parent);
     if (p) {
         fn_801E4094(p);
         p[0x10] = 0;
@@ -75,8 +76,6 @@ static inline void *FE10CreateChecked_800583CC(void *owner, void *parent) {
 #pragma global_optimizer off
 
 void *fn_800581F4(void *parent) {
-    extern unsigned int lbl_804CB700;
-    extern void *fn_8006074C(void *);
     int flag;
     if (lbl_804CB700 & 0x10) flag = 1;
     else flag = ((unsigned char *)fn_8006074C(lbl_803CAB38))[0x8c];

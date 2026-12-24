@@ -8,7 +8,7 @@ FE10_PROTO void fn_802525A0(int, float);
 s8 * fn_80060728();
 s32 fn_8007B594(s32);
 M2C_UNK fn_8014753C();
-M2C_UNK fn_802525A0();
+void fn_802525A0(int, f32);
 #endif
 extern u8 lbl_803CAB38[0x988];
 #if TARGET_PC
@@ -16,7 +16,6 @@ FE10_PROTO extern void *lbl_804CB5B8;
 #else
 extern s32 lbl_804CB5B8;
 #endif
-extern f32 lbl_804CCDF8;
 
 void fn_80043418(s32 arg0) {
     u8 temp_r0;
@@ -26,7 +25,7 @@ void fn_80043418(s32 arg0) {
         if ((temp_r0 == 1) && (((u32) M2C_FIELD(fn_80060728(lbl_803CAB38), u32 *, 4) >> 0x1FU) != 0)) {
             lbl_804CB5B8 = fn_8007B594(M2C_FIELD(lbl_803CAB38, u8 *, 0x11));
         }
-        fn_802525A0(3, lbl_804CCDF8);
+        fn_802525A0(3, 1000.0f);
         fn_8014753C(arg0);
     }
 }

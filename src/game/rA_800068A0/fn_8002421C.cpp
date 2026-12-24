@@ -3,10 +3,11 @@
    Exact (check_func.py --symbol-map fn_8002421C.symbols.json --strict-references). */
 #include "game/rA_800068A0/types.h"
 #include "game/helpbar.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_80361118) */
 
 extern "C" {
 struct Mnu { u8 pad[0x50]; void* p50; };
-extern char lbl_80361118[];
 extern void* fn_801E5640(void*, int, int);
 extern void fn_801E5448(void*, void*);
 extern void fn_800893AC(void*);
@@ -22,7 +23,7 @@ static inline void addHelp(Mnu* p) {
     HbHelpBar* x;
     b->id = -0x1000;
     b->s.w[3] = one;
-    b->a64 = lbl_80361118;
+    b->a64 = "";
     b->flags |= 0x10;
     b->a60 = 0;
     b->a28 = 8;

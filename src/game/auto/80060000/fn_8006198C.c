@@ -1,10 +1,10 @@
 #include "game/auto/m2c_prelude.h"
+#include "game/auto/80060000/u_800607A0.h"
 #if TARGET_PC
 FE10_PROTO void fn_80061808(void *, float, ...);
 FE10_PROTO void * fn_8010B094(int);
 #else
 M2C_UNK fn_80061808();
-s8 * fn_8010B094();
 #endif
 
 void fn_8006198C(s8 *arg0, f32 farg0) {

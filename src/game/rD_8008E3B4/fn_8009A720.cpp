@@ -209,9 +209,6 @@ typedef struct MovieProc {
 extern u8 lbl_80364968[];
 extern u8 lbl_80381960[];
 extern u8 lbl_803819D8[];
-extern u8 lbl_80381A18[];
-extern u8 lbl_80381A3C[];
-extern char lbl_803649D4[];
 void* fn_8009E554(void* cls, void* parent);
 void fn_80083B78(void* proc);
 void* fn_80083B84(void* cls);
@@ -325,12 +322,28 @@ int fn_8009C6A8(void)
     return 1;
 }
 
-/* Fixes the string pool order. */
-void rD12_strpool_8009C76C(void)
-{
-    const char* volatile s;
-    s = "ex1"; s = "ex2"; s = "%s%s";
-}
+/* ---- the script movie player (its own TU in the original: 0x8009C76C..0x8009CF5C) ---- */
+#pragma readonly_strings on /* the class names and the string pool (lbl_803649D4) are .rodata */
+void fn_8009C908(MovieProc* p);
+void fn_8009C91C(MovieProc* p);
+void fn_8009C990(MovieProc* p);
+void fn_8009CA24(void* proc);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_80381A18[];
+extern u8 lbl_80381A3C[];
+#else
+#pragma pool_strings off /* the class names are objects of their own, before the pool of the functions */
+/* class of the movie proc (MovieProc) */
+void* lbl_80381A18[9] = {
+    (void*)0x2003, (void*)"E_ScriptMovie", (void*)0x200F, (void*)fn_8009C908,
+    (void*)0x2004, (void*)fn_8009C990, (void*)0x201A, (void*)fn_8009C91C, 0,
+};
+/* class of the proc that waits until the movie proc exists */
+void* lbl_80381A3C[5] = {
+    (void*)0x2003, (void*)"E_ScriptMovieSetup", (void*)0x201A, (void*)fn_8009CA24, 0,
+};
+#pragma pool_strings on
+#endif
 
 void fn_8009C76C(MovieProc* p)
 {
@@ -411,10 +424,15 @@ int fn_8009CA68(void)
     return 1;
 }
 
-static inline void mkPath(char* buf, const char* name, const char* ext)
+/* Every call is inlined and MWLD strips the function. It is not declared inline: compiled on its own first,
+ * it puts "%s%s" before the extensions in the string pool. */
+#pragma push
+#pragma force_active off
+static void mkPath(char* buf, const char* name, const char* ext)
 {
     fn_80290DDC(buf, "%s%s", name, ext);
 }
+#pragma pop
 
 int fn_8009CAF4(char* name)
 {

@@ -2,6 +2,9 @@
  * Names guessed. The string pool scaffold dumps the file's two real strings at lbl_803630C4. */
 #include "game/rJ_800799AC/types.h"
 
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata */
+
 struct Node {
     Node* left;   /* 0x00 */
     Node* right;  /* 0x04 */
@@ -17,7 +20,6 @@ struct File { u8 pad[0x50]; };
 
 extern "C" {
 extern File __files[4];
-extern char lbl_803811B0[];
 int fn_80290B48(File*, const char*, ...);   /* fprintf */
 void fn_80291BD0(void);                     /* abort */
 void* fn_80079150(u32 size);
@@ -37,10 +39,12 @@ inline void* operator new(__SIZE_TYPE__, void* p) { return p; }
 #else
 inline void* operator new(u32, void* p) { return p; }
 #endif
-static inline Node* allocNode() {
+/* Not static: the string literal of an inline is a separate writable object (0x803811B0), outside
+ * the pool. It is weak and named after the function, so the name must be unique in the link. */
+inline Node* allocGlyphNode() {
     Node* p = (Node*)fn_80079150(0x10);
     if (p == 0) {
-        fn_80290B48(&__files[2], lbl_803811B0);
+        fn_80290B48(&__files[2], "Memory allocation failure");
         fn_80291BD0();
     }
     return p;
@@ -49,7 +53,6 @@ static inline Node* allocNode() {
 extern "C" {
 
 /* Scaffolding: sets the offsets of the file's string pool at lbl_803630C4. */
-#pragma pool_strings on
 void StringPool(const char** p) {
     p[0] = "";
     p[1] = "tree::insert length error";
@@ -64,7 +67,7 @@ Node* fn_8008B60C(Tree* t, Node* at, u8 left, u8 first, const u16* key) {
     if (t->size == 0xFFFFFFFF) {
         lengthError("tree::insert length error");
     }
-    Node* n = allocNode();
+    Node* n = allocGlyphNode();
     NodeGuard g(&t->root, n);
     new (&n->key) u16(*key);
     n->right = 0;

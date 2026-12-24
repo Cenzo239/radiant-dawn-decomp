@@ -1,6 +1,4 @@
-#define lbl_803C8E80 lbl_unused
 #include "game/rB_8002E1C4/battle.h"
-#undef lbl_803C8E80
 
 struct Rec7 { u8 a, b, c, d, e; s8 f; u8 g; };
 struct MapS {
@@ -48,13 +46,6 @@ Rec7 fn_801278B8(Unit* u, f32 bio);
 int fn_8012E9B4(Unit* a, Unit* b);
 u8 fn_8012E8BC(Unit* a, s8 k);
 int fn_80089D68(int n);
-int fn_800262A8(void* log, int k);
-void fn_80126EB0(Unit* u, s8 x, s8 y);
-void fn_800269E4(Battle* b, const Spec& a, const Spec& d);
-void fn_8002E6FC(BU* p, Unit* u);
-void fn_8002B2AC(Battle* b, int a, int k);
-extern Battle lbl_803C8E80;
-#define BT (&lbl_803C8E80)
 
 int fn_8002AAEC(BU* a, BU* d) {
     u8* r = fn_80116A30(M, d->u.x102, d->u.y103);
@@ -72,37 +63,4 @@ int fn_8002AAEC(BU* a, BU* d) {
     }
     return 0;
 }
-
-#pragma use_lmw_stmw on
-Unit* fn_8002D8D8(Battle* b);
-int fn_8002DBA0(Battle* b, int k) {
-    if (fn_800262A8(b->log, 0x16)) {
-    Unit* a = b->a.u.u3f0;
-    Unit* t = b->b.u.u3f0;
-    Unit* c = fn_8002D8D8(b);
-    if (c) {
-    int tx, ty, cx, cy;
-    cx = c->x102;
-    cy = c->y103;
-    tx = t->x102;
-    ty = t->y103;
-    fn_80126EB0(t, cx, cy);
-    fn_80126EB0(c, tx, ty);
-    {
-        Spec sd = {c, c->x102, c->y103, -1, 0, 0, 1};
-        Spec sa = {a, a->x102, a->y103, -1, 0, 0, 1};
-        fn_800269E4(BT, sa, sd);
-    }
-    BT->b.x481 = 1;
-    fn_8002E6FC(&BT->c, t);
-    BT->f15ec |= 0x40000;
-    fn_8002B2AC(BT, k, 0);
-    fn_80126EB0(t, tx, ty);
-    fn_80126EB0(c, cx, cy);
-    return 1;
-    }
-    }
-    return 0;
-}
-#pragma use_lmw_stmw reset
 }

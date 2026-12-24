@@ -14,8 +14,6 @@ Tile* fn_800CFD18(void*, int);
 void fn_8013EE5C(int, int, C4);
 void fn_80021BA4(int, int, int, int);
 }
-static C4 colA = {0x00, 0x40, 0xa0, 0xff};
-static C4 colB = {0xa0, 0x40, 0x00, 0xff};
 static inline MU* unitAt(int id) {
     if (id) {
         return &lbl_804CB810[id - 1];
@@ -43,9 +41,9 @@ extern "C" void fn_800599C4(void) {
             continue;
         }
         if (tx != x || ty != y) {
-            fn_8013EE5C(tx, ty, colA);
+            fn_8013EE5C(tx, ty, (C4){0x00, 0x40, 0xa0, 0xff});
         } else {
-            fn_8013EE5C(tx, ty, colB);
+            fn_8013EE5C(tx, ty, (C4){0xa0, 0x40, 0x00, 0xff});
         }
     }
     fn_80021BA4(1, 4, 5, 0);

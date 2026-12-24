@@ -1,6 +1,7 @@
-/* fn_80008B50 (GActor_PopAnims): exact (round m1). The original inlines fn_80008A38 (GActor_DeleteChain) four levels
-   deep and then calls it; written here as four hand-made inline levels Del1..Del4. Port note: Del1..Del4 are
-   fn_80008A38 itself. */
+/* fn_80008B50 (GActor_PopAnims): exact. The original inlines fn_80008A38 (GActor_DeleteChain) four levels deep and then
+   calls it; the four levels are written in place with DELETE_LEVEL. They are not inline helpers because MWCC inlines
+   only one level of a helper chain that ends in a recursive function it has already compiled (fn_80008A38, once this
+   file is merged with fn_80006CF8.c). Port note: every level is fn_80008A38 itself. */
 #include "game/rA_800068A0/types.h"
 
 /* GActor.c: base actor object (size 0x9C). */
@@ -456,63 +457,38 @@ GEntry20* fn_80008110(GActor* a, const char* name);
 
 
 #pragma use_lmw_stmw off
-static inline void Del4(GActor* a) {
-    if (a != NULL) {
-        if (a->child != NULL) {
-            fn_80008A38(a->child);
-            a->child = NULL;
-        }
-        fn_80007374(a);
-        if (a->flags & 1) {
-            fn_80078E24(a);
-        }
+/* One level of fn_80008A38's body; `deleteChild` is what the level does with p->child. */
+#define DELETE_LEVEL(p, deleteChild)      \
+    if (p != NULL) {                      \
+        if (p->child != NULL) {           \
+            deleteChild;                  \
+            p->child = NULL;              \
+        }                                 \
+        fn_80007374(p);                   \
+        if (p->flags & 1) {               \
+            fn_80078E24(p);               \
+        }                                 \
     }
-}
-static inline void Del3(GActor* a) {
-    if (a != NULL) {
-        if (a->child != NULL) {
-            Del4(a->child);
-            a->child = NULL;
-        }
-        fn_80007374(a);
-        if (a->flags & 1) {
-            fn_80078E24(a);
-        }
-    }
-}
-static inline void Del2(GActor* a) {
-    if (a != NULL) {
-        if (a->child != NULL) {
-            Del3(a->child);
-            a->child = NULL;
-        }
-        fn_80007374(a);
-        if (a->flags & 1) {
-            fn_80078E24(a);
-        }
-    }
-}
-static inline void Del1(GActor* a) {
-    if (a != NULL) {
-        if (a->child != NULL) {
-            Del2(a->child);
-            a->child = NULL;
-        }
-        fn_80007374(a);
-        if (a->flags & 1) {
-            fn_80078E24(a);
-        }
-    }
-}
-#pragma use_lmw_stmw off
+
 BOOL fn_80008B50(GActor* a) {
+    GActor* c1;
+    GActor* c2;
+    GActor* c3;
+    GActor* c4;
     if (a == NULL) {
         fn_8001E008(lbl_80360AAC, 0x3FC, lbl_80360AAC + 0x42);
     }
     if (a->child == NULL) {
         return 0;
     }
-    Del1(a->child);
+    c1 = a->child;
+    DELETE_LEVEL(c1,
+        c2 = c1->child;
+        DELETE_LEVEL(c2,
+            c3 = c2->child;
+            DELETE_LEVEL(c3,
+                c4 = c3->child;
+                DELETE_LEVEL(c4, fn_80008A38(c4->child)))))
     a->child = NULL;
     a->x78 = 1.0f;
     return 1;
