@@ -8,13 +8,14 @@ within +-0x4000 of the source's current entries). The change is kept only if che
 more OK functions for that source afterwards. Run check_lib.py --all first so verified.json is fresh.
 Tiny functions (getters, stubs) can match by accident: check names of KEEP lines against neighbours.
 """
-import json,os,sys,subprocess,fcntl
+import json,os,sys,subprocess
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path[:0]=[R+'/tools/lib',R+'/tools']
 os.chdir(R)
 import check_func as cf
 from libscan import apply
 import remap
+from maplock import locked
 MP=R+'/lib/map.json'
 MAN=json.load(open(R+'/lib/manifest.json'))
 syms=cf.load_symbols(); read=cf.dol_reader()
@@ -55,14 +56,12 @@ for key in keys:
             changes[s['name']]=[hits[0],len(fb),'diff']; used.add(hits[0])
     if not changes: continue
     before=okcount(key)
-    with open(MP+'.lock','w') as lk:
-        fcntl.flock(lk,fcntl.LOCK_EX)
+    with locked(MP+'.lock'):
         M=json.load(open(MP)); saved=json.loads(json.dumps(M['sources'][key]))
         M['sources'][key]['functions'].update(changes); json.dump(M,open(MP,'w'),indent=0)
     after=okcount(key)
     if after<=before:
-        with open(MP+'.lock','w') as lk:
-            fcntl.flock(lk,fcntl.LOCK_EX)
+        with locked(MP+'.lock'):
             M=json.load(open(MP)); M['sources'][key]=saved; json.dump(M,open(MP,'w'),indent=0)
         print('REVERT',key,before,after,list(changes)[:5])
     else:

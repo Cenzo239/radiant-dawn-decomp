@@ -19,7 +19,7 @@ def compile_obj(key, man):
     tmp = tempfile.mkdtemp(dir=os.path.join(ROOT, "build/tmp") if os.path.isdir(os.path.join(ROOT, "build/tmp")) else None)
     obj = os.path.join(tmp, "o.o")
     cc = os.path.join(ROOT, "build/compilers", man["cc"], "mwcceppc.exe")
-    cmd = [cf.WIBO, cc] + [x for f in man["flags"] for x in shlex.split(f)] + ["-c", "lib/" + key, "-o", obj]
+    cmd = [*cf.CC_PREFIX, cc] + [x for f in man["flags"] for x in shlex.split(f)] + ["-c", "lib/" + key, "-o", obj]
     r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     if not os.path.exists(obj):
         print((r.stdout + r.stderr)[:800])
@@ -88,13 +88,11 @@ def main():
             if best and best[0] > 0.75:
                 used.add(best[1])
                 new[s["name"]] = [best[1], addr_size[best[1]], "diff"]
-        import fcntl
-        with open(mp + ".lock", "w") as lk:
-            fcntl.flock(lk, fcntl.LOCK_EX)
+        from maplock import locked
+        with locked(mp + ".lock"):
             M2 = json.load(open(mp))
             M2["sources"][key]["functions"] = new
-            json.dump(M2, open(mp, "w"), indent=0)
-            fcntl.flock(lk, fcntl.LOCK_UN)
+            json.dump(M2, open(mp, "w", newline="\n"), indent=0)
         ok = sum(1 for f in new.values() if f[2] == "ok")
         print(f"{key}: {ok} ok, {len(new) - ok} diff, {len(fl) - len(new)} unplaced")
 

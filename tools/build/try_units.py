@@ -18,6 +18,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import lfopen  # noqa: E402,F401
 import gen_tu as G  # noqa: E402
 import place as PL  # noqa: E402
 
@@ -48,13 +49,44 @@ def _run_unit(u):
     return run(u, _WORK["ok_files"])
 
 
+_SETUP = {}
+
+
+def warm_up(o):
+    """Module state every unit run reads. main() calls it once; where worker processes do not
+    inherit it (no fork on Windows) each of them calls it again with the same options."""
+    ASM.update(on=o["asm"], lit=o["lit"], shrink=o["shrink"], v2=o["v2"])
+    load_prev(o["prev"])
+    init_fn_starts()
+    if o["asm"]:
+        G.asm_lines()
+        G.nonmatching_files()
+    import gen_config as GC
+    RENAMES.update(GC.lib_renames())
+    BASE_RENAMES.update(RENAMES)
+    # names the per-function symbol maps give to original labels (vtables, ...): other units
+    # reach them through lib_aliases.h like library names
+    ok_files = G.load_ok_files()
+    for old, new in G.symbol_map_renames(sorted({p for ps in ok_files.values() for p in ps[:1]})).items():
+        RENAMES.setdefault(old, new)
+    PL.dolmodel()
+    PL.eh_entries()
+    G._dol()
+    _WORK["ok_files"] = ok_files
+
+
 def pmap(fn, items, j, weight=None):
     """fn over items in worker processes, results in input order; heaviest items first."""
     import multiprocessing
     order = sorted(range(len(items)), key=lambda k: -weight(items[k])) if weight else list(range(len(items)))
     if j <= 1 or len(items) <= 1:
         return [fn(x) for x in items]
-    with cf.ProcessPoolExecutor(j, mp_context=multiprocessing.get_context("fork")) as ex:
+    if "fork" in multiprocessing.get_all_start_methods():
+        pool = cf.ProcessPoolExecutor(j, mp_context=multiprocessing.get_context("fork"))
+    else:   # Windows: no fork, so every worker repeats the warm-up of the main process
+        pool = cf.ProcessPoolExecutor(j, mp_context=multiprocessing.get_context("spawn"),
+                                      initializer=warm_up, initargs=(dict(_SETUP),))
+    with pool as ex:
         futs = {k: ex.submit(fn, items[k]) for k in order}
         return [futs[k].result() for k in range(len(items))]
 
@@ -774,6 +806,10 @@ def try_libs(j):
 
 def _lib_one(key):
     import gen_units as GU
+    if "lib_map" not in _WORK:   # a spawned worker (Windows): what try_libs() set in the main process
+        _WORK.update(lib_map=json.load(open(os.path.join(ROOT, "lib/map.json"))),
+                     manifest=json.load(open(os.path.join(ROOT, "lib/manifest.json"))))
+        GU.GLOBAL_RENAMES.update(RENAMES)
     try:
         unit, errors = GU.lib_unit(key, _WORK["lib_map"], _WORK["manifest"])
     except Exception as e:  # noqa: BLE001
@@ -881,22 +917,8 @@ def main():
     ap.add_argument("--no-lit", action="store_true", help="skip the asmlit variant (shared literals made in place)")
     ap.add_argument("--no-v2", action="store_true", help="skip variant v2 (named literals rewritten, literal order, named data defined)")
     a = ap.parse_args()
-    ASM["on"] = a.asm
-    ASM["lit"] = not a.no_lit
-    ASM["shrink"] = not a.no_shrink
-    ASM["v2"] = not a.no_v2
-    load_prev(a.prev)
-    init_fn_starts()
-    if a.asm:
-        G.asm_lines()
-        G.nonmatching_files()
-    import gen_config as GC
-    RENAMES.update(GC.lib_renames())
-    BASE_RENAMES.update(RENAMES)
-    # names the per-function symbol maps give to original labels (vtables, ...): other units
-    # reach them through lib_aliases.h like library names
-    for o, n in G.symbol_map_renames(sorted({p for ps in G.load_ok_files().values() for p in ps[:1]})).items():
-        RENAMES.setdefault(o, n)
+    _SETUP.update(asm=a.asm, lit=not a.no_lit, shrink=not a.no_shrink, v2=not a.no_v2, prev=a.prev)
+    warm_up(_SETUP)
     import gen_units as GU
     # the generated TUs include src/tu/lib_aliases.h: during the run it holds every rename (all
     # exact files' symbol maps); the build's own copy (written by gen_units.py for the linked
@@ -908,14 +930,10 @@ def main():
     GU.write_aliases(RENAMES)   # gen_units.py adds the renames of the library units it links
     os.makedirs(TU_DIR, exist_ok=True)
     units = json.load(open(os.path.join(ROOT, "build/tmp/buildtree/tu_units.json")))
-    ok_files = G.load_ok_files()
+    ok_files = _WORK["ok_files"]
     if a.units:
         want = {int(x) for x in a.units.split(",")}
         units = [u for u in units if u["unit"] in want]
-    PL.dolmodel()
-    PL.eh_entries()
-    G._dol()
-    _WORK["ok_files"] = ok_files
     fine = pmap(_run_unit, units, a.j, weight=lambda u: len(u["functions"]))
     # second pass: where a fine unit fails although all its functions are exact, try the run
     # of units that keeps every source file whole (inlining across functions of one file)

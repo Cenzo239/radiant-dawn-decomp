@@ -12,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WIBO = os.path.join(ROOT, "tools/wibo_guard")
+# Windows runs the compilers natively and cannot start a script by its path (see tools/check_func.py).
+CC_PREFIX = [sys.executable, "-I", WIBO] if os.name == "nt" else [WIBO]
 
 BASE = ["-nodefaults", "-proc gekko", "-align powerpc", "-enum int", "-fp hardware", "-Cpp_exceptions off",
         "-O4,p", "-inline auto", '-pragma "cats off"', '-pragma "warn_notinlined off"', "-maxerrors 1",
@@ -112,7 +114,7 @@ def main():
         rel, cc, flags, key = j
         outp = os.path.join(a.out, man[key]["unit"])
         ccp = os.path.join(ROOT, "build/compilers", cc, "mwcceppc.exe")
-        cmd = [WIBO, ccp] + [x for f in flags for x in shlex.split(f)] + ["-c", rel, "-o", outp]
+        cmd = [*CC_PREFIX, ccp] + [x for f in flags for x in shlex.split(f)] + ["-c", rel, "-o", outp]
         r = subprocess.run(cmd, cwd=a.repo, capture_output=True, text=True)
         return key, ("ok" if r.returncode == 0 and os.path.exists(outp) else "FAIL " + (r.stdout + r.stderr)[:400].replace("\n", " | "))
 

@@ -13,6 +13,7 @@ out (its range stays dtk asm) and the reason is printed.
 Then run tools/build/gen_config.py (splits.txt, symbols.txt renames) and configure.py.
 Usage: python3 -I tools/build/gen_units.py [--select FILE] [--dry-run]
 """
+import time
 import argparse
 import json
 import os
@@ -24,6 +25,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import lfopen  # noqa: E402,F401
 import dolmodel as M  # noqa: E402
 import gen_tu as G  # noqa: E402
 import place as PL  # noqa: E402
@@ -105,9 +107,16 @@ def game_unit(a, b, ok_files, renames, asm=(), asm_data=False, c_native=False, h
             t = '#include "tu/lib_aliases.h"\n' + "".join(f"#undef {o}\n" for o in sorted(undefs) if o not in lib_named) + t
         # MWLD dead-strips functions nothing references (dtk's asm keeps them); keep every function
         t = "#pragma force_active on\n" + t
-        old = open(path).read() if os.path.exists(path) else None
-        if old != t:
-            open(path, "w").write(t)
+        for attempt in range(30):   # Windows: a scanner can hold the file open for a moment (EINVAL)
+            try:
+                old = open(path).read() if os.path.exists(path) else None
+                if old != t:
+                    open(path, "w").write(t)
+                break
+            except OSError:
+                if attempt == 29:
+                    raise
+                time.sleep(0.5)
     undefs = set(smaps)
     write(undefs)
     obj = PL.compile_src(os.path.join("src", rel))
@@ -448,6 +457,36 @@ def keep_alive(units):
             print(f"NOTE {u['name']}: force_active ({', '.join(hit[:3])} referenced only from asm functions)")
 
 
+def game_line(line, ok_files, renames):
+    """One `game` line of the selection -> (line, (unit, errors))."""
+    rng, *opts = line.split(None, 1)[1].split()
+    x, y = (int(v, 16) for v in rng.split("-"))
+    asm = next((o[4:].split(",") for o in opts if o.startswith("asm=")), ())
+    hf = next((G.parse_hdr_fix(o[5:]) for o in opts if o.startswith("hfix=")), None)
+    ld = next((o[5:].split(",") for o in opts if o.startswith("lead=")), ())
+    dd = next((o[4:].split(",") for o in opts if o.startswith("def=")), ())
+    rw = next((o[3:].split(",") for o in opts if o.startswith("rw=")), ())
+    try:
+        return line, game_unit(x, y, ok_files, renames, asm, "lit" if "asmlit" in opts else "asmdata" in opts,
+                               "cnative" in opts, hf, "prune" in opts, ld, dd, rw, "order" in opts,
+                               next((o[7:].split(",") for o in opts if o.startswith("credir=")), ()),
+                               "hoist" in opts,
+                               next((o[4:].split(",") if o[4:] else [] for o in opts if o == "inl" or o.startswith("inl=")), False))
+    except (OSError, ValueError, KeyError, RuntimeError) as e:   # e.g. a source moved since survey.py ran, or a line that no longer compiles
+        return line, ({}, [f"generator: {type(e).__name__}: {e}"[:300]])
+
+
+def _worker_setup(renames, global_renames, lib_renames):
+    """State of a worker process that does not inherit main()'s (no fork on Windows)."""
+    GLOBAL_RENAMES.update(global_renames)
+    LIB_RENAMES.update(lib_renames)
+    ok_files = G.load_ok_files()
+    PL.dolmodel()
+    PL.eh_entries()
+    G._dol()
+    _RUN[:] = [lambda line: game_line(line, ok_files, renames)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--select", default=os.path.join(CFG, "link_select.txt"))
@@ -471,21 +510,7 @@ def main():
     def run(line):
         kind, arg = line.split(None, 1)
         if kind == "game":
-            rng, *opts = arg.split()
-            x, y = (int(v, 16) for v in rng.split("-"))
-            asm = next((o[4:].split(",") for o in opts if o.startswith("asm=")), ())
-            hf = next((G.parse_hdr_fix(o[5:]) for o in opts if o.startswith("hfix=")), None)
-            ld = next((o[5:].split(",") for o in opts if o.startswith("lead=")), ())
-            dd = next((o[4:].split(",") for o in opts if o.startswith("def=")), ())
-            rw = next((o[3:].split(",") for o in opts if o.startswith("rw=")), ())
-            try:
-                return line, game_unit(x, y, ok_files, renames, asm, "lit" if "asmlit" in opts else "asmdata" in opts,
-                                       "cnative" in opts, hf, "prune" in opts, ld, dd, rw, "order" in opts,
-                                       next((o[7:].split(",") for o in opts if o.startswith("credir=")), ()),
-                                       "hoist" in opts,
-                                       next((o[4:].split(",") if o[4:] else [] for o in opts if o == "inl" or o.startswith("inl=")), False))
-            except (OSError, ValueError, KeyError) as e:   # e.g. a source moved since survey.py ran
-                return line, ({}, [f"generator: {type(e).__name__}: {e}"[:300]])
+            return game_line(line, ok_files, renames)
         if kind == "lib":
             return line, lib_unit(arg, lib_map, manifest)
         sys.exit(f"bad line: {line}")
@@ -561,7 +586,12 @@ def main():
     # worker processes (fork: they inherit the warmed-up caches); generation and placement
     # are Python, threads were bound by the GIL
     _RUN[:] = [run]
-    with cf.ProcessPoolExecutor(a.j, mp_context=multiprocessing.get_context("fork")) as ex:
+    if "fork" in multiprocessing.get_all_start_methods():
+        pool = cf.ProcessPoolExecutor(a.j, mp_context=multiprocessing.get_context("fork"))
+    else:   # Windows: no fork, so every worker builds the same state again
+        pool = cf.ProcessPoolExecutor(a.j, mp_context=multiprocessing.get_context("spawn"), initializer=_worker_setup,
+                                      initargs=(dict(renames), dict(GLOBAL_RENAMES), dict(LIB_RENAMES)))
+    with pool as ex:
         for line, (unit, errors) in ex.map(_run_line, [l for l in entries if l.startswith("game")], chunksize=4):
             collect(line, unit, errors)
     write_aliases(renames)

@@ -320,7 +320,7 @@ def check_file(source, extra, cc="GC/3.0a5.2"):
     os.makedirs(os.path.join(c.ROOT, "build/tmp"), exist_ok=True)
     with tempfile.TemporaryDirectory(dir=os.path.join(c.ROOT, "build/tmp")) as tmp:
         obj = os.path.join(tmp, "out.o")
-        r = subprocess.run([c.WIBO, compiler, *shlex.split(c.DEFAULT_FLAGS), *shlex.split(extra),
+        r = subprocess.run([*c.CC_PREFIX, compiler, *shlex.split(c.DEFAULT_FLAGS), *shlex.split(extra),
                             "-c", source, "-o", obj], cwd=c.ROOT, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(obj):
             return None

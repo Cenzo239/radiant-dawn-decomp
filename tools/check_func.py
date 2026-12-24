@@ -32,6 +32,9 @@ SYMBOLS = os.path.join(ROOT, "config/RFEE01/symbols.txt")
 if os.path.exists(os.path.join(ROOT, "config/RFEE01/symbols.base.txt")):
     SYMBOLS = os.path.join(ROOT, "config/RFEE01/symbols.base.txt")
 WIBO = os.path.join(ROOT, "tools/wibo_guard")  # wibo with a machine-wide limit and hang watchdog
+# What a compiler command starts with. Windows runs the compilers natively and cannot start a
+# script by its path, so the same guard (limit, watchdog; no wibo) goes through the interpreter.
+CC_PREFIX = [sys.executable, "-I", WIBO] if os.name == "nt" else [WIBO]
 
 DEFAULT_FLAGS = (
     "-nodefaults -proc gekko -align powerpc -enum int -fp hardware "
@@ -137,7 +140,7 @@ def main():
     cc = os.path.join(ROOT, "build/compilers", args.cc, "mwcceppc.exe")
     with tempfile.TemporaryDirectory() as tmp:
         obj = os.path.join(tmp, "out.o")
-        cmd = [WIBO, cc, *shlex.split(args.flags), *shlex.split(args.extra), "-c", args.source, "-o", obj]
+        cmd = [*CC_PREFIX, cc, *shlex.split(args.flags), *shlex.split(args.extra), "-c", args.source, "-o", obj]
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(obj):
             print(r.stdout + r.stderr)

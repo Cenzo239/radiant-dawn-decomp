@@ -15,14 +15,22 @@ restarted. This wrapper
      every new compile fails at once instead of piling up more stuck processes.
      The file is ignored (and removed) once the Mac has been restarted after it was
      written; delete it by hand to resume without a restart.
+
+On Windows the compilers run natively: there is no wibo, the command is started as it is, and
+the slots are msvcrt byte locks. The limit and the watchdog work the same way.
 """
 import datetime
-import fcntl
 import os
 import re
 import subprocess
 import sys
 import time
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WIBO = os.path.join(ROOT, "build/tools/wibo")
@@ -59,9 +67,12 @@ def acquire_slot():
     os.makedirs(SLOTS_DIR, exist_ok=True)
     while True:
         for i in range(SLOTS):
-            f = open(os.path.join(SLOTS_DIR, f"slot{i}.lock"), "w")
+            f = open(os.path.join(SLOTS_DIR, f"slot{i}.lock"), "a")
             try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                if fcntl:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                else:
+                    msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
                 return f
             except OSError:
                 f.close()
@@ -75,7 +86,7 @@ def main():
     slot = acquire_slot()
     try:
         check_hang_marker()
-        p = subprocess.Popen([WIBO, *sys.argv[1:]])
+        p = subprocess.Popen([WIBO, *sys.argv[1:]] if fcntl else sys.argv[1:])
         # The linker of the whole DOL takes much longer than one compile.
         limit = TIMEOUT * 5 if "mwld" in os.path.basename(sys.argv[1]).lower() else TIMEOUT
         try:

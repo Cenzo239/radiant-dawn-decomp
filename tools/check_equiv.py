@@ -130,7 +130,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="equiv_")
     try:
         obj = os.path.join(tmp, "out.o")
-        r = subprocess.run([cf.WIBO, cc, *shlex.split(cf.DEFAULT_FLAGS), "-c", args.source, "-o", obj],
+        r = subprocess.run([*cf.CC_PREFIX, cc, *shlex.split(cf.DEFAULT_FLAGS), "-c", args.source, "-o", obj],
                            cwd=cf.ROOT, capture_output=True, text=True)
         if r.returncode != 0 or not os.path.exists(obj):
             print(r.stdout + r.stderr)

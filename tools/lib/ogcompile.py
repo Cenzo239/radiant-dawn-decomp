@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WIBO = os.path.join(ROOT, "tools/wibo_guard")
+CC_PREFIX = [sys.executable, "-I", WIBO] if os.name == "nt" else [WIBO]
 
 
 def parse_lists(text, version):
@@ -108,7 +109,7 @@ def main():
         cc = os.path.join(ROOT, "build/compilers", mwv, "mwcceppc.exe")
         if not os.path.exists(cc):
             return path, "nocompiler " + mwv
-        cmd = [WIBO, cc] + [x for f in flags for x in shlex.split(f)] + ["-c", src, "-o", outp]
+        cmd = [*CC_PREFIX, cc] + [x for f in flags for x in shlex.split(f)] + ["-c", src, "-o", outp]
         r = subprocess.run(cmd, cwd=a.repo, capture_output=True, text=True)
         return path, ("ok" if r.returncode == 0 and os.path.exists(outp) else "FAIL " + (r.stdout + r.stderr)[:300].replace("\n", " | "))
 

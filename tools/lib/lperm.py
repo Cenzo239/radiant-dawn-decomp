@@ -236,7 +236,7 @@ def compile_obj(text, tmp):
         f.write(text)
     obj = os.path.join(tmp, "t.o")
     cc = os.path.join(ROOT, "build/compilers", G["cc"], "mwcceppc.exe")
-    r = subprocess.run([cf.WIBO, cc, *G["flags"], "-c", src, "-o", obj], cwd=ROOT, capture_output=True,
+    r = subprocess.run([*cf.CC_PREFIX, cc, *G["flags"], "-c", src, "-o", obj], cwd=ROOT, capture_output=True,
                        text=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0 or not os.path.exists(obj):
         return None, r.stdout + r.stderr

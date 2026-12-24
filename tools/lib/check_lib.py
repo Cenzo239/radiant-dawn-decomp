@@ -97,8 +97,8 @@ def main():
                 if a2 in tgt and a2 not in got and a2 + tgt[a2] <= ad + sz:
                     got[a2] = tgt[a2]
         print(f"functions ok {tot_ok}/{tot}; library range: {len(got)} of {len(tgt)} functions, {sum(got.values())} of {sum(tgt.values())} bytes verified")
-        json.dump(verified, open(os.path.join(ROOT, "lib/verified.json"), "w"), indent=0, sort_keys=True)
-        open(os.path.join(ROOT, "lib/status.txt"), "w").write("\n".join(lines) + "\n")
+        json.dump(verified, open(os.path.join(ROOT, "lib/verified.json"), "w", newline="\n"), indent=0, sort_keys=True)
+        open(os.path.join(ROOT, "lib/status.txt"), "w", newline="\n").write("\n".join(lines) + "\n")
         return
     rc, out = run_one(a.path, a.v)
     print(out)
