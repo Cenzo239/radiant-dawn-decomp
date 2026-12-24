@@ -22,26 +22,7 @@ public:
     HbStr() { for (int i = 0; i < 4; i++) w[i] = 0; }
 };
 
-class HbObj { public: virtual void v0(); };
-class HbRc : public HbObj { public: int rc; HbRc() { rc = 0; } };
-
-class HbWidget : public HbRc {
-public:
-    short id; short x0, y0, x1, y1; short ix0, iy0, ix1, iy1;
-    short a1a, a1c, tx, ty; unsigned char c[4]; short a26, a28; float sx, sy, sz; unsigned long flags; void* a3c;
-    virtual void v0();
-    HbWidget(short x0_, short y0_, short x1_, short y1_, short ix1_, short iy1_, short a26_, int fl) {
-        id = -1;
-        x0 = x0_; y0 = y0_; x1 = x1_; y1 = y1_;
-        ix0 = 0; iy0 = 0; ix1 = ix1_; iy1 = iy1_;
-        a1a = 0; a1c = 0; tx = 0; ty = 0;
-        c[0] = 0xff; c[1] = 0xff; c[2] = 0xff; c[3] = 0xff;
-        a26 = a26_; a28 = 0;
-        sx = 1.0f; sy = 1.0f; sz = 1.0f;
-        flags = fl; a3c = 0;
-    }
-};
-
+#include "game/rI_801DD7D4/hb_widget.h"
 class HbTextWidget : public HbWidget {
 public:
     HbStr s; unsigned char a50; float a54; short a58, a5a, a5c, a5e;

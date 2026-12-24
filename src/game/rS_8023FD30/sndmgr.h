@@ -68,6 +68,43 @@ public:
     u8 mutex[0x18];
 };
 
+/* nw4r::snd::SoundHeap (0x2C bytes) with the inline members fn_8024CCF8 uses. The block below
+   holds an object of the class, not its bytes: from a u8 array and a cast the compiler hoists
+   &mMutex and &mFrameHeap out of that function's loop; from the object it hoists only &sHeap and
+   forms the member addresses at each use, like the original. */
+struct SndOSMutex {
+    u8 pad[0x18];
+};
+struct SndFrameHeap {
+    u8 pad[0x10];
+};
+struct SndHeap;
+extern "C" {
+void fn_8031DD44(SndOSMutex* mutex);        /* OSLockMutex */
+void fn_8031DE20(SndOSMutex* mutex);        /* OSUnlockMutex */
+int fn_802A5ED8(const SndFrameHeap* heap);  /* FrameHeap::GetCurrentLevel */
+int fn_802B17BC(SndHeap* heap);             /* SoundHeap::SaveState */
+void fn_802B1810(SndHeap* heap, s32 level); /* SoundHeap::LoadState */
+}
+/* nw4r::ut::detail::AutoLock<OSMutex> */
+struct SndMutexLock {
+    SndOSMutex& mLock;
+    SndMutexLock(SndOSMutex& lock) : mLock(lock) { fn_8031DD44(&mLock); }
+    ~SndMutexLock() { fn_8031DE20(&mLock); }
+};
+struct SndHeap {
+    void* vt;
+    SndOSMutex mMutex;        /* +0x04 */
+    SndFrameHeap mFrameHeap;  /* +0x1C */
+
+    int GetCurrentLevel() {
+        SndMutexLock lock(mMutex);
+        return fn_802A5ED8(&mFrameHeap);
+    }
+    int SaveState() { return fn_802B17BC(this); }
+    void LoadState(s32 level) { fn_802B1810(this, level); }
+};
+
 /* The block at lbl_8042E798 ("...bss.0" of every file including this header), in the
    original's order. The sChain... arrays are the compiler's destructor-chain records that
    fn_8025EBF0 (__sinit) registers; the byte arrays stand for library objects whose classes are
@@ -90,7 +127,7 @@ SndLockRaw lbl_8042E798;            /* +0x000 sMutexRaw */
 }
 #define sMutexRaw sndmgr_bss::lbl_8042E798
 static u32 sChain01C[3];            /* +0x01C */
-static u8 sHeap[0x54 - 0x28];       /* +0x028 */
+static SndHeap sHeap;               /* +0x028 */
 static u32 sChain054[3];            /* +0x054 */
 static u8 sMember60[0x88 - 0x60];   /* +0x060 passed to fn_802AB9E4 */
 static u32 sChain088[4];            /* +0x088 */

@@ -123,7 +123,7 @@ static inline void* heapAlloc(u32 size) {
 
 #define EFF_A sEffA
 #define EFF_B sEffB
-#define MEM28 sHeap
+#define MEM28 &sHeap
 void fn_8024CF54(void* heap, void* arc) {
     u32 n2;
     SndFader* a;
