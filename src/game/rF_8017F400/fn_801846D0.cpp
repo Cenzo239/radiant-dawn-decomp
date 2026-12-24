@@ -1,12 +1,8 @@
 /* fn_801846D0: per-chapter score list. */
 #include "game/rF_8017F400/types.h"
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036BC00) */
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "%6d";
-    p[1] = "MS_ACH_GOUKEI";
-    p[2] = "P";
-}
 typedef struct TexH { u16 x0, x2; } TexH;
 extern void* fn_80006A0C(void*, int);
 extern u8* fn_800CD204(int);

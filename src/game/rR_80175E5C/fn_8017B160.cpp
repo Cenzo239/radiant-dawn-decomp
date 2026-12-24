@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-#include "game/rR_80175E5C/strpool.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #define FIFOF (*(volatile f32*)0xCC008000)
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 
@@ -206,11 +206,11 @@ void fn_8017B160(int x, int y, int w, int h, int tw, int th, void* tex, int fmt,
 }
 
 void fn_8017C2F4(void* a) {
-    if (fn_80007630(a, "wave") >= 0) {
+    if (fn_80007630(a, STR_WAVE) >= 0) {
         if (lbl_804CB8CA++ == 0) {
             fn_80020E7C(fn_8030585C(0x260, 0x1C0, 4, 0, 0));
             int size = fn_8030585C(0x20, 0x20, 3, 0, 0);
-            lbl_804CB8CC = fn_80078D9C(size, "", 0);
+            lbl_804CB8CC = fn_80078D9C(size, STR_EMPTY, 0);
             DCFlushRange(lbl_804CB8CC, size);
             fn_8017F464(lbl_804CB8CC, 0x80808080, size);
         }
@@ -225,7 +225,7 @@ void fn_8017CD80(void* a) {
     u8 t2[0x20];
     u8 t1[0x20];
     u8 m[0x18];
-    if (fn_80007630(a, "wave") >= 0 && lbl_804CB8CA) {
+    if (fn_80007630(a, STR_WAVE) >= 0 && lbl_804CB8CA) {
         const C4& c = White();
         fn_8000FF74(0);
         void* tex = fn_80020E74();
@@ -292,7 +292,7 @@ void fn_8017D1DC(u8* o) {
     int size = fn_8030585C(0x20, 0x20, 3, 0, 0);
     int total = size * 2;
     int n = total + 0x4000;
-    void* buf = fn_80078D9C(n, "", 0);
+    void* buf = fn_80078D9C(n, STR_EMPTY, 0);
     F(o, void*, 0x60) = buf;
     DCFlushRange(buf, n);
     u8* p = F(o, u8*, 0x60);
@@ -316,7 +316,7 @@ void fn_8017D1DC(u8* o) {
             *(f32*)(F(o, u8*, 0x4C) + k) = ((f32)(fn_80089ED0() % 100) - 50.0f) / 200.0f;
         }
     }
-    fn_80014E24(fn_80007F3C(F(o, void*, 0x30)), "waveB", fn_8017D84C, 2);
+    fn_80014E24(fn_80007F3C(F(o, void*, 0x30)), STR_WAVEB, fn_8017D84C, 2);
 }
 
 void fn_8017D84C(void* a) {
@@ -358,7 +358,7 @@ void fn_8017DC24(f32 r, f32 g, f32 t, int lo, int hi) {
     fn_8007E4E4(r, g, 0.0f, 1.0f);
     fn_8007E174(0, 0x13);
     fn_8007E164();
-    fn_800CB278(0x1E0, 0, 1, "%3d/%3d", (int)t, hi);
+    fn_800CB278(0x1E0, 0, 1, STR_FRAMES, (int)t, hi);
     fn_8007E154();
     fn_8007E174(0, 0x12);
     fn_8007E164();

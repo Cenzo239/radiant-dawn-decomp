@@ -1,14 +1,6 @@
-/* fn_80185D0C: class change event setup, with the battle unit constructor inlined three times. StringPool is scaffolding. */
+/* fn_80185D0C: class change event setup, with the battle unit constructor inlined three times. */
 #include "game/rF_8017F400/types.h"
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "BGM_EVT_CLASS_CHANGE1";
-    p[1] = "\x8d\\\x82\xa6";
-    p[2] = "\x83N\x83\x89\x83X\x8f\xe3\x8b\x89";
-    p[3] = "EID_CLASSCHANGE1";
-    p[4] = "EID_CLASSCHANGE1_ROOT";
-}
 struct Slot {
     u8* item;
     u8 uses;
@@ -45,6 +37,7 @@ extern u8 lbl_803C8E80[];
 extern u8 lbl_803CAB38[];
 extern char lbl_80379438[];
 extern char lbl_80388140[];
+extern const char lbl_8036BCAC[]; /* the original file's string pool */
 extern void* fn_80079150(u32);
 extern void fn_8028BFD8(void*, void*, void*, u32, u32);
 extern void fn_80111B34(void*);
@@ -199,7 +192,7 @@ void fn_80185D0C(Ev* p) {
         At(p, i)->x57 = 0;
         fn_800B4574(At(p, i), d, 0);
         fn_800B54DC(At(p, i), -1);
-        fn_800B26B0(At(p, i), "\x8d\\\x82\xa6", -1, k2 - 1);
+        fn_800B26B0(At(p, i), lbl_8036BCAC + 0x16 /* "\x8d\\\x82\xa6" */, -1, k2 - 1);
         At(p, i)->x54 = -1;
         At(p, i)->x80 = 0;
         fn_800B2958(At(p, i), 0.0f);
@@ -213,10 +206,10 @@ void fn_80185D0C(Ev* p) {
     Vec3 r = { 0.0f, -90.0f, 0.0f };
     c = p->x44; c->rot = r;
     }
-    fn_800A4420(p->x44, fn_800A8324("\x83N\x83\x89\x83X\x8f\xe3\x8b\x89"), -1);
+    fn_800A4420(p->x44, fn_800A8324(lbl_8036BCAC + 0x1B /* "\x83N\x83\x89\x83X\x8f\xe3\x8b\x89" */), -1);
     fn_800A5D34(p->x44, 1);
     {
-    q = fn_800E3810("EID_CLASSCHANGE1", p);
+    q = fn_800E3810(lbl_8036BCAC + 0x26 /* "EID_CLASSCHANGE1" */, p);
     if (q) {
         W3 w = p->act[0]->pos;
         fn_800E48C8(q, &w);
@@ -226,7 +219,7 @@ void fn_80185D0C(Ev* p) {
     }
     }
     {
-    q2 = fn_800E3810("EID_CLASSCHANGE1_ROOT", p);
+    q2 = fn_800E3810(lbl_8036BCAC + 0x37 /* "EID_CLASSCHANGE1_ROOT" */, p);
     if (q2) {
         W3 w;
         W3 t;

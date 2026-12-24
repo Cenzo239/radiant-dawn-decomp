@@ -1,41 +1,11 @@
 /* End a camera script and snap the main camera, 80130468. */
-#include "game/rH_80112B48/types.h"
+#include "game/rH_80112B48/mapcam.h"
 #pragma auto_inline off
 extern "C" {
 extern u8 lbl_804CB820;
 extern u8 lbl_804CB838;
-extern u8 lbl_804CB818;
-extern u8 lbl_804CB819;
 extern u8 lbl_803CAB38[];
-struct View {
-    u16 flags;
-    u8 pad[0xd2];
-    Vec d4; Vec e0; Vec ec; Vec f8;
-    f32 v104; f32 v108; f32 v10c;
-};
-struct CamBase {
-    View* view;
-    Vec a;       /* 0x04 */
-    Vec b;       /* 0x10 */
-    int mode;    /* 0x1C */
-    Vec mn;      /* 0x20 */
-    Vec mx;      /* 0x2C */
-    Vec cur;     /* 0x38 */
-    Vec tgt;     /* 0x44 */
-    Vec v50;     /* 0x50 */
-    Vec col;     /* 0x5C */
-    f32 v68;     /* 0x68 */
-};
-class Cam : public CamBase {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual f32 v4(int);
-    virtual void v5();
-};
-extern Cam* lbl_804CB81C;
+extern MapCam* lbl_804CB81C;
 struct Fl { u8 pad[0x93c]; f32 x; f32 y; u8 pad2[8]; f32 z; };
 struct Evs {
     u8 pad[0x3c];
@@ -43,11 +13,9 @@ struct Evs {
     u8 pad3d[3];
     void* ev;
 };
-extern u8 lbl_804133B8[];
 extern void fn_800620A8(void*, f32, f32);
 extern void fn_80078E24(void*);
-extern f32 lbl_804CDDBC;
-static inline void Rst(Cam* c) {
+static inline void Rst(MapCam* c) {
     c->mn.x = -1000.0f;
     c->mx.x = -1000.0f;
     c->col.x = 0.0f;
@@ -55,16 +23,16 @@ static inline void Rst(Cam* c) {
     c->col.z = 0.0f;
     c->v68 = 1.0f;
 }
-static inline void Set0(Cam* k, Cam* o) {
+static inline void Set0(MapCam* k, MapCam* o) {
     Vec t = o->cur;
     k->tgt = t;
     k->cur = t;
 }
 extern u32 lbl_804CB700;
 extern u8 fn_800C7FF4(void);
-#define k ((Cam*)lbl_804133B8)
+#define k ((MapCam*)&sMapCam0)
 void fn_80130468(Evs* s) {
-    Cam* c = lbl_804CB81C;
+    MapCam* c = lbl_804CB81C;
     lbl_804CB820 = 0;
     lbl_804CB81C = k;
     Rst(k);
@@ -86,7 +54,7 @@ void fn_80130468(Evs* s) {
     Rst(c);
     if ((lbl_804CB700 & 0x8001) || fn_800C7FF4()) {
         if (!(lbl_804CB838 & 8)) {
-            Cam* w = (Cam*)lbl_804133B8;
+            MapCam* w = (MapCam*)&sMapCam0;
             Fl* f = (Fl*)lbl_803CAB38;
             f32 x, y, z;
             x = f->x; y = f->y; z = f->z;
@@ -95,7 +63,7 @@ void fn_80130468(Evs* s) {
             w->tgt.z = z;
         }
         {
-        Cam* w = (Cam*)lbl_804133B8;
+        MapCam* w = (MapCam*)&sMapCam0;
         w->cur = w->tgt;
         w->b = w->a;
         }

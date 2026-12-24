@@ -4,9 +4,10 @@
      hoisted address is lis r4 / addi r30,r4 with `li r22,0` (y = 0) in between;
    - the four corner-height copies are a constant loop `for (k = 0; k < 4; k++) { H(i*4+k) = ...; L(i*4+k) = ...; }`
      that the compiler unrolls; that gives the original's address temporaries and interleaving.
-   Caveat: the .rodata in front (six Vecs of fn_80134F90) is only there to place the string base; the local
-   `...rodata.0` is lbl_80369450 (0x78 bytes equal). */
+   The constant vectors come from u_80134140.h (one block shared with fn_80134F90): the base
+   `...rodata.0` is lbl_80369450. */
 #include "game/rL_80133EB4/types.h"
+#include "game/rL_80133EB4/u_80134140.h"
 struct MM { u8 pad[0x4C]; u8 x4c, x4d; u8 pad4e[0x8A - 0x4E]; char name[1]; };
 struct N { s16 v[4]; void* x8; };
 struct Map { u8 p[0x20000]; };
@@ -23,25 +24,6 @@ extern void fn_80114850(void*, int, int);
 extern void fn_8031356C(Vec*, Vec*, Vec*);
 extern void fn_803134C4(Vec*, Vec*);
 extern f32 fn_8031354C(Vec*, Vec*);
-/* The six Vecs used by fn_80134F90 come first in this file's .rodata (real values). */
-/* lbl_80369450 / lbl_8036945C are named: fn_80133EB4 and fn_8013826C read them. */
-#if TARGET_PC /* the port takes the data objects from the dtk split */
-static const Vec sF0 = {10000.0f, 10000.0f, 10000.0f};
-static const Vec sF1 = {-10000.0f, -10000.0f, -10000.0f};
-#else
-extern Vec lbl_80369450;
-extern Vec lbl_8036945C;
-__declspec(section ".rodata") Vec lbl_80369450 = {10000.0f, 10000.0f, 10000.0f};
-__declspec(section ".rodata") Vec lbl_8036945C = {-10000.0f, -10000.0f, -10000.0f};
-#endif
-static const Vec sF2 = {-0.25f, -0.25f, 0.0f};
-static const Vec sF3 = {0.25f, 0.25f, 0.0f};
-static const Vec sF4 = {-1.0f, -1.0f, 0.0f};
-static const Vec sF5 = {1.0f, 1.0f, 0.0f};
-static const Vec sA = {1.0f, 0.0f, 0.0f};
-static const Vec sB = {0.0f, 1.0f, 0.0f};
-static const Vec sC = {-1.0f, 0.0f, 0.0f};
-static const Vec sD = {0.0f, -1.0f, 0.0f};
 struct Mp { u8 p[0x15422]; s16 h[0x4005]; s16 l[1]; };
 static inline void Put(Mp* g, int idx, s16 a, s16 b) {
     u8* p = (u8*)g + idx * 2;
@@ -115,11 +97,11 @@ void fn_80137BC8(MM* mm) {
                 if (h[0] == h[1] && h[1] == h[2] && h[2] == (f32)(f64)h[3]) {
                     fn_80114818(lbl_803EC898, (s8)x2, (s8)y2);
                 } else {
-                    Vec p0 = *(Vec*)&sA; p0.z = h[1] - h[0];
-                    Vec p1 = *(Vec*)&sB; p1.z = h[2] - h[0];
+                    Vec p0 = *(Vec*)&sEdgeRight; p0.z = h[1] - h[0];
+                    Vec p1 = *(Vec*)&sEdgeUp; p1.z = h[2] - h[0];
                     Vec n0;
-                    Vec q0 = *(Vec*)&sC; q0.z = h[2] - h[3];
-                    Vec q1 = *(Vec*)&sD; q1.z = h[1] - h[3];
+                    Vec q0 = *(Vec*)&sEdgeLeft; q0.z = h[2] - h[3];
+                    Vec q1 = *(Vec*)&sEdgeDown; q1.z = h[1] - h[3];
                     Vec nn;
                     fn_8031356C(&p0, &p1, &n0);
                     fn_8031356C(&q0, &q1, &nn);

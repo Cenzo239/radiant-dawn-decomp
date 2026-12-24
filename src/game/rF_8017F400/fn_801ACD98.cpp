@@ -1,8 +1,12 @@
 #include "game/rF_8017F400/drawinl.h"
 #pragma auto_inline off
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C), the rank names of fn_801ACB9C are .sdata2 */
 extern "C" {
-void StringPool(const char** p) {
+/* Scaffolding, not game code: the string pool of fn_801ABC34..fn_801AD11C in its original order. */
+#pragma push
+#pragma force_active off
+void StringPool_801ACD98(const char** p) {
     p[0] = "--";
     p[1] = "%d";
     p[2] = "??";
@@ -30,6 +34,7 @@ void StringPool(const char** p) {
     p[24] = ".cms";
     p[25] = "GetDieEnemyNumToComplete";
 }
+#pragma pop
 
 typedef struct TerB { s8 a, b, c; u8 pad3; u8 pad4[3]; u8 fl; } TerB;
 typedef struct TerP { u8 pad[8]; TerB* b; } TerP;
@@ -161,6 +166,27 @@ void fn_801ACB9C(void) {
     }
     }
 }
+
+/* lbl_803891A4: class of the terrain window process (its functions are in fn_801AD0D0.cpp). The original TU defines it
+   after fn_801ACB9C: the name string lies between that function's table of rank names and the string pool. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern void fn_801AD11C(PrepD*);
+extern void fn_801AD208(PrepD*);
+extern void fn_801AD21C(PrepD*);
+extern void fn_801AD304(PrepD*);
+extern void fn_801AD3E4(PrepD*);
+extern void fn_801AD400(PrepD*);
+extern const char lbl_8036D570[] = "E_TerInfo";
+void* lbl_803891A4[27] = {
+    (void*)0x2003, (void*)lbl_8036D570, (void*)0x1007, (void*)0x2004, (void*)fn_801AD208,
+    (void*)0x200F, (void*)fn_801AD11C, (void*)0x100A, (void*)0x1001, (void*)0x100B,
+    (void*)0x11001, (void*)0x201A, (void*)fn_801AD21C, (void*)0x100C,
+    (void*)0x21001, (void*)0x201A, (void*)fn_801AD304, (void*)0x100C,
+    (void*)0x31001, (void*)0x200F, (void*)fn_801AD3E4, (void*)0x100C,
+    (void*)0x41001, (void*)0x200F, (void*)fn_801AD400, (void*)0x100C, 0,
+};
+#endif
+
 void fn_801ACD98(PrepD* d) {
     int i;
     int k;

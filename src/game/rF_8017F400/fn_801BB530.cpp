@@ -177,6 +177,32 @@ static inline void Txt(int px, int r5, const void* s, f32 x, f32 y) { fn_801B5EB
 /* ---- from rF_8017F400/wip/fn_801BA664.cpp ---- */
 extern "C" {
 
+/* Virtual tables of three page classes of the unit list (pages 6, 5 and 4 of fn_801B78F0): weapon ranks;
+   skills, affinity, reliance; linked unit, condition. The original TU has them here, between the jump tables
+   of fn_801BAD90 and fn_801BBA8C. Slots: 0x08 cell text, 0x0C sort key, 0x10 help message id, 0x14 draw the
+   column headings, 0x18 draw the page title, 0x1C draw one cell, 0x20 rectangle of a heading in the texture. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern void fn_801B7554(void* self, void* tex, f32 x, f32 y);
+extern void fn_801B6DD0(void* self, void* tex, f32 x, f32 y);
+extern void fn_801B7644(void* self, void* row, void* e, int col, f32 x, f32 y);
+extern u8 fn_801B76F0(void);
+extern int fn_801BB334(void* self, Row* e, int col);
+extern const char* fn_801BB2E0(void* self, int col);
+extern const char* fn_801BB87C(void* self, int col);
+void fn_801BB530(void* self, Row* e, int r5, f32 x, f32 y);
+void* lbl_80389960[9] = {
+    0, 0, (void*)fn_801BAD90, (void*)fn_801BAC38, (void*)fn_801BAB7C, (void*)fn_801BAFF4,
+    (void*)fn_801B6DD0, (void*)fn_801B7644, (void*)fn_801BAAA4,
+};
+void* lbl_80389984[9] = {
+    0, 0, (void*)fn_801B76F0, (void*)fn_801BB334, (void*)fn_801BB2E0, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801BB530, (void*)fn_801BB26C,
+};
+void* lbl_803899A8[9] = {
+    0, 0, (void*)fn_801BB958, (void*)fn_801BB8B8, (void*)fn_801BB87C, (void*)fn_801B7554,
+    (void*)fn_801B6DD0, (void*)fn_801B7644, (void*)fn_801BB818,
+};
+#endif
 
 void fn_801BB530(void* self, Row* e, int r5, f32 x, f32 y) {
     Slot* out[6];

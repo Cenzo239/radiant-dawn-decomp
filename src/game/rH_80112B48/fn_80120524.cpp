@@ -9,7 +9,6 @@ extern u8* fn_80060728(void*);
 extern u8 lbl_803CAB38[];
 extern void* lbl_804CA4E8;
 extern const int lbl_804CA708;
-extern f32 lbl_804CDCF0;
 static inline const int& Min(const int& a, const int& b) { return b < a ? b : a; }
 f32 fn_80120524(Unit* u, int x) {
     /*P*/

@@ -1,5 +1,7 @@
 /* fn_80184BEC: framed box with two sprites and a number. */
 #include "game/rF_8017F400/types.h"
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036BC00) */
 extern "C" {
 typedef struct TexH { u16 x0, x2; } TexH;
 extern void* fn_80006A0C(void*, int);
@@ -29,7 +31,6 @@ extern void fn_80080C24(const char*);
 extern int fn_801D09F0(void);
 extern int fn_80290DDC(char*, const char*, ...);
 typedef struct BoxD { u8 pad[0x50]; int x50; u8 pad54[0x60-0x54]; void* arch; } BoxD;
-extern char lbl_8036BC00[];
 static inline void Fill(f32 x, f32 y, f32 w, f32 h, int r, int g, int b, int a) {
     fn_800800D4(2);
     fn_80080388(x, y, w, h);
@@ -67,7 +68,7 @@ void fn_80184BEC(BoxD* p, f32 x, f32 y) {
     Box(x, y);
     Tile(p->arch, 2, 18.0f + x, 14.0f + y);
     Tile(p->arch, 3, 276.0f + x, 16.0f + y);
-    fn_80290DDC(buf, lbl_8036BC00, p->x50);
+    fn_80290DDC(buf, "%6d", p->x50);
     fn_801BCA94();
     fn_800800D4(5);
     if (fn_801D09F0() == 0) fn_80080330(150.0f + x, 14.0f + y);

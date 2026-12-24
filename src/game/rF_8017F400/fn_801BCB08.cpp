@@ -1,4 +1,5 @@
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/uinfo_str.h"
 #pragma auto_inline off
 extern "C" {
 class Pad {
@@ -59,7 +60,6 @@ extern BPage lbl_8038A038[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803C8E80[];
 extern u8 lbl_8041EB20[];
-extern char lbl_8036E118[];
 extern const int lbl_8036E0C0[4];
 extern void* fn_80006A0C(void*, int);
 extern void fn_8007E154(void);
@@ -233,14 +233,15 @@ BPage lbl_8038A038[4] = {
 };
 #pragma pop
 #endif
+#pragma pool_strings on
+#pragma readonly_strings on
 
 void fn_801BCB08(BProc* p) {
     f32 z = 0.0f;
-    const char* s = lbl_8036E118;
     BData* d;
     u8 w;
-    fn_80253EE4(s + 0x25, z);
-    d = (BData*)fn_80078CCC(0x74, s + 0x3F, 0);
+    fn_80253EE4("SFX_SYS_INFO_WINDOW_OPEN1", z);
+    d = (BData*)fn_80078CCC(0x74, "", 0);
     p->d = d;
     memset(d, 0, 0x74);
     d->unit = p->x38;
@@ -257,12 +258,12 @@ void fn_801BCB08(BProc* p) {
     d->alpha = w;
     d->x = 16.0f;
     d->y = 170.0f;
-    d->x4C = fn_800E3C04(s, p);
+    d->x4C = fn_800E3C04("EID_FLAG1", p);
     fn_800E4AD4(d->x4C, 1.0f);
     fn_800E48AC(d->x4C, 122.0f + z, 40.0f + z, 0.0f);
     d->x4C->n->x8 = 0xA9;
     d->x4C->n->x18 |= 4;
-    d->x50 = fn_800E3C04(s + 10, p);
+    d->x50 = fn_800E3C04("EID_ARROW1", p);
     fn_800E4AD4(d->x50, 0.05f);
     fn_800E4A40(d->x50, 90.0f);
     fn_800E48AC(d->x50, 18.0f, 287.0f, 0.0f);
@@ -270,13 +271,13 @@ void fn_801BCB08(BProc* p) {
     u16 k = 0x96;
     d->x50->n->x8 = k;
     d->x50->n->x18 |= 0x1004;
-    d->x54 = fn_800E3C04(s + 10, p);
+    d->x54 = fn_800E3C04("EID_ARROW1", p);
     fn_800E4AD4(d->x54, 0.05f);
     fn_800E4A40(d->x54, -90.0f);
     fn_800E48AC(d->x54, 590.0f, 287.0f, 0.0f);
     d->x54->n->x8 = k;
     d->x54->n->x18 |= 0x1004;
-    d->x68 = fn_800E3C04(s + 0x15, p);
+    d->x68 = fn_800E3C04("EID_BIORHYTHM_P", p);
     fn_800E57B4(d->x68, -100, 100);
     fn_800E4AD4(d->x68, 1.0f);
     d->x68->n->x8 = k;
@@ -312,29 +313,29 @@ void fn_801BCD90(BProc* p) {
     if (fn_801A2224(lbl_8041EB20) == 0) {
         if ((h & 0x800) && fn_800C7F90() == 0) {
             fn_80083DC4(p, 4);
-            fn_80253EE4(lbl_8036E118 + 0x40, 0.0f);
+            fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         } else if (r & 0x200002) {
             d->x64 = 2.0f;
             fn_80083DC4(p, 2);
             d->dir = 1;
-            fn_80253EE4(lbl_8036E118 + 0x50, 0.0f);
+            fn_80253EE4("SFX_SYS_INFO_WINDOW_SELECT1", 0.0f);
         } else if (r & 0x100001) {
             d->x60 = 2.0f;
             fn_80083DC4(p, 2);
             d->dir = -1;
-            fn_80253EE4(lbl_8036E118 + 0x50, 0.0f);
+            fn_80253EE4("SFX_SYS_INFO_WINDOW_SELECT1", 0.0f);
         } else if (r & 0x800008) {
             fn_80083DC4(p, 3);
             d->dir = -1;
-            fn_80253EE4(lbl_8036E118 + 0x6C, 0.0f);
+            fn_80253EE4("SFX_SYS_INFO_WINDOW_UNIT_SELECT1", 0.0f);
         } else if (r & 0x400004) {
             fn_80083DC4(p, 3);
             d->dir = 1;
-            fn_80253EE4(lbl_8036E118 + 0x6C, 0.0f);
+            fn_80253EE4("SFX_SYS_INFO_WINDOW_UNIT_SELECT1", 0.0f);
         } else if ((r & 0x400) && *(int*)(d->unit + 0xF8) != 0) {
             fn_80083DC4(p, 3);
             d->dir = 0;
-            fn_80253EE4(lbl_8036E118 + 0x6C, 0.0f);
+            fn_80253EE4("SFX_SYS_INFO_WINDOW_UNIT_SELECT1", 0.0f);
         } else if (h & 0x2000) {
             int tbl[4] = {0x13, 0xC, 0xD, 0xC};
             BLink* e;
@@ -344,7 +345,7 @@ void fn_801BCD90(BProc* p) {
                 d->sel = lbl_8038A038[d->page].e[d->sel].x0C;
             }
             e = &lbl_8038A038[d->page].e[d->sel];
-            fn_801A1AC4(lbl_8041EB20, p, lbl_8036E118 + 0x8D, e->x, e->y);
+            fn_801A1AC4(lbl_8041EB20, p, "\x83""_\x83""~\x81""[", e->x, e->y);
             fn_801C63F0(d, e);
         }
     }

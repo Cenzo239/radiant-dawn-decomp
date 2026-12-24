@@ -10,7 +10,6 @@ extern void fn_800F7D30(void);
 extern void fn_800F7D5C(void);
 extern void fn_800F7890(Unit*, f32);
 extern void fn_8010E41C(u8*, int);
-extern f32 lbl_804CDD44, lbl_804CDD40, lbl_804CDD48;
 void fn_8012D158(void) {
     f32 mn;
     f32 mx;

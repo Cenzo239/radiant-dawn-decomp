@@ -5,7 +5,7 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-#include "game/rR_80175E5C/strpool.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 
 struct C4 { u8 r, g, b, a; };
@@ -156,8 +156,9 @@ void fn_8017A188(Panel* p) {
 static inline bool Small(const Str* s) { return !(s->w >> 31); }
 static inline u32 Size(const Str* s) { if (Small(s)) return s->s.l & 0x7F; return s->h.len; }
 static inline void Assign(Str* s, const char* p) {
+    const char* b = p;      /* taken before the size, and kept in a register */
     u32 n = Size(s);
-    fn_800250B0(s, 0, n, p, p + strlen(p), Tag());
+    fn_800250B0(s, 0, n, b, b + strlen(b), Tag());
 }
 
 void fn_8017A968(Panel* p, const char* name) {
@@ -184,8 +185,8 @@ Panel* fn_8017AA08(Panel* p) {
     p->col.a = c.a;
     p->kind = 1;
     p->h = 0x30;
-    Assign(&p->s0, "");
-    Assign(&p->s1, "");
+    Assign(&p->s0, STR_EMPTY);
+    Assign(&p->s1, STR_EMPTY);
     return p;
 }
 

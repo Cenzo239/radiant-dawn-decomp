@@ -4,7 +4,6 @@
 
 extern "C" {
 extern int fn_8011B77C(void*, void*);
-extern char lbl_80369010[];
 extern void* lbl_804CA588;
 extern u8 lbl_80380940[];
 extern char* strcpy(char*, const char*);
@@ -38,13 +37,21 @@ extern void fn_8008A48C(Rd*, void*);
 extern u32 fn_8008A1DC(Rd*);
 extern void fn_8008A43C(Rd*, u32, Rec*);
 
+/* The TU's string pool is .rodata, lbl_80369010; its first two strings belong to earlier functions
+   (the TU generator drops this helper). */
+#pragma pool_strings on
+#pragma readonly_strings on
+const char* pool_f1a8(int i) {
+    return i == 0 ? "PID_SOTHE" : "gf_gameover";
+}
+
 BOOL fn_8011F1A8(Unit* a, Unit* b) {
     char name[0x40];
     void* p;
     if (fn_8011B77C(b->skills, lbl_804CA588)) {
         return 0;
     }
-    strcpy(name, lbl_80369010 + 0x16);
+    strcpy(name, "NOBTL_");
     fn_8029113C(name, fn_80118DE8(a->person), 0x39);
     name[0x3f] = 0;
     p = fn_80076F54(name);
@@ -67,7 +74,7 @@ BOOL fn_8011F1A8(Unit* a, Unit* b) {
 BOOL fn_8011F2F0(Unit* a, Unit* b) {
     char name[0x40];
     void* p;
-    strcpy(name, lbl_80369010 + 0x16);
+    strcpy(name, "NOBTL_");
     fn_8029113C(name, fn_80118DE8(a->person), 0x39);
     name[0x3f] = 0;
     p = fn_80076F54(name);

@@ -1,5 +1,6 @@
 /* fn_8018587C, fn_80185A10: sparkle sprite update/draw and placement. */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/u_8018574C.h"
 extern "C" {
 typedef struct SpG { u8 pad[0x30]; void* arch; int x34; } SpG;
 typedef struct Sp { u8 pad[0x30]; SpG* g; f32 x34, x38, x3c, x40; int x44; } Sp;
@@ -37,7 +38,6 @@ typedef struct Rect16 { s16 x0, y0, x1, y1; } Rect16;
 typedef struct Bk { u8 pad[0x30]; void* arch; } Bk;
 extern char lbl_80388070[], lbl_8038808C[];
 extern void* fn_80081050(void*, void*);
-extern void fn_800068A0(void*, const char*);
 extern void* fn_800791B0(u32);
 extern void* fn_8028BE18(void*, void*, void*, u32, u32);
 extern void fn_80079474(void*);
@@ -63,10 +63,7 @@ void fn_80185A10(void* parent, int mode) {
 /*E*/
     Tex tex;
     m = (Bk*)fn_80081050(lbl_80388070, parent);
-    {
-    const char* names[2] = { "window/back.cms", "window/back2.cms" };
-    fn_800068A0(&m->arch, names[mode]);
-    }
+    BackOpen(&m->arch, mode);
     arch = m->arch;
     left = 100;
     rects = (Rect16*)fn_8028BE18(fn_800791B0(0x110), 0, 0, 8, 0x20);

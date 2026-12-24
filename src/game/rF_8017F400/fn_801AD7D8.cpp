@@ -28,6 +28,24 @@ extern const char* fn_800D0864(const char*);
 extern int fn_800CA3DC(const char*, int, f32);
 extern void fn_800CB3A8(f32 a, f32 b, s16 x, s16 y, u8 c, int d, int e, const char* fmt, ...);
 
+/* Classes of the timed text process: plain text (fn_801AD514) and text on a bar (fn_801AD7D8). The original TU
+   defines them here, between fn_801AD614 and fn_801AD7D8 (their name string precedes kA in .sdata2). */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern void fn_801AD514(Bar*);
+extern void fn_801AD5A4(Bar*);
+extern void fn_801AD614(Bar*);
+extern void fn_801AD7D8(Bar*);
+extern const char lbl_804CF0D0[] = "E_Timei";
+void* lbl_80389210[9] = {
+    (void*)0x2003, (void*)lbl_804CF0D0, (void*)0x201A, (void*)fn_801AD5A4, (void*)0x2005, (void*)fn_801AD514,
+    (void*)0x201A, (void*)fn_801AD614, 0,
+};
+void* lbl_80389234[9] = {
+    (void*)0x2003, (void*)lbl_804CF0D0, (void*)0x201A, (void*)fn_801AD5A4, (void*)0x2005, (void*)fn_801AD7D8,
+    (void*)0x201A, (void*)fn_801AD614, 0,
+};
+#endif
+
 static const C4 kA = {0, 0, 0, 160};
 static const C4 kB = {0, 0, 0, 160};
 void fn_801AD7D8(Bar* p) {

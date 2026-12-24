@@ -1,5 +1,6 @@
 /* Fades, wallpaper and text panel helpers (0x80175E7C..0x8017F3F0). */
 #include "game/rR_80175E5C/types.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 
 class Pad {
@@ -26,7 +27,6 @@ public:
 extern "C" {
 extern Pad* lbl_804CB5B8;
 extern u8 lbl_803879F8[], lbl_80387A10[], lbl_80387A40[], lbl_80387AC8[], lbl_80387C60[];
-extern char lbl_8036B4C8[];
 void* fn_80081050(void*, void*);
 void* fn_80081194(void*, void*);
 void fn_80083B78(void*);
@@ -156,8 +156,8 @@ u8* p, const Color& c
 void* fn_80179040(void* a, int b, int c, void* parent) {
     char buf0[0x10];
     char buf1[0x10];
-    fn_80290DDC(buf0, lbl_8036B4C8 + 0x2A, b, c);
-    fn_80290DDC(buf1, lbl_8036B4C8 + 0x2A, b, c + 1);
+    fn_80290DDC(buf0, STR_NAME_NUM, b, c);
+    fn_80290DDC(buf1, STR_NAME_NUM, b, c + 1);
     if (fn_80007630(a, buf0) >= 0) fn_80007630(a, buf1);
     void* p = fn_80081050(lbl_80387AC8, parent);
     fn_8017794C(p, a, buf0, buf1);
@@ -230,8 +230,6 @@ FE10_PROTO void* fn_800E4060(const char*, p32arg);
 #else
 void* fn_800E4060(const char*, int);
 #endif
-extern u8 lbl_804CE4B8[4];
-extern u8 lbl_804CE4C0[8];
 extern char lbl_804CA440[8];
 
 
@@ -280,7 +278,7 @@ void fn_8017AFF4(void** p) {
 }
 
 void fn_8017C3B0(void* a) {
-    if (fn_80007630(a, lbl_8036B4C8 + 0xC3) >= 0) {
+    if (fn_80007630(a, STR_WAVE) >= 0) {
         if ((s8)--lbl_804CB8CA == 0) {
             fn_80020EEC();
             fn_80078E24(lbl_804CB8CC);

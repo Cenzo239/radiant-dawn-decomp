@@ -10,7 +10,6 @@ extern void* lbl_804CA5C4;
 extern void* lbl_804CA4EC;
 extern void* lbl_804CA4F8;
 extern void* lbl_804CA4FC;
-extern char lbl_80369010[];
 
 int fn_80120CA0(Unit* u) {
     return fn_8011B77C(u->skills, lbl_804CA5C4);
@@ -75,19 +74,26 @@ BOOL fn_80120E0C(Unit* u) {
     return IsLaguz3(u);
 }
 
+/* The TU's string pool is .rodata, lbl_80369010; its first four strings belong to earlier functions
+   (the TU generator drops this helper). */
+#pragma pool_strings on
+#pragma readonly_strings on
+const char* pool_120e6c(int i) {
+    return i == 0 ? "PID_SOTHE" : i == 1 ? "gf_gameover" : i == 2 ? "NOBTL_" : "FE10PersonGrowth";
+}
+
 static inline int HeroId(Unit* u, int a, int b, int c, int d) {
     Person* p = u->person;
-    char* pool = lbl_80369010;
-    if (p == fn_8010B1D8(pool + 0x2e)) {
+    if (p == fn_8010B1D8((void*)"PID_RIEUSION")) {
         return fn_8011B77C(u->skills, lbl_804CA4EC) ? b : a;
     }
     p = u->person;
-    if (p == fn_8010B1D8(pool + 0x3b)) {
+    if (p == fn_8010B1D8((void*)"PID_LEARNE")) {
         fn_8011B77C(u->skills, lbl_804CA4EC);
         return c;
     }
     p = u->person;
-    if (p == fn_8010B1D8(pool + 0x46)) {
+    if (p == fn_8010B1D8((void*)"PID_RAFIEL")) {
         fn_8011B77C(u->skills, lbl_804CA4EC);
         return d;
     }

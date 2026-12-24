@@ -6,6 +6,9 @@
    - the fallback link is the plain member read `Page(d)->e[cur].x0C` (not hand-made pointer arithmetic);
    - all locals at the top in the order old, nx, cur, i (hill climb). */
 #include "game/rF_8017F400/types.h"
+#include "game/rF_8017F400/uinfo_str.h"
+#pragma pool_strings on
+#pragma readonly_strings on
 #pragma auto_inline off
 extern "C" {
 class Pad {
@@ -66,7 +69,6 @@ extern BPage lbl_8038A038[];
 extern u8 lbl_803CAB38[];
 extern u8 lbl_803C8E80[];
 extern u8 lbl_8041EB20[];
-extern char lbl_8036E118[];
 extern const int lbl_8036E0C0[4];
 extern void* fn_80006A0C(void*, int);
 extern void fn_8007E154(void);
@@ -140,7 +142,7 @@ void fn_801C62D8(BData* d, int dir) {
         }
         d->sel = cur;
         fn_801C63F0(d, &Page(d)->e[cur]);
-        if (old != cur) fn_80253EE4(lbl_8036E118 + 0x2A2, 0.0f);
+        if (old != cur) fn_80253EE4("SFX_SYS_INFO_WINDOW_MOVE1", 0.0f);
     }
 }
 }

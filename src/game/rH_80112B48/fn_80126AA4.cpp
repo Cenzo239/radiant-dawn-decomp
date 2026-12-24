@@ -27,7 +27,6 @@ extern void fn_8010701C(Unit*, f32*, f32*, f32*, f32*);
 extern f32 fn_801070A4(Unit*);
 extern void* fn_8010B180(int);
 extern char* fn_8010E9A4(void*);
-extern char lbl_80369088[];
 
 static inline int EquipIdx(Unit* u) {
     Inv* it = u->inv;
@@ -268,10 +267,36 @@ u32 fn_80127A90(Unit* u) {
     return r;
 }
 
+/* The TU's string pool is .rodata, lbl_80369088; the first 0xD0 bytes belong to fn_801241F4,
+   fn_801246A4 and fn_8012486C (the TU generator drops this helper). */
+#pragma pool_strings on
+#pragma readonly_strings on
+void pool_127b28(const char** s) {
+    *s++ = "IID_TORCH";
+    *s++ = "PID_IKE";
+    *s++ = "FID_IKE2";
+    *s++ = "PID_MICAIAH";
+    *s++ = "FID_MICAIAH3";
+    *s++ = "FID_MICAIAH2";
+    *s++ = "PID_SOTHE";
+    *s++ = "FID_SOTHE2";
+    *s++ = "PID_LUCHINO";
+    *s++ = "FID_LUCHINO2";
+    *s++ = "PID_MEG";
+    *s++ = "FID_MEG2";
+    *s++ = "FID_L_IKE2";
+    *s++ = "FID_L_MICAIAH3";
+    *s++ = "FID_L_MICAIAH2";
+    *s++ = "FID_L_SOTHE2";
+    *s++ = "FID_L_LUCHINO2";
+    *s++ = "FID_L_MEG2";
+}
+
+/* Name of the unit's army; the fallback is Shift-JIS for "the army's affiliation is invalid". */
 char* fn_80127B28(Unit* u) {
     void* x = fn_8010B180(u->fd);
     if (x == 0) {
-        return lbl_80369088 + 0xd0;
+        return (char*)"\x8cR\x82\xcc\x8f\x8a\x91\xae\x82\xaa\x95s\x90\xb3\x82\xc5\x82\xb7";
     }
     return fn_8010E9A4(x);
 }

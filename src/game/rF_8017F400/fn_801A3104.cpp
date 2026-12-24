@@ -1,16 +1,16 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
-#pragma pool_strings on
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "MIR_NAVI_SELECT"; p[1] = "\x81H\x81H\x81H\x81H\x81H\x81H"; p[2] = "window/illustroom/illustroom"; p[3] = ".cms"; p[4] = "%s%s %s%s %s%s"; p[5] = "MIR_SELECT"; p[6] = "MIR_END"; p[7] = "MIR_DECIDE"; p[8] = "SFX_SYS_SELECT1"; p[9] = "SFX_SYS_CANCEL1"; p[10] = "SFX_SYS_CURSOR_WINDOW_MOVE1"; p[11] = "%s%s %s\x81^%s%s"; p[12] = "MIR_RETURN"; p[13] = "illust/akatuki/";
-}
 struct Pic { const char* x0; const char* x4; };
 typedef struct IData {
     u8 p0[4]; void* x4; void* x8; int xC; s16 x10; s16 x12; s16 x14; s16 x16; u8 p18[8]; u8 x20; u8 p21; s16 x22; u8 p24[6]; s16 x2A; u8 p2C[4]; Pic* x30; char x34[0x80];
 } IData;
 extern IData* lbl_804CB94C;
 extern Pic lbl_80388AA0[];
+/* the TU's string pool: it stays in asm (its .rodata starts with the names of the table lbl_80388AA0),
+   so the strings are reached through its label; the text is only documentation */
+extern const char lbl_8036D10C[];
+#define STR(off, text) (lbl_8036D10C + (off))
 extern const char* fn_800D0864(const char*);
 #if TARGET_PC
 extern FE10_PROTO char * fn_800CEB4C(void);
@@ -53,7 +53,7 @@ void fn_801A3104(void) {
     lbl_804CB94C->x16 = z2;
     lbl_804CB94C->x12 = (i % 3) * 0x92 + 0x4D;
     lbl_804CB94C->x14 = (i / 3) * 0x1C + 0x98;
-    fn_80290DDC(lbl_804CB94C->x34, "%s%s %s%s %s%s", fn_800CF53C(), fn_800D0864("MIR_SELECT"), fn_800CEC24(), fn_800D0864("MIR_END"), fn_800CEB4C(), fn_800D0864("MIR_DECIDE"));
+    fn_80290DDC(lbl_804CB94C->x34, STR(0x3F, "%s%s %s%s %s%s"), fn_800CF53C(), fn_800D0864(STR(0x4E, "MIR_SELECT")), fn_800CEC24(), fn_800D0864(STR(0x59, "MIR_END")), fn_800CEB4C(), fn_800D0864(STR(0x61, "MIR_DECIDE")));
     if (lbl_804CB94C->x4) {
         fn_80006A2C(&lbl_804CB94C->x4);
         lbl_804CB94C->x4 = (void*)z2;
@@ -71,15 +71,15 @@ void fn_801A3898(void) {
     int z = 0;
     d->xC = 4;
     lbl_804CB94C->x34[0] = z;
-    fn_80290DDC(lbl_804CB94C->x34, "%s%s %s\x81^%s%s", fn_800CF3A4(), fn_800D0864("MIR_SELECT"), fn_800CEB4C(), fn_800CEC24(), fn_800D0864("MIR_RETURN"));
+    fn_80290DDC(lbl_804CB94C->x34, STR(0xA8, "%s%s %s\x81^%s%s"), fn_800CF3A4(), fn_800D0864(STR(0x4E, "MIR_SELECT")), fn_800CEB4C(), fn_800CEC24(), fn_800D0864(STR(0xB6, "MIR_RETURN")));
     if (lbl_804CB94C->x8) {
         fn_80006A2C(&lbl_804CB94C->x8);
         lbl_804CB94C->x8 = (void*)z;
     }
     lbl_804CB94C->x8 = lbl_804CB94C->x4;
-    strcpy(buf, "illust/akatuki/");
+    strcpy(buf, STR(0xC1, "illust/akatuki/"));
     fn_80291110(buf, d->x30[lbl_804CB94C->x10].x4);
-    fn_801C6EAC(buf, ".cms", buf);
+    fn_801C6EAC(buf, STR(0x3A, ".cms"), buf);
     fn_800068A0(&lbl_804CB94C->x4, buf);
 }
 #pragma use_lmw_stmw off

@@ -33,8 +33,14 @@ typedef struct UProc { u8 pad[0x30]; UData* d; } UProc;
 typedef struct GNode { u8 pad[8]; s16 x8; u8 padA[0x64 - 0xA]; u8 r, g, b, a; } GNode;
 typedef struct GMdl { u8 pad[0x30]; GNode* n; } GMdl;
 typedef struct LC4 { u8 r, g, b, a; } LC4;
-static s16 sX[10] = { 0x2A, 0x2A, 0x2A, 0x2A, 0xAB, 0xAB, 0xAB, 0xAB, 0x2A, 0xAB };
-static s16 sY[10] = { 0x20, 0x42, 0x63, 0x84, 0x20, 0x42, 0x63, 0x84, 0xA5, 0xA5 };
+/* x and y of each stat in the window (fn_801A8E20 draws at them too), and the order they grow in */
+#if TARGET_PC /* the port takes the shared data objects from the dtk split */
+extern s16 lbl_80388F00[];
+extern s16 lbl_80388F14[];
+#else
+s16 lbl_80388F00[10] = { 0x2A, 0x2A, 0x2A, 0x2A, 0xAB, 0xAB, 0xAB, 0xAB, 0x2A, 0xAB };
+s16 lbl_80388F14[10] = { 0x20, 0x42, 0x63, 0x84, 0x20, 0x42, 0x63, 0x84, 0xA5, 0xA5 };
+#endif
 static u8 sOrd[12] = { 0, 1, 2, 3, 8, 4, 5, 6, 7, 9, 0, 0 };
 extern Pad* lbl_804CB5B8;
 extern char lbl_8036D360[];
@@ -155,12 +161,12 @@ void fn_801A7FDC(UProc* p) {
         if (!(d->x0 & 2)) fn_80253EE4(lbl_8036D360 + 0x48, 0.0f);
         if (d->x0 & 1) d->x0 |= 2;
         m = fn_800E3C04(lbl_8036D360 + 0x3D, p);
-        fn_800E48AC(m, 52.0f + (cx + sX[k]), 12.0f + (cy + sY[k]), 0.0f);
+        fn_800E48AC(m, 52.0f + (cx + lbl_80388F00[k]), 12.0f + (cy + lbl_80388F14[k]), 0.0f);
         m->n->x8 = 0;
         d->ent[k].st = 5;
         m = fn_800E3C04(lbl_8036D360 + 0x5E, p);
         d->ent[k].m = m;
-        fn_800E48AC(m, 105.0f + (cx + sX[k]), 7.0f + (cy + sY[k]), 0.0f);
+        fn_800E48AC(m, 105.0f + (cx + lbl_80388F00[k]), 7.0f + (cy + lbl_80388F14[k]), 0.0f);
         m->n->x8 = 0;
         fn_800E4AD4(m, 0.05f);
         {

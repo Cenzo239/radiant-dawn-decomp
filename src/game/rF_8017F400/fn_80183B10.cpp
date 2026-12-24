@@ -19,8 +19,6 @@ typedef struct Model {
 extern Model* fn_800E3C04(const char* name, void* archive);
 extern void fn_800E48AC(Model* m, f32 x, f32 y, f32 z);
 extern void fn_800E4AD4(Model* m, f32 v);
-extern const f32 lbl_804CE610;
-
 
 static inline void GMapEntA_Stop(GMapEntA* e)
 {
@@ -59,7 +57,7 @@ void fn_80183BC8(GMap* p, int i, const char* name)
     e->model = m;
     fn_800E48AC(m, 0.0f, 0.0f, 0.0f);
     m->node->unk8 = 0x3A7;
-    fn_800E4AD4(m, lbl_804CE610 /* 1.0f */);
+    fn_800E4AD4(m, 1.0f);
     m->node->flags |= 0x08000004;
 }
 

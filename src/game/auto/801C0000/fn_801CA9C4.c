@@ -1,6 +1,5 @@
 #include "game/auto/m2c_prelude.h"
 #pragma use_lmw_stmw on
-extern f32 lbl_804CF6F4;
 
 void fn_801CA9C4(s8 *arg0) {
     s8 *p;
@@ -16,7 +15,7 @@ void fn_801CA9C4(s8 *arg0) {
         M2C_FIELD(temp_r5, s32 *, 0x14) = (s32) (M2C_FIELD(temp_r5, s32 *, 0x14) & 0xFFFFFFEF);
     }
     if ((s32) M2C_FIELD(arg0, u8 *, 0x48) == 0) {
-        M2C_FIELD(temp_r5, f32 *, 0x8C) = (f32) lbl_804CF6F4;
+        M2C_FIELD(temp_r5, f32 *, 0x8C) = 1.0f;
     }
 }
 

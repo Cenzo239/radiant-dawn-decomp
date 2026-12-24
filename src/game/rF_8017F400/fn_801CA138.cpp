@@ -123,6 +123,19 @@ BOOL fn_801CA274(MRect* r, int x, int y) {
     return FALSE;
 }
 
+#if !TARGET_PC
+/* .sdata2 order: the TU's pool starts with the signed int-to-float conversion constant
+   (lbl_804CF6E0), ahead of the 0.0f and -1.0f of the next two functions, although its first
+   load is in fn_801CA5D4 (probably made by an earlier function that the link dropped). This
+   dead helper (force_active off, dead-stripped; declared, so the TU generator keeps it) makes
+   it here. */
+void fe10_sdata2_order_801CA2C4(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_801CA2C4(void) { volatile double d; volatile int i = 0; d = i; }
+#pragma pop
+#endif
+
 void fn_801CA2C4(u8* p) {
     fn_8000866C(p + 0x14, 0.0f);
     fn_80007C58(p + 0x14);

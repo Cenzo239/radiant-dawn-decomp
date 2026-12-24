@@ -26,7 +26,12 @@ extern void fn_80080308(void);
 extern void fn_801B5E3C(void);
 extern void fn_801B5E50(void);
 extern void fn_801B5E64(void);
+#if TARGET_PC /* the port takes the data objects from the dtk split */
 extern GXColor lbl_804CF2C0;
+#else
+extern const GXColor lbl_804CF2C0;
+const GXColor lbl_804CF2C0 = { 0, 0, 0, 0xFF }; /* opaque black; in .sdata2 right before this function's 300.0f */
+#endif
 static inline void SetCol(u8* p) { fn_80080508(*(GXColor*)p); }
 void fn_801B5EB4(int mode, int col, const char* s, f32 x, f32 y) {
     if (s == 0) return;

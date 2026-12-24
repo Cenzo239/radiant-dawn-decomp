@@ -292,11 +292,20 @@ int fn_80160FC0(Unit* u) {
     return 0;
 }
 
-
-
+/* (the byte reads of both coordinates decide the order of the saved registers) */
+int fn_80161A54(Unit* u, AiCmd* c) {
+    int n = 0;
+    FOR_SIDE0(n);
+    if (n > 0x46) {
+        return 0;
+    }
+    const u8* p = fn_80076F54(c->y);
+    fn_80160610(0x5A, (s8)*(u8*)&u->x, (s8)*(u8*)&u->y, NULL, 0, 0, -1, 0, 0);
+    ((AiActX*)&lbl_803CA870)->arg[0] = p[0];
+    return 0;
+}
 
 extern void fn_80076D48(char*, void*);
-extern int fn_80161A54(Unit*, AiCmd*);
 extern int fn_801612B4(Unit*, AiCmd*);
 extern int fn_80161684(Unit*, AiCmd*);
 

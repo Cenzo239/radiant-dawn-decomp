@@ -14,11 +14,9 @@ M2C_UNK fn_801FBEB0();
 #if TARGET_PC
 FE10_PROTO void fn_80250E38(char, float, float);
 #else
-M2C_UNK fn_80250E38();
+M2C_UNK fn_80250E38(s32, f32, f32);
 #endif
 extern u8 lbl_8038B160[0x508];
-extern f32 lbl_804CF798;
-extern f32 lbl_804CF7A4;
 
 void fn_801D3E68(void) {
     s8 *temp_r3;
@@ -31,6 +29,6 @@ void fn_801D3E68(void) {
         }
         fn_801E5860();
     }
-    fn_80250E38(6, lbl_804CF798, lbl_804CF7A4);
+    fn_80250E38(6, 1.0f, 500.0f);
 }
 

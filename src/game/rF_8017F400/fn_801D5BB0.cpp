@@ -37,6 +37,7 @@ struct BaseSt {
 };
 
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036EA98) */
 struct Tag { Tag() {} char c; };
 extern "C" {
 extern BaseSt lbl_8041EB20;
@@ -63,6 +64,22 @@ static inline void Assign(Str* s, const char* p) {
     Tag t;
     fn_800250B0(s, 0, Size(s), p, p + Len(p), t);
 }
+#if !TARGET_PC
+/* Pool order: behind this function's three strings the pool has the two messages of basic_string::replace
+   (fn_800250B0), so the original file must have had a copy of it that the link dropped. This dead helper
+   (force_active off, dead-stripped; declared, so the TU generator keeps it) makes them. */
+extern "C" void fe10_pool_order_801D5BB0(const char** s);
+#pragma push
+#pragma force_active off
+extern "C" void fe10_pool_order_801D5BB0(const char** s) {
+    s[0] = "#P";
+    s[1] = "MESS_BASE_HELP_STR";
+    s[2] = "";
+    s[3] = "basic_string: out_of_range";
+    s[4] = "basic_string: length_error";
+}
+#pragma pop
+#endif
 void fn_801D5BB0(HelpWin* w, int a) {
     char buf[0x108];
     if (w->mid != 0) {

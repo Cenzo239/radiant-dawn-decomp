@@ -21,7 +21,6 @@ public:
     virtual void v0();
 };
 extern Cam* lbl_804CB81C;
-extern f32 lbl_804CDD88;
 struct Keyf { u8 pad[4]; Vec v; };
 struct Ev {
     u8 kind;
@@ -80,9 +79,9 @@ void fn_80130BB4(Evs* s, f32 t) {
             Vec b = k->v;
             Vec a = c->cur;
             f32 kk = 0.1f;
-            b.x = fn_8001EF30(a.x, b.x, lbl_804CDD88, kk);
-            b.y = fn_8001EF30(a.y, b.y, lbl_804CDD88, kk);
-            b.z = fn_8001EF30(a.z, b.z, lbl_804CDD88, kk);
+            b.x = fn_8001EF30(a.x, b.x, 1.0f, kk);
+            b.y = fn_8001EF30(a.y, b.y, 1.0f, kk);
+            b.z = fn_8001EF30(a.z, b.z, 1.0f, kk);
             SetT(c, b);
         }
     }

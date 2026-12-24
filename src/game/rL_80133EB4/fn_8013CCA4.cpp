@@ -70,14 +70,18 @@ void fn_8013CCA4(SP* p, Mesh* m, void* path, void* x38) {
         if (u) fn_800F6604(u, lbl_803697B4 + 0x5F);
     }
 }
-extern u8 lbl_803696D8[];
 extern void fn_80083DC4(void*, int);
-static const char sNames[0x30] = "E_BuildEventSkip\0\0\0\0E_BuildDest\0E_BuildPitFall";
+/* Names of the processes lbl_803861A0, lbl_803861B8 and lbl_803861FC (.data). The original TU has them right in
+   front of fn_8013CE9C's vectors, which are read from the start of the block. */
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+extern const char lbl_803696D8[] = "E_BuildEventSkip";
+extern const char lbl_803696EC[] = "E_BuildDest";
+extern const char lbl_803696F8[] = "E_BuildPitFall";
+#endif
 static const Vec sAxisL = {-1.0f, 0.0f, 0.0f};
 static const Vec sAxisR = {1.0f, 0.0f, 0.0f};
 static const Vec sAxisD = {0.0f, 0.0f, 1.0f};
 static const Vec sAxisU = {0.0f, 0.0f, -1.0f};
-const char* fn_dummy_names(void) { return sNames; }
 void fn_8013CE9C(SP* p) {
     Stone* s;
     p->s->x0c = 0;

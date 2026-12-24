@@ -1,8 +1,43 @@
 #include "game/rF_8017F400/types.h"
 
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036D57C) */
 
 extern "C" {
+
+/* Scaffolding, not game code: the string pool of fn_801ABC34..fn_801AD11C in its original order. */
+#pragma push
+#pragma force_active off
+void StringPool_801AD0D0(const char** p) {
+    p[0] = "--";
+    p[1] = "%d";
+    p[2] = "??";
+    p[3] = "????";
+    p[4] = "%s %d";
+    p[5] = "MTERR_VIT";
+    p[6] = "MP_POW";
+    p[7] = "0";
+    p[8] = "MTERR_REST";
+    p[9] = "%2d";
+    p[10] = "IID_LONGARCH";
+    p[11] = "IID_IRONARCH";
+    p[12] = "IID_KILLERARCH";
+    p[13] = "IID_ONAGER";
+    p[14] = "MT_\x83""A\x81""[\x83""`\x82""\xEB""";
+    p[15] = "MT_\x83""A\x81""[\x83""`\x82""\xA0""";
+    p[16] = "MT_\x83""A\x81""[\x83""`\x82""\xAB""";
+    p[17] = "MT_\x93""\x8A""\x90""\xCE""\x8A""\xED""";
+    p[18] = "\x83""V\x83""\x85""\x81""[\x83""^\x81""[\x96""\xA2""\x94""z\x92""u!";
+    p[19] = "#O%s";
+    p[20] = "#O%4d";
+    p[21] = "";
+    p[22] = "MW_\x8E""c\x82""\xE8""";
+    p[23] = "window/terrain/terrain";
+    p[24] = ".cms";
+    p[25] = "GetDieEnemyNumToComplete";
+}
+#pragma pop
 
 /* letterbox process: 0x5C+ bytes */
 typedef struct LBox {
@@ -37,7 +72,6 @@ typedef struct TText {
     u32 text;     /* 0x44 */
 } TText;
 
-extern char lbl_8036D57C[];
 extern u8 lbl_803891A4[];
 extern u32 lbl_804CB700;
 extern void fn_801C6EAC(const char* a, const char* b, char* out);
@@ -76,7 +110,7 @@ extern f32 fn_8017F68C(int a, f32 x, f32 y, f32 t, f32 d);
 
 void fn_801AD0D0(LBox* p) {
     char path[0x60];
-    fn_801C6EAC(lbl_8036D57C + 0xBE, lbl_8036D57C + 0xD5, path);
+    fn_801C6EAC("window/terrain/terrain", ".cms", path);
     p->tex = fn_8001D3B4(path);
 }
 
@@ -98,11 +132,11 @@ void fn_801AD11C(LBox* p) {
     p->a[3] = 0;
     p->b[3] = 0;
     p->tex = NULL;
-    fn_801C6EAC(lbl_8036D57C + 0xBE, lbl_8036D57C + 0xD5, path);
+    fn_801C6EAC("window/terrain/terrain", ".cms", path);
     fn_8017DAD4(path, (void*)fn_801AD0D0, p, 0);
     fn_80177284((void*)fn_801ACD98, p);
-    if (fn_80076F54(lbl_8036D57C + 0xDA) != 0) {
-        p->x42 = fn_8009A9A8(lbl_8036D57C + 0xDA);
+    if (fn_80076F54("GetDieEnemyNumToComplete") != 0) {
+        p->x42 = fn_8009A9A8("GetDieEnemyNumToComplete");
     } else {
         p->x42 = 0;
     }

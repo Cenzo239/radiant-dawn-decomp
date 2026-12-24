@@ -1,6 +1,6 @@
 /* Sword trail ribbon and small process helpers. */
 #include "game/rR_80175E5C/types.h"
-#include "game/rR_80175E5C/strpool.h"
+#include "game/rR_80175E5C/u_80175E7C.h"
 #define F(p, t, o) (*(t*)((u8*)(p) + (o)))
 
 struct Vec { f32 x, y, z; };
@@ -87,6 +87,28 @@ f32 fn_8001EBC8(f32, f32, f32, f32, int);
 void fn_80083B78(void*);
 void* fn_80081050(void*, void*);
 
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* .sdata2 between the literals of fn_80176B54 and of fn_8017751C, in the original order:
+ *   lbl_804CE454  4.0f, first loaded by fn_8017D428 (probably made by a function the link dropped)
+ *   lbl_804CE458  the name of the process script lbl_803879E8 (fn_80177260)
+ *   lbl_804CE460  400.0f and 100.0f, first loaded by fn_8017AA08 (its "" also comes before the trail's strings in the
+ *                 pool: probably an inline constructor, parsed here)
+ * MWCC pools a float when it parses it, so two dead helpers (force_active off, dead-stripped; declared, so the TU
+ * generator keeps them) make the three floats here; the functions that load them then use these entries. */
+void fe10_sdata2_order_80177260(void);
+void fe10_sdata2_order_80177270(void);
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_80177260(void) { volatile float f; f = 4.0f; }
+#pragma pop
+extern const char lbl_804CE458[8];
+__declspec(section ".sdata2") const char lbl_804CE458[8] = "E_Child";
+#pragma push
+#pragma force_active off
+void fe10_sdata2_order_80177270(void) { volatile float f; f = 400.0f; f = 100.0f; }
+#pragma pop
+#endif
+
 void fn_80177270(u8* o) {
     (*F(o, Fn2, 0x30))(F(o, void*, 0x18), o);
 }
@@ -95,9 +117,107 @@ void fn_801772D8(u8* o) {
     (*F(o, Fn2, 0x30))(F(o, void*, 0x34), o);
 }
 
+#define FIFOF (*(volatile f32*)0xCC008000)
+#define FIFOB (*(volatile u8*)0xCC008000)
+static inline void Pos(f32 x, f32 y, f32 z) {
+    FIFOF = x;
+    FIFOF = y;
+    FIFOF = z;
+}
+static inline void Col(u8 r, u8 g, u8 b, u8 a) {
+    FIFOB = r;
+    FIFOB = g;
+    FIFOB = b;
+    FIFOB = a;
+}
+static inline void Tc(f32 s, f32 tt) {
+    FIFOF = s;
+    FIFOF = tt;
+}
+
+void fn_8017751C(Trail* t) {
+    u8 obj[0x20];
+    if (t->count < 2) return;
+    fn_80010980();
+    fn_803031CC();
+    fn_80302B80(9, 1);
+    fn_80302B80(0xB, 1);
+    fn_80303200(0, 9, 1, 4, 0);
+    fn_80303200(0, 0xB, 1, 5, 0);
+    if (t->flags & 1) {
+        fn_80021BA4(1, 4, 1, 0);
+    } else {
+        fn_80021BA4(1, 4, 5, 0);
+    }
+    fn_80021BF4(1);
+    fn_80021B2C(1);
+    fn_80021A08(4, 0, 1, 1, 0, 0, 2);
+    fn_80021B68(0);
+    fn_80307E48(fn_8000FB88(), 0);
+    fn_80021784(0);
+    int base = t->count * t->sub - t->x4A;
+    if (t->tex != 0) {
+        fn_80302B80(0xD, 1);
+        fn_80303200(0, 0xD, 1, 4, 0);
+        fn_80006A64(t->tex, obj, t->x53);
+        fn_80022254(obj, 0);
+        fn_80021C34(1);
+        fn_80021EF8(0, 0);
+        fn_80021CB4(0, 0, 0, 4);
+        fn_80021F7C(0, 1, 4, 0x3C);
+        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
+        for (int i = 0; i < t->x4A; i++) {
+            Vtx* v = &t->verts[i + base];
+            f32 tv = 0.00390625 * v->t;
+            Pos(v->a.x, v->a.y, v->a.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
+            Tc(0.0f, tv);
+            Pos(v->b.x, v->b.y, v->b.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
+            Tc(1.0f, tv);
+        }
+    } else {
+        fn_80021EF8(0, 4);
+        fn_80021CB4(0, 0xFF, 0xFF, 4);
+        fn_80021C34(0);
+        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
+        for (int i = 0; i < t->x4A; i++) {
+            Vtx* v = &t->verts[i + base];
+            Pos(v->c.x, v->c.y, v->c.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
+            Pos(v->b.x, v->b.y, v->b.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], 0);
+        }
+        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
+        for (int i = 0; i < t->x4A; i++) {
+            Vtx* v = &t->verts[i + base];
+            Pos(v->a.x, v->a.y, v->a.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], 0);
+            Pos(v->c.x, v->c.y, v->c.z);
+            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
+        }
+    }
+    fn_80011838(-1);
+}
+
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* Process script of the trail ("E_TraceProc"): end, init and step functions, wait, fade out. It lies in .data between
+ * the jump tables of fn_80177A5C and fn_8017ABE4, so the unit defines it. */
+void fn_80178D44(Trail*);
+void fn_80178CC0(Trail*);
+void fn_80178DB4(Trail*);
+void fn_80178F8C(Trail*);
+extern const char lbl_8036B44C[];
+void* lbl_80387AC8[14] = {
+    (void*)0x2003, (void*)lbl_8036B44C, (void*)0x100A, (void*)0x2004, (void*)fn_80178D44, (void*)0x200F,
+    (void*)fn_80178CC0, (void*)0x2005, (void*)fn_80178DB4, (void*)0x100B, (void*)0x631001, (void*)0x201A,
+    (void*)fn_80178F8C, 0,
+};
+#endif
+
 void fn_80178CC0(Trail* t) {
-    t->segs = (Seg*)fn_80078CCC(t->cap * 0x28, "", 0);
-    t->verts = (Vtx*)fn_80078CCC(t->cap * t->sub * 0x28, "", 0);
+    t->segs = (Seg*)fn_80078CCC(t->cap * 0x28, STR_EMPTY, 0);
+    t->verts = (Vtx*)fn_80078CCC(t->cap * t->sub * 0x28, STR_EMPTY, 0);
     if (t->flags & 8) {
         fn_80020E7C(fn_8001AAB4());
     }
@@ -229,88 +349,5 @@ fn_8017E3B4(void* parent) {
 #if TARGET_PC
     return p;
 #endif
-}
-
-#define FIFOF (*(volatile f32*)0xCC008000)
-#define FIFOB (*(volatile u8*)0xCC008000)
-static inline void Pos(f32 x, f32 y, f32 z) {
-    FIFOF = x;
-    FIFOF = y;
-    FIFOF = z;
-}
-static inline void Col(u8 r, u8 g, u8 b, u8 a) {
-    FIFOB = r;
-    FIFOB = g;
-    FIFOB = b;
-    FIFOB = a;
-}
-static inline void Tc(f32 s, f32 tt) {
-    FIFOF = s;
-    FIFOF = tt;
-}
-
-void fn_8017751C(Trail* t) {
-    u8 obj[0x20];
-    if (t->count < 2) return;
-    fn_80010980();
-    fn_803031CC();
-    fn_80302B80(9, 1);
-    fn_80302B80(0xB, 1);
-    fn_80303200(0, 9, 1, 4, 0);
-    fn_80303200(0, 0xB, 1, 5, 0);
-    if (t->flags & 1) {
-        fn_80021BA4(1, 4, 1, 0);
-    } else {
-        fn_80021BA4(1, 4, 5, 0);
-    }
-    fn_80021BF4(1);
-    fn_80021B2C(1);
-    fn_80021A08(4, 0, 1, 1, 0, 0, 2);
-    fn_80021B68(0);
-    fn_80307E48(fn_8000FB88(), 0);
-    fn_80021784(0);
-    int base = t->count * t->sub - t->x4A;
-    if (t->tex != 0) {
-        fn_80302B80(0xD, 1);
-        fn_80303200(0, 0xD, 1, 4, 0);
-        fn_80006A64(t->tex, obj, t->x53);
-        fn_80022254(obj, 0);
-        fn_80021C34(1);
-        fn_80021EF8(0, 0);
-        fn_80021CB4(0, 0, 0, 4);
-        fn_80021F7C(0, 1, 4, 0x3C);
-        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
-        for (int i = 0; i < t->x4A; i++) {
-            Vtx* v = &t->verts[i + base];
-            f32 tv = 0.00390625 * v->t;
-            Pos(v->a.x, v->a.y, v->a.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
-            Tc(0.0f, tv);
-            Pos(v->b.x, v->b.y, v->b.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
-            Tc(1.0f, tv);
-        }
-    } else {
-        fn_80021EF8(0, 4);
-        fn_80021CB4(0, 0xFF, 0xFF, 4);
-        fn_80021C34(0);
-        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
-        for (int i = 0; i < t->x4A; i++) {
-            Vtx* v = &t->verts[i + base];
-            Pos(v->c.x, v->c.y, v->c.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
-            Pos(v->b.x, v->b.y, v->b.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], 0);
-        }
-        fn_80304314(0x98, 0, (t->x4A & 0x7FFF) * 2);
-        for (int i = 0; i < t->x4A; i++) {
-            Vtx* v = &t->verts[i + base];
-            Pos(v->a.x, v->a.y, v->a.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], 0);
-            Pos(v->c.x, v->c.y, v->c.z);
-            Col(t->c0[0], t->c0[1], t->c0[2], v->alpha);
-        }
-    }
-    fn_80011838(-1);
 }
 }

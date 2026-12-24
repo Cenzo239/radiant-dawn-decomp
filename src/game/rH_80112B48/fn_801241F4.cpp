@@ -1,16 +1,17 @@
-/* fn_801241F4: movement bonus (class base + bit field + skill, +2 with the equipped item lbl_80369088), 801241F4.
+/* fn_801241F4: movement bonus (class base + bit field + skill, +2 with the torch equipped), 801241F4.
    Three equipped-item walks: site 1 an index walk with its own counter (Equip4), sites 2 and 3 share the
    function's counter `i` by reference (E8, E5; E5 walks `base` itself). Under `opt_lifetimes off` the item
    pointer read at site 3 is stored into `i` too, which gives it the counter's saved register (r28). */
 #include "game/rH_80112B48/unit.h"
 #pragma auto_inline off
+#pragma pool_strings on
+#pragma readonly_strings on /* the TU's string pool is .rodata (lbl_80369088) and starts here */
 
 extern "C" {
 
 extern int fn_8011B77C(void*, void*);
 extern u8* fn_801116B8(Inv*);
 extern void* fn_8010B228(const char*);
-extern char lbl_80369088[];
 extern void* lbl_804CA634;
 
 struct UB2 { u16 pad : 11; u16 f : 3; u16 pad2 : 2; };
@@ -33,7 +34,7 @@ int fn_801241F4(Unit* u) {
     base = u->inv;
     if (Equip4(u, base) && (*(u32*)(fn_801116B8(E8(u, base, i)) + 4) & 0x10)) {
         i = (int)E5(u, base, i)->item;
-        if ((u8*)i == fn_8010B228(lbl_80369088)) {
+        if ((u8*)i == fn_8010B228("IID_TORCH")) {
             r += 2;
         }
     }

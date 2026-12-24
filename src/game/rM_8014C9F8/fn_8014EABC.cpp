@@ -1,23 +1,8 @@
-/* Fog layer process and message-log text ring, 8014EABC..8014FC6C. */
+/* End of the fog layer process and message-log text ring, 8014EABC..80150990. */
 #include "game/rM_8014C9F8/types.h"
 
 struct Color {
     u8 r, g, b, a;
-};
-
-struct Layer {
-    s16 x;   /* +0 */
-    s16 y;   /* +2 */
-    s16 vx;  /* +4 */
-    s16 vy;  /* +6 */
-    u8 a0;   /* +8 */
-    u8 a1;   /* +9 */
-};
-
-struct Fog : Proc {
-    Layer l[2];     /* 0x30 */
-    u8 pad44[0];
-    f32 z;          /* 0x44 */
 };
 
 struct Msg {
@@ -107,12 +92,6 @@ extern u8 lbl_803CAB38[];
 extern void fn_8014FF44(Msg*);
 extern u32 lbl_804CB700;
 extern u8* lbl_804CB888;
-extern char lbl_80369C30[];
-extern u8 lbl_80386D20[];
-extern Color lbl_804CE218;
-extern Color lbl_804CE21C;
-extern Color lbl_804CE220;
-extern Color lbl_804CE224;
 extern char lbl_80369FE8[];
 
 extern void fn_8007E154(void);
@@ -144,47 +123,7 @@ static inline int Min(int a, int b) { return a < b ? a : b; }
 
 void fn_8014EABC(void) { fn_80006A2C(&lbl_804CB888); }
 
-
-
-void fn_8014ECD4(f32 z, void* parent) {
-    if (parent == NULL) {
-        parent = (void*)3;
-    }
-    Fog* p = (Fog*)fn_80081050(lbl_80386D20, parent);
-    if (z <= 0.0f) {
-        z = 898.0f;
-    }
-    p->z = z;
-    p->l[0].vx = -0x10;
-    p->l[0].vy = 0;
-    p->l[0].a0 = 0x10;
-    p->l[0].a1 = 0x20;
-    p->l[1].vx = -0x2C;
-    p->l[1].vy = 0;
-    p->l[1].a0 = 0x20;
-    p->l[1].a1 = 0x60;
-    fn_800068A0(&lbl_804CB888, lbl_80369C30);
-}
-
-void fn_8014ED80(f32 z, void* parent) {
-    if (parent == NULL) {
-        parent = (void*)3;
-    }
-    Fog* p = (Fog*)fn_80081050(lbl_80386D20, parent);
-    if (z <= 0.0f) {
-        z = 898.0f;
-    }
-    p->z = z;
-    p->l[0].vx = -2;
-    p->l[0].vy = 0;
-    p->l[0].a0 = 0;
-    p->l[0].a1 = 0x45;
-    p->l[1].vx = -6;
-    p->l[1].vy = 0;
-    p->l[1].a0 = 0;
-    p->l[1].a1 = 0x80;
-    fn_800068A0(&lbl_804CB888, lbl_80369C30);
-}
+/* fn_8014EAC4, fn_8014ECD4 and fn_8014ED80 (fog layers) are in fn_8014EAC4.cpp */
 
 #define LINE(m, n) ((m)->lines[((n) + 0x100) & 0xFF])
 

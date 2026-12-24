@@ -1,17 +1,8 @@
 #include "game/rF_8017F400/types.h"
 #pragma auto_inline off
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036C354), N's short strings are .sdata2 */
 extern "C" {
-void StringPool(const char** p) {
-    p[0] = "";
-    p[1] = "%s%s %s/%s%s %s%s";
-    p[2] = "%s%s %s%s %s/%s%s %s%s";
-    p[3] = "%s%s %s%s %s%s %s%s %s%s";
-    p[4] = "%s%s %s%s %s%s %s%s";
-    p[5] = "%s%s %s%s";
-    p[6] = "%s%s";
-    p[7] = "%s%s %s%s %s%s";
-}
 typedef struct CI { u8 pad[0x30]; u16 fl; s16 dir; s16 v34; s16 wait; s16 a; char buf[1]; } CI;
 extern u8 lbl_803CAB38[];
 extern u8 lbl_8037A1E8[];
@@ -37,6 +28,11 @@ static inline const char* N(int i) {
     return fn_800D0864(t[i]);
 }
 #pragma pool_strings on
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+/* lbl_8036C348: class name of lbl_803885F0 (the process that draws with fn_801912E0); the TU's .rodata has it
+   between N's table and the string pool. */
+extern const char lbl_8036C348[] = "E_CtrlInfo";
+#endif
 void fn_801912E0(CI* d) {
     u32* st = fn_80060728(lbl_803CAB38);
     const char* a = fn_800CEB4C();

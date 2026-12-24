@@ -1,14 +1,17 @@
 /* fn_8018508C, fn_801854B4: achievement window draw and init. */
 #include "game/rF_8017F400/types.h"
 #pragma pool_strings on
+#pragma readonly_strings on /* the pool is .rodata (lbl_8036BC00) */
 extern "C" {
-void StringPool(const char** p) {
+/* Scaffolding, not game code: the original file's earlier functions put these strings first in the pool. */
+#pragma push
+#pragma force_active off
+void StringPool_8018508C(const char** p) {
     p[0] = "%6d";
     p[1] = "MS_ACH_GOUKEI";
     p[2] = "P";
-    p[3] = "window/achieve/achieve";
-    p[4] = ".cms";
 }
+#pragma pop
 typedef struct TexH { u16 x0, x2; } TexH;
 extern void* fn_80006A0C(void*, int);
 extern u8* fn_800CD204(int);

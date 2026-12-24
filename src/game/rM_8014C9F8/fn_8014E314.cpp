@@ -1,3 +1,4 @@
+/* fn_8014E314: starts the particle emitter process (see fn_8014DC50) and runs 500 steps of it without drawing. */
 #include "game/rM_8014C9F8/types.h"
 struct Part {
     f32 x, y;
@@ -15,7 +16,6 @@ struct Emit : Proc {
     s8 s2, s3;    /* 0x4E */
 };
 extern "C" {
-extern u8 lbl_80386D04[];
 void* fn_800791B0(int);
 double fn_80295534(double);
 double fn_80295940(double);
@@ -61,7 +61,21 @@ static inline void Spawn(Part* q, u8 ang, f32 x, f32 y, u8 spd) {
     q->spd = spd;
 }
 
-extern const f32 lbl_804CE1D8;
+/* The factor is a parameter: MWCC puts a literal written in the product first. */
+static inline f32 Scale(f32 v, f32 k) { return v * k; }
+
+void fn_8014DC08(void);
+void fn_8014DC18(Proc* p);
+void fn_8014DC50(Emit* p);
+
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern u8 lbl_80386D04[];
+#else
+/* script of the emitter process: free the particles and the texture at the end, load the texture, step */
+void* lbl_80386D04[] = {(void*)0x2004, (void*)fn_8014DC18, (void*)0x200F, (void*)fn_8014DC08,
+                        (void*)0x201A, (void*)fn_8014DC50, 0};
+#endif
+
 void fn_8014E314(void* parent) {
     
     int i;
@@ -107,7 +121,7 @@ void fn_8014E314(void* parent) {
             }
             dx = p->x - p->px;
             f32 tt = fn_802952C8((p->y - p->py) / dx);
-            ang = tt * lbl_804CE1D8;
+            ang = Scale(tt, 128.0f / 3.1415927f); /* radians to a byte angle */
             if (dx < 0.0f) {
                 ang += 128.0f;
             }

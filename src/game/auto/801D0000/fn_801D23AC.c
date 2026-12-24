@@ -8,14 +8,12 @@ FE10_PROTO void * fn_800D4228(char *);
 FE10_PROTO void fn_800D42A0(char *);
 #else
 M2C_UNK fn_800893D4(s32);
-M2C_UNK fn_800D3D00();
+M2C_UNK fn_800D3D00(s8 *, s32, f32);
 s8 * fn_800D4188();
 s32 fn_800D4228();
 M2C_UNK fn_800D42A0();
 #endif
 extern u8 lbl_8036EA88[0x10];
-extern f32 lbl_804CF780;
-extern f32 lbl_804CF784;
 
 void fn_801D23AC(s8 *arg0) {
     M2C_UNK *temp_r0;
@@ -33,8 +31,8 @@ void fn_801D23AC(s8 *arg0) {
             }
             if (temp_r31 != NULL) {
                 M2C_FIELD(arg0, M2C_UNK **, 0x40) = temp_r31;
-                fn_800D3D00(temp_r31_2 = fn_800D4188(temp_r31, arg0), 2, lbl_804CF780);
-                fn_800D3D00(fn_800D4188(lbl_8036EA88, temp_r31_2), 2, lbl_804CF784);
+                fn_800D3D00(temp_r31_2 = fn_800D4188(temp_r31, arg0), 2, 90.0f);
+                fn_800D3D00(fn_800D4188(lbl_8036EA88, temp_r31_2), 2, 89.9f);
             }
         } else {
             fn_800893D4(temp_r3);

@@ -10,7 +10,8 @@ extern void* lbl_804CA4E0;
 extern void* lbl_804CA5A8;
 #define HAS(u, s) fn_8011B77C((u)->skills, s)
 #pragma pool_strings on
-/* Fills the first pool slot; the original user of "IID_TORCH" is elsewhere. */
+#pragma readonly_strings on /* the TU's string pool is .rodata (lbl_80369088) */
+/* Fills the first pool slot; the original user of "IID_TORCH" is fn_801241F4. */
 const char* dummyS() { return "IID_TORCH"; }
 const char* fn_801246A4(Unit* u) {
     const char* r;

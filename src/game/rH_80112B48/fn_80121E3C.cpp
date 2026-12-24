@@ -116,7 +116,7 @@ struct SkFn {
     SkFn() {}
     SkFn(SkMF x) : f(x) {}
 };
-extern SkMF lbl_80385D70;
+extern u32 lbl_80385D70[3]; /* {0, -1, fn_8011BD20}: a constant pointer to member, written as words so gen_tu can define it */
 static inline SkFn Mk(SkMF f) { return SkFn(f); }
 
 static inline SkFn SkEach(Sk* a, Sk* e, SkFn f) {
@@ -163,7 +163,7 @@ void fn_801221E8(Unit* u, int k) {
     u->pad121[1] = 0;
     u->pad121[0] = 0;
     {
-        SkFn g(lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
+        SkFn g(*(SkMF*)lbl_80385D70); SkEach(SKS(u), SKS(u) + 18, g);
     }
     {
         int i;

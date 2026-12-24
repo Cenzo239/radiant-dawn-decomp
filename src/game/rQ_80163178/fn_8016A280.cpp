@@ -48,7 +48,7 @@ int fn_8016A9BC(Unit* u, int x, int y, int a, int r);
 
 
 /* ---- fn_8016A280 ---- */
-extern "C++" { static inline u8 Tid(Unit* u) { return u->tid; } }
+static inline u8 Tid(Unit* u) { return u->tid; }
 
 #define GM ((Map*)&lbl_803EC898)
 extern "C" {
