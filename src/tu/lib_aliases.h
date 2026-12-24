@@ -2316,7 +2316,6 @@
 #define fn_803162AC NANDInitBanner
 #define fn_80316424 nandCalcUsage
 #define fn_803164E0 NANDCheck
-#define fn_80317720 __OSDBINTEND
 #define fn_80317890 __OSGetDIConfig
 #define fn_803178B0 OSGetAppGamename
 #define fn_803178FC OSGetAppType
@@ -3063,6 +3062,7 @@
 #define fn_803581E4 __ct__Q36nw4hbm3lyt7TextBoxFPCQ46nw4hbm3lyt3res7TextBoxRCQ36nw4hbm3lyt11ResBlockSet
 #define fn_80358498 __dt__Q36nw4hbm3lyt7TextBoxFv
 #define fn_80358628 GetVtxColor__Q36nw4hbm3lyt7TextBoxCFUl
+#define fn_80358630 GetTextColor__Q36nw4hbm3lyt7TextBoxCFUl
 #define fn_8035865C SetVtxColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color
 #define fn_803586A4 SetTextColor__Q36nw4hbm3lyt7TextBoxFUlQ36nw4hbm2ut5Color
 #define fn_803586D0 GetVtxColorElement__Q36nw4hbm3lyt7TextBoxCFUl

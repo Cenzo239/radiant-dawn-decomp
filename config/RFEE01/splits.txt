@@ -3775,85 +3775,10 @@ tu/game/rL_80133EB4/tu_801485FC.cpp:
 	.text       start:0x801485FC end:0x80148604
 
 tu/game/rL_80133EB4/tu_80148604.cpp:
-	.text       start:0x80148604 end:0x8014BC80
-	.data       start:0x803866E8 end:0x80386A98
-	.sdata2     start:0x804CE148 end:0x804CE164
-
-tu/game/rL_80133EB4/tu_8014BC80.cpp:
-	.text       start:0x8014BC80 end:0x8014BED4
-
-tu/game/rL_80133EB4/tu_8014BED4.cpp:
-	.text       start:0x8014BED4 end:0x8014C148
-
-tu/game/rL_80133EB4/tu_8014C148.cpp:
-	.text       start:0x8014C148 end:0x8014C25C
-
-tu/game/rL_80133EB4/tu_8014C25C.cpp:
-	.text       start:0x8014C25C end:0x8014C2AC
-
-tu/game/rL_80133EB4/tu_8014C2AC.cpp:
-	.text       start:0x8014C2AC end:0x8014C598
-
-tu/game/rL_80133EB4/tu_8014C598.cpp:
-	.text       start:0x8014C598 end:0x8014C59C
-
-tu/game/rL_80133EB4/tu_8014C59C.cpp:
-	.text       start:0x8014C59C end:0x8014C64C
-
-tu/game/rL_80133EB4/tu_8014C64C.cpp:
-	.text       start:0x8014C64C end:0x8014C828
-
-tu/game/rL_80133EB4/tu_8014C828.cpp:
-	.text       start:0x8014C828 end:0x8014C838
-
-tu/game/rL_80133EB4/tu_8014C838.cpp:
-	.text       start:0x8014C838 end:0x8014C83C
-
-tu/game/rL_80133EB4/tu_8014C83C.cpp:
-	.text       start:0x8014C83C end:0x8014C8AC
-
-tu/game/rL_80133EB4/tu_8014C8AC.cpp:
-	.text       start:0x8014C8AC end:0x8014C99C
-
-tu/game/rL_80133EB4/tu_8014C99C.cpp:
-	.text       start:0x8014C99C end:0x8014C9C8
-
-tu/game/rL_80133EB4/tu_8014C9C8.c:
-	.text       start:0x8014C9C8 end:0x8014C9F8
+	.text       start:0x80148604 end:0x8014CAEC
 	.ctors      start:0x80360A10 end:0x80360A14
-
-tu/game/rM_8014C9F8/tu_8014C9F8.cpp:
-	.text       start:0x8014C9F8 end:0x8014CA64
-
-tu/game/rM_8014C9F8/tu_8014CA64.cpp:
-	.text       start:0x8014CA64 end:0x8014CA74
-
-tu/game/rM_8014C9F8/tu_8014CA74.cpp:
-	.text       start:0x8014CA74 end:0x8014CA80
-
-tu/game/rM_8014C9F8/tu_8014CA80.cpp:
-	.text       start:0x8014CA80 end:0x8014CA90
-
-tu/game/rM_8014C9F8/tu_8014CA90.cpp:
-	.text       start:0x8014CA90 end:0x8014CAA0
-
-tu/game/rM_8014C9F8/tu_8014CAA0.cpp:
-	.text       start:0x8014CAA0 end:0x8014CAB0
-
-tu/game/rM_8014C9F8/tu_8014CAB0.cpp:
-	.text       start:0x8014CAB0 end:0x8014CAC0
-
-tu/game/rM_8014C9F8/tu_8014CAC0.cpp:
-	.text       start:0x8014CAC0 end:0x8014CAC4
-
-tu/game/rM_8014C9F8/tu_8014CAC4.cpp:
-	.text       start:0x8014CAC4 end:0x8014CACC
-
-tu/game/rM_8014C9F8/tu_8014CACC.cpp:
-	.text       start:0x8014CACC end:0x8014CAD8
-
-tu/game/rM_8014C9F8/tu_8014CAD8.cpp:
-	.text       start:0x8014CAD8 end:0x8014CAE4
+	.data       start:0x803866E8 end:0x80386A98
+	.sdata2     start:0x804CE148 end:0x804CE168
 
 tu/game/rM_8014C9F8/tu_8014CAEC.cpp:
 	.text       start:0x8014CAEC end:0x8014CB10
@@ -5985,8 +5910,8 @@ tu/game/rI_801DD7D4/tu_801E7BC0.cpp:
 
 tu/game/rI_801DD7D4/tu_801E7C10.cpp:
 	.text       start:0x801E7C10 end:0x801E97E4
-	.rodata     start:0x8036EEE0 end:0x8036EF08
-	.sdata2     start:0x804CF930 end:0x804CF968
+	.rodata     start:0x8036EED0 end:0x8036EF08
+	.sdata2     start:0x804CF920 end:0x804CF968
 
 tu/game/rI_801DD7D4/tu_801E97E4.cpp:
 	.text       start:0x801E97E4 end:0x801E9850
@@ -7210,7 +7135,7 @@ lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Portable/string_TRK.c:
 	.text       start:0x802986B0 end:0x802986CC
 
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/targimpl.c:
-	.text       start:0x802986CC end:0x8029A0E4
+	.text       start:0x802986CC end:0x8029A0F0
 	.rodata     start:0x80375190 end:0x80375218
 	.data       start:0x80393AB0 end:0x80393AE0
 	.bss        start:0x80434C78 end:0x804351F8
@@ -7223,6 +7148,9 @@ lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Processor/ppc/Generic/mpc_7xx
 
 lib/wii-ipl/libs/MetroTRK/src/Export/mslsupp.c:
 	.text       start:0x8029A480 end:0x8029A5F8
+
+lib/donor/src/trk/__exception.c:
+	.init       start:0x80004188 end:0x800060BC
 
 lib/petari/src/MetroTRK/debugger/embedded/MetroTRK/Os/dolphin/dolphin_trk.c:
 	.init       start:0x800060BC end:0x800060E8

@@ -1,3 +1,4 @@
+#include "game/rI_801DD7D4/u_801E7C10.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -72,15 +73,6 @@ struct C7 { u8 p[0xec]; void* xec; u8 pf0[0x118 - 0xf0]; u8 x118; };
 static inline u8 clsOf(C7* t) { u8 v = t->x118; if ((s8)v == -1) return ((u8*)t->xec)[0xe1]; return v; }
 class WK { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual int v44();
     u8 p4[0x1a]; s16 x1e; u8 p20[0x18]; u32 x38; u8 p3c[0x22]; s16 x5e; u8 p60[0x24]; void* x84; };
-#pragma pool_strings off
-static inline const char* grade(u8 i) {
-    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
-    return t[i];
-}
-static inline void grade2(u8 i, const char*& s) {
-    const char* t[] = {"\x81\x7c", "\x82\x62", "\x82\x61", "\x82\x60"};  // Shift-JIS: - C B A (full width)
-    s = t[i];
-}
 extern "C" void fn_801E8A84(WK* o, int x, int y, void* a, C7* t, int e) {
     /*P*/
     int dy2;
@@ -122,7 +114,7 @@ extern "C" void fn_801E8A84(WK* o, int x, int y, void* a, C7* t, int e) {
     if (c) {
         if (fn_8012E8BC(o->x84, (s8)kk) >= 3) c = 0x27;
     }
-    grade2(fn_8012E8BC(o->x84, (s8)kk), s);
+    RankStr(fn_8012E8BC(o->x84, (s8)kk), s);
     fn_800CB278((s16)(x + w - fn_800CA3DC(s, 1.0f, -1) - 8), (s16)yy, (u8)c, lbl_8036EEE0 + 5, s);
     ALPHA(1.8f);
     fn_801D8ADC(x, (s16)(y + o->x5e - 8), w, 0x10);

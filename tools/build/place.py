@@ -110,9 +110,16 @@ def decode_target(rtype, word_bytes, addr_of_field, pending_ha, key):
     return None
 
 
+# zero bytes between two objects because the second one is aligned by 16 (targsupp.c): dtk would make a function of
+# them, so the first object's range takes them; MWLD writes the same bytes
+ALIGN_GAPS = {0x8029A0E4: 0x8029A0F0}
+
+
 def pad_end(sec, end):
     """Extend a range end over zero padding up to the next symbol (at most to 32-byte alignment)."""
     S, dol, by_addr = dolmodel()
+    if end in ALIGN_GAPS:
+        return ALIGN_GAPS[end]
     i = bisect.bisect_left(by_addr, (end, ""))
     nxt = next((x for x, n in by_addr[i:i + 50] if S[n].sec == sec), None)
     if nxt is None and sec in (".bss", ".sbss", ".sbss2") and M.SECTIONS[sec][0] < end <= M.SECTIONS[sec][1]:

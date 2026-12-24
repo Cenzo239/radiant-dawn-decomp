@@ -13,7 +13,7 @@
 namespace tu_f0 {
 #pragma push
 extern "C" {
-/* Title-card banner process, event message display flags, 8014C9F8..8014D370. */
+/* Title-card banner process, event message display flags, 8014CAEC..8014D370. */
 }
 #pragma auto_inline off
 struct Banner : Proc {
@@ -99,51 +99,6 @@ extern char* strcpy(char*, const char*);
 }
 extern "C" {
 extern int fn_80291188(u32, u32);
-}
-extern "C" {
-struct Blk {
-    u32 a;
-    u32 owned : 1;
-    u32 b : 31;
-    u32 c;
-    void* d;
-};
-}
-extern "C" {
-Blk* fn_8014C9F8(Blk* p, int del);
-}
-extern "C" {
-void fn_8014CA64(u32* p, u32 m);
-}
-extern "C" {
-u32 fn_8014CA74(u32* p, u32 m);
-}
-extern "C" {
-void fn_8014CA80(u32* p, u32 m);
-}
-extern "C" {
-void fn_8014CA90(u32* p, u32 m);
-}
-extern "C" {
-void fn_8014CAA0(u8* p, u32 m);
-}
-extern "C" {
-void fn_8014CAB0(u8* p, u32 m);
-}
-extern "C" {
-void fn_8014CAC0(void* p);
-}
-extern "C" {
-void fn_8014CAC4(u8* p, u8 v);
-}
-extern "C" {
-void fn_8014CACC(u8* p);
-}
-extern "C" {
-void fn_8014CAD8(u8* p);
-}
-extern "C" {
-f32 fn_8014CAE4(void);
 }
 extern "C" {
 void fn_8014CAEC(Banner* b);

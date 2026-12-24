@@ -39,6 +39,26 @@
    "-str reuse"
   ]
  },
+ "donor/src/trk/__exception.c": {
+  "cc": "GC/3.0a5.2",
+  "flags": [
+   "-nodefaults",
+   "-proc gekko",
+   "-align powerpc",
+   "-enum int",
+   "-fp hardware",
+   "-Cpp_exceptions off",
+   "-O4,p",
+   "-inline auto",
+   "-pragma \"cats off\"",
+   "-pragma \"warn_notinlined off\"",
+   "-maxerrors 1",
+   "-nosyspath",
+   "-RTTI off",
+   "-fp_contract on",
+   "-str reuse"
+  ]
+ },
  "ogws/src/MSL/e_acos.c": {
   "cc": "GC/3.0a3",
   "flags": [

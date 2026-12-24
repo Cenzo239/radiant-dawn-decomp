@@ -1,4 +1,4 @@
-/* Title-card banner process, event message display flags, 8014C9F8..8014D370. */
+/* Title-card banner process, event message display flags, 8014CAEC..8014D370. */
 #include "game/rM_8014C9F8/types.h"
 #pragma auto_inline off
 
@@ -68,38 +68,6 @@ extern FE10_PROTO int fn_80291188(const char*, const char*);
 #else
 extern int fn_80291188(u32, u32);
 #endif
-
-struct Blk {
-    u32 a;
-    u32 owned : 1;
-    u32 b : 31;
-    u32 c;
-    void* d;
-};
-
-Blk* fn_8014C9F8(Blk* p, int del) {
-    if (p != NULL) {
-        if ((u8*)p + 4 != NULL && p->owned) {
-            fn_80079210(p->d);
-        }
-        if (del > 0) {
-            fn_80079210(p);
-        }
-    }
-    return p;
-}
-
-void fn_8014CA64(u32* p, u32 m) { *p &= ~m; }
-u32 fn_8014CA74(u32* p, u32 m) { return *p & m; }
-void fn_8014CA80(u32* p, u32 m) { *p |= m; }
-void fn_8014CA90(u32* p, u32 m) { *p ^= m; }
-void fn_8014CAA0(u8* p, u32 m) { *(u32*)(p + 0x48) &= ~m; }
-void fn_8014CAB0(u8* p, u32 m) { *(u32*)(p + 0x48) |= m; }
-void fn_8014CAC0(void* p) { fn_8008319C(p); }
-void fn_8014CAC4(u8* p, u8 v) { p[0x64] = v; }
-void fn_8014CACC(u8* p) { p[0x57] = 1; }
-void fn_8014CAD8(u8* p) { p[0x57] = 0; }
-f32 fn_8014CAE4(void) { return 16.666666f; }
 
 void fn_8014CAEC(Banner* b) {
     b->fadeFrom = 0;

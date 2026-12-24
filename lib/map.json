@@ -63,6 +63,17 @@
 ],
 "syms": {}
 },
+"donor/src/trk/__exception.c": {
+"unit": "donor__src__trk____exception.c",
+"functions": {
+"__TRK_exception_vectors": [
+2147500424,
+7988,
+"ok"
+]
+},
+"syms": {}
+},
 "ogws/src/revolution/DVD/dvd.c": {
 "unit": "ogws__src__revolution__DVD__dvd.c",
 "functions": {

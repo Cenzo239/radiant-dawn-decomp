@@ -453,3 +453,18 @@ once units.json holds the full set.
 - `snd_FxBase.cpp` (0x802A5F24) and `snd_MidiSeqPlayer.cpp` (0x802A6D00-0x802A6D54) are reconstructed: the linker stripped all of
   their own code, but they hold the first copies of inline virtual functions that later objects' vtables point to. The file names
   are guesses from the alphabetical link order.
+
+### The last nine open functions (2026-12-24)
+- Wrong function borders in `symbols.base.txt`: the hbm `Pane::GetColorElement`/`SetColorElement` own the `blr` behind them, and
+  `TextBox::GetVtxColor` (8 bytes, a branch to the next instruction) and `TextBox::GetTextColor` were one symbol.
+- `OSInit`: dtk took the constant 0x80004000 for the address of `memcpy` (`block_relocations` in `config.yml`). `__OSDBJump` had the
+  name of a label at its address.
+- `lib/donor/src/trk/__exception.c`: MetroTRK's exception vector table, assembly in the original too. dtk only knows the label
+  `gTRKInterruptVectorTable`, so the function around it has a made-up name, `__TRK_exception_vectors`. Its references to
+  `TRKInterruptHandler` are `add_relocations`.
+- 0x8029A0E4: 12 zero bytes between `targimpl.c` and `targsupp.c` (aligned by 16) that dtk made a function of. They are in the
+  range of `targimpl.c` now (`ALIGN_GAPS` in `place.py`), so the function total is one lower.
+- Game code: 80148604-8014CAEC is one object (static initialiser, then inline functions; `fn_8014CAE4`'s constant ends its pool),
+  and `fn_801E8A84` takes the rank table from the header of its unit.
+- After a change of function borders, refresh the split asm (`gen_config.py`, `dtk dol split`) before `gen_units.py`: it reads the
+  references between functions from there.

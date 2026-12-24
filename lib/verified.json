@@ -10,6 +10,9 @@
 "__set_debug_bba": 2147508496,
 "__start": 2147508516
 },
+"donor/src/trk/__exception.c": {
+"__TRK_exception_vectors": 2147500424
+},
 "mhtri/src/MIX/mix.c": {
 "MIXInit": 2150690584,
 "MIXInitChannel": 2150690848,
@@ -1425,6 +1428,7 @@
 "__AXVPBInit": 2150369460,
 "__AXVPBInitCommon": 2150369508
 },
+"ogws/src/revolution/AX/DSPCode.c": {},
 "ogws/src/revolution/AXFX/AXFXHooks.c": {
 "AXFXGetHooks": 2150377880,
 "AXFXSetHooks": 2150377868,
@@ -2301,6 +2305,7 @@
 "noFree": 2150841180,
 "setupCallback": 2150849300
 },
+"ogws/src/revolution/WPAD/WPADMem.c": {},
 "ogws/src/revolution/WPAD/debug_msg.c": {
 "DEBUGPrint": 2150894640
 },
@@ -2654,6 +2659,7 @@
 "BTA_DmSetVisibility": 2150405848,
 "BTA_EnableBluetooth": 2150405500
 },
+"petari/src/RVL_SDK/bte/bta_dm_cfg.c": {},
 "petari/src/RVL_SDK/bte/bta_dm_main.c": {
 "bta_dm_search_sm_execute": 2150406784,
 "bta_dm_sm_execute": 2150406632
@@ -2698,6 +2704,7 @@
 "BTA_HhRemoveDev": 2150416316,
 "BTA_HhSendData": 2150416004
 },
+"petari/src/RVL_SDK/bte/bta_hh_cfg.c": {},
 "petari/src/RVL_SDK/bte/bta_hh_main.c": {
 "bta_hh_evt_code": 2150417692,
 "bta_hh_hdl_event": 2150417360,
@@ -2710,6 +2717,7 @@
 "bta_hh_tod_spt": 2150418504,
 "bta_hh_trace_dev_db": 2150418588
 },
+"petari/src/RVL_SDK/bte/bta_sys_cfg.c": {},
 "petari/src/RVL_SDK/bte/bta_sys_conn.c": {
 "bta_sys_busy": 2150395300,
 "bta_sys_compress_register": 2150394772,
@@ -3778,6 +3786,10 @@
 "__flush_buffer": 2150161292,
 "__prep_buffer": 2150161252
 },
+"wii-ipl/libs/MSL/src/MSL_Common/ctype.c": {},
+"wii-ipl/libs/MSL/src/MSL_Common/errno.c": {},
+"wii-ipl/libs/MSL/src/MSL_Common/float.c": {},
+"wii-ipl/libs/MSL/src/MSL_Common/locale.c": {},
 "wii-ipl/libs/MSL/src/MSL_Common/math_api.c": {
 "__fpclassifyd": 2150165012,
 "__signbitd": 2150164988
@@ -3807,6 +3819,7 @@
 "strrchr": 2150175508,
 "strstr": 2150175872
 },
+"wii-ipl/libs/MSL/src/MSL_Common/wctype.c": {},
 "wii-ipl/libs/MSL/src/MSL_Common_Embedded/Math/e_log.c": {
 "__ieee754_log": 2150180844
 },
