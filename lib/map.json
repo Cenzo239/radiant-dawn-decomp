@@ -25446,6 +25446,66 @@
 "sections": [],
 "syms": {}
 },
+"wii-ipl/libs/MSL/src/MSL_Common/ctype.c": {
+"unit": "wii-ipl__libs__MSL__src__MSL_Common__ctype.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"wii-ipl/libs/MSL/src/MSL_Common/locale.c": {
+"unit": "wii-ipl__libs__MSL__src__MSL_Common__locale.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"wii-ipl/libs/MSL/src/MSL_Common/wctype.c": {
+"unit": "wii-ipl__libs__MSL__src__MSL_Common__wctype.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"wii-ipl/libs/MSL/src/MSL_Common/errno.c": {
+"unit": "wii-ipl__libs__MSL__src__MSL_Common__errno.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"wii-ipl/libs/MSL/src/MSL_Common/float.c": {
+"unit": "wii-ipl__libs__MSL__src__MSL_Common__float.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"ogws/src/revolution/WPAD/WPADMem.c": {
+"unit": "ogws__src__revolution__WPAD__WPADMem.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"ogws/src/revolution/AX/DSPCode.c": {
+"unit": "ogws__src__revolution__AX__DSPCode.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"petari/src/RVL_SDK/bte/bta_dm_cfg.c": {
+"unit": "petari__src__RVL_SDK__bte__bta_dm_cfg.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"petari/src/RVL_SDK/bte/bta_hh_cfg.c": {
+"unit": "petari__src__RVL_SDK__bte__bta_hh_cfg.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
+"petari/src/RVL_SDK/bte/bta_sys_cfg.c": {
+"unit": "petari__src__RVL_SDK__bte__bta_sys_cfg.c",
+"functions": {},
+"sections": [],
+"syms": {}
+},
 "ogws/src/nw4r/snd/snd_FxChorus.cpp": {
 "unit": "ogws__src__nw4r__snd__snd_FxChorus.cpp",
 "functions": {
@@ -32083,7 +32143,14 @@
 "__AXFXGetLfoSinTable": 2150377812,
 "WPADIsDpdEnabled": 2150864424,
 "__vt__Q44nw4r3snd6detail9MmlParser": 2151235360,
-"__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator": 2151235392
+"__vt__Q44nw4r3snd6detail20MmlSeqTrackAllocator": 2151235392,
+"__ctype_mapC": 2151105224,
+"__lower_mapC": 2151105736,
+"__upper_mapC": 2151105992,
+"__wctype_mapC": 2151106560,
+"__wlower_mapC": 2151107072,
+"__wupper_mapC": 2151107584,
+"__ptmf_null": 2151104936
 },
 "conflicts": {
 "ogws/src/revolution/WUD/WUD.c:_wcb": [

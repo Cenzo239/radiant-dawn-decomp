@@ -209,6 +209,8 @@ def lib_unit(key, lib_map, manifest):
                or "cannot derive a single base" in e
                or (e.startswith("function ") and " size 0x" in e)
                or "no references from code" in e
+               # the first object of a section with data only was dead-stripped
+               or (not P.functions and "not aligned to" in e)
                # weak data (RTTI/vtable) whose DOL copy lies in another object: the strip retry cuts it out
                or (P.weak_else and (e.startswith(".data") or e.startswith(".rodata")))
                # a constant pool with an entry only dead code used (the DOL link stripped it)

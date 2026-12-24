@@ -810,10 +810,10 @@ def place(obj, names=None, strip_check=True):
     if not text_idx:   # boot code: an object whose functions all sit in .init (__start.c)
         text_idx = [i for i, s in enumerate(secs) if s["name"] == ".init" and s["size"]]
         tsec = ".init" if text_idx else tsec
-    if len(text_idx) != 1:
+    if len(text_idx) > 1 or not text_idx and not any(s["name"] in ALLOC_SECS and s["size"] for s in secs):
         P.errors.append(f"expected one .text section, found {len(text_idx)}")
         return P
-    ti = text_idx[0]
+    ti = text_idx[0] if text_idx else None     # None: a source with data only (tables, configuration)
 
     def swallowed(o, size):
         """The DOL's symbols split a trailing `blr` (or another tiny unnamed piece) off the end of
@@ -858,11 +858,12 @@ def place(obj, names=None, strip_check=True):
         elif b != base:
             P.errors.append(f"function {s['name']} at 0x{o.addr:08X} breaks contiguity (expected 0x{base + s['value']:08X})")
         P.functions.append((n, o.addr, o.size))
-    if base is None:
-        return P
-    tsize = secs[ti]["size"]
-    P.ranges[tsec] = (base, base + tsize)
-    secbase = {ti: base}
+    secbase = {}
+    if ti is not None:
+        if base is None:
+            return P
+        P.ranges[tsec] = (base, base + secs[ti]["size"])
+        secbase[ti] = base
 
     # ---- data sections: find the base from references in code (and data); repeated so that
     # sections referenced only from data (extab from extabindex) are found too
@@ -936,8 +937,9 @@ def place(obj, names=None, strip_check=True):
                         import os as _o
                         if _o.environ.get('PLDBG2') and secs[tsh]['name']=='.rodata': print('VOTE',hex(sb+off),tsym['name'],hex(tsym['value']),addend,hex(want),hex(b),file=sys.stderr)
 
-    scan(ti)
-    resolve()
+    if ti is not None:
+        scan(ti)
+        resolve()
     # sections nothing in the C code references (data of functions emitted as asm opwords, or
     # unreferenced statics): the base from data symbols named as in symbols.txt
     for si, s in enumerate(secs):
