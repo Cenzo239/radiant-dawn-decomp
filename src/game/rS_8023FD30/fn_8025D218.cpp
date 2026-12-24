@@ -71,14 +71,6 @@ void fn_802A22B4(void*, s32);
 void fn_802A1E30(void*);
 void fn_802A1E48(void*, s32);
 void fn_802A2030(void*, s32, s32);
-extern u8 lbl_804CBFF0;
-extern PlayerCb lbl_804CBFF4;
-extern char lbl_803916C0[];
-extern char lbl_80391540[];
-extern char lbl_803913C0[];
-extern char lbl_80391240[];
-extern char lbl_80391780[];
-extern void* lbl_804CBFDC;
 #if TARGET_PC
 FE10_PROTO void fn_8030E3F4(ptr32<const void>, void*);
 #else
@@ -141,11 +133,11 @@ BOOL fn_8025D44C(PlayerBase* self, s32 a, s32 b) {
                 SndLock l2(m); \
                 PlayerCb cb; \
                 m.lock(); \
-                cb = lbl_804CBFF4; \
+                cb = (PlayerCb)lbl_804CBFF4; \
                 m.unlock(); \
                 if (cb != 0) { \
                     m.lock(); \
-                    cb = lbl_804CBFF4; \
+                    cb = (PlayerCb)lbl_804CBFF4; \
                     m.unlock(); \
                     cb(self); \
                 } \
@@ -199,13 +191,13 @@ PLAYER_METHODS(8025E390, 8025E54C, 8025E60C, 8025E710, 8025E7DC)
     PlayerBase* fn_##addr(PlayerBase* self, s32 del) { \
         if (self != 0) { \
             if (self != 0) { \
-                *(void**)self = vtbl; \
+                *(void**)self = &vtbl; \
                 self->stop(); \
                 if ((u8*)self + 0x5c != 0) { \
                     fn_802B15D8((u8*)self + 0x5c); \
                 } \
                 if (self != 0) { \
-                    *(void**)self = lbl_80391780; \
+                    *(void**)self = &lbl_80391780; \
                     self->shutdown(); \
                 } \
             } \
@@ -225,13 +217,13 @@ PlayerBase* fn_8025EAF8(PlayerBase* self, s32 del) {
     if (self != 0) {
         fn_802ABA74((u8*)self + 0x60, -1);
         if (self != 0) {
-            *(void**)self = lbl_80391240;
+            *(void**)self = &lbl_80391240;
             self->stop();
             if ((u8*)self + 0x5c != 0) {
                 fn_802B15D8((u8*)self + 0x5c);
             }
             if (self != 0) {
-                *(void**)self = lbl_80391780;
+                *(void**)self = &lbl_80391780;
                 self->shutdown();
             }
         }

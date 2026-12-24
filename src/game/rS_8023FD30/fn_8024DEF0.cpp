@@ -4,14 +4,13 @@
    stack slots come out in reverse order of use. The declaration order of the locals came
    from a hill climb. */
 extern "C" {
-extern u32 lbl_804CBFE8[2];
 struct RawGuard {
     void* vt;
     SndLockable* m;
     RawGuard() {}
     ~RawGuard() {}
-    void on(SndLockable& x) { vt = lbl_80391888; m = &x; x.lock(); }
-    void off() { vt = lbl_80391888; m->unlock(); }
+    void on(SndLockable& x) { SND_LOCK_TABLE(this); m = &x; x.lock(); }
+    void off() { SND_LOCK_TABLE(this); m->unlock(); }
 };
 #define GUARD_ON(g, mm) (g).on(*(mm));
 #define GUARD_OFF(g) (g).off();
@@ -42,7 +41,7 @@ void fn_8024DEF0(f32 t) {
     m0 = &sMutex;
     GUARD_ON(g, m0)
     m0->lock();
-    lbl_804CBFE8[1] |= 1;
+    lbl_804CBFE8.w[0] |= 1;
     m0->unlock();
     m0->lock();
     sFader6B8.t = 0;
@@ -142,7 +141,7 @@ void fn_8024E3AC(f32 t) {
     m0 = &sMutex;
     GUARD_ON(g, m0)
     m0->lock();
-    lbl_804CBFE8[1] &= ~1;
+    lbl_804CBFE8.w[0] &= ~1;
     m0->unlock();
     m0->lock();
     sFader6B8.t = 0;
@@ -242,7 +241,7 @@ void fn_8024E8D8(f32 t) {
     m0 = &sMutex;
     GUARD_ON(g, m0)
     m0->lock();
-    lbl_804CBFE8[1] |= 2;
+    lbl_804CBFE8.w[0] |= 2;
     m0->unlock();
     m0->lock();
     sFader6CC.t = 0;
@@ -342,10 +341,10 @@ void fn_8024ED94(f32 t) {
     m0 = &sMutex;
     GUARD_ON(g, m0)
     m0->lock();
-    lbl_804CBFE8[1] &= ~2;
+    lbl_804CBFE8.w[0] &= ~2;
     m0->unlock();
     m0->lock();
-    lbl_804CBFE8[1] &= ~4;
+    lbl_804CBFE8.w[0] &= ~4;
     m0->unlock();
     m0->lock();
     sFader6CC.t = 0;

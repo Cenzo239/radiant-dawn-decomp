@@ -5,10 +5,7 @@
    message buffer at +0x1D50 into their own statics, because this function addresses them off
    the pool base). ...bss.0 = lbl_8042E798 (fn_8024CF54.symbols.json). */
 #include "game/rS_8023FD30/sndmgr.h"
-struct FlagSet {
-    u32 pad;
-    u32 w[1];
-};
+#include "game/rS_8023FD30/snd_nw4r.h"
 struct SndParams {
     f32 a, b, c, d, e, f;
     s32 g;
@@ -19,51 +16,14 @@ struct SndParams {
 struct SndParams2 {
     f32 a, b, c, d, e;
 };
-struct LinkNode {
-    LinkNode* next;
-    LinkNode* prev;
-};
-struct LinkIt {
-    LinkNode* node;
-};
-extern "C" void fn_802BC3D4(void*, LinkIt, LinkNode*);
-extern "C" void fn_8029C20C(const char*, int, const char*, ...);
-extern "C" char lbl_803918B8[];
-extern "C" char lbl_80391894[];
-struct LinkList {
-    u32 size;
-    LinkNode node;
-    LinkIt endIter() {
-        LinkIt it;
-        it.node = &node;
-        return it;
-    }
-    static LinkNode* nodeOf(void* p) {
-        if (p == 0) {
-            fn_8029C20C(lbl_803918B8, 0x233, lbl_80391894);
-        }
-        return (LinkNode*)((u8*)p + 0x50);
-    }
-    void pushBack(void* p) {
-        LinkIt it = endIter();
-        fn_802BC3D4(this, it, nodeOf(p));
-    }
-};
+/* nw4r::snd::Sound3DManager */
 struct Obj60 {
     u8 pad[0xC];
-    LinkList list;
+    SndListenerList list;
     u32 m18;
     u32 m1C;
 };
 extern "C" {
-extern FlagSet lbl_804CBFE8;
-extern void* lbl_804CBFD8;
-extern void* lbl_804CBFDC;
-extern void* lbl_804CBFE0;
-extern void* lbl_804CBFE4;
-extern u8 lbl_804CBFF0;
-extern void* lbl_804CBFF4;
-extern s32 lbl_804CBFF8;
 extern u8 lbl_8041F080[];
 void fn_8024CCF8(void*);
 void fn_802BCE78(int);
@@ -186,11 +146,11 @@ void fn_8024CF54(void* heap, void* arc) {
         fn_802A4C10(sGroups, mem, n2);
     }
     {
-        u32 n1 = fn_802AF4BC(sEffect, sGroups);
-        u32 n2 = fn_802AF5EC(sEffect, sGroups);
+        u32 n1 = fn_802AF4BC(&sEffect, sGroups);
+        u32 n2 = fn_802AF5EC(&sEffect, sGroups);
         void* m1 = heapAlloc(n1);
         void* m2 = heapAlloc(n2);
-        fn_802AF3B8(sEffect, sGroups, m1, n1, m2, n2);
+        fn_802AF3B8(&sEffect, sGroups, m1, n1, m2, n2);
     }
     {
         u32 n = fn_802ACEB8(sMember60, sGroups);
@@ -202,7 +162,7 @@ void fn_8024CF54(void* heap, void* arc) {
         g->m1C = 0x20;
         u8 lis[0x38];
         fn_80312318(lis);
-        ((Obj60*)sMember60)->list.pushBack(sPad098);
+        ((Obj60*)sMember60)->list.PushBack(sPad098);
         fn_802ACC94(sPad098, lis);
     }
     fn_802ACE4C(sPad098, sFader9D8.cur);

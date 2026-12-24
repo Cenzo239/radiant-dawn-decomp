@@ -1,1 +1,5 @@
-{"...bss.0": "lbl_8042E798"}
+{
+  "...bss.0": "lbl_8042E798",
+  "__vt__13SndScopedLock": "lbl_80391888",
+  "__dt__13SndScopedLockFv": "fn_8025EF90"
+}

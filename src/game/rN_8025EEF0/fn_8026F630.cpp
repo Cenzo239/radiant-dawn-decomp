@@ -1,42 +1,20 @@
-/* Random-order list (soundroom.bin): setup */
-#include "game/rN_8025EEF0/calls.h"
+/* Sound room: the process script, the setup of the state and the creation of the process */
+#include "game/rN_8025EEF0/soundroom.h"
 
-struct ListItem { const char* name; s16 x; s16 y; s16 s; };
-struct ListE2 { const char* name; const char* b; };
-struct ListSt {
-    void* tex;
-    void* tex2;
-    int* file;
-    int n;
-    int m10;
-    ListItem* items;
-    ListE2* e2;
-    int m1C;
-    int m20;
-    int m24;
-    int m28;
-    u8 pad2C[4];
-    int m30;
-    void* m34;
-    const char* m38;
-    const char* m3C;
-    s16 m40, m42;
-    void* bar;
-    char txt[0x100];
-    f32 m148;
-    s16 m14C, m14E, m150;
-    s16 pad152;
-    s16 m154, m156, m158, m15A, m15C, m15E, m160, m162, m164, m166, m168, m16A, m16C, m16E;
+/* The scroll bar (constructor of the base class: fn_80179660). Its class table: two zero words (no RTTI), then the
+   virtual functions, the same as in the base class (lbl_80387C60). */
+struct BarVt {
+    void* rtti;
+    int offset;
+    int (*capTile)(void);   /* picture of the ends of the thumb */
+    int (*bodyTile)(void);  /* picture of its middle */
+    int (*v10)(void);
+    void* (*destroy)(void* bar, int del);
 };
-struct Bar { u8 pad[0x28]; void* vt; };
+struct Bar { u8 pad[0x28]; const BarVt* vt; };
 
 extern "C" {
 
-extern ListSt* lbl_804CC044;
-extern void* lbl_804CC040;
-extern char lbl_8037340C[];
-extern char lbl_804CAB10[8];
-extern char lbl_80392578[];
 u8* fn_800D4228(const char* s);
 u8* fn_800D4188(const char* s, void* p);
 void fn_800D3990(u8* p);
@@ -51,13 +29,48 @@ s16 fn_8024F3C8(const char* s);
 int fn_802454C8(void* s, int a);
 void fn_8026D63C(void);
 
+#if TARGET_PC /* the port takes the data objects from the dtk split */
+extern void* lbl_80392520[21];
+extern BarVt lbl_80392578;
+extern char lbl_804CAB10[];
+#else
+void fn_8026D73C(void);
+void fn_8026E9DC(void);
+void fn_8026F630(void);
+void fn_8026FA9C(void);
+void* fn_8026FBC8(void* p, int del);
+int fn_8026FC20(void);
+int fn_8026FC28(void);
+int fn_8026FC30(void);
+
+/* Script of the process. Commands: the opcode in the low 12 bits (0x003 name, 0x004 function at the end, 0x005 idle
+   function, 0x00A yield, 0x00F call, 0x01A loop function, 0x102 fade and 0x104 wait for it), the length in words in bits
+   12-15, the argument in the high half. */
+#pragma push
+#pragma pool_strings off /* the name stands alone in front of the string pool (0x80373400) */
+void* lbl_80392520[21] = {
+    (void*)0x2003, (void*)"E_SoundRoom", (void*)0x2004, (void*)fn_8026FA9C, (void*)0x100A,
+    (void*)0x32102, (void*)0x64, (void*)0x1104, (void*)0x200F, (void*)fn_8026F630, (void*)0x2005, (void*)fn_8026D73C,
+    (void*)0x22102, (void*)0xFA, (void*)0x201A, (void*)fn_8026E9DC, (void*)0x1104,
+    (void*)0x32102, (void*)0xFA, (void*)0x1104, 0,
+};
+#pragma pop
+/* fn_8027D790, the constructor as a function of its own, uses it too. */
+BarVt lbl_80392578 = {0, 0, fn_8026FC30, fn_8026FC28, fn_8026FC20, fn_8026FBC8};
+/* The empty name that the class's operator new (fn_8027D784) gives to the allocator. */
+#pragma push
+#pragma explicit_zero_data on
+char lbl_804CAB10[] = "";
+#pragma pop
+#endif
+
 void fn_8026F630(void) {
     char buf[0x60];
 /*P*/
     int i;
     int off;
     Bar* b;
-    ListItem* e;
+    RoomPicture* e;
     void* sv;
 /*E*/
     int z = 0;
@@ -79,18 +92,18 @@ void fn_8026F630(void) {
     lbl_804CC044->m166 = 400;
     lbl_804CC044->m168 = 0xE0;
     lbl_804CC044->m16E = z;
-    lbl_804CC044->file = (int*)fn_80075D78(lbl_8037340C + 0x81);
+    lbl_804CC044->file = (int*)fn_80075D78("soundroom.bin");
     {
         int* fp = lbl_804CC044->file;
-        ListItem* it;
+        RoomPicture* it;
         int j;
         lbl_804CC044->n = *fp++;
-        lbl_804CC044->items = (ListItem*)fp;
-        it = (ListItem*)fp;
+        lbl_804CC044->items = (RoomPicture*)fp;
+        it = (RoomPicture*)fp;
         for (j = 0; j < lbl_804CC044->n; j++, it++) {
         }
         lbl_804CC044->m10 = *(int*)it;
-        lbl_804CC044->e2 = (ListE2*)((int*)it + 1);
+        lbl_804CC044->e2 = (RoomSong*)((int*)it + 1);
     }
     lbl_804CC044->m1C = 0;
     {
@@ -118,18 +131,18 @@ void fn_8026F630(void) {
         b = (Bar*)fn_80078CCC(0x2C, lbl_804CAB10, 0);
         if (b != 0) {
             fn_80179660(b);
-            b->vt = lbl_80392578;
+            b->vt = &lbl_80392578;
         }
         lbl_804CC044->bar = b;
     }
     fn_8017985C(lbl_804CC044->bar, lbl_804CC044->m10 * 0x1C);
     fn_80179864(lbl_804CC044->bar, 0xC4);
     fn_801798A8(lbl_804CC044->bar, 1);
-    fn_801C6EAC(lbl_8037340C + 0x8F, lbl_8037340C + 0xAA, buf);
+    fn_801C6EAC("window/soundroom/soundroom", ".cms", buf);
     fn_800068A0(lbl_804CC044, buf);
     lbl_804CC044->tex2 = 0;
     if (fn_801D09F0() != 0) {
-        fn_800068EC(&lbl_804CC044->tex2, lbl_8037340C + 0xAF, 0x80);
+        fn_800068EC(&lbl_804CC044->tex2, "/window/fence.tpl", 0x80);
     }
     lbl_804CC044->m158 = 4;
     lbl_804CC044->m15A = lbl_804CC044->m154;
@@ -146,11 +159,17 @@ void fn_8026F630(void) {
         }
     }
     if (lbl_804CC044->m30 != 0) {
-        lbl_804CC044->m34 = fn_80078CCC(lbl_804CC044->m30, lbl_8037340C + 0xC1, 0);
+        lbl_804CC044->m34 = (u8*)fn_80078CCC(lbl_804CC044->m30, "", 0);
     } else {
         lbl_804CC044->m34 = 0;
     }
     fn_8026D63C();
+}
+
+void fn_8026FB6C(void* parent) {
+    lbl_804CC040 = (SoundRoomProc*)fn_80081194(lbl_80392520, parent);
+    lbl_804CC040->m30 = (SoundRoom*)fn_80078CCC(0x170, "", 0);
+    lbl_804CC044 = lbl_804CC040->m30;
 }
 
 }

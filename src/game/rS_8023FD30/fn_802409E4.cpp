@@ -1,17 +1,7 @@
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_list.h"
 #pragma auto_inline off
 struct Col4 { u8 r, g, b, a; };
-class Item {
-public:
-    virtual void v08();
-    virtual const char* v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual int v18();
-    virtual void v1C();
-    virtual int v20();
-    int kind;
-};
 struct LW {
     void* vt;
     u8 pad04[0x12 - 4];
@@ -23,7 +13,6 @@ struct LW {
     u32 flags;
 };
 extern "C" {
-extern char lbl_80372780[];
 void fn_8007E154(void);
 #if TARGET_PC
 FE10_PROTO void fn_8007E174(p32arg, u16);
@@ -47,11 +36,11 @@ void fn_801D8ADC(int, s16, s16, int);
 static inline void setCol(Col4 c) { fn_80080508(&c); }
 static inline void pos(int x, int y) { fn_80080330(x, y); }
 extern "C" {
-void fn_802409E4(LW* w, int x, int y, Item* it) {
+void fn_802409E4(LW* w, int x, int y, TalkItem* it) {
     fn_8007E154();
     fn_8007E174(0, (u16)(w->flags | 3));
     fn_8007E164();
-int d = (0x1E - fn_800CB0FC(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy = y + d; fn_800CB278(x, yy, off, fn_800D0864(it->v0C()));
+int d = (0x1E - fn_800CB0FC(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy = y + d; fn_800CB278(x, yy, off, fn_800D0864(it->name()));
     Col4 c = {0xFF, 0xBC, 0x75, 0xFF};
     switch (it->kind) {
     case 0:
@@ -59,7 +48,7 @@ int d = (0x1E - fn_800CB0FC(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy =
         pos(x + 0x12A, yy);
         setCol(c);
         fn_80080ABC(2.0f, 1);
-        fn_80080C24(fn_800D0864(lbl_80372780 + 0x4F));
+        fn_80080C24(fn_800D0864("MESS_CONVERS_YELL"));
         fn_80080308();
         break;
     case 1:
@@ -69,13 +58,13 @@ int d = (0x1E - fn_800CB0FC(-1, 1.0f)) >> 1; bool off = it->v20() == 0; int yy =
         fn_80080ABC(2.0f, 1);
         switch (it->v18()) {
         case 1:
-            fn_80080C24(fn_800D0864(lbl_80372780 + 0x61));
+            fn_80080C24(fn_800D0864("MESS_CONVERS_STAR1"));
             break;
         case 2:
-            fn_80080C24(fn_800D0864(lbl_80372780 + 0x74));
+            fn_80080C24(fn_800D0864("MESS_CONVERS_STAR2"));
             break;
         case 3:
-            fn_80080C24(fn_800D0864(lbl_80372780 + 0x87));
+            fn_80080C24(fn_800D0864("MESS_CONVERS_STAR3"));
             break;
         }
         fn_80080308();

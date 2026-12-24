@@ -5,7 +5,6 @@
 #include "game/rN_8025EEF0/prim2d.h"
 
 struct GXC { u8 r, g, b, a; };
-struct RC { s16 x, y, w, h; };
 
 extern "C" {
 void fn_801BCA5C(f32 v);
@@ -41,11 +40,6 @@ void fn_80179A7C(void* p, int v);
 void fn_80179854(void* p, f32 v);
 void fn_80179A84(void* p);
 void fn_80070688(f32 x, f32 y, f32 w, f32 h);
-#if TARGET_PC
-FE10_PROTO int fn_80245368(void* p, p32arg);
-#else
-int fn_80245368(void* p, int k);
-#endif
 
 }
 static inline GXC mk(const u8* p) { GXC c; c.r = p[0]; c.g = p[1]; c.b = p[2]; c.a = 0xFF; return c; }

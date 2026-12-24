@@ -3,41 +3,11 @@
 #include "game/rN_8025EEF0/roomdraw.h"
 
 extern "C" {
-extern s8 lbl_804CC098;
-extern RC lbl_804CC0A0;
 int fn_80291188(const char* a, const char* b);
 const char* fn_800D0864(const char* id);
 
-struct Fe8Item {
-    char* a;        /* 0x00 first unit */
-    char* b;        /* 0x04 second unit */
-    int f8;
-    int fC;
-    int f10;
-    int f14;
-    int f18;
-    int f1C;
-    int k20;        /* flag ids for the C / B / A conversations */
-    int k24;
-    int k28;
-};
-struct Fe8St {
-    void* flags;
-    int n;
-    Fe8Item* items;
-    Room room;
-};
-#define ST ((Fe8St*)lbl_804CC074)
+#define ST lbl_804CC074
 
-static inline int roomFlag(int k) {
-    if (isProc(lbl_8037359C)) {
-        return fn_80245368(((ConvSt*)lbl_804CC06C)->m8, k);
-    }
-    if (isProc(lbl_8037359C + 0x13)) {
-        return fn_80245368(*(void**)lbl_804CC074, k);
-    }
-    return 0;
-}
 /* conversation seen flags; colouring needs the item, not the flag id, as the parameter */
 static inline int seenC(Fe8Item* e) { return roomFlag(e->k20); }
 static inline int seenB(Fe8Item* e) { return roomFlag(e->k24); }
@@ -130,35 +100,35 @@ void fn_8027970C(void) {
         if (!r) c = b;
         fn_800CB3A8(px, ty, c, 1, 0, 1.0f, 0.0f, fn_800D0864(it->a));
         px = fn_800CA3DC(fn_800D0864(it->a), -1, 1.0f) + px + 6;
-        fn_800CB3A8(px, ty, b, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x46);
-        px = fn_800CA3DC(fn_800D0864(lbl_8037359C + 0x46), -1, 1.0f) + px + 6;
+        fn_800CB3A8(px, ty, b, 1, 0, 1.0f, 0.0f, "/");
+        px = fn_800CA3DC(fn_800D0864("/"), -1, 1.0f) + px + 6;
         r = allSeen(it->b);
         c = 0x14;
         if (!r) c = b;
         fn_800CB3A8(px, ty, c, 1, 0, 1.0f, 0.0f, fn_800D0864(it->b));
         px = tx + 0x168;
         if (it->fC) {
-            fn_800CB3A8(px, ty, seenC(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x48);
+            fn_800CB3A8(px, ty, seenC(it) != 0, 1, 0, 1.0f, 0.0f, "A");
             px -= 0x1A;
         }
         if (it->f8) {
-            fn_800CB3A8(px, ty, seenC(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x48);
+            fn_800CB3A8(px, ty, seenC(it) != 0, 1, 0, 1.0f, 0.0f, "A");
             px -= 0x1A;
         }
         if (it->f14) {
-            fn_800CB3A8(px, ty, seenB(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x4A);
+            fn_800CB3A8(px, ty, seenB(it) != 0, 1, 0, 1.0f, 0.0f, "B");
             px -= 0x1A;
         }
         if (it->f10) {
-            fn_800CB3A8(px, ty, seenB(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x4A);
+            fn_800CB3A8(px, ty, seenB(it) != 0, 1, 0, 1.0f, 0.0f, "B");
             px -= 0x1A;
         }
         if (it->f1C) {
-            fn_800CB3A8(px, ty, seenA(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x4C);
+            fn_800CB3A8(px, ty, seenA(it) != 0, 1, 0, 1.0f, 0.0f, "C");
             px -= 0x1A;
         }
         if (it->f18) {
-            fn_800CB3A8(px, ty, seenA(it) != 0, 1, 0, 1.0f, 0.0f, lbl_8037359C + 0x4C);
+            fn_800CB3A8(px, ty, seenA(it) != 0, 1, 0, 1.0f, 0.0f, "C");
         }
         fn_801BCA5C(1.0f);
     }
@@ -175,7 +145,7 @@ void fn_8027970C(void) {
     fn_80179888(roomData()->m58, (int)(28.0f * curF()));
     fn_8017985C(roomData()->m58, ST->n * 0x1C);
     fn_80179864(roomData()->m58, 0xC4);
-    fn_80179A7C(roomData()->m58, (u8)*(s16*)(lbl_804CC074 + 0xEC));
+    fn_80179A7C(roomData()->m58, (u8)lbl_804CC074->mEC);
     fn_80179854(roomData()->m58, 95.0f);
     if (1.0f == roomData()->m50) {
         fn_80179A84(roomData()->m58);

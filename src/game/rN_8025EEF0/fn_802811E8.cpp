@@ -8,13 +8,12 @@
 
 extern "C" {
 extern char __files[];
-extern char lbl_80392B64[];
-extern void* lbl_80392AE0[][2];
+extern const char* lbl_80392AE0[][2];
 extern char lbl_804CA798[8];
 int fn_80290B48(void*, const char*, ...);               /* fprintf */
 void fn_80291BD0(void);                                 /* abort */
 void* fn_80079150(u32);                                 /* operator new */
-void* fn_8001D3B4(void* p);
+void* fn_8001D3B4(const char* s);
 void* fn_80177284(void (*f)(void*), void* p);           /* register draw callback */
 void fn_802818FC(void* p);
 struct Rec;
@@ -50,6 +49,17 @@ static inline void msgOut(const char* m, void* f) {
     fn_80291BD0();
 }
 static inline void lengthError() { msgOut("vector length error", __files + 0xA0); }
+
+/* Room for n rows. Not static: its literal is a writable object of its own (0x80392B64, the first of those described in
+   clear_record.h, because the compiler reads this function after them); the name must be unique in the link. */
+inline Rec* clearRecAlloc(u32 n) {
+    Rec* mem = (Rec*)fn_80079150(n * sizeof(Rec));
+    if (mem == 0) {
+        fn_80290B48(__files + 0xA0, "Memory allocation failure");
+        fn_80291BD0();
+    }
+    return mem;
+}
 
 /* The library's vector<Rec>, with its split buffer. */
 #define MAX_SIZE 0x0AAAAAAA
@@ -106,11 +116,7 @@ static inline void push_back(RecVec* v, const Rec& x) {
             nc = MAX_SIZE;
         }
         if (nc > MAX_SIZE) lengthError();
-        mem = (Rec*)fn_80079150(nc * sizeof(Rec));
-        if (mem == 0) {
-            fn_80290B48(__files + 0xA0, lbl_80392B64);
-            fn_80291BD0();
-        }
+        mem = clearRecAlloc(nc);
         buf.first = mem;
         buf.cap = nc;
         buf.start = v->size;

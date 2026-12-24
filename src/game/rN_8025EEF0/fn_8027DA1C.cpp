@@ -1,11 +1,57 @@
-/* Model viewport proc: place and draw the model */
+/* Model viewport proc: start it, place and draw the model */
 #include "game/rN_8025EEF0/prim2d.h"
+
+/* The strings are Shift-JIS names, of an animation and of values in the unit's battle data. The compiler pools them
+   into one object, lbl_80373720. */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 struct C4 { u8 r, g, b, a; };
 
 extern "C" {
 
-extern char lbl_80373720[];
+void fn_800A8660(void);
+void fn_800BEC84(void* p);
+#if TARGET_PC
+FE10_PROTO void* fn_800A75E8(p32arg, int b);
+#else
+void* fn_800A75E8(int a, int b);
+#endif
+void fn_800B1120(void* p);
+#if TARGET_PC
+FE10_PROTO void fn_800B1628(void* p, p32arg);
+FE10_PROTO void fn_800B5344(void* p, p32arg);
+FE10_PROTO void fn_800B4574(void* p, p32arg, int b);
+#else
+void fn_800B1628(void* p, int a);
+void fn_800B5344(void* p, int a);
+void fn_800B4574(void* p, int a, int b);
+#endif
+void fn_800B54DC(void* p, int a);
+void fn_800B26B0(void* p, const char* s, int a, u16 b);
+
+void fn_8027D948(u8* p) {
+    void* u = *(void**)(p + 0x78);
+    fn_800A8660();
+    fn_800BEC84(p);
+    if (u == 0) {
+        u = fn_800A75E8(*(int*)(p + 0x9C), 0);
+    }
+    if (u == 0) {
+        fn_80081A90(p);
+        return;
+    }
+    *(void**)(p + 0x78) = u;
+    p[0x57] = 0;
+    fn_800B1120(p);
+    fn_800B1628(p, *(int*)(p + 0x9C));
+    fn_800B5344(p, *(int*)(p + 0x9C));
+    fn_800B4574(p, *(int*)(p + 0xA0), 0);
+    fn_800B54DC(p, -1);
+    int v = 0xFFFF;
+    fn_800B26B0(p, "\x8D\x5C\x82\xA6" /* "stance" */, -1, v);
+}
+
 f32 fn_800A7370(void* p, const char* s);
 void fn_80312654(void* m, int axis, f32 a);
 void fn_8031292C(void* m, f32 a, f32 b, f32 c);
@@ -53,16 +99,15 @@ void fn_8027DA1C(View* v) {
     u8 mrz[0x30];
     if (v->m78 != 0 && v->mdl != 0) {
     {
-        const char* s = lbl_80373720;
         f32 px = (f32)(v->x + v->w / 2);
-        f32 k = fn_800A7370(v->m78, s + 5);
+        f32 k = fn_800A7370(v->m78, "\x82\x51\x82\x63\x8D\x82\x93\x78" /* "2D height" */);
         f32 d = (f32)v->h * k / 100.0f;
         f32 py = (f32)v->y + d;
         f32 pz = (f32)v->z;
         f32 rx = 10.0f;
-        f32 ry = 3.6f * fn_800A7370(v->m78, s + 0xE);
+        f32 ry = 3.6f * fn_800A7370(v->m78, "\x82\x51\x82\x63\x89\xF1\x93\x5D" /* "2D rotation" */);
         f32 rz = 0.0f;
-        f32 sc = fn_800A7370(v->m78, s + 0x17);
+        f32 sc = fn_800A7370(v->m78, "\x82\x51\x82\x63\x83\x58\x83\x50\x81\x5B\x83\x8B" /* "2D scale" */);
         fn_80312654(mrx0, 0x78, 3.1415927f);
         fn_80312654(mrx, 0x78, 0.017453292f * rx);
         fn_80312654(mry, 0x79, 0.017453292f * ry);

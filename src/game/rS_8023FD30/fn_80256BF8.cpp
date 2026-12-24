@@ -21,11 +21,8 @@ FE10_PROTO void* fn_8030E344(ptr32<const void>, u32, s32);
 void fn_8030E3F4(void*, void*);
 void* fn_8030E344(void*, u32, s32);
 #endif
-extern void* lbl_804CBFDC;
-extern void* lbl_804CBFE0;
 extern u8 lbl_8042EB24[];
 extern u8 lbl_8042ECBC[];
-extern void* lbl_804CBFE4;
 #if TARGET_PC
 FE10_PROTO void fn_802A610C(void*, p32arg);
 #else

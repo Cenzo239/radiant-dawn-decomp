@@ -1,19 +1,8 @@
 /* Result report: scroll input */
-#include "game/rN_8025EEF0/calls.h"
-
-struct Rep {
-    u8 pad[8];
-    s16 n;
-    u8 padA[0x202];
-    s16 t, tMax;
-    f32 cur, from, to;
-};
+#include "game/rN_8025EEF0/result_report.h"
 
 extern "C" {
 
-extern Rep* lbl_804CC0D4;
-extern void* lbl_804CC0D0;
-extern char lbl_80373CF0[];
 f32 fn_8017F68C(f32 a, f32 b, f32 c, f32 d, int e);
 double fn_80295CF0(double a);
 void fn_80253EE4(const char* s, f32 v);
@@ -40,7 +29,7 @@ void fn_8028831C(void) {
     }
     if (lbl_804CC0D4->t > 0) return;
     if (pr & 0x800) {
-        fn_80253EE4(lbl_80373CF0 + 0x73, 0.0f);
+        fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
         fn_80083B78(lbl_804CC0D0);
         return;
     }
@@ -81,7 +70,7 @@ void fn_8028831C(void) {
         go8(1.0f + lbl_804CC0D4->to);
     }
     if (old != lbl_804CC0D4->to) {
-        fn_80253EE4(lbl_80373CF0 + 0x83, 0.0f);
+        fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
     }
 }
 

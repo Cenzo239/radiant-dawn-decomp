@@ -3,7 +3,7 @@
 
 #pragma use_lmw_stmw on
 
-#define ST ((ConvSt*)lbl_804CC06C)
+#define ST lbl_804CC06C
 
 extern "C" {
 
@@ -74,7 +74,7 @@ int fn_80275330(void) {
     int i;
     {
         void* u = fn_8010B100(ST->names[curS()]);
-        fn_80290DDC(ST->text, lbl_8037359C + 0x29, fn_8009285C(u), fn_800929AC(u));
+        fn_80290DDC(ST->text, "%s %s", fn_8009285C(u), fn_800929AC(u));
     }
     ST->count = 0;
     for (i = 0, off = 0; (st = ST), i < st->n; off += 0x30, i++) {
@@ -105,7 +105,7 @@ int i2;
         int idx = curS();
         name = ST->names2[idx];
     }
-    if (fn_80291188(name, lbl_8037359C + 0x2F) != 0) {
+    if (fn_80291188(name, "OTHER") != 0) {
         strcpy(ST->text, fn_80118C44(fn_8010B1D8(name)));
         ST->count = 0;
         for (i = 0, off = 0; i < ST->n; off += 0x30, i++) {
@@ -123,7 +123,7 @@ int i2;
         }
         return 1;
     }
-    strcpy(ST->text, fn_800D0864(lbl_8037359C + 0x35));
+    strcpy(ST->text, fn_800D0864("MCR_OTHER"));
     ST->count = 0;
     for (i2 = 0, off2 = 0; i2 < ST->n; off2 += 0x30, i2++) {
         if (fn_80240140(ST->tbl + off2) == 0) {

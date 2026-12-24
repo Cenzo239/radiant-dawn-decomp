@@ -5,74 +5,6 @@
 
 extern "C" {
 
-extern char lbl_8037359C[];
-extern u8* lbl_804CC06C;
-extern u8* lbl_804CC074;
-extern u8* lbl_804CC068;
-extern u8 lbl_80392840[];
-
-class V14 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void v14(int del);
-};
-struct Rooms { u8 pad[0x28]; V14* obj; };
-
-static inline BOOL isProc(const char* s) { return fn_80085708(s) != 0; }
-
-static inline u8* roomData(void) {
-    if (isProc(lbl_8037359C)) {
-        return lbl_804CC06C + 0x108;
-    }
-    if (isProc(lbl_8037359C + 0x13)) {
-        return lbl_804CC074 + 0xC;
-    }
-    return 0;
-}
-
-struct Pad28 { u8 pad[0x28]; };
-class DtorObj : public Pad28 {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10();
-    virtual void dtor(int del);
-};
-
-void fn_8027D46C(void) {
-    DtorObj* o = *(DtorObj**)(roomData() + 0x58);
-    if (o != 0) {
-        o->dtor(1);
-    }
-    if (*(void**)(lbl_804CC06C + 4) != 0) {
-        fn_800761F0(*(void**)(lbl_804CC06C + 4));
-        *(void**)(lbl_804CC06C + 4) = 0;
-    }
-    fn_80006A2C(lbl_804CC06C + 0x164);
-    fn_80078E24(*(void**)(lbl_804CC068 + 0x30));
-    *(void**)(lbl_804CC068 + 0x30) = 0;
-}
-
-void fn_8027D60C(void* parent) {
-    lbl_804CC068 = (u8*)fn_80081194(lbl_80392840, parent);
-    *(void**)(lbl_804CC068 + 0x30) = fn_80078CCC(0x1F0, lbl_8037359C + 0x16B, 0);
-    lbl_804CC06C = *(u8**)(lbl_804CC068 + 0x30);
-}
-
-BOOL fn_8027D6C4(void) { return fn_80085708(lbl_8037359C) != 0; }
-
-int fn_8027D6F8(u8* p) { return *(int*)(p + 0xC); }
-int fn_8027D700(u8* p) { return *(int*)(p + 0x20); }
-int fn_8027D708(u8* p) { return *(int*)(p + 0x28); }
-int fn_8027D710(u8* p) { return *(int*)(p + 0xC); }
-int fn_8027D718(u8* p) { return *(int*)(p + 8); }
-int fn_8027D720(u8* p) { return *(int*)(p + 0x14); }
-int fn_8027D728(u8* p) { return *(int*)(p + 0x24); }
-int fn_8027D730(u8* p) { return *(int*)(p + 0x10); }
-int fn_8027D738(u8* p) { return *(int*)(p + 0x1C); }
-int fn_8027D740(u8* p) { return *(int*)(p + 0x18); }
-
-f64 fn_80295CF0(f64 v);
-f64 fn_8027D748(int v) { return fn_80295CF0(v); }
-
 extern char lbl_804CAB10[8];
 void* fn_8027D784(int size) { return fn_80078CCC(size, lbl_804CAB10, 0); }
 
@@ -338,63 +270,6 @@ extern u8 lbl_80392F30[];
 void fn_8028BC24(void) { fn_80081050(lbl_80392F30, (void*)7); }
 void fn_8028BC34(void) { lbl_804CB700 |= 0x800000; }
 void fn_8028BC44(void) { lbl_804CB700 &= ~0x800000; }
-
-
-extern u8* lbl_804CC070;
-void fn_800763E0(const char* s);
-static inline u8* roomData2(void) {
-    const char* s = lbl_8037359C;
-    fn_800763E0(s + 0x13E);
-    if (isProc(s)) {
-        return lbl_804CC06C + 0x108;
-    }
-    if (isProc(s + 0x13)) {
-        return lbl_804CC074 + 0xC;
-    }
-    return 0;
-}
-
-void fn_8027D548(void) {
-    DtorObj* o = *(DtorObj**)(roomData2() + 0x58);
-    if (o != 0) {
-        o->dtor(1);
-    }
-    fn_80006A2C(lbl_804CC074 + 0x68);
-    fn_80078E24(*(void**)(lbl_804CC070 + 0x30));
-    *(void**)(lbl_804CC070 + 0x30) = 0;
-}
-
-extern u8 lbl_803928F8[];
-void fn_8027D668(void* parent) {
-    lbl_804CC070 = (u8*)fn_80081194(lbl_803928F8, parent);
-    *(void**)(lbl_804CC070 + 0x30) = fn_80078CCC(0xF4, lbl_8037359C + 0x16B, 0);
-    lbl_804CC074 = *(u8**)(lbl_804CC070 + 0x30);
-}
-
-
-void fn_80272ED0(void* p);
-void fn_80068C58(void);
-void fn_80044850(void);
-void fn_800F3874(void);
-
-/* conversation list: current slot's entry */
-void fn_8027CC3C(void) {
-    *(s16*)lbl_804CC06C |= 1;
-    s16* t = (s16*)(roomData() + 0x24);
-    int i = t[*(s16*)(roomData() + 0x30)];
-    fn_80272ED0(*(void**)(lbl_804CC06C + i * 4 + 0x24));
-}
-
-void fn_8027CD44(void) {
-    *(s16*)lbl_804CC06C &= ~1;
-    s16* t = (s16*)(roomData() + 0x24);
-    int i = t[*(s16*)(roomData() + 0x30)];
-    if (*(int*)(*(u8**)(lbl_804CC06C + i * 4 + 0x24) + 8) == 0) {
-        fn_80068C58();
-    }
-    fn_80044850();
-    fn_800F3874();
-}
 
 void fn_8027DE78(int x, int y, int w, int h) {
     FadeBar* f = (FadeBar*)fn_80083B84(lbl_80392958);

@@ -1,5 +1,10 @@
 /* Title intro: unit profile screen */
 #include "game/rN_8025EEF0/prim2d.h"
+#include "game/rN_8025EEF0/intro_str.h"
+
+/* the strings go into the unit's pool, see intro_str.h */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 struct C4 { u8 r, g, b, a; };
 
@@ -7,7 +12,6 @@ class Info { public: virtual void v8(); };
 
 extern "C" {
 
-extern char lbl_8037307C[];
 extern u8 lbl_803E7290[];
 struct InfoB { u8 pad[0x44]; };
 class InfoT : public InfoB {
@@ -102,12 +106,12 @@ void fn_8026B200(Prof* o) {
     fn_80080308();
     n = o->m60;
     if (n > 100) n = 100;
-    fn_8026A5A0(o->tex, lbl_8037307C + 0x7C, 0x29, 0x6B, n, 0x14, *(s8*)(o->unit + 0xFD));
-    fn_8026A5A0(o->tex, lbl_8037307C + 0x83, 0x29, 0x87, n, 0x14, *(s8*)(o->unit + 0xFE));
-    fn_8026A5A0(o->tex, lbl_8037307C + 0x8B, 0x29, 0xA3, n, 0x14, *(s8*)(o->unit + 0xFF));
-    fn_8026A5A0(o->tex, lbl_8037307C + 0x93, 0x29, 0xBF, n, 0x14, *(s8*)(o->unit + 0x100));
-    fn_8026A5A0(o->tex, lbl_8037307C + 0x9C, 0x29, 0xDB, n, 0x14, *(s8*)(o->unit + 0x102));
-    fn_8026A5A0(o->tex, lbl_8037307C + 0xA3, 0x29, 0xF7, n, 0x14, *(s8*)(o->unit + 0x103));
+    fn_8026A5A0(o->tex, "MP_STR", 0x29, 0x6B, n, 0x14, *(s8*)(o->unit + 0xFD));
+    fn_8026A5A0(o->tex, "MP_MPOW", 0x29, 0x87, n, 0x14, *(s8*)(o->unit + 0xFE));
+    fn_8026A5A0(o->tex, "MP_TECH", 0x29, 0xA3, n, 0x14, *(s8*)(o->unit + 0xFF));
+    fn_8026A5A0(o->tex, "MP_QUICK", 0x29, 0xBF, n, 0x14, *(s8*)(o->unit + 0x100));
+    fn_8026A5A0(o->tex, "MP_DEF", 0x29, 0xDB, n, 0x14, *(s8*)(o->unit + 0x102));
+    fn_8026A5A0(o->tex, "MP_MDEF", 0x29, 0xF7, n, 0x14, *(s8*)(o->unit + 0x103));
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 106.0f, 1.0f);
     fn_8007E374(o->tex, 4, 0x11);

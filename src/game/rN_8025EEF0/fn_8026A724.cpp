@@ -1,7 +1,11 @@
 /* Title-screen intro movies (FE10Intro.bin): procs that play character intro scenes. */
 #include "game/rN_8025EEF0/types.h"
+#include "game/rN_8025EEF0/intro_str.h"
 
 #pragma use_lmw_stmw on
+/* the strings go into the unit's pool, see intro_str.h */
+#pragma pool_strings on
+#pragma readonly_strings on
 
 extern "C" {
 
@@ -55,7 +59,6 @@ void fn_800B8810(void* p);
 void fn_800B8154(void* p);
 
 extern u8 lbl_80391E80[];
-extern char lbl_8037307C[];
 
 struct UnitAnimCmd {
     u8 pad[0x14];
@@ -106,9 +109,9 @@ void fn_8026A864(void*, void*, UnitAnimCmd* c);
 
 void fn_8026A94C(void** p) {
     void* o = fn_80007F3C(*(void**)p[12]);
-    fn_80014E24(o, lbl_8037307C + 4, (void*)fn_8026A724, 2);
-    fn_80014E24(o, lbl_8037307C + 0xB, (void*)fn_8026A7C4, 2);
-    fn_80014E24(o, lbl_8037307C + 0x12, (void*)fn_8026A864, 2);
+    fn_80014E24(o, "mat_jp", (void*)fn_8026A724, 2);
+    fn_80014E24(o, "mat_en", (void*)fn_8026A7C4, 2);
+    fn_80014E24(o, "mat_ml", (void*)fn_8026A864, 2);
 }
 
 struct IntroProc {
@@ -129,9 +132,9 @@ struct IntroProc {
 void fn_8026AB04(IntroProc* p) {
     fn_800761F0(p->m78);
     fn_8001D424(p->m6C);
-    fn_800763E0(lbl_8037307C + 0x19);
+    fn_800763E0("FE10Intro.bin");
     fn_800A8B70();
-    fn_80252418(lbl_8037307C + 0x49, 2000.0f);
+    fn_80252418("BGM_TITLE1", 2000.0f);
     fn_80250E38(0, 1.0f, 0.0f);
     fn_80250F0C(0, 1.0f, 0.0f);
 }
@@ -139,7 +142,7 @@ void fn_8026AB04(IntroProc* p) {
 struct ScriptObj { u8 pad[0x30]; u8* d; };
 
 void fn_8026AC20(void* parent) {
-    ScriptObj* o = (ScriptObj*)fn_800E3810(lbl_8037307C + 0x54, parent);
+    ScriptObj* o = (ScriptObj*)fn_800E3810("EID_UNIT_PROFILE", parent);
     if (o != 0) {
         *(s16*)(o->d + 8) = 200;
         *(void**)(o->d + 0x98) = (void*)fn_8026A94C;
@@ -240,18 +243,18 @@ extern u8 lbl_804CC038;
 struct GameCfg { u32 f0 : 3; u32 mode : 2; u32 rest : 27; };
 
 struct IntroEnt { u8 id; u8 pad[0x3F]; };
-#define INTRO_NAME (lbl_8037307C + 0x3F)
+#define INTRO_NAME "FE10Intro"
 
 void fn_8026AD38(u8* q) {
     char buf[0x48];
     IntroProc* p = (IntroProc*)q;
     int i = *(s16*)(q + 0x5E);
-    u8* b = fn_80077064(lbl_8037307C + 0x3F) + 4;
+    u8* b = fn_80077064(INTRO_NAME) + 4;
     p->m74 = b + i * 0x40;
     p->m56 = fn_800A64AC(*(int*)(p->m74 + 0x14));
-    fn_80290DDC(buf, lbl_8037307C + 0x65, *(int*)(p->m74 + 0x18));
+    fn_80290DDC(buf, "intro/%s.cms", *(int*)(p->m74 + 0x18));
     p->m70 = fn_8001D3B4(buf);
-    ScriptObj* o = (ScriptObj*)fn_800E3810(lbl_8037307C + 0x72, p);
+    ScriptObj* o = (ScriptObj*)fn_800E3810("EID_INTRO", p);
     if (o != 0) {
         *(s16*)(o->d + 8) = 200;
         *(void**)(o->d + 0x98) = (void*)fn_8026A94C;

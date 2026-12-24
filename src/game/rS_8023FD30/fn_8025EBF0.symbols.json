@@ -1,1 +1,16 @@
-{"...bss.0": "lbl_8042E798"}
+{
+  "...bss.0": "lbl_8042E798",
+  "__ct__Q34nw4r3snd18SoundArchivePlayerFv": "fn_802AEFEC",
+  "__vt__16SndArchivePlayer": "lbl_80391840",
+  "__dt__16SndArchivePlayerFv": "fn_8025F1D4",
+  "InvalidateData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv": "fn_802B11E4",
+  "InvalidateWaveData__Q34nw4r3snd18SoundArchivePlayerFPCvPCv": "fn_802B1238",
+  "detail_ConvertLabelStringToSoundId__Q34nw4r3snd18SoundArchivePlayerFPCc": "fn_8025F238",
+  "detail_SetupSound__Q34nw4r3snd18SoundArchivePlayerFPQ34nw4r3snd11SoundHandleUlbPCQ44nw4r3snd14SoundStartable9StartInfo": "fn_802B00B0",
+  "SetVolume__16SndArchivePlayerFf": "fn_8025F01C",
+  "SetMainSend__16SndArchivePlayerFf": "fn_8025F024",
+  "SetFxSend__16SndArchivePlayerFf": "fn_8025F02C",
+  "GetVolume__16SndArchivePlayerFv": "fn_8025F1AC",
+  "GetMainSend__16SndArchivePlayerFv": "fn_8025F1B4",
+  "GetFxSend__16SndArchivePlayerFv": "fn_8025F1BC"
+}

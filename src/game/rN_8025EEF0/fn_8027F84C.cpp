@@ -1,5 +1,5 @@
 /* Proc owning a vector of 8-byte items: create, with vector::reserve(0x50) inlined */
-#include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/war_record.h"
 
 
 struct Item8 { int a; int b; };
@@ -8,14 +8,7 @@ struct VecI { Item8* data; int size; u32 cap; };
 
 extern "C" {
 
-extern u8 __files[];
 extern char lbl_803929E8[];
-extern char lbl_80392A48[];
-extern char lbl_80392C90[];
-extern char lbl_80392D00[];
-void* fn_80079150(int n);
-void fn_80290B48(void* f, const char* s, ...);
-void fn_80291BD0(void);
 
 static inline void vecClear(VecI* v) { int n = ((u8*)v->data + v->size) - (u8*)v->data; v->size -= n; }
 
@@ -28,7 +21,7 @@ static inline void vecDtor(VecI* v) {
 
 static inline void swapI(int& a, int& b) { int t = a; a = b; b = t; }
 
-static inline void reserve(VecI* v, const char* msg) {
+static inline void reserve(VecI* v) {
     if (v->cap < 0x50) {
         /*P*/
         VecI t;
@@ -40,11 +33,7 @@ static inline void reserve(VecI* v, const char* msg) {
         t.data = 0;
         t.size = 0;
         t.cap = 0;
-        m = (Item8*)fn_80079150(0x280);
-        if (m == 0) {
-            fn_80290B48(__files + 0xA0, msg);
-            fn_80291BD0();
-        }
+        m = (Item8*)warRecordAlloc(0x50);
         t.data = m;
         t.cap = 0x50;
         e = v->data + v->size;
@@ -72,7 +61,7 @@ void fn_8027F84C(void* parent) {
         p->v.data = 0;
         p->v.size = 0;
         p->v.cap = 0;
-        reserve(&p->v, lbl_80392A48);
+        reserve(&p->v);
     }
     p->m38 = 0;
 }

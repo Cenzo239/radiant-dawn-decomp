@@ -11,18 +11,11 @@ void fn_8029CF8C(void*, s32);
 int fn_8029D084(void*);
 void fn_8029D870(void*);
 void fn_802B2524(void);
-extern u8 lbl_804CBFF0;
 #if TARGET_PC
 FE10_PROTO void fn_8030E3F4(ptr32<const void>, void*);
 #else
 void fn_8030E3F4(void*, void*);
 #endif
-extern void* lbl_804CBFDC;
-extern char lbl_803916C0[];
-extern char lbl_80391540[];
-extern char lbl_803913C0[];
-extern char lbl_80391240[];
-extern char lbl_80391780[];
 
 class SndBase {
 public:
@@ -36,13 +29,13 @@ public:
 #define PLAYER_DTOR(addr, vtbl) \
     SndBase* fn_##addr(SndBase* self, s32 del) { \
         if (self != 0) { \
-            *(void**)self = vtbl; \
+            *(void**)self = &vtbl; \
             self->stop(); \
             if ((u8*)self + 0x5c != 0) { \
                 fn_802B15D8((u8*)self + 0x5c); \
             } \
             if (self != 0) { \
-                *(void**)self = lbl_80391780; \
+                *(void**)self = &lbl_80391780; \
                 self->shutdown(); \
             } \
             if (del > 0) { \

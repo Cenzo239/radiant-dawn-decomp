@@ -112,30 +112,6 @@ void fn_802414B4(VCall* v) {
     v->v24();
 }
 
-void fn_80241ED0(VData* d) {
-    d->destroy(-1);
-}
-
-void fn_802420CC(void* p) {
-    u8* o = (u8*)fn_801E5640(p, 0x80, 0);
-    *(const char**)(o + 0x40) = lbl_803728A8;
-    const char* s = lbl_803728A8 + 0x14;
-    u8* q = (u8*)fn_801E5640(p, -0x1000, 0);
-    if (q != 0) {
-        *(const char**)(q + 0x64) = s;
-    }
-}
-
-void fn_80242514(void* p) {
-    switch (lbl_803CA870[0xC]) {
-    case 0x80:
-        break;
-    case 0x81:
-        fn_80083DC4(p, 6);
-        break;
-    }
-}
-
 BOOL fn_802450BC(Hdr* h) {
     BOOL ok = 0;
     if (h->magic == 0x4645313041535953ULL && h->date == 0x20061002) {

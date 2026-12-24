@@ -78,12 +78,6 @@ public:
     u8 v60[0x10];
 };
 extern "C" {
-extern void* lbl_804CBFDC;
-extern char lbl_80391780[];
-extern char lbl_80391180[];
-extern char lbl_80391600[];
-extern char lbl_80391480[];
-extern char lbl_80391300[];
 int fn_8025041C(void);
 int fn_802505DC(void);
 int fn_8025079C(void);
@@ -170,9 +164,9 @@ static inline f32 calcPan(SndCfg* cfg) {
 
 
 #define OBJ_BASE() \
-    *(void**)p = lbl_80391780; \
+    *(void**)p = &lbl_80391780; \
     p->groups = sGroups; \
-    p->mgr = sEffect; \
+    p->mgr = &sEffect; \
     p->cfg = cfg; \
     p->v10 = 0; \
     p->v14f = 0; \
@@ -201,7 +195,7 @@ static inline f32 calcPan(SndCfg* cfg) {
     } \
     if (p != 0) { \
         OBJ_BASE() \
-        *(void**)p = vt; \
+        *(void**)p = &vt; \
         { \
             SndGuard g2(sMutex); \
             u32 id = fn_802AD3B0(sGroups, *(u32*)((u8*)p->cfg + 4)); \
@@ -304,8 +298,8 @@ int fn(const char* name, void* arg, f32 ms) { \
             p = (SndPlay*)heapAlloc(0xE0); \
             if (p != 0) { \
                 OBJ_BASE() \
-                *(void**)p = lbl_80391180; \
-                fn_802AB9E4(p->v60, sEffect, sMember60); \
+                *(void**)p = &lbl_80391180; \
+                fn_802AB9E4(p->v60, &sEffect, sMember60); \
                 { \
                     SndGuard g2(sMutex); \
                     u32 id = fn_802AD3B0(sGroups, *(u32*)((u8*)p->cfg + 4)); \

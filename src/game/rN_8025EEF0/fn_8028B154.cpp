@@ -2,12 +2,9 @@
 #include "game/rN_8025EEF0/calls.h"
 #include "game/rN_8025EEF0/homemenu.h"
 extern "C" {
-extern char lbl_803932EC[];
-extern void* lbl_804CC0F0;
 void* fn_8029C7D8(void);
 void fn_8029D3E8(void*,int,int);
 void fn_8030D688(int);
-void fn_8008939C(void* proc);
 void fn_8024DEF0(f32 v);
 void fn_80256EE8(void* p);
 void fn_8025704C(f32 v);
@@ -28,12 +25,7 @@ void fn_8028B154(void) {
     fn_80256FA4(&lbl_80430D2C);
     fn_802570D0(250.0f);
     fn_8029D3E8(fn_8029C7D8(), 2, 0xFA);
-    {
-        int proc = fn_80085708(lbl_803932EC);
-        if (proc != 0) {
-            fn_8008939C((void*)proc);
-        }
-    }
+    homeMenuPauseMusic();
     for (i = 0; i < 4; i++) {
         fn_8030D688(i);
     }

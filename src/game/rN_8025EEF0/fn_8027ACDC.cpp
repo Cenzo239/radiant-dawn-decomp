@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void fn_802758B0(int a, const char* s, void* tex);
+void fn_802758B0(int a, const char* s, int percent);
 void fn_80275FD4(void);
 void fn_80277E10(void);
 void fn_8027970C(void);
@@ -22,18 +22,18 @@ void fn_8027ACDC(void) {
     const char* c;
     const char* b;
     const char* a;
-    if (*(s16*)lbl_804CC06C & 1) {
+    if (lbl_804CC06C->m0 & 1) {
         return;
     }
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 100.0f, 1.0f);
-    fn_8007E7DC((u8)*(s16*)(lbl_804CC06C + 0x1E8));
+    fn_8007E7DC((u8)lbl_804CC06C->m1E8);
     fn_8007E164();
-    if (isProc(lbl_8037359C)) {
-        fn_802758B0(1, lbl_8037359C + 0x4E, *(void**)(lbl_804CC06C + 0x1EC));
+    if (isRoom()) {
+        fn_802758B0(1, "MCR_NAVI_SELECT", lbl_804CC06C->m1EC);
     }
-    if (isProc(lbl_8037359C + 0x13)) {
-        fn_802758B0(2, lbl_8037359C + 0x5E, *(void**)(lbl_804CC074 + 0xF0));
+    if (isRoomFe8()) {
+        fn_802758B0(2, "MCR_NAVI_SELECT_FE8", lbl_804CC074->mF0);
     }
     switch (roomData()->m0) {
     case 0:
@@ -48,15 +48,15 @@ void fn_8027ACDC(void) {
     fn_800CF53C();
     b = fn_800CEB4C();
     c = fn_800CEC24();
-    if (isProc(lbl_8037359C)) {
-        fn_80290DDC((char*)lbl_804CC06C + 0x168, lbl_8037359C + 0x72, a, fn_800D0864(lbl_8037359C + 0x81), c, fn_800D0864(lbl_8037359C + 0x8C), b,
-                    fn_800D0864(lbl_8037359C + 0x97));
+    if (isRoom()) {
+        fn_80290DDC(lbl_804CC06C->help, "%s%s %s%s %s%s", a, fn_800D0864("MCR_SELECT"), c, fn_800D0864("MCR_CANCEL"), b,
+                    fn_800D0864("MCR_DECIDE"));
     }
-    if (isProc(lbl_8037359C + 0x13)) {
-        fn_80290DDC((char*)lbl_804CC074 + 0x6C, lbl_8037359C + 0x72, a, fn_800D0864(lbl_8037359C + 0x81), c, fn_800D0864(lbl_8037359C + 0x8C), b,
-                    fn_800D0864(lbl_8037359C + 0x97));
+    if (isRoomFe8()) {
+        fn_80290DDC(lbl_804CC074->help, "%s%s %s%s %s%s", a, fn_800D0864("MCR_SELECT"), c, fn_800D0864("MCR_CANCEL"), b,
+                    fn_800D0864("MCR_DECIDE"));
     }
-    fn_801C6D9C((char*)lbl_804CC06C + 0x168, 0xFF, 0xFF, 0);
+    fn_801C6D9C(lbl_804CC06C->help, 0xFF, 0xFF, 0);
     fn_801BCA5C(1.0f);
     fn_8007E154();
     fn_8007E7DC(0xFF);
@@ -69,13 +69,13 @@ void fn_8027AF54(void) {
     const char* a;
     fn_8007E154();
     fn_8007E4E4(0.0f, 0.0f, 100.0f, 1.0f);
-    fn_8007E7DC((u8)*(s16*)(lbl_804CC074 + 0xEC));
+    fn_8007E7DC((u8)lbl_804CC074->mEC);
     fn_8007E164();
-    if (isProc(lbl_8037359C)) {
-        fn_802758B0(1, lbl_8037359C + 0x4E, *(void**)(lbl_804CC06C + 0x1EC));
+    if (isRoom()) {
+        fn_802758B0(1, "MCR_NAVI_SELECT", lbl_804CC06C->m1EC);
     }
-    if (isProc(lbl_8037359C + 0x13)) {
-        fn_802758B0(2, lbl_8037359C + 0x5E, *(void**)(lbl_804CC074 + 0xF0));
+    if (isRoomFe8()) {
+        fn_802758B0(2, "MCR_NAVI_SELECT_FE8", lbl_804CC074->mF0);
     }
     fn_8027970C();
     fn_801BCA5C(-1.0f);
@@ -83,15 +83,15 @@ void fn_8027AF54(void) {
     fn_800CF53C();
     b = fn_800CEB4C();
     c = fn_800CEC24();
-    if (isProc(lbl_8037359C)) {
-        fn_80290DDC((char*)lbl_804CC06C + 0x168, lbl_8037359C + 0x72, a, fn_800D0864(lbl_8037359C + 0x81), c, fn_800D0864(lbl_8037359C + 0x8C), b,
-                    fn_800D0864(lbl_8037359C + 0x97));
+    if (isRoom()) {
+        fn_80290DDC(lbl_804CC06C->help, "%s%s %s%s %s%s", a, fn_800D0864("MCR_SELECT"), c, fn_800D0864("MCR_CANCEL"), b,
+                    fn_800D0864("MCR_DECIDE"));
     }
-    if (isProc(lbl_8037359C + 0x13)) {
-        fn_80290DDC((char*)lbl_804CC074 + 0x6C, lbl_8037359C + 0x72, a, fn_800D0864(lbl_8037359C + 0x81), c, fn_800D0864(lbl_8037359C + 0x8C), b,
-                    fn_800D0864(lbl_8037359C + 0x97));
+    if (isRoomFe8()) {
+        fn_80290DDC(lbl_804CC074->help, "%s%s %s%s %s%s", a, fn_800D0864("MCR_SELECT"), c, fn_800D0864("MCR_CANCEL"), b,
+                    fn_800D0864("MCR_DECIDE"));
     }
-    fn_801C6D9C((char*)lbl_804CC074 + 0x6C, 0xFF, 0xFF, 0);
+    fn_801C6D9C(lbl_804CC074->help, 0xFF, 0xFF, 0);
     fn_801BCA5C(1.0f);
     fn_8007E154();
     fn_8007E7DC(0xFF);

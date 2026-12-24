@@ -19,12 +19,7 @@ public:
     virtual void vB4(); virtual void vB8();
     virtual void update(int); /* +0xBC */
 };
-struct FlagSet {
-    u32 pad;
-    u32 w[1];
-};
 extern "C" {
-extern FlagSet lbl_804CBFE8;
 void* fn_802AFE04(void*, int);
 void fn_802B1A68(void*, f32);
 void fn_802ACE4C(void*, f32);
@@ -107,22 +102,22 @@ void fn_80257CC8(void) {
     for (i = 0; i < 8; i++) {
         v *= upd(sChanA[i]);
     }
-    fn_802B1A68(fn_802AFE04(sEffect, 0), base * v);
+    fn_802B1A68(fn_802AFE04(&sEffect, 0), base * v);
     v = upd(sFader71C);
     for (i = 0; i < 8; i++) {
         v *= upd(sChanB[i]);
     }
-    fn_802B1A68(fn_802AFE04(sEffect, 1), base * v);
+    fn_802B1A68(fn_802AFE04(&sEffect, 1), base * v);
     v = upd(sFader730);
     for (i = 0; i < 8; i++) {
         v *= upd(sChanC[i]);
     }
-    fn_802B1A68(fn_802AFE04(sEffect, 2), base * v);
+    fn_802B1A68(fn_802AFE04(&sEffect, 2), base * v);
     v = upd(sFader744);
     for (i = 0; i < 8; i++) {
         v *= upd(sChanD[i]);
     }
-    fn_802B1A68(fn_802AFE04(sEffect, 3), base * v);
+    fn_802B1A68(fn_802AFE04(&sEffect, 3), base * v);
     fn_802ACE4C(sPad098, upd(sFader9D8));
     fn_802ACE54(sPad098, upd(sFader9EC));
     fn_802ACE5C(sPad098, upd(sFaderA00));
@@ -130,9 +125,9 @@ void fn_80257CC8(void) {
     POOL(sPoolB, 16)
     POOL(sPoolC, 16)
     POOL(sPoolD, 4)
-    *(f32*)(sEffect + 0xE0) = upd(sFader6A4);
-    *(f32*)(sEffect + 0xE4) = upd(sFader6E0);
-    *(f32*)(sEffect + 0xE8) = upd(sFader6F4);
-    fn_802AFA64(sEffect);
+    sEffect.mVolume = upd(sFader6A4);
+    sEffect.mMainSend = upd(sFader6E0);
+    sEffect.mFxSend = upd(sFader6F4);
+    fn_802AFA64(&sEffect);
 }
 }

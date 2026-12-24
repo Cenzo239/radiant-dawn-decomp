@@ -1,28 +1,15 @@
 /* Unit record page draw (WRR_* strings).
-   Colouring: pageIcon, langX and the two recName blocks have to be inlines, and the call results
+   Colouring: pageIcon, langX and the helpers of unit_ranking.h have to be inlines, and the call results
    go straight into sprintf (fn_80290DDC) as nested arguments; sy has to be an int holding the
    narrowed value (an s16 local is coloured after the first draws). */
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
-#include "game/rN_8025EEF0/prim2d.h"
-
-struct C4 { u8 r, g, b, a; };
+#include "game/rN_8025EEF0/unit_ranking.h"
 
 extern "C" {
 
-extern u8 lbl_804CAB57;
-extern char lbl_80392D1C[];
-extern char lbl_80392D28[];
-extern char lbl_80392D34[];
-extern char lbl_80392D40[];
-extern char lbl_804CAB58[8];
-extern char lbl_804CAB60[8];
-extern char lbl_804CAB68[4];
-extern char lbl_804CAB6C[4];
-extern char lbl_804CAB70[8];
 void fn_800804D4(int r, int g, int b, int a);
 void fn_80080330(f32 x, f32 y);
-void fn_80080508(C4* c);
 void fn_80080A94(f32 s);
 void fn_80080B00(f32 s, int a, C4* c);
 void fn_80080C24(const char* s);
@@ -41,9 +28,6 @@ const char* fn_80118F48(void* p);
 const char* fn_80118F00(void* p);
 C4* fn_800CD204(int i);
 int fn_800CA3DC(const char* s, int a, f32 v);
-void* fn_8010B094(int a);
-const char* fn_80092904(void* p);
-const char* fn_8009285C(void* p);
 
 #pragma readonly_strings on
 #pragma pool_strings on
@@ -106,7 +90,7 @@ static inline void tail(int n, const char* b) {
 }
 static inline void txtm(int m, u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char* s) {
     hdr(a, m, x, y);
-    { C4 d; C4 c; c.a = lbl_804CAB57; c.r = r; c.g = g; c.b = b; *(u32*)&d = *(u32*)&c; fn_80080508(&d); }
+    unitRankColour(r, g, b);
     tail(n, s);
 }
 static inline void txt(u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char* s) {
@@ -115,9 +99,10 @@ static inline void txt(u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char* 
 static inline void txt9(u8 a, f32 x, f32 y, u8 r, u8 g, u8 b, int n, const char* s) {
     txtm(9, a, x, y, r, g, b, n, s);
 }
+static inline void paletteColour(int i) { C4 c = *fn_800CD204(i); fn_80080508(&c); }
 static inline void txt2m(int m, u8 a, f32 x, f32 y, int cn, int n, const char* s) {
     hdr(a, m, x, y);
-    { C4 c = *fn_800CD204(cn); fn_80080508(&c); }
+    paletteColour(cn);
     tail(n, s);
 }
 static inline void txt2(u8 a, f32 x, f32 y, int cn, int n, const char* s) {
@@ -158,19 +143,6 @@ static inline int pageIcon(int n) {
     case 5: i = 0xB; break;
     }
     return i;
-}
-/* names of the record with id u[0x38E], plus a suffix that depends on flag 0x20 */
-static inline void recNameSuffix(char* buf, u8* u) {
-    void* v = fn_8010B094(u[0x38E]);
-    if (*(u32*)(u + 0x10C) & 0x20) {
-        fn_80290DDC(buf, lbl_804CAB60, fn_8009285C(v), fn_80092904(v), fn_800D0864(lbl_80392D28));
-    } else {
-        fn_80290DDC(buf, lbl_804CAB58, fn_8009285C(v), fn_80092904(v), fn_800D0864(lbl_80392D1C));
-    }
-}
-static inline void recName(char* buf, u8* u) {
-    void* v = fn_8010B094(u[0x38E]);
-    fn_80290DDC(buf, lbl_804CAB70, fn_8009285C(v), fn_80092904(v));
 }
 
 void fn_8028530C(Rec* o) {
@@ -289,16 +261,12 @@ void fn_8028530C(Rec* o) {
         txt(o->m60, (s16)(0x1F0 - w), 76.0f, 0xFC, 0xED, 200, 2, buf);
     } else {
         if (lang == 0) {
-            recNameSuffix(buf, u);
+            unitRankChapterDefeat(buf, u);
             txt2(o->m5E, 318.0f, 76.0f, 2, 0x2A, buf);
         } else {
-            if (*(u32*)(u + 0x10C) & 0x20) {
-                fn_80290DDC(buf, lbl_804CAB6C, fn_800D0864(lbl_80392D40));
-            } else {
-                fn_80290DDC(buf, lbl_804CAB68, fn_800D0864(lbl_80392D34));
-            }
+            unitRankDefeat(buf, u);
             txt2(o->m5E, 318.0f, 52.0f, 2, 0x2A, buf);
-            recName(buf, u);
+            unitRankChapter(buf, u);
             txt2(o->m5E, 318.0f, 76.0f, 2, 0x2A, buf);
         }
     }

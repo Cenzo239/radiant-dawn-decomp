@@ -1,15 +1,9 @@
 /* Screen bars: two-digit number at a position, alpha from the bar state */
 #include "game/rN_8025EEF0/prim2d.h"
-
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-    u8 pad1E[2];
-    void* m20;
-};
+#include "game/rN_8025EEF0/dead_count.h"
 
 extern "C" {
 
-extern Bars* lbl_804CC0A8;
 void fn_800804D4(int r, int g, int b, int a);
 
 /* lbl_80392A68: class of the bar process (fn_80280DF8 creates it) */

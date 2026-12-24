@@ -15,7 +15,27 @@ extern "C" {
 void* memset(void* p, int v, u32 n);
 void* memcpy(void* d, const void* s, u32 n);
 int fn_800CA3DC(const char* s, int a, f32 v);                /* text width */
-extern char lbl_80373AA0[];                                  /* "FM_YES", "FM_NO", ... */
+
+/* The script of the dialog's process (fn_8028392C and fn_802839C4 start it): 0x2003 name, 0x1008 ends another process of
+   this script, 0x2004 called when it ends, 0x100A wait n frames, 0x200F call, 0x2005 called every frame, 0x201A called
+   every frame until it ends the loop, 0x1001 label (0x3E7; see fn_80283A58), 0 end. */
+void fn_80283528(void);
+void fn_8028366C(void);
+void fn_80283688(void);
+void fn_802836C0(void* p);
+#if !TARGET_PC /* the port takes the data objects from the dtk split */
+#pragma push
+#pragma pool_strings off /* the name stands alone, in front of the pool */
+#pragma readonly_strings on
+void* lbl_80392C18[16] = {
+    (void*)0x2003, (void*)"E_SysMessWin", (void*)0x1008,
+    (void*)0x2004, (void*)fn_8028366C, (void*)0x100A,
+    (void*)0x200F, (void*)fn_80283528, (void*)0x2005, (void*)fn_80283688, (void*)0x5100A,
+    (void*)0x201A, (void*)fn_802836C0,
+    (void*)0x3E71001, (void*)0x5100A, 0,
+};
+#pragma pop
+#endif
 
 static inline void resetCursor(Dlg* d) {
     d->fl = 0;
@@ -96,8 +116,8 @@ void fn_802828B4(Dlg* d, char** msg, int icon, s16 sel) {
         d->h = h + (iconSpace + 0x20);
     }
 
-    yesW = (s16)fn_800CA3DC(fn_800D0864(lbl_80373AA0), -1, 1.0f);
-    noW = (s16)fn_800CA3DC(fn_800D0864(lbl_80373AA0 + 7), -1, 1.0f);
+    yesW = (s16)fn_800CA3DC(fn_800D0864("FM_YES"), -1, 1.0f);
+    noW = (s16)fn_800CA3DC(fn_800D0864("FM_NO"), -1, 1.0f);
     iconH = (d->st & 4) ? 0x28 : 0;
     switch (d->sel) {
     case 0:

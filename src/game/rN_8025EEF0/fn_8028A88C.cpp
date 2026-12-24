@@ -5,7 +5,6 @@
 
 extern "C" {
 
-extern int lbl_804CC108;
 class PadObj {
 public:
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
@@ -21,7 +20,6 @@ public:
     virtual void vA8(); virtual void vAC();
 };
 PadObj* fn_8007B594(int i);
-void fn_80348D9C(int wide);
 void fn_80348B98(void);
 void* fn_8031F69C(void);
 void fn_80320548(void* thread);

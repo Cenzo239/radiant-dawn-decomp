@@ -40,7 +40,7 @@ extern "C" void fn_8024CCF8(void*) {
         switch ((s8)c->type) {
         case 2:
             c->result = sHeap.GetCurrentLevel();
-            while (!fn_802B107C(sEffect, c->id, &sHeap, c->arg)) {
+            while (!fn_802B107C(&sEffect, c->id, &sHeap, c->arg)) {
                 if (fn_802FAA84() != -1) {
                     sHeap.LoadState(c->result);
                 } else {
@@ -60,7 +60,7 @@ extern "C" void fn_8024CCF8(void*) {
         case 5:
             sHeap.LoadState(c->result);
             c->result = sHeap.GetCurrentLevel();
-            while (!fn_802B107C(sEffect, c->id, &sHeap, c->arg)) {
+            while (!fn_802B107C(&sEffect, c->id, &sHeap, c->arg)) {
                 if (fn_802FAA84() != -1) {
                     sHeap.LoadState(c->result);
                 } else {

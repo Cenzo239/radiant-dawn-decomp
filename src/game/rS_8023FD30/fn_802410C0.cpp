@@ -1,4 +1,5 @@
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_list.h"
 /* List window update: smoothed cursor box and input. */
 struct Input { u8 pad[0x2D]; u8 a; u8 b; u8 pad2[5]; int has; struct { u8 pad[8]; void* obj; }* cur; };
 class Pad {
@@ -37,7 +38,6 @@ struct LW {
 extern "C" {
 extern u32 lbl_804CB700;
 extern Pad* lbl_804CB5B8;
-extern char lbl_80372780[];
 int fn_8028DB44(int);
 void fn_8007E154(void);
 void fn_8007E164(void);
@@ -157,7 +157,7 @@ void fn_802412A8(LW* w) {
             }
         }
         if (old != w->cursor) {
-            fn_80253EE4(lbl_80372780 + 0x9A, 0.0f);
+            fn_80253EE4("SFX_SYS_CURSOR_WINDOW_MOVE1", 0.0f);
         }
     }
     fn_801E1CC0(w->scr, w->top * 0x1E - (int)w->scroll);

@@ -2,20 +2,12 @@
    Colouring levers: the capacity read through a one-word struct returned by value (capOf), the signed element count
    (int cnt / int n) with a named byte count in umove, the u32 index of at(), `n - 1` left unnamed with a u8 n,
    and the size read into a local before the subtraction in vclear. */
-#include "game/rN_8025EEF0/types.h"
+#include "game/rN_8025EEF0/unit_ranking.h"
 
 extern "C" {
-extern char __files[];
-extern char lbl_80387C78[];
-extern char lbl_80373C40[];
-extern int lbl_804CAB50;
+extern char lbl_80387C78[];     /* "Memory allocation failure" of vector<unit*>, the copy of an earlier file */
 extern u8* lbl_804CB810;
-int fn_80290B48(void*, const char*, ...);
-void fn_80291BD0(void);
-void* fn_80079150(u32);
-void fn_80079210(void*);
 void* memcpy(void*, const void*, u32);
-void* memset(void*, int, u32);
 }
 
 static inline u32 const& Max(u32 const& a, u32 const& b) {
@@ -205,11 +197,7 @@ u8* fn_80287358(void) {
     reserve(&v, 0x50);
     const u8 tbl[7] = {0x00, 0x05, 0x07, 0x08, 0x09, 0x0A, 0xFF};
     u8 seen[0xB];
-    memset(seen, (u8)lbl_804CAB50, 0xB);
-    {
-        int q;
-        for (q = 0; tbl[q] != 0xFF; q++) seen[tbl[q]] = 1;
-    }
+    unitRankMark(seen, tbl);
     for (i = 1; i <= 0xFE; i++) {
         u = unitAt(i);
         if (*(void**)(u + 0xEC) != 0 && seen[(*(u8**)(u + 0xF4))[8]] != 0) v.push_back(u);

@@ -139,8 +139,12 @@ def game_unit(a, b, ok_files, renames, asm=(), asm_data=False, c_native=False, h
     unit["ranges"] = {k: ["0x%08X" % x, "0x%08X" % y] for k, (x, y) in P.ranges.items()}
     if P.size_fixes:
         unit["symbol_sizes"] = {k: "0x%X" % v for k, v in P.size_fixes.items()}
-    if P.ranges.get(".text") != (a, b):
-        P.errors.insert(0, f".text placed at {P.ranges.get('.text')}, not the requested range")
+    got = P.ranges.get(".text")
+    extra = G.functions_in(b, got[1]) if got and got[0] == a else []
+    if extra and all(f.startswith("@") for f in extra):
+        b = got[1]   # thunks (@12@...) the compiler writes with a class table, behind the last function of the file
+    if got != (a, b):
+        P.errors.insert(0, f".text placed at {got}, not the requested range")
     return unit, P.errors
 
 

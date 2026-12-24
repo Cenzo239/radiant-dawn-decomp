@@ -1,8 +1,8 @@
 /* fn_80240CD8 (0x3E8): draw of the talk list window (slot +0x1C of its vtable lbl_80390EF4). Clips to the window's
  * inner rectangle, eases the scroll offset back to 0 by 7.5 per frame, walks the item list to the first visible row,
  * draws 7 rows (one more while scrolling: the row above the first for a positive offset, the row below the last for a
- * negative one), updates the scroll bar and forwards the draw to every child widget (lbl_80390EE8 is the pointer to
- * member "virtual slot +0x1C").
+ * negative one), updates the scroll bar and forwards the draw to every child widget (a pointer to its virtual
+ * function at slot +0x1C, the constant lbl_80390EE8).
  * Exact, from wip/fn_80240CD8.cpp (4 instructions short). Levers:
  *  - the first row index is a copy of the loaded `top`, not the same variable: the compiler does not look through the
  *    copy, so every use of the s16 in the unrolled advance loops is sign-extended again (`extsh r4,r29`);
@@ -84,7 +84,6 @@ struct BoundFn {
 };
 
 extern "C" {
-extern ChildFn lbl_80390EE8;
 void fn_801E2204(ListWin*, void*, void*);
 void fn_801E2104(void*, void*);
 void fn_8007E154(void);
@@ -175,7 +174,7 @@ extern "C" void fn_80240CD8(ListWin* w, void* ctx) {
 
     setBar(w->bar, w->count * 0x1E, 0xD2, w->top * 0x1E - off);
     BoundFn f;
-    f.fn = lbl_80390EE8;
+    f.fn = &Child::draw;
     f.arg = ctx;
     end = (ChildNode*)&w->childPrev;
     forEach(w->childNext, end, f);

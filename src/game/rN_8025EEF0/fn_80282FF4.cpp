@@ -8,7 +8,6 @@
 
 extern "C" {
 
-extern char lbl_80373AA0[];
 extern void* lbl_804CB58C;
 int fn_800CA3DC(const char* s, int a, f32 v);
 void fn_801BCA94(void);
@@ -86,8 +85,8 @@ void fn_80282FF4(Dlg* p) {
     }
     switch (p->sel) {
     case 1:
-        fn_800CB3A8(1.0f, 0.0f, XF(p->m20), YF(p->m22), 1, 1, 0, fn_800D0864(lbl_80373AA0));
-        fn_800CB3A8(1.0f, 0.0f, XF(p->m24), YF(p->m26), 1, 1, 0, fn_800D0864(lbl_80373AA0 + 7));
+        fn_800CB3A8(1.0f, 0.0f, XF(p->m20), YF(p->m22), 1, 1, 0, fn_800D0864("FM_YES"));
+        fn_800CB3A8(1.0f, 0.0f, XF(p->m24), YF(p->m26), 1, 1, 0, fn_800D0864("FM_NO"));
         break;
     }
     s2 = p->line[1][0];

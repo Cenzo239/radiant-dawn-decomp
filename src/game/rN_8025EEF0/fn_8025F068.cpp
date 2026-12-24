@@ -18,7 +18,6 @@ int fn_802B00B0(void* p, int a, int b, int c, int d);
 void* fn_8031447C(void* p);
 void fn_8031F324(void* q);
 
-extern u8 lbl_80391888[];
 extern u8 lbl_80393CD8[];
 extern char lbl_803918F4[];
 extern char lbl_803918C4[];

@@ -1,6 +1,7 @@
 /* Unit slot menu: unit info window */
 #pragma inline_max_size(4000)
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/divforce.h"
 extern "C" {
 void fn_8007E154(void);
 void fn_8007E164(void);
@@ -17,8 +18,12 @@ struct GXC { u8 r, g, b, a; };
 
 extern "C" {
 
-extern s8 lbl_804CC031;
-extern char lbl_804CAB00[8], lbl_804CAAFC[4], lbl_804CAAF4[8], lbl_804CAAF0[4], lbl_804CAAE8[8];
+/* strings, defined in fn_8026700C.cpp */
+extern char lbl_804CAAE8[5]; /* "/%3d" */
+extern char lbl_804CAAF0[4]; /* "%3d" */
+extern char lbl_804CAAF4[6]; /* "MP_HP" */
+extern char lbl_804CAAFC[4]; /* "%2d" */
+extern char lbl_804CAB00[6]; /* "MP_LV" */
 extern u8 lbl_803E7290[];
 struct InfoB { u8 pad[0x44]; };
 class Info : public InfoB {

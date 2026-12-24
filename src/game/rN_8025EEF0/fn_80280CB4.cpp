@@ -1,14 +1,9 @@
 /* Countdown bars: create the state block and load window/deadcount.cms */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/dead_count.h"
 
 extern "C" {
 void* memset(void* p, int v, unsigned n);
-extern u8* lbl_804CC0AC;
-
-struct Bars {
-    s16 m0, m2, m4, m6, m8, mA, mC, mE, m10, m12, m14, m16, m18, m1A, m1C;
-};
-extern Bars* lbl_804CC0A8;
 
 #pragma pool_strings on
 #pragma readonly_strings on

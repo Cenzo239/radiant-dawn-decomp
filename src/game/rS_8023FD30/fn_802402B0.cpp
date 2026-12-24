@@ -1,4 +1,5 @@
 #include "game/rS_8023FD30/types.h"
+#include "game/rS_8023FD30/talk_list.h"
 /* Column headers of the talk list. */
 struct Col4 { u8 r, g, b, a; };
 class DrawW {
@@ -36,7 +37,6 @@ void fn_80080A94(f32);
 const char* fn_800D0864(const char*);
 void fn_80080C24(const char*);
 void fn_80080308(void);
-extern char lbl_80372780[];
 }
 static inline void setCol(Col4 c) { fn_80080508(&c); }
 static inline void pos(int x, int y) { fn_80080330(x, y); }
@@ -58,10 +58,10 @@ void fn_802402B0(DrawW* w, void* a) {
     x = w->x; y = w->y;
     fn_800800D4(5); yy = y + 1;
     pos(x, yy); *(u32*)&t1 = *(u32*)&c; fn_80080508(&t1);
-    fn_80080ABC(2.0f, 1); fn_80080A94(0.75f); s = lbl_80372780; fn_80080C24(fn_800D0864(s)); fn_80080308();
+    fn_80080ABC(2.0f, 1); fn_80080A94(0.75f); s = "MESS_CONVERS_CONTENT"; fn_80080C24(fn_800D0864(s)); fn_80080308();
     fn_800800D4(5);
     pos(x + 0x108, yy);
     *(u32*)&t2 = *(u32*)&c; fn_80080508(&t2);
-    fn_80080ABC(2.0f, 1); fn_80080A94(0.75f); fn_80080C24(fn_800D0864(lbl_80372780 + 0x15)); fn_80080308();
+    fn_80080ABC(2.0f, 1); fn_80080A94(0.75f); fn_80080C24(fn_800D0864("MESS_CONVERS_IMPORTANCE")); fn_80080308();
 }
 }

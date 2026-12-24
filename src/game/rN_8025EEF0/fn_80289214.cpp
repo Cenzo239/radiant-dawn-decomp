@@ -1,8 +1,6 @@
-/* m33 place: the strings are reached as lbl_80373ECC + off (the pool lives in .rodata outside this unit; its first
-   0x1BF bytes are fn_80288A98's), not as pooled literals with a StringPool dummy: the TU drops the dummy, so the literal
-   pool started at offset 0 and the first reference lost its `addi r3,r3,0x1bf`. Colouring is unchanged (still exact).
-   k0/k1/k2 are `__declspec(section ".sdata2")` (they are lbl_804D0B20 in .sdata2; plain statics went to .sdata, which
-   the unit has no range for); `static const` instead changes the scheduling (27 wrong references). */
+/* The strings are literals; staffroll.h puts the pool of the file in its order (its first 0x1BF bytes are
+   fn_80288A98's). The two texts that are written over, one here and one in staffRollTwoLines(), are literals in the
+   original too. */
 /* m33: fn_80289214 exact. The last 10 words (COPY1-5 `w` in r19 instead of r21) were a colouring-order problem:
    CW colours values with few neighbours ("low", under about 18 virtual neighbours) after all long-lived ones, in the
    order: inline locals/parameters (shallower inline depth first, then call order, within one inline in REVERSE
@@ -33,20 +31,18 @@
      does (the draft had two block-scoped zeros and one `li` too many);
    - the second line of a two-line left column is `(s16)(y + 0x14)`, the centred one `(s16)y + 0x14` (the draft had
      the two casts the other way round).
-   k0/k1/k2 hold the bytes of lbl_804D0B20+0/+4/+8 (000000FF, 000000FF, FFFFFFFF).
+   The colours of mk0/mk1/mk2 are the bytes of lbl_804D0B20+0/+4/+8 (000000FF, 000000FF, FFFFFFFF).
    Moved instruction (dd.py -u): one `extsh r5,r0` of the y argument against one `lfs f2` before fn_800CB520. */
 /* Staff roll: draw */
 #pragma inline_max_size(4000)
 #pragma inline_max_total_size(30000)
+#include "game/rN_8025EEF0/staffroll.h"
 #include "game/rN_8025EEF0/prim2d.h"
 
 struct C4 { u8 r, g, b, a; };
 
 extern "C" {
 
-extern char lbl_80373ECC[];
-extern char lbl_80392EBC[];
-extern char lbl_80392EA4[];
 void fn_800804D4(int r, int g, int b, int a);
 void fn_80080330(f32 x, f32 y);
 void fn_80080388(f32 a, f32 b, f32 c, f32 d);
@@ -81,14 +77,10 @@ struct Roll {
     u32* m9C;
 };
 
-__declspec(section ".sdata2") static C4 k0 = {0, 0, 0, 0xFF};
-__declspec(section ".sdata2") static C4 k1 = {0, 0, 0, 0xFF};
-__declspec(section ".sdata2") static C4 k2 = {0xFF, 0xFF, 0xFF, 0xFF};
-
 static inline void grad(C4 a, C4 b, C4 c, C4 d) { fn_80080940(&a, &b, &c, &d); }
-static inline C4 mk0() { C4 r = k0; return r; }
-static inline C4 mk1() { C4 r = k1; return r; }
-static inline C4 mk2() { C4 r = k2; return r; }
+static inline C4 mk0() { C4 r = {0, 0, 0, 0xFF}; return r; }
+static inline C4 mk1() { C4 r = {0, 0, 0, 0xFF}; return r; }
+static inline C4 mk2() { C4 r = {0xFF, 0xFF, 0xFF, 0xFF}; return r; }
 struct W { u32 v; };
 static inline void gradA(W a, W b, C4 c, C4 d) { fn_80080940((C4*)&a, (C4*)&b, &c, &d); }
 static inline void gradB(C4 a, C4 b, W c, W d) { fn_80080940(&a, &b, (C4*)&c, (C4*)&d); }
@@ -108,13 +100,6 @@ static inline void setc(C4 c) { fn_80080508(&c); }
     fn_80080A94(sc); \
     fn_80080C24(s); \
     fn_80080308(); }
-static inline BOOL hasNL(const char* s) {
-    int k;
-    for (k = 0; s[k] != 0; k++) {
-        if (s[k] == '\n') return 1;
-    }
-    return 0;
-}
 static inline int findNL(const char* s) {
     int r = -1;
     int i = 0;
@@ -201,9 +186,9 @@ static inline void colC(const char* c, char* buf, int y) {
     if (n == -1) colC1(c, y); else colC2(c, buf, y, n);
 }
 static inline void row(const char* a, char* q, int i, int y, char* buf, const char*& b, const char*& c, int& n, int& k) {
-    fn_80290DDC(q, lbl_80373ECC + 0x1FE, i);
+    fn_80290DDC(q, "MED_STAFFROLL_L%03d_C", i);
     b = fn_800D0864(q);
-    fn_80290DDC(q, lbl_80373ECC + 0x214, i);
+    fn_80290DDC(q, "MED_STAFFROLL_L%03d_R", i);
     c = fn_800D0864(q);
     if (a != 0) colA(a, buf, y, n, k);
     if (b != 0) colB(b, y);
@@ -274,7 +259,7 @@ void fn_80289214(Roll* o) {
         fn_8007E7DC((u8)o->m7C);
         fn_8007E174(0, 0x13);
         fn_8007E164();
-        CENTER(lbl_80373ECC + 0x1BF, 1.5f, )
+        CENTER("MED_STAFFROLL_TITLE", 1.5f, )
     }
     if (o->m7E != 0 && o->m30 == 1 && *o->m9C != 999) {
         if ((s8)fn_8024BC94()[0x1BC8] == 0) {
@@ -328,18 +313,17 @@ void fn_80289214(Roll* o) {
     i = 0;
     y = (int)o->m5C;
     if ((int)o->m98 > 0) {
-        q = (char*)lbl_80373ECC + 0x1D3;
+        q = "MED_STAFFROLL_?000_?";
         for (; i < o->m98; i++) {
             if (i != 0) {
-                fn_80290DDC(lbl_80392EBC, lbl_80392EA4, i - 1);
-                if (hasNL(fn_800D0864(lbl_80392EBC))) {
+                if (staffRollTwoLines(i - 1)) {
                     y = (s16)(y + 0x2A);
                 } else {
                     y = (s16)(y + 0x20);
                 }
             }
             if (vis((s16)y)) {
-                fn_80290DDC(q, lbl_80373ECC + 0x1E8, i);
+                fn_80290DDC(q, "MED_STAFFROLL_L%03d_L", i);
                 rw_0(q, i, y, buf, b, c, n1, k1);
             }
         }
@@ -351,11 +335,11 @@ void fn_80289214(Roll* o) {
         fn_8007E7DC((u8)o->m82);
         fn_8007E174(0, 0x13);
         fn_8007E164();
-        cen5(lbl_80373ECC + 0x22A, -0x48);
-        cen5(lbl_80373ECC + 0x23E, -0x24);
-        cen5(lbl_80373ECC + 0x252, 0);
-        cen5(lbl_80373ECC + 0x266, +0x24);
-        cen5(lbl_80373ECC + 0x27A, +0x48);
+        cen5("MED_STAFFROLL_COPY1", -0x48);
+        cen5("MED_STAFFROLL_COPY2", -0x24);
+        cen5("MED_STAFFROLL_COPY3", 0);
+        cen5("MED_STAFFROLL_COPY4", +0x24);
+        cen5("MED_STAFFROLL_COPY5", +0x48);
     }
 }
 

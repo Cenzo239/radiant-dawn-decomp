@@ -14,8 +14,6 @@ static const C4 k13 = {0xFF, 0xFF, 0xFF, 0x00};
 static const C4 k12 = {0xFF, 0xFF, 0xFF, 0x00};
 static const C4 k11 = {0xFF, 0xFF, 0xFF, 0xFF};
 static const C4 k10 = {0xFF, 0xFF, 0xFF, 0xFF};
-extern char lbl_80392BD8[], lbl_80392BBC[], lbl_80392BAC[], lbl_80392BC8[], lbl_80392B98[], lbl_80392B80[], lbl_80392B8C[];
-extern char lbl_804CAB48[4], lbl_804CAB40[8], lbl_804CAB38[8], lbl_804CAB30[4], lbl_804CAB2C[4], lbl_804CAB34[4], lbl_804CAB28[4], lbl_804CAB20[4], lbl_804CAB24[4];
 void fn_8028270C(void*);
 void fn_80080330(f32 x, f32 y);
 void fn_8007E74C(void* f, void* a);
@@ -108,7 +106,7 @@ void fn_802818FC(RecScr* o) {
     fn_80080578(0);
     fn_80080308();
     pos(450.0f);
-    fn_80290DDC(buf, fn_800D0864(lbl_80392BD8));
+    clearRecTitle(buf);
     w = fn_800CA3DC(buf, -1, 0.8f);
     tbegin((s16)(0x130 - ((u32)w >> 1)), 67.0f);
     tend(fn_800CD204(0x3E), 0.8f, buf);
@@ -151,32 +149,32 @@ void fn_802818FC(RecScr* o) {
                 pos2((u16)y, 300.0f);
                 fn_8007E164();
                 fn_800D0AE4(0, lv2);
-                fn_80290DDC(buf, lbl_804CAB48, fn_800D0864(lbl_804CAB40));
+                clearRecLap(buf);
                 tbegin(bx, 5.0f);
                 tend(fn_800CD204(1), 0.8f, buf);
-                fn_80290DDC(buf, lbl_804CAB38, fn_80118C44(v));
+                clearRecName(buf, fn_80118C44(v));
                 tbegin(145.0f, 5.0f);
                 tend(fn_800CD204(0x3E), 0.8f, buf);
                 switch (kind) {
                 case 2:
-                    fn_80290DDC(buf, lbl_804CAB34, fn_800D0864(lbl_80392BC8));
+                    clearRecManiac(buf);
                     mode = 0xE;
                     break;
                 case 1:
-                    fn_80290DDC(buf, lbl_804CAB30, fn_800D0864(lbl_80392BBC));
+                    clearRecHard(buf);
                     mode = 0xD;
                     break;
                 case 0:
-                    fn_80290DDC(buf, lbl_804CAB2C, fn_800D0864(lbl_80392BAC));
+                    clearRecNormal(buf);
                     mode = 0xC;
                     break;
                 }
                 tbegin(372.0f, 5.0f);
                 tend(fn_800CD204(1), 0.8f, buf);
-                fn_80290DDC(buf, lbl_80392B98, tm / 3600, (tm % 3600) / 60, tm % 60);
+                clearRecTime(buf, tm);
                 tbegin(104.0f, 32.0f);
                 tend(fn_800CD204(1), 1.0f, buf);
-                fn_80290DDC(buf, lbl_804CAB28, pts);
+                clearRecNumber(buf, pts);
                 if (pts > 9999) {
                     tbegin(381.0f, 32.0f);
                     tend(fn_800CD204(1), 1.0f, buf);
@@ -219,9 +217,9 @@ void fn_802818FC(RecScr* o) {
     fn_80179A84(o->m50);
     pos(400.0f);
     if (o->m4D > 4) {
-        fn_80290DDC(buf, lbl_804CAB24, fn_800D0864(lbl_80392B8C));
+        clearRecHelpScroll(buf);
     } else {
-        fn_80290DDC(buf, lbl_804CAB20, fn_800D0864(lbl_80392B80));
+        clearRecHelp(buf);
     }
     fn_801C6D9C(buf, 0xFF, 0xFF, 0);
 }

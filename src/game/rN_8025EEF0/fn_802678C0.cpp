@@ -1,22 +1,20 @@
 /* Unit slot menu: move the cursor and handle the buttons */
 #include "game/rN_8025EEF0/calls.h"
+#include "game/rN_8025EEF0/divforce.h"
 
 extern "C" {
 
-struct Slot { void* unit; s16 a; s16 b; };
-extern Slot lbl_80430740[3][20];
 struct Pt { s16 x, y; Pt() {} Pt(const Pt& o) { *(u16*)&x = *(u16*)&o.x; *(u16*)&y = *(u16*)&o.y; } };
 static inline BOOL ne(const Pt& a, const Pt& b) { BOOL r = 0; if (a.x != b.x || a.y != b.y) r = 1; return r; }
-struct Tag { void* vt; const void* name; u8 pad[8]; };
-extern s8 lbl_804CC020; extern void* lbl_804CC024;
-extern s8 lbl_804CC028; extern void* lbl_804CC02C;
-extern s8 lbl_804CC030;
-extern char lbl_80383F28[], lbl_80391C70[], lbl_80391C18[], lbl_80391A98[], lbl_80391CC8[];
-extern Tag lbl_80430730;
-extern char lbl_80391E14[], lbl_80391D5C[], lbl_80391E04[], lbl_80391DF0[], lbl_80391DD8[], lbl_80391DC8[];
+/* strings, defined in fn_8026700C.cpp */
+extern char lbl_80391D5C[]; /* "SFX_SYS_CURSOR_WINDOW_MOVE1" */
+extern char lbl_80391DC8[]; /* "SFX_SYS_CANCEL1" */
+extern char lbl_80391DD8[]; /* "SFX_SYS_UNIT_CHANGE1" */
+extern char lbl_80391DF0[]; /* "MH_DIVF_SAMEUNIT" */
+extern char lbl_80391E04[]; /* "MH_DIVF_FORCED" */
+extern char lbl_80391E14[]; /* "MESS_LIST_DIV2" */
 void fn_8017A968(void* p, void* q);
 void fn_80253EE4(void* p, f32 v);
-void fn_800D5448(void* a, void* b, int c);
 void fn_801E6B64(f32 x, f32 y, void* s, void* p);
 
 struct SlotCur { u8 pad[0x3C]; void* unit; };

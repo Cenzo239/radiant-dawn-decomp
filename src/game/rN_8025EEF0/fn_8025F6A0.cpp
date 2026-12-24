@@ -118,13 +118,6 @@ void fn_8026A340(void) {
     }
 }
 
-extern u8 lbl_80391E80[];
-extern u8 lbl_80392068[];
-void* fn_8026B958(void* parent) { return fn_80081194(lbl_80391E80, parent); }
-void fn_8026B968(void) {}
-void fn_8026C178(void) {}
-void* fn_8026C1B8(void* parent) { return fn_80081194(lbl_80392068, parent); }
-
 void fn_8026D01C(void** p, u8* a) {
     p[0] = a;
     p[1] = a + 8;

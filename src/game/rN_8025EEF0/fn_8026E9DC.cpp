@@ -1,32 +1,5 @@
-/* Random-order list (soundroom): per-frame input, scrolling and playback */
-#include "game/rN_8025EEF0/calls.h"
-
-struct ListItem { const char* name; s16 x; s16 y; s16 s; };
-struct ListE2 { const char* name; const char* b; };
-struct ListSt {
-    void* tex;
-    void* tex2;
-    int* file;
-    int n;
-    int m10;
-    ListItem* items;
-    ListE2* e2;
-    int m1C;
-    int m20;
-    int m24;
-    int m28;
-    int m2C;
-    int m30;
-    u8* m34;
-    const char* m38;
-    const char* m3C;
-    s16 m40, m42;
-    void* bar;
-    char txt[0x100];
-    f32 m148;
-    s16 m14C, m14E, m150, m152;
-    s16 m154, m156, m158, m15A, m15C, m15E, m160, m162, m164, m166, m168, m16A, m16C, m16E;
-};
+/* Sound room: per-frame input, scrolling and playback */
+#include "game/rN_8025EEF0/soundroom.h"
 
 class Bgm {
 public:
@@ -38,9 +11,6 @@ public:
 
 extern "C" {
 
-extern ListSt* lbl_804CC044;
-extern void* lbl_804CC040;
-extern char lbl_8037340C[];
 s16 fn_8024F3C8(const char* s);
 int fn_802454C8(void* s, int a);
 int fn_8024F61C(const char* s);
@@ -162,7 +132,7 @@ void fn_8026E9DC(void) {
                 lbl_804CC044->m28 = -1;
                 fn_8026D63C();
             } else {
-                fn_80253EE4(lbl_8037340C + 0x71, 0.0f);
+                fn_80253EE4("SFX_SYS_CANCEL1", 0.0f);
                 fn_80083B78(lbl_804CC040);
             }
         } else if (pr & 0x1000) {
