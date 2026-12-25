@@ -3346,7 +3346,7 @@
 #define lbl_8038DCA0 __vt__13StockHeadBase
 #define lbl_8038DCD0 __vt__9StockList
 #define lbl_8038DD34 __vt__13StockListBase
-#define lbl_8038E070 __vt__Q25tu_f011HbInfoPanel
+#define lbl_8038E070 __vt__11HbInfoPanel
 #define lbl_8038E4E8 __vt__8SellHead
 #define lbl_8038E518 __vt__12SellHeadBase
 #define lbl_8038E548 __vt__12SellListBase
@@ -3554,6 +3554,7 @@
 #define lbl_8049B940 PartInfoBuffer
 #define lbl_804A0380 ResetAlarm
 #define lbl_804A03B0 __DVDStopMotorCommandBlock
+#define lbl_804A03E0 __DVDRestartMotorCommandBlock
 #define lbl_804A0440 NandInfo
 #define lbl_804A04D0 NandCb
 #define lbl_804A0620 dvdContexts
@@ -3599,6 +3600,7 @@
 #define lbl_804C4850 _wpdcb
 #define lbl_804C4860 __WPADiManageHandlerStack
 #define lbl_804C5860 _dev_handle_index
+#define lbl_804C5880 _wpd
 #define lbl_804C7F60 _wmb
 #define lbl_804C7FC0 _wcb
 #define lbl_804C8708 _scArray
@@ -3610,6 +3612,7 @@
 #define lbl_804C9D80 _dev_handle_notack_num
 #define lbl_804C9DA0 suIDCounter__Q310homebutton3gui11PaneManager
 #define lbl_804C9DA8 sBatteryFlag__Q210homebutton10Controller
+#define lbl_804C9DB0 sAlarm__Q210homebutton10Controller
 #define lbl_804C9E70 sAlarmSoundOff__Q210homebutton10Controller
 #define lbl_804C9F30 sThis__Q210homebutton10Controller
 #define lbl_804C9F40 spInstance__Q210homebutton9RemoteSpk
@@ -3990,6 +3993,7 @@
 #define lbl_804CCA4C size
 #define lbl_804CCA50 _discRssi
 #define lbl_804CCA51 _discNumResps
+#define lbl_804CCA52 __WUD_sbss_pad
 #define lbl_804D14E0 hcisu_preamble_table
 #define lbl_804D14E8 hcisu_msg_evt_table
 #define lbl_804D14F0 bta_sys_cfg

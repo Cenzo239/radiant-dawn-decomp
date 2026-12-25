@@ -1051,6 +1051,10 @@ static inline void LineA2(u8& r, u8& g, u8& b) { C4 c = {0x00, 0x34, 0x71, 0xFF}
 static inline void LineB2(u8& r, u8& g, u8& b) { C4 c = {0x00, 0x72, 0xBC, 0xFF}; r = c.r; g = c.g; b = c.b; }
 static inline void LineA3(u8& r, u8& g, u8& b) { C4 c = {0x00, 0x00, 0x00, 0xFF}; r = c.r; g = c.g; b = c.b; }
 static inline void LineB3(u8& r, u8& g, u8& b) { C4 c = {0xFF, 0xFF, 0xFF, 0xFF}; r = c.r; g = c.g; b = c.b; }
+#pragma push
+#pragma force_active off
+extern "C" { void tu_ord_fn_80182D24(void) { volatile float tu_f; volatile double tu_d; volatile int tu_i = 0; volatile unsigned int tu_u = 0; tu_f = 5.0174599050488185e+19f; tu_f = -1.6352366800968586e-19f; tu_f = 1.5011873628871294e-38f; tu_f = 5.415714627458715e-30f; } }
+#pragma pop
 void fn_80182D24(GMap* m) {
     u8 tex[0x20];
     Mtx34 mA, mC, mE, mB, mD;

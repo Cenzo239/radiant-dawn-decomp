@@ -2153,50 +2153,12 @@ tu/game/rM_8014C9F8/tu_8014EE28.cpp:
 	.sdata2     start:0x804CE230 end:0x804CE2A0
 
 tu/game/rM_8014C9F8/tu_80150AC0.cpp:
-	.text       start:0x80150AC0 end:0x80150ACC
-
-tu/game/rM_8014C9F8/tu_80150ACC.cpp:
-	.text       start:0x80150ACC end:0x80150AD4
-
-tu/game/rM_8014C9F8/tu_80150AD4.cpp:
-	.text       start:0x80150AD4 end:0x80150ADC
-
-tu/game/rM_8014C9F8/tu_80150ADC.cpp:
-	.text       start:0x80150ADC end:0x80150AE4
-
-tu/game/rM_8014C9F8/tu_80150AE4.cpp:
-	.text       start:0x80150AE4 end:0x80150AEC
-
-tu/game/rM_8014C9F8/tu_80150AEC.cpp:
-	.text       start:0x80150AEC end:0x80150AFC
-
-tu/game/rM_8014C9F8/tu_80150AFC.cpp:
-	.text       start:0x80150AFC end:0x80150B18
-
-tu/game/rM_8014C9F8/tu_80150B18.cpp:
-	.text       start:0x80150B18 end:0x80150B20
-
-tu/game/rM_8014C9F8/tu_80150B20.cpp:
-	.text       start:0x80150B20 end:0x80150B4C
-
-tu/game/rM_8014C9F8/tu_80150B4C.cpp:
-	.text       start:0x80150B4C end:0x80151EC4
+	.text       start:0x80150AC0 end:0x80152274
+	.rodata     start:0x8036A028 end:0x8036A090
+	.data       start:0x80386DF0 end:0x80386EA0
+	.sdata      start:0x804CA7A0 end:0x804CA7A8
+	.sbss       start:0x804CB8A8 end:0x804CB8B0
 	.sdata2     start:0x804CE2A0 end:0x804CE2D8
-
-tu/game/rM_8014C9F8/tu_80151EC4.cpp:
-	.text       start:0x80151EC4 end:0x80151F08
-
-tu/game/rM_8014C9F8/tu_80151F08.cpp:
-	.text       start:0x80151F08 end:0x80151F4C
-
-tu/game/rM_8014C9F8/tu_80151F4C.cpp:
-	.text       start:0x80151F4C end:0x80152080
-
-tu/game/rM_8014C9F8/tu_80152080.cpp:
-	.text       start:0x80152080 end:0x801520C0
-
-tu/game/rM_8014C9F8/tu_801520C0.cpp:
-	.text       start:0x801520C0 end:0x80152274
 
 tu/game/rM_8014C9F8/tu_80152274.cpp:
 	.text       start:0x80152274 end:0x80158C8C
@@ -2633,19 +2595,11 @@ tu/game/rI_801DD7D4/tu_802007A8.cpp:
 	.sdata2     start:0x804CFA68 end:0x804CFA78
 
 tu/game/rI_801DD7D4/tu_802020AC.cpp:
-	.text       start:0x802020AC end:0x80205584
-	.rodata     start:0x8036F3D0 end:0x8036FBC0
-	.data       start:0x8038E1D0 end:0x8038E720
+	.text       start:0x802020AC end:0x80205778
+	.rodata     start:0x8036F3D0 end:0x8036FC88
+	.data       start:0x8038E1D0 end:0x8038E758
+	.sdata      start:0x804CA9B8 end:0x804CAA08
 	.sdata2     start:0x804CFA78 end:0x804CFAA0
-
-tu/game/rI_801DD7D4/tu_80205584.cpp:
-	.text       start:0x80205584 end:0x80205594
-
-tu/game/rI_801DD7D4/tu_80205594.cpp:
-	.text       start:0x80205594 end:0x802056E4
-
-tu/game/rI_801DD7D4/tu_802056E4.cpp:
-	.text       start:0x802056E4 end:0x80205778
 
 tu/game/rI_801DD7D4/tu_80205778.cpp:
 	.text       start:0x80205778 end:0x802124D8
@@ -4227,7 +4181,7 @@ lib/wii-ipl/libs/RVL_SDK/src/bte/uusb_ppc.c:
 
 lib/petari/src/RVL_SDK/bte/bta_dm_cfg.c:
 	.rodata     start:0x80377AF0 end:0x80377B80
-	.sdata      start:0x804CAC20 end:0x804CAC38
+	.sdata      start:0x804CAC20 end:0x804CAC34
 	.sbss2      start:0x804D1848 end:0x804D1850
 
 lib/petari/src/RVL_SDK/bte/bta_hh_cfg.c:
