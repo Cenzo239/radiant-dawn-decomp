@@ -14,7 +14,7 @@ port for macOS, Linux and Windows, built from this decompilation.
 
 - **All 12,787 functions match**, 100 % of the code bytes. A small part of them is assembly, mostly
   low-level SDK code.
-- **About half of the data** is defined in C so far. The build takes the rest from your own
+- **About 96 % of the data** matches from C. The build takes what is not defined in C from your own
   `main.dol`.
 
 ## No game files

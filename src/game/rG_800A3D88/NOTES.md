@@ -303,7 +303,7 @@ Functionally equal (8 functions, 2,308 bytes):
 
 | File | Class | Bytes | Source |
 |---|---|---|---|
-| `equiv/fn_800C3CF0.cpp` | renamed | 0x274 | `wip/fn_800C6210.cpp`, plus a missing `f->m30 = NULL` at the end of the second branch and a separate `return f` in the first. The old draft was one instruction short because of that missing store, so it was a real difference, not a register miss. |
+| `fn_800C3CF0.cpp` | renamed | 0x274 | `wip/fn_800C6210.cpp`, plus a missing `f->m30 = NULL` at the end of the second branch and a separate `return f` in the first. The old draft was one instruction short because of that missing store, so it was a real difference, not a register miss. |
 | `equiv/fn_800A75E8.cpp` | regs | 0x188 | `wip/fn_800A6DE4.cpp`, NULL return moved last, rule lookup in an inline (`GetRule`) |
 | `equiv/fn_800A6DE4.cpp` | regs | 0x150 | `wip/fn_800A6DE4.cpp` with the path buffer at 0x44 bytes |
 | `equiv/fn_800A84A4.cpp` | regs | 0x128 | `wip/fn_800A84A4.cpp` with a wrapper around `Index69C` |
@@ -389,7 +389,7 @@ Totals: exact 5 functions / 984 bytes, regs 1 / 920.
 
 Pool layout of `lbl_80382930` (.data): +0x00 E_Fade script, +0x18 jump table of fn_800C8000, +0x40 E_Flash, +0x58 E_Wipe, +0x70 the grab script (`lbl_803829A0`), +0x80 E_ForceFade. Data objects are laid out in definition order with a function's jump table at the place of the function.
 
-Prototype problem in a matched file: `fn_800C4A58.cpp` declares `fn_800C5EA4` with six parameters; the function takes seven (`int slot, const char* name, int x, int y, u32 flags, int z, int parent`, as in `equiv/fn_800C3CF0.cpp`). A port must use the seven-parameter form.
+Prototype problem in a matched file: `fn_800C4A58.cpp` declares `fn_800C5EA4` with six parameters; the function takes seven (`int slot, const char* name, int x, int y, u32 flags, int z, int parent`, as in `fn_800C3CF0.cpp`). A port must use the seven-parameter form.
 
 Not done: 800CB69C (another session's draft is in `wip/r21_fn_800CB69C.cpp`).
 

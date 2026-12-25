@@ -1,7 +1,8 @@
 # Contributing
 
-All functions match, but only about half of the data is defined in C so far. Help is most welcome
-there: string pools, tables and file statics that the sources still reference by their `lbl_` name.
+All functions match, and so does about 96 % of the data. Part of the rest is text the game shows, which
+does not belong in this repository (see the end of [docs/BUILD.md](docs/BUILD.md)). Help is welcome
+with the remaining data and with making the sources easier to read, such as better names and types.
 Contributions made with AI agents are welcome too. Most of this project was made with AI coding agents.
 Every result is checked by byte comparison against the original binary, and that check is
 what counts.
@@ -108,7 +109,7 @@ repository doesn't need any changes to work with it.
    - Make sure no game data, assembly dumps or app files (logs, databases, `.decomp`) are in
      the commit. The guard hook refuses most of them.
 
-All functions already match, so the useful work left is mostly data (see the top of this page).
+All functions already match; the top of this page says what is left to do.
 
 Note: decompdecomp is new. Its GameCube/Wii support is still marked beta. If something in the
 import doesn't work with this repository, open an issue and describe what happened.
